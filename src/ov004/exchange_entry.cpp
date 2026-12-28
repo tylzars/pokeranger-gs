@@ -16,6 +16,8 @@
 #include "code_020757a8.h"
 #include "code_020779a0.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 BOOL ExchangeEntryPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
@@ -25,7 +27,7 @@ void SetupExchangeEntry(void) {
     gExchangeEntryShowNext = FALSE;
     LoadExchangeEntryFileAndSetBgCnt();
     LoadHlSetScr();
-    PrintMessage(0x25);
+    PrintMessage(WIFI_MSG_SIMPLE_START_PRESS_BUTTON);
     CreateAnimatedIcon(1);
     SetUpdateFunction(StartExchangeEntryFadeIn);
 }
@@ -94,7 +96,7 @@ void UpdateExchangeEntryResult(void) {
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StopSoundSeq();
-        StartSoundSeq(7);
+        StartSoundSeq(SOUND_SEQ_CANCEL);
         SetUpdateFunction(StartExchangeEntryClose);
     }
 }
@@ -162,8 +164,8 @@ void UpdateExchangeEntryOutcome(void) {
         case EXCHANGE_OUTCOME_ENDED_WITHOUT_RESULT:
             gExchangeEntryShowNext = FALSE;
             StopSoundSeq();
-            StartSoundSeq(9);
-            CreateMessageBox(0xd, 1, 1, -1, 0);
+            StartSoundSeq(SOUND_SEQ_ERROR);
+            CreateMessageBox(WIFI_MSG_SIMPLE_START_FAILED, 1, 1, -1, 0);
             DisableButtonTouch();
             SetUpdateFunction(UpdateExchangeEntryMessageResult);
             return;
@@ -174,7 +176,7 @@ void UpdateExchangeEntryMessageResult(void) {
     int messageAnswer;
     messageAnswer = GetMessageBoxResult();
     if (messageAnswer == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         CloseMessageBox();
         SetUpdateFunction(UpdateExchangeEntryMessageClose);
     }

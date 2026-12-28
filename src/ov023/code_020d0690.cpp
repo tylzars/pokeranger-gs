@@ -10,9 +10,21 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "message_ids.h"
 
 CWaterContext *gCurrentWaterContext;
-const u8 gWaterInfoMessageIds[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
+const u8 gWaterInfoMessageIds[12] = {MSG_SIGN_INPUT_CATCH_UP_POKEMON,
+                                     MSG_SIGN_INPUT_CATCH_UP_POKEMON,
+                                     MSG_SIGN_INPUT_CATCH_UP_PINCHER,
+                                     MSG_SIGN_INPUT_CATCH_UP_PINCHER,
+                                     MSG_SIGN_INPUT_CATCH_UP_PINCHER,
+                                     MSG_SIGN_INPUT_CATCH_UP_POKEMON,
+                                     MSG_SIGN_INPUT_CATCH_UP_PINCHER,
+                                     MSG_SIGN_INPUT_CATCH_UP_POKEMON,
+                                     MSG_SIGN_INPUT_CHASE_BLUE_SPHERE,
+                                     0,
+                                     0,
+                                     0};
 
 void CWaterContext::Init() {
     CActorManage *enemies;

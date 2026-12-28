@@ -4,6 +4,8 @@
 #include "ov027/code_020e03e4.h"
 #include "ov027/code_020db65c_types.h"
 #include "message_files.h"
+#include "menu_anims.h"
+#include "text_colors.h"
 
 s32 gCommandDequeMaxSizeGuard;
 
@@ -101,7 +103,7 @@ void RangerNetButton::SetLabel(s32 messageIndex) {
     mMenuManager->PrintLabelText(0, mLabelId,
                                  mMessageFiles->GetMessage(gRangerNetButtonMessages[messageIndex << 1],
                                                            gRangerNetButtonMessages[(messageIndex << 1) + 1]),
-                                 0, 0, 1, 0, FALSE);
+                                 0, 0, TEXT_COLOR_WHITE, 0, FALSE);
 }
 
 void RangerNetButton::SetMarker(s32 marker) {
@@ -110,14 +112,14 @@ void RangerNetButton::SetMarker(s32 marker) {
     mMenuManager->SetButtonVisible(0, mFirstMarkerId, marker == RANGER_NET_MARKER_BEACON);
     mMenuManager->SetButtonVisible(0, mSecondMarkerId, marker == RANGER_NET_MARKER_WIFI);
     if (marker == RANGER_NET_MARKER_PENDING) {
-        mMenuManager->SetButtonAnimation(0, mThirdMarkerId, 4);
+        mMenuManager->SetButtonAnimation(0, mThirdMarkerId, RANGER_NET_LOWER_MENU_ANIM_STATE_MARK_NEW);
         mMenuManager->SetButtonVisible(0, mThirdMarkerId, TRUE);
         return;
     }
     menuManager = mMenuManager;
     switch (marker) {
         case RANGER_NET_MARKER_DONE:
-            menuManager->SetButtonAnimation(0, mThirdMarkerId, 5);
+            menuManager->SetButtonAnimation(0, mThirdMarkerId, RANGER_NET_LOWER_MENU_ANIM_STATE_MARK_CLEAR);
             mMenuManager->SetButtonVisible(0, mThirdMarkerId, TRUE);
             return;
     }

@@ -17,6 +17,8 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "text_colors.h"
 
 s32 gCommuMapRight = 254;
 s32 gCommuMapLeft = 105;
@@ -436,9 +438,9 @@ void CCommuFieldUpperNormal::SetupPlayerSlot(s32 slot, s32 aid) {
         }
     } else if (slot > 0) {
         menu->QueueScreenCopy(gCommuUsedSlotCopies[slot - 1]);
-        ShowPlayerLevel(aid, gCommuLevelButtonIds[slot], 0x1e);
+        ShowPlayerLevel(aid, gCommuLevelButtonIds[slot], COMMU_FIELD_UPPER_NORMAL_MENU_ANIM_OTHER_SLOT_DIGIT_0);
     } else {
-        ShowPlayerLevel(aid, 0x27, 0xf);
+        ShowPlayerLevel(aid, 0x27, COMMU_FIELD_UPPER_NORMAL_MENU_ANIM_FIRST_SLOT_DIGIT_0);
     }
     PlacePlayerValueMarks(aid, gCommuValueMarkIds[slot]);
     s32 ownAid = mCommuDataManager->GetAid();
@@ -492,7 +494,8 @@ void CCommuFieldUpperNormal::SetupPlayerSlot(s32 slot, s32 aid) {
     CCommuDataManager *manager = mCommuDataManager;
     mMenuManager->ClearLabel(1, gCommuNameLabelIds[slot], 0);
     char *playerName = slot == 0 ? manager->GetOwnName() : manager->GetPlayerName(shownAid);
-    mMenuManager->PrintLabelText(1, gCommuNameLabelIds[slot], playerName, textLeft, textTop, 0xb, 0, FALSE);
+    mMenuManager->PrintLabelText(1, gCommuNameLabelIds[slot], playerName, textLeft, textTop, TEXT_COLOR_BROWN, 0,
+                                 FALSE);
 }
 
 static inline s32 IsQuestNotPlaying() {

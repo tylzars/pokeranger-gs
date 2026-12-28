@@ -4,6 +4,7 @@
 #include "gx_inlines.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
+#include "text_colors.h"
 
 CSkyUpperFreeMap::CSkyUpperFreeMap() {
     mMapFileId = gCurrentSkyContext->mMapFileId;
@@ -153,7 +154,8 @@ void SkyAreaMessage::RequestShow(s32 messageIndex, s32 fieldIndex) {
     }
     if (mMessageIndex < 0) {
         mMessage.PrintMessage(
-            (const u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_PLACE_NAMES, mMessageIndex = messageIndex), 1);
+            (const u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_PLACE_NAMES, mMessageIndex = messageIndex),
+            TEXT_COLOR_WHITE);
         mMessage.Enable();
     }
     mFlags |= SKY_AREA_MESSAGE_REQUESTED;

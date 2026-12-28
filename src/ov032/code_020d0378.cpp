@@ -14,6 +14,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
 
 void CDownloadMissionRestartScene::LoadResource() {
     u32 chapter;
@@ -106,7 +107,8 @@ s32 CDownloadMissionRestartScene::Update() {
             return SCENE_ID_FIELD;
         case DOWNLOAD_RESTART_STATE_ERASE:
             GetBackupScript()->StartErase(mMissionIndex + 2);
-            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3d, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_MISSION_DELETED, 0, 1, 0, TRUE, 1,
+                                        FALSE);
             gScreenFaders.StartFadeIn(0, 5, FADE_COLOR_LAST);
             gScreenFaders.StartFadeIn(1, 5, FADE_COLOR_LAST);
             mState = DOWNLOAD_RESTART_STATE_WAIT_ERASE;
@@ -127,7 +129,7 @@ s32 CDownloadMissionRestartScene::Update() {
             mState = DOWNLOAD_RESTART_STATE_FADE_OUT;
             break;
         case DOWNLOAD_RESTART_STATE_ERROR_MESSAGE:
-            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_DATA_READ_FAILED, 0, 1, 0, TRUE, 1, FALSE);
             gScreenFaders.StartFadeIn(0, 5, FADE_COLOR_LAST);
             gScreenFaders.StartFadeIn(1, 5, FADE_COLOR_LAST);
             mState = DOWNLOAD_RESTART_STATE_HALT;

@@ -16,11 +16,13 @@
 #include "code_020790cc.h"
 #include "sprite_animation_control.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 void SetupJb5Info(void) {
     LoadJb5InfoFileAndSetBgCnt();
     LoadHlScr(0x11);
-    ShowSubScreenMessage(0x3a, -1, 0);
+    ShowSubScreenMessage(WIFI_MSG_SYSTEM_INFO, -1, 0);
     PrintJb5Info();
     SetUpdateFunction(StartJb5InfoFadeIn);
 }
@@ -115,7 +117,7 @@ void UpdateJb5InfoNop(void) {}
 
 void UpdateJb5InfoResult(void) {
     if (GetButtonResult() == 0) {
-        StartSoundSeq(7);
+        StartSoundSeq(SOUND_SEQ_CANCEL);
         SetUpdateFunction(StartJb5InfoClose);
     }
 }

@@ -13,6 +13,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
 
 void CRetryScene::LoadResource() {
     CRetryScene *scene = this;
@@ -95,7 +96,8 @@ s32 CRetryScene::Update() {
         case RETRY_STATE_ASK:
             gScreenFaders.StartFadeIn(0, 0, FADE_COLOR_LAST);
             gScreenFaders.StartFadeIn(1, 0, FADE_COLOR_LAST);
-            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3f, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_ASK_RESUME_FROM_SAVE, 0, 1, 0, TRUE,
+                                        1, FALSE);
             mState = RETRY_STATE_WAIT_CHOICE;
             break;
         case RETRY_STATE_WAIT_CHOICE:
@@ -129,9 +131,11 @@ s32 CRetryScene::Update() {
                 gScreenFaders.StartFadeIn(1, 0, FADE_COLOR_LAST);
                 mEraseCount++;
                 if (mEraseCount <= 1) {
-                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xf, 0, 1, 0, TRUE, 1, FALSE);
+                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_SAVE_CORRUPT_USE_PREVIOUS, 0, 1, 0,
+                                                TRUE, 1, FALSE);
                 } else {
-                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0x10, 0, 1, 0, TRUE, 1, FALSE);
+                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_SAVE_CORRUPT_START_NEW, 0, 1, 0,
+                                                TRUE, 1, FALSE);
                 }
                 mState = RETRY_STATE_WAIT_MESSAGE;
             }
@@ -152,7 +156,7 @@ s32 CRetryScene::Update() {
         case RETRY_STATE_ERROR_MESSAGE:
             gScreenFaders.StartFadeIn(0, 0, FADE_COLOR_LAST);
             gScreenFaders.StartFadeIn(1, 0, FADE_COLOR_LAST);
-            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_DATA_READ_FAILED, 0, 1, 0, TRUE, 1, FALSE);
             mState = RETRY_STATE_HALT;
             break;
     }

@@ -6,6 +6,7 @@
 #include "ov004/sound_data.h"
 #include "ov004/task_input.h"
 #include "code_020724c8.h"
+#include "ov004/sound_seqs.h"
 
 ScrollBar *gScrollBar;
 
@@ -60,7 +61,7 @@ void AdvanceScrollBar(TaskEntry *task, void *arg) {
                 switch (GetPressedScrollBarPart()) {
                     case SCROLL_BAR_PART_THUMB:
                         if (gScrollBar->mSizeIndex != 0) {
-                            StartSoundSeq(0x16);
+                            StartSoundSeq(SOUND_SEQ_SCROLL_DRAG);
                             SetSoundSeqVolume(0);
                             gScrollBar->mEvent = SCROLL_BAR_EVENT_THUMB_PRESSED;
                             GetTouchPoint(gScrollBar->mDragStartTouch);

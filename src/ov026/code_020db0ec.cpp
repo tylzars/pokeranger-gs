@@ -8,6 +8,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene()
     : CMultiPlayScrollMenuScene(1), mSelectedIndex(0), mNeedsDetailsRedraw(FALSE) {}
@@ -108,9 +111,11 @@ void CMultiPlayQuestSelectScene::InitTextBoxes() {
 
 void CMultiPlayQuestSelectScene::PrintFixedLabels() {
     mMenuManager.PrintLabelText(1, QUEST_SELECT_UPPER_MENU_TIME_LIMIT_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 3), 0, 0, 3, 0, FALSE);
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, MSG_MULTI_QUEST_MENU_TIME_LIMIT),
+                                0, 0, TEXT_COLOR_ORANGE, 0, FALSE);
     mMenuManager.PrintLabelText(1, QUEST_SELECT_UPPER_MENU_HIGHEST_RANK_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 4), 0, 0, 3, 0, FALSE);
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, MSG_MULTI_QUEST_MENU_HIGHEST_RANK),
+                                0, 0, TEXT_COLOR_ORANGE, 0, FALSE);
 }
 
 void CMultiPlayQuestSelectScene::UpdateMenu() {
@@ -173,7 +178,8 @@ void CMultiPlayQuestSelectScene::ShowQuestDetails(s32 questId) {
     }
     mMenuManager.ClearLabel(1, QUEST_SELECT_UPPER_MENU_TITLE_LABEL, 0);
     mMenuManager.PrintLabelText(1, QUEST_SELECT_UPPER_MENU_TITLE_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, questId), 0, 0, 1, 0, FALSE);
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, questId), 0, 0, TEXT_COLOR_WHITE,
+                                0, FALSE);
     textOffset = 0;
     menuManager = &mMenuManager;
     if (isCleared != FALSE) {
@@ -182,7 +188,7 @@ void CMultiPlayQuestSelectScene::ShowQuestDetails(s32 questId) {
     menuManager->ClearLabel(1, QUEST_SELECT_UPPER_MENU_DETAIL_LABEL, 0);
     mMenuManager.PrintLabelText(1, QUEST_SELECT_UPPER_MENU_DETAIL_LABEL,
                                 (mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TEXTS, textOffset + questId)), 0, 0,
-                                0xb, 0, FALSE);
+                                TEXT_COLOR_BROWN, 0, FALSE);
     quest = gCommuQuestTable.GetQuest(questId);
     timeLimit = quest->mTimeLimit;
     mMinuteCounter.SetValue(timeLimit / 0x64, FALSE);
@@ -241,13 +247,15 @@ BOOL CMultiPlayQuestSelectScene::OnButtonPressed(s32 buttonId) {
     if (buttonId != 0) {
         if (buttonId == 1) {
             StartSeqArc(SE_COM_YES_01);
-            mMenuManager.SetButtonAnimation(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON, 0);
+            mMenuManager.SetButtonAnimation(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON,
+                                            QUEST_SELECT_LOWER_MENU_ANIM_DECIDE_BUTTON_PRESSED);
             SetQuestMessageText();
             RequestScene(-4);
         }
     } else {
         StartSeqArc(SE_COM_NO_01);
-        mMenuManager.SetButtonAnimation(0, QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON, 1);
+        mMenuManager.SetButtonAnimation(0, QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON,
+                                        QUEST_SELECT_LOWER_MENU_ANIM_CLOSE_BUTTON_PRESSED);
         RequestScene(-3);
     }
     return TRUE;

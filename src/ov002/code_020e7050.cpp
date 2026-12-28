@@ -9,6 +9,7 @@
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
 
 void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
     SaveData *saveData;
@@ -354,7 +355,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
-            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 42, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_ALREADY_HERE, 0, 1, 0, TRUE, 1,
+                                        FALSE);
             mState = PARTNER_ADD_STATE_IN_PARTY_SECOND_LEAVE;
             return;
         case PARTNER_ADD_STATE_IN_PARTY_SECOND_LEAVE: {
@@ -426,9 +428,11 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
             if (mAddResult == PARTNER_ADD_BLOCKED) {
-                messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 55, 0, 1, 0, TRUE, 1, FALSE);
+                messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_ALREADY_CALLED_FRIEND, 0, 1, 0,
+                                            TRUE, 1, FALSE);
             } else {
-                messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 41, 0, 1, 0, TRUE, 1, FALSE);
+                messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_NO_MORE_FRIENDS, 0, 1, 0, TRUE,
+                                            1, FALSE);
             }
             mState = PARTNER_ADD_STATE_REFUSE_SECOND_FLASH;
             return;
@@ -511,7 +515,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
-            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 40, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_PARTNER_APPEARED, 0, 1, 0, TRUE, 1,
+                                        FALSE);
             mState = PARTNER_ADD_STATE_JOIN_SECOND_LEAVE;
             return;
         case PARTNER_ADD_STATE_JOIN_SECOND_LEAVE: {

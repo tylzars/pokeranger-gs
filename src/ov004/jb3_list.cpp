@@ -36,6 +36,8 @@
 #include "code_02079d64.h"
 #include "code_0226d5b8.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 const s8 gJb3ListDigitColumns[8] = {-1, 0x23, 0x27, -1, 0x23, 0x2f, -1, 0};
 
@@ -56,9 +58,10 @@ void CreateJb3List(void) {
     ResetJb3ListScrollAndSelection();
     LoadJb3ListFilesAndSetBgCnt();
     if (gJb3ListState.mMode == 0) {
-        ShowSubScreenMessage(0x30, gJb3ListDigitColumns[GetLanguageIndex()], record->mEntryIndex + 1);
+        ShowSubScreenMessage(WIFI_MSG_MANUAL_SETTINGS_LISTED, gJb3ListDigitColumns[GetLanguageIndex()],
+                             record->mEntryIndex + 1);
     } else {
-        ShowSubScreenMessage(0x45, -1, 0);
+        ShowSubScreenMessage(WIFI_MSG_TAP_EDIT_OR_TEST, -1, 0);
     }
     CreateObjectsForMenuPair(1);
     LoadHlListScr();
@@ -159,7 +162,7 @@ void UpdateJb3ListInput(void) {
         return;
     }
     if (AreKeysPressed(PAD_KEY_B)) {
-        StartSoundSeq(7);
+        StartSoundSeq(SOUND_SEQ_CANCEL);
         gJb3ListState.mList->mChosenId = JB3_ID_BACK;
         SetUpdateFunction(StartJb3ListClose);
         return;
@@ -169,11 +172,11 @@ void UpdateJb3ListInput(void) {
             if (gJb3ListState.mList->mKeyLimitSoundPlayed != 0) {
                 return;
             }
-            StartSoundSeq(9);
+            StartSoundSeq(SOUND_SEQ_ERROR);
             gJb3ListState.mList->mKeyLimitSoundPlayed = 1;
             return;
         }
-        StartSoundSeq(0x13);
+        StartSoundSeq(SOUND_SEQ_SCROLL);
         gJb3ListState.mList->mScrollTask = AddTask(TASK_LIST_MAIN, AdvanceJb3ListScrollYIncrease, NULL, 0x78);
         return;
     }
@@ -186,11 +189,11 @@ void UpdateJb3ListInput(void) {
             if (gJb3ListState.mList->mKeyLimitSoundPlayed != 0) {
                 return;
             }
-            StartSoundSeq(9);
+            StartSoundSeq(SOUND_SEQ_ERROR);
             gJb3ListState.mList->mKeyLimitSoundPlayed = 1;
             return;
         }
-        StartSoundSeq(0x13);
+        StartSoundSeq(SOUND_SEQ_SCROLL);
         gJb3ListState.mList->mScrollTask = AddTask(TASK_LIST_MAIN, AdvanceJb3ListScrollYDecrease, NULL, 0x78);
         return;
     }
@@ -235,7 +238,7 @@ BOOL UpdateJb3ListHit(void) {
     }
     idEnabled = IsJb3ListIdEnabled(hitId);
     if (idEnabled == 0) {
-        StartSoundSeq(9);
+        StartSoundSeq(SOUND_SEQ_ERROR);
         return TRUE;
     }
     SetJb3ListSelectedId(hitId);
@@ -257,18 +260,18 @@ const u8 gJb3ListEntryIndexById[11] = {JB3_ENTRY_SSID,      JB3_ENTRY_WEP_KEY,  
 
 void StartJb3ListIdAction(u32 listId) {
     if (!IsJb3ListIdEnabled(listId)) {
-        StartSoundSeq(9);
+        StartSoundSeq(SOUND_SEQ_ERROR);
         return;
     }
     switch (listId) {
         case JB3_ID_IP_NONE:
         case JB3_ID_IP_NOT_NONE:
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
             SetJb3ListIpNone(((listId - JB3_ID_IP_NONE) ^ 1) != 0);
             return;
         case JB3_ID_DNS_NONE:
         case JB3_ID_DNS_NOT_NONE:
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
             SetJb3ListDnsNone(((listId - JB3_ID_DNS_NONE) ^ 1) != 0);
             return;
     }
@@ -276,21 +279,21 @@ void StartJb3ListIdAction(u32 listId) {
     if (listId == JB3_ID_CONNECT || listId == JB3_ID_SAVE) {
         RequestJb3ListPaletteRowCopy();
         if (!IsJb3ListRecordValid()) {
-            StartSoundSeq(9);
-            CreateMessageBox(6, 1, 1, -1, 0);
+            StartSoundSeq(SOUND_SEQ_ERROR);
+            CreateMessageBox(WIFI_MSG_INVALID_SETTINGS, 1, 1, -1, 0);
             SetUpdateFunction(UpdateJb3ListMessageResult);
             return;
         }
         if (listId == JB3_ID_CONNECT) {
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
         } else {
-            StartSoundSeq(0xe);
+            StartSoundSeq(SOUND_SEQ_CONFIRM);
         }
     } else if (listId == JB3_ID_BACK) {
         RequestJb3ListPaletteRowCopy();
-        StartSoundSeq(7);
+        StartSoundSeq(SOUND_SEQ_CANCEL);
     } else {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         SetupJb3ListCell(0, 1, GetJb3ListRowOfEntryIndex(gJb3ListEntryIndexById[listId]));
         RefreshJb3ListRowPositions();
     }
@@ -368,7 +371,7 @@ void UpdateJb3ListScrollInput(void) {
             gJb3ListState.mList->mScrollBarDragging = 0;
             settledScaledOffset = GetScrollBarOffset() * 0x91;
             gJb3ListState.mScrollY = settledScaledOffset / SCROLL_BAR_OFFSET_MAX_LARGE;
-            StartSoundSeq(0x13);
+            StartSoundSeq(SOUND_SEQ_SCROLL);
             RefreshJb3List();
             scrollRemainder = FX_ModS32(gJb3ListState.mScrollY, 0x1d);
             if (scrollRemainder == 0) {
@@ -386,11 +389,11 @@ void UpdateJb3ListScrollInput(void) {
                 if (gJb3ListState.mList->mScrollBarLimitSoundPlayed != 0) {
                     break;
                 }
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 gJb3ListState.mList->mScrollBarLimitSoundPlayed = 1;
                 break;
             }
-            StartSoundSeq(0x13);
+            StartSoundSeq(SOUND_SEQ_SCROLL);
             gJb3ListState.mList->mScrollTask = AddTask(TASK_LIST_MAIN, AdvanceJb3ListScrollYDecrease, NULL, 0x78);
             break;
         case SCROLL_BAR_EVENT_ARROW_DOWN_PRESSED:
@@ -398,11 +401,11 @@ void UpdateJb3ListScrollInput(void) {
                 if (gJb3ListState.mList->mScrollBarLimitSoundPlayed != 0) {
                     break;
                 }
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 gJb3ListState.mList->mScrollBarLimitSoundPlayed = 1;
                 break;
             }
-            StartSoundSeq(0x13);
+            StartSoundSeq(SOUND_SEQ_SCROLL);
             gJb3ListState.mList->mScrollTask = AddTask(TASK_LIST_MAIN, AdvanceJb3ListScrollYIncrease, NULL, 0x78);
             break;
         case SCROLL_BAR_EVENT_ARROW_UP_RELEASED:
@@ -1134,7 +1137,7 @@ void MoveJb3ListSelection(s32 direction) {
                 if (gJb3ListState.mList->mKeyLimitSoundPlayed != 0) {
                     return;
                 }
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 gJb3ListState.mList->mKeyLimitSoundPlayed = 1;
                 return;
             }
@@ -1162,7 +1165,7 @@ void MoveJb3ListSelection(s32 direction) {
                     if (gJb3ListState.mList->mKeyLimitSoundPlayed != 0) {
                         return;
                     }
-                    StartSoundSeq(9);
+                    StartSoundSeq(SOUND_SEQ_ERROR);
                     gJb3ListState.mList->mKeyLimitSoundPlayed = 1;
                     return;
                 }
@@ -1178,7 +1181,7 @@ void MoveJb3ListSelection(s32 direction) {
                 if (gJb3ListState.mSelectedRow != 0) {
                     gJb3ListState.mSelectedRow--;
                 } else {
-                    StartSoundSeq(0x13);
+                    StartSoundSeq(SOUND_SEQ_SCROLL);
                     gJb3ListState.mList->mScrollTask =
                         AddTask(TASK_LIST_MAIN, AdvanceJb3ListScrollYDecrease, NULL, 0x78);
                     return;
@@ -1187,7 +1190,7 @@ void MoveJb3ListSelection(s32 direction) {
                 if (gJb3ListState.mSelectedRow < 3) {
                     gJb3ListState.mSelectedRow++;
                 } else {
-                    StartSoundSeq(0x13);
+                    StartSoundSeq(SOUND_SEQ_SCROLL);
                     gJb3ListState.mList->mScrollTask =
                         AddTask(TASK_LIST_MAIN, AdvanceJb3ListScrollYIncrease, NULL, 0x78);
                     return;
@@ -1205,7 +1208,7 @@ void MoveJb3ListSelection(s32 direction) {
                 } else {
                     break;
                 }
-                StartSoundSeq(8);
+                StartSoundSeq(SOUND_SEQ_CURSOR);
                 PlaceJb3ListSelectionPair();
             }
             break;
@@ -1213,7 +1216,7 @@ void MoveJb3ListSelection(s32 direction) {
     if (moveResult == 2) {
         return;
     }
-    StartSoundSeq(8);
+    StartSoundSeq(SOUND_SEQ_CURSOR);
     if (moveResult != 0) {
         return;
     }
@@ -1287,7 +1290,7 @@ void UpdateJb3ListMessageResult(void) {
     if (GetMessageBoxResult() != 0) {
         return;
     }
-    StartSoundSeq(6);
+    StartSoundSeq(SOUND_SEQ_DECIDE);
     CloseMessageBox();
     RequestBgPaletteCopy(gJb3ListState.mList->mYbBgStep2Ncl);
     SetUpdateFunction(UpdateJb3ListMessageClose);

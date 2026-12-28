@@ -6,9 +6,14 @@
 #include "sound_ids.h"
 #include "menu_parts.h"
 #include "message_files.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "ov027/ranger_net_windows.h"
+#include "text_colors.h"
 
-const s32 gRangerNetTitleMessages[6] = {MESSAGE_FILE_RANGER_NET_MENU, 0xa, MESSAGE_FILE_RANGER_NET_MENU, 0xb,
-                                        MESSAGE_FILE_RANGER_NET_MENU, 0x10};
+const s32 gRangerNetTitleMessages[6] = {MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_DO_NOT_TURN_OFF,
+                                        MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_TOUCH_TO_FINISH,
+                                        MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_TOUCH_TO_PROCEED};
 
 const s32 gRangerNetWindowCopyStarts[6] = {
     RANGER_NET_LOWER_MENU_COPY_MESSAGE_WINDOW_0_FIRST, RANGER_NET_LOWER_MENU_COPY_MESSAGE_WINDOW_1_FIRST, 0x20, 0x20,
@@ -53,7 +58,8 @@ BOOL RangerNetPrompt::OnButtonPressed(s32 buttonId) {
         case RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON:
             mScene->StartSeqArcWrapper(SE_COM_YES_01);
             mScene->RequestAction(isHandled, FALSE);
-            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, 7);
+            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON,
+                                             RANGER_NET_LOWER_MENU_ANIM_YES_PRESSED);
             mState = RANGER_NET_PROMPT_FIRST_PRESSED;
             mPressFrames = 0;
             mScene->ShowPromptCursor(TRUE);
@@ -61,7 +67,8 @@ BOOL RangerNetPrompt::OnButtonPressed(s32 buttonId) {
         case RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON:
             mScene->StartSeqArcWrapper(SE_COM_NO_01);
             mScene->RequestAction(isHandled, FALSE);
-            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, 9);
+            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON,
+                                             RANGER_NET_LOWER_MENU_ANIM_NO_PRESSED);
             mState = RANGER_NET_PROMPT_SECOND_PRESSED;
             mPressFrames = 0;
             mScene->ShowPromptCursor(FALSE);
@@ -141,7 +148,7 @@ void RangerNetTitle::Show(s32 titleIndex) {
     mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetTitleMessages[titleIndex << 1],
                                                             gRangerNetTitleMessages[(titleIndex << 1) + 1])),
-                                 0x5c, 1, 3, 1, FALSE);
+                                 0x5c, 1, TEXT_COLOR_ORANGE, 1, FALSE);
     mMenuManager->QueueScreenCopy(0, RANGER_NET_LOWER_MENU_COPY_TITLE_BAR);
 }
 
@@ -207,10 +214,10 @@ void RangerNetMessageWindow::Update() {
 void RangerNetMessageWindow::RequestMessage(s32 messageIndex) {
     mMessageIndex = messageIndex;
     switch (messageIndex) {
-        case 0:
-        case 6:
-        case 8:
-        case 9:
+        case RANGER_NET_WINDOW_COMM_CANCELED:
+        case RANGER_NET_WINDOW_DISCONNECTING_TIMED_OUT:
+        case RANGER_NET_WINDOW_DISCONNECTED_TIMED_OUT:
+        case RANGER_NET_WINDOW_MISSION_SAVED_FIRST:
         case 0xa:
         case 0xb:
         case 0xc:
@@ -222,8 +229,8 @@ void RangerNetMessageWindow::RequestMessage(s32 messageIndex) {
         case 0x12:
         case 0x13:
         case 0x14:
-        case 0x15:
-        case 0x16:
+        case RANGER_NET_WINDOW_NO_INPUT_DISCONNECTING:
+        case RANGER_NET_WINDOW_NO_MISSIONS:
         case 0x17:
         case 0x18:
         case 0x19:
@@ -233,13 +240,13 @@ void RangerNetMessageWindow::RequestMessage(s32 messageIndex) {
         case 0x1d:
         case 0x1e:
         case 0x1f:
-        case 0x20:
+        case RANGER_NET_WINDOW_ERROR_COMMUNICATION:
         case 0x21:
-        case 0x22:
-        case 0x23:
-        case 0x24:
-        case 0x25:
-        case 0x29:
+        case RANGER_NET_WINDOW_ERROR_UNUSABLE:
+        case RANGER_NET_WINDOW_WRITE_FAILED:
+        case RANGER_NET_WINDOW_WIFI_INFO_ERASED:
+        case RANGER_NET_WINDOW_DOWNLOAD_FAILED:
+        case RANGER_NET_WINDOW_BEACON_SAVED_FIRST:
         case 0x2a:
         case 0x2b:
         case 0x2c:
@@ -251,49 +258,49 @@ void RangerNetMessageWindow::RequestMessage(s32 messageIndex) {
         case 0x32:
         case 0x33:
         case 0x34:
-        case 0x35:
-        case 0x36:
-        case 0x37:
-        case 0x39:
-        case 0x3d:
-        case 0x3e:
-        case 0x3f:
-        case 0x41:
+        case RANGER_NET_WINDOW_BEACON_NO_MISSIONS:
+        case RANGER_NET_WINDOW_BEACON_DOWNLOAD_FAILED:
+        case RANGER_NET_WINDOW_BEACON_WRITE_FAILED:
+        case RANGER_NET_WINDOW_ASK_START_MISSION:
+        case RANGER_NET_WINDOW_DATA_READ_FAILED:
+        case RANGER_NET_WINDOW_MISSION_CORRUPTED:
+        case RANGER_NET_WINDOW_MISSION_DELETED:
+        case RANGER_NET_WINDOW_SEEK_TRAINER_FIRST:
         case 0x42:
         case 0x43:
         case 0x44:
-        case 0x4f:
+        case RANGER_NET_WINDOW_SEND_WRITE_FAILED:
             SetLayout(0);
             break;
-        case 1:
-        case 2:
-        case 5:
-        case 7:
-        case 0x26:
-        case 0x38:
-        case 0x45:
-        case 0x46:
+        case RANGER_NET_WINDOW_CONNECTING:
+        case RANGER_NET_WINDOW_ASK_DISCONNECT:
+        case RANGER_NET_WINDOW_DISCONNECTING:
+        case RANGER_NET_WINDOW_DISCONNECTED:
+        case RANGER_NET_WINDOW_SCANNING_MISSIONS:
+        case RANGER_NET_WINDOW_WEAK_SIGNAL:
+        case RANGER_NET_WINDOW_SCANNING_FOR_EGG:
+        case RANGER_NET_WINDOW_SCANNING_FOR_FIRST:
         case 0x47:
         case 0x48:
-        case 0x49:
-        case 0x4a:
-        case 0x4b:
-        case 0x4c:
+        case RANGER_NET_WINDOW_NO_TRAINER_CANCELED:
+        case RANGER_NET_WINDOW_TRAINER_FOUND:
+        case RANGER_NET_WINDOW_NO_TRAINER_RESPONSE:
+        case RANGER_NET_WINDOW_TRAINER_LINK_FAILED:
             SetLayout(1);
             break;
-        case 3:
-        case 4:
-        case 0x27:
-        case 0x28:
-        case 0x40:
-        case 0x4d:
-        case 0x4e:
-        case 0x50:
+        case RANGER_NET_WINDOW_DOWNLOADING:
+        case RANGER_NET_WINDOW_SAVING:
+        case RANGER_NET_WINDOW_BEACON_DOWNLOADING:
+        case RANGER_NET_WINDOW_BEACON_SAVING:
+        case RANGER_NET_WINDOW_ALREADY_SENT:
+        case RANGER_NET_WINDOW_TRANSFERRING:
+        case RANGER_NET_WINDOW_TRANSFER_FAILED:
+        case RANGER_NET_WINDOW_TRANSFER_DONE:
             SetLayout(2);
             break;
-        case 0x3a:
-        case 0x3b:
-        case 0x3c:
+        case RANGER_NET_WINDOW_NEEDS_SUNKEN_UFO:
+        case RANGER_NET_WINDOW_NEEDS_GAME_CLEAR:
+        case RANGER_NET_WINDOW_PLAY_FROM_MULTIPLAYER:
             SetLayout(3);
             break;
     }
@@ -370,7 +377,7 @@ void RangerNetMessageWindow::PrintMessage(s32 messageIndex) {
                                  (mMessageFiles->GetMessage(gRangerNetWindowMessages[messageIndex << 1],
                                                             gRangerNetWindowMessages[(messageIndex << 1) + 1])),
                                  gRangerNetWindowTextPositions[positionIndex],
-                                 gRangerNetWindowTextPositions[positionIndex + 1], 0xd, 0, FALSE);
+                                 gRangerNetWindowTextPositions[positionIndex + 1], TEXT_COLOR_BLACK, 0, FALSE);
 }
 
 void RangerNetMessageWindow::PrintErrorMessage(s32 messageIndex, s32 errorCode) {
@@ -384,11 +391,11 @@ void RangerNetMessageWindow::PrintErrorMessage(s32 messageIndex, s32 errorCode) 
     positionIndex = mLayout << 1;
     message = mMessageFiles->GetMessage((gRangerNetWindowMessages[messageIndex << 1]),
                                         gRangerNetWindowMessages[(messageIndex << 1) + 1]);
-    firstPrefix = mMessageFiles->GetMessage(MESSAGE_FILE_WIFI_ERRORS, 0xc);
-    secondPrefix = mMessageFiles->GetMessage(MESSAGE_FILE_WIFI_ERRORS, 0xd);
+    firstPrefix = mMessageFiles->GetMessage(MESSAGE_FILE_WIFI_ERRORS, MSG_WIFI_ERRORS_LINE_BREAK);
+    secondPrefix = mMessageFiles->GetMessage(MESSAGE_FILE_WIFI_ERRORS, MSG_WIFI_ERRORS_OPEN_PAREN);
     OS_SPrintf(text, "%s%s%s%05d%s", message, firstPrefix, secondPrefix, errorCode,
-               mMessageFiles->GetMessage(MESSAGE_FILE_WIFI_ERRORS, 0xe));
+               mMessageFiles->GetMessage(MESSAGE_FILE_WIFI_ERRORS, MSG_WIFI_ERRORS_CLOSE_PAREN));
     mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text,
                                  gRangerNetWindowTextPositions[positionIndex],
-                                 gRangerNetWindowTextPositions[positionIndex + 1], 0xd, 0, FALSE);
+                                 gRangerNetWindowTextPositions[positionIndex + 1], TEXT_COLOR_BLACK, 0, FALSE);
 }

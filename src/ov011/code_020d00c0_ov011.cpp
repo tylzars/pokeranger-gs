@@ -17,6 +17,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CSubMap001Scene::CSubMap001Scene() {
     gSoundManager.ResetToMenuGroup();
@@ -110,7 +113,12 @@ void CSubMap001Scene::LoadResource() {
     for (s32 i = 0; i < 35; i++) {
         mAreaFlags[i] = gSaveData.GetBlock()->mAreaFlags[i];
     }
-    s32 animIds[15] = {6, 6, 6, 2, 6, 4, 6, 4, 6, 2, 6, 6, 4, 6, 6};
+    s32 animIds[15] = {
+        SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_POINT,
+        SUB_MAP_001_MENU_ANIM_AREA_HOUSE, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_CAVE,
+        SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_CAVE,  SUB_MAP_001_MENU_ANIM_AREA_POINT,
+        SUB_MAP_001_MENU_ANIM_AREA_HOUSE, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_POINT,
+        SUB_MAP_001_MENU_ANIM_AREA_CAVE,  SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_POINT};
     for (s32 j = 0; j < 15; j++) {
         mAreaAnimIds[j] = animIds[j];
     }
@@ -169,19 +177,23 @@ void CSubMap001Scene::LoadResource() {
         mMenuManager.SetComponentPosition(0, SUB_MAP_001_MENU_PLAYER_POSITION_MARK, x, y);
         mMenuManager.SetButtonVisible(0, SUB_MAP_001_MENU_PLAYER_POSITION_MARK, TRUE);
         if (gSaveData.GetPlayerSex() == 1) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_PLAYER_POSITION_MARK, 1);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_PLAYER_POSITION_MARK,
+                                            SUB_MAP_001_MENU_ANIM_PLAYER_MARK_FEMALE);
         }
         mMenuManager.PrintLabelText(0, SUB_MAP_001_MENU_REGION_NAME_LABEL,
-                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, 7, 1, FALSE);
+                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, TEXT_COLOR_TAN,
+                                    1, FALSE);
         if (mShowsPokemonDetail == 0) {
-            mMenuManager.PrintLabelText(0, SUB_MAP_001_MENU_AREA_NAME_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 13), 52, 6, 1, 1,
-                                        FALSE);
+            mMenuManager.PrintLabelText(
+                0, SUB_MAP_001_MENU_AREA_NAME_LABEL,
+                messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + MSG_PLACE_NAMES_AREA_FIRST), 52, 6,
+                TEXT_COLOR_WHITE, 1, FALSE);
         }
     } else {
         mMenuManager.SetButtonVisible(0, SUB_MAP_001_MENU_PLAYER_POSITION_MARK, FALSE);
         mMenuManager.PrintLabelText(0, SUB_MAP_001_MENU_REGION_NAME_LABEL,
-                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, 2), 52, 6, 7, 1, FALSE);
+                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, MSG_PLACE_NAMES_RENBOW_ISLAND), 52,
+                                    6, TEXT_COLOR_TAN, 1, FALSE);
     }
     if (mHidesFirstAreas == 1) {
         mMenuManager.QueueScreenCopy(0, SUB_MAP_001_MENU_COPY_FIRST_AREAS_HIDDEN);
@@ -222,72 +234,72 @@ void CSubMap001Scene::LoadResource() {
         }
         u64 mapBits = gBrowserTable.GetEntry(entryIndex)->mMapBits;
         if ((mapBits & 0x1) && mAreaFlags[0] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_1_BUTTON, 7);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_1_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_POINT_LIT);
             mAreaAnimIds[0]++;
         }
         if ((mapBits & 0x2) && mAreaFlags[1] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_2_BUTTON, 7);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_2_IMAGE, 1);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_2_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_POINT_LIT);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_2_IMAGE, SUB_MAP_001_MENU_ANIM_AREA_2_IMAGE_LIT);
             mAreaAnimIds[1]++;
         }
         if ((mapBits & 0x4) && mAreaFlags[2] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_3_BUTTON, 7);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_3_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_POINT_LIT);
             mAreaAnimIds[2]++;
         }
         if ((mapBits & 0x8) && mAreaFlags[3] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_4_BUTTON, 3);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_4_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_HOUSE_LIT);
             mAreaAnimIds[3]++;
         }
         if ((mapBits & 0x10) && mAreaFlags[4] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_5_BUTTON, 7);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_5_IMAGE, 3);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_5_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_POINT_LIT);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_5_IMAGE, SUB_MAP_001_MENU_ANIM_AREA_5_IMAGE_LIT);
             mAreaAnimIds[4]++;
         }
         if ((mapBits & 0x20) && mAreaFlags[5] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_6_BUTTON, 5);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_6_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_CAVE_LIT);
             mAreaAnimIds[5]++;
         }
         if ((mapBits & 0x40) && mAreaFlags[6] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_7_BUTTON, 7);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_7_IMAGE, 5);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_7_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_POINT_LIT);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_7_IMAGE, SUB_MAP_001_MENU_ANIM_AREA_7_IMAGE_LIT);
             mAreaAnimIds[6]++;
         }
         if ((mapBits & 0x80) && mAreaFlags[7] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_8_BUTTON, 5);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_8_IMAGE, 7);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_8_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_CAVE_LIT);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_8_IMAGE, SUB_MAP_001_MENU_ANIM_AREA_8_IMAGE_LIT);
             mAreaAnimIds[7]++;
         }
         if ((mapBits & 0x100) && mAreaFlags[8] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_9_BUTTON, 7);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_9_IMAGE, 9);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_9_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_POINT_LIT);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_9_IMAGE, SUB_MAP_001_MENU_ANIM_AREA_9_IMAGE_LIT);
             mAreaAnimIds[8]++;
         }
         if ((mapBits & 0x200) && mAreaFlags[9] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_10_BUTTON, 3);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_10_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_HOUSE_LIT);
             mAreaAnimIds[9]++;
         }
         if ((mapBits & 0x400) && mAreaFlags[10] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_11_BUTTON, 7);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_11_IMAGE, 11);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_11_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_POINT_LIT);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_11_IMAGE, SUB_MAP_001_MENU_ANIM_AREA_11_IMAGE_LIT);
             mAreaAnimIds[10]++;
         }
         if ((mapBits & 0x800) && mAreaFlags[11] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_12_BUTTON, 7);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_12_IMAGE, 13);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_12_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_POINT_LIT);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_12_IMAGE, SUB_MAP_001_MENU_ANIM_AREA_12_IMAGE_LIT);
             mAreaAnimIds[11]++;
         }
         if ((mapBits & 0x1000) && mAreaFlags[12] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_13_BUTTON, 5);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_13_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_CAVE_LIT);
             mAreaAnimIds[12]++;
         }
         if ((mapBits & 0x2000) && mAreaFlags[13] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_14_BUTTON, 7);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_14_IMAGE, 17);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_14_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_POINT_LIT);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_14_IMAGE, SUB_MAP_001_MENU_ANIM_AREA_14_IMAGE_LIT);
             mAreaAnimIds[13]++;
         }
         if ((mapBits & 0x4000) && mAreaFlags[14] != 0) {
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_15_BUTTON, 7);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_15_IMAGE, 15);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_15_BUTTON, SUB_MAP_001_MENU_ANIM_AREA_POINT_LIT);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_AREA_15_IMAGE, SUB_MAP_001_MENU_ANIM_AREA_15_IMAGE_LIT);
             mAreaAnimIds[14]++;
         }
     }
@@ -319,7 +331,7 @@ s32 CSubMap001Scene::Update() {
         (this)->UpdateAreaButtons();
         if (mMenuManager.GetPressedButtonId(1) == 0x18) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_CLOSE_BUTTON, 1);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_CLOSE_BUTTON, SUB_MAP_001_MENU_ANIM_BUTTON_PRESSED);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = SUB_MAP_SCENE_STATE_FADE_OUT;
@@ -327,7 +339,7 @@ s32 CSubMap001Scene::Update() {
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_CLOSE_BUTTON, 1);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_001_MENU_CLOSE_BUTTON, SUB_MAP_001_MENU_ANIM_BUTTON_PRESSED);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = SUB_MAP_SCENE_STATE_FADE_OUT;
@@ -360,21 +372,30 @@ struct SubMap001Areas {
 
 /* per area: map id, button, second button, their animations and the marked animation */
 const struct SubMap001Areas gSubMap001Areas = {{
-    {4, 9, -1, 6, -1, 10},
-    {8, 10, 0, 6, 0, 10},
-    {11, 11, -1, 6, -1, 10},
-    {12, 12, -1, 2, -1, 8},
-    {21, 13, 1, 6, 2, 10},
-    {25, 14, -1, 4, -1, 9},
-    {37, 15, 2, 6, 4, 10},
-    {45, 16, 3, 4, 6, 9},
-    {53, 17, 4, 6, 8, 10},
-    {54, 18, -1, 2, -1, 8},
-    {40, 19, 5, 6, 10, 10},
-    {64, 20, 6, 6, 12, 10},
-    {66, 21, -1, 4, -1, 9},
-    {56, 22, 7, 6, 16, 10},
-    {76, 23, 8, 6, 14, 10},
+    {4, 9, -1, SUB_MAP_001_MENU_ANIM_AREA_POINT, -1, SUB_MAP_001_MENU_ANIM_AREA_POINT_SELECTED},
+    {8, 10, 0, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_2_IMAGE,
+     SUB_MAP_001_MENU_ANIM_AREA_POINT_SELECTED},
+    {11, 11, -1, SUB_MAP_001_MENU_ANIM_AREA_POINT, -1, SUB_MAP_001_MENU_ANIM_AREA_POINT_SELECTED},
+    {12, 12, -1, SUB_MAP_001_MENU_ANIM_AREA_HOUSE, -1, SUB_MAP_001_MENU_ANIM_AREA_HOUSE_SELECTED},
+    {21, 13, 1, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_5_IMAGE,
+     SUB_MAP_001_MENU_ANIM_AREA_POINT_SELECTED},
+    {25, 14, -1, SUB_MAP_001_MENU_ANIM_AREA_CAVE, -1, SUB_MAP_001_MENU_ANIM_AREA_CAVE_SELECTED},
+    {37, 15, 2, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_7_IMAGE,
+     SUB_MAP_001_MENU_ANIM_AREA_POINT_SELECTED},
+    {45, 16, 3, SUB_MAP_001_MENU_ANIM_AREA_CAVE, SUB_MAP_001_MENU_ANIM_AREA_8_IMAGE,
+     SUB_MAP_001_MENU_ANIM_AREA_CAVE_SELECTED},
+    {53, 17, 4, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_9_IMAGE,
+     SUB_MAP_001_MENU_ANIM_AREA_POINT_SELECTED},
+    {54, 18, -1, SUB_MAP_001_MENU_ANIM_AREA_HOUSE, -1, SUB_MAP_001_MENU_ANIM_AREA_HOUSE_SELECTED},
+    {40, 19, 5, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_11_IMAGE,
+     SUB_MAP_001_MENU_ANIM_AREA_POINT_SELECTED},
+    {64, 20, 6, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_12_IMAGE,
+     SUB_MAP_001_MENU_ANIM_AREA_POINT_SELECTED},
+    {66, 21, -1, SUB_MAP_001_MENU_ANIM_AREA_CAVE, -1, SUB_MAP_001_MENU_ANIM_AREA_CAVE_SELECTED},
+    {56, 22, 7, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_14_IMAGE,
+     SUB_MAP_001_MENU_ANIM_AREA_POINT_SELECTED},
+    {76, 23, 8, SUB_MAP_001_MENU_ANIM_AREA_POINT, SUB_MAP_001_MENU_ANIM_AREA_15_IMAGE,
+     SUB_MAP_001_MENU_ANIM_AREA_POINT_SELECTED},
 }};
 
 void CSubMap001Scene::UpdateAreaButtons() {
@@ -410,8 +431,9 @@ void CSubMap001Scene::UpdateAreaButtons() {
     mMenuManager.ClearLabel(0, SUB_MAP_001_MENU_AREA_NAME_LABEL, 0);
     (&mMenuManager)
         ->PrintLabelText(0, SUB_MAP_001_MENU_REGION_NAME_LABEL, msg->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber),
-                         0x34, 6, 7, 1, FALSE);
+                         0x34, 6, TEXT_COLOR_TAN, 1, FALSE);
     (&mMenuManager)
         ->PrintLabelText(0, SUB_MAP_001_MENU_AREA_NAME_LABEL,
-                         (msg->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 0xd)), 0x34, 6, 1, 1, FALSE);
+                         (msg->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + MSG_PLACE_NAMES_AREA_FIRST)), 0x34, 6,
+                         TEXT_COLOR_WHITE, 1, FALSE);
 }

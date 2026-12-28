@@ -6,6 +6,8 @@
 #include "main/scene_ids.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CWaterGameOverState::CWaterGameOverState() {}
 
@@ -26,12 +28,12 @@ void CWaterGameOverState::Enter(CWaterContext *contextArg) {
     mText.InitBoxes(1);
     mText.InitBox(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, FONT_FILE_14_OTHER, 0);
     font = gFonts.FindFont(FONT_FILE_14_OTHER);
-    message = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_INPUT, 0xe);
+    message = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_INPUT, MSG_SIGN_INPUT_YOUR_STYLER);
     width = NNSi_G2dFontGetStringWidth(font, 1, (const u8 *) message, NULL);
-    mText.PrintText(0, 0x20, 0x60 - (width / 2 + width % 2), 1, message, 0);
-    secondMessage = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_INPUT, 0xf);
+    mText.PrintText(0, 0x20, 0x60 - (width / 2 + width % 2), TEXT_GRAY_COLOR_DARK, message, 0);
+    secondMessage = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_INPUT, MSG_SIGN_INPUT_BROKE);
     secondWidth = NNSi_G2dFontGetStringWidth(font, 1, (const u8 *) secondMessage, NULL);
-    mText.PrintText(0, 0x10, 0x60 - (secondWidth / 2 + secondWidth % 2), 1, secondMessage, 0);
+    mText.PrintText(0, 0x10, 0x60 - (secondWidth / 2 + secondWidth % 2), TEXT_GRAY_COLOR_DARK, secondMessage, 0);
     GX_SetVisiblePlane(GX_PLANEMASK_BG2);
     GXS_SetVisiblePlane(GX_PLANEMASK_BG0);
     gSoundManager.LoadSeqGroupOtherTwin(GRP_BGM_GAMEOVER);

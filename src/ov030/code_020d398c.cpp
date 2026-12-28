@@ -11,6 +11,8 @@
 #include "code_02079c48.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CSignMemoNewState::CSignMemoNewState() {}
 
@@ -94,9 +96,10 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             pokemonId = gSignMemoParamTable.GetPokemonId(memoContext->mSignIndex);
             if (pokemonId > 0) {
                 gMessageWindow.SetMessageParam(0, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber);
-                gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x23, 0, 1, 0, TRUE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, MSG_SIGN_MEMO_REGISTERED, 0, 1, 0, TRUE, 1, FALSE);
             } else {
-                gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x24, 0, 1, 0, TRUE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, MSG_SIGN_MEMO_CELEBI_REGISTERED, 0, 1, 0, TRUE, 1,
+                                            FALSE);
             }
             self->mState = SIGN_MEMO_STEP_RESULT_MESSAGE;
             return;
@@ -165,7 +168,7 @@ void CSignMemoNewState::PrintResultTexts() {
     text->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, FONT_FILE_15, 0);
     message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO,
                                        gSignMemoParamTable.GetMessageIndex(gSignMemoContextObject.mSignIndex));
-    text->PrintText(0, 0x80, 0, 1, message, 1);
+    text->PrintText(0, 0x80, 0, TEXT_COLOR_WHITE, message, 1);
     delete text;
 }
 

@@ -17,6 +17,7 @@
 #include "ov004/code_0227fe90.h"
 #include "code_020724c8.h"
 #include "sprite_animation_control.h"
+#include "ov004/sound_seqs.h"
 
 const struct ObjectPosition gEditKeyboardRow4KeyPositions[2] = {{4, 0xaa}, {0x84, 0xaa}};
 u16 gEditKeyboardPage0KeyTexts[49] = {'1', '2', '3', '4', '5', '6', '7', '8',  '9',  '0', '-', '=', 'q',
@@ -33,7 +34,8 @@ const u8 gEditKeyboardKeyPalettes[2] = {2, 3};
 const u8 gEditKeyboardRow4Inputs[2] = {0x82, 0x83};
 const u16 gEditKeyboardRow4KeySize[2] = {0x78, 0x12};
 const u16 gEditKeyboardKeySize[2] = {0x11, 0x12};
-s32 gEditKeyboardExtraKeySoundSeqs[4] = {0, 0, 0, 2};
+s32 gEditKeyboardExtraKeySoundSeqs[4] = {SOUND_SEQ_KEY_TOUCH, SOUND_SEQ_KEY_TOUCH, SOUND_SEQ_KEY_TOUCH,
+                                         SOUND_SEQ_REMOVE_KEY_TOUCH};
 u16 gEditKeyboardPage2KeyTexts[49] = {'1', '2', '3', '4', '5', '6', '7', '8',  '9',  '0', '-', '=', 'Q',
                                       'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O',  'P',  '[', ']', 'A', 'S',
                                       'D', 'F', 'G', 'H', 'J', 'K', 'L', ';',  '\'', '`', 'Z', 'X', 'C',
@@ -294,10 +296,10 @@ void AdvanceEditKeyboardTouchPressed(void) {
         ComputeRectFromOriginAndSize(&position->mX, gEditKeyboardKeySize, &keyRect);
         if (IsTouchPressedInRect(&keyRect)) {
             if (gEditKeyboard->mAddCharEnabled == 0) {
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 return;
             }
-            StartSoundSeq(0);
+            StartSoundSeq(SOUND_SEQ_KEY_TOUCH);
             keyboard = gEditKeyboard;
             keyboard->mPressedKeyIndex = keyIndex;
             return;
@@ -313,7 +315,7 @@ void AdvanceEditKeyboardTouchPressed(void) {
         if (IsTouchPressedInRect(&keyRect)) {
             if ((keyIndex == 3 && gEditKeyboard->mRemoveCharEnabled == 0) ||
                 (keyIndex == 2 && gEditKeyboard->mAddCharEnabled == 0)) {
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 return;
             }
             StartSoundSeq(gEditKeyboardExtraKeySoundSeqs[keyIndex]);
@@ -331,7 +333,7 @@ void AdvanceEditKeyboardTouchPressed(void) {
         ComputeRectFromOriginAndSize(&position->mX, gEditKeyboardRow4KeySize, &keyRect);
         bottomPressed = IsTouchPressedInRect(&keyRect);
         if (bottomPressed) {
-            StartSoundSeq(0);
+            StartSoundSeq(SOUND_SEQ_KEY_TOUCH);
             keyboard = gEditKeyboard;
             keyboard->mPressedKeyIndex = keyIndex + EDIT_KEY_BOTTOM_LEFT;
             return;
@@ -423,12 +425,12 @@ void ToggleEditKeyboardPage2(void) {
         page = EDIT_KEYBOARD_PAGE2;
     }
     ChangeEditKeyboardPage(page);
-    StartSoundSeq(1);
+    StartSoundSeq(SOUND_SEQ_KEY_INPUT);
 }
 
 void ToggleEditKeyboardPage1(void) {
     ChangeEditKeyboardPage((gEditKeyboard->mPage != EDIT_KEYBOARD_PAGE1));
-    StartSoundSeq(1);
+    StartSoundSeq(SOUND_SEQ_KEY_INPUT);
 }
 
 void AdvanceEditKeyboardTouchDown(void) {
@@ -461,7 +463,7 @@ void AdvanceEditKeyboardTouchDown(void) {
                     return;
                 }
                 if (gEditKeyboard->mRemoveCharEnabled == 0) {
-                    StartSoundSeq(9);
+                    StartSoundSeq(SOUND_SEQ_ERROR);
                     gEditKeyboard->mPressedKeyIndex = -1;
                     return;
                 }
@@ -513,7 +515,7 @@ void UpdateEditKeyboardPad(void) {
         cursorKeyIndex = gEditKeyboard->mCursorKeyIndex;
         if (cursorKeyIndex < EDIT_KEY_MAIN_COUNT) {
             if (gEditKeyboard->mAddCharEnabled == 0) {
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 return;
             }
             gEditKeyboard->mInput = ((u8 *) gEditKeyboardPageInputs[gEditKeyboard->mPage])[cursorKeyIndex];
@@ -532,13 +534,13 @@ void UpdateEditKeyboardPad(void) {
                     return;
                 case EDIT_KEY_SPACE - EDIT_KEY_MAIN_COUNT:
                     if (gEditKeyboard->mAddCharEnabled == 0) {
-                        StartSoundSeq(9);
+                        StartSoundSeq(SOUND_SEQ_ERROR);
                         return;
                     }
                     break;
                 case EDIT_KEY_REMOVE - EDIT_KEY_MAIN_COUNT:
                     if (gEditKeyboard->mRemoveCharEnabled == 0) {
-                        StartSoundSeq(9);
+                        StartSoundSeq(SOUND_SEQ_ERROR);
                         return;
                     }
                     break;
@@ -556,7 +558,7 @@ void UpdateEditKeyboardPad(void) {
             if (gEditKeyboard->mRemoveDisabledSoundPlayed != 0) {
                 return;
             }
-            StartSoundSeq(9);
+            StartSoundSeq(SOUND_SEQ_ERROR);
             gEditKeyboard->mRemoveDisabledSoundPlayed = 1;
             return;
         }
@@ -837,7 +839,7 @@ void MoveEditKeyboardCursor(int direction) {
         }
     }
     PlaceEditKeyboardCursor();
-    StartSoundSeq(8);
+    StartSoundSeq(SOUND_SEQ_CURSOR);
 }
 
 void AdvanceEditKeyboardSlideOutRow4(TaskEntry *task, void *arg) {

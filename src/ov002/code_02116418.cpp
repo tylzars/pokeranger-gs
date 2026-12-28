@@ -27,6 +27,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
 
 CReleaseScene::CReleaseScene() {
     SoundManager *soundManager = &gSoundManager;
@@ -91,9 +92,9 @@ void CReleaseScene::LoadResource() {
     CreatePokemonActors();
     CreateUiActors();
     if (mPartyCount > 0) {
-        gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, 1, 0, 1, 0, FALSE, 1, FALSE);
+        gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, MSG_RELEASE_SELECT_POKEMON, 0, 1, 0, FALSE, 1, FALSE);
     } else {
-        gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, 3, 0, 1, 0, FALSE, 1, FALSE);
+        gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, MSG_RELEASE_NO_POKEMON, 0, 1, 0, FALSE, 1, FALSE);
     }
     for (s32 partySlot = 0; partySlot < 8; partySlot++) {
         pokemonId = gSaveData.GetPartyPokemonId(partySlot, -1);
@@ -171,7 +172,7 @@ s32 CReleaseScene::Update() {
             s32 gauge = gSaveData.GetGauge();
             s32 fullGauge = gSaveData.GetGaugeMax();
             if (hasRecover == TRUE && gauge < fullGauge) {
-                gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, 2, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, MSG_RELEASE_ASK_RECHARGE, 0, 1, 0, FALSE, 1, FALSE);
                 mState = RELEASE_STATE_RECOVER_CHOICE;
             } else {
                 mState = RELEASE_STATE_START_LEAVING;
@@ -234,7 +235,7 @@ s32 CReleaseScene::Update() {
         mActors[16].mSlotActor->Disable();
         mState = RELEASE_STATE_LEAVING;
         if (mSelectedCount > 1) {
-            gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, 5, 0, 1, 0, FALSE, 1, FALSE);
+            gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, MSG_RELEASE_THANK_YOU_SO_MUCH, 0, 1, 0, FALSE, 1, FALSE);
         } else {
             u16 browserNumber = 0;
             for (s32 i = 0; i < mSlotCount; i++) {
@@ -244,7 +245,7 @@ s32 CReleaseScene::Update() {
                 }
             }
             gMessageWindow.SetMessageParam(0, browserNumber);
-            gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, 4, 0, 1, 0, FALSE, 1, FALSE);
+            gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, MSG_RELEASE_THANK_YOU_NAME, 0, 1, 0, FALSE, 1, FALSE);
         }
     }
     if (mState == RELEASE_STATE_LEAVING) {

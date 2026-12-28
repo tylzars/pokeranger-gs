@@ -16,6 +16,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CNameEntryUsScene::CNameEntryUsScene() {
     gSoundManager.ResetToMenuGroup();
@@ -126,6 +129,7 @@ static inline u8 GetOwnPlayerSex() {
 }
 
 void CNameEntryUsScene::LoadResource() {
+    // 6, 8 and 10 are NAME_ENTRY_MENU_ANIM_KEY_PALE, _KEY_TAN and _KEY_BLANK
     s32 keyAnimIds[3][60] = {
         {6,  6,  6,  6,  6,  6,  6,  10, 10, 10, 6,  6,  8,  8,  8,  8,  8,  8,  8,  10,
          10, 10, 8,  8,  6,  6,  6,  6,  6,  6,  6,  10, 10, 10, 6,  6,  8,  8,  8,  8,
@@ -191,19 +195,23 @@ void CNameEntryUsScene::LoadResource() {
     mMenuManager.InitLabelTextBox(0, NAME_ENTRY_MENU_KEYS_LABEL, 1, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(0, NAME_ENTRY_MENU_PAGE_NAMES_LABEL, 2, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(0, NAME_ENTRY_MENU_OK_LABEL, 3, FONT_FILE_15, -1, -1);
-    mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_PAGE_NAMES_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 1),
-                                mMenuManager.GetComponentX(0, NAME_ENTRY_MENU_PAGE_BUTTON_FIRST) + 3, 5, 1, 0, FALSE);
-    mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_PAGE_NAMES_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 2),
-                                mMenuManager.GetComponentX(0, NAME_ENTRY_MENU_PAGE_BUTTON_2) + 3, 5, 1, 0, FALSE);
-    mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_PAGE_NAMES_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 3),
-                                mMenuManager.GetComponentX(0, NAME_ENTRY_MENU_PAGE_BUTTON_3) + 1, 5, 1, 0, FALSE);
-    mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_OK_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 5), 52, 5, 1,
+    mMenuManager.PrintLabelText(
+        0, NAME_ENTRY_MENU_PAGE_NAMES_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_UPPERCASE_PAGE),
+        mMenuManager.GetComponentX(0, NAME_ENTRY_MENU_PAGE_BUTTON_FIRST) + 3, 5, TEXT_COLOR_WHITE, 0, FALSE);
+    mMenuManager.PrintLabelText(
+        0, NAME_ENTRY_MENU_PAGE_NAMES_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_LOWERCASE_PAGE),
+        mMenuManager.GetComponentX(0, NAME_ENTRY_MENU_PAGE_BUTTON_2) + 3, 5, TEXT_COLOR_WHITE, 0, FALSE);
+    mMenuManager.PrintLabelText(
+        0, NAME_ENTRY_MENU_PAGE_NAMES_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_SYMBOL_PAGE),
+        mMenuManager.GetComponentX(0, NAME_ENTRY_MENU_PAGE_BUTTON_3) + 1, 5, TEXT_COLOR_WHITE, 0, FALSE);
+    mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_OK_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_OK), 52, 5, TEXT_COLOR_WHITE,
                                 1, FALSE);
     mMenuManager.InitLabelTextBox(0, NAME_ENTRY_MENU_PROMPT_LABEL, 0, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(0, NAME_ENTRY_MENU_YES_LABEL, 1, FONT_FILE_15, -1, -1);
     mMenuManager.InitLabelTextBox(0, NAME_ENTRY_MENU_NO_LABEL, 2, FONT_FILE_15, -1, -1);
     if (GetOwnPlayerSex() == 1) {
-        mMenuManager.SetButtonAnimation(0, NAME_ENTRY_MENU_PLAYER_ICON, 1);
+        mMenuManager.SetButtonAnimation(0, NAME_ENTRY_MENU_PLAYER_ICON, NAME_ENTRY_MENU_ANIM_PLAYER_ICON_FEMALE);
     }
     mMenuManager.QueueScreenCopy(0, NAME_ENTRY_MENU_COPY_NAME_BOX);
     UpdateNameSlots();
@@ -255,7 +263,7 @@ s32 CNameEntryUsScene::Update() {
             TryOpenConfirm();
             return -2;
         } else if (padKey->GetPressedKeys(PAD_KEY_B)) {
-            mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_ERASE, 14);
+            mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_ERASE, NAME_ENTRY_MENU_ANIM_ERASE_PRESSED);
             mPressedButtonId = NAME_ENTRY_US_BUTTON_ERASE;
             mPressTimer = 4;
             if (mNameLength > 0) {
@@ -351,10 +359,12 @@ s32 CNameEntryUsScene::Update() {
                     mMenuManager.SetButtonVisible(0, NAME_ENTRY_MENU_CHOICE_CURSOR, FALSE);
                     GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
                     mMenuManager.MoveComponentBy(0, NAME_ENTRY_MENU_KEY_CURSOR, 0, -1);
-                    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_FINISH, 20);
+                    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_FINISH,
+                                                    NAME_ENTRY_MENU_ANIM_FINISH_RELEASED);
                     mMenuManager.ClearLabel(0, NAME_ENTRY_MENU_OK_LABEL, 0);
                     mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_OK_LABEL,
-                                                messages->GetMessage(MESSAGE_FILE_KEYBOARD, 5), 52, 5, 1, 1, FALSE);
+                                                messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_OK), 52, 5,
+                                                TEXT_COLOR_WHITE, 1, FALSE);
                     mState = NAME_ENTRY_US_STATE_INPUT;
                 }
                 break;
@@ -467,9 +477,9 @@ void CNameEntryUsScene::UpdatePressedButton() {
     if (buttonId < NAME_ENTRY_US_BUTTON_VOICED_MARK) {
         mMenuManager.SetButtonAnimation(0, buttonId, mKeyAnimIds[mPageIndex][buttonId - 0xc]);
     } else if (buttonId == NAME_ENTRY_US_BUTTON_ERASE) {
-        mMenuManager.SetButtonAnimation(0, buttonId, 0xd);
+        mMenuManager.SetButtonAnimation(0, buttonId, NAME_ENTRY_MENU_ANIM_ERASE_RELEASED);
     } else if (buttonId == NAME_ENTRY_US_BUTTON_SPACE) {
-        mMenuManager.SetButtonAnimation(0, buttonId, 0xf);
+        mMenuManager.SetButtonAnimation(0, buttonId, NAME_ENTRY_MENU_ANIM_SPACE_RELEASED);
     }
     mPressedButtonId = -1;
 }
@@ -581,15 +591,15 @@ void CNameEntryUsScene::UpdateCursor() {
                                       mMenuManager.GetComponentY(0, mCursorIndex + 0xc));
     cursorIndex = mCursorIndex;
     if (cursorIndex < 0x3c) {
-        mMenuManager.SetButtonAnimation(0, NAME_ENTRY_MENU_KEY_CURSOR, 0x11);
+        mMenuManager.SetButtonAnimation(0, NAME_ENTRY_MENU_KEY_CURSOR, NAME_ENTRY_MENU_ANIM_CURSOR_KEY);
         return;
     }
     menuManager = &mMenuManager;
     if (cursorIndex < 0x40) {
-        menuManager->SetButtonAnimation(0, NAME_ENTRY_MENU_KEY_CURSOR, 0x12);
+        menuManager->SetButtonAnimation(0, NAME_ENTRY_MENU_KEY_CURSOR, NAME_ENTRY_MENU_ANIM_CURSOR_COMMAND);
         return;
     }
-    menuManager->SetButtonAnimation(0, NAME_ENTRY_MENU_KEY_CURSOR, 0x13);
+    menuManager->SetButtonAnimation(0, NAME_ENTRY_MENU_KEY_CURSOR, NAME_ENTRY_MENU_ANIM_CURSOR_FINISH);
 }
 
 void CNameEntryUsScene::PressButton(s32 buttonId) {
@@ -605,7 +615,7 @@ void CNameEntryUsScene::PressButton(s32 buttonId) {
     sound = &gSoundManager;
     if (buttonId < NAME_ENTRY_US_BUTTON_VOICED_MARK) {
         animId = mKeyAnimIds[mPageIndex][buttonId - 0xc];
-        if (animId == 0xa) {
+        if (animId == NAME_ENTRY_MENU_ANIM_KEY_BLANK) {
             return;
         }
         mMenuManager.SetButtonAnimation(0, buttonId, animId + 1);
@@ -628,7 +638,7 @@ void CNameEntryUsScene::PressButton(s32 buttonId) {
         return;
     }
     if (buttonId == NAME_ENTRY_US_BUTTON_ERASE) {
-        mMenuManager.SetButtonAnimation(0, buttonId, 0xe);
+        mMenuManager.SetButtonAnimation(0, buttonId, NAME_ENTRY_MENU_ANIM_ERASE_PRESSED);
         mPressedButtonId = buttonId;
         mPressTimer = 4;
         erasedLength = mNameLength;
@@ -644,7 +654,7 @@ void CNameEntryUsScene::PressButton(s32 buttonId) {
     if (buttonId != NAME_ENTRY_US_BUTTON_SPACE) {
         return;
     }
-    mMenuManager.SetButtonAnimation(0, buttonId, 0x10);
+    mMenuManager.SetButtonAnimation(0, buttonId, NAME_ENTRY_MENU_ANIM_SPACE_PRESSED);
     mPressedButtonId = buttonId;
     mPressTimer = 4;
     spaceLength = mNameLength;
@@ -663,10 +673,11 @@ void CNameEntryUsScene::PressButton(s32 buttonId) {
 }
 
 void CNameEntryUsScene::RefreshPageButtons() {
-    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_MENU_PAGE_BUTTON_FIRST, 5);
-    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_MENU_PAGE_BUTTON_2, 5);
-    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_MENU_PAGE_BUTTON_3, 5);
-    mMenuManager.SetButtonAnimation(0, mPageIndex + NAME_ENTRY_MENU_PAGE_BUTTON_FIRST, 4);
+    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_MENU_PAGE_BUTTON_FIRST, NAME_ENTRY_MENU_ANIM_PAGE_UNSELECTED);
+    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_MENU_PAGE_BUTTON_2, NAME_ENTRY_MENU_ANIM_PAGE_UNSELECTED);
+    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_MENU_PAGE_BUTTON_3, NAME_ENTRY_MENU_ANIM_PAGE_UNSELECTED);
+    mMenuManager.SetButtonAnimation(0, mPageIndex + NAME_ENTRY_MENU_PAGE_BUTTON_FIRST,
+                                    NAME_ENTRY_MENU_ANIM_PAGE_SELECTED);
 }
 
 void CNameEntryUsScene::DrawPageKeys() {
@@ -682,30 +693,31 @@ void CNameEntryUsScene::DrawPageKeys() {
     messages = &gMessageFiles;
     mMenuManager.ClearLabel(0, NAME_ENTRY_MENU_KEYS_LABEL, 0);
     for (i = 0; i < 0x3c; i++) {
-        pageChars = messages->GetMessage(MESSAGE_FILE_KEYBOARD, mPageIndex + 8);
+        pageChars = messages->GetMessage(MESSAGE_FILE_KEYBOARD, mPageIndex + MSG_KEYBOARD_PAGE_CHARS_FIRST);
         x = mMenuManager.GetComponentX(0, i + NAME_ENTRY_MENU_KEY_BUTTON_FIRST);
         mMenuManager.PrintLabelChar(0, NAME_ENTRY_MENU_KEYS_LABEL, pageChars, x + 1,
-                                    mMenuManager.GetComponentY(0, i + NAME_ENTRY_MENU_KEY_BUTTON_FIRST) - 0x26, 1,
-                                    i + 1, 1);
+                                    mMenuManager.GetComponentY(0, i + NAME_ENTRY_MENU_KEY_BUTTON_FIRST) - 0x26,
+                                    TEXT_COLOR_WHITE, i + 1, 1);
         mMenuManager.SetButtonAnimation(0, i + NAME_ENTRY_MENU_KEY_BUTTON_FIRST, mKeyAnimIds[mPageIndex][i]);
     }
     if (mPageIndex < 2) {
-        firstLabel = messages->GetMessage(MESSAGE_FILE_KEYBOARD, 6);
+        firstLabel = messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_VOICED_MARK);
         firstX = mMenuManager.GetComponentX(0, NAME_ENTRY_US_BUTTON_VOICED_MARK);
         mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_KEYS_LABEL, firstLabel, firstX - 5,
-                                    mMenuManager.GetComponentY(0, NAME_ENTRY_US_BUTTON_VOICED_MARK) - 0x26, 1, 0,
-                                    FALSE);
-        secondLabel = messages->GetMessage(MESSAGE_FILE_KEYBOARD, 7);
+                                    mMenuManager.GetComponentY(0, NAME_ENTRY_US_BUTTON_VOICED_MARK) - 0x26,
+                                    TEXT_COLOR_WHITE, 0, FALSE);
+        secondLabel = messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_SEMI_VOICED_MARK);
         secondX = mMenuManager.GetComponentX(0, NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK);
         mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_KEYS_LABEL, secondLabel, secondX - 5,
-                                    mMenuManager.GetComponentY(0, NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK) - 0x26, 1, 0,
-                                    FALSE);
-        mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_VOICED_MARK, 0xb);
-        mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK, 0xb);
+                                    mMenuManager.GetComponentY(0, NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK) - 0x26,
+                                    TEXT_COLOR_WHITE, 0, FALSE);
+        mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_VOICED_MARK, NAME_ENTRY_MENU_ANIM_MARK_KEY_RELEASED);
+        mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK,
+                                        NAME_ENTRY_MENU_ANIM_MARK_KEY_RELEASED);
         return;
     }
-    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_VOICED_MARK, 0x16);
-    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK, 0x16);
+    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_VOICED_MARK, NAME_ENTRY_MENU_ANIM_MARK_KEY_DISABLED);
+    mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK, NAME_ENTRY_MENU_ANIM_MARK_KEY_DISABLED);
 }
 
 void CNameEntryUsScene::SetNameChar(s32 position, s32 page, s32 charNumber) {
@@ -728,10 +740,10 @@ void CNameEntryUsScene::SetNameChar(s32 position, s32 page, s32 charNumber) {
     }
     mMenuManager.ClearLabelArea(0, NAME_ENTRY_MENU_NAME_LABEL, 0, menuManager->GetComponentX(0, slotId) - 0x48, 0, 0x10,
                                 0x10);
-    pageChars = messages->GetMessage(MESSAGE_FILE_KEYBOARD, page + 8);
+    pageChars = messages->GetMessage(MESSAGE_FILE_KEYBOARD, page + MSG_KEYBOARD_PAGE_CHARS_FIRST);
     x = mMenuManager.GetComponentX(0, position + NAME_ENTRY_MENU_SLOT_MARK_FIRST);
     mMenuManager.PrintLabelChar(0, NAME_ENTRY_MENU_NAME_LABEL, pageChars, x - 0x3f,
-                                mMenuManager.GetComponentY(0, position + 1) - 0xe, 1, charNumber, 1);
+                                mMenuManager.GetComponentY(0, position + 1) - 0xe, TEXT_COLOR_WHITE, charNumber, 1);
 }
 
 void CNameEntryUsScene::UpdateNameSlots() {
@@ -742,16 +754,17 @@ void CNameEntryUsScene::UpdateNameSlots() {
 
     maxLength = mMaxNameLength;
     for (i = 0; i < maxLength; i++) {
-        mMenuManager.SetButtonAnimation(0, i + NAME_ENTRY_MENU_SLOT_MARK_FIRST, 2);
+        mMenuManager.SetButtonAnimation(0, i + NAME_ENTRY_MENU_SLOT_MARK_FIRST, NAME_ENTRY_MENU_ANIM_SLOT_MARK);
         maxLength = mMaxNameLength;
     }
     length = mNameLength;
     menuManager = &mMenuManager;
     if (maxLength == length) {
-        menuManager->SetButtonAnimation(0, length, 3);
+        menuManager->SetButtonAnimation(0, length, NAME_ENTRY_MENU_ANIM_SLOT_MARK_CURRENT);
         return;
     }
-    menuManager->SetButtonAnimation(0, length + NAME_ENTRY_MENU_SLOT_MARK_FIRST, 3);
+    menuManager->SetButtonAnimation(0, length + NAME_ENTRY_MENU_SLOT_MARK_FIRST,
+                                    NAME_ENTRY_MENU_ANIM_SLOT_MARK_CURRENT);
 }
 
 struct ShortDefaultName {
@@ -800,7 +813,8 @@ void CNameEntryUsScene::StoreName() {
             char *out = name;
             do {
                 s8 *chars = (s8 *) mMenuManager.GetLabelChar(
-                    0, NAME_ENTRY_MENU_NAME_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, mNameChars[i].mX + 8),
+                    0, NAME_ENTRY_MENU_NAME_LABEL,
+                    messages->GetMessage(MESSAGE_FILE_KEYBOARD, mNameChars[i].mX + MSG_KEYBOARD_PAGE_CHARS_FIRST),
                     mNameChars[i].mY);
                 charIndex = 0;
                 while (TRUE) {
@@ -843,14 +857,15 @@ void CNameEntryUsScene::TryOpenConfirm() {
     }
     if (charCount > 0 || mNameChars[0].mY == -1) {
         sound->StartSeqArc(SE_MEN_TOUCH_01);
-        mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_FINISH, 0x15);
+        mMenuManager.SetButtonAnimation(0, NAME_ENTRY_US_BUTTON_FINISH, NAME_ENTRY_MENU_ANIM_FINISH_PRESSED);
         mCursorIndex = 0x40;
         UpdateCursor();
         x = mMenuManager.GetComponentX(0, NAME_ENTRY_MENU_KEY_CURSOR);
         mMenuManager.SetComponentPosition(0, NAME_ENTRY_MENU_KEY_CURSOR, x, mMenuManager.GetComponentY(0, 0x4d) + 1);
         mMenuManager.ClearLabel(0, NAME_ENTRY_MENU_OK_LABEL, 0);
-        mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_OK_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 5), 0x34,
-                                    6, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_OK_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_OK), 0x34, 6,
+                                    TEXT_COLOR_WHITE, 1, FALSE);
         mState = NAME_ENTRY_US_STATE_CONFIRM;
         StoreName();
         mConfirmStep = NAME_ENTRY_US_STEP_SHOW;
@@ -861,12 +876,15 @@ void CNameEntryUsScene::TryOpenConfirm() {
         saveData = &gSaveData;
         GX_SetVisiblePlane(GX_PLANEMASK_ALL);
         save = saveData->GetBlock();
-        OS_SPrintf(prompt, "%s%s", save->mPlayerName, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 0xe));
-        mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_PROMPT_LABEL, prompt, 0x60, 0, 0xb, 1, FALSE);
-        mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_YES_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 0xf),
-                                    0x20, 0, 1, 1, FALSE);
-        mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_NO_LABEL, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 0x10),
-                                    0x20, 0, 1, 1, FALSE);
+        OS_SPrintf(prompt, "%s%s", save->mPlayerName,
+                   messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_IS_YOUR_NAME));
+        mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_PROMPT_LABEL, prompt, 0x60, 0, TEXT_COLOR_BROWN, 1, FALSE);
+        mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_YES_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_YES), 0x20, 0,
+                                    TEXT_COLOR_WHITE, 1, FALSE);
+        mMenuManager.PrintLabelText(0, NAME_ENTRY_MENU_NO_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_KEYBOARD, MSG_KEYBOARD_NO), 0x20, 0,
+                                    TEXT_COLOR_WHITE, 1, FALSE);
         return;
     }
     sound->StartSeqArc(SE_MEN_TAP_NG_01);

@@ -10,11 +10,12 @@
 #include "ov004/sub_screen_message.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/wifi_messages.h"
 
 void SetupTimedMessage(void) {
     gTimedMessageFrames = 0;
     LoadTimedMessageFileAndSetBgCnt();
-    PrintMessage(0x21);
+    PrintMessage(WIFI_MSG_TRANSFER_CANCELED);
     SetUpdateFunction(StartTimedMessageFadeIn);
 }
 

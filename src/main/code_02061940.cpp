@@ -57,8 +57,8 @@ s32 CCaptureToFieldScene::Update() {
                     }
                 }
                 saveData->AddCaptureCount(pokemonRow->mBrowserNumber, 1);
-                if (recordUpdate->mBrowserState == BROWSER_ENTRY_CAUGHT_RANK_0 &&
-                    saveData->GetBrowserState(pokemonRow->mBrowserNumber) != BROWSER_ENTRY_CAUGHT_RANK_0) {
+                if (recordUpdate->mBrowserState == BROWSER_ENTRY_CAUGHT_RANK_S &&
+                    saveData->GetBrowserState(pokemonRow->mBrowserNumber) != BROWSER_ENTRY_CAUGHT_RANK_S) {
                     saveData->AddCustomPoints(1);
                 }
                 saveData->SetBrowserState(pokemonRow->mBrowserNumber, recordUpdate->mBrowserState, FALSE);

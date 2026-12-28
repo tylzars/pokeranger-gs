@@ -3,6 +3,7 @@
 // Files of data/data_localize_us.acf that the code asks for by number (0x1000000 is added to the number of the entry).
 
 // Message files, named by the text they hold.
+#define MESSAGE_FILE_CAPTURE_OPENING 0x1000000
 #define MESSAGE_FILE_COMMU_NOTICES 0x1000001
 #define MESSAGE_FILE_CHAPTER_FIRST 0x1000003 // the number of a chapter's own file is added
 #define MESSAGE_FILE_BROWSER_CAPTURE_HINTS 0x100003d
@@ -18,6 +19,8 @@
 #define MESSAGE_FILE_MAIN_MENU 0x10000e5
 #define MESSAGE_FILE_STYLER_STATUS 0x10000e6
 #define MESSAGE_FILE_STYLER_UPGRADE 0x10000e7
+#define MESSAGE_FILE_CHAR_TABLES 0x1000041
+#define MESSAGE_FILE_SOPHIAN_ISLAND_TALK 0x10000ae
 #define MESSAGE_FILE_NEW_GAME 0x10000e8
 #define MESSAGE_FILE_CAPTURE_RESULT 0x10000e9
 #define MESSAGE_FILE_BROWSER_ADD 0x10000ea

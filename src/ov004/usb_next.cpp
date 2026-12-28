@@ -10,6 +10,8 @@
 #include "ov004/code_022969a4.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 char gUsbNextXb4MultiNscName[20] = "char/xb4Multi.nsc.l";
 
@@ -17,8 +19,8 @@ void SetupUsbNext(void) {
     gUsbNextFrames = 0;
     LoadUsbNextFileAndSetBgCnt();
     LoadHlScr(8);
-    PrintMessage(0x29);
-    StartSoundSeq(0x10);
+    PrintMessage(WIFI_MSG_USB_COMPLETE);
+    StartSoundSeq(SOUND_SEQ_SUCCESS);
     SetUpdateFunction(StartUsbNextFadeIn);
 }
 

@@ -10,6 +10,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "text_colors.h"
 
 SkyControls::SkyControls() {
     mFlags = 0;
@@ -411,7 +412,7 @@ void SkyCaption::Print(u32 fileId, s32 messageIndex, s32 x, s32 y) {
         isCentered = TRUE;
         textX = 0x80;
     }
-    mText.PrintText(0, textX, y & 7, 1, text, isCentered);
+    mText.PrintText(0, textX, y & 7, TEXT_GRAY_COLOR_DARK, text, isCentered);
     GX_SetVisiblePlane(GetVisiblePlane() & ~8);
     mNextCharNo = mNextCharNo + 0x40;
 }

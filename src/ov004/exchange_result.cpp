@@ -12,6 +12,8 @@
 #include "ov004/sub_screen_message.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 u8 gExchangeResultFrames;
 
@@ -19,7 +21,7 @@ void UpdateExchangeKeyMessageResult(void) {
     int messageAnswer;
     messageAnswer = GetMessageBoxResult();
     if (messageAnswer == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         CloseMessageBox();
         SetUpdateFunction(UpdateExchangeKeyMessageClose);
     }
@@ -37,8 +39,8 @@ void SetupExchangeResult(void) {
     gExchangeResultFrames = 0;
     LoadExchangeResultFileAndSetBgCnt();
     LoadHlSetScr();
-    PrintMessage(0x26);
-    StartSoundSeq(0x10);
+    PrintMessage(WIFI_MSG_SIMPLE_START_COMPLETE);
+    StartSoundSeq(SOUND_SEQ_SUCCESS);
     SetUpdateFunction(StartExchangeResultFadeIn);
 }
 

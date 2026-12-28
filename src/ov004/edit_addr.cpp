@@ -24,13 +24,16 @@
 #include "code_02090ba8.h"
 #include "sprite_animation_control.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 u8 gEditAddrZeroGroupText[4] = "  0";
 
 void CreateEditAddr(void) {
     void (*textFuncs[5])(char *) = {FormatApWorkIpText, FormatApWorkNetmaskText, FormatApWorkGatewayText,
                                     FormatApWorkDnsFirstText, FormatApWorkDnsSecondText};
-    u8 subScreenMessageIndices[5] = {0x3f, 0x40, 0x41, 0x42, 0x43};
+    u8 subScreenMessageIndices[5] = {WIFI_MSG_ENTER_IP_ADDRESS, WIFI_MSG_ENTER_SUBNET_MASK, WIFI_MSG_ENTER_GATEWAY,
+                                     WIFI_MSG_ENTER_PRIMARY_DNS, WIFI_MSG_ENTER_SECONDARY_DNS};
     s32 secondaryPairFirst;
 
     gEditAddr = (EditAddr *) AllocZeroedExpHeapBlock(sizeof(*gEditAddr), 4);
@@ -83,7 +86,7 @@ void UpdateEditAddrFadeIn(void) {
     checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if ((checkResult == 0) && (checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN), checkResult == 0)) {
         CreateEditAddrKeyboard();
-        StartSoundSeq(0x14);
+        StartSoundSeq(SOUND_SEQ_KEYBOARD_IN);
         if (gEditAddr->mGroupIndex == 0) {
             SetEditAddrKeyboardRemoveCharEnabled(0);
             SetEditAddrKeyboardNextGroupEnabled(0);
@@ -118,7 +121,7 @@ void UpdateEditAddrInput(void) {
             return;
         case EDIT_ADDR_KEYBOARD_INPUT_REMOVE_CHAR:
             if (gEditAddr->mGroupIndex != 0 || gEditAddr->mText[2] != 0) {
-                StartSoundSeq(3);
+                StartSoundSeq(SOUND_SEQ_KEY_REMOVE);
                 if (gEditAddr->mText[gEditAddr->mGroupIndex * 3 + 2] == 0) {
                     gEditAddr->mGroupIndex--;
                 }
@@ -133,23 +136,23 @@ void UpdateEditAddrInput(void) {
         case EDIT_ADDR_KEYBOARD_INPUT_NEXT_GROUP:
             if (gEditAddr->mGroupIndex < EDIT_ADDR_LAST_GROUP &&
                 gEditAddr->mText[gEditAddr->mGroupIndex * 3 + 2] != 0) {
-                StartSoundSeq(1);
+                StartSoundSeq(SOUND_SEQ_KEY_INPUT);
                 gEditAddr->mGroupIndex++;
                 SetEditAddrKeyboardNextGroupEnabled(0);
             }
             break;
         case EDIT_ADDR_KEYBOARD_INPUT_CANCEL:
             gEditAddr->mResult = EDIT_RESULT_CANCELED;
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             SetUpdateFunction(StartEditAddrClose);
             return;
         case EDIT_ADDR_KEYBOARD_INPUT_OK:
             if (IsEditAddrTextValid() != FALSE) {
-                StartSoundSeq(6);
+                StartSoundSeq(SOUND_SEQ_DECIDE);
                 gEditAddr->mResult = EDIT_RESULT_CONFIRMED;
             } else {
                 gEditAddr->mResult = EDIT_RESULT_INVALID;
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
             }
             gEditAddr->mGroupIndex = EDIT_ADDR_LAST_GROUP;
             gEditAddr->mOamEntry->mAttr01 =
@@ -160,7 +163,7 @@ void UpdateEditAddrInput(void) {
             return;
         default:
             if (gEditAddr->mGroupIndex != EDIT_ADDR_LAST_GROUP || IsEditAddrGroupFull(0x1a) == FALSE) {
-                StartSoundSeq(1);
+                StartSoundSeq(SOUND_SEQ_KEY_INPUT);
                 u8 *text = gEditAddr->mText;
                 s32 groupOffset = gEditAddr->mGroupIndex * 3;
                 if (text[groupOffset + 2] == 0) {
@@ -235,7 +238,7 @@ void UpdateEditAddrSlideOut(void) {
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if (fadeSlotBusy == 0) {
         StartEditAddrKeyboardSlideOut();
-        StartSoundSeq(0x15);
+        StartSoundSeq(SOUND_SEQ_KEYBOARD_OUT);
         SetUpdateFunction(UpdateEditAddrResult);
     }
 }
@@ -254,11 +257,11 @@ void UpdateEditAddrResult(void) {
         return;
     }
     if (result == EDIT_RESULT_INVALID) {
-        CreateMessageBox(6, 3, 1, -1, 0);
+        CreateMessageBox(WIFI_MSG_INVALID_SETTINGS, 3, 1, -1, 0);
         SetUpdateFunction(UpdateEditAddrInvalidMessageResult);
         return;
     }
-    CreateMessageBox(0x47, 2, 1, -1, 0);
+    CreateMessageBox(WIFI_MSG_ASK_SETTINGS_CORRECT, 2, 1, -1, 0);
     SetUpdateFunction(UpdateEditAddrMessageResult);
 }
 
@@ -317,10 +320,10 @@ void UpdateEditAddrMessageResult(void) {
     gEditAddr->mResult = GetMessageBoxResult();
     switch (gEditAddr->mResult) {
         case EDIT_RESULT_CANCELED:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         case EDIT_RESULT_CONFIRMED:
-            StartSoundSeq(0xe);
+            StartSoundSeq(SOUND_SEQ_CONFIRM);
             break;
         default:
             return;
@@ -411,7 +414,7 @@ void UpdateEditAddrInvalidMessageResult(void) {
     int messageAnswer;
     messageAnswer = GetMessageBoxResult();
     if (messageAnswer == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         CloseMessageBox();
         SetUpdateFunction(UpdateEditAddrInvalidMessageClose);
     }

@@ -8,6 +8,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() : mMenuManager(NULL) {
     mRankPokemon.mX = FALSE;
@@ -110,8 +113,10 @@ s32 CMultiPlayCaptureInfo::LoadIconObjects() {
 }
 
 void CMultiPlayCaptureInfo::PrintFixedLabels() {
-    mMenuManager->PrintLabelText(1, CAPTURE_INFO_MENU_OBTAINED_SEALS_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 5), 0x38, 4, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(
+        1, CAPTURE_INFO_MENU_OBTAINED_SEALS_LABEL,
+        mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_OBTAINED_SLATES), 0x38, 4,
+        TEXT_COLOR_ORANGE, 1, FALSE);
 }
 
 void CMultiPlayCaptureInfo::ShowRankPokemon() {
@@ -138,10 +143,11 @@ void CMultiPlayCaptureInfo::ShowRankPokemon() {
                                  assistOffset + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
                                  assistOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, -2);
     mMenuManager->PrintLabelText(1, CAPTURE_INFO_MENU_POKEMON_NAME_LABEL_FIRST,
-                                 mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber), 3, 1, 1,
-                                 0, TRUE);
+                                 mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber), 3, 1,
+                                 TEXT_COLOR_WHITE, 0, TRUE);
     mMenuManager->PrintLabelText(1, CAPTURE_INFO_MENU_PLAYER_NAME_LABEL_FIRST,
-                                 mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0x12), 9, 1, 1, 0, FALSE);
+                                 mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_ALL), 9, 1,
+                                 TEXT_COLOR_WHITE, 0, FALSE);
     isUnlocked = gSaveData.IsMultiPartnerUnlocked(partnerIndex);
     mMenuManager->SetButtonVisible(1, CAPTURE_INFO_MENU_NEW_PARTNER_MARK_FIRST, isUnlocked == FALSE);
     aid = mOwnAid;
@@ -193,9 +199,10 @@ void CMultiPlayCaptureInfo::ShowCatches() {
                                              assistOffset + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
                                              assistOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, -2);
                 mMenuManager->PrintLabelText(
-                    1, row + 3, mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber), 3, 1, 1,
-                    0, TRUE);
-                mMenuManager->PrintLabelText(1, row + 0xc, gCommuDataManager->GetPlayerName(aid), 9, 1, 1, 0, FALSE);
+                    1, row + 3, mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber), 3, 1,
+                    TEXT_COLOR_WHITE, 0, TRUE);
+                mMenuManager->PrintLabelText(1, row + 0xc, gCommuDataManager->GetPlayerName(aid), 9, 1,
+                                             TEXT_COLOR_WHITE, 0, FALSE);
                 isUnlocked = gSaveData.IsMultiPartnerUnlocked(partnerIndex);
                 mMenuManager->SetButtonVisible(1, row + 0x27, isUnlocked == FALSE);
                 mMenuManager->QueueScreenCopy(
@@ -239,7 +246,7 @@ BOOL CMultiPlayCaptureInfo::UpdateTouchInput() {
 }
 
 void CMultiPlayCaptureInfo::PressNextButton() {
-    mMenuManager->SetButtonAnimation(1, CAPTURE_INFO_MENU_NEXT_BUTTON, 1);
+    mMenuManager->SetButtonAnimation(1, CAPTURE_INFO_MENU_NEXT_BUTTON, CAPTURE_INFO_MENU_ANIM_BUTTON_PRESSED);
     mNextLabelOffsetY = 0;
     mMenuManager->ClearLabel(1, CAPTURE_INFO_MENU_NEXT_LABEL, 0);
     ShowNextButton(TRUE, mHasTrade);
@@ -250,8 +257,10 @@ void CMultiPlayCaptureInfo::ShowNextButton(BOOL isShown, BOOL hasTrade) {
     if (isShown != FALSE) {
         mMenuManager->SetButtonVisible(1, CAPTURE_INFO_MENU_NEXT_BUTTON, TRUE);
         mMenuManager->PrintLabelText(1, CAPTURE_INFO_MENU_NEXT_LABEL,
-                                     mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, hasTrade != FALSE ? 6 : 7),
-                                     0x38, mNextLabelOffsetY + 3, 1, 1, FALSE);
+                                     mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE,
+                                                           hasTrade != FALSE ? MSG_MULTI_QUEST_SCORE_GIFT_TIME
+                                                                             : MSG_MULTI_QUEST_SCORE_BACK_TO_PLAZA),
+                                     0x38, mNextLabelOffsetY + 3, TEXT_COLOR_WHITE, 1, FALSE);
         return;
     }
     mMenuManager->SetButtonVisible(1, CAPTURE_INFO_MENU_NEXT_BUTTON, FALSE);

@@ -24,10 +24,12 @@
 #include "vram_load_2d_graphics.h"
 #include "sprite_animation_control.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 void CreateEdit(void) {
     OamEntry *oamEntry;
-    u8 subScreenMessages[2] = {0x3e, 0x3d};
+    u8 subScreenMessages[2] = {WIFI_MSG_ENTER_SSID, WIFI_MSG_ENTER_WEP_KEY};
     s32 secondaryPairFirst;
     s32 secondaryPairSecond;
 
@@ -40,7 +42,7 @@ void CreateEdit(void) {
     LoadEditFilesAndSetBgCnt();
     LoadHlScr(secondaryPairFirst + 9);
     if (secondaryPairSecond == 1) {
-        ShowSubScreenMessage(0x35, -1, 0);
+        ShowSubScreenMessage(WIFI_MSG_WEP_KEY_NEEDED, -1, 0);
     } else {
         ShowSubScreenMessage(subScreenMessages[secondaryPairFirst], -1, 0);
     }
@@ -83,7 +85,7 @@ void UpdateEditFadeIn(void) {
     if ((fadeSlotBusy == 0) &&
         (fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN), fadeSlotBusy == 0)) {
         CreateEditKeyboard();
-        StartSoundSeq(0x14);
+        StartSoundSeq(SOUND_SEQ_KEYBOARD_IN);
         if (gEdit->mCharCount == 0) {
             SetEditKeyboardRemoveCharEnabled(0);
         }
@@ -113,7 +115,7 @@ void UpdateEditInput(void) {
         case EDIT_KEYBOARD_INPUT_REMOVE_CHAR:
             edit = gEdit;
             if (edit->mCharCount != 0) {
-                StartSoundSeq(3);
+                StartSoundSeq(SOUND_SEQ_KEY_REMOVE);
                 edit = gEdit;
                 edit->mCharCount = edit->mCharCount - 1;
                 edit = gEdit;
@@ -125,17 +127,17 @@ void UpdateEditInput(void) {
             }
             break;
         case EDIT_KEYBOARD_INPUT_CANCEL:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             gEdit->mResult = EDIT_RESULT_CANCELED;
             SetUpdateFunction(StartEditClose);
             return;
         case EDIT_KEYBOARD_INPUT_OK:
             if (IsEditTextValid() != FALSE) {
-                StartSoundSeq(6);
+                StartSoundSeq(SOUND_SEQ_DECIDE);
                 gEdit->mResult = EDIT_RESULT_CONFIRMED;
             } else {
                 gEdit->mResult = EDIT_RESULT_INVALID;
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
             }
             gEdit->mOamEntry->mAttr01 =
                 (gEdit->mOamEntry->mAttr01 & OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK) | OAM_ENTRY_EFFECT_HIDDEN;
@@ -147,7 +149,7 @@ void UpdateEditInput(void) {
         default:
             edit = gEdit;
             if (edit->mCharCount != EDIT_TEXT_MAX_CHARS) {
-                StartSoundSeq(1);
+                StartSoundSeq(SOUND_SEQ_KEY_INPUT);
                 edit = gEdit;
                 edit->mText[edit->mCharCount] = keyboardInput;
                 edit = gEdit;
@@ -175,7 +177,7 @@ void UpdateEditFadeOut(void) {
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if (fadeSlotBusy == 0) {
         StartEditKeyboardSlideOut();
-        StartSoundSeq(0x15);
+        StartSoundSeq(SOUND_SEQ_KEYBOARD_OUT);
         SetUpdateFunction(UpdateEditKeyboardOut);
     }
 }
@@ -183,7 +185,7 @@ void UpdateEditFadeOut(void) {
 void UpdateEditKeyboardOut(void) {
     s32 hasKeyboard;
     s32 result;
-    s32 messageIds[2] = {0x47, 0x48};
+    s32 messageIds[2] = {WIFI_MSG_ASK_SETTINGS_CORRECT, WIFI_MSG_ASK_SAVE_SETTINGS};
     s32 secondaryPairSecond;
 
     hasKeyboard = HasEditKeyboard();
@@ -196,7 +198,7 @@ void UpdateEditKeyboardOut(void) {
         return;
     }
     if (result == EDIT_RESULT_INVALID) {
-        CreateMessageBox(6, 3, 1, -1, 0);
+        CreateMessageBox(WIFI_MSG_INVALID_SETTINGS, 3, 1, -1, 0);
         SetUpdateFunction(UpdateEditInvalidMessageResult);
         return;
     }
@@ -291,10 +293,10 @@ void UpdateEditMessageResult(void) {
     gEdit->mResult = GetMessageBoxResult();
     switch (gEdit->mResult) {
         case EDIT_RESULT_CANCELED:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         case EDIT_RESULT_CONFIRMED:
-            StartSoundSeq(0xe);
+            StartSoundSeq(SOUND_SEQ_CONFIRM);
             break;
         default:
             return;
@@ -334,7 +336,7 @@ BOOL IsEditTextValid(void) {
 
     GetSecondaryMenuPair(&secondaryPairFirst, &secondaryPairSecond);
     if (secondaryPairSecond == 1) {
-        ShowSubScreenMessage(0x35, -1, 0);
+        ShowSubScreenMessage(WIFI_MSG_WEP_KEY_NEEDED, -1, 0);
     }
     GetSecondaryMenuPair(&secondaryPairFirst, &secondaryPairSecond);
     if (secondaryPairFirst == 0) {
@@ -369,7 +371,7 @@ void UpdateEditInvalidMessageResult(void) {
     int messageAnswer;
     messageAnswer = GetMessageBoxResult();
     if (messageAnswer == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         CloseMessageBox();
         SetUpdateFunction(UpdateEditInvalidMessageClose);
     }

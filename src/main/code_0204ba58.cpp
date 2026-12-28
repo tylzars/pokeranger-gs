@@ -2,6 +2,7 @@
 #include "main/code_0204e55c.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
 
 CCommuIcon::CCommuIcon() {
     for (s32 i = 0; i < 4; i++) {
@@ -75,19 +76,19 @@ void CCommuIcon::Update(s32 elapsedFrames) {
     u8 *iconBits = &gCommuData.mIconBits;
     for (s32 i = 0; i < 4; i++) {
         if (mIsShown[i] == FALSE && (*iconBits & (1 << i) ? TRUE : FALSE)) {
-            s32 messageId = 0xb;
+            s32 messageId = MSG_COMMU_FIELD_SPEED_INCREASED;
             switch (i) {
                 case 0:
-                    messageId = 0xb;
+                    messageId = MSG_COMMU_FIELD_SPEED_INCREASED;
                     break;
                 case 1:
-                    messageId = 0xd;
+                    messageId = MSG_COMMU_FIELD_DAMAGE_REDUCED;
                     break;
                 case 2:
-                    messageId = 0xc;
+                    messageId = MSG_COMMU_FIELD_POWER_INCREASED;
                     break;
                 case 3:
-                    messageId = 0xe;
+                    messageId = MSG_COMMU_FIELD_PARTNER_POWER_INCREASED;
                     break;
             }
             CCommuFieldUpper *fieldUpper = gCommuFieldUpper;

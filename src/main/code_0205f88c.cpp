@@ -10,6 +10,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 void PartyListBase::Init() {
     MessageFiles *messages = &gMessageFiles;
@@ -92,19 +95,23 @@ void PartyListBase::Init() {
     for (s32 i = 0; i < mPokemonCount; i++) {
         mMenuManager->PrintLabelText(1, PARTY_LIST_MENU_NAME_LIST_LABEL,
                                      messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumbers[i]), 41, i * 22,
-                                     1, 1, TRUE);
+                                     TEXT_COLOR_WHITE, 1, TRUE);
     }
     if (mPokemonCount < 8) {
         mMenuManager->InitLabelTextBox(1, PARTY_LIST_MENU_FRIEND_HEADING_LABEL, 0, FONT_FILE_15, -1, -1);
         mMenuManager->InitLabelTextBox(1, PARTY_LIST_MENU_FIELD_MOVE_HEADING_LABEL, 1, FONT_FILE_15, -1, -1);
         mMenuManager->InitLabelTextBox(1, PARTY_LIST_MENU_ASSIST_HEADING_LABEL, 2, FONT_FILE_15, -1, -1);
         SetRowVisible(7, FALSE);
-        mMenuManager->PrintLabelText(1, PARTY_LIST_MENU_FRIEND_HEADING_LABEL,
-                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 6), 41, 1, 7, 1, FALSE);
+        mMenuManager->PrintLabelText(
+            1, PARTY_LIST_MENU_FRIEND_HEADING_LABEL,
+            messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_FRIEND_POKEMON), 41, 1, TEXT_COLOR_TAN,
+            1, FALSE);
         mMenuManager->PrintLabelText(1, PARTY_LIST_MENU_FIELD_MOVE_HEADING_LABEL,
-                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 41, 1, 11, 1, FALSE);
+                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_FIELD_MOVE),
+                                     41, 1, TEXT_COLOR_BROWN, 1, FALSE);
         mMenuManager->PrintLabelText(1, PARTY_LIST_MENU_ASSIST_HEADING_LABEL,
-                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 4), 37, 1, 11, 1, FALSE);
+                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_POKE_ASSIST),
+                                     37, 1, TEXT_COLOR_BROWN, 1, FALSE);
         s32 visiblePlanes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         GXS_SetVisiblePlane(visiblePlanes ^ GX_PLANEMASK_BG2);
     }
@@ -148,18 +155,18 @@ void PartyListBase::SetRowVisible(s32 row, BOOL isVisible) {
 
 void PartyListBase::SetRowSelected(s32 row, BOOL isSelected) {
     if (isSelected == TRUE) {
-        mMenuManager->SetButtonAnimation(1, row, 1);
+        mMenuManager->SetButtonAnimation(1, row, PARTY_LIST_MENU_ANIM_ROW_SELECTED);
         if (mHasMarker[row] != TRUE) {
             return;
         }
-        mMenuManager->SetButtonAnimation(1, PARTY_LIST_MENU_PARTNER_MARK, 4);
+        mMenuManager->SetButtonAnimation(1, PARTY_LIST_MENU_PARTNER_MARK, PARTY_LIST_MENU_ANIM_PARTNER_MARK_SELECTED);
         return;
     }
-    mMenuManager->SetButtonAnimation(1, row, 0);
+    mMenuManager->SetButtonAnimation(1, row, PARTY_LIST_MENU_ANIM_ROW_UNSELECTED);
     if (mHasMarker[row] != TRUE) {
         return;
     }
-    mMenuManager->SetButtonAnimation(1, PARTY_LIST_MENU_PARTNER_MARK, 3);
+    mMenuManager->SetButtonAnimation(1, PARTY_LIST_MENU_PARTNER_MARK, PARTY_LIST_MENU_ANIM_PARTNER_MARK_UNSELECTED);
 }
 
 PokemonDetail::PokemonDetail() {}
@@ -356,25 +363,30 @@ void PokemonDetail::SetBrowserStateButton(s32 browserState) {
         case BROWSER_ENTRY_MET:
             mMenuManager->SetButtonVisible(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, FALSE);
             break;
-        case BROWSER_ENTRY_CAUGHT:
+        case BROWSER_ENTRY_CAUGHT_RANK_C:
             mMenuManager->SetButtonVisible(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, TRUE);
-            mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, 3);
+            mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_CAUGHT_MARK,
+                                             POKEMON_DETAIL_MENU_ANIM_CAUGHT_MARK_RANK_C);
             break;
-        case BROWSER_ENTRY_CAUGHT_RANK_2:
+        case BROWSER_ENTRY_CAUGHT_RANK_B:
             mMenuManager->SetButtonVisible(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, TRUE);
-            mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, 2);
+            mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_CAUGHT_MARK,
+                                             POKEMON_DETAIL_MENU_ANIM_CAUGHT_MARK_RANK_B);
             break;
-        case BROWSER_ENTRY_CAUGHT_RANK_1:
+        case BROWSER_ENTRY_CAUGHT_RANK_A:
             mMenuManager->SetButtonVisible(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, TRUE);
-            mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, 1);
+            mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_CAUGHT_MARK,
+                                             POKEMON_DETAIL_MENU_ANIM_CAUGHT_MARK_RANK_A);
             break;
-        case BROWSER_ENTRY_CAUGHT_RANK_0:
+        case BROWSER_ENTRY_CAUGHT_RANK_S:
             mMenuManager->SetButtonVisible(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, TRUE);
-            mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, 0);
+            mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_CAUGHT_MARK,
+                                             POKEMON_DETAIL_MENU_ANIM_CAUGHT_MARK_RANK_S);
             break;
         case BROWSER_ENTRY_PARTNER:
             mMenuManager->SetButtonVisible(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, TRUE);
-            mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_CAUGHT_MARK, 4);
+            mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_CAUGHT_MARK,
+                                             POKEMON_DETAIL_MENU_ANIM_CAUGHT_MARK_PARTNER);
             break;
     }
 }

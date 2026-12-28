@@ -13,6 +13,8 @@
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
 #include "game_files.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 struct CapturePokemonParam;
 
@@ -49,7 +51,7 @@ static inline void ResetCaptureSetup(struct CaptureSetup *setup) {
     setup->mFlags = 0;
     setup->mUsesPartner = TRUE;
     setup->mTutorialIndex = 0;
-    setup->mMessageIndex = 1;
+    setup->mMessageIndex = MSG_CAPTURE_OPENING_WILD;
 }
 #pragma opt_loop_invariants off
 static inline ActorAnim *GetTableGroupEntry(SkyCaptureGroupTable *table, s32 groupIndex, s32 entryIndex) {
@@ -125,7 +127,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
         skyContext->mCaptureContext->AddToActorDataList(table->mActorDataId,
                                                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
         if (skyContext->mMode == SKY_MODE_SKY) {
-            table->mMessageIndex = 10;
+            table->mMessageIndex = MSG_CAPTURE_OPENING_LEGENDARY_POKEMON;
             table->mSeqKind = CAPTURE_SEQ_KIND_LEGENDPOKE;
         }
     }
@@ -137,7 +139,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     if (messageFile->TryFinishLoad() == FALSE) {
         mLoadingMessageFiles[0] = messageFile;
     }
-    messageFile = gMessageFiles.FindOrLoad(0x1000000);
+    messageFile = gMessageFiles.FindOrLoad(MESSAGE_FILE_CAPTURE_OPENING);
     if (messageFile->TryFinishLoad() == FALSE) {
         mLoadingMessageFiles[1] = messageFile;
     }
@@ -405,36 +407,37 @@ void CSkyCaptureBeforeState::ShowCaptureMessage() {
 
     browserNumber = gPokeParamTable.GetEntry(groupTable->mGroups[0].mPokemon[0].mDirectionKind)->mBrowserNumber;
     messageFiles = &gMessageFiles;
-    messageText = messageFiles->GetMessage(0x1000000, groupTable->mMessageIndex);
+    messageText = messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, groupTable->mMessageIndex);
     if (groupTable->mGroups[0].mPokemonCount > 1) {
-        if (groupTable->mMessageIndex == 1) {
-            messageText = messageFiles->GetMessage(0x1000000, 0x12);
+        if (groupTable->mMessageIndex == MSG_CAPTURE_OPENING_WILD) {
+            messageText = messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_WILD_MANY);
         }
-        if (groupTable->mMessageIndex == 2) {
-            messageText = messageFiles->GetMessage(0x1000000, 0x13);
+        if (groupTable->mMessageIndex == MSG_CAPTURE_OPENING_CONTROLLED) {
+            messageText = messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_CONTROLLED_MANY);
         }
     }
     nameText = messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, browserNumber);
     if (groupTable->mGroups[0].mPokemonCount > 1) {
-        nameText = messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, 0x1f0);
+        nameText = messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, MSG_POKEMON_NAMES_MANY);
     }
     switch (gSaveData.GetLanguage()) {
         case 1:
             if (groupTable->mGroups[0].mPokemonCount > 1) {
                 OS_SPrintf(text, "%s%s%s%s%s", messageText, " ", nameText, " ",
-                           messageFiles->GetMessage(0x1000000, 0x10));
+                           messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED_MANY));
             } else {
                 OS_SPrintf(text, "%s%s%s%s%s", messageText, " ", nameText, " ",
-                           messageFiles->GetMessage(0x1000000, 0xf));
+                           messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED));
             }
             break;
         case 2:
             if (groupTable->mGroups[0].mPokemonCount > 1) {
                 OS_SPrintf(text, "%s%s%s%s%s", nameText, " ", messageText, " ",
-                           messageFiles->GetMessage(0x1000000, 0x10));
+                           messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED_MANY));
             } else {
-                endText = messageFiles->GetMessage(0x1000000, 0xf);
-                if (groupTable->mMessageIndex == 10 || groupTable->mMessageIndex == 11) {
+                endText = messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED);
+                if (groupTable->mMessageIndex == MSG_CAPTURE_OPENING_LEGENDARY_POKEMON ||
+                    groupTable->mMessageIndex == MSG_CAPTURE_OPENING_RARE_POKEMON) {
                     OS_SPrintf(text, "%s%s%s%s%s", nameText, ", ", messageText, " ", endText);
                 } else {
                     OS_SPrintf(text, "%s%s%s%s%s", nameText, " ", messageText, " ", endText);
@@ -444,36 +447,42 @@ void CSkyCaptureBeforeState::ShowCaptureMessage() {
         case 3:
             if (groupTable->mGroups[0].mPokemonCount > 1) {
                 OS_SPrintf(text, "%s%s%s%s%s", nameText, " ", messageText, " ",
-                           messageFiles->GetMessage(0x1000000, 0x10));
+                           messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED_MANY));
             } else {
                 OS_SPrintf(text, "%s%s%s%s%s", nameText, " ", messageText, " ",
-                           messageFiles->GetMessage(0x1000000, 0xf));
+                           messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED));
             }
             break;
         case 4:
             if (groupTable->mGroups[0].mPokemonCount > 1) {
-                OS_SPrintf(text, "%s%s%s%s%s", messageFiles->GetMessage(0x1000000, 0x10), " ", nameText, " ",
-                           messageText);
+                OS_SPrintf(text, "%s%s%s%s%s",
+                           messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED_MANY),
+                           " ", nameText, " ", messageText);
             } else {
-                OS_SPrintf(text, "%s%s%s%s%s", messageFiles->GetMessage(0x1000000, 0xf), " ", nameText, " ",
-                           messageText);
+                OS_SPrintf(text, "%s%s%s%s%s",
+                           messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED), " ",
+                           nameText, " ", messageText);
             }
             break;
         case 5:
             if (groupTable->mGroups[0].mPokemonCount > 1) {
-                OS_SPrintf(text, "%s%s%s%s%s", messageFiles->GetMessage(0x1000000, 0x10), " ", nameText, " ",
-                           messageText);
-            } else if (groupTable->mMessageIndex == 10 || groupTable->mMessageIndex == 11) {
-                OS_SPrintf(text, "%s%s%s%s%s", messageFiles->GetMessage(0x1000000, 0xf), " ", nameText, ", ",
-                           messageText);
+                OS_SPrintf(text, "%s%s%s%s%s",
+                           messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED_MANY),
+                           " ", nameText, " ", messageText);
+            } else if (groupTable->mMessageIndex == MSG_CAPTURE_OPENING_LEGENDARY_POKEMON ||
+                       groupTable->mMessageIndex == MSG_CAPTURE_OPENING_RARE_POKEMON) {
+                OS_SPrintf(text, "%s%s%s%s%s",
+                           messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED), " ",
+                           nameText, ", ", messageText);
             } else {
-                OS_SPrintf(text, "%s%s%s%s%s", messageFiles->GetMessage(0x1000000, 0xf), " ", nameText, " ",
-                           messageText);
+                OS_SPrintf(text, "%s%s%s%s%s",
+                           messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED), " ",
+                           nameText, " ", messageText);
             }
             break;
     }
     mMessage.mFlags |= (SKY_OBJ_MESSAGE_SHOWN | SKY_OBJ_MESSAGE_FIT_TEXT | SKY_OBJ_MESSAGE_HAS_WINDOW);
-    mMessage.PrintMessage((const u8 *) text, 1);
+    mMessage.PrintMessage((const u8 *) text, TEXT_COLOR_WHITE);
     mMessage.SetMessagePosition(0x100000, 0xa8000, FALSE);
     mMessage.Enable();
 }
@@ -498,7 +507,7 @@ BOOL CSkyCaptureBeforeState::UpdateRise() {
 }
 
 void CSkyCaptureBeforeState::Leave(CSkyContext *context) {
-    gMessageFiles.Unload(0x1000000);
+    gMessageFiles.Unload(MESSAGE_FILE_CAPTURE_OPENING);
     CActorManage::ReleaseActors();
     mMessage.ReleaseText();
 }

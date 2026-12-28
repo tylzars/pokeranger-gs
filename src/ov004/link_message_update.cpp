@@ -14,13 +14,15 @@
 #include "ov004/sound_data.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 void SetupLinkMessage(void) {
     LoadLinkMessageFileAndSetBgCnt();
-    PrintMessage(0x1e);
+    PrintMessage(WIFI_MSG_TRANSFERRING);
     CreateAnimatedIcon(0);
     CreateLinkLevel(1);
-    StartSoundSeq(0xb);
+    StartSoundSeq(SOUND_SEQ_WAITING);
     SetUpdateFunction(StartLinkMessageFadeIn);
 }
 
@@ -90,15 +92,15 @@ void LinkMessageResultCallback(int callbackResult) {
         ResetApEntries();
         gLinkMessageResult = 1;
         StopSoundSeq();
-        StartSoundSeq(0x10);
+        StartSoundSeq(SOUND_SEQ_SUCCESS);
     } else if (callbackResult == 3) {
         gLinkMessageResult = 2;
         StopSoundSeq();
-        StartSoundSeq(0x12);
+        StartSoundSeq(SOUND_SEQ_FAILURE);
     } else {
         gLinkMessageResult = 0;
         StopSoundSeq();
-        StartSoundSeq(0x12);
+        StartSoundSeq(SOUND_SEQ_FAILURE);
     }
     SetChildWaitCallback(NULL);
     StartChildWaitStop();

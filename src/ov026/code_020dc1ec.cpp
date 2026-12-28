@@ -6,6 +6,9 @@
 #include "sound_ids.h"
 #include "menu_parts.h"
 #include "message_files.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 // CMultiPlayQuestSelectMemberScene::mViewKind
 #define MEMBER_SELECT_VIEW_NO_HOSTS 0
@@ -88,7 +91,10 @@ void CMultiPlayQuestSelectMemberScene::UpdateHostList(CommuHostList *hosts) {
 
 void CMultiPlayQuestSelectMemberScene::InitList() {
     mMenuManager.CreateScrollList(7, 0, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
-    mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
+    mMenuManager.SetScrollButtonAnimations(
+        QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_UP_PRESSED, QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_UP_RELEASED,
+        QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_UP_DISABLED, QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_DOWN_PRESSED,
+        QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_DOWN_RELEASED, QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_DOWN_DISABLED);
     RefreshHostList();
 }
 
@@ -109,7 +115,8 @@ void CMultiPlayQuestSelectMemberScene::PrintListRow(s32 row, s32 index) {
         host = mHostList.Get(index);
         QueueQuestKindIcon(GetMultiQuestKind(host->mQuestId), row);
         OS_SPrintf(nameText, "%s", host->mName);
-        mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_LIST_LABEL, nameText, 3, (row << 4) + 1, 1, 0, FALSE);
+        mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_LIST_LABEL, nameText, 3, (row << 4) + 1,
+                                    TEXT_COLOR_WHITE, 0, FALSE);
         return;
     }
     QueueQuestKindIcon(8, row);
@@ -150,10 +157,14 @@ void CMultiPlayQuestSelectMemberScene::SetView(s32 viewKind) {
         case MEMBER_SELECT_VIEW_HOST_LIST:
             GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             mMenuManager.SetScrollListEnabled(TRUE);
-            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL,
-                                        mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 7), 0x34, 0, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL,
-                                        mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 8), 0x48, 0, 1, 1, FALSE);
+            mMenuManager.PrintLabelText(
+                0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL,
+                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, MSG_MULTI_QUEST_MENU_TEAMS_AVAILABLE), 0x34, 0,
+                TEXT_COLOR_ORANGE, 1, FALSE);
+            mMenuManager.PrintLabelText(
+                0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL,
+                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, MSG_MULTI_QUEST_MENU_JOIN_TEAM), 0x48, 0,
+                TEXT_COLOR_WHITE, 1, FALSE);
             mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON, TRUE);
             mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON, TRUE);
             mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_UP_BUTTON, TRUE);
@@ -164,10 +175,14 @@ void CMultiPlayQuestSelectMemberScene::SetView(s32 viewKind) {
         case MEMBER_SELECT_VIEW_NO_HOSTS:
             GX_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
             mMenuManager.SetScrollListEnabled(FALSE);
-            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL,
-                                        mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 9), 0x34, 0, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_MESSAGE_LABEL,
-                                        mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 0xa), 0, 0, 1, 0, FALSE);
+            mMenuManager.PrintLabelText(
+                0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL,
+                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, MSG_MULTI_QUEST_MENU_SEARCHING), 0x34, 0,
+                TEXT_COLOR_ORANGE, 1, FALSE);
+            mMenuManager.PrintLabelText(
+                0, QUEST_SELECT_LOWER_MENU_MESSAGE_LABEL,
+                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, MSG_MULTI_QUEST_MENU_SCANNING_FOR_LEADER), 0, 0,
+                TEXT_COLOR_WHITE, 0, FALSE);
             mMenuManager.ClearLabel(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL, 0);
             mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON, TRUE);
             mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON, FALSE);
@@ -179,11 +194,14 @@ void CMultiPlayQuestSelectMemberScene::SetView(s32 viewKind) {
         case MEMBER_SELECT_VIEW_RETRY_WAIT:
             GX_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
             mMenuManager.SetScrollListEnabled(FALSE);
-            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL,
-                                        mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 0xc), 0x34, 0, 3, 1,
-                                        FALSE);
-            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_MESSAGE_LABEL,
-                                        mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 0xd), 0, 0, 1, 0, FALSE);
+            mMenuManager.PrintLabelText(
+                0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL,
+                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, MSG_MULTI_QUEST_MENU_COMM_ERROR), 0x34, 0,
+                TEXT_COLOR_ORANGE, 1, FALSE);
+            mMenuManager.PrintLabelText(
+                0, QUEST_SELECT_LOWER_MENU_MESSAGE_LABEL,
+                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, MSG_MULTI_QUEST_MENU_LEADER_FAILED), 0, 0,
+                TEXT_COLOR_WHITE, 0, FALSE);
             mMenuManager.ClearLabel(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL, 0);
             mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON, FALSE);
             mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON, FALSE);

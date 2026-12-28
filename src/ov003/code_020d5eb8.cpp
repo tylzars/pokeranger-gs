@@ -13,6 +13,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CCaptureUpperNormalScreen::CCaptureUpperNormalScreen() {}
 
@@ -334,7 +337,8 @@ void CCaptureUpperNormalScreen::InitTextBoxes() {
     boxIndex = 0;
     mMenuManager.InitLabelTextBox(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_LABEL, boxIndex++, FONT_FILE_15, -1, -1);
     mMenuManager.PrintLabelText(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_LABEL,
-                                gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_ADD, 1), 0x28, 1, 3, 1, FALSE);
+                                gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_ADD, MSG_BROWSER_ADD_POKEMON), 0x28, 1,
+                                TEXT_COLOR_ORANGE, 1, FALSE);
     mMenuManager.SetButtonPriority(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_IMAGE, 1);
     struct CaptureUpperRowComponents *components = gCaptureUpperRowComponents;
     row = 0;
@@ -362,7 +366,7 @@ void CCaptureUpperNormalScreen::PrintPokemonNames() {
             mMenuManager.PrintLabelText(
                 1, components->mRestComponentIds[3],
                 messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber),
-                0x20, 1, 1, 1, TRUE);
+                0x20, 1, TEXT_COLOR_WHITE, 1, TRUE);
         }
         components++;
     }
@@ -504,8 +508,10 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
         lowPair = 59;
         hundredths = 99;
     }
-    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_6, hundredths % 10 + 0xe);
-    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_5, hundredths / 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_6,
+                                    hundredths % 10 + CAPTURE_UPPER_NORMAL_MENU_ANIM_SMALL_DIGIT_0);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_5,
+                                    hundredths / 10 + CAPTURE_UPPER_NORMAL_MENU_ANIM_SMALL_DIGIT_0);
     mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_4, lowPair % 10);
     mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_3, lowPair / 10);
     mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_2, highPair % 10);
@@ -521,8 +527,10 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
         highPair = 59;
         lowPair = 99;
     }
-    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_LOOP_TIME_DIGIT_4, lowPair % 10 + 0xe);
-    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_LOOP_TIME_DIGIT_3, lowPair / 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_LOOP_TIME_DIGIT_4,
+                                    lowPair % 10 + CAPTURE_UPPER_NORMAL_MENU_ANIM_SMALL_DIGIT_0);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_LOOP_TIME_DIGIT_3,
+                                    lowPair / 10 + CAPTURE_UPPER_NORMAL_MENU_ANIM_SMALL_DIGIT_0);
     mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_LOOP_TIME_DIGIT_2, highPair % 10);
     mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_LOOP_TIME_DIGIT_1, highPair / 10);
     mHighestComboCount = mPlayer->mStats.mHighestCombo;

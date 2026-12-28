@@ -18,6 +18,7 @@
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
 
 CFieldTargetClearState gFieldTargetClearState;
 
@@ -111,7 +112,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case TARGET_CLEAR_STATE_ASK_CLEAR:
-            StartQuestion(2);
+            StartQuestion(MSG_FIELD_SYSTEM_ASK_CLEAR_TARGET);
             mState = TARGET_CLEAR_STATE_ANSWER_CLEAR;
             break;
         case TARGET_CLEAR_STATE_ANSWER_CLEAR: {
@@ -126,7 +127,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
             break;
         }
         case TARGET_CLEAR_STATE_ASK_QUIT:
-            StartQuestion(3);
+            StartQuestion(MSG_FIELD_SYSTEM_ASK_CANCEL);
             mState = TARGET_CLEAR_STATE_ANSWER_QUIT;
             break;
         case TARGET_CLEAR_STATE_ANSWER_QUIT: {
@@ -1588,10 +1589,10 @@ void CFieldTargetClearState::StartPokemonExit(s32 unused, s32 unused2) {
 
     window = &gMessageWindow;
     if (mNeedsSeveralPokemon == TRUE) {
-        entry = 0x1a;
+        entry = MSG_FIELD_SYSTEM_THANK_YOU_SO_MUCH;
     } else {
         window->SetMessageParam(0, GetBrowserNumber(mPokemon[0]));
-        entry = 0x19;
+        entry = MSG_FIELD_SYSTEM_THANK_YOU_NAME;
     }
     window->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, entry, 0, 1, 0, TRUE, 1, FALSE);
     timer = 0x1e;

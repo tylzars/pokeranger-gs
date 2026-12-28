@@ -11,13 +11,14 @@
 #include "ov004/sub_screen_message.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/wifi_messages.h"
 
 char gConnectDoneXb4MultiNscName[20] = "char/xb4Multi.nsc.l";
 
 void SetupConnectDone(void) {
     gConnectDoneFrames = 0;
     LoadConnectDoneFileAndSetBgCnt();
-    PrintMessage(0x2d);
+    PrintMessage(WIFI_MSG_CONNECTION_SUCCESSFUL);
     SetUpdateFunction(StartConnectDoneFadeIn);
 }
 

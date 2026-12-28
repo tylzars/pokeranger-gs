@@ -13,6 +13,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CCaptureUpperResultScreen::CCaptureUpperResultScreen() {}
 
@@ -113,7 +116,8 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
         case CAPTURE_RESULT_LOAD_STEP_RANK_FILES:
             if (mMenuManager.AdvanceObjLoads() != 0) {
                 mLoadStep = CAPTURE_RESULT_LOAD_STEP_DONE;
-                mMenuManager.SetExtObjAnimation(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, mRankObjFiles, 0);
+                mMenuManager.SetExtObjAnimation(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, mRankObjFiles,
+                                                CAPTURE_RESULT_UPPER_MENU_ANIM_RANK_ICON_STILL);
                 InitSlideIn();
                 InitPrompt();
             }
@@ -215,9 +219,18 @@ void CCaptureUpperResultScreen::InitValues() {
 }
 
 // Message of each result bonus, by bonus id.
-s32 gResultBonusMessages[31] = {0,    1,    2,    3,    4,    5,    5,    7,    8,    9,    0xa,
-                                0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
-                                0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e};
+s32 gResultBonusMessages[31] = {
+    MSG_CAPTURE_RESULT_NO_BONUS_NAME,    MSG_CAPTURE_RESULT_RAPID_CAPTURE, MSG_CAPTURE_RESULT_MACH_CAPTURE,
+    MSG_CAPTURE_RESULT_BOSS_CAPTURE,     MSG_CAPTURE_RESULT_NO_DAMAGE,     MSG_CAPTURE_RESULT_NO_DAMAGE_2,
+    MSG_CAPTURE_RESULT_NO_DAMAGE_2,      MSG_CAPTURE_RESULT_LOOPS_5,       MSG_CAPTURE_RESULT_LOOPS_10,
+    MSG_CAPTURE_RESULT_LOOPS_15,         MSG_CAPTURE_RESULT_LOOPS_20,      MSG_CAPTURE_RESULT_LOOPS_25,
+    MSG_CAPTURE_RESULT_LOOPS_30,         MSG_CAPTURE_RESULT_LOOPS_35,      MSG_CAPTURE_RESULT_LOOPS_40,
+    MSG_CAPTURE_RESULT_LOOPS_45,         MSG_CAPTURE_RESULT_LOOPS_50,      MSG_CAPTURE_RESULT_MAX_LOOPS,
+    MSG_CAPTURE_RESULT_QUICK_LOOP,       MSG_CAPTURE_RESULT_MACH_LOOP,     MSG_CAPTURE_RESULT_CHARGE_CAPTURE,
+    MSG_CAPTURE_RESULT_CHARGE_CAPTURE_2, MSG_CAPTURE_RESULT_LONG_LINE,     MSG_CAPTURE_RESULT_LONG_LINE_2,
+    MSG_CAPTURE_RESULT_LONG_LINE_3,      MSG_CAPTURE_RESULT_LOOPS_30_PLUS, MSG_CAPTURE_RESULT_LOOPS_50_PLUS,
+    MSG_CAPTURE_RESULT_CAPTURE_10,       MSG_CAPTURE_RESULT_CAPTURE_100,   MSG_CAPTURE_RESULT_GOOD_ASSIST,
+    MSG_CAPTURE_RESULT_NO_RELEASE};
 struct CaptureResultRowComponents gCaptureResultRowComponents[8] = {
     {{CAPTURE_RESULT_UPPER_MENU_ROW_IMAGE_8, CAPTURE_RESULT_UPPER_MENU_BONUS_NAME_LABEL_8,
       CAPTURE_RESULT_UPPER_MENU_ROW_8_DIGIT_2, CAPTURE_RESULT_UPPER_MENU_ROW_8_DIGIT_1}},
@@ -276,21 +289,21 @@ void CCaptureUpperResultScreen::SetupBonusRows() {
             mMenuManager.InitLabelTextBox(1, row + 8, row, FONT_FILE_15, -1, -1);
             mMenuManager.PrintLabelText(
                 1, row + 8, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, gResultBonusMessages[bonusId]), 2, 1,
-                5, 0, FALSE);
+                TEXT_COLOR_YELLOW, 0, FALSE);
             points = resultBonus->GetCategoryPoints(index);
             menu = &mMenuManager;
             component = row + 0x1c;
             if (points >= 0xa) {
-                menu->SetButtonAnimation(1, component, points / 0xa + 0xa);
+                menu->SetButtonAnimation(1, component, points / 0xa + CAPTURE_RESULT_UPPER_MENU_ANIM_SMALL_DIGIT_0);
             } else {
                 menu->SetButtonVisible(1, component, FALSE);
             }
-            mMenuManager.SetButtonAnimation(1, row + 0x14, points % 0xa + 0xa);
+            mMenuManager.SetButtonAnimation(1, row + 0x14, points % 0xa + CAPTURE_RESULT_UPPER_MENU_ANIM_SMALL_DIGIT_0);
             row++;
         }
     }
     for (emptyRow = 0; emptyRow < (8 - bonusCount); emptyRow++) {
-        mMenuManager.SetButtonAnimation(1, emptyRow, 1);
+        mMenuManager.SetButtonAnimation(1, emptyRow, CAPTURE_RESULT_UPPER_MENU_ANIM_ROW_EMPTY);
         mMenuManager.SetButtonVisible(1, emptyRow + 0x14, FALSE);
         mMenuManager.SetButtonVisible(1, emptyRow + 0x1c, FALSE);
     }
@@ -316,9 +329,11 @@ void CCaptureUpperResultScreen::InitTextBoxes() {
 
 void CCaptureUpperResultScreen::PrintPanelLabels() {
     mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_HEADING_LABEL,
-                                gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x1f), 2, 1, 3, 0, FALSE);
+                                gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_STYLER_LEVEL),
+                                2, 1, TEXT_COLOR_ORANGE, 0, FALSE);
     mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_POINTS_HEADING_LABEL,
-                                gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x20), 2, 1, 3, 0, FALSE);
+                                gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_EXP_POINTS), 2,
+                                1, TEXT_COLOR_ORANGE, 0, FALSE);
 }
 
 #pragma opt_strength_reduction off
@@ -366,7 +381,8 @@ void CCaptureUpperResultScreen::InitSlideIn() {
 void CCaptureUpperResultScreen::InitPrompt() {
     mMenuManager.SetButtonsAndExtObjsVisible(0, FALSE);
     mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_SKIP_PROMPT_LABEL,
-                                gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 0x40, 3, 9, 1, FALSE);
+                                gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_TOUCH_TO_SKIP),
+                                0x40, 3, TEXT_COLOR_GREEN, 1, FALSE);
 }
 
 void CCaptureUpperResultScreen::UpdateBonusPhase() {
@@ -557,7 +573,8 @@ void CCaptureUpperResultScreen::UpdateRankStamp() {
                 if (mRank == CAPTURE_RESULT_RANK_S) {
                     mStampState = CAPTURE_RESULT_STAMP_STATE_S_RANK;
                     mStampTimer = 0x14;
-                    mMenuManager.SetExtObjAnimation(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, mRankObjFiles, 1);
+                    mMenuManager.SetExtObjAnimation(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, mRankObjFiles,
+                                                    CAPTURE_RESULT_UPPER_MENU_ANIM_RANK_ICON_S_RANK);
                 }
             }
             mMenuManager.SetExtObjVisible(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, TRUE);
@@ -571,7 +588,8 @@ void CCaptureUpperResultScreen::UpdateRankStamp() {
             mStampTimer = timer - 1;
             if (timer == 0) {
                 mStampState = CAPTURE_RESULT_STAMP_STATE_DONE;
-                mMenuManager.SetExtObjAnimation(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, mRankObjFiles, 0);
+                mMenuManager.SetExtObjAnimation(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, mRankObjFiles,
+                                                CAPTURE_RESULT_UPPER_MENU_ANIM_RANK_ICON_STILL);
             }
             timeLeft = mStampTimer;
             if (timeLeft != 0xe || (rank = mRank) != CAPTURE_RESULT_RANK_S) {
@@ -816,7 +834,8 @@ void CCaptureUpperResultScreen::PrintPowerGain() {
     }
     mFlags = flags | CAPTURE_RESULT_FLAG_POWER_GAIN;
     mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_LABEL,
-                                messages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x21), 2, 1, 3, 0, FALSE);
+                                messages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_STYLER_POWER), 2,
+                                1, TEXT_COLOR_ORANGE, 0, FALSE);
 }
 
 void CCaptureUpperResultScreen::PrintGaugeMaxGain() {
@@ -830,7 +849,8 @@ void CCaptureUpperResultScreen::PrintGaugeMaxGain() {
     mFlags = flags | CAPTURE_RESULT_FLAG_GAUGE_GAIN;
     gSaveData.GetLanguage();
     mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_LABEL,
-                                messages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x22), 2, 1, 3, 0, FALSE);
+                                messages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_STYLER_ENERGY), 2,
+                                1, TEXT_COLOR_ORANGE, 0, FALSE);
 }
 
 void CCaptureUpperResultScreen::UpdatePrompt() {
@@ -838,8 +858,10 @@ void CCaptureUpperResultScreen::UpdatePrompt() {
         return;
     }
     if (mContext->IsBlinkLit() != 0) {
-        mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_SKIP_PROMPT_LABEL,
-                                    gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 0x40, 3, 9, 1, FALSE);
+        mMenuManager.PrintLabelText(
+            0, CAPTURE_RESULT_LOWER_MENU_SKIP_PROMPT_LABEL,
+            gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_TOUCH_TO_SKIP), 0x40, 3,
+            TEXT_COLOR_GREEN, 1, FALSE);
         mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_SKIP_PROMPT_ICON, TRUE);
         return;
     }

@@ -14,6 +14,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
 
 void CDownloadMissionEndScene::LoadResource() {
     SaveData *saveData = &gSaveData;
@@ -178,7 +179,8 @@ s32 CDownloadMissionEndScene::Update() {
             }
             break;
         case DOWNLOAD_END_STATE_BROKEN_MESSAGE:
-            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3e, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_SAVE_CORRUPTED, 0, 1, 0, TRUE, 1,
+                                        FALSE);
             gScreenFaders.StartFadeIn(0, 5, FADE_COLOR_LAST);
             gScreenFaders.StartFadeIn(1, 5, FADE_COLOR_LAST);
             mState = DOWNLOAD_END_STATE_WAIT_MESSAGE;
@@ -190,7 +192,7 @@ s32 CDownloadMissionEndScene::Update() {
             }
             break;
         case DOWNLOAD_END_STATE_ERROR_MESSAGE:
-            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_DATA_READ_FAILED, 0, 1, 0, TRUE, 1, FALSE);
             gScreenFaders.StartFadeIn(0, 5, FADE_COLOR_LAST);
             gScreenFaders.StartFadeIn(1, 5, FADE_COLOR_LAST);
             mState = DOWNLOAD_END_STATE_HALT;

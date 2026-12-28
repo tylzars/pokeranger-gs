@@ -17,6 +17,8 @@
 #include "code_020757a8.h"
 #include "code_020779a0.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 BOOL ExchangeKeyPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
@@ -26,7 +28,7 @@ void SetupExchangeKey(void) {
     gExchangeKeyShowNext = FALSE;
     LoadExchangeKeyFileAndSetBgCnt();
     LoadHlSetScr();
-    PrintMessage(0x2a);
+    PrintMessage(WIFI_MSG_SIMPLE_START_PRESS_AGAIN);
     CreateAnimatedIcon(2);
     SetUpdateFunction(StartExchangeKeyFadeIn);
 }
@@ -93,7 +95,7 @@ void UpdateExchangeKeyResult(void) {
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StopSoundSeq();
-        StartSoundSeq(7);
+        StartSoundSeq(SOUND_SEQ_CANCEL);
         SetUpdateFunction(StartExchangeKeyClose);
     }
 }
@@ -160,16 +162,16 @@ void UpdateExchangeKeyOutcome(void) {
         case EXCHANGE_OUTCOME_ENDED_WITHOUT_RESULT:
             gExchangeKeyShowNext = FALSE;
             StopSoundSeq();
-            StartSoundSeq(9);
-            CreateMessageBox(0xd, 1, 1, -1, 0);
+            StartSoundSeq(SOUND_SEQ_ERROR);
+            CreateMessageBox(WIFI_MSG_SIMPLE_START_FAILED, 1, 1, -1, 0);
             DisableButtonTouch();
             SetUpdateFunction(UpdateExchangeKeyMessageResult);
             return;
         case EXCHANGE_OUTCOME_UNUSABLE_RESULT:
             gExchangeKeyShowNext = FALSE;
             StopSoundSeq();
-            StartSoundSeq(0x12);
-            CreateMessageBox(0xe, 1, 1, -1, 0);
+            StartSoundSeq(SOUND_SEQ_FAILURE);
+            CreateMessageBox(WIFI_MSG_SECURITY_NOT_SUPPORTED, 1, 1, -1, 0);
             DisableButtonTouch();
             SetUpdateFunction(UpdateExchangeKeyMessageResult);
             return;

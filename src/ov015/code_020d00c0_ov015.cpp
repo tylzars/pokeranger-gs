@@ -16,6 +16,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CQuestScene::CQuestScene() {
     gSoundManager.ResetToMenuGroup();
@@ -174,19 +177,24 @@ void CQuestScene::LoadResource() {
     mMenuManager.CreateScrollList(7, mListedCount, 0x100, 16, 40, 0xd0, 0x70, QUEST_LOWER_MENU_UP_BUTTON,
                                   QUEST_LOWER_MENU_DOWN_BUTTON, QUEST_LOWER_MENU_SCROLL_BAR_BUTTON,
                                   QUEST_LOWER_MENU_ROW_CURSOR, 3);
-    mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
+    mMenuManager.SetScrollButtonAnimations(
+        QUEST_LOWER_MENU_ANIM_SCROLL_UP_PRESSED, QUEST_LOWER_MENU_ANIM_SCROLL_UP_RELEASED,
+        QUEST_LOWER_MENU_ANIM_SCROLL_UP_DISABLED, QUEST_LOWER_MENU_ANIM_SCROLL_DOWN_PRESSED,
+        QUEST_LOWER_MENU_ANIM_SCROLL_DOWN_RELEASED, QUEST_LOWER_MENU_ANIM_SCROLL_DOWN_DISABLED);
     for (s32 row = 0; row < 7; row++) {
         DrawRow(row, row);
     }
-    mMenuManager.PrintLabelText(0, QUEST_LOWER_MENU_ACCEPTED_LABEL, messages->GetMessage(MESSAGE_FILE_QUEST_MENU, 2),
-                                38, 3, 5, 1, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_LOWER_MENU_ACCEPTED_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_QUEST_MENU, MSG_QUEST_MENU_ACCEPTED), 38, 3,
+                                TEXT_COLOR_YELLOW, 1, FALSE);
     char text[4];
     OS_SPrintf(text, "%02d", mOngoingCount);
-    mMenuManager.PrintLabelText(0, QUEST_LOWER_MENU_ACCEPTED_COUNT_LABEL, text, 14, 3, 5, 1, FALSE);
-    mMenuManager.PrintLabelText(0, QUEST_LOWER_MENU_CLEARED_LABEL, messages->GetMessage(MESSAGE_FILE_QUEST_MENU, 3), 36,
-                                3, 5, 1, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_LOWER_MENU_ACCEPTED_COUNT_LABEL, text, 14, 3, TEXT_COLOR_YELLOW, 1, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_LOWER_MENU_CLEARED_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_QUEST_MENU, MSG_QUEST_MENU_CLEARED), 36, 3,
+                                TEXT_COLOR_YELLOW, 1, FALSE);
     OS_SPrintf(text, "%02d", mDoneCount);
-    mMenuManager.PrintLabelText(0, QUEST_LOWER_MENU_CLEARED_COUNT_LABEL, text, 12, 3, 5, 1, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_LOWER_MENU_CLEARED_COUNT_LABEL, text, 12, 3, TEXT_COLOR_YELLOW, 1, FALSE);
     ShowListKind(mListKind);
     if (gSaveData.GetSaveValue(SAVE_VALUE_FIRST_AREAS_HIDDEN) == 1) {
         mMenuManager.QueueScreenCopy(1, QUEST_UPPER_MENU_COPY_FIRST_AREAS_HIDDEN);
@@ -271,7 +279,7 @@ s32 CQuestScene::Update() {
                 break;
             case QUEST_LOWER_MENU_CLOSE_BUTTON:
                 sound->StartSeqArc(SE_MEN_CLOSE_01);
-                mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_CLOSE_BUTTON, 1);
+                mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_CLOSE_BUTTON, QUEST_LOWER_MENU_ANIM_BUTTON_PRESSED);
                 gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
                 gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 mState = QUEST_SCENE_STATE_FADE_OUT;
@@ -281,7 +289,7 @@ s32 CQuestScene::Update() {
         pressed = gKeyInput.GetPadKey()->mPressed;
         if ((u16) (pressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_CLOSE_BUTTON, 1);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_CLOSE_BUTTON, QUEST_LOWER_MENU_ANIM_BUTTON_PRESSED);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = QUEST_SCENE_STATE_FADE_OUT;
@@ -363,8 +371,8 @@ void CQuestScene::DrawRow(s32 row, s32 listIndex) {
             mMenuManager.QueueScreenCopy(0, row);
         }
         mMenuManager.PrintLabelText(0, QUEST_LOWER_MENU_LIST_LABEL,
-                                    (messages->GetMessage(MESSAGE_FILE_QUEST_TITLES, quest + 1)), 4, (row << 4) + 1, 1,
-                                    0, FALSE);
+                                    (messages->GetMessage(MESSAGE_FILE_QUEST_TITLES, quest + 1)), 4, (row << 4) + 1,
+                                    TEXT_COLOR_WHITE, 0, FALSE);
         return;
     }
     mMenuManager.QueueScreenCopy(0, row);
@@ -479,26 +487,33 @@ s32 gQuestMarkerPositions[124] = {
 void CQuestScene::ShowListKind(s32 listKind) {
     mMenuManager.ClearLabel(0, QUEST_LOWER_MENU_LIST_KIND_LABEL, 0);
     mMenuManager.PrintLabelText(0, QUEST_LOWER_MENU_LIST_KIND_LABEL,
-                                (gMessageFiles.GetMessage(MESSAGE_FILE_QUEST_MENU, listKind + 1)), 0x28, 2, 3, 1,
-                                FALSE);
+                                (gMessageFiles.GetMessage(MESSAGE_FILE_QUEST_MENU, listKind + 1)), 0x28, 2,
+                                TEXT_COLOR_ORANGE, 1, FALSE);
     switch (listKind) {
         case QUEST_LIST_ALL:
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ALL_BUTTON, 0);
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ACCEPTED_BUTTON, 4);
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_CLEARED_BUTTON, 7);
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_LIST_KIND_ICON, 9);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ALL_BUTTON, QUEST_LOWER_MENU_ANIM_ALL_TAB_SELECTED);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ACCEPTED_BUTTON,
+                                            QUEST_LOWER_MENU_ANIM_ACCEPTED_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_CLEARED_BUTTON,
+                                            QUEST_LOWER_MENU_ANIM_CLEARED_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_LIST_KIND_ICON, QUEST_LOWER_MENU_ANIM_LIST_ICON_ALL);
             break;
         case QUEST_LIST_ONGOING:
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ALL_BUTTON, 1);
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ACCEPTED_BUTTON, 3);
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_CLEARED_BUTTON, 7);
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_LIST_KIND_ICON, 0xa);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ALL_BUTTON, QUEST_LOWER_MENU_ANIM_ALL_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ACCEPTED_BUTTON,
+                                            QUEST_LOWER_MENU_ANIM_ACCEPTED_TAB_SELECTED);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_CLEARED_BUTTON,
+                                            QUEST_LOWER_MENU_ANIM_CLEARED_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_LIST_KIND_ICON,
+                                            QUEST_LOWER_MENU_ANIM_LIST_ICON_ONGOING);
             break;
         case QUEST_LIST_DONE:
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ALL_BUTTON, 1);
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ACCEPTED_BUTTON, 4);
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_CLEARED_BUTTON, 6);
-            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_LIST_KIND_ICON, 0xb);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ALL_BUTTON, QUEST_LOWER_MENU_ANIM_ALL_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_ACCEPTED_BUTTON,
+                                            QUEST_LOWER_MENU_ANIM_ACCEPTED_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_CLEARED_BUTTON,
+                                            QUEST_LOWER_MENU_ANIM_CLEARED_TAB_SELECTED);
+            mMenuManager.SetButtonAnimation(0, QUEST_LOWER_MENU_LIST_KIND_ICON, QUEST_LOWER_MENU_ANIM_LIST_ICON_DONE);
             break;
     }
 }
@@ -594,20 +609,21 @@ void CQuestScene::PrintQuestDetails() {
                                       markerPositions[markerIndex + 1] + 0x38);
     SetQuestButtonVisible(&mMenuManager, 1, 0, TRUE);
     PrintLabelTextWrapper(&mMenuManager, 1, 2, messages->GetMessage(MESSAGE_FILE_QUEST_TITLES, mSelectedQuest + 1),
-                          0x58, 2, 1, 1, 0);
+                          0x58, 2, TEXT_COLOR_WHITE, 1, 0);
     PrintLabelTextWrapper(&mMenuManager, 1, 3, (messages->GetMessage(MESSAGE_FILE_QUEST_REQUESTS, mSelectedQuest + 1)),
-                          4, 0, 0xb, 0, 0);
+                          4, 0, TEXT_COLOR_BROWN, 0, 0);
     questIndex = mSelectedQuest;
     PrintLabelTextWrapper(
         &mMenuManager, 1, 4,
-        (messages->GetMessage(MESSAGE_FILE_QUEST_PROGRESS, progress + (questIndex + (questIndex << 2) + 1))), 4, 0, 0xb,
-        0, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 5, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 0x30, 1, 7,
-                          1, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 6, (messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 0xd)), 0x30,
-                          0, 1, 1, 0);
+        (messages->GetMessage(MESSAGE_FILE_QUEST_PROGRESS, progress + (questIndex + (questIndex << 2) + 1))), 4, 0,
+        TEXT_COLOR_BROWN, 0, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 5, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 0x30, 1,
+                          TEXT_COLOR_TAN, 1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 6,
+                          (messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + MSG_PLACE_NAMES_AREA_FIRST)),
+                          0x30, 0, TEXT_COLOR_WHITE, 1, 0);
     PrintLabelTextWrapper(&mMenuManager, 1, 7, messages->GetMessage(MESSAGE_FILE_NPC_NAMES, quest->mMessageNumber),
-                          0x23, 1, 1, 1, 0);
+                          0x23, 1, TEXT_COLOR_WHITE, 1, 0);
     mRegionNumber = gFieldMapDataManage.GetRow(quest->mMapId)->mRegionNumber;
     DrawRegion();
 }

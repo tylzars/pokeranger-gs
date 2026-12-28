@@ -7,6 +7,7 @@
 #include "gx_inlines.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
 
 CFieldUpperSingle::CFieldUpperSingle() {}
 
@@ -71,46 +72,61 @@ s32 CFieldUpperSingle::LoadScreen() {
                         mMenuManager.SetButtonVisible(1, FIELD_UPPER_CHAPTER_MENU_MARK_4, TRUE);
                         mMenuManager.SetButtonVisible(1, FIELD_UPPER_CHAPTER_MENU_MARK_5, TRUE);
                         if (gSaveData.GetChapterValue(0) == 1) {
-                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_1, 2);
+                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_1,
+                                                            FIELD_UPPER_CHAPTER_MENU_ANIM_MARK_SET);
                             mMarkedButtonMask |= 1;
                         }
                         if (gSaveData.GetChapterValue(1) == 1) {
-                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_2, 2);
+                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_2,
+                                                            FIELD_UPPER_CHAPTER_MENU_ANIM_MARK_SET);
                             mMarkedButtonMask |= 2;
                         }
                         if (gSaveData.GetChapterValue(2) == 1) {
-                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_3, 2);
+                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_3,
+                                                            FIELD_UPPER_CHAPTER_MENU_ANIM_MARK_SET);
                             mMarkedButtonMask |= 4;
                         }
                         if (gSaveData.GetChapterValue(4) == 1) {
-                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_4, 2);
+                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_4,
+                                                            FIELD_UPPER_CHAPTER_MENU_ANIM_MARK_SET);
                             mMarkedButtonMask |= 8;
                         }
                         if (gSaveData.GetChapterValue(5) == 5) {
-                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_5, 2);
+                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_5,
+                                                            FIELD_UPPER_CHAPTER_MENU_ANIM_MARK_SET);
                             mMarkedButtonMask |= 0x10;
                         }
                         markedMask = mMarkedButtonMask;
                         if ((markedMask & 0x1f) == 0x1f) {
-                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, 6);
+                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK,
+                                                            FIELD_UPPER_CHAPTER_MENU_ANIM_COUNT_5);
                         } else if ((markedMask & 0xf) == 0xf) {
-                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, 5);
+                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK,
+                                                            FIELD_UPPER_CHAPTER_MENU_ANIM_COUNT_4);
                         } else if ((markedMask & 7) == 7) {
-                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, 4);
+                            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK,
+                                                            FIELD_UPPER_CHAPTER_MENU_ANIM_COUNT_3);
                         } else {
                             if ((markedMask & 3) == 3) {
-                                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, 3);
+                                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK,
+                                                                FIELD_UPPER_CHAPTER_MENU_ANIM_COUNT_2);
                             } else {
                                 mMenuManager.SetButtonVisible(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, FALSE);
                             }
                         }
                     } else if (chapter > 0x21) {
-                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_1, 2);
-                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_2, 2);
-                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_3, 2);
-                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_4, 2);
-                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_5, 2);
-                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, 6);
+                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_1,
+                                                        FIELD_UPPER_CHAPTER_MENU_ANIM_MARK_SET);
+                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_2,
+                                                        FIELD_UPPER_CHAPTER_MENU_ANIM_MARK_SET);
+                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_3,
+                                                        FIELD_UPPER_CHAPTER_MENU_ANIM_MARK_SET);
+                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_4,
+                                                        FIELD_UPPER_CHAPTER_MENU_ANIM_MARK_SET);
+                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_5,
+                                                        FIELD_UPPER_CHAPTER_MENU_ANIM_MARK_SET);
+                        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK,
+                                                        FIELD_UPPER_CHAPTER_MENU_ANIM_COUNT_5);
                     }
                 }
                 mLoadStep = SINGLE_SCREEN_LOAD_DONE;

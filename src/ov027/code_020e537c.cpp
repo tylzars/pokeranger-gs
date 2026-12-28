@@ -8,6 +8,10 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "ov027/ranger_net_windows.h"
+#include "text_colors.h"
 
 RangerNetButtonGroup::RangerNetButtonGroup() : mScene(NULL), mMenuManager(NULL), mMessageFiles(NULL) {}
 
@@ -1474,23 +1478,35 @@ void RangerNetButtonGroup::ShowResultPage(s32 *kinds, BOOL isFromMenu) {
     }
 }
 
-const s32 gRangerNetSendingMessages[8] = {MESSAGE_FILE_RANGER_NET_MENU, 0x4b, MESSAGE_FILE_RANGER_NET_MENU, 0x30,
-                                          MESSAGE_FILE_RANGER_NET_MENU, 0x30, MESSAGE_FILE_RANGER_NET_MENU, 0x30};
-const s32 gRangerNetSendGuideMessages[14] = {MESSAGE_FILE_RANGER_NET_MENU, 0x2c, MESSAGE_FILE_RANGER_NET_MENU, 0x2d,
-                                             MESSAGE_FILE_RANGER_NET_MENU, 0x2e, MESSAGE_FILE_RANGER_NET_MENU, 0x51,
-                                             MESSAGE_FILE_RANGER_NET_MENU, 0x50, MESSAGE_FILE_RANGER_NET_MENU, 0x4f,
-                                             MESSAGE_FILE_RANGER_NET_MENU, 0x4e};
+const s32 gRangerNetSendingMessages[8] = {MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_INSERT_GAME_AND_LOAD,
+                                          MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_INSERT_GAME_MYSTERY_GIFT,
+                                          MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_INSERT_GAME_MYSTERY_GIFT,
+                                          MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_INSERT_GAME_MYSTERY_GIFT};
+const s32 gRangerNetSendGuideMessages[14] = {MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_LETTER_EGG,
+                                             MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_LETTER_HEATRAN,
+                                             MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_LETTER_SHAYMIN,
+                                             MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_LETTER_DEOXYS_NORMAL,
+                                             MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_LETTER_DEOXYS_SPEED,
+                                             MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_LETTER_DEOXYS_DEFENSE,
+                                             MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_LETTER_DEOXYS_ATTACK};
 
-const s32 gRangerNetConfirmMessages[4] = {MESSAGE_FILE_RANGER_NET_MENU, 0x2f, MESSAGE_FILE_RANGER_NET_MENU, 0xf};
-const s32 gRangerNetSlotSubtitleMessages[12] = {MESSAGE_FILE_NPC_NAMES, 0x5e, MESSAGE_FILE_NPC_NAMES, 0x59,
-                                                MESSAGE_FILE_NPC_NAMES, 0x11, MESSAGE_FILE_NPC_NAMES, 0x12,
-                                                MESSAGE_FILE_NPC_NAMES, 0x4d, MESSAGE_FILE_NPC_NAMES, 0x38};
-const s32 gRangerNetSlotTitleMessages[12] = {MESSAGE_FILE_RANGER_NET_TITLES, 1, MESSAGE_FILE_RANGER_NET_TITLES, 2,
-                                             MESSAGE_FILE_RANGER_NET_TITLES, 3, MESSAGE_FILE_RANGER_NET_TITLES, 4,
-                                             MESSAGE_FILE_RANGER_NET_TITLES, 5, MESSAGE_FILE_RANGER_NET_TITLES, 6};
-const s32 gRangerNetSlotTextMessages[12] = {MESSAGE_FILE_RANGER_NET_TEXTS, 1, MESSAGE_FILE_RANGER_NET_TEXTS, 2,
-                                            MESSAGE_FILE_RANGER_NET_TEXTS, 3, MESSAGE_FILE_RANGER_NET_TEXTS, 4,
-                                            MESSAGE_FILE_RANGER_NET_TEXTS, 5, MESSAGE_FILE_RANGER_NET_TEXTS, 6};
+const s32 gRangerNetConfirmMessages[4] = {MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_TRANSMIT,
+                                          MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_TRANSFER};
+const s32 gRangerNetSlotSubtitleMessages[12] = {MESSAGE_FILE_NPC_NAMES, MSG_NPC_NAMES_ALUNA,    MESSAGE_FILE_NPC_NAMES,
+                                                MSG_NPC_NAMES_MURPH,    MESSAGE_FILE_NPC_NAMES, MSG_NPC_NAMES_RAND,
+                                                MESSAGE_FILE_NPC_NAMES, MSG_NPC_NAMES_LEANNE,   MESSAGE_FILE_NPC_NAMES,
+                                                MSG_NPC_NAMES_HASTINGS, MESSAGE_FILE_NPC_NAMES, MSG_NPC_NAMES_CASEY};
+const s32 gRangerNetSlotTitleMessages[12] = {MESSAGE_FILE_RANGER_NET_TITLES, MSG_RANGER_NET_TITLES_PROTECT_BLUE_SPHERE,
+                                             MESSAGE_FILE_RANGER_NET_TITLES, MSG_RANGER_NET_TITLES_ODD_ERUPTION,
+                                             MESSAGE_FILE_RANGER_NET_TITLES, MSG_RANGER_NET_TITLES_LOST_SHAYMIN,
+                                             MESSAGE_FILE_RANGER_NET_TITLES, MSG_RANGER_NET_TITLES_GRISEOUS_ORB,
+                                             MESSAGE_FILE_RANGER_NET_TITLES, MSG_RANGER_NET_TITLES_PLEDGE_TO_ARCEUS,
+                                             MESSAGE_FILE_RANGER_NET_TITLES, MSG_RANGER_NET_TITLES_ODD_TEMPLE};
+const s32 gRangerNetSlotTextMessages[12] = {
+    MESSAGE_FILE_RANGER_NET_TEXTS,     MSG_RANGER_NET_TEXTS_BLUE_SPHERE, MESSAGE_FILE_RANGER_NET_TEXTS,
+    MSG_RANGER_NET_TEXTS_ODD_ERUPTION, MESSAGE_FILE_RANGER_NET_TEXTS,    MSG_RANGER_NET_TEXTS_LOST_SHAYMIN,
+    MESSAGE_FILE_RANGER_NET_TEXTS,     MSG_RANGER_NET_TEXTS_FAN_LETTER,  MESSAGE_FILE_RANGER_NET_TEXTS,
+    MSG_RANGER_NET_TEXTS_DISTORTION,   MESSAGE_FILE_RANGER_NET_TEXTS,    MSG_RANGER_NET_TEXTS_UNUSED};
 const s32 gRangerNetSlotObjFileIds[25] = {0xd9d, 0xd9e, 0xd9f, 0xda0, 0xdf1, 0xdf2, 0xdf3, 0xdf4, 0xdd5,
                                           0xdd6, 0xdd7, 0xdd8, 0xdd9, 0xdda, 0xddb, 0xddc, 0xde1, 0xde2,
                                           0xde3, 0xde4, 0xd95, 0xd96, 0xd97, 0xd98, 0x31};
@@ -1754,12 +1770,13 @@ void RangerNetConfirmButton::Init(CRangerNetScene *scene, MenuManager *menuManag
 
 void RangerNetConfirmButton::Show(s32 messageIndex, s32 action, s32 showsExtraButton) {
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, TRUE);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, 0xa);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON,
+                                     RANGER_NET_LOWER_MENU_ANIM_CONFIRM_RELEASED);
     mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL, 0);
     mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL,
                                  ((mMessageFiles->GetMessage(gRangerNetConfirmMessages[messageIndex << 1],
                                                              gRangerNetConfirmMessages[(messageIndex << 1) + 1]))),
-                                 0x5c, 0, 1, 1, FALSE);
+                                 0x5c, 0, TEXT_COLOR_WHITE, 1, FALSE);
     mAction = action;
     if (showsExtraButton != FALSE) {
         mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_CONFIRM_EXTRA_MARK, TRUE);
@@ -1769,7 +1786,8 @@ void RangerNetConfirmButton::Show(s32 messageIndex, s32 action, s32 showsExtraBu
 
 void RangerNetConfirmButton::Hide() {
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, FALSE);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, 0xa);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON,
+                                     RANGER_NET_LOWER_MENU_ANIM_CONFIRM_RELEASED);
     mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL, 0);
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_CONFIRM_EXTRA_MARK, FALSE);
     mState = RANGER_NET_CONFIRM_BUTTON_HIDDEN;
@@ -1790,7 +1808,8 @@ BOOL RangerNetConfirmButton::OnButtonPressed(s32 buttonId) {
         case RANGER_NET_LOWER_MENU_CONFIRM_BUTTON:
             mScene->StartSeqArcWrapper(SE_COM_YES_01);
             mScene->RequestAction(isHandled, FALSE);
-            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, 0xb);
+            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON,
+                                             RANGER_NET_LOWER_MENU_ANIM_CONFIRM_PRESSED);
             mPressFrames = 0;
             mState = isHandled;
             break;
@@ -1855,18 +1874,18 @@ void RangerNetInfoPanel::ShowSlotInfo(s32 slot) {
     mMenuManager->PrintLabelText(
         1, RANGER_NET_UPPER_MENU_INFO_LABEL,
         (mMessageFiles->GetMessage(gRangerNetSlotTitleMessages[slot << 1], gRangerNetSlotTitleMessages[entryIndex])),
-        0x70, 1, 3, 1, FALSE);
+        0x70, 1, TEXT_COLOR_ORANGE, 1, FALSE);
     mMenuManager->ReloadObjFiles(1, mObjFiles, gRangerNetSlotObjFileIds[(slot << 2) + 1],
                                  gRangerNetSlotObjFileIds[slot << 2], gRangerNetSlotObjFileIds[(slot << 2) + 2],
                                  gRangerNetSlotObjFileIds[(slot << 2) + 3], 1);
     mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetSlotSubtitleMessages[slot << 1],
                                                             gRangerNetSlotSubtitleMessages[entryIndex])),
-                                 0x80, 0x21, 1, 1, FALSE);
+                                 0x80, 0x21, TEXT_COLOR_WHITE, 1, FALSE);
     mMenuManager->PrintLabelText(
         1, RANGER_NET_UPPER_MENU_INFO_LABEL,
         (mMessageFiles->GetMessage(gRangerNetSlotTextMessages[slot << 1], gRangerNetSlotTextMessages[entryIndex])), 8,
-        0x46, 1, 0, FALSE);
+        0x46, TEXT_COLOR_WHITE, 0, FALSE);
 }
 
 void RangerNetInfoPanel::ShowSendGuide(s32 guideIndex) {
@@ -1875,18 +1894,19 @@ void RangerNetInfoPanel::ShowSendGuide(s32 guideIndex) {
     mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetSendGuideMessages[guideIndex << 1],
                                                             gRangerNetSendGuideMessages[(guideIndex << 1) + 1])),
-                                 8, 0x10, 1, 0, FALSE);
+                                 8, 0x10, TEXT_COLOR_WHITE, 0, FALSE);
 }
 
 void RangerNetInfoPanel::ShowSendingNote(s32 sendKind) {
     SetLayout(RANGER_NET_INFO_TEXT);
     mMenuManager->ClearLabel(1, RANGER_NET_UPPER_MENU_INFO_LABEL, 0);
     mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
-                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0xc), 8, 4, 3, 0, FALSE);
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ALERT), 8,
+                                 4, TEXT_COLOR_ORANGE, 0, FALSE);
     mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetSendingMessages[sendKind << 1],
                                                             gRangerNetSendingMessages[(sendKind << 1) + 1])),
-                                 8, 0x14, 1, 0, FALSE);
+                                 8, 0x14, TEXT_COLOR_WHITE, 0, FALSE);
 }
 
 const s32 gRangerNetErrorCodeRanges[147] = {
@@ -1901,10 +1921,14 @@ const s32 gRangerNetErrorCodeRanges[147] = {
     0xd2f0, 0xd6d7, 0x20, 0xea60, 0x13a2d, 0x20, 0x13a31, 0x1869f, 0x20, 0x5dc0,  0x61a7,  0x22, 0x61a8, 0x658f, 0x22,
     0x7918, 0x7cff, 0x22, 0xd2f0, 0xd6d7,  0x22, 0xea60,  0x13a2d, 0x22, 0x13a31, 0x1869f, 0x22};
 
-const s32 gRangerNetSendConfirmMessages[14] = {MESSAGE_FILE_RANGER_NET_MENU, 0x36, MESSAGE_FILE_RANGER_NET_MENU, 0x37,
-                                               MESSAGE_FILE_RANGER_NET_MENU, 0x38, MESSAGE_FILE_RANGER_NET_MENU, 0x58,
-                                               MESSAGE_FILE_RANGER_NET_MENU, 0x57, MESSAGE_FILE_RANGER_NET_MENU, 0x56,
-                                               MESSAGE_FILE_RANGER_NET_MENU, 0x55};
+const s32 gRangerNetSendConfirmMessages[14] = {
+    MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ABOUT_TO_SEND_EGG,
+    MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ABOUT_TO_SEND_HEATRAN,
+    MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ABOUT_TO_SEND_SHAYMIN,
+    MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ABOUT_TO_SEND_DEOXYS_NORMAL,
+    MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ABOUT_TO_SEND_DEOXYS_SPEED,
+    MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ABOUT_TO_SEND_DEOXYS_DEFENSE,
+    MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ABOUT_TO_SEND_DEOXYS_ATTACK};
 
 void RangerNetInfoPanel::ShowSendConfirmNote(s32 noteIndex) {
     class MessageFiles *messageFiles;
@@ -1912,19 +1936,20 @@ void RangerNetInfoPanel::ShowSendConfirmNote(s32 noteIndex) {
     SetLayout(RANGER_NET_INFO_TEXT);
     mMenuManager->ClearLabel(1, RANGER_NET_UPPER_MENU_INFO_LABEL, 0);
     mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
-                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0xc), 0x70, 4, 3, 1, FALSE);
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ALERT),
+                                 0x70, 4, TEXT_COLOR_ORANGE, 1, FALSE);
     mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetSendConfirmMessages[noteIndex << 1],
                                                             gRangerNetSendConfirmMessages[(noteIndex << 1) + 1])),
-                                 8, 0x14, 1, 0, FALSE);
-    mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x4a);
-    mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3c);
+                                 8, 0x14, TEXT_COLOR_WHITE, 0, FALSE);
+    mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ONLY_ONCE);
+    mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_TRAINER_ID);
     messageFiles = mMessageFiles;
     if (noteIndex == 0) {
-        messageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3b);
+        messageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_APPLICATION_NO);
         return;
     }
-    messageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3d);
+    messageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_NAME);
 }
 
 void RangerNetInfoPanel::ShowPeerId(s32 peerNumber, s32 peerIdLow, s32 peerIdHigh) {
@@ -1932,9 +1957,11 @@ void RangerNetInfoPanel::ShowPeerId(s32 peerNumber, s32 peerIdLow, s32 peerIdHig
     char text[100];
 
     headerY = PrintPeerHeader(peerNumber);
-    OS_SPrintf(text, "%s %04d%s%04d", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3b), peerIdLow, "-",
-               peerIdHigh);
-    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, headerY + 0x10, 1, 0, FALSE);
+    OS_SPrintf(text, "%s %04d%s%04d",
+               mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_APPLICATION_NO), peerIdLow,
+               "-", peerIdHigh);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, headerY + 0x10, TEXT_COLOR_WHITE, 0,
+                                 FALSE);
     PrintPlayerName();
 }
 
@@ -1943,8 +1970,9 @@ void RangerNetInfoPanel::ShowPeerName(s32 peerNumber, char *name) {
     char text[100];
 
     headerY = PrintPeerHeader(peerNumber);
-    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3d), name);
-    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, headerY + 0x10, 1, 0, FALSE);
+    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_NAME), name);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, headerY + 0x10, TEXT_COLOR_WHITE, 0,
+                                 FALSE);
     PrintPlayerName();
 }
 
@@ -1954,23 +1982,28 @@ s32 RangerNetInfoPanel::PrintPeerHeader(s32 peerNumber) {
     SetLayout(RANGER_NET_INFO_PEER);
     mMenuManager->ClearLabel(1, RANGER_NET_UPPER_MENU_INFO_LABEL, 0);
     mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
-                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x39), 0x70, 4, 3, 1, FALSE);
-    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
-                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3a), 8, 0x24, 1, 0, FALSE);
-    OS_SPrintf(text, "%s %05d", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3c), peerNumber);
-    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, 0x34, 1, 0, FALSE);
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_RECIPIENT),
+                                 0x70, 4, TEXT_COLOR_ORANGE, 1, FALSE);
+    mMenuManager->PrintLabelText(
+        1, RANGER_NET_UPPER_MENU_INFO_LABEL,
+        mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_POKEMON_TRAINER), 8, 0x24,
+        TEXT_COLOR_WHITE, 0, FALSE);
+    OS_SPrintf(text, "%s %05d", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_TRAINER_ID),
+               peerNumber);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, 0x34, TEXT_COLOR_WHITE, 0, FALSE);
     return 0x34;
 }
 
 void RangerNetInfoPanel::PrintPlayerName() {
     char text[32];
 
-    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
-                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x4c), 0x70, 0x64, 3, 1,
-                                 FALSE);
-    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3d),
+    mMenuManager->PrintLabelText(
+        1, RANGER_NET_UPPER_MENU_INFO_LABEL,
+        mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_POKEMON_RANGER), 0x70, 0x64,
+        TEXT_COLOR_ORANGE, 1, FALSE);
+    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_NAME),
                gSaveData.GetBlock()->mPlayerName);
-    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, 0x84, 1, 0, FALSE);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, 0x84, TEXT_COLOR_WHITE, 0, FALSE);
 }
 
 void RangerNetInfoPanel::SetLayout(s32 layout) {
@@ -2011,7 +2044,7 @@ s32 GetErrorMessageIndex(s32 errorCode, BOOL isReverseLookup) {
             index -= 3;
             remaining--;
         } while (remaining >= 0);
-        return 0x22;
+        return RANGER_NET_WINDOW_ERROR_UNUSABLE;
     }
     i = 0;
     index = 0;
@@ -2022,5 +2055,5 @@ s32 GetErrorMessageIndex(s32 errorCode, BOOL isReverseLookup) {
         index += 3;
         i++;
     } while (i < 0x31);
-    return 0x20;
+    return RANGER_NET_WINDOW_ERROR_COMMUNICATION;
 }

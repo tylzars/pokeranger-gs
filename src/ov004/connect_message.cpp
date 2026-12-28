@@ -11,6 +11,8 @@
 #include "ov004/sound_data.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 char gConnectMessageXb4NoneNscName[20] = "char/xb4None.nsc.l";
 
@@ -20,7 +22,7 @@ void SetupConnectMessage(void) {
     ReleaseApScan();
     GetSecondaryMenuPair(NULL, &secondaryPairSecond);
     LoadConnectMessageFileAndSetBgCnt();
-    ShowSubScreenMessage(0x31, -1, 0);
+    ShowSubScreenMessage(WIFI_MSG_TEST_IN_PROGRESS, -1, 0);
     if (secondaryPairSecond != 2) {
         LoadHlSetScr();
     }
@@ -47,7 +49,7 @@ void StartConnectMessageFadeIn(void) {
 }
 
 void UpdateConnectMessageFadeIn(void) {
-    ConnectMessageIds messageIds = {{43, 43, 73}};
+    ConnectMessageIds messageIds = {{WIFI_MSG_SAVED_START_TEST, WIFI_MSG_SAVED_START_TEST, WIFI_MSG_TEST_STARTING}};
     s32 secondaryPairSecond;
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0 &&
         IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0) {
@@ -63,9 +65,9 @@ void UpdateConnectMessage(void) {
     UpdateConnectMessageNop();
     messageAnswer = GetMessageBoxResult();
     if (messageAnswer == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         CloseMessageBox();
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         SetUpdateFunction(UpdateConnectMessageClose);
     }
 }

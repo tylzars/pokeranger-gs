@@ -12,6 +12,8 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CFieldUpperNormal::CFieldUpperNormal() {
     mMap = NULL;
@@ -446,12 +448,14 @@ void CFieldUpperNormal::ShowAreaNamesAndMarker() {
     mMenuManager.ClearLabel(1, FIELD_UPPER_NORMAL_MENU_AREA_NAME_LABEL, 0);
     if (nameIndex != 0 && nameIndex >= 0) {
         mMenuManager.PrintLabelText(1, FIELD_UPPER_NORMAL_MENU_REGION_NAME_LABEL,
-                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, nameIndex), 0x38, 0, 7, 1, FALSE);
+                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, nameIndex), 0x38, 0, TEXT_COLOR_TAN,
+                                    1, FALSE);
     }
     if (secondNameIndex != 0 && secondNameIndex >= 0) {
-        mMenuManager.PrintLabelText(1, FIELD_UPPER_NORMAL_MENU_AREA_NAME_LABEL,
-                                    (messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, secondNameIndex + 0xd)), 0x38, 0, 1,
-                                    1, FALSE);
+        mMenuManager.PrintLabelText(
+            1, FIELD_UPPER_NORMAL_MENU_AREA_NAME_LABEL,
+            (messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, secondNameIndex + MSG_PLACE_NAMES_AREA_FIRST)), 0x38, 0,
+            TEXT_COLOR_WHITE, 1, FALSE);
     }
     PlaceAreaMarker();
 }

@@ -11,6 +11,8 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CWaterInfoState gWaterInfoState;
 
@@ -38,23 +40,23 @@ void CWaterInfoState::Enter(CWaterContext *context) {
     gFonts.FindFont(FONT_FILE_14_OTHER);
     messageFiles = &gMessageFiles;
     if (context->mProgress == WATER_PROGRESS_START) {
-        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, 1);
-        mTexts[0].PrintText(0, 0x80, 0x40, 1, message, 1);
-        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, 2);
-        mTexts[0].PrintText(0, 0x80, 0x50, 1, message, 1);
-        PrintCenteredMessage(1, 0x60, 5);
-        PrintCenteredMessage(1, 0x50, 6);
+        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, MSG_SIGN_INPUT_HOLD_VERTICALLY);
+        mTexts[0].PrintText(0, 0x80, 0x40, TEXT_GRAY_COLOR_DARK, message, 1);
+        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, MSG_SIGN_INPUT_HOLD_VERTICALLY_SECOND_LINE);
+        mTexts[0].PrintText(0, 0x80, 0x50, TEXT_GRAY_COLOR_DARK, message, 1);
+        PrintCenteredMessage(1, 0x60, MSG_SIGN_INPUT_ONCE_READY);
+        PrintCenteredMessage(1, 0x50, MSG_SIGN_INPUT_ONCE_READY_SECOND_LINE);
         mActor.SetAnim(WATER_INFO_ANIM_START, 0);
         mActor.SetPositionXY(0x50000, 0x80000);
         GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
         mNextVisiblePlanes = 5;
     } else {
-        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, 5);
-        mTexts[0].PrintText(0, 0x80, 0, 1, message, 1);
-        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, 6);
-        mTexts[0].PrintText(0, 0x80, 0x10, 1, message, 1);
-        PrintCenteredMessage(1, 0x20, 3);
-        PrintCenteredMessage(1, 0x10, 4);
+        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, MSG_SIGN_INPUT_ONCE_READY);
+        mTexts[0].PrintText(0, 0x80, 0, TEXT_GRAY_COLOR_DARK, message, 1);
+        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, MSG_SIGN_INPUT_ONCE_READY_SECOND_LINE);
+        mTexts[0].PrintText(0, 0x80, 0x10, TEXT_GRAY_COLOR_DARK, message, 1);
+        PrintCenteredMessage(1, 0x20, MSG_SIGN_INPUT_HOLD_HORIZONTALLY);
+        PrintCenteredMessage(1, 0x10, MSG_SIGN_INPUT_HOLD_HORIZONTALLY_SECOND_LINE);
         mActor.SetAnim(WATER_INFO_ANIM_CLEAR, 0);
         mActor.SetPositionXY(0x60000, 0x70000);
         GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2);
@@ -167,5 +169,5 @@ void CWaterInfoState::PrintCenteredMessage(s32 textIndex, s32 x, s32 messageInde
     font = gFonts.FindFont(FONT_FILE_14_OTHER);
     message = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_INPUT, messageIndex);
     text = &mTexts[textIndex];
-    text->PrintText(0, x, GetWaterCenteredTextY(this, font, message), 1, message, 0);
+    text->PrintText(0, x, GetWaterCenteredTextY(this, font, message), TEXT_GRAY_COLOR_DARK, message, 0);
 }

@@ -13,11 +13,13 @@
 #include "ov004/sub_screen_message.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 void SetupChildWaitMessage(void) {
     LoadChildWaitMessageFileAndSetBgCnt();
-    PrintMessage(0x20);
-    gChildWaitMessageState.mSubScreenShown = ShowSubScreenMessage(0x3c, -1, 0);
+    PrintMessage(WIFI_MSG_ASK_TRANSFER_AGAIN);
+    gChildWaitMessageState.mSubScreenShown = ShowSubScreenMessage(WIFI_MSG_TRANSFER_ABOUT, -1, 0);
     SetUpdateFunction(StartChildWaitMessageFadeIn);
 }
 
@@ -84,11 +86,11 @@ void UpdateChildWaitMessageResult(void) {
     switch (GetButtonResult()) {
         case 1:
             gChildWaitMessageState.mShowNext = 1;
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
             break;
         case 0:
             gChildWaitMessageState.mShowNext = 0;
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         default:
             return;

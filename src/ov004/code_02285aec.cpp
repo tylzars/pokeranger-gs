@@ -8,6 +8,8 @@
 #include "ov004/sound_data.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 char gValueRecordsNextXb4MultiNscName[20] = "char/xb4Multi.nsc.l";
 
@@ -15,8 +17,8 @@ void SetupValueRecordsNext(void) {
     gValueRecordsNextFrames = 0;
     LoadValueRecordsNextFileAndSetBgCnt();
     LoadHlSetScr();
-    PrintMessage(0x23);
-    StartSoundSeq(0x10);
+    PrintMessage(WIFI_MSG_AOSS_COMPLETE);
+    StartSoundSeq(SOUND_SEQ_SUCCESS);
     SetUpdateFunction(StartValueRecordsNextFadeIn);
 }
 

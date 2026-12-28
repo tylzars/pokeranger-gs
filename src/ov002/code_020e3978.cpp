@@ -8,6 +8,7 @@
 #include "message_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
 
 CFieldChargeState::CFieldChargeState() {}
 
@@ -39,10 +40,12 @@ void CFieldChargeState::Enter(CFieldContext *contextArg) {
     gaugeMax = context->GetPlayerGaugeMax(-1);
     windowPosition = 1;
     if (gauge >= gaugeMax) {
-        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x18, 0, windowPosition, 0, TRUE, 1, FALSE);
+        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_ENERGY_ALREADY_FULL, 0, windowPosition,
+                                    0, TRUE, 1, FALSE);
         nextState = CHARGE_STATE_WAIT_REFUSAL;
     } else {
-        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x17, 0, windowPosition, 0, TRUE, 1, FALSE);
+        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_ASK_FRIEND_RECHARGE, 0, windowPosition,
+                                    0, TRUE, 1, FALSE);
         nextState = CHARGE_STATE_WAIT_CHOICE;
     }
     mState = nextState;
@@ -182,7 +185,8 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mPlayerGauge->IsValueEffectPlaying() != 0) {
                 return;
             }
-            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x19, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_THANK_YOU_NAME, 0, 1, 0, TRUE, 1,
+                                        FALSE);
             context->SetGauge((u8) (mNewGaugeValue > 0xff ? 0xff : mNewGaugeValue), -1);
             mPokemon->Enable();
             mActor->Disable();

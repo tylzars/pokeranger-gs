@@ -15,6 +15,8 @@
 #include "mi_memory.h"
 #include "sprite_animation_control.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 struct Jb5MoveState gJb5MoveState;
 
@@ -34,7 +36,7 @@ void SetupJb5Move(void) {
                        (TEXT_CANVAS_FLAG_MIDDLE | TEXT_CANVAS_FLAG_CENTER), childUserText);
     RequestBgTextCanvasUpload(textCanvas);
     SetChildWaitCallback(Jb5MoveChildWaitCallback);
-    CreateMessageBox(0x1d, 4, 0, -1, 0);
+    CreateMessageBox(WIFI_MSG_ASK_TRANSFER, 4, 0, -1, 0);
     SetUpdateFunction(StartJb5MoveFadeIn);
 }
 
@@ -75,11 +77,11 @@ void UpdateJb5MoveMessage(void) {
     switch (GetMessageBoxResult()) {
         case 0:
             gJb5MoveState.mShowNext = 0;
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         case 1:
             gJb5MoveState.mShowNext = 1;
-            StartSoundSeq(0xe);
+            StartSoundSeq(SOUND_SEQ_CONFIRM);
             break;
         default:
             return;

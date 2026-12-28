@@ -18,6 +18,7 @@
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 #include "message_files.h"
+#include "message_ids.h"
 
 CPlayerSelectScene::CPlayerSelectScene() {
     mSelectedIndex = -1;
@@ -135,7 +136,7 @@ void CPlayerSelectScene::CreateActors() {
         j++;
         outline->mAlpha = 0;
     } while (j <= 6);
-    gMessageWindow.StartMessage(MESSAGE_FILE_NEW_GAME, 1, 0, 1, 0, TRUE, 1, FALSE);
+    gMessageWindow.StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_ASK_BOY_OR_GIRL, 0, 1, 0, TRUE, 1, FALSE);
 }
 
 const struct PlayerSelectActor gPlayerSelectActors[9] = {
@@ -165,8 +166,9 @@ s32 CPlayerSelectScene::Update() {
                 mFrames = 0;
                 mDuration = 30;
                 mState = PLAYER_SELECT_STATE_TURN;
-                gMessageWindow.StartMessage(MESSAGE_FILE_NEW_GAME, mSelectedIndex != 0 ? 3 : 2, 0, 1, 0, TRUE, 1,
-                                            FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_NEW_GAME,
+                                            mSelectedIndex != 0 ? MSG_NEW_GAME_ASK_IS_GIRL : MSG_NEW_GAME_ASK_IS_BOY, 0,
+                                            1, 0, TRUE, 1, FALSE);
             }
             break;
         case PLAYER_SELECT_STATE_TURN:
@@ -186,7 +188,8 @@ s32 CPlayerSelectScene::Update() {
                         ShowOutlineActors();
                         mState = PLAYER_SELECT_STATE_FADE_OTHERS;
                     } else {
-                        gMessageWindow.StartMessage(MESSAGE_FILE_NEW_GAME, 1, 0, 1, 0, TRUE, 1, FALSE);
+                        gMessageWindow.StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_ASK_BOY_OR_GIRL, 0, 1, 0, TRUE,
+                                                    1, FALSE);
                         mStartAngle = mAngle;
                         mEndAngle = 0;
                         mFrames = 0;

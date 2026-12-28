@@ -5,10 +5,16 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
-const DemoMenuLine gDemoMenuLines[3] = {{0, 0x42, 4, 1}, {0, 0x66, 6, 1}, {0, 0xaa, 8, 1}};
-const DemoMenuLine gDemoSaveMenuLines[6] = {{0, 0xe, 5, 1},  {0x3c, 0x4b, 7, 1}, {0, 0x69, 4, 1},
-                                            {0, 0x8d, 6, 1}, {0, 0xa9, 8, 1},    {0x80, 0x2d, -1, 0xd}};
+const DemoMenuLine gDemoMenuLines[3] = {{0, 0x42, MSG_NEW_GAME_START, TEXT_COLOR_WHITE},
+                                        {0, 0x66, MSG_NEW_GAME_RANGER_NET, TEXT_COLOR_WHITE},
+                                        {0, 0xaa, MSG_NEW_GAME_TOUCH_HEADING, TEXT_COLOR_WHITE}};
+const DemoMenuLine gDemoSaveMenuLines[6] = {
+    {0, 0xe, MSG_NEW_GAME_CONTINUE, TEXT_COLOR_WHITE},       {0x3c, 0x4b, MSG_NEW_GAME_PLAY_TIME, TEXT_COLOR_WHITE},
+    {0, 0x69, MSG_NEW_GAME_START, TEXT_COLOR_WHITE},         {0, 0x8d, MSG_NEW_GAME_RANGER_NET, TEXT_COLOR_WHITE},
+    {0, 0xa9, MSG_NEW_GAME_TOUCH_HEADING, TEXT_COLOR_WHITE}, {0x80, 0x2d, -1, TEXT_COLOR_BLACK}};
 
 void DemoMenu::PrintTexts() {
     CBGText *text __attribute__((aligned(4)));
@@ -41,7 +47,7 @@ void DemoMenu::PrintTexts() {
         FormatPlayTime(timeString);
         text->InitBox(0, 9, 3, 0x10, 9, charOffset, -1, 0, 0xe, FONT_FILE_15, 0);
         string = timeString;
-        text->PrintText(0, 4, 3, 1, string, 0);
+        text->PrintText(0, 4, 3, TEXT_COLOR_WHITE, string, 0);
     } else {
         PrintDemoMenuLines(this, text, gDemoMenuLines, 3, 0xe0);
     }

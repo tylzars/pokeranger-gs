@@ -14,6 +14,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
 
 struct CapturePokemonParam;
 
@@ -118,7 +119,8 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 if (gCurrentCaptureContext->IsSkyCapture() == FALSE) {
                     SetBgOffset(BG_MAIN_1, 0, 0);
                 }
-                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x24, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_ASK_JOIN, 0, 1, 0, FALSE, 1,
+                                            FALSE);
                 mPokemonActor->Enable();
                 mReleaseFrames = 0;
                 mReleaseState = CAPTURE_RELEASE_STATE_ASK_PARTY;
@@ -156,7 +158,8 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 gMessageWindow.LoadYesNoButton();
             }
             if (mReleaseFrames == 20) {
-                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x25, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_ASK_RECHARGE, 0, 1, 0,
+                                            FALSE, 1, FALSE);
                 mReleaseFrames = 0;
                 mReleaseState = CAPTURE_RELEASE_STATE_ASK_RECOVER;
             }
@@ -281,7 +284,8 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
                 }
                 if (mReleaseFrames == 0xa) {
                     mMoveOffStep = CAPTURE_MOVE_OFF_STEP_START;
-                    gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x19, 0, 1, 0, FALSE, 1, FALSE);
+                    gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_THANK_YOU_NAME, 0, 1, 0,
+                                                FALSE, 1, FALSE);
                     mRecoveryStep = CAPTURE_RECOVERY_STEP_MOVE_OFF;
                 }
             }

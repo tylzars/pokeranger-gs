@@ -16,6 +16,7 @@
 #include "ov004/code_02281094.h"
 #include "ov004/sound_data.h"
 #include "sprite_animation_control.h"
+#include "ov004/sound_seqs.h"
 
 const u16 gEditAddrKeyboardRow4KeySize[2] = {0x78, 0x12};
 const u16 gEditAddrKeyboardDigitKeySize[2] = {0x1c, 0x14};
@@ -242,10 +243,10 @@ void AdvanceEditAddrKeyboardTouchPressed(void) {
                                      &keyRect);
         if (IsTouchPressedInRect(&keyRect)) {
             if (gEditAddrKeyboard->mAddCharEnabled == 0) {
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 return;
             }
-            StartSoundSeq(0);
+            StartSoundSeq(SOUND_SEQ_KEY_TOUCH);
             gEditAddrKeyboard->mPressedKeyIndex = i;
             return;
         }
@@ -256,10 +257,10 @@ void AdvanceEditAddrKeyboardTouchPressed(void) {
         if (IsTouchPressedInRect(&keyRect)) {
             if ((i == 0 && gEditAddrKeyboard->mRemoveCharEnabled == 0) ||
                 (i == 1 && gEditAddrKeyboard->mNextGroupEnabled == 0)) {
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 return;
             }
-            StartSoundSeq(0);
+            StartSoundSeq(SOUND_SEQ_KEY_TOUCH);
             gEditAddrKeyboard->mPressedKeyIndex = i + EDIT_ADDR_KEY_REMOVE_CHAR;
             return;
         }
@@ -267,7 +268,7 @@ void AdvanceEditAddrKeyboardTouchPressed(void) {
     for (i = 0; i < 2; i++) {
         ComputeRectFromOriginAndSize(&gEditAddrKeyboardRow4KeyPositions[i].mX, gEditAddrKeyboardRow4KeySize, &keyRect);
         if (IsTouchPressedInRect(&keyRect)) {
-            StartSoundSeq(0);
+            StartSoundSeq(SOUND_SEQ_KEY_TOUCH);
             gEditAddrKeyboard->mPressedKeyIndex = i + EDIT_ADDR_KEY_CANCEL;
             return;
         }
@@ -354,7 +355,7 @@ void AdvanceEditAddrKeyboardTouchDown(void) {
                     return;
                 }
                 if (gEditAddrKeyboard->mRemoveCharEnabled == 0) {
-                    StartSoundSeq(9);
+                    StartSoundSeq(SOUND_SEQ_ERROR);
                     gEditAddrKeyboard->mPressedKeyIndex = -1;
                     return;
                 }
@@ -420,13 +421,13 @@ void AdvanceEditAddrKeyboardKeys(void) {
                 gEditAddrKeyboard->mInput = gEditAddrKeyboardDigitInputs[keyIndex];
                 return;
             }
-            StartSoundSeq(9);
+            StartSoundSeq(SOUND_SEQ_ERROR);
             return;
         }
         if (keyIndex - EDIT_ADDR_KEY_REMOVE_CHAR < 2) {
             if ((keyIndex - EDIT_ADDR_KEY_REMOVE_CHAR == 0 && gEditAddrKeyboard->mRemoveCharEnabled == 0) ||
                 (keyIndex - EDIT_ADDR_KEY_REMOVE_CHAR == 1 && gEditAddrKeyboard->mNextGroupEnabled == 0)) {
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 return;
             }
             gEditAddrKeyboard->mInput = gEditAddrKeyboardExtraKeyInputs[keyIndex - EDIT_ADDR_KEY_REMOVE_CHAR];
@@ -439,7 +440,7 @@ void AdvanceEditAddrKeyboardKeys(void) {
             if (gEditAddrKeyboard->mRemoveDisabledSoundPlayed != 0) {
                 return;
             }
-            StartSoundSeq(9);
+            StartSoundSeq(SOUND_SEQ_ERROR);
             gEditAddrKeyboard->mRemoveDisabledSoundPlayed = 1;
             return;
         }
@@ -555,5 +556,5 @@ void MoveEditAddrKeyboardCursor(s32 direction) {
         }
     }
     PlaceEditAddrKeyboardCursor();
-    StartSoundSeq(8);
+    StartSoundSeq(SOUND_SEQ_CURSOR);
 }

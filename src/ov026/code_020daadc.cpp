@@ -6,6 +6,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(TRUE) {}
 
@@ -27,17 +30,20 @@ void CMultiPlayModeSelectScene::LoadMenuResource() {
     self->mMenuManager.SetButtonPriority(0, MODE_SELECT_LOWER_MENU_LEADER_BUTTON, 3);
     self->mMenuManager.SetButtonPriority(0, MODE_SELECT_LOWER_MENU_MEMBER_BUTTON, 3);
     self->mMenuManager.InitLabelTextBox(0, MODE_SELECT_LOWER_MENU_LEADER_LABEL, 0, FONT_FILE_15, -1, -1);
-    self->mMenuManager.PrintLabelText(0, MODE_SELECT_LOWER_MENU_LEADER_LABEL,
-                                      self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 3), 0x30, 0, 3, 1,
-                                      FALSE);
+    self->mMenuManager.PrintLabelText(
+        0, MODE_SELECT_LOWER_MENU_LEADER_LABEL,
+        self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, MSG_WIRELESS_CHOICES_BECOME_LEADER), 0x30, 0,
+        TEXT_COLOR_ORANGE, 1, FALSE);
     self->mMenuManager.InitLabelTextBox(0, MODE_SELECT_LOWER_MENU_MEMBER_LABEL, 1, FONT_FILE_15, -1, -1);
-    self->mMenuManager.PrintLabelText(0, MODE_SELECT_LOWER_MENU_MEMBER_LABEL,
-                                      self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 4), 0x30, 0, 3, 1,
-                                      FALSE);
+    self->mMenuManager.PrintLabelText(
+        0, MODE_SELECT_LOWER_MENU_MEMBER_LABEL,
+        self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, MSG_WIRELESS_CHOICES_BECOME_MEMBER), 0x30, 0,
+        TEXT_COLOR_ORANGE, 1, FALSE);
     self->mMenuManager.InitLabelTextBox(0, MODE_SELECT_LOWER_MENU_PROMPT_LABEL, 2, FONT_FILE_15, -1, -1);
-    self->mMenuManager.PrintLabelText(0, MODE_SELECT_LOWER_MENU_PROMPT_LABEL,
-                                      self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 2), 0, 0, 0xb, 0,
-                                      FALSE);
+    self->mMenuManager.PrintLabelText(
+        0, MODE_SELECT_LOWER_MENU_PROMPT_LABEL,
+        self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, MSG_WIRELESS_CHOICES_ASK_WHAT_TO_DO), 0, 0,
+        TEXT_COLOR_BROWN, 0, FALSE);
     self->mMenuManager.SetComponentPosition(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, 0x36, 0x27);
 }
 
@@ -99,21 +105,25 @@ BOOL CMultiPlayModeSelectScene::OnButtonPressed(s32 buttonId) {
     switch (buttonId) {
         case MODE_SELECT_LOWER_MENU_LEADER_BUTTON:
             StartSeqArc(SE_COM_YES_01);
-            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_LEADER_BUTTON, 1);
-            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_MEMBER_BUTTON, 0);
+            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_LEADER_BUTTON,
+                                            MODE_SELECT_LOWER_MENU_ANIM_CHOICE_BUTTON_PRESSED);
+            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_MEMBER_BUTTON,
+                                            MODE_SELECT_LOWER_MENU_ANIM_CHOICE_BUTTON_RELEASED);
             mMenuManager.SetComponentPosition(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, 0x36, 0x27);
             RequestScene(SCENE_ID_MULTI_PLAY_DEOKISIS_CHECK);
             break;
         case MODE_SELECT_LOWER_MENU_MEMBER_BUTTON:
             StartSeqArc(SE_COM_YES_01);
-            mMenuManager.SetButtonAnimation(0, handled, 0);
-            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_MEMBER_BUTTON, handled);
+            mMenuManager.SetButtonAnimation(0, handled, MODE_SELECT_LOWER_MENU_ANIM_CHOICE_BUTTON_RELEASED);
+            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_MEMBER_BUTTON,
+                                            MODE_SELECT_LOWER_MENU_ANIM_CHOICE_BUTTON_PRESSED);
             mMenuManager.SetComponentPosition(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, 0x36, 0x57);
             RequestScene(SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER);
             break;
         case MODE_SELECT_LOWER_MENU_CLOSE_BUTTON:
             StartSeqArc(SE_COM_NO_01);
-            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_CLOSE_BUTTON, handled);
+            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_CLOSE_BUTTON,
+                                            MODE_SELECT_LOWER_MENU_ANIM_CLOSE_BUTTON_PRESSED);
             RequestScene(handled);
             break;
         default:

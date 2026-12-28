@@ -8,6 +8,7 @@
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 #include "game_files.h"
+#include "message_ids.h"
 
 static inline BOOL IsPlayerPathBlocked(CFieldContext *context, Vec2 *goal) {
     CFieldPlayer *player = context->GetPlayer(-1);
@@ -215,7 +216,8 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mState = GETOFF_STATE_WAIT_MESSAGE;
             gMessageWindow.SetMessageParam(0, mStreamIndex);
-            gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 25, 0, 1, 0, TRUE, 1, FALSE);
+            gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_THANK_YOU_NAME, 0, 1, 0, TRUE, 1,
+                                        FALSE);
             break;
         case GETOFF_STATE_WAIT_MESSAGE:
             if (gMessageWindow.IsMessageActive() != 0) {

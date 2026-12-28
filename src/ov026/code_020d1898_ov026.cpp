@@ -6,6 +6,7 @@
 #include "sound_ids.h"
 #include "code_02079d64.h"
 #include "main/code_0205f000.h"
+#include "menu_anims.h"
 
 void TwoButtonPrompt::Update() {
     switch (mState) {
@@ -24,8 +25,8 @@ void TwoButtonPrompt::Update() {
                 mStateFrames++;
             } else {
                 mScene->StartSeqArc(SE_MEN_BUTTON_UP);
-                mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 0);
-                mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 2);
+                mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, LEVEL_UP_MENU_ANIM_YES_BUTTON_RELEASED);
+                mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, LEVEL_UP_MENU_ANIM_NO_BUTTON_RELEASED);
                 SetState(TWO_BUTTON_STATE_INPUT);
             }
             break;
@@ -41,10 +42,12 @@ void TwoButtonPrompt::Update() {
                     s32 touchX = touchPanel->mX;
                     s32 touchY = touchPanel->mY;
                     if (mFirstButtonRect.ContainsPoint(touchX, touchY)) {
-                        mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 1);
+                        mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId,
+                                                         LEVEL_UP_MENU_ANIM_YES_BUTTON_PRESSED);
                         mTouchedIndex = 0;
                     } else if (mSecondButtonRect.ContainsPoint(touchX, touchY)) {
-                        mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 3);
+                        mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId,
+                                                         LEVEL_UP_MENU_ANIM_NO_BUTTON_PRESSED);
                         mTouchedIndex = 1;
                     }
                 }
@@ -57,8 +60,8 @@ void TwoButtonPrompt::Update() {
                     Choose(FALSE);
                 } else {
                     mTouchedIndex = 3;
-                    mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 0);
-                    mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 2);
+                    mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, LEVEL_UP_MENU_ANIM_YES_BUTTON_RELEASED);
+                    mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, LEVEL_UP_MENU_ANIM_NO_BUTTON_RELEASED);
                 }
             }
             break;
@@ -98,12 +101,12 @@ void TwoButtonPrompt::SetState(s32 state) {
 
 void TwoButtonPrompt::Choose(BOOL isFirst) {
     if (isFirst != 0) {
-        mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 1);
+        mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, LEVEL_UP_MENU_ANIM_YES_BUTTON_PRESSED);
         mMenuManager->StartComponentMove(mScreen, mSecondButtonId, 0x100, mSecondButtonY, 0xa);
         mChosenButtonId = mFirstButtonId;
         mScene->OnPromptEvent(TWO_BUTTON_EVENT_FIRST_CHOSEN);
     } else {
-        mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 3);
+        mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, LEVEL_UP_MENU_ANIM_NO_BUTTON_PRESSED);
         mMenuManager->StartComponentMove(mScreen, mFirstButtonId, -0x68, mFirstButtonY, 0xa);
         mChosenButtonId = mSecondButtonId;
         mScene->OnPromptEvent(TWO_BUTTON_EVENT_SECOND_CHOSEN);

@@ -13,6 +13,8 @@
 #include "ov004/sub_screen_message.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 s32 gJb4ErrorCode;
 
@@ -49,41 +51,42 @@ void PrintJb4Error(void) {
 
     GetSecondaryMenuPair(NULL, &secondaryPairSecond);
     errorCode = gJb4ErrorCode;
-    messageIndex = errorCode >= -20099   ? 0
-                   : errorCode >= -20100 ? 2
-                   : errorCode >= -20101 ? 0x13
-                   : errorCode >= -20107 ? 2
-                   : errorCode >= -20108 ? 0x12
-                   : errorCode >= -20109 ? 2
-                   : errorCode >= -20110 ? 3
-                   : errorCode >= -20999 ? 2
-                   : errorCode >= -22999 ? 0
-                   : errorCode >= -23999 ? 0x13
-                   : errorCode >= -49999 ? 0
-                   : errorCode >= -50002 ? 7
-                   : errorCode >= -50003 ? 5
-                   : errorCode >= -50098 ? 0
-                   : errorCode >= -50099 ? secondaryPairSecond == 2 ? 5 : 7
-                   : errorCode >= -51098 ? 0
-                   : errorCode >= -51099 ? secondaryPairSecond == 2 ? 5 : 8
-                   : errorCode >= -51102 ? 9
-                   : errorCode >= -51103 ? 5
-                   : errorCode >= -51199 ? 0
-                   : errorCode >= -51299 ? 0x14
-                   : errorCode >= -51302 ? 0x15
-                   : errorCode >= -51303 ? 4
-                   : errorCode >= -51999 ? 0
-                   : errorCode >= -52002 ? 0xa
-                   : errorCode >= -52003 ? 0x16
-                   : errorCode >= -52099 ? 0
-                   : errorCode >= -52103 ? 0xb
-                   : errorCode >= -52199 ? 0
-                   : errorCode >= -52203 ? 0xb
-                   : errorCode >= -52299 ? 0
-                   : errorCode >= -52399 ? 2
-                   : errorCode >= -52999 ? 0
-                   : errorCode >= -53299 ? 2
-                                         : 0;
+    messageIndex =
+        errorCode >= -20099   ? 0
+        : errorCode >= -20100 ? WIFI_MSG_CONNECT_FAILED_CALL
+        : errorCode >= -20101 ? WIFI_MSG_HIGH_TRAFFIC
+        : errorCode >= -20107 ? WIFI_MSG_CONNECT_FAILED_CALL
+        : errorCode >= -20108 ? WIFI_MSG_ID_ERASED_INACTIVE
+        : errorCode >= -20109 ? WIFI_MSG_CONNECT_FAILED_CALL
+        : errorCode >= -20110 ? WIFI_MSG_WFC_DISCONTINUED
+        : errorCode >= -20999 ? WIFI_MSG_CONNECT_FAILED_CALL
+        : errorCode >= -22999 ? 0
+        : errorCode >= -23999 ? WIFI_MSG_HIGH_TRAFFIC
+        : errorCode >= -49999 ? 0
+        : errorCode >= -50002 ? WIFI_MSG_NO_AP_IN_RANGE_RETRY
+        : errorCode >= -50003 ? WIFI_MSG_USB_NOT_LOCATED
+        : errorCode >= -50098 ? 0
+        : errorCode >= -50099 ? secondaryPairSecond == 2 ? WIFI_MSG_USB_NOT_LOCATED : WIFI_MSG_NO_AP_IN_RANGE_RETRY
+        : errorCode >= -51098 ? 0
+        : errorCode >= -51099 ? secondaryPairSecond == 2 ? WIFI_MSG_USB_NOT_LOCATED : WIFI_MSG_NO_COMPATIBLE_AP
+        : errorCode >= -51102 ? WIFI_MSG_CHECK_WEP_KEY
+        : errorCode >= -51103 ? WIFI_MSG_USB_NOT_LOCATED
+        : errorCode >= -51199 ? 0
+        : errorCode >= -51299 ? WIFI_MSG_AP_BUSY
+        : errorCode >= -51302 ? WIFI_MSG_AP_CONNECT_FAILED
+        : errorCode >= -51303 ? WIFI_MSG_USB_CONNECT_FAILED
+        : errorCode >= -51999 ? 0
+        : errorCode >= -52002 ? WIFI_MSG_NO_IP_ADDRESS
+        : errorCode >= -52003 ? WIFI_MSG_USB_NO_IP_ADDRESS
+        : errorCode >= -52099 ? 0
+        : errorCode >= -52103 ? WIFI_MSG_CONNECT_FAILED_SETTINGS
+        : errorCode >= -52199 ? 0
+        : errorCode >= -52203 ? WIFI_MSG_CONNECT_FAILED_SETTINGS
+        : errorCode >= -52299 ? 0
+        : errorCode >= -52399 ? WIFI_MSG_CONNECT_FAILED_CALL
+        : errorCode >= -52999 ? 0
+        : errorCode >= -53299 ? WIFI_MSG_CONNECT_FAILED_CALL
+                              : 0;
     textCanvas = InitBgTextCanvas(0, gJb4ErrorFontIndices.mFontIndices[GetLanguageIndex()]);
     messageEntry = GetMessageEntry(gMessages, messageIndex);
     OS_SNPrintf(narrowText, 8, "%d", -gJb4ErrorCode);
@@ -141,7 +144,7 @@ void UpdateJb4ErrorResult(void) {
     int buttonResult;
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         SetUpdateFunction(StartJb4ErrorClose);
     }
 }

@@ -13,6 +13,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "gx_blend_planes.h"
+#include "text_colors.h"
 
 void ScrollList::SetScrollAndRow(s32 scroll, s32 row) {
     s32 i;
@@ -210,11 +211,11 @@ void MessageWindow::StartMessage(u32 fileId, s32 messageIndex, s32 boxIndex, s32
         nameText->ClearBox(0, 0);
         window->mNameText.SetBoxPosition(0, 8, 0x8a);
         name = gMessageFiles.GetMessage(window->mNameFileId, window->mNameIndex);
-        nameText->PrintText(0, 0x24, 0, 1, name, 1);
+        nameText->PrintText(0, 0x24, 0, TEXT_COLOR_WHITE, name, 1);
     } else {
         window->mNameText.SetBoxPosition(0, 8, 0xc0);
     }
-    window->mPrinters[window->mBoxIndex].StartMessageText(2, 0, 1, (void *) message);
+    window->mPrinters[window->mBoxIndex].StartMessageText(2, 0, TEXT_GRAY_COLOR_DARK, (void *) message);
     box = window->mBoxIndex;
     if (box == 2) {
         window->mMessageText.SetBoxDoubleSize(box, TRUE);

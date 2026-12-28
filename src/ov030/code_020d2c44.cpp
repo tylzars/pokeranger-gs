@@ -13,6 +13,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
 
 CSignMemoInputState::CSignMemoInputState() {}
 
@@ -44,7 +45,7 @@ void CSignMemoInputState::Enter(CSignMemoContext *context) {
     InitBgAndActors(context, 4);
     InitLines(context);
     context->LoadMessageFile(MESSAGE_FILE_SIGN_MEMO);
-    gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x21, 0, 1, 0, TRUE, 1, FALSE);
+    gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, MSG_SIGN_MEMO_PLEASE_DRAW, 0, 1, 0, TRUE, 1, FALSE);
     mShowsIntroMessage = TRUE;
     mSavedSignMode = gSaveData.GetSaveValue(SAVE_VALUE_SIGN_MODE);
     mState = SIGN_MEMO_STEP_FADE_IN;

@@ -27,6 +27,8 @@
 #include "code_02075988.h"
 #include "code_02079d64.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 const Rect gApListRowRects[5] = {{7, 0x32, 0xd0, 0x4c},
                                  {7, 0x4e, 0xd0, 0x68},
@@ -57,7 +59,7 @@ void CreateApList(void) {
     gApList->mEntryCount = CountApScanEntries(&gApList->mEntries);
     LoadApListFilesAndSetBgCnt();
     LoadHlSetScr();
-    ShowSubScreenMessage(0x34, -1, 0);
+    ShowSubScreenMessage(WIFI_MSG_TAP_AP, -1, 0);
     CreateObjectsForMenuPair(2);
     SetupApListScroll();
     CreateApListRowObjects();
@@ -195,7 +197,7 @@ void UpdateApListInput(void) {
                     break;
                 }
                 if (row >= gApList->mEntryCount) {
-                    StartSoundSeq(9);
+                    StartSoundSeq(SOUND_SEQ_ERROR);
                     break;
                 }
                 SetButtonResultIfNone(1);
@@ -256,7 +258,7 @@ void UpdateApListScroll(void) {
             gApList->mScrollBarDragging = 0;
             EnableButtonTouch();
             gApListScrollY = FX_DivS32(gApList->mScrollYMax * GetScrollBarOffset(), gApList->mScrollBarOffsetMax);
-            StartSoundSeq(0x13);
+            StartSoundSeq(SOUND_SEQ_SCROLL);
             RefreshApList();
             rowOffset = FX_ModS32(gApListScrollY, 0x1c);
             if (rowOffset == 0) {
@@ -274,11 +276,11 @@ void UpdateApListScroll(void) {
                 if (gApList->mBarBlockedSoundPlayed != 0) {
                     return;
                 }
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 gApList->mBarBlockedSoundPlayed = 1;
                 return;
             }
-            StartSoundSeq(0x13);
+            StartSoundSeq(SOUND_SEQ_SCROLL);
             gApList->mScrollTask = AddTask(TASK_LIST_MAIN, AdvanceApListScrollYDecrease, NULL, 0x78);
             return;
         case SCROLL_BAR_EVENT_ARROW_DOWN_PRESSED:
@@ -286,11 +288,11 @@ void UpdateApListScroll(void) {
                 if (gApList->mBarBlockedSoundPlayed != 0) {
                     return;
                 }
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 gApList->mBarBlockedSoundPlayed = 1;
                 return;
             }
-            StartSoundSeq(0x13);
+            StartSoundSeq(SOUND_SEQ_SCROLL);
             gApList->mScrollTask = AddTask(TASK_LIST_MAIN, AdvanceApListScrollYIncrease, NULL, 0x78);
             return;
         case SCROLL_BAR_EVENT_ARROW_UP_RELEASED:
@@ -308,27 +310,27 @@ void UpdateApListResult(void) {
     }
     switch (GetButtonResult()) {
         case 0:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         case 1:
             if (gApListSelectedRow == AP_LIST_ROW_BUTTON) {
                 gApList->mSelectionMade = 1;
-                StartSoundSeq(6);
+                StartSoundSeq(SOUND_SEQ_DECIDE);
                 RequestApListPaletteRowCopy();
                 break;
             }
             entryIndex = gApListSelectedRow + FX_DivS32(gApListScrollY, 0x1c);
             if (gApList->mEntries[entryIndex].mCapaLevel == AP_CAPA_LEVEL_ENCRYPTED_MATCHED) {
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 DisableScrollBarInput();
                 DisableButtonTouch();
-                CreateMessageBox(0xe, 1, 1, -1, 0);
+                CreateMessageBox(WIFI_MSG_SECURITY_NOT_SUPPORTED, 1, 1, -1, 0);
                 SetUpdateFunction(UpdateApListMessageResult);
                 return;
             }
             gApList->mSelectionMade = 1;
             gApList->mEntryIndex = entryIndex;
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
             break;
         default:
             return;
@@ -621,7 +623,7 @@ void MoveApListSelectedRow(s32 direction) {
                 if (gApListScrollY == 0) {
                     gApListSelectedRow = AP_LIST_ROW_BUTTON;
                 } else {
-                    StartSoundSeq(0x13);
+                    StartSoundSeq(SOUND_SEQ_SCROLL);
                     gApList->mScrollTask = AddTask(TASK_LIST_MAIN, AdvanceApListScrollYDecrease, NULL, 0x78);
                     return;
                 }
@@ -663,10 +665,10 @@ void MoveApListSelectedRow(s32 direction) {
         if (gApList->mKeyBlockedSoundPlayed != 0) {
             return;
         }
-        StartSoundSeq(9);
+        StartSoundSeq(SOUND_SEQ_ERROR);
         gApList->mKeyBlockedSoundPlayed = 1;
     } else {
-        StartSoundSeq(8);
+        StartSoundSeq(SOUND_SEQ_CURSOR);
         PlaceApListSelection();
     }
 }
@@ -676,11 +678,11 @@ void StartApListScrollYDecrease(void) {
         if (gApList->mKeyBlockedSoundPlayed != 0) {
             return;
         }
-        StartSoundSeq(9);
+        StartSoundSeq(SOUND_SEQ_ERROR);
         gApList->mKeyBlockedSoundPlayed = 1;
         return;
     }
-    StartSoundSeq(0x13);
+    StartSoundSeq(SOUND_SEQ_SCROLL);
     gApList->mScrollTask = AddTask(TASK_LIST_MAIN, AdvanceApListScrollYDecrease, NULL, 0x78);
 }
 
@@ -692,11 +694,11 @@ void StartApListScrollYIncrease(void) {
         if (apList->mKeyBlockedSoundPlayed != 0) {
             return;
         }
-        StartSoundSeq(9);
+        StartSoundSeq(SOUND_SEQ_ERROR);
         gApList->mKeyBlockedSoundPlayed = 1;
         return;
     }
-    StartSoundSeq(0x13);
+    StartSoundSeq(SOUND_SEQ_SCROLL);
     gApList->mScrollTask = AddTask(TASK_LIST_MAIN, AdvanceApListScrollYIncrease, NULL, 0x78);
 }
 
@@ -710,7 +712,7 @@ void UpdateApListMessageResult(void) {
     if (GetMessageBoxResult() != 0) {
         return;
     }
-    StartSoundSeq(6);
+    StartSoundSeq(SOUND_SEQ_DECIDE);
     CloseMessageBox();
     SetUpdateFunction(UpdateApListMessageClose);
 }

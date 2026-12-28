@@ -8,10 +8,12 @@
 #include "ov004/application.h"
 #include "ov004/sound_data.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 void SetupOptMenuMessageNext(void) {
     OptMenuMessageNextSetBgPriorities();
-    PrintMessage(0x1a);
+    PrintMessage(WIFI_MSG_TRANSFER_KEEP_POWER_ON);
     SetUpdateFunction(StartOptMenuMessageNextFadeIn);
 }
 
@@ -67,7 +69,7 @@ void UpdateOptMenuMessageNextResult(void) {
     int buttonResult;
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         SetUpdateFunction(StartOptMenuMessageNextClose);
     }
 }

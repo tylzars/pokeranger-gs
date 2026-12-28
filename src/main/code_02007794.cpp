@@ -4,6 +4,7 @@
 #include "code_0206ac44.h"
 #include "code_02079c48.h"
 #include "message_files.h"
+#include "text_colors.h"
 
 const u8 gMessageIconSpaces[4] = {0xe3, 0x80, 0x80, 0};
 
@@ -172,7 +173,7 @@ void MessagePrinter::Init(struct TextBox *box, s32 oamCount, s32 clearColor) {
     ClearAutoAdvance();
     ClearAutoClose();
     ResetCharInterval();
-    SetColor(4);
+    SetColor(TEXT_GRAY_COLOR_LIGHT);
     mStartX = 0;
     mStartY = 0;
     mPenX = 0;
@@ -210,7 +211,7 @@ void MessagePrinter::StopMessageText() {
     ClearAutoAdvance();
     ClearAutoClose();
     ResetCharInterval();
-    SetColor(4);
+    SetColor(TEXT_GRAY_COLOR_LIGHT);
 }
 
 s32 MessagePrinter::UpdateMessage() {
@@ -426,7 +427,8 @@ BOOL MessagePrinter::RequestChoice() {
 
 BOOL MessagePrinter::ReadColorTag() {
     mText++;
-    s32 colors[6] = {1, 1, 4, 7, 10, 13};
+    s32 colors[6] = {TEXT_GRAY_COLOR_DARK, TEXT_GRAY_COLOR_DARK, TEXT_GRAY_COLOR_LIGHT,
+                     TEXT_GRAY_COLOR_RED,  TEXT_GRAY_COLOR_BLUE, TEXT_GRAY_COLOR_GREEN};
     mColor = colors[*mText & 0xf];
     mText++;
     mText++;

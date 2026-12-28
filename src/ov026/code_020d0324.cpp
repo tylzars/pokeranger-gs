@@ -2,6 +2,7 @@
 #include "ov026/code_020d00c0_ov026.h"
 #include "main/code_02013b3c.h"
 #include "ov003/code_020ea688.h"
+#include "menu_anims.h"
 
 CSingleDigitCounter::CSingleDigitCounter() {
     mMenuManager = NULL;
@@ -592,8 +593,8 @@ void TwoButtonPrompt::Init(CMultiPlayMenuScene *scene, MenuManager *menuManager,
 }
 
 void TwoButtonPrompt::Open() {
-    mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 1);
-    mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 3);
+    mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, LEVEL_UP_MENU_ANIM_YES_BUTTON_PRESSED);
+    mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, LEVEL_UP_MENU_ANIM_NO_BUTTON_PRESSED);
     mMenuManager->StartComponentMove(mScreen, mFirstButtonId, 0, mFirstButtonY, 0xa);
     mMenuManager->StartComponentMove(mScreen, mSecondButtonId, 0x98, mSecondButtonY, 0xa);
     mTouchedIndex = 3;

@@ -18,6 +18,9 @@
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 // CMultiPlayQuestResultScene::mState
 #define QUEST_RESULT_STATE_RESET 0
@@ -382,7 +385,8 @@ void CMultiPlayQuestResultScene::InitStamperAndQuestText() {
         }
     }
     mMenuManager.PrintLabelText(0, QUEST_RESULT_MENU_TEXT_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_RESULTS, mQuestId), 0, 0, 0xb, 0, FALSE);
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_RESULTS, mQuestId), 0, 0,
+                                TEXT_COLOR_BROWN, 0, FALSE);
 }
 
 s32 CMultiPlayQuestResultScene::Update() {
@@ -537,14 +541,16 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             break;
         case QUEST_RESULT_STATE_START_STAMP_ANIM:
             StartSeqArc(SE_CAP_S_RANK);
-            GetSceneMenuManager(this)->SetButtonAnimation(0, QUEST_RESULT_MENU_TOP_STAMP_MARK, 1);
+            GetSceneMenuManager(this)->SetButtonAnimation(0, QUEST_RESULT_MENU_TOP_STAMP_MARK,
+                                                          QUEST_RESULT_MENU_ANIM_TOP_STAMP_APPEAR);
             SetState(QUEST_RESULT_STATE_PLAY_STAMP_ANIM, FALSE, 0);
             break;
         case QUEST_RESULT_STATE_PLAY_STAMP_ANIM:
             if (mStateFrames < 20) {
                 mStateFrames++;
             } else {
-                GetSceneMenuManager(this)->SetButtonAnimation(0, QUEST_RESULT_MENU_TOP_STAMP_MARK, 0);
+                GetSceneMenuManager(this)->SetButtonAnimation(0, QUEST_RESULT_MENU_TOP_STAMP_MARK,
+                                                              QUEST_RESULT_MENU_ANIM_TOP_STAMP_STILL);
                 SetState(QUEST_RESULT_STATE_WAIT_CAPTURES, FALSE, 0);
             }
             break;
@@ -677,23 +683,26 @@ void CMultiPlayQuestResultScene::ShowTimeRow() {
     mMenuManager.SetButtonVisible(0, QUEST_RESULT_MENU_TIME_SEPARATOR_MARK, TRUE);
     mTimeCounter->SetVisible(TRUE);
     mMenuManager.PrintLabelText(0, QUEST_RESULT_MENU_CLEAR_TIME_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 1), 0, 0, 3, 0, FALSE);
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_CLEAR_TIME),
+                                0, 0, TEXT_COLOR_ORANGE, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ShowCaptureRow() {
     mCaptureCounter->SetVisible(TRUE);
     mMenuManager.PrintLabelText(0, QUEST_RESULT_MENU_CAPTURES_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 2), 0, 0, 3, 0, FALSE);
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_CAPTURES),
+                                0, 0, TEXT_COLOR_ORANGE, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ShowPointsRow() {
     mPointsCounter->SetVisible(TRUE);
     mMenuManager.PrintLabelText(0, QUEST_RESULT_MENU_EARNED_AP_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0x11), 0, 0, 3, 0, FALSE);
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_EARNED_AP),
+                                0, 0, TEXT_COLOR_ORANGE, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ResetTopStampAnim() {
-    mMenuManager.SetButtonAnimation(0, QUEST_RESULT_MENU_TOP_STAMP_MARK, 0);
+    mMenuManager.SetButtonAnimation(0, QUEST_RESULT_MENU_TOP_STAMP_MARK, QUEST_RESULT_MENU_ANIM_TOP_STAMP_STILL);
 }
 
 class CCommuDataManager;

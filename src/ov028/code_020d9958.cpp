@@ -6,6 +6,7 @@
 #include "main/scene_ids.h"
 #include "main/code_02005188.h"
 #include "message_files.h"
+#include "message_ids.h"
 
 CDemoContinueState::CDemoContinueState() {}
 
@@ -46,7 +47,7 @@ void CDemoContinueState::Proc(CDemoContext *context, s32 frames) {
     switch (state) {
         case DEMO_CONTINUE_STATE_FADE_IN:
             if (gScreenFaders.IsFading(0) == FALSE) {
-                messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xb, 0, 1, 0, TRUE, 1, FALSE);
+                messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_ASK_RESUME, 0, 1, 0, TRUE, 1, FALSE);
                 mState = DEMO_CONTINUE_STATE_QUESTION;
             }
             break;
@@ -59,10 +60,12 @@ void CDemoContinueState::Proc(CDemoContext *context, s32 frames) {
             if (messageWindow->UpdateChoice() == 0) {
                 if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
                     mChoiceFlags = mChoiceFlags | (DEMO_CONTINUE_CHOICE_DISCARD_SAVE | DEMO_CONTINUE_CHOICE_RESTART);
-                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0x13, 0, 1, 0, TRUE, 1, FALSE);
+                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_READING_QUICKSAVE, 0, 1, 0, TRUE, 1,
+                                                FALSE);
                     mState = DEMO_CONTINUE_STATE_ANSWER_MESSAGE;
                 } else {
-                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xc, 0, 1, 0, TRUE, 1, FALSE);
+                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_ASK_LOSE_QUICKSAVE, 0, 1, 0, TRUE,
+                                                1, FALSE);
                     mState = DEMO_CONTINUE_STATE_DISCARD_CHOICE;
                 }
             }
@@ -79,7 +82,8 @@ void CDemoContinueState::Proc(CDemoContext *context, s32 frames) {
                     context->mSaveState = DEMO_SAVE_SECOND_EMPTY;
                     mState = DEMO_CONTINUE_STATE_FADE_OUT;
                 } else {
-                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xb, 0, 1, 0, TRUE, 1, FALSE);
+                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_ASK_RESUME, 0, 1, 0, TRUE, 1,
+                                                FALSE);
                     mState = DEMO_CONTINUE_STATE_QUESTION;
                 }
             }

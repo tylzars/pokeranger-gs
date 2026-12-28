@@ -14,6 +14,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 #define TRADE_CURSOR_LAST_CATCH 0xa
 #define TRADE_CURSOR_SEND 0xb
@@ -302,7 +305,7 @@ void CMultiPlayTradeScene::InitMemberButtons() {
             if (i < mOtherMemberCount) {
                 mMenuManager.PrintLabelText(0, i + TRADE_MENU_MEMBER_LABEL_FIRST,
                                             gCommuDataManager->GetPlayerName(mOtherMemberAids[i]), mLabelPositions[j],
-                                            mLabelPositions[j + 1], 1, 1, FALSE);
+                                            mLabelPositions[j + 1], TEXT_COLOR_WHITE, 1, FALSE);
             }
             mMenuManager.SetButtonPriority(0, i, 1);
         } else {
@@ -335,9 +338,10 @@ void CMultiPlayTradeScene::InitLockedMarks() {
 
 void CMultiPlayTradeScene::PrintFixedLabels() {
     mMenuManager.ClearLabel(0, TRADE_MENU_OWN_CATCHES_LABEL, 0);
-    mMenuManager.PrintLabelText(0, TRADE_MENU_OWN_CATCHES_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xc), mLabelPositions[8],
-                                mLabelPositions[9], 3, 1, FALSE);
+    mMenuManager.PrintLabelText(
+        0, TRADE_MENU_OWN_CATCHES_LABEL,
+        mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_SLATES_HELD), mLabelPositions[8],
+        mLabelPositions[9], TEXT_COLOR_ORANGE, 1, FALSE);
 }
 
 void CMultiPlayTradeScene::ShowCatches() {
@@ -362,7 +366,7 @@ void CMultiPlayTradeScene::ShowCatches() {
                                     assistOffset + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, -2);
         mMenuManager.PrintLabelText(0, i + TRADE_MENU_CATCH_NAME_LABEL_FIRST,
                                     mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber),
-                                    mLabelPositions[j], mLabelPositions[j + 1], 1, 1, TRUE);
+                                    mLabelPositions[j], mLabelPositions[j + 1], TEXT_COLOR_WHITE, 1, TRUE);
     }
     for (; count < 8; count++) {
         mMenuManager.ClearLabel(0, count + TRADE_MENU_CATCH_NAME_LABEL_FIRST, 0);
@@ -377,19 +381,19 @@ void CMultiPlayTradeScene::RefreshMemberButtons() {
 
     if (mIsFinished != FALSE || mOwnCatches.GetCount() <= 0) {
         for (i = 0; i < 3; i++) {
-            mMenuManager.SetButtonAnimation(0, i, mOtherMemberAids[i] + 8);
+            mMenuManager.SetButtonAnimation(0, i, mOtherMemberAids[i] + TRADE_MENU_ANIM_MEMBER_DISABLED_FIRST);
         }
         return;
     }
     for (j = 0; j < 3; j++) {
         if (j < mOtherMemberCount) {
             if (j == mSelectedMemberIndex) {
-                mMenuManager.SetButtonAnimation(0, j, mOtherMemberAids[j] + 4);
+                mMenuManager.SetButtonAnimation(0, j, mOtherMemberAids[j] + TRADE_MENU_ANIM_MEMBER_SELECTED_FIRST);
             } else {
                 mMenuManager.SetButtonAnimation(0, j, mOtherMemberAids[j]);
             }
         } else {
-            mMenuManager.SetButtonAnimation(0, j, mOtherMemberAids[j] + 8);
+            mMenuManager.SetButtonAnimation(0, j, mOtherMemberAids[j] + TRADE_MENU_ANIM_MEMBER_DISABLED_FIRST);
         }
     }
 }
@@ -425,44 +429,47 @@ void CMultiPlayTradeScene::RefreshButtonsAndGuide() {
     mMenuManager.SetButtonVisible(0, TRADE_MENU_GIVE_BUTTON, FALSE);
     mMenuManager.SetButtonVisible(0, TRADE_MENU_DONE_BUTTON, FALSE);
     mMenuManager.SetButtonVisible(0, TRADE_MENU_REJOIN_BUTTON, FALSE);
-    mMenuManager.SetButtonAnimation(0, TRADE_MENU_GIVE_BUTTON, 0);
-    mMenuManager.SetButtonAnimation(0, TRADE_MENU_DONE_BUTTON, 0);
-    mMenuManager.SetButtonAnimation(0, TRADE_MENU_REJOIN_BUTTON, 0);
+    mMenuManager.SetButtonAnimation(0, TRADE_MENU_GIVE_BUTTON, TRADE_MENU_ANIM_BUTTON_RELEASED);
+    mMenuManager.SetButtonAnimation(0, TRADE_MENU_DONE_BUTTON, TRADE_MENU_ANIM_BUTTON_RELEASED);
+    mMenuManager.SetButtonAnimation(0, TRADE_MENU_REJOIN_BUTTON, TRADE_MENU_ANIM_BUTTON_RELEASED);
     if (mSelectFlags.HasAny()) {
         mMenuManager.SetButtonVisible(0, TRADE_MENU_GIVE_BUTTON, TRUE);
         mMenuManager.PrintLabelText(0, TRADE_MENU_GIVE_LABEL,
-                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xf), mLabelPositions[26],
-                                    mLabelPositions[27], 1, 1, FALSE);
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_GIVE),
+                                    mLabelPositions[26], mLabelPositions[27], TEXT_COLOR_WHITE, 1, FALSE);
         mMenuManager.SetButtonVisible(0, TRADE_MENU_DONE_BUTTON, TRUE);
         mMenuManager.PrintLabelText(0, TRADE_MENU_DONE_REJOIN_LABEL,
-                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xd), mLabelPositions[28],
-                                    mLabelPositions[29], 1, 1, FALSE);
-        mMenuManager.PrintLabelText(0, TRADE_MENU_GUIDE_LABEL,
-                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xa), mLabelPositions[0],
-                                    mLabelPositions[1], 0xb, 0, FALSE);
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_DONE),
+                                    mLabelPositions[28], mLabelPositions[29], TEXT_COLOR_WHITE, 1, FALSE);
+        mMenuManager.PrintLabelText(
+            0, TRADE_MENU_GUIDE_LABEL,
+            mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_ASK_WHICH_SLATE),
+            mLabelPositions[0], mLabelPositions[1], TEXT_COLOR_BROWN, 0, FALSE);
     } else if (mIsFinished != FALSE) {
         mMenuManager.SetButtonVisible(0, TRADE_MENU_REJOIN_BUTTON, TRUE);
         mMenuManager.PrintLabelText(0, TRADE_MENU_DONE_REJOIN_LABEL,
-                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xe), mLabelPositions[28],
-                                    mLabelPositions[29], 1, 1, FALSE);
-        mMenuManager.PrintLabelText(0, TRADE_MENU_GUIDE_LABEL, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 9),
-                                    mLabelPositions[0], mLabelPositions[1], 0xb, 0, FALSE);
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_REJOIN),
+                                    mLabelPositions[28], mLabelPositions[29], TEXT_COLOR_WHITE, 1, FALSE);
+        mMenuManager.PrintLabelText(
+            0, TRADE_MENU_GUIDE_LABEL,
+            mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_WAITING_FOR_EVERYONE),
+            mLabelPositions[0], mLabelPositions[1], TEXT_COLOR_BROWN, 0, FALSE);
     } else {
         s32 messageIndex;
 
         mMenuManager.SetButtonVisible(0, TRADE_MENU_DONE_BUTTON, TRUE);
         mMenuManager.PrintLabelText(0, TRADE_MENU_DONE_REJOIN_LABEL,
-                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xd), mLabelPositions[28],
-                                    mLabelPositions[29], 1, 1, FALSE);
-        messageIndex = 8;
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_DONE),
+                                    mLabelPositions[28], mLabelPositions[29], TEXT_COLOR_WHITE, 1, FALSE);
+        messageIndex = MSG_MULTI_QUEST_SCORE_ASK_WHOM_TO_GIVE;
         if (mOwnCatches.GetCount() == 0) {
-            messageIndex = 0xb;
+            messageIndex = MSG_MULTI_QUEST_SCORE_PRESS_DONE;
         } else if (mSelectedMemberIndex != TRADE_MEMBER_NONE) {
-            messageIndex = 0xa;
+            messageIndex = MSG_MULTI_QUEST_SCORE_ASK_WHICH_SLATE;
         }
         mMenuManager.PrintLabelText(0, TRADE_MENU_GUIDE_LABEL,
                                     mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, messageIndex),
-                                    mLabelPositions[0], mLabelPositions[1], 0xb, 0, FALSE);
+                                    mLabelPositions[0], mLabelPositions[1], TEXT_COLOR_BROWN, 0, FALSE);
     }
 }
 
@@ -551,7 +558,7 @@ void CMultiPlayTradeScene::UpdateMenu() {
     }
     if (mIsCancelPending != FALSE && IsSceneChangeRequested() == FALSE) {
         StartSeqArc(SE_COM_NO_01);
-        mMenuManager.SetButtonAnimation(0, TRADE_MENU_REJOIN_BUTTON, 1);
+        mMenuManager.SetButtonAnimation(0, TRADE_MENU_REJOIN_BUTTON, TRADE_MENU_ANIM_BUTTON_PRESSED);
         if (SelectMember(TRADE_MEMBER_NONE, FALSE) != FALSE) {
             mSealInfo.ShowCatches(mSelectedMemberIndex);
         }
@@ -653,8 +660,8 @@ l_end:
 void CMultiPlayTradeScene::PrintCancelFinishLabel() {
     mMenuManager.ClearLabel(0, TRADE_MENU_DONE_REJOIN_LABEL, 0);
     mMenuManager.PrintLabelText(0, TRADE_MENU_DONE_REJOIN_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xe), mLabelPositions[28],
-                                mLabelPositions[29], 1, 1, FALSE);
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_REJOIN),
+                                mLabelPositions[28], mLabelPositions[29], TEXT_COLOR_WHITE, 1, FALSE);
 }
 
 BOOL CMultiPlayTradeScene::UpdateKeyInput() {
@@ -768,7 +775,7 @@ BOOL CMultiPlayTradeScene::OnButtonPressed(s32 buttonId) {
                 gCommuData.mListChangeCounts[mOwnAid]++;
             }
             mNeedsListRedraw = TRUE;
-            mMenuManager.SetButtonAnimation(0, TRADE_MENU_GIVE_BUTTON, 1);
+            mMenuManager.SetButtonAnimation(0, TRADE_MENU_GIVE_BUTTON, TRADE_MENU_ANIM_BUTTON_PRESSED);
             SelectMember(TRADE_MEMBER_NONE, TRUE);
             break;
         }
@@ -776,7 +783,7 @@ BOOL CMultiPlayTradeScene::OnButtonPressed(s32 buttonId) {
             StartSeqArc(SE_COM_YES_01);
             mIsFinished = TRUE;
             mIsCancelPending = FALSE;
-            mMenuManager.SetButtonAnimation(0, TRADE_MENU_DONE_BUTTON, 1);
+            mMenuManager.SetButtonAnimation(0, TRADE_MENU_DONE_BUTTON, TRADE_MENU_ANIM_BUTTON_PRESSED);
             if (SelectMember(TRADE_MEMBER_NONE, FALSE)) {
                 mSealInfo.ShowCatches(mSelectedMemberIndex);
             }

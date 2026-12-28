@@ -14,6 +14,8 @@
 #include "mi_memory.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CSkyMenuState gSkyMenuState;
 
@@ -106,8 +108,8 @@ BOOL CSkyMenuState::TryFinishLoad() {
     messageFiles = &gMessageFiles;
     places = mPlaces;
     for (s32 i = 0; i < mPlaceCount; i++) {
-        mText.PrintText(0, 0, i * 16 + 1, 1, messageFiles->GetMessage(MESSAGE_FILE_PLACE_NAMES, places[i].mNameIndex),
-                        0);
+        mText.PrintText(0, 0, i * 16 + 1, TEXT_COLOR_WHITE,
+                        messageFiles->GetMessage(MESSAGE_FILE_PLACE_NAMES, places[i].mNameIndex), 0);
     }
     charOffset = 0x2000;
     paletteOffset = 0x100;
@@ -151,7 +153,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
             switch (UpdateInput()) {
                 case SKY_MENU_INPUT_DECIDE:
                     mText.PrintText(
-                        0, 0, mSelectedIndex * 16 + 1, 5,
+                        0, 0, mSelectedIndex * 16 + 1, TEXT_COLOR_YELLOW,
                         gMessageFiles.GetMessage(MESSAGE_FILE_PLACE_NAMES, mPlaces[mSelectedIndex].mNameIndex), 0);
                     mWaitTimer = 20;
                     mState = SKY_MENU_STATE_DECIDE_WAIT;
@@ -198,7 +200,8 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
             mWaitTimer--;
             if (mWaitTimer <= 0) {
                 messageWindow->SetMessageParam(0, mPlaces[mSelectedIndex].mNameIndex);
-                messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x15, 0, 1, 0, TRUE, 1, FALSE);
+                messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_ASK_HEAD_FOR, 0, 1, 0, TRUE, 1,
+                                            FALSE);
                 mResizeFrames = 0;
                 mState = SKY_MENU_STATE_CONFIRM;
             }
@@ -215,7 +218,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
                     mState = SKY_MENU_STATE_DESCEND;
                 } else {
                     mText.PrintText(
-                        0, 0, mSelectedIndex * 16 + 1, 1,
+                        0, 0, mSelectedIndex * 16 + 1, TEXT_COLOR_WHITE,
                         gMessageFiles.GetMessage(MESSAGE_FILE_PLACE_NAMES, mPlaces[mSelectedIndex].mNameIndex), 0);
                     mResizeFrames = 0;
                     mState = SKY_MENU_STATE_REOPEN;

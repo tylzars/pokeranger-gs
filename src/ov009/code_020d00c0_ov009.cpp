@@ -16,6 +16,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CDictionaryScene::CDictionaryScene() {
     gSoundManager.ResetToMenuGroup();
@@ -141,7 +144,10 @@ void CDictionaryScene::LoadResource() {
     mMenuManager.CreateScrollList(8, mListedCount, 0x100, 0x10, 0x28, 0xd0, 0x80, DICTIONARY_MENU_SCROLL_UP_BUTTON,
                                   DICTIONARY_MENU_SCROLL_DOWN_BUTTON, DICTIONARY_MENU_SCROLL_BAR_BUTTON,
                                   DICTIONARY_MENU_ROW_CURSOR, 2);
-    mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
+    mMenuManager.SetScrollButtonAnimations(
+        DICTIONARY_MENU_ANIM_SCROLL_UP_PRESSED, DICTIONARY_MENU_ANIM_SCROLL_UP_RELEASED,
+        DICTIONARY_MENU_ANIM_SCROLL_UP_DISABLED, DICTIONARY_MENU_ANIM_SCROLL_DOWN_PRESSED,
+        DICTIONARY_MENU_ANIM_SCROLL_DOWN_RELEASED, DICTIONARY_MENU_ANIM_SCROLL_DOWN_DISABLED);
     for (s32 i = 0; i < 8; i++) {
         DrawRowName(i, i);
         DrawRowFrame(i, i);
@@ -246,8 +252,8 @@ void CDictionaryScene::DrawRowName(s32 row, s32 listIndex) {
         return;
     }
     mMenuManager.PrintLabelText(0, DICTIONARY_MENU_ROW_TITLE_LABEL,
-                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_TITLES, entry), 0, (row << 4) + 1, 1, 0,
-                                FALSE);
+                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_TITLES, entry), 0, (row << 4) + 1,
+                                TEXT_COLOR_WHITE, 0, FALSE);
 }
 
 void CDictionaryScene::DrawRowFrame(s32 row, s32 listIndex) {
@@ -328,37 +334,46 @@ void CDictionaryScene::ShowListKind(s32 listKind) {
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_CAPTURE_LIST_LABEL, 0);
     switch (listKind) {
         case 0:
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, 5);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, 4);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, 4);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, DICTIONARY_MENU_ANIM_LIST_TAB_SELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 3, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
+                                        3, TEXT_COLOR_ORANGE, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_FIELD_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_FIELD), 0x20,
+                                        3, TEXT_COLOR_TAN, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_CAPTURE_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_CAPTURE),
+                                        0x20, 3, TEXT_COLOR_TAN, 1, FALSE);
             break;
         case 1:
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, 4);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, 5);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, 4);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, DICTIONARY_MENU_ANIM_LIST_TAB_SELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
+                                        3, TEXT_COLOR_TAN, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_FIELD_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 3, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_FIELD), 0x20,
+                                        3, TEXT_COLOR_ORANGE, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_CAPTURE_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_CAPTURE),
+                                        0x20, 3, TEXT_COLOR_TAN, 1, FALSE);
             break;
         case 2:
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, 4);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, 4);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, 5);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, DICTIONARY_MENU_ANIM_LIST_TAB_SELECTED);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
+                                        3, TEXT_COLOR_TAN, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_FIELD_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_FIELD), 0x20,
+                                        3, TEXT_COLOR_TAN, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_CAPTURE_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 3, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_CAPTURE),
+                                        0x20, 3, TEXT_COLOR_ORANGE, 1, FALSE);
             break;
     }
 }
@@ -410,7 +425,7 @@ s32 CDictionaryScene::UpdateListInput() {
             break;
         case DICTIONARY_BUTTON_CLOSE:
             sound->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 1);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, DICTIONARY_MENU_ANIM_CLOSE_BUTTON_PRESSED);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = DICTIONARY_SCENE_STATE_FADE_OUT;
@@ -420,7 +435,7 @@ s32 CDictionaryScene::UpdateListInput() {
     CPadKey *keys = gKeyInput.GetPadKey();
     if (keys->GetPressedKeys(PAD_KEY_B)) {
         sound->StartSeqArc(SE_MEN_CLOSE_01);
-        mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 1);
+        mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, DICTIONARY_MENU_ANIM_CLOSE_BUTTON_PRESSED);
         gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
         gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
         mState = DICTIONARY_SCENE_STATE_FADE_OUT;
@@ -494,7 +509,8 @@ s32 CDictionaryScene::UpdateEntryView() {
             switch (buttonId) {
                 case DICTIONARY_BUTTON_CLOSE:
                     sound->StartSeqArc(SE_MEN_CLOSE_01);
-                    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 1);
+                    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE,
+                                                    DICTIONARY_MENU_ANIM_CLOSE_BUTTON_PRESSED);
                     CloseEntry();
                     mStep = DICTIONARY_STEP_SWITCH_VIEW;
                     return -2;
@@ -511,7 +527,8 @@ s32 CDictionaryScene::UpdateEntryView() {
                     pressed = keys->mPressed;
                     if ((u16) (pressed & PAD_KEY_B) != 0) {
                         sound->StartSeqArc(SE_MEN_CLOSE_01);
-                        mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 1);
+                        mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE,
+                                                        DICTIONARY_MENU_ANIM_CLOSE_BUTTON_PRESSED);
                         CloseEntry();
                         mStep = DICTIONARY_STEP_SWITCH_VIEW;
                         return -2;
@@ -532,7 +549,7 @@ s32 CDictionaryScene::UpdateEntryView() {
             }
             break;
         case DICTIONARY_STEP_SWITCH_VIEW:
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 0);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, DICTIONARY_MENU_ANIM_CLOSE_BUTTON_RELEASED);
             mIsEntryOpen = FALSE;
             SetupListView();
             mStep = DICTIONARY_STEP_INPUT;
@@ -562,7 +579,7 @@ void CDictionaryScene::PressNextPageButton() {
 
     gSoundManager.StartSeqArc(SE_MEN_CATEGORY_CHANGE);
     mPageId++;
-    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_NEXT_PAGE, 1);
+    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_NEXT_PAGE, DICTIONARY_MENU_ANIM_NEXT_BUTTON_PRESSED);
     x = mMenuManager.GetComponentX(0, DICTIONARY_MENU_NEXT_PAGE_LABEL);
     mMenuManager.SetComponentPosition(0, DICTIONARY_MENU_NEXT_PAGE_LABEL, x, mMenuManager.GetComponentY(0, 0x10) + 1);
     mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_PREV_PAGE, TRUE);
@@ -606,17 +623,19 @@ void CDictionaryScene::ShowNextPage() {
     char text[4];
 
     messages = &gMessageFiles;
-    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_NEXT_PAGE, 0);
+    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_NEXT_PAGE, DICTIONARY_MENU_ANIM_NEXT_BUTTON_RELEASED);
     x = mMenuManager.GetComponentX(0, DICTIONARY_MENU_NEXT_PAGE_LABEL);
     mMenuManager.SetComponentPosition(0, DICTIONARY_MENU_NEXT_PAGE_LABEL, x, mMenuManager.GetComponentY(0, 0x10) - 1);
     if (mPageId == gNextPageRanges[(mSelectedEntry << 1) + 1]) {
         mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE, FALSE);
     }
-    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PREV_PAGE_LABEL, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 4),
-                                0x28, 1, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PREV_PAGE_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_PREVIOUS_PAGE), 0x28,
+                                1, TEXT_COLOR_WHITE, 1, FALSE);
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, 0);
     mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL,
-                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 6), 0x10, 4, 1, 1, FALSE);
+                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_PAGE_SLASH), 0x10, 4,
+                                TEXT_COLOR_WHITE, 1, FALSE);
     rangeIndex = mSelectedEntry << 1;
     ranges = gNextPageRanges;
     firstPage = ranges[rangeIndex];
@@ -627,12 +646,13 @@ void CDictionaryScene::ShowNextPage() {
         pageCount = (ranges[rangeIndex + 1]) - firstPage + 1;
     }
     OS_SPrintf(text, "%d", pageNumber);
-    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 6, 4, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 6, 4, TEXT_COLOR_WHITE, 0, FALSE);
     OS_SPrintf(text, "%d", pageCount);
-    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 0x13, 4, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 0x13, 4, TEXT_COLOR_WHITE, 0, FALSE);
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_ENTRY_TEXT_LABEL, 0);
     mMenuManager.PrintLabelText(0, DICTIONARY_MENU_ENTRY_TEXT_LABEL,
-                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_TEXTS, mPageId), 0, 0, 0xb, 0, FALSE);
+                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_TEXTS, mPageId), 0, 0, TEXT_COLOR_BROWN, 0,
+                                FALSE);
     LoadPicture(gNextPagePictureIds[mPageId]);
 }
 
@@ -666,7 +686,7 @@ void CDictionaryScene::PressPrevPageButton() {
 
     gSoundManager.StartSeqArc(SE_MEN_CATEGORY_CHANGE);
     mPageId--;
-    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_PREV_PAGE, 3);
+    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_PREV_PAGE, DICTIONARY_MENU_ANIM_PREV_BUTTON_PRESSED);
     x = mMenuManager.GetComponentX(0, DICTIONARY_MENU_PREV_PAGE_LABEL);
     mMenuManager.SetComponentPosition(0, DICTIONARY_MENU_PREV_PAGE_LABEL, x, mMenuManager.GetComponentY(0, 0xf) + 1);
     if (gPrevButtonPageRanges[(mSelectedEntry << 1) + 1] == 0) {
@@ -713,7 +733,7 @@ void CDictionaryScene::ShowPrevPage() {
     char text[4];
 
     messages = &gMessageFiles;
-    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_PREV_PAGE, 2);
+    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_PREV_PAGE, DICTIONARY_MENU_ANIM_PREV_BUTTON_RELEASED);
     x = mMenuManager.GetComponentX(0, DICTIONARY_MENU_PREV_PAGE_LABEL);
     mMenuManager.SetComponentPosition(0, DICTIONARY_MENU_PREV_PAGE_LABEL, x, mMenuManager.GetComponentY(0, 0xf) - 1);
     if (mPageId == gPrevPageRanges[mSelectedEntry << 1]) {
@@ -721,11 +741,13 @@ void CDictionaryScene::ShowPrevPage() {
     }
     if (gPrevPageRanges[(mSelectedEntry << 1) + 1] != 0) {
         mMenuManager.PrintLabelText(0, DICTIONARY_MENU_NEXT_PAGE_LABEL,
-                                    messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 5), 0x28, 1, 1, 1, FALSE);
+                                    messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_NEXT_PAGE), 0x28,
+                                    1, TEXT_COLOR_WHITE, 1, FALSE);
     }
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, 0);
     mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL,
-                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 6), 0x10, 4, 1, 1, FALSE);
+                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_PAGE_SLASH), 0x10, 4,
+                                TEXT_COLOR_WHITE, 1, FALSE);
     rangeIndex = mSelectedEntry << 1;
     ranges = gPrevPageRanges;
     firstPage = ranges[rangeIndex];
@@ -737,12 +759,13 @@ void CDictionaryScene::ShowPrevPage() {
         pageCount = lastPage - firstPage + 1;
     }
     OS_SPrintf(text, "%d", pageNumber);
-    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 6, 4, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 6, 4, TEXT_COLOR_WHITE, 0, FALSE);
     OS_SPrintf(text, "%d", pageCount);
-    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 0x13, 4, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 0x13, 4, TEXT_COLOR_WHITE, 0, FALSE);
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_ENTRY_TEXT_LABEL, 0);
     mMenuManager.PrintLabelText(0, DICTIONARY_MENU_ENTRY_TEXT_LABEL,
-                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_TEXTS, mPageId), 0, 0, 0xb, 0, FALSE);
+                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_TEXTS, mPageId), 0, 0, TEXT_COLOR_BROWN, 0,
+                                FALSE);
     LoadPicture(gPrevPagePictureIds[mPageId]);
 }
 
@@ -798,27 +821,36 @@ void CDictionaryScene::SetupListView() {
     switch (mListKind) {
         case 0:
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 3, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
+                                        3, TEXT_COLOR_ORANGE, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_FIELD_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_FIELD), 0x20,
+                                        3, TEXT_COLOR_TAN, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_CAPTURE_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_CAPTURE),
+                                        0x20, 3, TEXT_COLOR_TAN, 1, FALSE);
             break;
         case 1:
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
+                                        3, TEXT_COLOR_TAN, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_FIELD_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 3, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_FIELD), 0x20,
+                                        3, TEXT_COLOR_ORANGE, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_CAPTURE_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_CAPTURE),
+                                        0x20, 3, TEXT_COLOR_TAN, 1, FALSE);
             break;
         case 2:
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
+                                        3, TEXT_COLOR_TAN, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_FIELD_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 7, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_FIELD), 0x20,
+                                        3, TEXT_COLOR_TAN, 1, FALSE);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_CAPTURE_LIST_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 3, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_CAPTURE),
+                                        0x20, 3, TEXT_COLOR_ORANGE, 1, FALSE);
             break;
     }
     MIi_CpuClearFast(0, G2_GetBG0ScrPtr(), 0x800);
@@ -911,13 +943,15 @@ void CDictionaryScene::SetupEntryView() {
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_CAPTURE_LIST_LABEL, 0);
     if (gViewPageRanges[(mSelectedEntry << 1) + 1] != 0) {
         mMenuManager.PrintLabelText(0, DICTIONARY_MENU_NEXT_PAGE_LABEL,
-                                    messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 5), 0x28, 1, 1, 1, FALSE);
+                                    messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_NEXT_PAGE), 0x28,
+                                    1, TEXT_COLOR_WHITE, 1, FALSE);
     }
     mMenuManager.PrintLabelText(0, DICTIONARY_MENU_ENTRY_TITLE_LABEL,
-                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_TITLES, mSelectedEntry), 0x58, 2, 3, 1,
-                                FALSE);
+                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_TITLES, mSelectedEntry), 0x58, 2,
+                                TEXT_COLOR_ORANGE, 1, FALSE);
     mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL,
-                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 6), 0x10, 4, 1, 1, FALSE);
+                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_PAGE_SLASH), 0x10, 4,
+                                TEXT_COLOR_WHITE, 1, FALSE);
     rangeIndex = mSelectedEntry << 1;
     lastPage = gViewPageRanges[rangeIndex + 1];
     pageCount = 1;
@@ -925,14 +959,15 @@ void CDictionaryScene::SetupEntryView() {
         pageCount = lastPage - gViewPageRanges[rangeIndex] + 1;
     }
     OS_SPrintf(text, "%d", 1);
-    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 6, 4, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 6, 4, TEXT_COLOR_WHITE, 0, FALSE);
     OS_SPrintf(text, "%d", pageCount);
-    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 0x13, 4, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, text, 0x13, 4, TEXT_COLOR_WHITE, 0, FALSE);
     MIi_CpuClearFast(0, G2_GetBG0ScrPtr(), 0x800);
     mMenuManager.InitLabelTextBox(0, DICTIONARY_MENU_ENTRY_TEXT_LABEL, 1, FONT_FILE_15, -1, -1);
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_ENTRY_TEXT_LABEL, 0);
     mMenuManager.PrintLabelText(0, DICTIONARY_MENU_ENTRY_TEXT_LABEL,
-                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_TEXTS, mPageId), 0, 0, 0xb, 0, FALSE);
+                                messages->GetMessage(MESSAGE_FILE_GLOSSARY_TEXTS, mPageId), 0, 0, TEXT_COLOR_BROWN, 0,
+                                FALSE);
 }
 
 void CDictionaryScene::LoadPicture(s32 fileId) {
@@ -949,22 +984,30 @@ void CDictionaryScene::LoadPicture(s32 fileId) {
 }
 
 s32 gPictureCaptions[289] = {
-    0x13d6,    0x98, 0x28, 0xb,  0xd, 1, 0x13d6,    8,    0x32, 0xc,  0xd, 1, 0x13d8,    4,    0x10, 0xd,  0xd, 1,
-    0x13d8,    0x86, 0x10, 0xe,  0xd, 1, 0x1000129, 0x60, 0x6a, 0x38, 0xd, 1, 0x13d9,    4,    0x78, 0xf,  0xd, 1,
-    0x13d9,    0x86, 0x18, 0x10, 0xd, 1, 0x100012d, 0x10, 0x34, 0x11, 0xd, 1, 0x100012d, 0x40, 0x66, 0x12, 0xd, 1,
-    0x100012e, 8,    0x66, 0x13, 0xd, 1, 0x100012f, 0x66, 0x5a, 0x14, 0xd, 1, 0x100012f, 0x66, 0x74, 0x15, 0xd, 1,
-    0x100012f, 0x10, 0x30, 0x16, 0xd, 1, 0x1000130, 0x9a, 0x64, 0x17, 0xd, 1, 0x13db,    0x44, 0x10, 0x18, 0xd, 1,
-    0x13dc,    0x2e, 0x10, 0x19, 0xd, 1, 0x1000136, 0x32, 0x6a, 0x1a, 0xd, 1, 0x1000136, 0x32, 0x54, 0x1b, 0xd, 1,
-    0x13dd,    4,    0x10, 0x1c, 0xd, 1, 0x13dd,    0x94, 0x10, 0x1d, 0xd, 1, 0x13e2,    8,    0x7c, 0x1e, 0xd, 1,
-    0x13e4,    0x40, 0x24, 0x39, 0xd, 1, 0x13e9,    0x30, 0x34, 0x1f, 0xd, 1, 0x13e9,    0xa0, 0x84, 0x20, 0xd, 1,
-    0x1000137, 0x52, 0x26, 0x21, 0xd, 1, 0x1000137, 0x9e, 0x76, 0x22, 0xd, 1, 0x13f5,    8,    4,    0x23, 0xd, 1,
-    0x13f5,    0x84, 0x34, 0x24, 0xd, 1, 0x13f5,    0x24, 0x1e, 0x25, 0xd, 1, 0x13f5,    8,    0x70, 0x26, 0xd, 1,
-    0x13f0,    0x5a, 0x7e, 0x37, 0xd, 1, 0x13f1,    0x95, 0xa8, 0x27, 0xd, 1, 0x13f2,    0x4c, 0x80, 0x28, 0xd, 1,
-    0x13f3,    0x34, 4,    0x3a, 0xd, 1, 0x13f3,    0x40, 0x64, 0x3b, 0xd, 1, 0x13f6,    8,    0x7d, 0x29, 0xd, 1,
-    0x13f9,    0x7e, 0x82, 0x2a, 0xd, 1, 0x100013f, 4,    0x73, 0x2b, 0xd, 1, 0x1000142, 0x10, 0x72, 0x2c, 0xd, 1,
-    0x1000142, 0x90, 0x72, 0x2d, 0xd, 1, 0x1410,    0x50, 0xa8, 0x2e, 0xd, 1, 0x1411,    0x50, 0xa8, 0x2f, 0xd, 1,
-    0x1412,    0x50, 0xa8, 0x30, 0xd, 1, 0x1413,    0x50, 0xa8, 0x31, 0xd, 1, 0x1000143, 0x18, 0x18, 0x32, 0xd, 1,
-    0x1000143, 0x8c, 0x18, 0x33, 0xd, 1, 0x141c,    8,    0xa8, 0x35, 0xd, 1, 0x141c,    0x8c, 0xa8, 0x36, 0xd, 1,
+    0x13d6,    0x98, 0x28, 0xb,  TEXT_COLOR_BLACK, 1, 0x13d6,    8,    0x32, 0xc,  TEXT_COLOR_BLACK, 1,
+    0x13d8,    4,    0x10, 0xd,  TEXT_COLOR_BLACK, 1, 0x13d8,    0x86, 0x10, 0xe,  TEXT_COLOR_BLACK, 1,
+    0x1000129, 0x60, 0x6a, 0x38, TEXT_COLOR_BLACK, 1, 0x13d9,    4,    0x78, 0xf,  TEXT_COLOR_BLACK, 1,
+    0x13d9,    0x86, 0x18, 0x10, TEXT_COLOR_BLACK, 1, 0x100012d, 0x10, 0x34, 0x11, TEXT_COLOR_BLACK, 1,
+    0x100012d, 0x40, 0x66, 0x12, TEXT_COLOR_BLACK, 1, 0x100012e, 8,    0x66, 0x13, TEXT_COLOR_BLACK, 1,
+    0x100012f, 0x66, 0x5a, 0x14, TEXT_COLOR_BLACK, 1, 0x100012f, 0x66, 0x74, 0x15, TEXT_COLOR_BLACK, 1,
+    0x100012f, 0x10, 0x30, 0x16, TEXT_COLOR_BLACK, 1, 0x1000130, 0x9a, 0x64, 0x17, TEXT_COLOR_BLACK, 1,
+    0x13db,    0x44, 0x10, 0x18, TEXT_COLOR_BLACK, 1, 0x13dc,    0x2e, 0x10, 0x19, TEXT_COLOR_BLACK, 1,
+    0x1000136, 0x32, 0x6a, 0x1a, TEXT_COLOR_BLACK, 1, 0x1000136, 0x32, 0x54, 0x1b, TEXT_COLOR_BLACK, 1,
+    0x13dd,    4,    0x10, 0x1c, TEXT_COLOR_BLACK, 1, 0x13dd,    0x94, 0x10, 0x1d, TEXT_COLOR_BLACK, 1,
+    0x13e2,    8,    0x7c, 0x1e, TEXT_COLOR_BLACK, 1, 0x13e4,    0x40, 0x24, 0x39, TEXT_COLOR_BLACK, 1,
+    0x13e9,    0x30, 0x34, 0x1f, TEXT_COLOR_BLACK, 1, 0x13e9,    0xa0, 0x84, 0x20, TEXT_COLOR_BLACK, 1,
+    0x1000137, 0x52, 0x26, 0x21, TEXT_COLOR_BLACK, 1, 0x1000137, 0x9e, 0x76, 0x22, TEXT_COLOR_BLACK, 1,
+    0x13f5,    8,    4,    0x23, TEXT_COLOR_BLACK, 1, 0x13f5,    0x84, 0x34, 0x24, TEXT_COLOR_BLACK, 1,
+    0x13f5,    0x24, 0x1e, 0x25, TEXT_COLOR_BLACK, 1, 0x13f5,    8,    0x70, 0x26, TEXT_COLOR_BLACK, 1,
+    0x13f0,    0x5a, 0x7e, 0x37, TEXT_COLOR_BLACK, 1, 0x13f1,    0x95, 0xa8, 0x27, TEXT_COLOR_BLACK, 1,
+    0x13f2,    0x4c, 0x80, 0x28, TEXT_COLOR_BLACK, 1, 0x13f3,    0x34, 4,    0x3a, TEXT_COLOR_BLACK, 1,
+    0x13f3,    0x40, 0x64, 0x3b, TEXT_COLOR_BLACK, 1, 0x13f6,    8,    0x7d, 0x29, TEXT_COLOR_BLACK, 1,
+    0x13f9,    0x7e, 0x82, 0x2a, TEXT_COLOR_BLACK, 1, 0x100013f, 4,    0x73, 0x2b, TEXT_COLOR_BLACK, 1,
+    0x1000142, 0x10, 0x72, 0x2c, TEXT_COLOR_BLACK, 1, 0x1000142, 0x90, 0x72, 0x2d, TEXT_COLOR_BLACK, 1,
+    0x1410,    0x50, 0xa8, 0x2e, TEXT_COLOR_BLACK, 1, 0x1411,    0x50, 0xa8, 0x2f, TEXT_COLOR_BLACK, 1,
+    0x1412,    0x50, 0xa8, 0x30, TEXT_COLOR_BLACK, 1, 0x1413,    0x50, 0xa8, 0x31, TEXT_COLOR_BLACK, 1,
+    0x1000143, 0x18, 0x18, 0x32, TEXT_COLOR_BLACK, 1, 0x1000143, 0x8c, 0x18, 0x33, TEXT_COLOR_BLACK, 1,
+    0x141c,    8,    0xa8, 0x35, TEXT_COLOR_BLACK, 1, 0x141c,    0x8c, 0xa8, 0x36, TEXT_COLOR_BLACK, 1,
     0};
 
 void CDictionaryScene::DrawCaptions() {

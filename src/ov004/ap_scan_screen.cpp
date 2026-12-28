@@ -18,19 +18,21 @@
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 void SetupApScan(void) {
     gApScanState.mFrames = 0;
     gApScanState.mKind = AP_SCAN_KIND_SCANNING;
     LoadApScanFilesAndSetBgCnt();
-    ShowSubScreenMessage(0x33, -1, 0);
+    ShowSubScreenMessage(WIFI_MSG_SEARCHING_AP, -1, 0);
     LoadHlSetScr();
     CreateObjectsForMenuPair(2);
-    PrintMessage(0x33);
+    PrintMessage(WIFI_MSG_SEARCHING_AP);
     CreateAnimatedIcon(0);
     CreateApScan();
     InitApScan();
-    StartSoundSeq(0xa);
+    StartSoundSeq(SOUND_SEQ_SCANNING);
     SetUpdateFunction(StartApScanFadeIn);
 }
 
@@ -91,8 +93,8 @@ void UpdateApScanFrames(void) {
     entryCount = CountApScanEntries(&entries);
     if (entryCount == 0) {
         gApScanState.mKind = AP_SCAN_KIND_NONE_FOUND;
-        CreateMessageBox(0xf, 1, 1, -1, 0);
-        StartSoundSeq(0x12);
+        CreateMessageBox(WIFI_MSG_NO_AP_IN_RANGE, 1, 1, -1, 0);
+        StartSoundSeq(SOUND_SEQ_FAILURE);
         DisableButtonTouch();
         SetUpdateFunction(UpdateApScanMessageResult);
         return;
@@ -104,14 +106,14 @@ void UpdateApScanFrames(void) {
     }
     if (entryIndex == entryCount) {
         gApScanState.mKind = AP_SCAN_KIND_ALL_CAPA_LEVEL_2;
-        CreateMessageBox(0xe, 1, 1, -1, 0);
-        StartSoundSeq(0x12);
+        CreateMessageBox(WIFI_MSG_SECURITY_NOT_SUPPORTED, 1, 1, -1, 0);
+        StartSoundSeq(SOUND_SEQ_FAILURE);
         DisableButtonTouch();
         SetUpdateFunction(UpdateApScanMessageResult);
         return;
     }
     gApScanState.mKind = AP_SCAN_KIND_FOUND;
-    StartSoundSeq(0xf);
+    StartSoundSeq(SOUND_SEQ_SCAN_FOUND);
     SetUpdateFunction(StartApScanClose);
 }
 
@@ -135,7 +137,7 @@ void UpdateApScanResult(void) {
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StopSoundSeq();
-        StartSoundSeq(7);
+        StartSoundSeq(SOUND_SEQ_CANCEL);
         SetUpdateFunction(StartApScanClose);
     }
 }
@@ -188,7 +190,7 @@ void UpdateApScanMessageResult(void) {
     int messageAnswer;
     messageAnswer = GetMessageBoxResult();
     if (messageAnswer == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         CloseMessageBox();
         SetUpdateFunction(UpdateApScanMessageClose);
     }

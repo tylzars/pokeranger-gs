@@ -115,7 +115,7 @@ void CaptureResultBonus::ComputeBonus() {
         if (caughtAgain->mX == 0) {
             break;
         }
-        if (gSaveData.GetBrowserState(caughtAgain->mX) != BROWSER_ENTRY_CAUGHT_RANK_0) {
+        if (gSaveData.GetBrowserState(caughtAgain->mX) != BROWSER_ENTRY_CAUGHT_RANK_S) {
             self->mImprovedPokemonCount++;
         }
     }
@@ -131,13 +131,13 @@ s32 CaptureResultBonus::GetBrowserState() {
     rank = mRank;
     switch (rank) {
         case CAPTURE_RESULT_RANK_S:
-            return BROWSER_ENTRY_CAUGHT_RANK_0;
+            return BROWSER_ENTRY_CAUGHT_RANK_S;
         case CAPTURE_RESULT_RANK_SECOND:
-            return BROWSER_ENTRY_CAUGHT_RANK_1;
+            return BROWSER_ENTRY_CAUGHT_RANK_A;
         case CAPTURE_RESULT_RANK_THIRD:
-            return BROWSER_ENTRY_CAUGHT_RANK_2;
+            return BROWSER_ENTRY_CAUGHT_RANK_B;
         case 3:
-            return BROWSER_ENTRY_CAUGHT;
+            return BROWSER_ENTRY_CAUGHT_RANK_C;
         default:
             return BROWSER_ENTRY_LISTED;
     }

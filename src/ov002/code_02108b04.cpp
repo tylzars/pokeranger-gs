@@ -9,6 +9,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CFieldUpperTarget::CFieldUpperTarget() {}
 
@@ -179,13 +182,16 @@ s32 CFieldUpperTarget::LoadScreen() {
             }
             mMenuManager.InitLabelTextBox(1, FIELD_UPPER_TARGET_MENU_NEED_MOVE_LABEL, 0, FONT_FILE_15, -1, -1);
             mMenuManager.PrintLabelText(1, FIELD_UPPER_TARGET_MENU_NEED_MOVE_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 1), 48, 5, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(1, FIELD_UPPER_TARGET_MENU_NEED_MOVE_LABEL,
-                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 48, 17, 3, 1, FALSE);
+                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_REQUIRED),
+                                        48, 5, TEXT_COLOR_ORANGE, 1, FALSE);
+            mMenuManager.PrintLabelText(
+                1, FIELD_UPPER_TARGET_MENU_NEED_MOVE_LABEL,
+                messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_FIELD_MOVE), 48, 17,
+                TEXT_COLOR_ORANGE, 1, FALSE);
             mMenuManager.InitLabelTextBox(1, FIELD_UPPER_TARGET_MENU_NAME_LABEL, 1, FONT_FILE_15, -1, -1);
             mMenuManager.PrintLabelText(1, FIELD_UPPER_TARGET_MENU_NAME_LABEL,
                                         messages->GetMessage(MESSAGE_FILE_TARGET_OBJECT_NAMES, mTargetNameNumber), 44,
-                                        1, 1, 1, FALSE);
+                                        1, TEXT_COLOR_WHITE, 1, FALSE);
             for (s32 i = 0; i < 7; i++) {
                 SetMatchMarkerVisible(i, FALSE);
                 SetPartyButtonVisible(i, FALSE);
@@ -240,18 +246,22 @@ void CFieldUpperTarget::SetMatchMarkerVisible(s32 index, BOOL isVisible) {
 
 void CFieldUpperTarget::SetPartyMemberMatched(s32 index, BOOL isMatched) {
     if (isMatched == TRUE) {
-        mMenuManager.SetButtonAnimation(1, index + FIELD_UPPER_TARGET_MENU_PARTY_SLOT_MARK_FIRST, 1);
+        mMenuManager.SetButtonAnimation(1, index + FIELD_UPPER_TARGET_MENU_PARTY_SLOT_MARK_FIRST,
+                                        FIELD_UPPER_TARGET_MENU_ANIM_SLOT_MARK_MATCHED);
         if (mHasMarker[index] != TRUE) {
             return;
         }
-        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_TARGET_MENU_PARTNER_MARK, 5);
+        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_TARGET_MENU_PARTNER_MARK,
+                                        FIELD_UPPER_TARGET_MENU_ANIM_PARTNER_MARK_MATCHED);
         return;
     }
-    mMenuManager.SetButtonAnimation(1, index + FIELD_UPPER_TARGET_MENU_PARTY_SLOT_MARK_FIRST, 0);
+    mMenuManager.SetButtonAnimation(1, index + FIELD_UPPER_TARGET_MENU_PARTY_SLOT_MARK_FIRST,
+                                    FIELD_UPPER_TARGET_MENU_ANIM_SLOT_MARK_UNMATCHED);
     if (mHasMarker[index] != TRUE) {
         return;
     }
-    mMenuManager.SetButtonAnimation(1, FIELD_UPPER_TARGET_MENU_PARTNER_MARK, 4);
+    mMenuManager.SetButtonAnimation(1, FIELD_UPPER_TARGET_MENU_PARTNER_MARK,
+                                    FIELD_UPPER_TARGET_MENU_ANIM_PARTNER_MARK_UNMATCHED);
 }
 
 void CFieldUpperTarget::SetPartyButtonVisible(s32 index, BOOL isVisible) {

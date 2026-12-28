@@ -20,6 +20,8 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 struct PokeParam;
 
@@ -163,9 +165,10 @@ void CaptureCommuNotice::PrintPlayerMessage(s32 box, s32 playerIndex) {
     char buffer[72];
 
     playerName = gCommuDataManager->GetPlayerName(playerIndex);
-    OS_SPrintf(buffer, gCommuNoticeNameFormat, playerName, gMessageFiles.GetMessage(MESSAGE_FILE_COMMU_NOTICES, 1));
+    OS_SPrintf(buffer, gCommuNoticeNameFormat, playerName,
+               gMessageFiles.GetMessage(MESSAGE_FILE_COMMU_NOTICES, MSG_COMMU_NOTICES_JOINED_CAPTURE));
     text = &mText;
-    text->PrintText(box, 0x70, 0, 1, buffer, 1);
+    text->PrintText(box, 0x70, 0, TEXT_COLOR_WHITE, buffer, 1);
 }
 
 s32 CaptureCommuNotice::TakeNewPlayers() {
@@ -233,7 +236,7 @@ void CCaptureBeforeState::Leave(CCaptureContext *context) {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     reg_G2_BG1OFS = 0;
-    gMessageFiles.Unload(0x1000000);
+    gMessageFiles.Unload(MESSAGE_FILE_CAPTURE_OPENING);
     gMessageFiles.Unload(MESSAGE_FILE_POKEMON_NAMES);
     if (context->IsSinglePlay() != FALSE) {
         gMessageWindow.Init(1, MESSAGE_SOUND_SET_CAPTURE, 1);
@@ -382,7 +385,7 @@ void CCaptureBeforeState::PrintCaptureMessage(CCaptureContext *context) {
     CBGText *bgText;
     char buffer[128];
 
-    gMessageFiles.FindOrLoad(0x1000000);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_CAPTURE_OPENING);
     gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_WHITE);
     bgText = new CBGText;
@@ -393,36 +396,38 @@ void CCaptureBeforeState::PrintCaptureMessage(CCaptureContext *context) {
     browserNumber = gPokeParamTable.GetEntry((pokemonManage->GetActor(0))->mPokemonId)->mBrowserNumber;
     messages = &gMessageFiles;
     setup = &gCaptureData.mSetup;
-    messageText = messages->GetMessage(0x1000000, setup->mMessageIndex);
+    messageText = messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, setup->mMessageIndex);
     if (pokemonManage->CountPokemonLeft() > 1) {
-        if (setup->mMessageIndex == 1) {
-            messageText = messages->GetMessage(0x1000000, 0x12);
+        if (setup->mMessageIndex == MSG_CAPTURE_OPENING_WILD) {
+            messageText = messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_WILD_MANY);
         }
-        if (setup->mMessageIndex == 2) {
-            messageText = messages->GetMessage(0x1000000, 0x13);
+        if (setup->mMessageIndex == MSG_CAPTURE_OPENING_CONTROLLED) {
+            messageText = messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_CONTROLLED_MANY);
         }
     }
     nameText = messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, browserNumber);
     if (pokemonManage->CountPokemonLeft() > 1) {
-        nameText = messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, 0x1f0);
+        nameText = messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, MSG_POKEMON_NAMES_MANY);
     }
     switch (gSaveData.GetLanguage()) {
         case 1:
             if (pokemonManage->CountPokemonLeft() > 1) {
                 OS_SPrintf(buffer, "%s%s%s%s%s", messageText, " ", nameText, " ",
-                           messages->GetMessage(0x1000000, 0x10));
+                           messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED_MANY));
             } else {
-                OS_SPrintf(buffer, "%s%s%s%s%s", messageText, " ", nameText, " ", messages->GetMessage(0x1000000, 0xf));
+                OS_SPrintf(buffer, "%s%s%s%s%s", messageText, " ", nameText, " ",
+                           messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED));
             }
             break;
         case 2:
             if (pokemonManage->CountPokemonLeft() > 1) {
                 OS_SPrintf(buffer, "%s%s%s%s%s", nameText, " ", messageText, " ",
-                           messages->GetMessage(0x1000000, 0x10));
+                           messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED_MANY));
             } else {
-                const char *suffix = messages->GetMessage(0x1000000, 0xf);
+                const char *suffix = messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED);
 
-                if (setup->mMessageIndex == 10 || setup->mMessageIndex == 11) {
+                if (setup->mMessageIndex == MSG_CAPTURE_OPENING_LEGENDARY_POKEMON ||
+                    setup->mMessageIndex == MSG_CAPTURE_OPENING_RARE_POKEMON) {
                     OS_SPrintf(buffer, "%s%s%s%s%s", nameText, ", ", messageText, " ", suffix);
                 } else {
                     OS_SPrintf(buffer, "%s%s%s%s%s", nameText, " ", messageText, " ", suffix);
@@ -432,32 +437,41 @@ void CCaptureBeforeState::PrintCaptureMessage(CCaptureContext *context) {
         case 3:
             if (pokemonManage->CountPokemonLeft() > 1) {
                 OS_SPrintf(buffer, "%s%s%s%s%s", nameText, " ", messageText, " ",
-                           messages->GetMessage(0x1000000, 0x10));
+                           messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED_MANY));
             } else {
-                OS_SPrintf(buffer, "%s%s%s%s%s", nameText, " ", messageText, " ", messages->GetMessage(0x1000000, 0xf));
+                OS_SPrintf(buffer, "%s%s%s%s%s", nameText, " ", messageText, " ",
+                           messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED));
             }
             break;
         case 4:
             if (pokemonManage->CountPokemonLeft() > 1) {
-                OS_SPrintf(buffer, "%s%s%s%s%s", messages->GetMessage(0x1000000, 0x10), " ", nameText, " ",
-                           messageText);
+                OS_SPrintf(buffer, "%s%s%s%s%s",
+                           messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED_MANY), " ",
+                           nameText, " ", messageText);
             } else {
-                OS_SPrintf(buffer, "%s%s%s%s%s", messages->GetMessage(0x1000000, 0xf), " ", nameText, " ", messageText);
+                OS_SPrintf(buffer, "%s%s%s%s%s",
+                           messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED), " ",
+                           nameText, " ", messageText);
             }
             break;
         case 5:
             if (pokemonManage->CountPokemonLeft() > 1) {
-                OS_SPrintf(buffer, "%s%s%s%s%s", messages->GetMessage(0x1000000, 0x10), " ", nameText, " ",
-                           messageText);
-            } else if (setup->mMessageIndex == 10 || setup->mMessageIndex == 11) {
-                OS_SPrintf(buffer, "%s%s%s%s%s", messages->GetMessage(0x1000000, 0xf), " ", nameText, ", ",
-                           messageText);
+                OS_SPrintf(buffer, "%s%s%s%s%s",
+                           messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED_MANY), " ",
+                           nameText, " ", messageText);
+            } else if (setup->mMessageIndex == MSG_CAPTURE_OPENING_LEGENDARY_POKEMON ||
+                       setup->mMessageIndex == MSG_CAPTURE_OPENING_RARE_POKEMON) {
+                OS_SPrintf(buffer, "%s%s%s%s%s",
+                           messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED), " ",
+                           nameText, ", ", messageText);
             } else {
-                OS_SPrintf(buffer, "%s%s%s%s%s", messages->GetMessage(0x1000000, 0xf), " ", nameText, " ", messageText);
+                OS_SPrintf(buffer, "%s%s%s%s%s",
+                           messages->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, MSG_CAPTURE_OPENING_ATTACKED), " ",
+                           nameText, " ", messageText);
             }
             break;
     }
-    bgText->PrintText(0, 0x80, 0, 1, buffer, 1);
+    bgText->PrintText(0, 0x80, 0, TEXT_COLOR_WHITE, buffer, 1);
     delete bgText;
 }
 

@@ -8,6 +8,8 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CMultiPlaySealInfo::CMultiPlaySealInfo() : mMenuManager(NULL) {
     mOtherMemberCount = 0;
@@ -88,12 +90,12 @@ void CMultiPlaySealInfo::ShowCatches(s32 selectedIndex) {
             }
             if (column == selectedIndex) {
                 mMenuManager->ClearLabel(1, column + 1, 0);
-                mMenuManager->PrintLabelText(1, column + 0x1d, gCommuDataManager->GetPlayerName(aid), 0x20, 1, 0xb, 1,
-                                             FALSE);
+                mMenuManager->PrintLabelText(1, column + 0x1d, gCommuDataManager->GetPlayerName(aid), 0x20, 1,
+                                             TEXT_COLOR_BROWN, 1, FALSE);
             } else {
                 mMenuManager->ClearLabel(1, column + 0x1d, 0);
-                mMenuManager->PrintLabelText(1, column + 1, gCommuDataManager->GetPlayerName(aid), 0x20, 1, 0xb, 1,
-                                             FALSE);
+                mMenuManager->PrintLabelText(1, column + 1, gCommuDataManager->GetPlayerName(aid), 0x20, 1,
+                                             TEXT_COLOR_BROWN, 1, FALSE);
             }
         }
         CatchList catches = mCatches.CollectPlayerCatches(aid);
@@ -200,7 +202,8 @@ void CMultiPlaySealInfo::LoadIconObjects() {
 
 void CMultiPlaySealInfo::PrintFixedLabels() {
     mMenuManager->PrintLabelText(1, SEAL_INFO_MENU_GIFT_TIME_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 6), 0x38, 6, 3, 1, FALSE);
+                                 mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_GIFT_TIME),
+                                 0x38, 6, TEXT_COLOR_ORANGE, 1, FALSE);
 }
 
 void CMultiPlaySealInfo::DrawMemberColumns() {

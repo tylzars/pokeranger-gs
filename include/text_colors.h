@@ -1,0 +1,17 @@
+#pragma once
+
+// Text colours. TEXT_COLOR_ is a number of the palette TEXT_PALETTE_FILE_WHITE, TEXT_GRAY_COLOR_ of
+// TEXT_PALETTE_FILE_GRAY.
+
+#define TEXT_COLOR_WHITE 1
+#define TEXT_GRAY_COLOR_DARK 1
+#define TEXT_COLOR_ORANGE 3
+#define TEXT_GRAY_COLOR_LIGHT 4
+#define TEXT_COLOR_YELLOW 5
+#define TEXT_COLOR_TAN 7
+#define TEXT_GRAY_COLOR_RED 7
+#define TEXT_COLOR_GREEN 9
+#define TEXT_GRAY_COLOR_BLUE 0xa
+#define TEXT_COLOR_BROWN 0xb
+#define TEXT_COLOR_BLACK 0xd
+#define TEXT_GRAY_COLOR_GREEN 0xd

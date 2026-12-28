@@ -10,6 +10,8 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CSkyCaptureAddBrowserState::CSkyCaptureAddBrowserState() : mText(NULL) {}
 
@@ -85,9 +87,12 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                 if (gCurrentCaptureContext->IsSkyCapture() == 0) {
                     SetBgOffset(BG_MAIN_1, 0, 0);
                 }
-                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x26, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_NEW_POKEMON_REGISTERED, 0,
+                                            1, 0, FALSE, 1, FALSE);
                 InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, FONT_FILE_15, 0, 0);
-                mText->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 1);
+                mText->PrintText(
+                    0, 0x40, 0, TEXT_COLOR_GREEN,
+                    gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_TOUCH_TO_SKIP), 1);
                 SetState(SKY_ADD_BROWSER_STATE_MESSAGE);
                 context->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
             }

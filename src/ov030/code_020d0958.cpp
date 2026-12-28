@@ -1,9 +1,10 @@
 #include "ov030/code_020d00c0_ov030.h"
 #include "ov030/code_020d0b7c_ov030.h"
+#include "message_ids.h"
 
 SignMemoParamTable gSignMemoParamTable;
 
-const struct SignMemoParam gSignMemoSexParam = {0xfb, 5, 0, 0x25ab};
+const struct SignMemoParam gSignMemoSexParam = {0xfb, MSG_SIGN_MEMO_FLY_OTHER_SEX, 0, 0x25ab};
 
 SignMemoParamTable::SignMemoParamTable() {
     mParams = gSignMemoParams;
@@ -44,12 +45,34 @@ s32 SignMemoParamTable::GetSignMode(s32 signIndex) {
     return gSignMemoParams[signIndex].mSignMode;
 }
 
-const struct SignMemoParam gSignMemoParams[31] = {
-    {0xb5, 1, 0, 0x25a2},   {0xba, 2, 0, 0x25a5},     {0xbb, 3, 0, 0x25a8},    {SIGN_MEMO_POKEMON_BY_SEX, 4, 0, 0x25ae},
-    {-1, 6, 0, -1},         {0xc0, 7, 2, 0x25b1},     {0x51, 8, 4, 0x25b4},    {0x4e, 9, 4, 0x25b7},
-    {0x4b, 0xa, 4, 0x25ba}, {0xbf, 0xb, 4, 0x25bd},   {0x28, 0xc, 0, 0x25c0},  {0x7e, 0xd, 0, 0x25c3},
-    {0xb0, 0xe, 0, 0x25c6}, {0x110, 0xf, 0, 0x25c9},  {0x5c, 0x10, 0, -1},     {0x5f, 0x11, 0, -1},
-    {0x59, 0x12, 0, -1},    {0xfa, 0x13, 0, -1},      {0x145, 0x14, 0, -1},    {0x54, 0x15, 0, -1},
-    {0x106, 0x16, 0, -1},   {0x44, 0x17, 0, -1},      {2, 0x18, 0, -1},        {0x122, 0x19, 0, -1},
-    {0, 0x1a, 0, 0x25cc},   {0x12f, 0x1b, 0, 0x25d5}, {0x16, 0x1c, 0, 0x25d2}, {0x21, 0x1d, 0, 0x25cf},
-    {0x7f, 0x1e, 0, -1},    {0xd9, 0x1f, 0, -1},      {0x14f, 0x20, 0, -1}};
+const struct SignMemoParam gSignMemoParams[31] = {{0xb5, MSG_SIGN_MEMO_JUMP_OVER_OBSTACLES, 0, 0x25a2},
+                                                  {0xba, MSG_SIGN_MEMO_SMASH_ROCKS, 0, 0x25a5},
+                                                  {0xbb, MSG_SIGN_MEMO_RUN_ON_WATER, 0, 0x25a8},
+                                                  {SIGN_MEMO_POKEMON_BY_SEX, MSG_SIGN_MEMO_FLY, 0, 0x25ae},
+                                                  {-1, MSG_SIGN_MEMO_SKY_FORTRESS, 0, -1},
+                                                  {0xc0, MSG_SIGN_MEMO_CAPTURE_AT_RAINBOW_DAIS, 2, 0x25b1},
+                                                  {0x51, MSG_SIGN_MEMO_CAPTURE_AT_FALDERA, 4, 0x25b4},
+                                                  {0x4e, MSG_SIGN_MEMO_CAPTURE_AT_MT_LAYUDA, 4, 0x25b7},
+                                                  {0x4b, MSG_SIGN_MEMO_CAPTURE_AT_MT_SORBET, 4, 0x25ba},
+                                                  {0xbf, MSG_SIGN_MEMO_CAPTURE_AT_EASTERN_SEA, 4, 0x25bd},
+                                                  {0x28, MSG_SIGN_MEMO_FRIEND_GRAVELER, 0, 0x25c0},
+                                                  {0x7e, MSG_SIGN_MEMO_FRIEND_JUMPLUFF, 0, 0x25c3},
+                                                  {0xb0, MSG_SIGN_MEMO_FRIEND_HITMONTOP, 0, 0x25c6},
+                                                  {0x110, MSG_SIGN_MEMO_FRIEND_BIDOOF, 0, 0x25c9},
+                                                  {0x5c, MSG_SIGN_MEMO_FRIEND_TYPHLOSION, 0, -1},
+                                                  {0x5f, MSG_SIGN_MEMO_FRIEND_FERALIGATR, 0, -1},
+                                                  {0x59, MSG_SIGN_MEMO_FRIEND_MEGANIUM, 0, -1},
+                                                  {0xfa, MSG_SIGN_MEMO_FRIEND_METAGROSS, 0, -1},
+                                                  {0x145, MSG_SIGN_MEMO_FRIEND_GARCHOMP, 0, -1},
+                                                  {0x54, MSG_SIGN_MEMO_FRIEND_MEWTWO, 0, -1},
+                                                  {0x106, MSG_SIGN_MEMO_FRIEND_PIPLUP, 0, -1},
+                                                  {0x44, MSG_SIGN_MEMO_FRIEND_EEVEE, 0, -1},
+                                                  {2, MSG_SIGN_MEMO_FRIEND_IVYSAUR, 0, -1},
+                                                  {0x122, MSG_SIGN_MEMO_FRIEND_BUIZEL, 0, -1},
+                                                  {0, MSG_SIGN_MEMO_CELEBI_BRINGS_PARTNER, 0, 0x25cc},
+                                                  {0x12f, MSG_SIGN_MEMO_FRIEND_BUNEARY, 0, 0x25d5},
+                                                  {0x16, MSG_SIGN_MEMO_FRIEND_VULPIX, 0, 0x25d2},
+                                                  {0x21, MSG_SIGN_MEMO_FRIEND_MANKEY, 0, 0x25cf},
+                                                  {0x7f, MSG_SIGN_MEMO_FRIEND_AIPOM, 0, -1},
+                                                  {0xd9, MSG_SIGN_MEMO_FRIEND_ARON, 0, -1},
+                                                  {0x14f, MSG_SIGN_MEMO_FRIEND_CROAGUNK, 0, -1}};

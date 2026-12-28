@@ -7,6 +7,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CMultiPlayQuestExperience::CMultiPlayQuestExperience() {
     mScene = NULL;
@@ -43,20 +46,20 @@ void CMultiPlayQuestExperience::Init(CMultiPlayMenuScene *scene, MenuManager *me
     levelCounter = new CDoubleDigitCounter();
     mLevelCounter = levelCounter;
     mLevelCounter->Init(mMenuManager, mScreen, QUEST_EXPERIENCE_MENU_LEVEL_DIGIT_1, QUEST_EXPERIENCE_MENU_LEVEL_DIGIT_2,
-                        0);
+                        QUEST_EXPERIENCE_MENU_ANIM_LEVEL_DIGIT_0);
     pointsCounter = new CQuadrupleDigitCounter();
     mPointsCounter = pointsCounter;
     mPointsCounter->Init(mMenuManager, mScreen, QUEST_EXPERIENCE_MENU_POINTS_DIGIT_1,
                          QUEST_EXPERIENCE_MENU_POINTS_DIGIT_2, QUEST_EXPERIENCE_MENU_POINTS_DIGIT_3,
-                         QUEST_EXPERIENCE_MENU_POINTS_DIGIT_4, 0);
+                         QUEST_EXPERIENCE_MENU_POINTS_DIGIT_4, QUEST_EXPERIENCE_MENU_ANIM_DIGIT_0);
     gaugeMaxGainCounter = new CDoubleDigitCounter();
     mGaugeMaxGainCounter = gaugeMaxGainCounter;
     mGaugeMaxGainCounter->Init(mMenuManager, mScreen, QUEST_EXPERIENCE_MENU_GAUGE_GAIN_DIGIT_1,
-                               QUEST_EXPERIENCE_MENU_GAUGE_GAIN_DIGIT_2, 0);
+                               QUEST_EXPERIENCE_MENU_GAUGE_GAIN_DIGIT_2, QUEST_EXPERIENCE_MENU_ANIM_DIGIT_0);
     powerGainCounter = new CDoubleDigitCounter();
     mPowerGainCounter = powerGainCounter;
     mPowerGainCounter->Init(mMenuManager, mScreen, QUEST_EXPERIENCE_MENU_POWER_GAIN_DIGIT_1,
-                            QUEST_EXPERIENCE_MENU_POWER_GAIN_DIGIT_2, 0);
+                            QUEST_EXPERIENCE_MENU_POWER_GAIN_DIGIT_2, QUEST_EXPERIENCE_MENU_ANIM_DIGIT_0);
     SetVisiblePlanes();
     InitTextBoxes();
     PrintFixedLabels();
@@ -194,9 +197,11 @@ void CMultiPlayQuestExperience::InitTextBoxes() {
 
 void CMultiPlayQuestExperience::PrintFixedLabels() {
     mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_LEVEL_HEADING_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x1f), 0x40, 0, 3, 1, FALSE);
+                                 mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_STYLER_LEVEL),
+                                 0x40, 0, TEXT_COLOR_ORANGE, 1, FALSE);
     mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_POINTS_HEADING_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x20), 0, 0, 3, 0, FALSE);
+                                 mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_EXP_POINTS), 0,
+                                 0, TEXT_COLOR_ORANGE, 0, FALSE);
 }
 
 void CMultiPlayQuestExperience::CalcResult() {
@@ -319,7 +324,8 @@ BOOL CMultiPlayQuestExperience::UpdateTouchInput() {
 
 void CMultiPlayQuestExperience::PressNextButton() {
     mScene->StartSeqArc(SE_CAP_YES_01);
-    mMenuManager->SetButtonAnimation(mScreen, QUEST_EXPERIENCE_MENU_NEXT_BUTTON, 1);
+    mMenuManager->SetButtonAnimation(mScreen, QUEST_EXPERIENCE_MENU_NEXT_BUTTON,
+                                     QUEST_EXPERIENCE_MENU_ANIM_BUTTON_PRESSED);
     mMenuManager->SetComponentPosition(mScreen, QUEST_EXPERIENCE_MENU_NEXT_LABEL, 0x48, 0xa5);
 }
 
@@ -329,10 +335,12 @@ void CMultiPlayQuestExperience::ShowNextButton(BOOL isShown, BOOL isResultScene)
 
     if (isShown != FALSE) {
         messageFiles = mMessages;
-        text = isResultScene != FALSE ? messageFiles->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0x13)
-                                      : messageFiles->GetMessage(MESSAGE_FILE_QUEST_FAILURE, 0x1e);
+        text = isResultScene != FALSE
+                   ? messageFiles->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_TO_SLATE_LIST)
+                   : messageFiles->GetMessage(MESSAGE_FILE_QUEST_FAILURE, MSG_QUEST_FAILURE_NEXT);
         mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_NEXT_BUTTON, TRUE);
-        mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_NEXT_LABEL, text, 0x38, 0, 1, 1, FALSE);
+        mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_NEXT_LABEL, text, 0x38, 0, TEXT_COLOR_WHITE, 1,
+                                     FALSE);
         return;
     }
     mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_NEXT_BUTTON, FALSE);
@@ -381,10 +389,14 @@ void CMultiPlayQuestExperience::ShowStatGains(BOOL isShown, s32 gaugeMaxGain, s3
     mGaugeMaxGainCounter->SetVisible(isShown);
     mPowerGainCounter->SetVisible(isShown);
     if (isShown != FALSE) {
-        mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_GAUGE_GAIN_LABEL,
-                                     mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x22), 0, 0, 3, 0, FALSE);
-        mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_POWER_GAIN_LABEL,
-                                     mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x21), 0, 0, 3, 0, FALSE);
+        mMenuManager->PrintLabelText(
+            mScreen, QUEST_EXPERIENCE_MENU_GAUGE_GAIN_LABEL,
+            mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_STYLER_ENERGY), 0, 0,
+            TEXT_COLOR_ORANGE, 0, FALSE);
+        mMenuManager->PrintLabelText(
+            mScreen, QUEST_EXPERIENCE_MENU_POWER_GAIN_LABEL,
+            mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_STYLER_POWER), 0, 0,
+            TEXT_COLOR_ORANGE, 0, FALSE);
         mGaugeMaxGainCounter->SetValue(gaugeMaxGain, TRUE);
         mPowerGainCounter->SetValue(powerGain, TRUE);
         return;

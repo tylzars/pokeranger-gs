@@ -14,6 +14,7 @@
 #include "ov003/code_0211a6a8.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "message_ids.h"
 
 CSkyCaptureState gSkyCaptureState;
 
@@ -169,7 +170,8 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
                 mStateFrames++;
             } else {
                 gMessageWindow.SetMessageParam(0, context->mCaptureContext->mResultBonus.mImprovedPokemonCount);
-                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x27, 0, 1, 0, FALSE, 0, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_RANGER_POINTS_OBTAINED, 0,
+                                            1, 0, FALSE, 0, FALSE);
                 mState = SKY_CAPTURE_STATE_WAIT_MESSAGE;
             }
             break;

@@ -6,6 +6,7 @@
 #include "ov004/main_menu.h"
 #include "mi_memory.h"
 #include "code_020792f0.h"
+#include "ov004/wifi_messages.h"
 
 ChildWaitParams gChildWaitParams = {
     "dwc:/move/child.srl", NULL, NULL, "dwc:/move/banner.char", "dwc:/move/banner.plt", 345, 0,
@@ -20,8 +21,8 @@ void CreateChildWaitSession(void (*callback)(s32)) {
     gChildWaitSession->mEventPending = 0;
     gChildWaitSession->mStopRequested = 0;
     params = gChildWaitParams;
-    params.mGameNamep = GetMessageEntry(gMessages, 0);
-    params.mGameIntroductionp = GetMessageEntry(gMessages, 1);
+    params.mGameNamep = GetMessageEntry(gMessages, WIFI_MSG_GAME_NAME);
+    params.mGameIntroductionp = GetMessageEntry(gMessages, WIFI_MSG_GAME_INTRODUCTION);
     params.mHandshakeByte = GetHandshakeByte();
     InitChildWaitSession(&gChildWaitSession->mSessionView, &params);
     if (StartChildWaitSession() == FALSE) {

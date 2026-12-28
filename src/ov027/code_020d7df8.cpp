@@ -21,6 +21,7 @@
 #include "main/alloc_memory.h"
 #include "code_020da6f8.h"
 #include "code_02079d64.h"
+#include "message_files.h"
 
 BroadcastSearch::~BroadcastSearch() {
     if (mWork != NULL) {
@@ -468,7 +469,7 @@ void SendBinSender::DecodeReceiverName() {
             continue;
         }
         code -= gRangerNetCharCodeRanges[i].mFirst;
-        ch = (const s8 *) mMessageFiles->GetMessage(0x1000041, i);
+        ch = (const s8 *) mMessageFiles->GetMessage(MESSAGE_FILE_CHAR_TABLES, i);
         for (j = 0; j < code; j++) {
             for (ch++; (*ch & 0xc0) == 0x80; ch++) {
             }

@@ -8,8 +8,11 @@
 #include "mi_memory.h"
 #include "code_020697b0.h"
 #include "message_files.h"
+#include "message_ids.h"
 
-const u8 gCommuPlayerTextMessageNumbers[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
+const u8 gCommuPlayerTextMessageNumbers[5] = {MSG_COMMU_FIELD_SPEED_UP, MSG_COMMU_FIELD_GUARD_UP,
+                                              MSG_COMMU_FIELD_POWER_UP, MSG_COMMU_FIELD_PARTNER_UP,
+                                              MSG_COMMU_FIELD_SLATE_OBTAINED};
 
 CCommuTextPrimitive::CCommuTextPrimitive() {
     mQuadCommandsSize = 0;

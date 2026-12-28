@@ -13,6 +13,8 @@
 #include "ov004/yb5_multi_next.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 u8 gYb5MultiShowNext;
 
@@ -20,8 +22,8 @@ void SetupYb5Multi(void) {
     gYb5MultiShowNext = 0;
     LoadYb5MultiFileAndSetBgCnt();
     LoadHlScr(0x12);
-    ShowSubScreenMessage(0x3b, -1, 0);
-    PrintMessage(0x17);
+    ShowSubScreenMessage(WIFI_MSG_ERASE_ALL_WARNING, -1, 0);
+    PrintMessage(WIFI_MSG_ASK_ERASE_ID);
     SetUpdateFunction(StartYb5MultiFadeIn);
 }
 
@@ -82,12 +84,12 @@ void UpdateYb5MultiNop(void) {}
 void UpdateYb5MultiResult(void) {
     switch (GetButtonResult()) {
         case 0:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             SetUpdateFunction(StartYb5MultiClose);
             break;
         case 1:
-            StartSoundSeq(6);
-            CreateMessageBox(0x18, 0, 1, -1, 0);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
+            CreateMessageBox(WIFI_MSG_ASK_ERASE_AGAIN, 0, 1, -1, 0);
             DisableButtonTouch();
             SetUpdateFunction(UpdateYb5MultiMessageResult);
             break;
@@ -141,11 +143,11 @@ void UpdateYb5MultiRelease(void) {
 void UpdateYb5MultiMessageResult(void) {
     switch (GetMessageBoxResult()) {
         case 1:
-            StartSoundSeq(0xe);
+            StartSoundSeq(SOUND_SEQ_CONFIRM);
             gYb5MultiShowNext = 1;
             break;
         case 0:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         default:
             return;

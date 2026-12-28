@@ -9,6 +9,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CMultiPlayPartnerInfo::CMultiPlayPartnerInfo() {
     mMenuManager = NULL;
@@ -48,16 +51,19 @@ void CMultiPlayPartnerInfo::Init(MenuManager *menuManager, s32 isLevelUp) {
     PrintHeadings();
     mThirdValueCounter = new CTripleDigitCounter();
     mThirdValueCounter->Init(mMenuManager, 1, PARTNER_INFO_MENU_POWER_DIGIT_1, PARTNER_INFO_MENU_POWER_DIGIT_2,
-                             PARTNER_INFO_MENU_POWER_DIGIT_3, 0xe);
+                             PARTNER_INFO_MENU_POWER_DIGIT_3, PARTNER_INFO_MENU_ANIM_SMALL_DIGIT_0);
     mSecondTimeCounter = new CTripleDigitCounter();
     mSecondTimeCounter->Init(mMenuManager, 1, PARTNER_INFO_MENU_RECOVERY_DIGIT_1, PARTNER_INFO_MENU_RECOVERY_DIGIT_2,
-                             PARTNER_INFO_MENU_RECOVERY_DIGIT_3, 0xe);
+                             PARTNER_INFO_MENU_RECOVERY_DIGIT_3, PARTNER_INFO_MENU_ANIM_SMALL_DIGIT_0);
     for (s32 i = 0; i < 3; i++) {
         mLevelCounters[i] = new CSingleDigitCounter();
     }
-    mLevelCounters[0]->InitWithLimit(mMenuManager, 1, PARTNER_INFO_MENU_ASSIST_LEVEL_DIGIT, 0, 5, 0xb);
-    mLevelCounters[1]->InitWithLimit(mMenuManager, 1, PARTNER_INFO_MENU_RECOVERY_LEVEL_DIGIT, 0, 5, 0xb);
-    mLevelCounters[2]->InitWithLimit(mMenuManager, 1, PARTNER_INFO_MENU_POWER_LEVEL_DIGIT, 0, 5, 0xb);
+    mLevelCounters[0]->InitWithLimit(mMenuManager, 1, PARTNER_INFO_MENU_ASSIST_LEVEL_DIGIT,
+                                     PARTNER_INFO_MENU_ANIM_LEVEL_DIGIT_0, 5, PARTNER_INFO_MENU_ANIM_LEVEL_MAX);
+    mLevelCounters[1]->InitWithLimit(mMenuManager, 1, PARTNER_INFO_MENU_RECOVERY_LEVEL_DIGIT,
+                                     PARTNER_INFO_MENU_ANIM_LEVEL_DIGIT_0, 5, PARTNER_INFO_MENU_ANIM_LEVEL_MAX);
+    mLevelCounters[2]->InitWithLimit(mMenuManager, 1, PARTNER_INFO_MENU_POWER_LEVEL_DIGIT,
+                                     PARTNER_INFO_MENU_ANIM_LEVEL_DIGIT_0, 5, PARTNER_INFO_MENU_ANIM_LEVEL_MAX);
     if (isLevelUp != 0) {
         GXS_SetVisiblePlane(GX_PLANEMASK_ALL);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1,
@@ -131,19 +137,26 @@ void CMultiPlayPartnerInfo::LoadImages() {
 
 void CMultiPlayPartnerInfo::PrintHeadings() {
     mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_CURRENT_HEADING_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x19), 0x38, 0, 3, 1, FALSE);
+                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, MSG_PARTNER_MENU_CURRENT_PARTNER),
+                                 0x38, 0, TEXT_COLOR_ORANGE, 1, FALSE);
     mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_SELECTED_HEADING_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x1a), 0x48, 0, 3, 1, FALSE);
+                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, MSG_PARTNER_MENU_BROWSING), 0x48, 0,
+                                 TEXT_COLOR_ORANGE, 1, FALSE);
     mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_ASSIST_LEVEL_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 2), 0x28, 0, 1, 1, FALSE);
+                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, MSG_PARTNER_MENU_ASSIST_LEVEL), 0x28,
+                                 0, TEXT_COLOR_WHITE, 1, FALSE);
     mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_RECOVERY_TIME_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 5), 0x28, 0, 1, 1, FALSE);
-    mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_POWER_LABEL, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 4),
-                                 0x28, 0, 1, 1, FALSE);
+                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, MSG_PARTNER_MENU_RECOVERY_TIME), 0x28,
+                                 0, TEXT_COLOR_WHITE, 1, FALSE);
+    mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_POWER_LABEL,
+                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, MSG_PARTNER_MENU_POWER), 0x28, 0,
+                                 TEXT_COLOR_WHITE, 1, FALSE);
     mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_POKE_ASSIST_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 1), 0x28, 0, 3, 1, FALSE);
+                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, MSG_PARTNER_MENU_POKE_ASSIST), 0x28,
+                                 0, TEXT_COLOR_ORANGE, 1, FALSE);
     mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_FIELD_MOVE_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 3), 0x28, 0, 3, 1, FALSE);
+                                 mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, MSG_PARTNER_MENU_FIELD_MOVE), 0x28, 0,
+                                 TEXT_COLOR_ORANGE, 1, FALSE);
 }
 
 void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
@@ -158,8 +171,8 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
     s32 assistKind = current->mAssistKind;
     s32 fieldMoveKind = current->mFieldMoveKind;
     mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_CURRENT_NAME_LABEL,
-                                 mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, current->mBrowserNumber), 32, 4, 1,
-                                 1, TRUE);
+                                 mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, current->mBrowserNumber), 32, 4,
+                                 TEXT_COLOR_WHITE, 1, TRUE);
     s32 imageIndex = current->mImageIndex;
     if (imageIndex == 0xffff) {
         imageIndex = 0;
@@ -182,7 +195,7 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
         s32 selectedFieldMove = selected->mFieldMoveKind;
         mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_SELECTED_NAME_LABEL,
                                      mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, selected->mBrowserNumber), 32, 0,
-                                     1, 1, TRUE);
+                                     TEXT_COLOR_WHITE, 1, TRUE);
         s32 selectedImage = selected->mImageIndex;
         if (selectedImage == 0xffff) {
             selectedImage = 0;
@@ -200,11 +213,11 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
                                      selectedFieldMove * 4 + FILE_FIELD_MOVE_ICON_CHARS_FIRST,
                                      selectedFieldMove * 4 + FILE_FIELD_MOVE_ICON_PALETTE_FIRST, -2);
         mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_ASSIST_NAME_LABEL,
-                                     mMessages->GetMessage(MESSAGE_FILE_ASSIST_KINDS, selectedAssist + 1), 40, 0, 1, 1,
-                                     FALSE);
+                                     mMessages->GetMessage(MESSAGE_FILE_ASSIST_KINDS, selectedAssist + 1), 40, 0,
+                                     TEXT_COLOR_WHITE, 1, FALSE);
         mMenuManager->PrintLabelText(1, PARTNER_INFO_MENU_MOVE_NAME_LABEL,
-                                     mMessages->GetMessage(MESSAGE_FILE_FIELD_MOVES, selectedFieldMove + 1), 40, 0, 1,
-                                     1, FALSE);
+                                     mMessages->GetMessage(MESSAGE_FILE_FIELD_MOVES, selectedFieldMove + 1), 40, 0,
+                                     TEXT_COLOR_WHITE, 1, FALSE);
         s32 firstLevel = saveData->GetMultiPartnerFirstLevel(partnerIndex);
         mLevelCounters[0]->SetValue(firstLevel);
         if (firstLevel == 5) {
@@ -256,7 +269,8 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
         mSecondTimeCounter->SetValue(hundredths, 0);
         mMenuManager->PrintLabelText(
             1, PARTNER_INFO_MENU_HINT_LABEL,
-            mMessages->GetMessage(MESSAGE_FILE_PARTNER_CAPTURE_HINTS, GetMessageIndex(pokemonId)), 0, 0, 11, 0, FALSE);
+            mMessages->GetMessage(MESSAGE_FILE_PARTNER_CAPTURE_HINTS, GetMessageIndex(pokemonId)), 0, 0,
+            TEXT_COLOR_BROWN, 0, FALSE);
     } else {
         for (s32 i = 0; i < 3; i++) {
             mMenuManager->SetButtonVisible(1, i * 2 + PARTNER_INFO_MENU_ASSIST_LEVEL_MARK, TRUE);
@@ -264,7 +278,7 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
                 1, i * 2 + PARTNER_INFO_MENU_ASSIST_LEVEL_DIGIT, 157,
                 mMenuManager->GetComponentY(1, i * 2 + PARTNER_INFO_MENU_ASSIST_LEVEL_DIGIT));
             DrawLevelGauge(i, 0, 0);
-            mLevelCounters[i]->ShowAnimation(12);
+            mLevelCounters[i]->ShowAnimation(PARTNER_INFO_MENU_ANIM_LEVEL_NONE);
         }
         mThirdValueCounter->SetValue(0, 0);
         mSecondTimeCounter->SetValue(0, 0);

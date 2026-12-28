@@ -19,6 +19,8 @@
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 #include "menu_parts.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 // CMultiPlayQuestStartScene::mState
 #define QUEST_START_STATE_START 0
@@ -147,7 +149,8 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     mMenuManager.InitLabelTextBox(0, QUEST_START_MENU_TARGET_LABEL, 1, FONT_FILE_15, -1, -1);
     mMenuManager.SetComponentPosition(0, QUEST_START_MENU_TITLE_LABEL, 0x28, 0x39);
     mMenuManager.PrintLabelText(0, QUEST_START_MENU_TITLE_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, mQuestId), 0x58, 0, 1, 1, FALSE);
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, mQuestId), 0x58, 0,
+                                TEXT_COLOR_WHITE, 1, FALSE);
     s32 timeLimit = gCommuQuestTable.GetQuest(mQuestId)->mTimeLimit;
     s32 seconds = timeLimit / 100 * 60 + timeLimit % 100;
     mTimeCounter =
@@ -189,7 +192,7 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     mMenuManager.SetExtObjAnimation(0, QUEST_START_MENU_TARGET_POKEMON_ICON, mTargetIconFiles, 0);
     BuildTargetText(targetText, mTargetKind, mTargetPokemonId, mTargetCount);
     mMenuManager.ClearLabel(0, QUEST_START_MENU_TARGET_LABEL, 0);
-    mMenuManager.PrintLabelText(0, QUEST_START_MENU_TARGET_LABEL, targetText, 0x78, 0, 0xb, 1, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_START_MENU_TARGET_LABEL, targetText, 0x78, 0, TEXT_COLOR_BROWN, 1, FALSE);
     mMenuManager.SetButtonPriority(0, QUEST_START_MENU_TARGET_BAR_IMAGE, 1);
     mMenuManager.SetButtonPriority(0, QUEST_START_MENU_TARGET_ICON_MARK, 1);
     mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_BAR_IMAGE, 0, 0xc0, 1);
@@ -355,16 +358,16 @@ void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 
     const char *prefix;
     char *iconGap;
 
-    prefix = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, 8);
+    prefix = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, MSG_COMMU_FIELD_CAPTURE);
     iconGap = "            ";
     if (pokemonId == 0) {
-        kindText = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + 5);
+        kindText = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + MSG_COMMU_FIELD_GOAL_ANY_FIRST);
         mMenuManager.SetExtObjVisible(0, QUEST_START_MENU_TARGET_POKEMON_ICON, FALSE);
         mMenuManager.SetButtonVisible(0, QUEST_START_MENU_TARGET_ICON_MARK, FALSE);
     } else {
         s32 iconOffset;
 
-        kindText = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + 2);
+        kindText = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + MSG_COMMU_FIELD_GOAL_POKEMON_FIRST);
         mMenuManager.SetExtObjVisible(0, QUEST_START_MENU_TARGET_POKEMON_ICON, TRUE);
         mMenuManager.SetButtonVisible(0, QUEST_START_MENU_TARGET_ICON_MARK, TRUE);
         iconOffset = gPokeParamTable.GetEntry(pokemonId)->mIconNumber << 2;

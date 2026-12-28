@@ -23,6 +23,8 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02079d64.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 const u8 gOptMenuPaletteRows[3] = {1, 2, 3};
 const u16 gOptMenuOamEntryPosition[2] = {0xe0, 0x84};
@@ -40,7 +42,7 @@ void SetupOptMenu(void) {
     LoadOptMenuFilesAndSetBgCnt();
     LoadHlScr(0x10);
     LoadMenuPairScreenMap(3);
-    ShowSubScreenMessage(0x39, -1, 0);
+    ShowSubScreenMessage(WIFI_MSG_TAP_SELECTION_OPTIONS, -1, 0);
     gOptMenuOamEntry = CreateOamEntryFromNceImage(0, 0x5b);
     oamEntry = gOptMenuOamEntry;
     oamEntry->mAttr01 = ((gOptMenuOamEntryPosition[0] & 0x1ff) << 16) |
@@ -144,16 +146,16 @@ void UpdateOptMenuResult(void) {
 
     switch (GetButtonResult()) {
         case 0:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         case 1:
             DWCi_BM_GetWiFiInfo(&wifiInfo);
             if (gOptMenuSelectedIndex != OPT_MENU_SELECTED_INFO && wifiInfo.mAttestedUserId == 0) {
-                StartSoundSeq(9);
+                StartSoundSeq(SOUND_SEQ_ERROR);
                 SetButtonResult(BUTTON_RESULT_NONE);
                 return;
             }
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
             RequestOptMenuPaletteRowCopy();
             gOptMenuEntryChosen = 1;
             break;
@@ -218,7 +220,7 @@ void MoveOptMenuSelection(s32 direction) {
     } else {
         gOptMenuSelectedIndex = FX_ModS32(gOptMenuSelectedIndex + 1, 3);
     }
-    StartSoundSeq(8);
+    StartSoundSeq(SOUND_SEQ_CURSOR);
     PlaceSelectionCorners(
         gOptMenuSelectionRects[gOptMenuSelectedIndex].mX, gOptMenuSelectionRects[gOptMenuSelectedIndex].mRight,
         gOptMenuSelectionRects[gOptMenuSelectedIndex].mY, gOptMenuSelectionRects[gOptMenuSelectedIndex].mBottom);

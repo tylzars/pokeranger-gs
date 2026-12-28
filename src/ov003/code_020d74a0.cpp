@@ -2,6 +2,8 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_020d68d4.h"
 #include "message_files.h"
+#include "menu_anims.h"
+#include "text_colors.h"
 
 void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
     s32 pokemonId;
@@ -22,7 +24,7 @@ void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
     mMenuManager.ClearLabel(1, components->mRestComponentIds[3], 0);
     if (pokemonId != POKEMON_ID_NONE && count > 0) {
         mMenuManager.SetButtonAnimation(1, components->mCountId, count);
-        mMenuManager.SetButtonAnimation(1, components->mComponentIds[0], 1);
+        mMenuManager.SetButtonAnimation(1, components->mComponentIds[0], CAPTURE_UPPER_NORMAL_MENU_ANIM_ROW_FILLED);
         mMenuManager.SetButtonPriority(1, components->mComponentIds[0], 1);
         for (shownIndex = 1; shownIndex < 7; shownIndex++) {
             mMenuManager.SetButtonVisible(1, components->mComponentIds[shownIndex], TRUE);
@@ -32,12 +34,12 @@ void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
             1, components->mRestComponentIds[3],
             (messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES,
                                   (gPokeParamTable.GetEntry(mPokemonIds[row]))->mBrowserNumber)),
-            0x20, 1, 1, 1, TRUE);
+            0x20, 1, TEXT_COLOR_WHITE, 1, TRUE);
         rows[row].mIsShown = TRUE;
         return;
     }
     mPokemonIds[row] = POKEMON_ID_NONE;
-    mMenuManager.SetButtonAnimation(1, components->mComponentIds[0], 2);
+    mMenuManager.SetButtonAnimation(1, components->mComponentIds[0], CAPTURE_UPPER_NORMAL_MENU_ANIM_ROW_EMPTY);
     for (hiddenIndex = 1; hiddenIndex < 7; hiddenIndex++) {
         mMenuManager.SetButtonVisible(1, components->mComponentIds[hiddenIndex], FALSE);
         mMenuManager.SetExtObjVisible(1, components->mComponentIds[hiddenIndex], FALSE);

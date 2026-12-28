@@ -18,6 +18,8 @@
 #include "vram_load_2d_graphics.h"
 #include "code_020779a0.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 BOOL ExchangeSearchPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
@@ -27,11 +29,11 @@ void SetupExchangeSearch(void) {
     gExchangeSearchShowNext = FALSE;
     LoadExchangeSearchFilesAndSetBgCnt();
     LoadHlSetScr();
-    ShowSubScreenMessage(0x37, -1, 0);
+    ShowSubScreenMessage(WIFI_MSG_CONNECT_SIMPLE_START, -1, 0);
     CreateObjectsForMenuPair(2);
-    PrintMessage(0x24);
+    PrintMessage(WIFI_MSG_PLEASE_WAIT);
     CreateAnimatedIcon(0);
-    StartSoundSeq(0xb);
+    StartSoundSeq(SOUND_SEQ_WAITING);
     SetUpdateFunction(StartExchangeSearchFadeIn);
 }
 
@@ -101,7 +103,7 @@ void UpdateExchangeSearchResult(void) {
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StopSoundSeq();
-        StartSoundSeq(7);
+        StartSoundSeq(SOUND_SEQ_CANCEL);
         SetUpdateFunction(StartExchangeSearchClose);
     }
 }
@@ -171,8 +173,8 @@ void UpdateExchangeSearchOutcome(void) {
         case EXCHANGE_OUTCOME_ENDED_WITHOUT_RESULT:
             gExchangeSearchShowNext = FALSE;
             StopSoundSeq();
-            StartSoundSeq(9);
-            CreateMessageBox(0xd, 1, 1, -1, 0);
+            StartSoundSeq(SOUND_SEQ_ERROR);
+            CreateMessageBox(WIFI_MSG_SIMPLE_START_FAILED, 1, 1, -1, 0);
             DisableButtonTouch();
             SetUpdateFunction(UpdateExchangeSearchMessageResult);
             return;
@@ -183,7 +185,7 @@ void UpdateExchangeSearchMessageResult(void) {
     int messageAnswer;
     messageAnswer = GetMessageBoxResult();
     if (messageAnswer == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         CloseMessageBox();
         SetUpdateFunction(UpdateExchangeSearchMessageClose);
     }

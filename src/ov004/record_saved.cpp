@@ -12,6 +12,7 @@
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "gx_inlines.h"
+#include "ov004/wifi_messages.h"
 
 void SetupRecordSaved(void) {
     LoadRecordSavedFilesAndSetBgCnt();
@@ -45,7 +46,7 @@ void UpdateRecordSavedFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) != 0) {
         return;
     }
-    CreateMessageBox(0x44, MESSAGE_BOX_KIND_TIMED, 1, -1, 0);
+    CreateMessageBox(WIFI_MSG_CHANGES_SAVED, MESSAGE_BOX_KIND_TIMED, 1, -1, 0);
     SetUpdateFunction(UpdateRecordSaved);
 }
 

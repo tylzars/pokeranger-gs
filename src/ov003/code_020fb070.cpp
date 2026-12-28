@@ -10,6 +10,8 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CCaptureResultState gCaptureResultState;
 
@@ -114,7 +116,8 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                 gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
                 ((gBinaryFileLoadManage))->SetAsync(1, "CaptureResultState.cpp", 0xdd, __FUNCTION__);
                 gMessageWindow.SetMessageParam(0, context->mResultBonus.mImprovedPokemonCount);
-                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x27, 0, 1, 0, FALSE, 0, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_RANGER_POINTS_OBTAINED, 0,
+                                            1, 0, FALSE, 0, FALSE);
                 SetupBlinkingText();
                 context->SetBlinkMode(CAPTURE_BLINK_BLINKING);
                 mState = CAPTURE_SHOW_RESULT_IMPROVED_MESSAGE;
@@ -158,9 +161,9 @@ void CCaptureResultState::SetupBlinkingText() {
         SetBgOffset(BG_MAIN_1, 0, 0);
     }
     InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, FONT_FILE_15, 0, 0);
-    message = gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23);
+    message = gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, MSG_CAPTURE_RESULT_TOUCH_TO_SKIP);
     text = mText;
-    text->PrintText(0, 0x40, 0, 9, message, 1);
+    text->PrintText(0, 0x40, 0, TEXT_COLOR_GREEN, message, 1);
 }
 
 void CCaptureResultState::ChooseNextState(CCaptureContext *context) {

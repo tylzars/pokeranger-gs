@@ -8,10 +8,12 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0207ff84.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 void SetupLinkMessageNext(void) {
     SetBgPriorities();
-    PrintMessage(0x1f);
+    PrintMessage(WIFI_MSG_TRANSFER_DONE);
     SetUpdateFunction(StartLinkMessageNextFadeIn);
 }
 
@@ -66,7 +68,7 @@ void UpdateLinkMessageNextResult(void) {
     int buttonResult;
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         SetUpdateFunction(StartLinkMessageNextClose);
     }
 }

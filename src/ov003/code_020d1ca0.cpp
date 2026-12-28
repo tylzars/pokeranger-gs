@@ -1091,7 +1091,7 @@ BOOL CCaptureContext::AddBrowserPokemon(s32 pokemonId) {
 
     browserNumber = (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber;
     browserState = gSaveData.GetBrowserEntry(browserNumber)->mState;
-    if (browserState >= BROWSER_ENTRY_CAUGHT) {
+    if (browserState >= BROWSER_ENTRY_CAUGHT_RANK_C) {
         return FALSE;
     }
     i = 0;

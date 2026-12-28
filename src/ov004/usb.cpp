@@ -20,6 +20,8 @@
 #include "mi_memory.h"
 #include "code_020790cc.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 BOOL UsbPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
@@ -36,10 +38,10 @@ void SetupUsb(void) {
     OS_GetOwnerInfo(&ownerInfo);
     MIi_CpuClear16(0, nickNameText, 0x16);
     MIi_CpuCopy16(ownerInfo.nickName, nickNameText, ownerInfo.nickNameLength << 1);
-    PrintMessageAndText(nickNameText, 0x28);
+    PrintMessageAndText(nickNameText, WIFI_MSG_USB_GRANT_PERMISSION);
     CreateAnimatedIcon(0);
     InitUsbScan(UsbEventCallback);
-    StartSoundSeq(0xb);
+    StartSoundSeq(SOUND_SEQ_WAITING);
     SetUpdateFunction(StartUsbFadeIn);
 }
 
@@ -107,7 +109,7 @@ void UpdateUsbResult(void) {
     if ((gUsbExitKind == USB_EXIT_KIND_NONE) && (buttonResult = GetButtonResult(), buttonResult == 0)) {
         gUsbExitKind = USB_EXIT_KIND_AP;
         StopSoundSeq();
-        StartSoundSeq(7);
+        StartSoundSeq(SOUND_SEQ_CANCEL);
         SetUpdateFunction(StartUsbClose);
     }
 }
@@ -163,8 +165,8 @@ void UsbEventCallback(u32 eventCode) {
         case USB_SCAN_RESULT_NONE:
             gUsbExitKind = USB_EXIT_KIND_XB3_MULTI;
             StopSoundSeq();
-            StartSoundSeq(0x12);
-            CreateMessageBox(0x10, 1, 1, -1, 0);
+            StartSoundSeq(SOUND_SEQ_FAILURE);
+            CreateMessageBox(WIFI_MSG_USB_NOT_FOUND, 1, 1, -1, 0);
             DisableButtonTouch();
             SetUpdateFunction(UpdateUsbMessageResult);
             return;
@@ -176,14 +178,14 @@ void UsbEventCallback(u32 eventCode) {
         case USB_SCAN_RESULT_MIXED:
             StopSoundSeq();
             SetUsbScanCallback(NULL);
-            CreateMessageBox(0x11, 0, 1, -1, 0);
+            CreateMessageBox(WIFI_MSG_ASK_OTHER_USB, 0, 1, -1, 0);
             DisableButtonTouch();
             SetUpdateFunction(UpdateUsbChoiceMessageResult);
             return;
         case 3:
             gUsbExitKind = USB_EXIT_KIND_AP;
             StopSoundSeq();
-            StartSoundSeq(9);
+            StartSoundSeq(SOUND_SEQ_ERROR);
             SetUpdateFunction(StartUsbClose);
             return;
     }
@@ -193,7 +195,7 @@ void UpdateUsbMessageResult(void) {
     if (GetMessageBoxResult() != 0) {
         return;
     }
-    StartSoundSeq(6);
+    StartSoundSeq(SOUND_SEQ_DECIDE);
     CloseMessageBox();
     SetUpdateFunction(UpdateUsbMessageClose);
 }
@@ -209,11 +211,11 @@ void UpdateUsbChoiceMessageResult(void) {
     switch (GetMessageBoxResult()) {
         case 1:
             gUsbExitKind = USB_EXIT_KIND_XB3_MULTI;
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
             break;
         case 0:
             gUsbExitKind = USB_EXIT_KIND_NEXT;
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         default:
             return;
@@ -230,7 +232,7 @@ void UpdateUsbChoiceMessageClose(void) {
             SetUpdateFunction(StartUsbClose);
             return;
         }
-        StartSoundSeq(0xb);
+        StartSoundSeq(SOUND_SEQ_WAITING);
         EnableButtonTouch();
         gUsbExitKind = USB_EXIT_KIND_NONE;
         SetUsbScanCallback(UsbEventCallback);

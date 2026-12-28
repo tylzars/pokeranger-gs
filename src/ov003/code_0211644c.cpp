@@ -1,6 +1,7 @@
 #include "ov003/code_021018e4.h"
 #include "ov003/code_02116654.h"
 #include "ov003/code_0211a6a8.h"
+#include "message_ids.h"
 
 s32 SkyAreaTrigger::Update(CSkyContext *context, Vec2 *position) {
     s32 scriptResult;
@@ -116,7 +117,7 @@ void SkyCaptureGroupTable::Reset() {
 
     mUnused00 = 0;
     mGroupCount = 0;
-    mMessageIndex = 1;
+    mMessageIndex = MSG_CAPTURE_OPENING_WILD;
     mSeqKind = CAPTURE_SEQ_KIND_NORMAL;
     mActorDataId = 0x255e;
     MI_CpuFill8(mGroups, 0, sizeof(mGroups));

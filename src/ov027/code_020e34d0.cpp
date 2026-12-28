@@ -1,6 +1,7 @@
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
 
 void RangerNetPageButtons::ResetPage() {
     mPageIndex = 0;
@@ -13,9 +14,9 @@ s32 RangerNetPageButtons::GetPage() {
 void RangerNetPageButtons::Show(s32 showPrev, s32 showNext, s32 action) {
     mAction = action;
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PREV_BUTTON, showPrev);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PREV_BUTTON, 0xc);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PREV_BUTTON, RANGER_NET_LOWER_MENU_ANIM_PREV_RELEASED);
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_NEXT_BUTTON, showNext);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_NEXT_BUTTON, 0xe);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_NEXT_BUTTON, RANGER_NET_LOWER_MENU_ANIM_NEXT_RELEASED);
     mState = RANGER_NET_PAGE_BUTTONS_READY;
 }
 
@@ -26,9 +27,9 @@ const s32 gRangerNetButtonPositions[28] = {
 
 void RangerNetPageButtons::Hide() {
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PREV_BUTTON, FALSE);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PREV_BUTTON, 0xc);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PREV_BUTTON, RANGER_NET_LOWER_MENU_ANIM_PREV_RELEASED);
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_NEXT_BUTTON, FALSE);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_NEXT_BUTTON, 0xe);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_NEXT_BUTTON, RANGER_NET_LOWER_MENU_ANIM_NEXT_RELEASED);
     mState = RANGER_NET_PAGE_BUTTONS_HIDDEN;
     mScene->HidePromptCursor();
 }
@@ -79,7 +80,8 @@ BOOL RangerNetPageButtons::OnButtonPressed(s32 buttonId) {
         case RANGER_NET_LOWER_MENU_PREV_BUTTON:
             mScene->StartSeqArcWrapper(SE_MEN_CATEGORY_CHANGE);
             mScene->RequestAction(isHandled, FALSE);
-            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PREV_BUTTON, 0xd);
+            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PREV_BUTTON,
+                                             RANGER_NET_LOWER_MENU_ANIM_PREV_PRESSED);
             mScene->ShowPromptCursor(isHandled);
             mPageIndex = mPageIndex - 1;
             mState = isHandled;
@@ -88,7 +90,8 @@ BOOL RangerNetPageButtons::OnButtonPressed(s32 buttonId) {
         case RANGER_NET_LOWER_MENU_NEXT_BUTTON:
             mScene->StartSeqArcWrapper(SE_MEN_CATEGORY_CHANGE);
             mScene->RequestAction(isHandled, FALSE);
-            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_NEXT_BUTTON, 0xf);
+            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_NEXT_BUTTON,
+                                             RANGER_NET_LOWER_MENU_ANIM_NEXT_PRESSED);
             mScene->ShowPromptCursor(FALSE);
             mPageIndex = mPageIndex + 1;
             mState = isHandled;
@@ -140,13 +143,17 @@ void RangerNetBackButton::Hide() {
 }
 
 void RangerNetBackButton::SetNormalAnim() {
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_BACK_BUTTON, 0);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CANCEL_BUTTON, 0);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_BACK_BUTTON,
+                                     RANGER_NET_LOWER_MENU_ANIM_BACK_BUTTON_RELEASED);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CANCEL_BUTTON,
+                                     RANGER_NET_LOWER_MENU_ANIM_CANCEL_BUTTON_RELEASED);
 }
 
 void RangerNetBackButton::SetPressedAnim() {
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_BACK_BUTTON, 1);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CANCEL_BUTTON, 1);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_BACK_BUTTON,
+                                     RANGER_NET_LOWER_MENU_ANIM_BACK_BUTTON_PRESSED);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CANCEL_BUTTON,
+                                     RANGER_NET_LOWER_MENU_ANIM_CANCEL_BUTTON_PRESSED);
 }
 
 BOOL RangerNetBackButton::OnButtonPressed(s32 buttonId) {
@@ -157,12 +164,14 @@ BOOL RangerNetBackButton::OnButtonPressed(s32 buttonId) {
     switch (buttonId) {
         case RANGER_NET_LOWER_MENU_CANCEL_BUTTON:
             mScene->StartSeqArcWrapper(SE_COM_NO_01);
-            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CANCEL_BUTTON, isHandled);
+            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CANCEL_BUTTON,
+                                             RANGER_NET_LOWER_MENU_ANIM_CANCEL_BUTTON_PRESSED);
             mScene->RequestAction(mAction, FALSE);
             break;
         case RANGER_NET_LOWER_MENU_BACK_BUTTON:
             mScene->StartSeqArcWrapper(SE_COM_NO_01);
-            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_BACK_BUTTON, isHandled);
+            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_BACK_BUTTON,
+                                             RANGER_NET_LOWER_MENU_ANIM_BACK_BUTTON_PRESSED);
             mScene->RequestAction(mAction, FALSE);
             break;
         default:
@@ -331,11 +340,11 @@ s32 RangerNetButton::GetPositionIndex() {
 }
 
 BOOL RangerNetButton::IsNormal() {
-    return mMenuManager->GetButtonAnimation(0, mButtonId) == 0;
+    return mMenuManager->GetButtonAnimation(0, mButtonId) == RANGER_NET_LOWER_MENU_ANIM_CHOICE_BUTTON_NORMAL;
 }
 
 BOOL RangerNetButton::IsSelected() {
-    return mMenuManager->GetButtonAnimation(0, mButtonId) == 1;
+    return mMenuManager->GetButtonAnimation(0, mButtonId) == RANGER_NET_LOWER_MENU_ANIM_CHOICE_BUTTON_SELECTED;
 }
 
 void RangerNetButton::SetSelected(BOOL isSelected) {

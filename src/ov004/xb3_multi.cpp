@@ -15,14 +15,16 @@
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 void SetupXb3Multi(void) {
     gXb3MultiChosen = FALSE;
     LoadXb3MultiFilesAndSetBgCnt();
     LoadHlScr(8);
-    ShowSubScreenMessage(0x38, -1, 0);
+    ShowSubScreenMessage(WIFI_MSG_USB_SOLD_SEPARATELY, -1, 0);
     CreateObjectsForMenuPair(1);
-    PrintMessage(0x27);
+    PrintMessage(WIFI_MSG_USB_INSTALL_AND_INSERT);
     SetUpdateFunction(StartXb3MultiFadeIn);
 }
 
@@ -92,10 +94,10 @@ void UpdateXb3MultiResult(void) {
         default:
             return;
         case 0:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         case 1:
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
             gXb3MultiChosen = TRUE;
             break;
     }

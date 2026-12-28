@@ -10,6 +10,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
 
 CCommuErrorMessageScene::CCommuErrorMessageScene() {
     mState = COMMU_ERROR_STATE_START;
@@ -106,7 +107,7 @@ s32 CCommuErrorMessageScene::Update() {
         case COMMU_ERROR_STATE_START:
             faders->StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
             faders->StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
-            messageWindow->StartMessage(MESSAGE_FILE_COMMU_FIELD, 0x16, 0, 1, 1, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_COMMU_FIELD, MSG_COMMU_FIELD_COMM_ERROR, 0, 1, 1, TRUE, 1, FALSE);
             mState = COMMU_ERROR_STATE_MESSAGE;
             break;
         case COMMU_ERROR_STATE_MESSAGE:

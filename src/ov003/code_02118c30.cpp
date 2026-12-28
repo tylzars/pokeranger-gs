@@ -8,6 +8,7 @@
 #include "game_files.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
+#include "text_colors.h"
 
 void CStaffrollContext::Term() {
     s32 index;
@@ -198,7 +199,7 @@ void StaffrollText::Update(s32 frames) {
             return;
         }
         mainString = mMessages->GetMessage(mainLine);
-        mMainText.PrintText(0, 0x80, mainY, 1, mainString, TRUE);
+        mMainText.PrintText(0, 0x80, mainY, TEXT_COLOR_WHITE, mainString, TRUE);
         return;
     }
     if (newScrollY >> 3 == oldScrollY >> 3) {
@@ -216,7 +217,7 @@ void StaffrollText::Update(s32 frames) {
     }
     subString = mMessages->GetMessage(subLine);
     subPrintText = &mSubText;
-    subPrintText->PrintText(0, 0x80, subY, 1, subString, TRUE);
+    subPrintText->PrintText(0, 0x80, subY, TEXT_COLOR_WHITE, subString, TRUE);
 }
 
 void StaffrollText::UpdateAfterVBlank() {

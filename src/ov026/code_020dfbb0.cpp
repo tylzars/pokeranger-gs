@@ -16,6 +16,9 @@
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 // CMultiPlayQuestFailureScene::mState
 #define QUEST_FAILURE_STATE_START 0
@@ -154,13 +157,18 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
     failReason = gCommuData.mFailReason;
     if (failReason == COMMU_FAIL_DISCONNECTED) {
         mMenuManager.PrintLabelText(1, QUEST_FAILURE_MENU_REASON_1_LABEL,
-                                    mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, 0x1c), 0, 0, 1, 0, FALSE);
-        mMenuManager.PrintLabelText(1, QUEST_FAILURE_MENU_REASON_2_LABEL,
-                                    mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, 0x1d), 0, 0, 1, 0, FALSE);
+                                    mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, MSG_QUEST_FAILURE_COMM_ERROR), 0,
+                                    0, TEXT_COLOR_WHITE, 0, FALSE);
+        mMenuManager.PrintLabelText(
+            1, QUEST_FAILURE_MENU_REASON_2_LABEL,
+            mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, MSG_QUEST_FAILURE_COMM_ERROR_SECOND_LINE), 0, 0,
+            TEXT_COLOR_WHITE, 0, FALSE);
     } else {
         if (failReason == COMMU_FAIL_TIME_OVER || failReason == COMMU_FAIL_FINAL_TIME_OVER) {
-            mMenuManager.PrintLabelText(1, QUEST_FAILURE_MENU_REASON_2_LABEL,
-                                        mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, 3), 0, 0, 1, 0, FALSE);
+            mMenuManager.PrintLabelText(
+                1, QUEST_FAILURE_MENU_REASON_2_LABEL,
+                mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, MSG_QUEST_FAILURE_TIME_RAN_OUT), 0, 0,
+                TEXT_COLOR_WHITE, 0, FALSE);
         } else {
             s32 failedAid;
             char *playerName;
@@ -172,7 +180,7 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
                 failedAid = failReason - COMMU_FAIL_FINAL_PLAYER_OUT;
             }
             playerName = commuDataManager->GetPlayerName(failedAid);
-            outText = mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, 1);
+            outText = mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, MSG_QUEST_FAILURE_POSSESSIVE);
             switch (gSaveData.GetLanguage()) {
                 case 2:
                 case 4:
@@ -183,9 +191,11 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
                     OS_SPrintf(line, "%s%s%s", playerName, " ", outText);
                     break;
             }
-            mMenuManager.PrintLabelText(1, QUEST_FAILURE_MENU_REASON_1_LABEL, line, 0, 0, 1, 0, FALSE);
-            mMenuManager.PrintLabelText(1, QUEST_FAILURE_MENU_REASON_2_LABEL,
-                                        mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, 2), 0, 0, 1, 0, FALSE);
+            mMenuManager.PrintLabelText(1, QUEST_FAILURE_MENU_REASON_1_LABEL, line, 0, 0, TEXT_COLOR_WHITE, 0, FALSE);
+            mMenuManager.PrintLabelText(
+                1, QUEST_FAILURE_MENU_REASON_2_LABEL,
+                mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, MSG_QUEST_FAILURE_STYLER_BROKEN), 0, 0,
+                TEXT_COLOR_WHITE, 0, FALSE);
         }
         BOOL isPlayerOut = IsPlayerOutReason(failReason);
         BOOL isTimeOver = IsTimeOverReason(failReason);
@@ -193,17 +203,17 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
         BOOL isTimeOverLate = IsLateTimeOverReason(failReason);
         s32 messageBase = -1;
         if (isPlayerOut) {
-            messageBase = 0x1f;
+            messageBase = MSG_QUEST_FAILURE_ADVICE_PLAYER_OUT_FIRST;
         } else if (isTimeOver) {
-            messageBase = 0x38;
+            messageBase = MSG_QUEST_FAILURE_ADVICE_TIME_OVER_FIRST;
         } else if (isPlayerOutLate) {
-            messageBase = 0x51;
+            messageBase = MSG_QUEST_FAILURE_ADVICE_LATE_PLAYER_OUT_FIRST;
         } else if (isTimeOverLate) {
-            messageBase = 0x6a;
+            messageBase = MSG_QUEST_FAILURE_ADVICE_LATE_TIME_OVER_FIRST;
         }
         mMenuManager.PrintLabelText(1, QUEST_FAILURE_MENU_ADVICE_LABEL,
-                                    mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, messageBase + mQuestId), 0, 0, 1,
-                                    0, FALSE);
+                                    mMessages->GetMessage(MESSAGE_FILE_QUEST_FAILURE, messageBase + mQuestId), 0, 0,
+                                    TEXT_COLOR_WHITE, 0, FALSE);
     }
     mMenuManager.SetButtonVisible(1, QUEST_FAILURE_MENU_HIDDEN_ICON, FALSE);
     mSecondMenuManager = new MenuManager();
@@ -365,15 +375,17 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
             break;
         case QUEST_FAILURE_STATE_SHOW_BACK:
             mSecondMenuManager->SetButtonVisible(0, QUEST_FAILURE_MEMBER_MENU_BACK_BUTTON, TRUE);
-            mSecondMenuManager->PrintLabelText(0, QUEST_FAILURE_MEMBER_MENU_BACK_LABEL,
-                                               mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 7), 0x38, 0, 1, 1,
-                                               FALSE);
+            mSecondMenuManager->PrintLabelText(
+                0, QUEST_FAILURE_MEMBER_MENU_BACK_LABEL,
+                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, MSG_MULTI_QUEST_SCORE_BACK_TO_PLAZA), 0x38, 0,
+                TEXT_COLOR_WHITE, 1, FALSE);
             SetState(QUEST_FAILURE_STATE_WAIT_BACK);
             break;
         case QUEST_FAILURE_STATE_WAIT_BACK:
             if (gKeyInput.GetPadKey()->GetPressedKeys(PAD_KEY_A) || mSecondMenuManager->GetPressedButtonId(1) == 0) {
                 StartSeqArc(SE_CAP_YES_01);
-                mSecondMenuManager->SetButtonAnimation(0, QUEST_FAILURE_MEMBER_MENU_BACK_BUTTON, 1);
+                mSecondMenuManager->SetButtonAnimation(0, QUEST_FAILURE_MEMBER_MENU_BACK_BUTTON,
+                                                       QUEST_FAILURE_MEMBER_MENU_ANIM_BUTTON_PRESSED);
                 mSecondMenuManager->SetComponentPosition(0, QUEST_FAILURE_MEMBER_MENU_BACK_LABEL, 0x48, 0xaa);
                 RequestScene(-3);
             }

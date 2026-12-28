@@ -39,8 +39,8 @@ void CSkyCaptureAfterState::Enter(CSkyContext *context) {
             for (s32 j = 0; j < table->mGroups[i].mPokemonCount; j++) {
                 PokeParam *pokemon = gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind);
                 saveData->AddCaptureCount(pokemon->mBrowserNumber, 1);
-                if (outcome->mRecordUpdate.mBrowserState == BROWSER_ENTRY_CAUGHT_RANK_0 &&
-                    saveData->GetBrowserState(pokemon->mBrowserNumber) != BROWSER_ENTRY_CAUGHT_RANK_0) {
+                if (outcome->mRecordUpdate.mBrowserState == BROWSER_ENTRY_CAUGHT_RANK_S &&
+                    saveData->GetBrowserState(pokemon->mBrowserNumber) != BROWSER_ENTRY_CAUGHT_RANK_S) {
                     saveData->AddCustomPoints(1);
                 }
                 saveData->SetBrowserState(pokemon->mBrowserNumber, outcome->mRecordUpdate.mBrowserState, FALSE);

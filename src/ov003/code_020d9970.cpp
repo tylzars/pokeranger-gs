@@ -7,6 +7,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "text_colors.h"
 
 void CCaptureUpperPokemonScreen::InitScreen() {
     mNameMessages = gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
@@ -172,7 +173,7 @@ s32 CapturePartyList::AdvanceLoad() {
                 for (s32 i = 0; i < mPokemonCount; i++) {
                     mMenuManager->PrintLabelText(1, PARTY_LIST_MENU_NAME_LIST_LABEL,
                                                  messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumbers[i]),
-                                                 0x29, i * 0x16 - 1, 1, 1, TRUE);
+                                                 0x29, i * 0x16 - 1, TEXT_COLOR_WHITE, 1, TRUE);
                 }
                 if (mPokemonCount < 8) {
                     SetRowVisible(7, FALSE);

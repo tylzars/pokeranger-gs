@@ -11,6 +11,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
 
 CFieldPokePortState gFieldPokePortState;
 
@@ -81,7 +82,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             return;
         case POKE_PORT_STATE_GREET:
             messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
-            messageWindow->StartMessage(0x10000ae, 0x60, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_SOPHIAN_ISLAND_TALK, MSG_SOPHIAN_ISLAND_TALK_COME_TOGETHER, 0, 1,
+                                        0, TRUE, 1, FALSE);
             mSpeakerActor->SetFacingAngle(0);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = POKE_PORT_STATE_WAIT_GREET;
@@ -230,7 +232,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
-            messageWindow->StartMessage(0x10000ae, 0x61, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_SOPHIAN_ISLAND_TALK, MSG_SOPHIAN_ISLAND_TALK_SELECT_ONE, 0, 1, 0,
+                                        TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = POKE_PORT_STATE_WAIT_ASK;
             return;
@@ -278,7 +281,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
         case POKE_PORT_STATE_ASK_TAKE:
             messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
             messageWindow->SetMessageParam(0, mPokemons[mSelectedIndex].mBrowserNumber);
-            messageWindow->StartMessage(0x10000ae, 0x62, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_SOPHIAN_ISLAND_TALK, MSG_SOPHIAN_ISLAND_TALK_ASK_TAKE, 0, 1, 0,
+                                        TRUE, 1, FALSE);
             mSelectedActor->StartOutlineFlash(0x7e08, -1);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = POKE_PORT_STATE_WAIT_ANSWER;
@@ -309,7 +313,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             }
             messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
             messageWindow->SetMessageParam(0, mPokemons[mSelectedIndex].mBrowserNumber);
-            messageWindow->StartMessage(0x10000ae, 0x63, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_SOPHIAN_ISLAND_TALK, MSG_SOPHIAN_ISLAND_TALK_GOOD_LUCK, 0, 1, 0,
+                                        TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = POKE_PORT_STATE_WAIT_TAKE;
             return;
@@ -345,7 +350,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             return;
         case POKE_PORT_STATE_PARTY_FULL:
             messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
-            messageWindow->StartMessage(0x10000ae, 0x64, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_SOPHIAN_ISLAND_TALK, MSG_SOPHIAN_ISLAND_TALK_PARTY_FULL, 0, 1, 0,
+                                        TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = POKE_PORT_STATE_WAIT_PARTY_FULL;
             return;
@@ -359,7 +365,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             return;
         case POKE_PORT_STATE_NONE_LEFT:
             messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
-            messageWindow->StartMessage(0x10000ae, 0x5d, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_SOPHIAN_ISLAND_TALK, MSG_SOPHIAN_ISLAND_TALK_NO_POKEMON_IN_PORT, 0,
+                                        1, 0, TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = POKE_PORT_STATE_WAIT_NONE_LEFT;
             return;
@@ -397,7 +404,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                             s32 objectId = mPokemons[j].mPokePortId | 0x58000000;
                             PokeParam *takenParam = gPokeParamTable.GetEntry(takenPokemonId);
                             gSaveData.AddPartyPokemon(takenPokemonId, objectId, -1);
-                            gSaveData.SetBrowserState(takenParam->mBrowserNumber, BROWSER_ENTRY_CAUGHT, FALSE);
+                            gSaveData.SetBrowserState(takenParam->mBrowserNumber, BROWSER_ENTRY_CAUGHT_RANK_C, FALSE);
                             break;
                         }
                     }
@@ -437,7 +444,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                                 pokemon->ShowShadow();
                             }
                             gSaveData.AddPartyPokemon(joinPokemonId, newObjectId, -1);
-                            gSaveData.SetBrowserState(joinParam->mBrowserNumber, BROWSER_ENTRY_CAUGHT, FALSE);
+                            gSaveData.SetBrowserState(joinParam->mBrowserNumber, BROWSER_ENTRY_CAUGHT_RANK_C, FALSE);
                             break;
                         }
                     }
@@ -467,9 +474,11 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
         case POKE_PORT_STATE_FAREWELL:
             messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
             if (mHasTakenPokemon) {
-                messageWindow->StartMessage(0x10000ae, 0x65, 0, 1, 0, TRUE, 1, FALSE);
+                messageWindow->StartMessage(MESSAGE_FILE_SOPHIAN_ISLAND_TALK, MSG_SOPHIAN_ISLAND_TALK_HELP_RANGER, 0, 1,
+                                            0, TRUE, 1, FALSE);
             } else {
-                messageWindow->StartMessage(0x10000ae, 0x66, 0, 1, 0, TRUE, 1, FALSE);
+                messageWindow->StartMessage(MESSAGE_FILE_SOPHIAN_ISLAND_TALK, MSG_SOPHIAN_ISLAND_TALK_SEE_YOU_AGAIN, 0,
+                                            1, 0, TRUE, 1, FALSE);
             }
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = POKE_PORT_STATE_WAIT_FAREWELL;

@@ -6,6 +6,7 @@
 #include "ov002/code_0210b420.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
+#include "message_ids.h"
 
 CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
     if (mEnabled) {
@@ -581,7 +582,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
         case TREASURE_CONTENTS_TIME_90:
             player->mIcon.Show(contents * 30 + ACTOR_ICON_TIME_NUMBER);
             if (context->mCommuUpper != NULL) {
-                context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(15);
+                context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(MSG_COMMU_FIELD_TIME_EXTENDED);
             }
             StartSeqArcByDistance(SE_FLD_FIND_ITEM);
             return;
@@ -599,7 +600,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
                 }
             }
             if (context->mCommuUpper != NULL) {
-                context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(16);
+                context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(MSG_COMMU_FIELD_ENERGY_RECHARGED);
             }
             StartSeqArcByDistance(SE_FLD_FIND_ITEM);
             return;

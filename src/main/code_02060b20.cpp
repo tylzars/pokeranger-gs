@@ -12,6 +12,9 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 static char sNumberFormat[] = "%03d";
 
@@ -64,11 +67,14 @@ void PokemonDetail::InitTextBoxes() {
 
 void PokemonDetail::PrintHeadings() {
     mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_GROUP_HEADING_LABEL,
-                                 gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 3), 0, 1, 3, 0, FALSE);
+                                 gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_GROUP), 0, 1,
+                                 TEXT_COLOR_ORANGE, 0, FALSE);
     mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_ASSIST_HEADING_LABEL,
-                                 gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 4), 0, 1, 3, 0, FALSE);
+                                 gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_POKE_ASSIST),
+                                 0, 1, TEXT_COLOR_ORANGE, 0, FALSE);
     mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_FIELD_MOVE_HEADING_LABEL,
-                                 gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 0, 1, 3, 0, FALSE);
+                                 gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_FIELD_MOVE),
+                                 0, 1, TEXT_COLOR_ORANGE, 0, FALSE);
 }
 
 void PokemonDetail::PrintPokemonText() {
@@ -79,23 +85,23 @@ void PokemonDetail::PrintPokemonText() {
     messages = &gMessageFiles;
     if (mBrowserState > BROWSER_ENTRY_LISTED) {
         mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_GROUP_LABEL,
-                                     messages->GetMessage(MESSAGE_FILE_ASSIST_RATES, mAssistRateIndex + 1), 0x26, 1, 1,
-                                     1, FALSE);
+                                     messages->GetMessage(MESSAGE_FILE_ASSIST_RATES, mAssistRateIndex + 1), 0x26, 1,
+                                     TEXT_COLOR_WHITE, 1, FALSE);
     }
     if (mBrowserState > BROWSER_ENTRY_MET) {
         mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_ASSIST_KIND_LABEL,
-                                     messages->GetMessage(MESSAGE_FILE_ASSIST_KINDS, mAssistKind + 1), 0x26, 1, 1, 1,
-                                     FALSE);
+                                     messages->GetMessage(MESSAGE_FILE_ASSIST_KINDS, mAssistKind + 1), 0x26, 1,
+                                     TEXT_COLOR_WHITE, 1, FALSE);
     }
     if (mBrowserState > BROWSER_ENTRY_MET) {
         mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_FIELD_MOVE_LABEL,
-                                     messages->GetMessage(MESSAGE_FILE_FIELD_MOVES, mFieldMoveKind + 1), 0x26, 1, 1, 1,
-                                     FALSE);
+                                     messages->GetMessage(MESSAGE_FILE_FIELD_MOVES, mFieldMoveKind + 1), 0x26, 1,
+                                     TEXT_COLOR_WHITE, 1, FALSE);
     }
     if (mBrowserState > BROWSER_ENTRY_UNKNOWN) {
         mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NAME_LABEL,
-                                     messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumber), 0x22, 2, 1, 1,
-                                     TRUE);
+                                     messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumber), 0x22, 2,
+                                     TEXT_COLOR_WHITE, 1, TRUE);
     }
     number = LookupShownNumber(mPokemonId);
     if (mPokemonId >= 0x1f4) {
@@ -103,33 +109,38 @@ void PokemonDetail::PrintPokemonText() {
         if (number == 0xdf) {
             number = 1;
             mMenuManager->PrintLabelText(number, POKEMON_DETAIL_MENU_NUMBER_LABEL,
-                                         messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 0x10), 0xe, 0, 7, 0, FALSE);
+                                         messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_X_PREFIX),
+                                         0xe, 0, TEXT_COLOR_TAN, 0, FALSE);
         } else {
             mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NUMBER_LABEL,
-                                         messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 8), 0xe, 0, 7, 0, FALSE);
+                                         messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_N_PREFIX),
+                                         0xe, 0, TEXT_COLOR_TAN, 0, FALSE);
         }
     } else if (number <= 0x12d) {
         mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NUMBER_LABEL,
-                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 5), 0xe, 0, 7, 0, FALSE);
+                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_R_PREFIX),
+                                     0xe, 0, TEXT_COLOR_TAN, 0, FALSE);
     } else {
         number -= 0x12d;
         mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NUMBER_LABEL,
-                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 7), 0xe, 0, 7, 0, FALSE);
+                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, MSG_BROWSER_LABELS_S_PREFIX),
+                                     0xe, 0, TEXT_COLOR_TAN, 0, FALSE);
     }
     OS_SPrintf(numberText, sNumberFormat, number);
-    mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NUMBER_LABEL, numberText, 0x1b, 0, 7, 0, FALSE);
+    mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NUMBER_LABEL, numberText, 0x1b, 0, TEXT_COLOR_TAN, 0, FALSE);
     if (mPokemonId >= 0x1f4) {
-        mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_CAPTURE_HINT_LABEL,
-                                     messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, 0x1f1), 4, 1, 0xb, 0,
-                                     FALSE);
+        mMenuManager->PrintLabelText(
+            1, POKEMON_DETAIL_MENU_CAPTURE_HINT_LABEL,
+            messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, MSG_BROWSER_CAPTURE_HINTS_TIME_TRAVELER), 4, 1,
+            TEXT_COLOR_BROWN, 0, FALSE);
         return;
     }
     if (mBrowserState <= BROWSER_ENTRY_MET) {
         return;
     }
     mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_CAPTURE_HINT_LABEL,
-                                 messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, mBrowserNumber), 4, 1, 0xb, 0,
-                                 FALSE);
+                                 messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, mBrowserNumber), 4, 1,
+                                 TEXT_COLOR_BROWN, 0, FALSE);
 }
 
 void PokemonDetail::RefreshVisibility() {
@@ -220,7 +231,7 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
     mMenuManager->StartLoadMenu(1, FILE_MAP_MENU, 0x2220, 0x2c00, 0, 1, 0);
     if (mHidesFirstAreas == 1) {
         mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_FIRST_AREAS_HIDDEN);
-        mMenuManager->SetButtonAnimation(1, MAP_MENU_COCONA_VILLAGE_BUTTON, 12);
+        mMenuManager->SetButtonAnimation(1, MAP_MENU_COCONA_VILLAGE_BUTTON, MAP_MENU_ANIM_FIRST_AREAS_HIDDEN);
     }
     if (mAreaFlags[3] == 0) {
         mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_AREA_FLAG_3_HIDDEN_1);
@@ -270,7 +281,7 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
                                            gSubMapMarkerPositions[pairIndex + 1] - 16);
         mMenuManager->SetButtonVisible(1, MAP_MENU_PLAYER_POSITION_MARK, TRUE);
         if (GetBlockPlayerSex(GetSaveBlock()) == 1) {
-            mMenuManager->SetButtonAnimation(1, MAP_MENU_PLAYER_POSITION_MARK, 1);
+            mMenuManager->SetButtonAnimation(1, MAP_MENU_PLAYER_POSITION_MARK, MAP_MENU_ANIM_PLAYER_MARK_FEMALE);
         }
     } else {
         mMenuManager->SetButtonVisible(1, MAP_MENU_PLAYER_POSITION_MARK, FALSE);

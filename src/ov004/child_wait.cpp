@@ -14,6 +14,8 @@
 #include "ov004/sub_screen_message.h"
 #include "code_020757a8.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 BOOL ChildWaitPAD_DetectFold(void) {
     return ((*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0);
@@ -23,9 +25,9 @@ void SetupChildWait(void) {
     CreateChildWaitSession(ChildWaitResultCallback);
     gChildWaitResult = 0;
     LoadChildWaitFileAndSetBgCnt();
-    PrintMessage(0x1c);
+    PrintMessage(WIFI_MSG_TRANSFER_AWAIT_DS);
     CreateAnimatedIcon(0);
-    StartSoundSeq(0xb);
+    StartSoundSeq(SOUND_SEQ_WAITING);
     SetUpdateFunction(StartChildWaitFadeIn);
 }
 
@@ -86,7 +88,7 @@ void UpdateChildWaitResult(void) {
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StopSoundSeq();
-        StartSoundSeq(7);
+        StartSoundSeq(SOUND_SEQ_CANCEL);
         SetUpdateFunction(StartChildWaitClose);
     }
 }
@@ -151,10 +153,10 @@ void ChildWaitResultCallback(int eventCode) {
     StopSoundSeq();
     if (eventCode == 0) {
         gChildWaitResult = 1;
-        StartSoundSeq(0x10);
+        StartSoundSeq(SOUND_SEQ_SUCCESS);
     } else {
         gChildWaitResult = 2;
-        StartSoundSeq(0x12);
+        StartSoundSeq(SOUND_SEQ_FAILURE);
     }
     SetChildWaitCallback(NULL);
     SetUpdateFunction(StartChildWaitClose);

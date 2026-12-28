@@ -3,6 +3,7 @@
 #include "code_0206bab4.h"
 #include "main/code_0205c000.h"
 #include "message_files.h"
+#include "text_colors.h"
 
 void PrintHorizontalText(struct TextPrinter *printer, struct TextCanvas *textCanvas, s32 width, s32 left, s32 top,
                          s32 color, u8 *text, s32 centered) {
@@ -90,7 +91,8 @@ void BreakTwoTextLines(struct TextPrinter *printer) {
 
 void ReadTextColorTag(struct TextPrinter *printer) {
     printer->mText++;
-    s32 colors[7] = {1, 3, 5, 7, 9, 11, 13};
+    s32 colors[7] = {TEXT_COLOR_WHITE, TEXT_COLOR_ORANGE, TEXT_COLOR_YELLOW, TEXT_COLOR_TAN,
+                     TEXT_COLOR_GREEN, TEXT_COLOR_BROWN,  TEXT_COLOR_BLACK};
     printer->mColor = colors[*printer->mText & 0xf];
     printer->mText++;
     printer->mText++;

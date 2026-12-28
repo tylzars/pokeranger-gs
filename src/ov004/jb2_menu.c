@@ -18,6 +18,8 @@
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 const Rect gJb2MenuRects[2] = {{8, 0x20, 0xac, 0xa0}, {0xb4, 0x20, 0xf8, 0xa0}};
 const Rect gJb2MenuSelectionRects[2] = {{6, 0x1e, 0x9e, 0x92}, {0xb2, 0x1e, 0xea, 0x92}};
@@ -27,7 +29,7 @@ void *gYbBgStep11Ncl;
 void SetupJb2Menu(void) {
     LoadJb2MenuFilesAndSetBgCnt();
     LoadHlScr(0);
-    ShowSubScreenMessage(0x2e, -1, 0);
+    ShowSubScreenMessage(WIFI_MSG_TAP_SELECTION, -1, 0);
     LoadMenuPairScreenMap(4);
     PlaceSelectionCorners(
         gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mX, gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mRight,
@@ -115,11 +117,11 @@ void UpdateJb2MenuNop(void) {}
 void UpdateJb2MenuResult(void) {
     switch (GetButtonResult()) {
         case 0:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             SetUpdateFunction(StartMainFadeOut);
             break;
         case 1:
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
             RequestJb2MenuPaletteRowCopy();
             SetUpdateFunction(StartJb2MenuClose);
             break;
@@ -171,7 +173,7 @@ void MoveJb2MenuSelection(s32 direction) {
         return;
     }
     gJb2MenuSelectedIndex ^= 1;
-    StartSoundSeq(8);
+    StartSoundSeq(SOUND_SEQ_CURSOR);
     PlaceSelectionCorners(
         gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mX, gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mRight,
         gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mY, gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mBottom);

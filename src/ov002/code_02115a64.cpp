@@ -4,6 +4,7 @@
 #include "main/scene_ids.h"
 #include "main/code_0201c000.h"
 #include "message_files.h"
+#include "message_ids.h"
 
 CCommuWaitingRoomState::CCommuWaitingRoomState() {
     mPlayerControl = &mCommuPlayerControl;
@@ -80,7 +81,8 @@ s32 CCommuWaitingRoomState::UpdateWalk(CCommuWaitingRoomContext *context, CCommu
         player->StopMoving();
         if (aid) {
             mState = COMMU_ROOM_STATE_WAIT_START;
-            messageWindow->StartMessage(MESSAGE_FILE_COMMU_FIELD, 0xa, 0, 1, 1, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_COMMU_FIELD, MSG_COMMU_FIELD_WAITING_FOR_LEADER, 0, 1, 1, TRUE, 1,
+                                        FALSE);
             return 0;
         }
     }
@@ -91,7 +93,8 @@ s32 CCommuWaitingRoomState::UpdateWalk(CCommuWaitingRoomContext *context, CCommu
                 mState = COMMU_ROOM_STATE_START_CHOICE;
                 mConnectedMask = dataManager->GetConnectedMask();
                 *isStartRequested = TRUE;
-                messageWindow->StartMessage(MESSAGE_FILE_COMMU_FIELD, 9, 0, 1, 1, TRUE, 1, FALSE);
+                messageWindow->StartMessage(MESSAGE_FILE_COMMU_FIELD, MSG_COMMU_FIELD_ASK_START_MISSION, 0, 1, 1, TRUE,
+                                            1, FALSE);
             }
             return 0;
         }
@@ -241,7 +244,7 @@ BOOL CCommuWaitingRoomState::CheckConnectionLost(CCommuDataManager *dataManager)
     }
     if (isLost != FALSE) {
         gMessageWindow.CloseMessageWindow();
-        gMessageWindow.StartMessage(MESSAGE_FILE_COMMU_FIELD, 0x17, 0, 1, 1, TRUE, 1, FALSE);
+        gMessageWindow.StartMessage(MESSAGE_FILE_COMMU_FIELD, MSG_COMMU_FIELD_LEADER_LOST, 0, 1, 1, TRUE, 1, FALSE);
         mState = COMMU_ROOM_STATE_ERROR_MESSAGE;
         return TRUE;
     }

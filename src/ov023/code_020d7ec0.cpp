@@ -6,6 +6,8 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 u8 gWaterInitFunctionName[5] = "init";
 
@@ -160,12 +162,14 @@ void LoadWaterInfoText(s32 *messageId) {
     bgFiles.UnloadScreenFile();
     bgFiles.UnloadPaletteFile();
     PrintWaterInfoLine(
-        messageId, mainText, subText, 2, 1, 0xd,
-        PrintWaterInfoLine(messageId, mainText, subText, 4, 1, 0xc,
-                           PrintWaterInfoLine(messageId, mainText, subText, 6, 1, 0xb,
-                                              PrintWaterInfoLine(messageId, mainText, subText, 8, 1, 0xa,
-                                                                 PrintWaterInfoLine(messageId, mainText, subText, 0x19,
-                                                                                    0xd, *messageId, 0x80)))));
+        messageId, mainText, subText, 2, TEXT_GRAY_COLOR_DARK, MSG_SIGN_INPUT_DODGE_HELP_SECOND_LINE,
+        PrintWaterInfoLine(
+            messageId, mainText, subText, 4, TEXT_GRAY_COLOR_DARK, MSG_SIGN_INPUT_DODGE_HELP,
+            PrintWaterInfoLine(
+                messageId, mainText, subText, 6, TEXT_GRAY_COLOR_DARK, MSG_SIGN_INPUT_DIVE_HELP_SECOND_LINE,
+                PrintWaterInfoLine(
+                    messageId, mainText, subText, 8, TEXT_GRAY_COLOR_DARK, MSG_SIGN_INPUT_DIVE_HELP,
+                    PrintWaterInfoLine(messageId, mainText, subText, 0x19, TEXT_GRAY_COLOR_GREEN, *messageId, 0x80)))));
     delete mainText;
     delete subText;
     *(vu16 *) HW_BG_PLTT = 0;

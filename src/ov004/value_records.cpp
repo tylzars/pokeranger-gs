@@ -18,6 +18,8 @@
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 s32 ValueRecordsPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
@@ -27,12 +29,12 @@ void SetupValueRecords(void) {
     gValueRecordsFrames = 0;
     LoadValueRecordsFilesAndSetBgCnt();
     LoadHlSetScr();
-    ShowSubScreenMessage(0x36, -1, 0);
+    ShowSubScreenMessage(WIFI_MSG_CONNECT_AOSS, -1, 0);
     CreateObjectsForMenuPair(2);
-    PrintMessage(0x22);
+    PrintMessage(WIFI_MSG_AOSS_PRESS_BUTTON);
     CreateAnimatedIcon(0);
     InitValueRecordsRequest();
-    StartSoundSeq(0xb);
+    StartSoundSeq(SOUND_SEQ_WAITING);
     SetUpdateFunction(StartValueRecordsFadeIn);
 }
 
@@ -96,8 +98,8 @@ void UpdateValueRecords(void) {
                 return;
             }
             StopSoundSeq();
-            CreateMessageBox(0xc, 1, 1, -1, 0);
-            StartSoundSeq(9);
+            CreateMessageBox(WIFI_MSG_AOSS_FAILED, 1, 1, -1, 0);
+            StartSoundSeq(SOUND_SEQ_ERROR);
             DisableButtonTouch();
             RemoveTaskEntryWrapper(TASK_LIST_VBLANK, gValueRecordsRequestTask);
             gValueRecordsRequestTask = NULL;
@@ -198,7 +200,7 @@ void UpdateValueRecordsMessageResult(void) {
     int messageAnswer;
     messageAnswer = GetMessageBoxResult();
     if (messageAnswer == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         CloseMessageBox();
         SetUpdateFunction(UpdateValueRecordsMessageClose);
     }
@@ -225,7 +227,7 @@ void UpdateValueRecordsFrames(void) {
 
 void StartValueRecordsCloseWithoutNext(void) {
     StopSoundSeq();
-    StartSoundSeq(7);
+    StartSoundSeq(SOUND_SEQ_CANCEL);
     gValueRecordsShowNext = 0;
     SetUpdateFunction(StartValueRecordsClose);
 }

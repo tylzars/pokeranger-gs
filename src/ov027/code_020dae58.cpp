@@ -32,6 +32,10 @@
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "ov027/ranger_net_windows.h"
+#include "text_colors.h"
 
 CRangerNetScene::CRangerNetScene()
     : CMultiPlayMenuScene(TRUE), mBackupManager(NULL), mState(RANGER_NET_SCENE_INIT), mIsInputEnabled(FALSE),
@@ -345,12 +349,12 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case RANGER_NET_ACTION_SHOW_NO_SLOT_DATA:
             mBackButton->Hide();
-            mMessageWindow->RequestMessage(61);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DATA_READ_FAILED);
             SetState(RANGER_NET_SCENE_STOPPED);
             return;
         case RANGER_NET_ACTION_ERASE_BAD_SLOTS:
             mBackButton->Hide();
-            mMessageWindow->RequestMessage(62);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_MISSION_CORRUPTED);
             mTitle->Show(0);
             mDelayTimer = 180;
             mSlotIndex = 0;
@@ -358,7 +362,7 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case RANGER_NET_ACTION_SHOW_BAD_ERASED:
             RequestAction(RANGER_NET_ACTION_ENABLE_INPUT, FALSE);
-            mMessageWindow->RequestMessage(63);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_MISSION_DELETED);
             mTitle->Show(1);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -368,7 +372,7 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case RANGER_NET_ACTION_START_INET_DOWNLOAD:
             StartSeqArcWrapper(SE_EVE_SEARCH_01);
-            mMessageWindow->RequestMessage(1);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_CONNECTING);
             StartWvr();
             mMissionDownload->Start();
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_WCM);
@@ -381,7 +385,7 @@ void CRangerNetScene::RunAction(s32 action) {
             RequestAction(RANGER_NET_ACTION_ENABLE_INPUT, FALSE);
             mBackButton->Hide();
             mBanner->StopScroll();
-            mMessageWindow->RequestMessage(8);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DISCONNECTED_TIMED_OUT);
             mTitle->Show(1);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
@@ -394,7 +398,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mTitle->Hide();
             mBackButton->Hide();
             mPrompt->Show(RANGER_NET_ACTION_CANCEL_CONNECT_YES, RANGER_NET_ACTION_CANCEL_CONNECT_NO);
-            mMessageWindow->RequestMessage(2);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_ASK_DISCONNECT);
             SetState(RANGER_NET_SCENE_PROMPT);
             return;
         case RANGER_NET_ACTION_CANCEL_CONNECT_YES:
@@ -406,7 +410,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case RANGER_NET_ACTION_CANCEL_CONNECT_NO:
             StartSeqArcWrapper(SE_EVE_SEARCH_01);
             RequestAction(RANGER_NET_ACTION_ENABLE_INPUT, FALSE);
-            mMessageWindow->RequestMessage(1);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_CONNECTING);
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, RANGER_NET_ACTION_ASK_CANCEL_CONNECT);
             SetState(RANGER_NET_SCENE_DOWNLOAD);
             return;
@@ -426,7 +430,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mPageButtons->Hide();
             mBackButton->Hide();
             mPrompt->Show(RANGER_NET_ACTION_QUIT_MISSIONS_YES, RANGER_NET_ACTION_QUIT_MISSIONS_NO);
-            mMessageWindow->RequestMessage(2);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_ASK_DISCONNECT);
             SetState(RANGER_NET_SCENE_DOWNLOAD_PROMPT);
             return;
         case RANGER_NET_ACTION_QUIT_MISSIONS_YES:
@@ -456,7 +460,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mTitle->Hide();
             mPrompt->Show(RANGER_NET_ACTION_STOP_DOWNLOAD_YES, RANGER_NET_ACTION_STOP_DOWNLOAD_NO);
             mBackButton->Hide();
-            mMessageWindow->RequestMessage(2);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_ASK_DISCONNECT);
             StartIdleTimeout(7200, RANGER_NET_ACTION_STOP_PROMPT_TIMEOUT);
             mMissionDownload->Pause();
             SetState(RANGER_NET_SCENE_DOWNLOAD_PROMPT);
@@ -469,7 +473,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case RANGER_NET_ACTION_STOP_DOWNLOAD_NO:
             RequestAction(RANGER_NET_ACTION_ENABLE_INPUT, FALSE);
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, RANGER_NET_ACTION_ASK_STOP_DOWNLOAD);
-            mMessageWindow->RequestMessage(3);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DOWNLOADING);
             mTitle->Show(0);
             mMissionDownload->Resume();
             StopIdleTimeout();
@@ -485,11 +489,11 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(RANGER_NET_SCENE_MENU);
             return;
         case RANGER_NET_ACTION_SHOW_STOP_WAIT:
-            mMessageWindow->RequestMessage(5);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DISCONNECTING);
             SetState(RANGER_NET_SCENE_DOWNLOAD);
             return;
         case RANGER_NET_ACTION_SHOW_QUIT_WAIT:
-            mMessageWindow->RequestMessage(5);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DISCONNECTING);
             SetState(RANGER_NET_SCENE_DOWNLOAD);
             return;
         case RANGER_NET_ACTION_SHOW_INET_CANCELLED:
@@ -497,7 +501,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mMissionDownload->Init();
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             mBackButton->Hide();
-            mMessageWindow->RequestMessage(0);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_COMM_CANCELED);
             mTitle->Show(1);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -569,11 +573,11 @@ void CRangerNetScene::RunAction(s32 action) {
             SetState(RANGER_NET_SCENE_MENU);
             return;
         case RANGER_NET_ACTION_SHOW_TIMEOUT:
-            mMessageWindow->RequestMessage(21);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_NO_INPUT_DISCONNECTING);
             SetState(RANGER_NET_SCENE_DOWNLOAD);
             return;
         case RANGER_NET_ACTION_SHOW_TIMEOUT_CLOSED:
-            mMessageWindow->RequestMessage(6);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DISCONNECTING_TIMED_OUT);
             return;
         case RANGER_NET_ACTION_SHOW_STALLED:
             RequestAction(RANGER_NET_ACTION_DISABLE_INPUT, FALSE);
@@ -581,7 +585,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mBackButton->Hide();
             mBanner->StopScroll();
             mTitle->Hide();
-            mMessageWindow->RequestMessage(37);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DOWNLOAD_FAILED);
             return;
         case RANGER_NET_ACTION_STOP_PROMPT_TIMEOUT:
             StopSeqArcWrapper(SE_EVE_DOWNLOAD);
@@ -590,7 +594,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mPrompt->Hide();
             mBanner->StopScroll();
             mTitle->Hide();
-            mMessageWindow->RequestMessage(21);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_NO_INPUT_DISCONNECTING);
             SetState(RANGER_NET_SCENE_DOWNLOAD);
             return;
         case RANGER_NET_ACTION_MISSION_PICKED:
@@ -601,18 +605,18 @@ void CRangerNetScene::RunAction(s32 action) {
             StartSeqArcWrapper(SE_EVE_DOWNLOAD);
             mBanner->StartScroll();
             mTitle->Show(0);
-            mMessageWindow->RequestMessage(3);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DOWNLOADING);
             return;
         case RANGER_NET_ACTION_SHOW_SAVING:
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mMessageWindow->RequestMessage(4);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_SAVING);
             return;
         case RANGER_NET_ACTION_SHOW_RECEIVED:
             mBackButton->Hide();
-            mMessageWindow->RequestMessage(5);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DISCONNECTING);
             return;
         case RANGER_NET_ACTION_SHOW_DISCONNECTED:
-            mMessageWindow->RequestMessage(7);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DISCONNECTED);
             return;
         case RANGER_NET_ACTION_MISSION_SAVED:
         case RANGER_NET_ACTION_MISSION_SAVED + 1:
@@ -633,7 +637,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case RANGER_NET_ACTION_SHOW_MISSION_SAVED:
             StopSeqArcWrapper(SE_EVE_DOWNLOAD);
             mBanner->StopScroll();
-            mMessageWindow->RequestMessage(mMissionIndex + 9);
+            mMessageWindow->RequestMessage(mMissionIndex + RANGER_NET_WINDOW_MISSION_SAVED_FIRST);
             mTitle->Show(1);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -652,7 +656,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mTitle->Show(1);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             if (mMissionDownload->GetInetResult() == RANGER_NET_INET_RESULT_SETTINGS_LOST) {
-                mMessageWindow->RequestMessage(36);
+                mMessageWindow->RequestMessage(RANGER_NET_WINDOW_WIFI_INFO_ERASED);
             } else {
                 mMessageWindow->RequestErrorMessage(mMissionDownload->GetErrorCode(),
                                                     mMissionDownload->IsReverseLookup());
@@ -668,7 +672,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mBanner->StopScroll();
             mTitle->Show(1);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mMessageWindow->RequestMessage(22);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_NO_MISSIONS);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
         case RANGER_NET_ACTION_SHOW_SAVE_FAILED:
@@ -679,7 +683,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mBanner->StopScroll();
             mTitle->Hide();
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mMessageWindow->RequestMessage(35);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_WRITE_FAILED);
             SetState(RANGER_NET_SCENE_STOPPED);
             return;
         case RANGER_NET_ACTION_PICK_BEACON_DOWNLOAD:
@@ -688,7 +692,7 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case RANGER_NET_ACTION_START_BEACON_DOWNLOAD:
             StartSeqArcWrapper(SE_EVE_SEARCH_01);
-            mMessageWindow->RequestMessage(38);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_SCANNING_MISSIONS);
             StartWvr();
             mWireless->SetState(WIRELESS_STATE_SCAN);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_BEACON);
@@ -727,7 +731,7 @@ void CRangerNetScene::RunAction(s32 action) {
             TerminateWvr();
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             mBackButton->Hide();
-            mMessageWindow->RequestMessage(0);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_COMM_CANCELED);
             mTitle->Show(1);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -769,12 +773,12 @@ void CRangerNetScene::RunAction(s32 action) {
             StartSeqArcWrapper(SE_EVE_DOWNLOAD);
             mBanner->StartScroll();
             mTitle->Show(0);
-            mMessageWindow->RequestMessage(39);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_BEACON_DOWNLOADING);
             return;
         case RANGER_NET_ACTION_SHOW_BEACON_SAVING:
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             mBackButton->Hide();
-            mMessageWindow->RequestMessage(40);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_BEACON_SAVING);
             return;
         case RANGER_NET_ACTION_BEACON_SAVED:
         case RANGER_NET_ACTION_BEACON_SAVED + 1:
@@ -795,7 +799,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case RANGER_NET_ACTION_SHOW_BEACON_SAVED:
             StopSeqArcWrapper(SE_EVE_DOWNLOAD);
             mBanner->StopScroll();
-            mMessageWindow->RequestMessage(mMissionIndex + 41);
+            mMessageWindow->RequestMessage(mMissionIndex + RANGER_NET_WINDOW_BEACON_SAVED_FIRST);
             mTitle->Show(1);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -809,9 +813,9 @@ void CRangerNetScene::RunAction(s32 action) {
             mTitle->Show(1);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             if (action == RANGER_NET_ACTION_SHOW_RECEIVE_FAILED) {
-                mMessageWindow->RequestMessage(54);
+                mMessageWindow->RequestMessage(RANGER_NET_WINDOW_BEACON_DOWNLOAD_FAILED);
             } else {
-                mMessageWindow->RequestMessage(53);
+                mMessageWindow->RequestMessage(RANGER_NET_WINDOW_BEACON_NO_MISSIONS);
             }
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -822,14 +826,14 @@ void CRangerNetScene::RunAction(s32 action) {
             mBanner->StopScroll();
             mTitle->Hide();
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mMessageWindow->RequestMessage(55);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_BEACON_WRITE_FAILED);
             SetState(RANGER_NET_SCENE_STOPPED);
             return;
         case RANGER_NET_ACTION_SHOW_LINK_RECOVERED:
-            mMessageWindow->RequestMessage(39);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_BEACON_DOWNLOADING);
             return;
         case RANGER_NET_ACTION_SHOW_WEAK_LINK:
-            mMessageWindow->RequestMessage(56);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_WEAK_SIGNAL);
             return;
         case RANGER_NET_ACTION_OPEN_LISTED_SLOTS: {
             s32 entries[3];
@@ -903,11 +907,11 @@ void CRangerNetScene::RunAction(s32 action) {
             if (button != NULL) {
                 button->SetLabel(0);
             }
-            messageIndex = 59;
+            messageIndex = RANGER_NET_WINDOW_NEEDS_GAME_CLEAR;
             if (action == RANGER_NET_ACTION_PICK_SLOT) {
-                messageIndex = 58;
+                messageIndex = RANGER_NET_WINDOW_NEEDS_SUNKEN_UFO;
             } else if (action == RANGER_NET_ACTION_PICK_SLOT + 6) {
-                messageIndex = 60;
+                messageIndex = RANGER_NET_WINDOW_PLAY_FROM_MULTIPLAYER;
             }
             mMessageWindow->RequestMessage(messageIndex);
             mButtons->SelectByAction(action);
@@ -923,7 +927,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case RANGER_NET_ACTION_ASK_SLOT + 5: {
             s32 slot;
 
-            mMessageWindow->RequestMessage(57);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_ASK_START_MISSION);
             slot = action - RANGER_NET_ACTION_ASK_SLOT;
             mPrompt->Show(slot + RANGER_NET_ACTION_LOAD_SLOT, slot + RANGER_NET_ACTION_CLOSE_SLOT_ASK);
             mBackButton->Show(RANGER_NET_SHOW_BACK, slot + RANGER_NET_ACTION_CLOSE_SLOT_ASK);
@@ -988,7 +992,7 @@ void CRangerNetScene::RunAction(s32 action) {
             return;
         case RANGER_NET_ACTION_SHOW_SLOT_ERASED:
             mInfoPanel->Hide();
-            mMessageWindow->RequestMessage(63);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_MISSION_DELETED);
             mTitle->Show(1);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -1029,7 +1033,7 @@ void CRangerNetScene::RunAction(s32 action) {
             if (sendButton != NULL) {
                 sendButton->SetLabel(0);
             }
-            mMessageWindow->RequestMessage(64);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_ALREADY_SENT);
             mButtons->SelectByAction(action);
             SetState(RANGER_NET_SCENE_SENT_NOTE);
             return;
@@ -1041,7 +1045,7 @@ void CRangerNetScene::RunAction(s32 action) {
             s32 variant;
 
             mBackButton->Show(RANGER_NET_SHOW_BACK, mSendKind + RANGER_NET_ACTION_LEAVE_SEND_GUIDE);
-            mMessageWindow->RequestMessage(mSendKind + 65);
+            mMessageWindow->RequestMessage(mSendKind + RANGER_NET_WINDOW_SEEK_TRAINER_FIRST);
             mConfirmButton->Show(0, mSendKind + RANGER_NET_ACTION_START_SEND, TRUE);
             variant = 0;
             if (mSendKind == RANGER_NET_RESULT_KIND_VARIANT) {
@@ -1074,7 +1078,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mWireless->SetState(WIRELESS_STATE_LINK_CONNECT);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_WM);
             mConfirmButton->Hide();
-            mMessageWindow->RequestMessage(69);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_SCANNING_FOR_EGG);
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, RANGER_NET_ACTION_CANCEL_SEARCH);
             mWaitAnim->Start();
             mInfoPanel->ShowSendingNote(RANGER_NET_RESULT_KIND_LINK);
@@ -1092,7 +1096,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mSendBinSender->Start(fileIndex);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_WM);
             mConfirmButton->Hide();
-            mMessageWindow->RequestMessage(fileIndex + 70);
+            mMessageWindow->RequestMessage(fileIndex + RANGER_NET_WINDOW_SCANNING_FOR_FIRST);
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, fileIndex + RANGER_NET_ACTION_CANCEL_BIN_SEARCH);
             mWaitAnim->Start();
             mInfoPanel->ShowSendingNote(mSendKind);
@@ -1117,7 +1121,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mBackButton->Hide();
             mWaitAnim->Stop();
             mInfoPanel->Hide();
-            mMessageWindow->RequestMessage(73);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_NO_TRAINER_CANCELED);
             mTitle->Show(1);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -1129,7 +1133,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mBackButton->Hide();
             mWaitAnim->Stop();
             mInfoPanel->Hide();
-            mMessageWindow->RequestMessage(75);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_NO_TRAINER_RESPONSE);
             mTitle->Show(1);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -1139,7 +1143,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mWaitAnim->Stop();
             mBackButton->Show(RANGER_NET_SHOW_CANCEL, mSendKind + RANGER_NET_ACTION_STOP_SEND);
             if (mSendKind == RANGER_NET_RESULT_KIND_LINK) {
-                mMessageWindow->RequestMessage(74);
+                mMessageWindow->RequestMessage(RANGER_NET_WINDOW_TRAINER_FOUND);
                 mTitle->Show(2);
                 StartIdleTimeout(3600, mSendKind + RANGER_NET_ACTION_STOP_SEND);
                 SetState(RANGER_NET_SCENE_WAIT_PEER_PRESS);
@@ -1170,7 +1174,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mPrompt->Hide();
             mConfirmButton->Hide();
             mInfoPanel->Hide();
-            mMessageWindow->RequestMessage(76);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_TRAINER_LINK_FAILED);
             mTitle->Show(1);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -1244,7 +1248,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mWireless->ClearWaiting();
             mBackButton->Hide();
             mPrompt->Hide();
-            mMessageWindow->RequestMessage(77);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_TRANSFERRING);
             mTitle->Show(0);
             mInfoPanel->ShowPeerId(mWireless->GetPeerNumber(), mWireless->GetPeerIdLow(), mWireless->GetPeerIdHigh());
             SetState(RANGER_NET_SCENE_LINK_SEND);
@@ -1256,7 +1260,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mSendBinSender->ClearWaiting();
             mBackButton->Hide();
             mPrompt->Hide();
-            mMessageWindow->RequestMessage(77);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_TRANSFERRING);
             mTitle->Show(0);
             mInfoPanel->ShowPeerName(mSendBinSender->GetReceiverNumber(), mSendBinSender->GetReceiverName());
             SetState(RANGER_NET_SCENE_SEND_BIN);
@@ -1285,7 +1289,7 @@ void CRangerNetScene::RunAction(s32 action) {
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
             mBanner->ClearBanner();
             mTitle->Hide();
-            mMessageWindow->RequestMessage(79);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_SEND_WRITE_FAILED);
             SetState(RANGER_NET_SCENE_STOPPED);
             return;
         case RANGER_NET_ACTION_SHOW_SEND_FAILED:
@@ -1295,7 +1299,7 @@ void CRangerNetScene::RunAction(s32 action) {
             mBanner->StartBannerDown(mSendKind);
             mMessageWindow->Hide();
             mTitle->Hide();
-            mMessageWindow->RequestMessage(78);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_TRANSFER_FAILED);
             SetState(RANGER_NET_SCENE_FAIL_ANIM);
             return;
         case RANGER_NET_ACTION_FAIL_ANIM_DONE:
@@ -1306,7 +1310,7 @@ void CRangerNetScene::RunAction(s32 action) {
         case RANGER_NET_ACTION_SHOW_SEND_DONE:
             StartSeqArcWrapper(SE_EVE_COMPLETE);
             ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
-            mMessageWindow->RequestMessage(80);
+            mMessageWindow->RequestMessage(RANGER_NET_WINDOW_TRANSFER_DONE);
             mTitle->Show(1);
             SetState(RANGER_NET_SCENE_WAIT_RESET);
             return;
@@ -1719,11 +1723,11 @@ void CRangerNetScene::UpdateMenu() {
                 RequestAction(mSlotIndex + RANGER_NET_ACTION_START_SLOT, FALSE);
                 SetState(RANGER_NET_SCENE_MENU);
             } else if (loadResult == BACKUP_SLOT_RESULT_NO_DATA) {
-                mMessageWindow->RequestMessage(0x3d);
+                mMessageWindow->RequestMessage(RANGER_NET_WINDOW_DATA_READ_FAILED);
                 mTitle->Hide();
                 SetState(RANGER_NET_SCENE_STOPPED);
             } else if (loadResult == BACKUP_SLOT_RESULT_ERROR) {
-                mMessageWindow->RequestMessage(0x3e);
+                mMessageWindow->RequestMessage(RANGER_NET_WINDOW_MISSION_CORRUPTED);
                 mTitle->Show(0);
                 RequestAction(mSlotIndex + RANGER_NET_ACTION_ERASE_SLOT, FALSE);
                 SetState(RANGER_NET_SCENE_MENU);
@@ -2794,9 +2798,11 @@ void RangerNetWaitAnim::ApplyAnimation() {
 
     for (i = 0; i < 3; i++) {
         if (mLitIndex == i) {
-            mMenuManager->SetButtonAnimation(0, i + RANGER_NET_LOWER_MENU_WAIT_MARK_FIRST, 0x11);
+            mMenuManager->SetButtonAnimation(0, i + RANGER_NET_LOWER_MENU_WAIT_MARK_FIRST,
+                                             RANGER_NET_LOWER_MENU_ANIM_WAIT_MARK_LIT);
         } else {
-            mMenuManager->SetButtonAnimation(0, i + RANGER_NET_LOWER_MENU_WAIT_MARK_FIRST, 0x10);
+            mMenuManager->SetButtonAnimation(0, i + RANGER_NET_LOWER_MENU_WAIT_MARK_FIRST,
+                                             RANGER_NET_LOWER_MENU_ANIM_WAIT_MARK_UNLIT);
         }
     }
 }
@@ -2826,22 +2832,26 @@ void RangerNetPrompt::Show(s32 firstAction, s32 secondAction) {
     mFirstAction = firstAction;
     mSecondAction = secondAction;
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, TRUE);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, 6);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON,
+                                     RANGER_NET_LOWER_MENU_ANIM_YES_RELEASED);
     mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL,
-                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 8), 0x2c, 0, 1, 1, FALSE);
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_YES), 0x2c,
+                                 0, TEXT_COLOR_WHITE, 1, FALSE);
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, TRUE);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, 8);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, RANGER_NET_LOWER_MENU_ANIM_NO_RELEASED);
     mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL,
-                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 9), 0x8c, 0, 1, 1, FALSE);
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_NO), 0x8c,
+                                 0, TEXT_COLOR_WHITE, 1, FALSE);
     mState = RANGER_NET_PROMPT_READY;
     mScene->ShowPromptCursor(FALSE);
 }
 
 void RangerNetPrompt::Hide() {
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, FALSE);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, 6);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON,
+                                     RANGER_NET_LOWER_MENU_ANIM_YES_RELEASED);
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, FALSE);
-    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, 8);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, RANGER_NET_LOWER_MENU_ANIM_NO_RELEASED);
     mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL, 0);
     mState = RANGER_NET_PROMPT_HIDDEN;
     mScene->HidePromptCursor();

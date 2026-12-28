@@ -23,6 +23,8 @@
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 void CreateAp(void) {
     struct ApScreen *apScreen;
@@ -32,7 +34,7 @@ void CreateAp(void) {
     apScreen->mCloseKind = AP_CLOSE_KIND_NONE;
     LoadApFilesAndSetBgCnt();
     LoadHlScr(1);
-    ShowSubScreenMessage(0x2f, -1, 0);
+    ShowSubScreenMessage(WIFI_MSG_SAVE_UP_TO_THREE, -1, 0);
     CreateObjectsForMenuPair(0);
     CreateApEntryObjects();
     PlaceApSelection();
@@ -169,7 +171,7 @@ void UpdateApResult(void) {
         case 0:
             switch (GetMode()) {
                 case 0:
-                    StartSoundSeq(7);
+                    StartSoundSeq(SOUND_SEQ_CANCEL);
                     gApState.mAp->mCloseKind = AP_CLOSE_KIND_BACK;
                     break;
                 case 1:
@@ -184,14 +186,14 @@ void UpdateApResult(void) {
             if (selectedIndex >= AP_SELECTED_FIRST_RESET) {
                 entryIndex = selectedIndex - AP_SELECTED_FIRST_RESET;
                 if (GetApEntrySetType(entryIndex) == AP_SET_TYPE_EMPTY) {
-                    StartSoundSeq(9);
+                    StartSoundSeq(SOUND_SEQ_ERROR);
                     SetButtonResult(BUTTON_RESULT_NONE);
                     return;
                 }
-                StartSoundSeq(6);
+                StartSoundSeq(SOUND_SEQ_DECIDE);
                 {
                     s32 digitColumn = gApMessageDigitColumns[GetLanguageIndex()];
-                    CreateMessageBox(0x46, 0, 1, digitColumn, entryIndex + 1);
+                    CreateMessageBox(WIFI_MSG_ASK_ERASE_CONNECTION, 0, 1, digitColumn, entryIndex + 1);
                 }
                 SetApSelectedButtonImage();
                 DisableButtonTouch();
@@ -201,7 +203,7 @@ void UpdateApResult(void) {
             if (selectedIndex <= AP_SELECTED_THIRD_ENTRY) {
                 CopyApEntryToWorkCopy(selectedIndex);
             }
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
             RequestApSelectionPalette();
             break;
     }
@@ -407,7 +409,7 @@ void MoveApSelection(s32 direction) {
     if (moved == 0) {
         return;
     }
-    StartSoundSeq(8);
+    StartSoundSeq(SOUND_SEQ_CURSOR);
     PlaceApSelection();
 }
 
@@ -429,7 +431,7 @@ void UpdateApMessageResult(void) {
     messageAnswer = GetMessageBoxResult();
     switch (messageAnswer) {
         case 1:
-            StartSoundSeq(0xe);
+            StartSoundSeq(SOUND_SEQ_CONFIRM);
             ResetApEntry(entryIndex);
             CopyNceImageToOamEntries(0, 0x56, GetOamRangeEntry(gApState.mAp->mEntryIconObjects[entryIndex], 0));
             SetOamRangePosition(gApState.mAp->mEntryIconObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
@@ -439,7 +441,7 @@ void UpdateApMessageResult(void) {
             gApState.mAp->mResetButtonObjects[entryIndex] = NULL;
             break;
         case 0:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             CopyNceImageToOamEntries(0, 0x11, GetOamRangeEntry(gApState.mAp->mResetButtonObjects[entryIndex], 0));
             SetOamRangePosition(gApState.mAp->mResetButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
                                 gApObjectPositions[entryIndex + 3].mX, gApObjectPositions[entryIndex + 3].mY);

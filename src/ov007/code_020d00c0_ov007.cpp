@@ -21,6 +21,8 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "menu_parts.h"
+#include "menu_anims.h"
+#include "message_ids.h"
 
 u8 gLoadResourceString[16] = "LoadResource";
 
@@ -254,7 +256,8 @@ s32 CSignScene::Update() {
                 if (mTimer == 30) {
                     if (!gScreenFaders.IsFading(0)) {
                         gMessageWindow.SetName(MESSAGE_FILE_NPC_NAMES, 19);
-                        gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_PRACTICE, 1, 0, 1, 0, FALSE, 1, FALSE);
+                        gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_PRACTICE, MSG_SIGN_PRACTICE_DRAW_RAIKOU, 0, 1, 0,
+                                                    FALSE, 1, FALSE);
                         mTimer = 20;
                     }
                 } else if (mTimer == 20) {
@@ -762,41 +765,50 @@ void CSignScene::LoadModeMenu() {
                 mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE6_MENU_MARK_3, TRUE);
                 mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE6_MENU_MARK_4, TRUE);
                 mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE6_MENU_MARK_5, TRUE);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_1, 2);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_1, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
                 if (gSaveData.GetChapterValue(1) == 1) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_2, 2);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_2,
+                                                    SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
                     clearedBits |= 2;
                 }
                 if (gSaveData.GetChapterValue(2) == 1) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_3, 2);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_3,
+                                                    SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
                     clearedBits |= 4;
                 }
                 if (gSaveData.GetChapterValue(4) == 1) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_4, 2);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_4,
+                                                    SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
                     clearedBits |= 8;
                 }
                 if (gSaveData.GetChapterValue(5) == 5) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_5, 2);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_5,
+                                                    SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
                     clearedBits |= 0x10;
                 }
                 if ((clearedBits & 0x1f) == 0x1f) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON, 6);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON,
+                                                    SIGN_UPPER_MODE6_MENU_ANIM_COUNT_5);
                 } else if ((clearedBits & 0xf) == 0xf) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON, 5);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON,
+                                                    SIGN_UPPER_MODE6_MENU_ANIM_COUNT_4);
                 } else if ((clearedBits & 7) == 7) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON, 4);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON,
+                                                    SIGN_UPPER_MODE6_MENU_ANIM_COUNT_3);
                 } else if ((clearedBits & 3) == 3) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON, 3);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON,
+                                                    SIGN_UPPER_MODE6_MENU_ANIM_COUNT_2);
                 } else {
                     mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON, FALSE);
                 }
             } else if (chapter > 0x21) {
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_1, 2);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_2, 2);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_3, 2);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_4, 2);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_5, 2);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON, 6);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_1, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_2, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_3, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_4, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_5, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON,
+                                                SIGN_UPPER_MODE6_MENU_ANIM_COUNT_5);
             }
             break;
         }

@@ -4,15 +4,19 @@
 #include "ov027/code_020db65c_types.h"
 #include "menu_parts.h"
 #include "message_files.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 void RangerNetMessageWindow::PrintPeerIdForm() {
     s32 headerY;
     char text[100];
 
     headerY = PrintPeerHeader(mPeerNumber, TRUE);
-    OS_SPrintf(text, "%s%04d%s%04d", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3b), mPeerIdLow, "-",
-               mPeerIdHigh);
-    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text, 2, headerY + 0x10, 0xd, 0, FALSE);
+    OS_SPrintf(text, "%s%04d%s%04d",
+               mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_APPLICATION_NO), mPeerIdLow,
+               "-", mPeerIdHigh);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text, 2, headerY + 0x10, TEXT_COLOR_BLACK, 0,
+                                 FALSE);
     if (mIsConfirming != FALSE) {
         PrintFooter(RANGER_NET_FOOTER_CONFIRM, TRUE);
         return;
@@ -25,8 +29,10 @@ void RangerNetMessageWindow::PrintPeerNameForm() {
     char text[100];
 
     headerY = PrintPeerHeader(mPeerNumber, FALSE);
-    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3d), mNameText);
-    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text, 0x14, headerY + 0x10, 0xd, 0, FALSE);
+    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_NAME),
+               mNameText);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text, 0x14, headerY + 0x10, TEXT_COLOR_BLACK,
+                                 0, FALSE);
     PrintFooter(mFooterIndex, FALSE);
 }
 
@@ -44,13 +50,15 @@ s32 RangerNetMessageWindow::PrintPeerHeader(s32 peerNumber, s32 isIdForm) {
         headingOffset += 0x12;
     }
     mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL,
-                                 messageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x39), left + headingOffset, 5,
-                                 3, 1, FALSE);
-    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL,
-                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3a), left, 0x15, 0xd, 0,
-                                 FALSE);
-    OS_SPrintf(text, "%s %05d", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3c), peerNumber);
-    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text, left, 0x25, 0xd, 0, FALSE);
+                                 messageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_RECIPIENT),
+                                 left + headingOffset, 5, TEXT_COLOR_ORANGE, 1, FALSE);
+    mMenuManager->PrintLabelText(
+        0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL,
+        mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_POKEMON_TRAINER), left, 0x15,
+        TEXT_COLOR_BLACK, 0, FALSE);
+    OS_SPrintf(text, "%s %05d", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_TRAINER_ID),
+               peerNumber);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text, left, 0x25, TEXT_COLOR_BLACK, 0, FALSE);
     return 0x25;
 }
 
@@ -64,18 +72,19 @@ void RangerNetMessageWindow::PrintFooter(s32 footerIndex, BOOL isIdForm) {
         left = 2;
     }
     if (footerIndex == RANGER_NET_RESULT_KIND_LINK) {
-        footer = mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3e);
+        footer = mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ASK_TRANSFER_EGG);
     } else if (footerIndex == 1) {
-        footer = mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3f);
+        footer = mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ASK_TRANSFER_HEATRAN);
     } else if (footerIndex == 2) {
-        footer = mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x40);
+        footer = mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ASK_TRANSFER_SHAYMIN);
     } else {
         messageFiles = mMessageFiles;
         footer = footerIndex == RANGER_NET_RESULT_KIND_VARIANT
-                     ? messageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x54)
-                     : messageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x41);
+                     ? messageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ASK_TRANSFER_DEOXYS)
+                     : messageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, MSG_RANGER_NET_MENU_ASK_REALLY_TRANSFER);
     }
-    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, footer, left, 0x55, 0xd, 0, FALSE);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, footer, left, 0x55, TEXT_COLOR_BLACK, 0,
+                                 FALSE);
 }
 
 RangerNetPageButtons::RangerNetPageButtons() {

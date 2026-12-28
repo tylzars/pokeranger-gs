@@ -10,10 +10,12 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0207ff84.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 void SetupYb5MultiNext(void) {
     LoadYb5MultiNextFileAndSetBgCnt();
-    PrintMessage(0x19);
+    PrintMessage(WIFI_MSG_ERASE_DONE);
     ResetApEntries();
     SetUpdateFunction(StartYb5MultiNextFadeIn);
 }
@@ -66,7 +68,7 @@ void UpdateYb5MultiNextNop(void) {}
 
 void UpdateYb5MultiNextResult(void) {
     if (GetButtonResult() == 0) {
-        StartSoundSeq(6);
+        StartSoundSeq(SOUND_SEQ_DECIDE);
         SetUpdateFunction(StartYb5MultiNextClose);
     }
 }

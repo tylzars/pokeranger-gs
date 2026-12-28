@@ -19,6 +19,8 @@
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 const s8 gWayMoveTargets[2][4][4] = {
     {{-1, -2, -1, -2},
@@ -53,7 +55,8 @@ void SetupWay(void) {
     }
     LoadWayFilesAndSetBgCnt();
     LoadHlSetScr();
-    ShowSubScreenMessage(0x32, gWayMessageDigitColumns[GetLanguageIndex()], workCopy->mEntryIndex + 1);
+    ShowSubScreenMessage(WIFI_MSG_SEARCH_OR_AOSS_GUIDE, gWayMessageDigitColumns[GetLanguageIndex()],
+                         workCopy->mEntryIndex + 1);
     CreateObjectsForMenuPair(1);
     PlaceSelectionCorners(gWaySelectionRects[HasModeFlag(1)][gWayState.mSelectedIndex].mX,
                           gWaySelectionRects[HasModeFlag(1)][gWayState.mSelectedIndex].mRight,
@@ -155,10 +158,10 @@ void UpdateWayResult(void) {
         default:
             return;
         case 0:
-            StartSoundSeq(7);
+            StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         case 1:
-            StartSoundSeq(6);
+            StartSoundSeq(SOUND_SEQ_DECIDE);
             RequestWayPaletteRowCopy();
             gWayState.mChosen = TRUE;
             break;
@@ -247,7 +250,7 @@ void MoveWaySelection(s32 direction) {
     } else {
         gWayState.mSelectedIndex = moveTarget;
     }
-    StartSoundSeq(8);
+    StartSoundSeq(SOUND_SEQ_CURSOR);
     PlaceSelectionCorners(gWaySelectionRects[HasModeFlag(1)][gWayState.mSelectedIndex].mX,
                           gWaySelectionRects[HasModeFlag(1)][gWayState.mSelectedIndex].mRight,
                           gWaySelectionRects[HasModeFlag(1)][gWayState.mSelectedIndex].mY,

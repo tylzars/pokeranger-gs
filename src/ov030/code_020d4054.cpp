@@ -10,6 +10,8 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CSignMemoOverwriteState gSignMemoOverwriteState;
 
@@ -76,7 +78,7 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             if (fader->IsFading(0) != 0) {
                 return;
             }
-            gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x22, 0, 1, 0, TRUE, 1, FALSE);
+            gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, MSG_SIGN_MEMO_ASK_OVERWRITE, 0, 1, 0, TRUE, 1, FALSE);
             mState = SIGN_MEMO_STEP_RESULT_MESSAGE;
             break;
         case SIGN_MEMO_STEP_RESULT_MESSAGE:
@@ -183,12 +185,12 @@ void CSignMemoOverwriteState::PrintResultTexts() {
     text->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, FONT_FILE_15, 0);
     signMessage = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO,
                                            gSignMemoParamTable.GetMessageIndex((*&gSignMemoContextObject).mSignIndex));
-    text->PrintText(0, 0x80, 0, 1, signMessage, 1);
+    text->PrintText(0, 0x80, 0, TEXT_COLOR_WHITE, signMessage, 1);
     text->InitBox(0, 0x10, 2, 0x10, 5, 0x41, -1, 0, 0xe, FONT_FILE_15, 0);
-    newCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x27);
-    text->PrintText(0, 0x40, 2, 1, newCaption, 1);
+    newCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, MSG_SIGN_MEMO_NEW_ONE);
+    text->PrintText(0, 0x40, 2, TEXT_COLOR_WHITE, newCaption, 1);
     text->InitBox(0, 0x10, 2, 0, 5, 0x61, -1, 0, 0xe, FONT_FILE_15, 0);
-    oldCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x2a);
-    text->PrintText(0, 0x40, 2, 1, oldCaption, 1);
+    oldCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, MSG_SIGN_MEMO_OLD_ONE);
+    text->PrintText(0, 0x40, 2, TEXT_COLOR_WHITE, oldCaption, 1);
     delete text;
 }

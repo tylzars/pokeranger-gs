@@ -24,6 +24,8 @@
 #include "code_02079d64.h"
 #include "code_0226ccd0.h"
 #include "gx_inlines.h"
+#include "ov004/sound_seqs.h"
+#include "ov004/wifi_messages.h"
 
 u8 gConnectSucceeded;
 s32 gConnectCreated;
@@ -42,17 +44,17 @@ void SetupConnect(void) {
     LoadConnectFilesAndSetBgCnt();
     GetSecondaryMenuPair(NULL, &secondaryPairSecond);
     if (secondaryPairSecond == 0) {
-        ShowSubScreenMessage(0x31, -1, 0);
+        ShowSubScreenMessage(WIFI_MSG_TEST_IN_PROGRESS, -1, 0);
     }
     CreateObjectsForMenuPair(2);
     if (secondaryPairSecond == 0) {
         LoadHlSetScr();
     }
-    PrintMessage(0x2c);
+    PrintMessage(WIFI_MSG_TESTING_CONNECTION);
     CreateAnimatedIcon(0);
     StartConnectRequest();
     CreateLinkLevel(0);
-    StartSoundSeq(0xc);
+    StartSoundSeq(SOUND_SEQ_CONNECTING);
     SetUpdateFunction(StartConnectFadeIn);
 }
 
@@ -167,14 +169,14 @@ void AdvanceConnectRequest(TaskEntry *entry, void *arg) {
     created = gConnectCreated;
     if (created != FALSE && connectResult > 0) {
         gConnectSucceeded = TRUE;
-        StartSoundSeq(0x11);
+        StartSoundSeq(SOUND_SEQ_CONNECTED);
     } else {
         errorCode = created == FALSE ? -50199 : DWC_AC_GetStatus();
         if (errorCode >= -10) {
             errorCode = -50199;
         }
         SetJb4ErrorCode(errorCode);
-        StartSoundSeq(0x12);
+        StartSoundSeq(SOUND_SEQ_FAILURE);
     }
     SetUpdateFunction(StartConnectFadeOut);
     RequestTaskRemoval(TASK_LIST_MAIN, entry);

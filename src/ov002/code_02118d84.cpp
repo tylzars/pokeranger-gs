@@ -2117,7 +2117,7 @@ s32 CheckBrowserCapturedTotalSyscall(void) {
                         (gPokeParamTable.GetEntry((gBrowserTable.GetEntry(index))->mPokemonId))->mBrowserNumber)
                     ->mState;
         index++;
-        if (state >= BROWSER_ENTRY_CAUGHT) {
+        if (state >= BROWSER_ENTRY_CAUGHT_RANK_C) {
             total++;
         }
     } while (index < 0x12d);
@@ -2159,7 +2159,7 @@ s32 CheckBrowserRank0TotalSyscall(void) {
                         (gPokeParamTable.GetEntry((gBrowserTable.GetEntry(index))->mPokemonId))->mBrowserNumber)
                     ->mState;
         index++;
-        if (state == BROWSER_ENTRY_CAUGHT_RANK_0) {
+        if (state == BROWSER_ENTRY_CAUGHT_RANK_S) {
             total++;
         }
     } while (index < 0x12d);

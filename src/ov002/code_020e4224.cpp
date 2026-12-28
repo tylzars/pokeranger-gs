@@ -9,6 +9,7 @@
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "message_ids.h"
 
 CFieldTeleportState gFieldTeleportState;
 
@@ -63,10 +64,12 @@ void CFieldTeleportState::Enter(CFieldContext *context) {
         mDestStartPoint = 0;
     }
     if (mDestMapId >= 0) {
-        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x16, 0, 1, 0, TRUE, 1, FALSE);
+        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_ASK_BACK_TO_ENTRANCE, 0, 1, 0, TRUE, 1,
+                                    FALSE);
         mState = TELEPORT_STATE_WAIT_CHOICE;
     } else {
-        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x11, 0, 1, 0, TRUE, 1, FALSE);
+        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_CANNOT_DO_HERE, 0, 1, 0, TRUE, 1,
+                                    FALSE);
         mState = TELEPORT_STATE_WAIT_REFUSAL;
     }
     gSaveData.SetSceneArg(0, (s16) mPokemon->mPokemonId);
@@ -417,7 +420,8 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mState = TELEPORT_STATE_SHOW_MESSAGE;
             break;
         case TELEPORT_STATE_SHOW_MESSAGE:
-            gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x19, 0, 1, 0, TRUE, 1, FALSE);
+            gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_THANK_YOU_NAME, 0, 1, 0, TRUE, 1,
+                                        FALSE);
             mState = TELEPORT_STATE_WAIT_MESSAGE;
             break;
         case TELEPORT_STATE_WAIT_MESSAGE:

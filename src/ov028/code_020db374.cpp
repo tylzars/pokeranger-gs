@@ -3,6 +3,8 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 DemoBlinkingMessage::DemoBlinkingMessage() {}
 
@@ -54,11 +56,11 @@ void LoadDemoBlinkingMessage(DemoBlinkingMessage *message) {
     bgFiles.UnloadScreenFile();
     bgFiles.UnloadPaletteFile();
     gCurrentDemoContext->LoadMessageFile(MESSAGE_FILE_NEW_GAME);
-    text = gMessageFiles.GetMessage(MESSAGE_FILE_NEW_GAME, 9);
+    text = gMessageFiles.GetMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_TAP_TOUCH_SCREEN);
     mainText->InitBox(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, FONT_FILE_15, 0);
-    mainText->PrintText(0, 0x80, 2, 1, text, 1);
+    mainText->PrintText(0, 0x80, 2, TEXT_COLOR_WHITE, text, 1);
     subText->InitBox(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, FONT_FILE_15, 0);
-    subText->PrintText(0, 0x80, 2, 1, text, 1);
+    subText->PrintText(0, 0x80, 2, TEXT_COLOR_WHITE, text, 1);
     delete mainText;
     delete subText;
 }

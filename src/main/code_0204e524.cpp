@@ -8,6 +8,8 @@
 #include "main/code_0205c000.h"
 #include "message_files.h"
 #include "menu_parts.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CCommuFieldUpperMap::CCommuFieldUpperMap() {
     mUnused2924 = -1;
@@ -63,10 +65,11 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
     char iconBeforeGoalTwin[128];
 
     messages = &gMessageFiles;
-    prefix = messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, 8);
+    prefix = messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, MSG_COMMU_FIELD_CAPTURE);
     iconSpace = "            ";
-    goalText = targetPokemonId == 0 ? messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + 5)
-                                    : messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + 2);
+    goalText = targetPokemonId == 0
+                   ? messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + MSG_COMMU_FIELD_GOAL_ANY_FIRST)
+                   : messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + MSG_COMMU_FIELD_GOAL_POKEMON_FIRST);
     switch (gSaveData.GetLanguage()) {
         case 1:
         case 3:
@@ -178,14 +181,14 @@ void CommuMessageBar::UpdateStatusText() {
         quest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
         remaining = quest->mTargetCount - gCommuData.mQuestCatchCount;
         if (remaining <= 0) {
-            messageIndex = 1;
+            messageIndex = MSG_COMMU_FIELD_HEAD_FOR_RED_WARP_ZONE;
             remaining = 0;
         } else {
             targetKind = quest->mTargetKind;
             if (quest->mTargetPokemonId == 0) {
-                messageIndex = targetKind + 5;
+                messageIndex = targetKind + MSG_COMMU_FIELD_GOAL_ANY_FIRST;
             } else {
-                messageIndex = targetKind + 2;
+                messageIndex = targetKind + MSG_COMMU_FIELD_GOAL_POKEMON_FIRST;
             }
         }
     } else {
@@ -196,7 +199,7 @@ void CommuMessageBar::UpdateStatusText() {
                 mStatusText[0] = 0;
             }
         } else {
-            messageIndex = 1;
+            messageIndex = MSG_COMMU_FIELD_HEAD_FOR_RED_WARP_ZONE;
         }
     }
     if (messageIndex == -1) {
@@ -209,14 +212,15 @@ void CommuMessageBar::UpdateStatusText() {
     mStatusMessageIndex = messageIndex;
     mRemainingCount = remaining;
     MessageFiles *messages = &gMessageFiles;
-    if (messageIndex == 1) {
-        CopyString(mStatusText, messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, 1));
+    if (messageIndex == MSG_COMMU_FIELD_HEAD_FOR_RED_WARP_ZONE) {
+        CopyString(mStatusText, messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, MSG_COMMU_FIELD_HEAD_FOR_RED_WARP_ZONE));
     } else {
         textQuest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
         FormatQuestText(mStatusText, textQuest->mTargetKind, textQuest->mTargetPokemonId, (u16) remaining);
     }
     hasTargetIcon = TRUE;
-    if (messageIndex != 2 && messageIndex != 3 && messageIndex != 4) {
+    if (messageIndex != MSG_COMMU_FIELD_GOAL_POKEMON_FIRST && messageIndex != MSG_COMMU_FIELD_GOAL_POKEMON_FIRST + 1 &&
+        messageIndex != MSG_COMMU_FIELD_GOAL_POKEMON_FIRST + 2) {
         hasTargetIcon = FALSE;
     }
     flags = mFlags;
@@ -342,5 +346,6 @@ void CommuMessageBar::PrintText(const void *text) {
         }
     }
     mMenuManager->ClearLabel(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, 0);
-    mMenuManager->PrintLabelText(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, (void *) text, 0, 1, 1, 0, FALSE);
+    mMenuManager->PrintLabelText(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, (void *) text, 0, 1,
+                                 TEXT_COLOR_WHITE, 0, FALSE);
 }

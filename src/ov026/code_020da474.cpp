@@ -9,6 +9,7 @@
 #include "mi_memory.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "message_ids.h"
 
 CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(FALSE), mState(0xc) {}
 
@@ -102,13 +103,14 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
         case DEOKISIS_STATE_NO_DATA:
             gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
-            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 1, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, MSG_NEW_GAME_DATA_READ_FAILED, 0, 1, 1, TRUE, 1, FALSE);
             SetState(DEOKISIS_STATE_DONE);
             break;
         case DEOKISIS_STATE_BAD_DATA:
             gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
-            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3b, 0, 1, 1, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_MISSION_CORRUPTED, 0, 1, 1, TRUE, 1,
+                                        FALSE);
             SetState(DEOKISIS_STATE_WAIT_BAD_DATA);
             break;
         case DEOKISIS_STATE_WAIT_BAD_DATA:
@@ -124,7 +126,8 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
             SetState(DEOKISIS_STATE_ERASED);
             break;
         case DEOKISIS_STATE_ERASED:
-            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3c, 0, 1, 1, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, MSG_FIELD_SYSTEM_DOWNLOAD_MISSION_AGAIN, 0, 1, 1,
+                                        TRUE, 1, FALSE);
             SetState(DEOKISIS_STATE_WAIT_ERASED);
             break;
         case DEOKISIS_STATE_WAIT_ERASED:

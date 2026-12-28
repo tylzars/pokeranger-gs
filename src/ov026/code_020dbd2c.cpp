@@ -5,6 +5,9 @@
 #include "code_02079c48.h"
 #include "menu_parts.h"
 #include "message_files.h"
+#include "menu_anims.h"
+#include "message_ids.h"
+#include "text_colors.h"
 
 CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
     mListedQuestIds = NULL;
@@ -44,7 +47,10 @@ void CMultiPlayQuestSelectLeaderScene::InitList() {
     MIi_CpuClearFast(0, self->mListedQuestIds, listSize);
     self->CollectListedQuests();
     self->mMenuManager.CreateScrollList(7, self->mListedCount, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
-    self->mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
+    self->mMenuManager.SetScrollButtonAnimations(
+        QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_UP_PRESSED, QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_UP_RELEASED,
+        QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_UP_DISABLED, QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_DOWN_PRESSED,
+        QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_DOWN_RELEASED, QUEST_SELECT_LOWER_MENU_ANIM_SCROLL_DOWN_DISABLED);
 }
 
 void CMultiPlayQuestSelectLeaderScene::InitButtons() {
@@ -54,9 +60,12 @@ void CMultiPlayQuestSelectLeaderScene::InitButtons() {
 
 void CMultiPlayQuestSelectLeaderScene::PrintModeLabels() {
     mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 5), 0x34, 0, 3, 1, FALSE);
-    mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL,
-                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 6), 0x48, 0, 1, 1, FALSE);
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, MSG_MULTI_QUEST_MENU_MISSION_LIST),
+                                0x34, 0, TEXT_COLOR_ORANGE, 1, FALSE);
+    mMenuManager.PrintLabelText(
+        0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL,
+        mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, MSG_MULTI_QUEST_MENU_START_MISSION), 0x48, 0,
+        TEXT_COLOR_WHITE, 1, FALSE);
 }
 
 void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
@@ -75,7 +84,7 @@ void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
         }
         mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_LIST_LABEL,
                                     mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, questId), 3, (row << 4) + 1,
-                                    1, 0, FALSE);
+                                    TEXT_COLOR_WHITE, 0, FALSE);
         return;
     }
     QueueQuestKindIcon(8, row);

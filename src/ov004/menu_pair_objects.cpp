@@ -6,6 +6,7 @@
 #include "ov004/nce_oam.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020757a8.h"
+#include "ov004/sound_seqs.h"
 
 void CreateMenuPairObjects(s32 row) {
     s32 i;
@@ -22,7 +23,7 @@ void CreateMenuPairObjects(s32 row) {
     }
     gMenuPairState.mPairObjects->mTask = AddTask(TASK_LIST_MAIN, AdvanceMenuPairObjectSlideIn0, NULL, 0x78);
     LoadMenuPairScreenMap(row);
-    StartSoundSeq(0xd);
+    StartSoundSeq(SOUND_SEQ_MENU_SLIDE_IN);
 }
 
 void AdvanceMenuPairObjectSlideIn0(TaskEntry *taskEntry, void *arg) {
