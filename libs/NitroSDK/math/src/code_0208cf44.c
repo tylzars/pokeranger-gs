@@ -1,7 +1,5 @@
 #include "code_0208cf44.h"
 #include "code_0208d024.h"
-#include "code_0208cf78.h"
-#include "code_0208cfc4.h"
 
 s32 CopyString(void *dst, const void *src) {
     u8 *result;

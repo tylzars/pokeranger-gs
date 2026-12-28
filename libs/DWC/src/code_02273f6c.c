@@ -1,8 +1,5 @@
-#include "types.h"
 #include "ov004/code_02272790.h"
 #include "code_02079d64.h"
-#include "code_02273d24.h"
-#include "code_0227425c.h"
 #include "code_0227470c.h"
 #include "code_02273c50.h"
 #include "code_02273f6c.h"

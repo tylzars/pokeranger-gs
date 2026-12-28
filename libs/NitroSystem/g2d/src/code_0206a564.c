@@ -1,5 +1,3 @@
-#include "types.h"
-#include "code_0206a500.h"
 #include "code_0206a574.h"
 #include "code_0206a564.h"
 

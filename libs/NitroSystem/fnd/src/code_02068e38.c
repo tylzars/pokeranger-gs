@@ -1,6 +1,4 @@
 #include "code_02068e38.h"
-#include "code_02068e64.h"
-#include "code_020697b0.h"
 
 u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *archive, u32 index) {
     ArchiveBlock *fatData;

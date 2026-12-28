@@ -1,6 +1,4 @@
-#include "types.h"
 #include "code_02083a80.h"
-#include "os_thread.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02079d64.h"
 #include "card_rom_backup_access.h"

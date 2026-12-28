@@ -1,7 +1,5 @@
-#include "ov004/edit_keyboard_create.h"
 #include "ov004/slide_buttons.h"
 #include "ov004/nce_oam.h"
-#include "ov004/rect.h"
 #include "ov004/exp_heap.h"
 #include "ov004/task_input.h"
 #include "ov004/code_02298698.h"

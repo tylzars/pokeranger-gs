@@ -1,6 +1,5 @@
 #include "ssid_wep_decode.h"
 #include "code_02079d64.h"
-#include "code_0207e01c.h"
 #include "code_0207e124.h"
 
 void MakeShopWepKey(const u8 *decoded, u8 *wepKey) {

@@ -1,4 +1,3 @@
-#include "types.h"
 #include "code_02076c40.h"
 #include "lock_word_and_bus_ownership.h"
 

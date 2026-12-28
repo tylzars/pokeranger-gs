@@ -1,7 +1,5 @@
 #include "code_02076ae4.h"
 #include "stack_sizes.h"
-#include "types.h"
-#include "code_020766f0.h"
 #include "code_02077350.h"
 #include "code_02076810.h"
 

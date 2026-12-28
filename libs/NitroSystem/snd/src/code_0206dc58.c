@@ -1,6 +1,3 @@
-#include "types.h"
-#include "code_0206df8c.h"
-#include "code_0207d19c.h"
 #include "code_0207d4d8.h"
 #include "sound_archive_load.h"
 #include "code_0206dc58.h"

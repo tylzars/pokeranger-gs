@@ -1,4 +1,3 @@
-#include "types.h"
 #include "ov004/code_0226c000.h"
 #include "code_0226ca7c.h"
 #include "wifi_stack_bridge.h"
@@ -6,7 +5,6 @@
 #include "code_0226ebe8.h"
 #include "code_02079d64.h"
 #include "code_0226c9c0.h"
-#include "code_0226c57c.h"
 
 s32 DWCi_AC_GetError(void) {
     return gAutoConnectMemoryBlocks.mHold->mError;

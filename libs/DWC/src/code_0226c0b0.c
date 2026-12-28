@@ -1,17 +1,13 @@
-#include "types.h"
-#include "code_02078944.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0227425c.h"
 #include "code_022a9fb4.h"
 #include "mi_memory.h"
 #include "code_02275b70.h"
-#include "internet_connection.h"
 #include "ov004/code_02275b70.h"
 #include "ov004/code_0226c000.h"
 #include "code_020d0ddc.h"
 #include "ov004/application.h"
 #include "main/alloc_memory.h"
-#include "code_0226e88c.h"
 #include "access_point_manager.h"
 
 struct AutoConnectMemoryBlocks gAutoConnectMemoryBlocks;

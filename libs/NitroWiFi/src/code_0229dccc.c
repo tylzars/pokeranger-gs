@@ -1,8 +1,6 @@
 #include "code_0229dccc.h"
 #include "code_02077c6c.h"
 #include "code_0229dcac.h"
-#include "code_0229dd2c.h"
-#include "code_0229dd44.h"
 
 SOCLiSocketCommandPipe *GetSocketCtrlPipe(SOCLSocket *socket) {
     SOCLiSocketCommandPipe *pipe;

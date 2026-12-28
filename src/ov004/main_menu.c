@@ -1,4 +1,3 @@
-#include "ov004/messages.h"
 #include "ov004/main_menu.h"
 #include "ov004/ap_store.h"
 #include "ov004/application.h"

@@ -1,7 +1,3 @@
-#include "types.h"
-#include "main/code_020702e4.h"
-#include "code_0206df8c.h"
-#include "code_0206f624.h"
 #include "code_0206fe40.h"
 #include "code_02077ebc.h"
 #include "code_0207d19c.h"

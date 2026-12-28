@@ -1,11 +1,9 @@
 #include "code_0206adf8.h"
-#include "code_0206bbd8.h"
 #include "count_leading_zeros.h"
 #include "code_0206af0c.h"
 #include "code_0206c660.h"
 #include "code_02079c48.h"
 #include "code_0206abf8.h"
-#include "code_0206bab4.h"
 
 const u8 gObjSizes[4][4][2] = {{{0, 0}, {1, 0}, {2, 0}, {2, 0}},
                                {{0, 1}, {1, 1}, {2, 1}, {2, 1}},

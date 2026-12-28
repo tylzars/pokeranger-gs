@@ -1,7 +1,5 @@
-#include "types.h"
 #include "code_0207112c.h"
 #include "code_020714b8.h"
-#include "code_020727d4.h"
 #include "fx_cp.h"
 #include "cpu_copy_fill.h"
 

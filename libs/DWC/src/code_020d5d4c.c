@@ -2,7 +2,6 @@
 #include "code_020d5d4c.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020790cc.h"
-#include "main/code_020674b8.h"
 #include "main/code_02067948.h"
 #include "ov027/code_020d57fc.h"
 #include "main/code_02049d20.h"

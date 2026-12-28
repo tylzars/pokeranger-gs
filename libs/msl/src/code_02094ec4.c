@@ -5,7 +5,6 @@
 #pragma exceptions on
 #include "code_02094ec4.h"
 #include "code_02095268.h"
-#include "main/code_02000b98.h"
 
 void DestructElementsDownTo(void *array, u8 *end, s32 size, s32 (*destructor)(...)) {
     try {

@@ -1,4 +1,3 @@
-#include "types.h"
 #include "ov027/code_020d26dc.h"
 #include "ov027/code_020d0d58.h"
 #include "ov027/code_020d4b68.h"
@@ -6,7 +5,6 @@
 #include "code_020d261c.h"
 #include "main/alloc_memory.h"
 #include "code_020d2c04.h"
-#include "code_020d2f00.h"
 #include "code_020d5344.h"
 
 s32 LoopForever(s32 unused) {

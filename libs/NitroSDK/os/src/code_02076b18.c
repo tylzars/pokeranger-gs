@@ -2,7 +2,6 @@
 #include "code_02076c30.h"
 #include "code_02076cb4.h"
 #include "mi_memory.h"
-#include "registers.h"
 #include "code_02076de4.h"
 
 void OS_InitLock(void) {

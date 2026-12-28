@@ -1,5 +1,4 @@
 #include "ov004/code_0228f544.h"
-#include "ov004/usb.h"
 #include "ov004/code_0228f5a4.h"
 #include "ov004/bg2_scr_buffer.h"
 #include "ov004/code_02298698.h"

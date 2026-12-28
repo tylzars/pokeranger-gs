@@ -10,7 +10,6 @@
 #include "code_020d5d4c.h"
 #include "code_020d6668.h"
 #include "ov027/code_020d0d58.h"
-#include "code_020d5524.h"
 #include "main/code_02049d20.h"
 
 void FinishRecvCommand(s32 aid, s32 command, s32 size, void *data, struct RecvCommand *recvCommand) {

@@ -1,4 +1,3 @@
-#include "types.h"
 #include "code_02085aec.h"
 #include "ov027/code_020d57fc.h"
 #include "main/code_02049d20.h"

@@ -6,11 +6,9 @@
 #include "mi_dma.h"
 #include "code_0207699c.h"
 #include "code_02078934.h"
-#include "code_0207ff84.h"
 #include "code_02080648.h"
 #include "code_0208c2cc.h"
 #include "os_interrupt.h"
-#include "code_020805dc.h"
 #include "code_02076b18.h"
 #include "code_0207b828.h"
 

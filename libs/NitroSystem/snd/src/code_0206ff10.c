@@ -1,6 +1,5 @@
 #include "code_0206ff10.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_0206ff60.h"
 #include "code_0206df8c.h"
 
 LoadCommand *PopLoadCommand(struct NNSFndList *list) {

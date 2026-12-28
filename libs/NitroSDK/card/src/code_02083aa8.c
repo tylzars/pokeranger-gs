@@ -1,4 +1,3 @@
-#include "types.h"
 #include "code_020792f0.h"
 #include "code_020830cc.h"
 #include "processor_interrupt_flags_and_halt.h"

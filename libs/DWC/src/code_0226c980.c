@@ -1,4 +1,3 @@
-#include "types.h"
 #include "ov004/code_0226c000.h"
 #include "code_0226c980.h"
 

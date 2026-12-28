@@ -1,7 +1,5 @@
-#include "types.h"
 #include "code_02079010.h"
 #include "code_0207699c.h"
-#include "code_02083370.h"
 #include "code_020792f0.h"
 #include "code_020793dc.h"
 #include "dma_transfer_start_and_card_reboot.h"

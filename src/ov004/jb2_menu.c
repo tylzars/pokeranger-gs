@@ -1,5 +1,3 @@
-#include "registers.h"
-#include "ov004/rect.h"
 #include "ov004/dispcnt_window.h"
 #include "ov004/jb2_menu.h"
 #include "ov004/application.h"
@@ -7,7 +5,6 @@
 #include "ov004/blend_brightness_fade.h"
 #include "ov004/selection_objects.h"
 #include "ov004/opt_menu.h"
-#include "ov004/task_input.h"
 #include "ov004/ap_screen.h"
 #include "ov004/code_0228f694.h"
 #include "ov004/hl_scr.h"

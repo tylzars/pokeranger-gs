@@ -1,7 +1,5 @@
 #include "code_02069ef8.h"
-#include "code_02069f6c.h"
 #include "code_0206a11c.h"
-#include "code_02069f08.h"
 
 void RelocateExtendedCellBlock(struct ExtendedCellBlock *block) {
     RelocateOffsetTable(&block->mCellAttrBank);

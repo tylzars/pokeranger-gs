@@ -1,5 +1,3 @@
-#include "types.h"
-#include "ov027/code_020d4b68.h"
 #include "code_02079d64.h"
 #include "main/alloc_memory.h"
 #include "code_020d5524.h"

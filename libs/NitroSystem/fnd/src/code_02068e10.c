@@ -1,5 +1,4 @@
 #include "code_02068e10.h"
-#include "code_0207c77c.h"
 #include "code_0207cdb0.h"
 
 u32 ArchiveUnload(FSArchive *archive) {

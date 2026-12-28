@@ -2,7 +2,6 @@
 #include "code_02077ebc.h"
 #include "code_022aac50.h"
 #include "code_022ac5e0.h"
-#include "wifi_stack_bridge.h"
 #include "code_020864a4.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022ac910.h"
@@ -13,7 +12,6 @@
 #include "code_022ac924.h"
 #include "code_022ac5a0.h"
 #include "code_0226d6a4.h"
-#include "code_022a9fb4.h"
 
 WCMCpsifWork gWcmCpsifWork;
 

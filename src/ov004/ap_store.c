@@ -1,6 +1,3 @@
-#include "ov004/ap_scan_screen.h"
-#include "ov004/connect.h"
-#include "ov004/exchange_status_record.h"
 #include "ov004/ap_store.h"
 #include "ov004/code_02274d3c.h"
 #include "ov004/exp_heap.h"

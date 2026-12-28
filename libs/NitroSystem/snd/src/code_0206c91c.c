@@ -1,9 +1,6 @@
 #include "code_0206c91c.h"
-#include "types.h"
 #include "code_0206d9e4.h"
-#include "code_0206c928.h"
 #include "code_0207a7c0.h"
-#include "code_0206ca24.h"
 
 u32 sChannelLock;
 u32 sCaptureLock;

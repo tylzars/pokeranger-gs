@@ -1,7 +1,6 @@
 #include "code_02086404.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
-#include "code_020864a4.h"
 #include "code_02079d64.h"
 
 s32 WM_StartDCF(WirelessMessageCallback callback, void *recvBuf, u32 recvBufSize) {

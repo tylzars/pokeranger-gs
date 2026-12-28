@@ -1,6 +1,4 @@
 #include "code_020744a4.h"
-#include "color_blend_and_background_affine.h"
-#include "display_blend_affine_setup.h"
 
 void *G2_GetBG0ScrPtr(void) {
     u32 control;

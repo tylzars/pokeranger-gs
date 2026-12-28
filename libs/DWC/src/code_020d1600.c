@@ -1,6 +1,5 @@
 #include "code_020d1600.h"
 #include "code_020792f0.h"
-#include "main/code_020674b8.h"
 #include "main/code_02067948.h"
 #include "code_020d1530.h"
 #include "graphics_hardware_startup.h"

@@ -1,5 +1,4 @@
 #include "code_0206955c.h"
-#include "code_0206969c.h"
 #include "code_02069360.h"
 
 s32 NNSi_GfdAllocLnkVramAligned(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 *outAddr,

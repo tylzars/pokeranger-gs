@@ -1,11 +1,7 @@
-#include "types.h"
-#include "ov027/code_020d26dc.h"
 #include "code_02079d64.h"
 #include "code_020d5344.h"
 #include "code_020d0d4c.h"
 #include "main/alloc_memory.h"
-#include "code_020d1004.h"
-#include "code_020d1600.h"
 #include "code_020d2934.h"
 
 u8 gDefaultSessionOpenData[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,

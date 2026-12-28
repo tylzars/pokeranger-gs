@@ -10,7 +10,6 @@
 #include "code_02085554.h"
 #include "code_0207b828.h"
 #include "code_02080a74.h"
-#include "ov004/code_020808dc.h"
 #include "mic.h"
 
 RTCWork gClockRequest;

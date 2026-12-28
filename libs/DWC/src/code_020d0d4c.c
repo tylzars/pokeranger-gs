@@ -1,4 +1,3 @@
-#include "types.h"
 #include "code_020d0d4c.h"
 #include "code_020d1004.h"
 #include "main/alloc_memory.h"

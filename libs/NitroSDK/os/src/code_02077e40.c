@@ -1,7 +1,6 @@
 #include "code_02077e40.h"
 #include "code_020776b4.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_02077ebc.h"
 #include "code_02077ff0.h"
 
 BOOL OS_ReadMessage(OSMessageQueue *queue, OSMessage *message, s32 flags) {

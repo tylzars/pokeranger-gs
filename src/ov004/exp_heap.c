@@ -1,7 +1,6 @@
 #include "ov004/exp_heap.h"
 #include "ov004/rect.h"
 #include "code_02079d64.h"
-#include "code_020766f0.h"
 #include "code_0207699c.h"
 #include "os_interrupt.h"
 #include "code_020687f4.h"

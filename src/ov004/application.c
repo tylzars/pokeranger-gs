@@ -1,8 +1,6 @@
 #include "ov004/application.h"
-#include "registers.h"
 #include "ov004/code_02274d3c.h"
 #include "ov004/sound_data.h"
-#include "ov004/oam_buffers.h"
 #include "ov004/nce_oam.h"
 #include "ov004/wifi_utility_archive.h"
 #include "ov004/blend_brightness_fade.h"

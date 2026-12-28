@@ -1,9 +1,6 @@
-#include "types.h"
 #include "code_02085c18.h"
 #include "ov004/code_02272790.h"
-#include "code_0226f19c.h"
 #include "code_02077350.h"
-#include "code_020776b4.h"
 #include "code_02077ebc.h"
 #include "code_02079d64.h"
 #include "code_02090988.h"
@@ -16,12 +13,10 @@
 #include "code_02090ba8.h"
 #include "string.h"
 #include "code_02270ad4.h"
-#include "code_0226f034.h"
 #include "code_022756e0.h"
 #include "code_0226fc78.h"
 #include "code_022705fc.h"
 #include "code_022710d0.h"
-#include "code_022736a4.h"
 
 typedef s32 (*FN)();
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
