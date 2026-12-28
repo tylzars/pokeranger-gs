@@ -76,20 +76,20 @@ BOOL MessagePrinter::InsertNumber() {
     return FALSE;
 }
 
-static inline u8 ReadScriptNibble(u8 **cursor) {
-    u8 nextByte = **cursor;
-    (*cursor)++;
-    return nextByte & MESSAGE_TAG_DIGIT_MASK;
-}
-
-// non-matching: regs
 BOOL MessagePrinter::InsertPokemonNameByIndex() {
     s32 messageIndex;
+    s32 hundreds;
+    s32 tens;
+    s32 ones;
 
     mText++;
-    messageIndex = ReadScriptNibble(&mText);
-    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
-    messageIndex += ReadScriptNibble(&mText);
+    hundreds = (*mText & MESSAGE_TAG_DIGIT_MASK) * 100;
+    mText++;
+    tens = (*mText & MESSAGE_TAG_DIGIT_MASK) * 10;
+    mText++;
+    ones = *mText & MESSAGE_TAG_DIGIT_MASK;
+    mText++;
+    messageIndex = hundreds + tens + ones;
     mText++;
     mReturnText = mText;
     mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_POKEMON_NAMES, messageIndex);
@@ -97,14 +97,20 @@ BOOL MessagePrinter::InsertPokemonNameByIndex() {
     return FALSE;
 }
 
-// non-matching: regs
 BOOL MessagePrinter::InsertNpcNameByIndex() {
     s32 messageIndex;
+    s32 hundreds;
+    s32 tens;
+    s32 ones;
 
     mText++;
-    messageIndex = ReadScriptNibble(&mText);
-    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
-    messageIndex += ReadScriptNibble(&mText);
+    hundreds = (*mText & MESSAGE_TAG_DIGIT_MASK) * 100;
+    mText++;
+    tens = (*mText & MESSAGE_TAG_DIGIT_MASK) * 10;
+    mText++;
+    ones = *mText & MESSAGE_TAG_DIGIT_MASK;
+    mText++;
+    messageIndex = hundreds + tens + ones;
     mText++;
     mReturnText = mText;
     mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_NPC_NAMES, messageIndex);
@@ -112,14 +118,20 @@ BOOL MessagePrinter::InsertNpcNameByIndex() {
     return FALSE;
 }
 
-// non-matching: regs
 BOOL MessagePrinter::InsertTagFByIndex() {
     s32 messageIndex;
+    s32 hundreds;
+    s32 tens;
+    s32 ones;
 
     mText++;
-    messageIndex = ReadScriptNibble(&mText);
-    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
-    messageIndex += ReadScriptNibble(&mText);
+    hundreds = (*mText & MESSAGE_TAG_DIGIT_MASK) * 100;
+    mText++;
+    tens = (*mText & MESSAGE_TAG_DIGIT_MASK) * 10;
+    mText++;
+    ones = *mText & MESSAGE_TAG_DIGIT_MASK;
+    mText++;
+    messageIndex = hundreds + tens + ones;
     mText++;
     mReturnText = mText;
     mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_PLACE_NAMES, messageIndex);
@@ -127,14 +139,20 @@ BOOL MessagePrinter::InsertTagFByIndex() {
     return FALSE;
 }
 
-// non-matching: regs
 BOOL MessagePrinter::InsertTagTByIndex() {
     s32 messageIndex;
+    s32 hundreds;
+    s32 tens;
+    s32 ones;
 
     mText++;
-    messageIndex = ReadScriptNibble(&mText);
-    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
-    messageIndex += ReadScriptNibble(&mText);
+    hundreds = (*mText & MESSAGE_TAG_DIGIT_MASK) * 100;
+    mText++;
+    tens = (*mText & MESSAGE_TAG_DIGIT_MASK) * 10;
+    mText++;
+    ones = *mText & MESSAGE_TAG_DIGIT_MASK;
+    mText++;
+    messageIndex = hundreds + tens + ones;
     mText++;
     mReturnText = mText;
     mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_TARGET_OBJECT_NAMES, messageIndex);
@@ -142,14 +160,20 @@ BOOL MessagePrinter::InsertTagTByIndex() {
     return FALSE;
 }
 
-// non-matching: regs
 BOOL MessagePrinter::InsertTagZByIndex() {
     s32 messageIndex;
+    s32 hundreds;
+    s32 tens;
+    s32 ones;
 
     mText++;
-    messageIndex = ReadScriptNibble(&mText);
-    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
-    messageIndex += ReadScriptNibble(&mText);
+    hundreds = (*mText & MESSAGE_TAG_DIGIT_MASK) * 100;
+    mText++;
+    tens = (*mText & MESSAGE_TAG_DIGIT_MASK) * 10;
+    mText++;
+    ones = *mText & MESSAGE_TAG_DIGIT_MASK;
+    mText++;
+    messageIndex = hundreds + tens + ones;
     mText++;
     mReturnText = mText;
     mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_FIELD_MOVES, messageIndex);
@@ -157,14 +181,20 @@ BOOL MessagePrinter::InsertTagZByIndex() {
     return FALSE;
 }
 
-// non-matching: regs
 BOOL MessagePrinter::InsertTagXByIndex() {
     s32 messageIndex;
+    s32 hundreds;
+    s32 tens;
+    s32 ones;
 
     mText++;
-    messageIndex = ReadScriptNibble(&mText);
-    messageIndex = messageIndex * 100 + ReadScriptNibble(&mText) * 10;
-    messageIndex += ReadScriptNibble(&mText);
+    hundreds = (*mText & MESSAGE_TAG_DIGIT_MASK) * 100;
+    mText++;
+    tens = (*mText & MESSAGE_TAG_DIGIT_MASK) * 10;
+    mText++;
+    ones = *mText & MESSAGE_TAG_DIGIT_MASK;
+    mText++;
+    messageIndex = hundreds + tens + ones;
     mText++;
     mReturnText = mText;
     mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_ETC_NAMES, messageIndex);
