@@ -8,7 +8,7 @@
 #include "code_02083410.h"
 
 s32 GetBackupPageSize(void) {
-    return gAccessState.mCmd->mAddrWidth;
+    return gAccessState.mCmd->mPageSize;
 }
 
 s32 CARD_IdentifyBackup(s32 type) {

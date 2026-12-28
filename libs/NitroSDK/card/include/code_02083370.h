@@ -3,6 +3,8 @@
 #include "types.h"
 // Sector size of the larger backup devices
 #define BACKUP_DEVICE_LARGE_SECTOR_SIZE 0x10000
+// The value of mInitialStatus for a chip whose status is left alone
+#define BACKUP_NO_INITIAL_STATUS 0xff
 // Priority of the card worker thread
 #define ACCESS_TASK_THREAD_PRIORITY 4
 // Bytes of one page of a card read
@@ -11,6 +13,8 @@
 #define ROM_CARD_LAST_DMA_CHANNEL 3
 #include "code_02068e10.h"
 
+// A request to the save chip and what the chip is: sizes, the usual and longest wait of each command in milliseconds,
+// the status written before the first request and one bit per supported CARD_REQUEST_ number.
 typedef struct CardCommandArg {
     /* 00 */ s32 mResult;
     /* 04 */ s32 mType;
@@ -20,22 +24,22 @@ typedef struct CardCommandArg {
     /* 14 */ s32 mLength;
     /* 18 */ u32 mTotalSize;
     /* 1c */ u32 mSectSize;
-    /* 20 */ u32 mPageSize;
-    /* 24 */ u32 mAddrWidth;
-    /* 28 */ u32 mProgramPage;
-    /* 2c */ u32 mWritePage;
-    /* 30 */ u32 mWritePageTotal;
-    /* 34 */ u32 mUnk_34;
-    /* 38 */ u32 mUnk_38;
-    /* 3c */ u32 mUnk_3c;
-    /* 40 */ u32 mUnk_40;
-    /* 44 */ u32 mUnk_44;
-    /* 48 */ u32 mUnk_48;
-    /* 4c */ u32 mUnk_4c;
-    /* 50 */ u32 mUnk_50;
-    /* 54 */ u8 mUnk_54;
+    /* 20 */ u32 mSubSectorSize;
+    /* 24 */ u32 mPageSize;
+    /* 28 */ u32 mAddressBytes;
+    /* 2c */ u32 mPageProgramTime;
+    /* 30 */ u32 mPageWriteTime;
+    /* 34 */ u32 mPageWriteTimeMax;
+    /* 38 */ u32 mChipEraseTime;
+    /* 3c */ u32 mChipEraseTimeMax;
+    /* 40 */ u32 mSectorEraseTime;
+    /* 44 */ u32 mSectorEraseTimeMax;
+    /* 48 */ u32 mSubSectorEraseTime;
+    /* 4c */ u32 mSubSectorEraseTimeMax;
+    /* 50 */ u32 mUnused50;
+    /* 54 */ u8 mInitialStatus;
     /* 55 */ u8 pad_55[0x3];
-    /* 58 */ u32 mUnk_58;
+    /* 58 */ u32 mSupportedRequests;
     /* 5c */ u8 pad_5c[0x4];
 } CardCommandArg;
 

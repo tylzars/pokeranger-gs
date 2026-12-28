@@ -200,12 +200,12 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     isType1 = (GetCardCommandType() & 0xff) == 1;
     if (isType1 != FALSE) {
         CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1,
-                                   CARD_REQUEST_WRITE_BACKUP_TYPE_1, 0xa, CARD_STREAM_WRITE_VERIFY);
+                                   CARD_REQUEST_PROGRAM_BACKUP, 0xa, CARD_STREAM_WRITE_VERIFY);
     } else {
         isType2 = (GetCardCommandType() & 0xff) == 2;
         if (isType2 != FALSE) {
             CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1,
-                                       CARD_REQUEST_WRITE_BACKUP_TYPE_2, 0xa, CARD_STREAM_WRITE_VERIFY);
+                                       CARD_REQUEST_WRITE_BACKUP, 0xa, CARD_STREAM_WRITE_VERIFY);
         }
     }
     resultCode = CARD_GetResultCode();

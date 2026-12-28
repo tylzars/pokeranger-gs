@@ -108,12 +108,12 @@ s32 CBackupSync::AdvanceRequest(s32 wait) {
             isWriteType1 = (GetCardCommandType() & 0xff) == 1;
             if (isWriteType1 != FALSE) {
                 result = CARDi_RequestStreamCommand(mBufferAddress, (u8 *) mBackupPos, writeSize, NULL, NULL, 0,
-                                                    CARD_REQUEST_WRITE_BACKUP_TYPE_1, 0xa, CARD_STREAM_WRITE);
+                                                    CARD_REQUEST_PROGRAM_BACKUP, 0xa, CARD_STREAM_WRITE);
             } else {
                 isWriteType2 = (GetCardCommandType() & 0xff) == 2;
                 if (isWriteType2 != FALSE) {
                     result = CARDi_RequestStreamCommand(mBufferAddress, (u8 *) mBackupPos, writeSize, NULL, NULL, 0,
-                                                        CARD_REQUEST_WRITE_BACKUP_TYPE_2, 0xa, CARD_STREAM_WRITE);
+                                                        CARD_REQUEST_WRITE_BACKUP, 0xa, CARD_STREAM_WRITE);
                 }
             }
             mResultCode = CARD_GetResultCode();

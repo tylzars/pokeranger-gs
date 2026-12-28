@@ -14,7 +14,7 @@ void CARDi_IdentifyBackupCore(s32 id) {
     u32 variant;
     MI_CpuFill8(&commandArg->mTotalSize, 0, 0x48);
     commandArg->mType = id;
-    commandArg->mUnk_58 = 0x203f;
+    commandArg->mSupportedRequests = 0x203f;
     if (id == 0) {
         return;
     }
@@ -22,110 +22,120 @@ void CARDi_IdentifyBackupCore(s32 id) {
     type = id & 0xff;
     variant = (id >> 16) & 0xff;
     commandArg->mTotalSize = size;
-    commandArg->mUnk_54 = 0xff;
+    commandArg->mInitialStatus = BACKUP_NO_INITIAL_STATUS;
     if (type == 1) {
         switch (size) {
             case 0x200:
-                commandArg->mAddrWidth = 0x10;
-                commandArg->mProgramPage = 1;
-                commandArg->mWritePage = 5;
-                commandArg->mUnk_54 = 0xf0;
+                commandArg->mPageSize = 0x10;
+                commandArg->mAddressBytes = 1;
+                commandArg->mPageProgramTime = 5;
+                commandArg->mInitialStatus = 0xf0;
                 break;
             case 0x2000:
-                commandArg->mAddrWidth = 0x20;
-                commandArg->mProgramPage = 2;
-                commandArg->mWritePage = 5;
-                commandArg->mUnk_54 = 0;
+                commandArg->mPageSize = 0x20;
+                commandArg->mAddressBytes = 2;
+                commandArg->mPageProgramTime = 5;
+                commandArg->mInitialStatus = 0;
                 break;
             case 0x10000:
-                commandArg->mAddrWidth = 0x80;
-                commandArg->mProgramPage = 2;
-                commandArg->mWritePage = 10;
-                commandArg->mUnk_54 = 0;
+                commandArg->mPageSize = 0x80;
+                commandArg->mAddressBytes = 2;
+                commandArg->mPageProgramTime = 10;
+                commandArg->mInitialStatus = 0;
                 break;
             case 0x20000:
-                commandArg->mAddrWidth = 0x100;
-                commandArg->mProgramPage = 3;
-                commandArg->mWritePage = 5;
-                commandArg->mUnk_54 = 0;
+                commandArg->mPageSize = 0x100;
+                commandArg->mAddressBytes = 3;
+                commandArg->mPageProgramTime = 5;
+                commandArg->mInitialStatus = 0;
                 break;
             default:
                 goto fail;
         }
-        commandArg->mSectSize = commandArg->mAddrWidth;
-        commandArg->mUnk_58 |= 0x40;
-        commandArg->mUnk_58 |= 0x4300;
+        commandArg->mSectSize = commandArg->mPageSize;
+        commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_READ_BACKUP);
+        commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_PROGRAM_BACKUP) |
+                                          CARD_REQUEST_BIT(CARD_REQUEST_VERIFY_BACKUP) |
+                                          CARD_REQUEST_BIT(CARD_REQUEST_WRITE_STATUS);
         return;
     } else if (type == 2) {
         switch (size) {
             case 0x40000:
             case 0x80000:
             case 0x100000:
-                commandArg->mWritePageTotal = 0x19;
-                commandArg->mUnk_34 = 0x12c;
-                commandArg->mUnk_50 = 0x12c;
-                commandArg->mUnk_40 = 0x1388;
-                commandArg->mUnk_58 |= 0x480;
+                commandArg->mPageWriteTime = 25;
+                commandArg->mPageWriteTimeMax = 300;
+                commandArg->mUnused50 = 300;
+                commandArg->mSectorEraseTime = 5000;
+                commandArg->mSupportedRequests |=
+                    CARD_REQUEST_BIT(CARD_REQUEST_WRITE_BACKUP) | CARD_REQUEST_BIT(CARD_REQUEST_ERASE_PAGE);
                 break;
             case 0x200000:
-                commandArg->mWritePageTotal = 0x17;
-                commandArg->mUnk_34 = 0x12c;
-                commandArg->mUnk_40 = 0x1f4;
-                commandArg->mUnk_44 = 0x1388;
-                commandArg->mUnk_38 = 10000;
-                commandArg->mUnk_3c = 0xea60;
-                commandArg->mUnk_54 = 0;
-                commandArg->mUnk_58 |= 0x80;
-                commandArg->mUnk_58 |= 0x5400;
+                commandArg->mPageWriteTime = 23;
+                commandArg->mPageWriteTimeMax = 300;
+                commandArg->mSectorEraseTime = 500;
+                commandArg->mSectorEraseTimeMax = 5000;
+                commandArg->mChipEraseTime = 10000;
+                commandArg->mChipEraseTimeMax = 60000;
+                commandArg->mInitialStatus = 0;
+                commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_WRITE_BACKUP);
+                commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_ERASE_PAGE) |
+                                                  CARD_REQUEST_BIT(CARD_REQUEST_ERASE_CHIP) |
+                                                  CARD_REQUEST_BIT(CARD_REQUEST_WRITE_STATUS);
                 break;
             case 0x400000:
-                commandArg->mUnk_40 = 0x258;
-                commandArg->mUnk_44 = 0xbb8;
-                commandArg->mUnk_48 = 0x46;
-                commandArg->mUnk_4c = 0x96;
-                commandArg->mUnk_38 = 0x59d8;
-                commandArg->mUnk_3c = 0xc3500;
-                commandArg->mUnk_54 = 0;
-                commandArg->mPageSize = 0x1000;
-                commandArg->mUnk_58 |= 0x1000;
-                commandArg->mUnk_58 |= 0xc000;
+                commandArg->mSectorEraseTime = 600;
+                commandArg->mSectorEraseTimeMax = 3000;
+                commandArg->mSubSectorEraseTime = 70;
+                commandArg->mSubSectorEraseTimeMax = 150;
+                commandArg->mChipEraseTime = 23000;
+                commandArg->mChipEraseTimeMax = 800000;
+                commandArg->mInitialStatus = 0;
+                commandArg->mSubSectorSize = 0x1000;
+                commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_ERASE_CHIP);
+                commandArg->mSupportedRequests |=
+                    CARD_REQUEST_BIT(CARD_REQUEST_WRITE_STATUS) | CARD_REQUEST_BIT(CARD_REQUEST_ERASE_SUB_SECTOR);
                 break;
             case 0x800000:
                 if (variant == 0) {
-                    commandArg->mUnk_40 = 0x3e8;
-                    commandArg->mUnk_44 = 0xbb8;
-                    commandArg->mUnk_38 = 0x109a0;
-                    commandArg->mUnk_3c = 0x27100;
-                    commandArg->mUnk_54 = 0;
-                    commandArg->mUnk_58 |= 0x1000;
-                    commandArg->mUnk_58 |= 0x4000;
+                    commandArg->mSectorEraseTime = 1000;
+                    commandArg->mSectorEraseTimeMax = 3000;
+                    commandArg->mChipEraseTime = 68000;
+                    commandArg->mChipEraseTimeMax = 160000;
+                    commandArg->mInitialStatus = 0;
+                    commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_ERASE_CHIP);
+                    commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_WRITE_STATUS);
                 } else if (variant == 1) {
-                    commandArg->mUnk_40 = 0x3e8;
-                    commandArg->mUnk_44 = 0xbb8;
-                    commandArg->mUnk_38 = 0x109a0;
-                    commandArg->mUnk_3c = 0x27100;
-                    commandArg->mUnk_54 = 0x84;
-                    commandArg->mUnk_58 |= 0x1000;
-                    commandArg->mUnk_58 |= 0x4000;
+                    commandArg->mSectorEraseTime = 1000;
+                    commandArg->mSectorEraseTimeMax = 3000;
+                    commandArg->mChipEraseTime = 68000;
+                    commandArg->mChipEraseTimeMax = 160000;
+                    commandArg->mInitialStatus = 0x84;
+                    commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_ERASE_CHIP);
+                    commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_WRITE_STATUS);
                 }
                 break;
             default:
                 goto fail;
         }
         commandArg->mSectSize = BACKUP_DEVICE_LARGE_SECTOR_SIZE;
-        commandArg->mAddrWidth = 0x100;
-        commandArg->mProgramPage = 3;
-        commandArg->mWritePage = 5;
-        commandArg->mUnk_58 |= 0xb40;
+        commandArg->mPageSize = 0x100;
+        commandArg->mAddressBytes = 3;
+        commandArg->mPageProgramTime = 5;
+        commandArg->mSupportedRequests |=
+            CARD_REQUEST_BIT(CARD_REQUEST_READ_BACKUP) | CARD_REQUEST_BIT(CARD_REQUEST_PROGRAM_BACKUP) |
+            CARD_REQUEST_BIT(CARD_REQUEST_VERIFY_BACKUP) | CARD_REQUEST_BIT(CARD_REQUEST_ERASE_SECTOR);
         return;
     } else if (type == 3) {
         if (size == 0x2000 || size == 0x8000) {
-            commandArg->mAddrWidth = size;
+            commandArg->mPageSize = size;
             commandArg->mSectSize = size;
-            commandArg->mProgramPage = 2;
-            commandArg->mUnk_54 = 0;
-            commandArg->mUnk_58 |= 0x40;
-            commandArg->mUnk_58 |= 0x4300;
+            commandArg->mAddressBytes = 2;
+            commandArg->mInitialStatus = 0;
+            commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_READ_BACKUP);
+            commandArg->mSupportedRequests |= CARD_REQUEST_BIT(CARD_REQUEST_PROGRAM_BACKUP) |
+                                              CARD_REQUEST_BIT(CARD_REQUEST_VERIFY_BACKUP) |
+                                              CARD_REQUEST_BIT(CARD_REQUEST_WRITE_STATUS);
             return;
         }
     }
@@ -149,10 +159,10 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     retry = common->mReqRetry;
     chunk = 0x100;
     OSi_ReferSymbol(BuildInfo.mBackup);
-    if (cmd == CARD_REQUEST_BY_SECTOR) {
+    if (cmd == CARD_REQUEST_ERASE_SECTOR) {
         chunk = CARD_GetBackupSectorSize();
-    } else if (cmd == CARD_REQUEST_BY_PAGE) {
-        chunk = ((CARDiCommon *) (u8 *) &gAccessState)->mCmd->mPageSize;
+    } else if (cmd == CARD_REQUEST_ERASE_SUB_SECTOR) {
+        chunk = ((CARDiCommon *) (u8 *) &gAccessState)->mCmd->mSubSectorSize;
     }
     buf = common->mBackupCachePageBuf;
     do {
