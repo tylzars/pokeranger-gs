@@ -5,7 +5,7 @@
 
 void CCommuFieldMapJumpState::Enter(CFieldContext *context) {
     mJumpStep = COMMU_JUMP_STEP_START;
-    context->mActiveFlags = 0xcbaff;
+    context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
 }
 
 void CCommuFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {

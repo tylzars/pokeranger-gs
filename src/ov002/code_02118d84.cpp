@@ -2212,7 +2212,7 @@ s32 HidePartySyscall(void) {
     CFieldContext *context;
 
     context = gFieldContext;
-    context->mActiveFlags = context->mActiveFlags & ~0x30;
+    context->mActiveFlags = context->mActiveFlags & ~(FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW);
     gFieldAuthoringEventState.mHiddenFlags = (gFieldAuthoringEventState.mHiddenFlags & ~1) | 1;
     return 0;
 }
@@ -2225,7 +2225,7 @@ s32 ShowPartySyscall(void) {
     s32 unusedSecond;
 
     CFieldContext *context = gFieldContext;
-    context->mActiveFlags = context->mActiveFlags | 0x30;
+    context->mActiveFlags = context->mActiveFlags | (FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW);
     player = context->GetPlayer(-1);
     gFieldPartyManage.PlaceAt(player->GetPosition());
     partner = context->mPartnerPokemon;

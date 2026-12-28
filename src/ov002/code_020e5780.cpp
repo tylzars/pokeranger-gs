@@ -184,7 +184,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mBackButton->mShadow.Disable();
             mBackButton->Enable();
             gBinaryFileLoadManage->SetAsync(1, "FieldPokePortState.cpp", 0x112, __FUNCTION__);
-            context->mActiveFlags = 0xcb2cf;
+            context->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
+                                    ~(FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW | FIELD_ACTIVE_WILD_DRAW);
             context->mCamera.MoveTo(Vec2WithConstructors(0x19a000, 0x82000), 0x14);
             context->GetPlayer(-1)->mMover.StartMoveByFrames(&Vec2WithConstructors(0x140000, 0xaa000), 0x14);
             mState = POKE_PORT_STATE_WAIT_CAMERA_PORT;
@@ -481,7 +482,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mState = POKE_PORT_STATE_END;
             return;
         case POKE_PORT_STATE_END:
-            context->mActiveFlags = 0xffefcfff;
+            context->mActiveFlags =
+                ~(FIELD_ACTIVE_WILD_PAUSED | FIELD_ACTIVE_EVENT_ACTOR_UPDATE | FIELD_ACTIVE_EVENT_ACTOR_DRAW);
             if (!gSaveData.GetBlock()->mIsPartyHidden && !gSaveData.GetBlock()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE,
                                                ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);

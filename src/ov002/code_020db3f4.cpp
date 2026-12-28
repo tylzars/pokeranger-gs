@@ -89,7 +89,8 @@ CFieldNormalState::CFieldNormalState() {
 
 void CFieldNormalState::Enter(CFieldContext *context) {
     CFieldNormalStateBase::Enter(context);
-    context->mActiveFlags = 0xffefcfff;
+    context->mActiveFlags =
+        ~(FIELD_ACTIVE_WILD_PAUSED | FIELD_ACTIVE_EVENT_ACTOR_UPDATE | FIELD_ACTIVE_EVENT_ACTOR_DRAW);
     context->mFramesPerUpdate = 2;
     gTouchInput.mDirect.Reset(8);
     gEnvEffectManage.mEmitsParticles = TRUE;

@@ -16,7 +16,8 @@ void CCommuFieldAuthoringEventState::Enter(CFieldContext *contextArg) {
 
     mUsesFade = context->mScriptUsesFade;
     mState = COMMU_EVENT_STATE_WAIT_PLAYERS;
-    context->mActiveFlags = 0xcb2cf;
+    context->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
+                            ~(FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW | FIELD_ACTIVE_WILD_DRAW);
     mScriptRunner.Init(mScriptStack, 0x80);
     context->GetPlayer(-1)->SetFacingMode(1, NULL);
     mUnused54 = 0;
@@ -60,7 +61,9 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
             if (mUsesFade == FALSE) {
                 return;
             }
-            commuContext->mActiveFlags = 0xcb2cf;
+            commuContext->mActiveFlags =
+                (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
+                ~(FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW | FIELD_ACTIVE_WILD_DRAW);
             return;
         }
         case COMMU_EVENT_STATE_WAIT_FADE:
@@ -100,7 +103,8 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
             }
             mState = COMMU_EVENT_STATE_WAIT_FADE_IN;
             gScreenFaders.StartFadeIn(0, 30, 1);
-            commuContext->mActiveFlags = 0xc8aff;
+            commuContext->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
+                                         ~(FIELD_ACTIVE_EVENT_ACTOR_UPDATE | FIELD_ACTIVE_EVENT_ACTOR_DRAW);
             return;
         case COMMU_EVENT_STATE_WAIT_FADE_IN:
             if (!gScreenFaders.IsFading(0)) {

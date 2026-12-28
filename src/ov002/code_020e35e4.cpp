@@ -12,7 +12,7 @@ void CFieldMenuState::Enter(CFieldContext *context) {
     if (gScreenFaders.IsFadedOut(1) != TRUE) {
         gScreenFaders.StartFadeOut(1, 0x1e, 1);
     }
-    context->mActiveFlags = 0x82aaa;
+    context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW;
 }
 
 void CFieldMenuState::Leave(CFieldContext *context) {

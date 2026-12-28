@@ -282,7 +282,7 @@ void CFieldActor::Update(s32 frames) {
     } else {
         mPrevFootStepFrame = -1;
     }
-    if (HasAnyBit(mDrawImp.mDrawFlags, 1)) {
+    if (HasAnyBit(mDrawImp.mDrawFlags, ACTOR_DRAW_OUTLINE)) {
         if (mFlashFrameCount > 0 && mFlashFrames >= mFlashFrameCount) {
             mDrawImp.ClearOutline();
             mFlashFrameCount = -1;

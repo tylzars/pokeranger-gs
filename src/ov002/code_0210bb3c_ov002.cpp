@@ -18,7 +18,8 @@ void CCommuFieldState::Proc(CFieldContext *baseContext, s32 frames) {
     if (isQuestStateSet) {
         return;
     }
-    context->mActiveFlags = 0xffefcfff;
+    context->mActiveFlags =
+        ~(FIELD_ACTIVE_WILD_PAUSED | FIELD_ACTIVE_EVENT_ACTOR_UPDATE | FIELD_ACTIVE_EVENT_ACTOR_DRAW);
     control = mPlayerControl;
     if (control) {
         control->UpdateMovement(context);

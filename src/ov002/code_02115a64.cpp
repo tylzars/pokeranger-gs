@@ -65,7 +65,7 @@ s32 CCommuWaitingRoomState::UpdateWalk(CCommuWaitingRoomContext *context, CCommu
     if (CheckConnectionLost(dataManager)) {
         return 1;
     }
-    activeFlags = 0xffefcfff;
+    activeFlags = ~(FIELD_ACTIVE_WILD_PAUSED | FIELD_ACTIVE_EVENT_ACTOR_UPDATE | FIELD_ACTIVE_EVENT_ACTOR_DRAW);
     context->mActiveFlags = activeFlags;
     messageWindow = &gMessageWindow;
     player = context->GetPlayer(activeFlags >> 0x15);

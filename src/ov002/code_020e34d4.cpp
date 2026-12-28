@@ -14,7 +14,7 @@ void CFieldToTitleState::Enter(CFieldContext *context) {
     if (screenFaders->IsFadedOut(1) != TRUE && screenFaders->IsFading(1) == 0) {
         screenFaders->StartFadeOut(1, 0x1e, 1);
     }
-    context->mActiveFlags = 0xcbaff;
+    context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
 }
 
 void CFieldToTitleState::Leave(CFieldContext *context) {

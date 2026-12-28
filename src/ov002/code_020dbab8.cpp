@@ -32,7 +32,8 @@ void CFieldTargetClearState::Enter(CFieldContext *context) {
     mIsPokemonInfoRequested = FALSE;
     context->mEventListener = this;
     CreateLineActors();
-    context->mActiveFlags = 0x1cbeff;
+    context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_WILD_UPDATE |
+                            FIELD_ACTIVE_WILD_PAUSED | FIELD_ACTIVE_UNTESTED;
 }
 
 void CFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
@@ -422,9 +423,13 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
                     if (mIsOthersSwitchPending == TRUE) {
                         if (mScriptFuncIndex > 2) {
                             SetOtherActorsEnabled(TRUE);
-                            context->mActiveFlags = 0x1cbeff;
+                            context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE |
+                                                    FIELD_ACTIVE_WILD_UPDATE | FIELD_ACTIVE_WILD_PAUSED |
+                                                    FIELD_ACTIVE_UNTESTED;
                         } else {
-                            context->mActiveFlags = 0x3230;
+                            context->mActiveFlags = FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW |
+                                                    FIELD_ACTIVE_TARGET_DRAW | FIELD_ACTIVE_EVENT_ACTOR_UPDATE |
+                                                    FIELD_ACTIVE_EVENT_ACTOR_DRAW;
                             SetOtherActorsEnabled(FALSE);
                         }
                         mIsOthersSwitchPending = FALSE;
@@ -435,7 +440,9 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
                         mFadeLevel = 31;
                         if (mIsOthersSwitchPending == TRUE) {
                             SetOtherActorsEnabled(TRUE);
-                            context->mActiveFlags = 0x1cbeff;
+                            context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE |
+                                                    FIELD_ACTIVE_WILD_UPDATE | FIELD_ACTIVE_WILD_PAUSED |
+                                                    FIELD_ACTIVE_UNTESTED;
                             mIsOthersSwitchPending = FALSE;
                         }
                     }
@@ -446,7 +453,9 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
                         mTargetObject->mSortOffsetY = mWork.mSavedSortOffsetY;
                     }
                     if (mIsOthersSwitchPending == TRUE) {
-                        context->mActiveFlags = 0x3230;
+                        context->mActiveFlags = FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW |
+                                                FIELD_ACTIVE_TARGET_DRAW | FIELD_ACTIVE_EVENT_ACTOR_UPDATE |
+                                                FIELD_ACTIVE_EVENT_ACTOR_DRAW;
                         SetOtherActorsEnabled(FALSE);
                         mIsOthersSwitchPending = FALSE;
                     }
@@ -555,9 +564,13 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
                 if (mIsOthersSwitchPending == TRUE) {
                     if (mScriptFuncIndex > 2) {
                         SetOtherActorsEnabled(TRUE);
-                        context->mActiveFlags = 0x1cbeff;
+                        context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE |
+                                                FIELD_ACTIVE_WILD_UPDATE | FIELD_ACTIVE_WILD_PAUSED |
+                                                FIELD_ACTIVE_UNTESTED;
                     } else {
-                        context->mActiveFlags = 0x3230;
+                        context->mActiveFlags = FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW |
+                                                FIELD_ACTIVE_TARGET_DRAW | FIELD_ACTIVE_EVENT_ACTOR_UPDATE |
+                                                FIELD_ACTIVE_EVENT_ACTOR_DRAW;
                         SetOtherActorsEnabled(FALSE);
                     }
                     mIsOthersSwitchPending = FALSE;

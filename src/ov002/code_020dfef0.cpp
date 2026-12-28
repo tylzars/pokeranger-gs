@@ -24,7 +24,9 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
         mActors[i] = NULL;
     }
     mState = RIDE_POKEMON_STATE_START;
-    context->mActiveFlags = 0xbacf;
+    context->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_PLAYER_UPDATE | FIELD_ACTIVE_PARTNER_UPDATE |
+                             FIELD_ACTIVE_NPC_UPDATE | FIELD_ACTIVE_EVENT_ACTOR_UPDATE | FIELD_ACTIVE_UNTESTED) &
+                            ~(FIELD_ACTIVE_PARTY_DRAW | FIELD_ACTIVE_PARTY_NPC_DRAW);
     rideKind = gSignSceneData.GetSignIndex();
     rideScore = gSignSceneData.GetSignScore();
     mSeqArcIndex = -1;

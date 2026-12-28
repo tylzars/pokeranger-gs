@@ -13,7 +13,7 @@ CCommuFieldAreaChangeState::~CCommuFieldAreaChangeState() {}
 
 void CCommuFieldAreaChangeState::Enter(CFieldContext *context) {
     mState = COMMU_AREA_CHANGE_STATE_START_FADE;
-    context->mActiveFlags = 0xcbaff;
+    context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
 }
 
 void CCommuFieldAreaChangeState::Leave(CFieldContext *context) {}

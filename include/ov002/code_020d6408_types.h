@@ -943,10 +943,15 @@ struct RideJumpPoint {
 #define FIELD_ACTIVE_EVENT_ACTOR_UPDATE 0x1000
 #define FIELD_ACTIVE_EVENT_ACTOR_DRAW 0x2000
 #define FIELD_ACTIVE_EVENT_RECTS 0x4000
+// set by most field states, no test of it found
+#define FIELD_ACTIVE_UNTESTED 0x8000
 #define FIELD_ACTIVE_MAP_EVENT_SCRIPT 0x10000
 #define FIELD_ACTIVE_PARTY_NPC_UPDATE 0x40000
 #define FIELD_ACTIVE_PARTY_NPC_DRAW 0x80000
 #define FIELD_ACTIVE_WILD_PAUSED 0x100000
+// several bits at once: every drawing bit, and the updates of all actors the player or a script moves
+#define FIELD_ACTIVE_ALL_DRAW 0x82aaa
+#define FIELD_ACTIVE_ACTORS_UPDATE 0x41055
 // Bits of CFieldContext::mUpdateFlags
 #define FIELD_UPDATE_TOUCH 1
 #define FIELD_UPDATE_WORLD 2

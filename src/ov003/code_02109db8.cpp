@@ -228,13 +228,13 @@ s32 CSkyActor::CDrawPers::SetupDraw(s32 depth, Vec2 *unused) {
     oamCount = mCell->mOamCount;
     drawFlags = mActor->mDrawImp.mDrawFlags;
     depthCount = oamCount;
-    if ((drawFlags & 1) != 0) {
+    if ((drawFlags & ACTOR_DRAW_OUTLINE) != 0) {
         hasOutline = 1;
     }
     if (hasOutline == 1) {
         depthCount += oamCount;
     }
-    hasAfterimages = (drawFlags & 4) != 0;
+    hasAfterimages = (drawFlags & ACTOR_DRAW_AFTERIMAGES) != 0;
     if (hasAfterimages == TRUE) {
         depthCount += oamCount << 3;
     }

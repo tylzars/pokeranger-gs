@@ -62,9 +62,10 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
             mState = AUTHORING_STATE_WAIT_CAMERA;
         }
         if (mUsesFade != FALSE) {
-            context->mActiveFlags = 0xcb2cf;
+            context->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
+                                    ~(FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW | FIELD_ACTIVE_WILD_DRAW);
         } else {
-            context->mActiveFlags = 0xcbaff;
+            context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
         }
     } else {
         CFieldUpper *upper = context->mUpper;
@@ -74,7 +75,7 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
         gScreenFaders.StartFadeOut(1, 0x1e, 1);
         gScreenFaders.StartFadeOut(0, 0x1e, 1);
         mState = AUTHORING_STATE_RESET_CAMERA;
-        context->mActiveFlags = 0xcbaff;
+        context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
         if (cameraOffset.mX != 0 || cameraOffset.mY != 0) {
             Vec2 zero;
             zero.mX = 0;
@@ -173,7 +174,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->SetColor(0x7fff);
             context->GetPlayer(-1)->ClearSolidColor();
             if (mUsesFade) {
-                context->mActiveFlags = 0xcb2cf;
+                context->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
+                                        ~(FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW | FIELD_ACTIVE_WILD_DRAW);
             }
             if (context->mScriptDismounts) {
                 (context->GetPlayer(-1))->ApplyPlayerData();
@@ -497,7 +499,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
             mState = AUTHORING_STATE_WAIT_RESTORE_FADE;
             gScreenFaders.StartFadeIn(1, 0x1e, 1);
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
-            context->mActiveFlags = 0xc8aff;
+            context->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
+                                    ~(FIELD_ACTIVE_EVENT_ACTOR_UPDATE | FIELD_ACTIVE_EVENT_ACTOR_DRAW);
             SetUpperPlayerIconVisible(TRUE);
             if (!gSaveData.GetBlock()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);

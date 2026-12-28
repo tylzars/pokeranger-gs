@@ -29,7 +29,7 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     struct CapturePlayerEntry *player;
 
     context = contextArg;
-    context->mActiveFlags = 0xcbaff;
+    context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
     setup = &gCaptureData.mSetup;
     setup->mReturnSceneId = SCENE_ID_CAPTURE_TO_FIELD;
     saveData = &gSaveData;

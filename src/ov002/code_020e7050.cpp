@@ -31,7 +31,10 @@ void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
             i++;
         } while (i < saveData->GetPartyCount(0));
     }
-    context->mActiveFlags = 0x4bac7;
+    context->mActiveFlags =
+        (FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_PLAYER_DRAW | FIELD_ACTIVE_NPC_DRAW | FIELD_ACTIVE_TARGET_DRAW |
+         FIELD_ACTIVE_WILD_DRAW | FIELD_ACTIVE_EVENT_ACTOR_DRAW | FIELD_ACTIVE_UNTESTED) &
+        ~FIELD_ACTIVE_PARTY_UPDATE;
     mState = PARTNER_ADD_STATE_LOAD_PARTNER_ACTOR;
     if (isInParty != FALSE) {
         mAddResult = PARTNER_ADD_IN_PARTY;

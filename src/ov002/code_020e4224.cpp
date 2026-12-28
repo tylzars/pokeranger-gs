@@ -43,7 +43,7 @@ void CFieldTeleportState::Enter(CFieldContext *context) {
 
     mRemovesPokemon = FALSE;
     MessageWindow *messageWindow = &gMessageWindow;
-    context->mActiveFlags = 0xcbaff;
+    context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
     touchedPokemon = (CFieldPokemon *) context->mNextStateArg;
     mPokemon = touchedPokemon;
     touchedPokemon->StartOutlineFlash(0x7fca, -1);

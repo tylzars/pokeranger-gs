@@ -15,7 +15,7 @@ void CFieldToGameOverState::Enter(CFieldContext *context) {
         screenFaders->StartFadeOut(1, 0xb4, 2);
     }
     screenFaders->StartFadeOut(0, 0xb4, 2);
-    context->mActiveFlags = 0xcbaff;
+    context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
     context->mFramesPerUpdate = 2;
 }
 

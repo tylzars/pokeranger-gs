@@ -21,7 +21,9 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
     ResetActorDataLoader(&mActorDataLoader);
     mActorData = NULL;
     mState = GETOFF_STATE_START;
-    context->mActiveFlags = 0xbacf;
+    context->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_PLAYER_UPDATE | FIELD_ACTIVE_PARTNER_UPDATE |
+                             FIELD_ACTIVE_NPC_UPDATE | FIELD_ACTIVE_EVENT_ACTOR_UPDATE | FIELD_ACTIVE_UNTESTED) &
+                            ~(FIELD_ACTIVE_PARTY_DRAW | FIELD_ACTIVE_PARTY_NPC_DRAW);
     soundManager = &gSoundManager;
     switch (context->GetPlayer(-1)->mRideKind) {
         case PLAYER_RIDE_RAIKOU:
@@ -241,7 +243,8 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->IsPartyLoading() != 0) {
                 return;
             }
-            context->mActiveFlags = context->GetActiveFlags() | 0x30 | 0xc0000;
+            context->mActiveFlags = context->GetActiveFlags() | (FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW) |
+                                    (FIELD_ACTIVE_PARTY_NPC_UPDATE | FIELD_ACTIVE_PARTY_NPC_DRAW);
             mState = GETOFF_STATE_END;
             break;
         case GETOFF_STATE_END:

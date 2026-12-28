@@ -23,6 +23,14 @@ struct ActorAnim;
 
 #include "fx_sincos.h"
 
+// CActor::CDrawImp::mDrawFlags
+#define ACTOR_DRAW_OUTLINE 1
+#define ACTOR_DRAW_TINT 2
+#define ACTOR_DRAW_AFTERIMAGES 4
+// the copies have one colour, not the palette of the actor
+#define ACTOR_DRAW_FLAT_AFTERIMAGES 8
+#define ACTOR_DRAW_SOLID_COLOR 0x10
+
 class IDrawableListener;
 
 // HeightMotion.mFlags, set while a motion runs; the low bits hold its kind

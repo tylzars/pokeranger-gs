@@ -357,13 +357,13 @@ s32 CActor::CDrawImp::SetupDraw(s32 depth, struct Vec2 *unused) {
     flags = mDrawFlags;
     oamCount = mCell->mOamCount;
     depthCount = oamCount;
-    if ((flags & 1) != 0) {
+    if ((flags & ACTOR_DRAW_OUTLINE) != 0) {
         depthCount += oamCount;
     }
-    if ((flags & 4) != 0) {
+    if ((flags & ACTOR_DRAW_AFTERIMAGES) != 0) {
         depthCount += oamCount << 3;
     }
-    if ((flags & 2) != 0) {
+    if ((flags & ACTOR_DRAW_TINT) != 0) {
         depthCount += oamCount << 3;
     }
     G3_RestoreMtx(0);
@@ -423,12 +423,12 @@ static inline s32 GetCellOamCount(CActorDLCell *cell) {
 
 void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
     s32 i;
-    BOOL hasTint = (mDrawFlags & 2) != 0;
-    BOOL hasOutline = (mDrawFlags & 1) != 0;
+    BOOL hasTint = (mDrawFlags & ACTOR_DRAW_TINT) != 0;
+    BOOL hasOutline = (mDrawFlags & ACTOR_DRAW_OUTLINE) != 0;
     s32 outlineDepth = hasTint + 1;
     s32 trailDepth = hasTint + 1 + hasOutline;
     G3_PushMtx();
-    if ((mDrawFlags & 0x10) && mPlainCell != NULL) {
+    if ((mDrawFlags & ACTOR_DRAW_SOLID_COLOR) && mPlainCell != NULL) {
         struct TexturePalette *solidPalette = gWhitePalette;
         if (solidPalette != NULL) {
             SetPaletteBase(solidPalette);
@@ -450,14 +450,14 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
         G3_Color(mColor);
     }
     G3_Translate(0, 0, -(hasTint * GetCellOamCount(mCell)));
-    if (((mDrawFlags & 0x10) && mPlainCell != NULL) ||
+    if (((mDrawFlags & ACTOR_DRAW_SOLID_COLOR) && mPlainCell != NULL) ||
         (mPaletteNumber >= 0 && !(mActor->mData->mLoadFlags & ACTOR_LOAD_OMIT_PALETTE))) {
         mPlainCell->Draw(listener, hasOwnAttr);
     } else {
         mCell->Draw(listener, hasOwnAttr);
     }
     G3_PopMtx(1);
-    if ((mDrawFlags & 1) && mPlainCell != NULL) {
+    if ((mDrawFlags & ACTOR_DRAW_OUTLINE) && mPlainCell != NULL) {
         struct TexturePalette *outlinePalette = gWhitePalette;
         if (outlinePalette != NULL) {
             SetPaletteBase(outlinePalette);
@@ -486,8 +486,8 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
             G3_PopMtx(1);
         }
     }
-    if (mDrawFlags & 4) {
-        if ((mDrawFlags & 8) && mPlainCell != NULL) {
+    if (mDrawFlags & ACTOR_DRAW_AFTERIMAGES) {
+        if ((mDrawFlags & ACTOR_DRAW_FLAT_AFTERIMAGES) && mPlainCell != NULL) {
             struct TexturePalette *flatPalette = gWhitePalette;
             if (flatPalette != NULL) {
                 SetPaletteBase(flatPalette);
@@ -511,7 +511,7 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
             G3_Scale(mScaleX, mScaleY, 0x1000);
             SetPolygonAttr(0, 0, 3, mPolygonId, gAfterimageAlphaTables[mAfterimageCount - 1][i], 0);
             G3_Color(mAfterimageColor);
-            if ((mDrawFlags & 8) && mPlainCell != NULL) {
+            if ((mDrawFlags & ACTOR_DRAW_FLAT_AFTERIMAGES) && mPlainCell != NULL) {
                 mPlainCell->Draw(listener, 1);
             } else {
                 mCell->Draw(listener, 1);
@@ -519,7 +519,7 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
             G3_PopMtx(1);
         }
     }
-    if ((mDrawFlags & 2) && mPlainCell != NULL) {
+    if ((mDrawFlags & ACTOR_DRAW_TINT) && mPlainCell != NULL) {
         G3_PushMtx();
         struct TexturePalette *tintPalette = gWhitePalette;
         if (tintPalette != NULL) {
@@ -575,8 +575,8 @@ s32 CActor::CDrawImp::TransferCellChars(void *cell, CTextureBase *texture) {
 void CActor::CDrawImp::StartAfterimages(s32 interval, s32 count, s32 color, s32 isFlat) {
     s32 flags;
 
-    mDrawFlags = mDrawFlags | 4;
-    flags = isFlat != 0 ? mDrawFlags | 8 : mDrawFlags & ~8;
+    mDrawFlags = mDrawFlags | ACTOR_DRAW_AFTERIMAGES;
+    flags = isFlat != 0 ? mDrawFlags | ACTOR_DRAW_FLAT_AFTERIMAGES : mDrawFlags & ~ACTOR_DRAW_FLAT_AFTERIMAGES;
     mDrawFlags = flags;
     mAfterimageColor = color;
     mAfterimageInterval = interval;
@@ -592,28 +592,28 @@ void CActor::CDrawImp::StopAfterimages(s32 interval) {
 }
 
 void CActor::CDrawImp::ClearAfterimages() {
-    mDrawFlags = mDrawFlags & ~4;
+    mDrawFlags = mDrawFlags & ~ACTOR_DRAW_AFTERIMAGES;
     mAfterimageInterval = 0;
     mAfterimageIntervalFrames = 0;
     mAfterimageCount = 0;
 }
 
 void CActor::CDrawImp::SetOutline(s32 color) {
-    mDrawFlags = mDrawFlags | 1;
+    mDrawFlags = mDrawFlags | ACTOR_DRAW_OUTLINE;
     mOutlineColor = color;
 }
 
 void CActor::CDrawImp::ClearOutline() {
-    mDrawFlags = mDrawFlags & ~1;
+    mDrawFlags = mDrawFlags & ~ACTOR_DRAW_OUTLINE;
 }
 
 void CActor::CDrawImp::SetSolidColor(s32 color) {
-    mDrawFlags = mDrawFlags | 0x10;
+    mDrawFlags = mDrawFlags | ACTOR_DRAW_SOLID_COLOR;
     mColor = color;
 }
 
 void CActor::CDrawImp::ClearSolidColor() {
-    mDrawFlags = mDrawFlags & ~0x10;
+    mDrawFlags = mDrawFlags & ~ACTOR_DRAW_SOLID_COLOR;
     mColor = 0x7fff;
 }
 
@@ -623,7 +623,7 @@ void CActor::CDrawImp::UpdateDrawParams(s32 x, s32 y, s32 sortKey, CActorDLCell 
     s32 copyCount;
     s32 i;
 
-    if ((mDrawFlags & 4) != 0) {
+    if ((mDrawFlags & ACTOR_DRAW_AFTERIMAGES) != 0) {
         mAfterimageIntervalFrames = mAfterimageIntervalFrames + frames;
         if (mAfterimageIntervalFrames >= mAfterimageInterval) {
             mAfterimageIntervalFrames = 0;
@@ -644,7 +644,7 @@ void CActor::CDrawImp::UpdateDrawParams(s32 x, s32 y, s32 sortKey, CActorDLCell 
                 mAfterimageX[0] = mX;
                 mAfterimageY[0] = mY;
             } else {
-                mDrawFlags = mDrawFlags & ~4;
+                mDrawFlags = mDrawFlags & ~ACTOR_DRAW_AFTERIMAGES;
             }
         }
     }

@@ -3,7 +3,8 @@
 
 void CFieldMapJumpState::Enter(CFieldContext *context) {
     mState = MAP_JUMP_STATE_DELAY;
-    context->mActiveFlags = 0xcbbff;
+    context->mActiveFlags =
+        FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_TARGET_LOGIC | FIELD_ACTIVE_UNTESTED;
     mTimer = context->mNextStateArg;
 }
 
