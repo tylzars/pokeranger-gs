@@ -1492,7 +1492,6 @@ SOCLi_ExecCommandPacketInRecvPipe kind:function(arm,size=0x10) addr:0x0229ddb4
 SOCLi_ExecCommandPacketInSendPipe kind:function(arm,size=0x10) addr:0x0229ddc4
 SOCLi_ExecCommandPacketInCtrlPipe kind:function(arm,size=0x18) addr:0x0229ddd4
 SOCLi_CommandPacketHandler kind:function(arm,size=0xb0) addr:0x0229ddec
-.L_0229de94 kind:label(arm) addr:0x0229de94
 SOCL_CreateSocket kind:function(arm,size=0x3c) addr:0x0229de9c
 SOCLi_CreateSocketCallBack kind:function(arm,size=0x74) addr:0x0229ded8
 SOCLi_StartupSocket kind:function(arm,size=0x68) addr:0x0229df4c
@@ -1696,7 +1695,6 @@ CheckTransformedBytesHoldPaddedDigest kind:function(arm,size=0x1a8) addr:0x022a5
 ComputeParsedItemCheckFlags kind:function(arm,size=0xe4) addr:0x022a5bec
 GetTextLengthUpToDot kind:function(arm,size=0x24) addr:0x022a5cd0
 CompareTextWithWildcard kind:function(arm,size=0x6c) addr:0x022a5cf4
-.L_022a5d5c kind:label(arm) addr:0x022a5d5c
 ParseAndCheckItemListMessage kind:function(arm,size=0x224) addr:0x022a5d60
 ParseAnswerMessage kind:function(arm,size=0xb4) addr:0x022a5f84
 IsBigEndianValueInList kind:function(arm,size=0x4c) addr:0x022a6038
