@@ -63,7 +63,7 @@ public:
     CFieldTargetObjectFallFloor();
     virtual ~CFieldTargetObjectFallFloor();
     virtual s32 UpdateTargetObject(s32 frames);
-    virtual void SetPlacementData(s32 kind, s32 placementValue1, s32 placementValue2, u16 placementValue3,
+    virtual void SetPlacementData(s32 kind, s32 startFrame, s32 placementValue2, u16 placementValue3,
                                   u16 placementValue4, u16 placementValue5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);

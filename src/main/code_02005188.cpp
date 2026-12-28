@@ -184,8 +184,8 @@ CBackup::~CBackup() {}
 
 s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     s32 source = (s32) buffer;
-    BOOL isType1;
-    BOOL isType2;
+    BOOL isEeprom;
+    BOOL isFlash;
     s32 resultCode;
     s32 sent;
 
@@ -197,13 +197,13 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     CARD_GetBackupTotalSize();
     mCallback = (BackupCallback) callback;
     CARD_LockBackup((u16) mLockId);
-    isType1 = (GetCardCommandType() & 0xff) == 1;
-    if (isType1 != FALSE) {
+    isEeprom = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_EEPROM;
+    if (isEeprom != FALSE) {
         CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1,
                                    CARD_REQUEST_PROGRAM_BACKUP, 0xa, CARD_STREAM_WRITE_VERIFY);
     } else {
-        isType2 = (GetCardCommandType() & 0xff) == 2;
-        if (isType2 != FALSE) {
+        isFlash = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_FLASH;
+        if (isFlash != FALSE) {
             CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1,
                                        CARD_REQUEST_WRITE_BACKUP, 0xa, CARD_STREAM_WRITE_VERIFY);
         }
@@ -221,8 +221,8 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
 
 s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     s32 dest = (s32) buffer;
-    BOOL isType1;
-    BOOL isType2;
+    BOOL isEeprom;
+    BOOL isFlash;
     s32 resultCode;
     s32 sent;
 
@@ -234,13 +234,13 @@ s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     CARD_GetBackupTotalSize();
     mCallback = (BackupCallback) callback;
     CARD_LockBackup((u16) mLockId);
-    isType1 = (GetCardCommandType() & 0xff) == 1;
-    if (isType1 != FALSE) {
+    isEeprom = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_EEPROM;
+    if (isEeprom != FALSE) {
         CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, (CARDCallback) FinishBackupRequest, this, 1,
                                    CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
     } else {
-        isType2 = (GetCardCommandType() & 0xff) == 2;
-        if (isType2 != FALSE) {
+        isFlash = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_FLASH;
+        if (isFlash != FALSE) {
             CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, (CARDCallback) FinishBackupRequest, this, 1,
                                        CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
         }

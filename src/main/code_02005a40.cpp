@@ -56,12 +56,12 @@ s32 CBackupSync::AdvanceRequest(s32 wait) {
     s32 result;
     u32 readSize;
     u16 readLockId;
-    BOOL isReadType1;
-    BOOL isReadType2;
+    BOOL isReadEeprom;
+    BOOL isReadFlash;
     u32 writeSize;
     u16 writeLockId;
-    BOOL isWriteType1;
-    BOOL isWriteType2;
+    BOOL isWriteEeprom;
+    BOOL isWriteFlash;
 
     request = mRequest;
     done = 0;
@@ -74,13 +74,13 @@ s32 CBackupSync::AdvanceRequest(s32 wait) {
                 readSize = 0x800;
             }
             CARD_LockBackup(readLockId);
-            isReadType1 = (GetCardCommandType() & 0xff) == 1;
-            if (isReadType1 != FALSE) {
+            isReadEeprom = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_EEPROM;
+            if (isReadEeprom != FALSE) {
                 result = CARDi_RequestStreamCommand(mBackupPos, (u8 *) mBufferAddress, readSize, NULL, NULL, 0,
                                                     CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
             } else {
-                isReadType2 = (GetCardCommandType() & 0xff) == 2;
-                if (isReadType2 != FALSE) {
+                isReadFlash = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_FLASH;
+                if (isReadFlash != FALSE) {
                     result = CARDi_RequestStreamCommand(mBackupPos, (u8 *) mBufferAddress, readSize, NULL, NULL, 0,
                                                         CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
                 }
@@ -105,13 +105,13 @@ s32 CBackupSync::AdvanceRequest(s32 wait) {
                 writeSize = 0x800;
             }
             CARD_LockBackup(writeLockId);
-            isWriteType1 = (GetCardCommandType() & 0xff) == 1;
-            if (isWriteType1 != FALSE) {
+            isWriteEeprom = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_EEPROM;
+            if (isWriteEeprom != FALSE) {
                 result = CARDi_RequestStreamCommand(mBufferAddress, (u8 *) mBackupPos, writeSize, NULL, NULL, 0,
                                                     CARD_REQUEST_PROGRAM_BACKUP, 0xa, CARD_STREAM_WRITE);
             } else {
-                isWriteType2 = (GetCardCommandType() & 0xff) == 2;
-                if (isWriteType2 != FALSE) {
+                isWriteFlash = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_FLASH;
+                if (isWriteFlash != FALSE) {
                     result = CARDi_RequestStreamCommand(mBufferAddress, (u8 *) mBackupPos, writeSize, NULL, NULL, 0,
                                                         CARD_REQUEST_WRITE_BACKUP, 0xa, CARD_STREAM_WRITE);
                 }

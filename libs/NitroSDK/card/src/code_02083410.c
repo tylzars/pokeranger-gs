@@ -1,4 +1,5 @@
 #include "code_02083a80.h"
+#include "code_02083a6c.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02079d64.h"
 #include "card_rom_backup_access.h"
@@ -23,7 +24,7 @@ void CARDi_IdentifyBackupCore(s32 id) {
     variant = (id >> 16) & 0xff;
     commandArg->mTotalSize = size;
     commandArg->mInitialStatus = BACKUP_NO_INITIAL_STATUS;
-    if (type == 1) {
+    if (type == BACKUP_DEVICE_EEPROM) {
         switch (size) {
             case 0x200:
                 commandArg->mPageSize = 0x10;
@@ -58,7 +59,7 @@ void CARDi_IdentifyBackupCore(s32 id) {
                                           CARD_REQUEST_BIT(CARD_REQUEST_VERIFY_BACKUP) |
                                           CARD_REQUEST_BIT(CARD_REQUEST_WRITE_STATUS);
         return;
-    } else if (type == 2) {
+    } else if (type == BACKUP_DEVICE_FLASH) {
         switch (size) {
             case 0x40000:
             case 0x80000:
@@ -126,7 +127,7 @@ void CARDi_IdentifyBackupCore(s32 id) {
             CARD_REQUEST_BIT(CARD_REQUEST_READ_BACKUP) | CARD_REQUEST_BIT(CARD_REQUEST_PROGRAM_BACKUP) |
             CARD_REQUEST_BIT(CARD_REQUEST_VERIFY_BACKUP) | CARD_REQUEST_BIT(CARD_REQUEST_ERASE_SECTOR);
         return;
-    } else if (type == 3) {
+    } else if (type == BACKUP_DEVICE_FRAM) {
         if (size == 0x2000 || size == 0x8000) {
             commandArg->mPageSize = size;
             commandArg->mSectSize = size;

@@ -163,8 +163,8 @@ void CEnvEfParamPrim::Update(u32 elapsed) {
             mStartDelayTimer--;
             if (mStartDelayTimer == 0 && mEffectId == ENV_EFFECT_THUNDER_STRIKE) {
                 gEnvEffectManage.StartEffect(ENV_EFFECT_RUIN_THUNDER_FILTER, -1);
-                gEnvEffectManage.StartEffect(ENV_EFFECT_RUIN_THUNDER_MODEL_MAP_122, -1);
-                gEnvEffectManage.StartEffect(ENV_EFFECT_RUIN_THUNDER_MODEL_MAP_123, -1);
+                gEnvEffectManage.StartEffect(ENV_EFFECT_RUIN_THUNDER_MODEL_MAP_290, -1);
+                gEnvEffectManage.StartEffect(ENV_EFFECT_RUIN_THUNDER_MODEL_MAP_291, -1);
             }
             return;
         }

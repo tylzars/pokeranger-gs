@@ -93,7 +93,7 @@ s32 CBGText::NopTextBox(s32 unused) {
     return 0;
 }
 
-void SetOamAttributes(OamEntry *entry, s32 count, s32 priority, s32 attr0Mode, s32 setBit12, s32 affineBits,
+void SetOamAttributes(OamEntry *entry, s32 count, s32 priority, s32 attr0Mode, s32 setMosaic, s32 affineBits,
                       s32 paletteIndex, s32 matrixIndex) {
     s32 i;
 
@@ -107,7 +107,7 @@ void SetOamAttributes(OamEntry *entry, s32 count, s32 priority, s32 attr0Mode, s
             entry->mAttr01 =
                 (entry->mAttr01 & OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK) | affineBits | (matrixIndex << 0x19);
         }
-        if (setBit12 != 0) {
+        if (setMosaic != 0) {
             entry->mAttr01 |= 0x1000;
         } else {
             entry->mAttr01 &= ~0x1000;

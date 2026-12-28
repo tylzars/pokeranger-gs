@@ -158,18 +158,18 @@ s32 CBackupBase::Close() {
 
 s32 CBackupBase::TryReadByte() {
     s32 result;
-    BOOL isType1;
-    BOOL isType2;
+    BOOL isEeprom;
+    BOOL isFlash;
     u8 byte[4];
 
     result = 0;
     CARD_LockBackup((u16) mLockId);
-    isType1 = (GetCardCommandType() & 0xff) == 1;
-    if (isType1 != FALSE) {
+    isEeprom = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_EEPROM;
+    if (isEeprom != FALSE) {
         result = CARDi_RequestStreamCommand(0, byte, 1, NULL, NULL, 0, CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
     } else {
-        isType2 = (GetCardCommandType() & 0xff) == 2;
-        if (isType2 != FALSE) {
+        isFlash = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_FLASH;
+        if (isFlash != FALSE) {
             result =
                 CARDi_RequestStreamCommand(0, byte, 1, NULL, NULL, 0, CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
         }

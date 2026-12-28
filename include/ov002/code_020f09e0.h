@@ -22,14 +22,14 @@ public:
 
 class CFieldTargetObjectFallRockGround : public CFieldTargetObjectFallRock {
 public:
-    virtual void SetPlacementData(s32 kind, s32 placementValue1, s32 placementValue2, u16 placementValue3,
-                                  u16 placementValue4, u16 placementValue5);
+    virtual void SetPlacementData(s32 kind, s32 startFrame, s32 intervalFrames, u16 dropHeight, u16 fallSpeed,
+                                  u16 placementValue5);
 };
 
 class CFieldTargetObjectFallRockPlayer : public CFieldTargetObjectFallRock {
 public:
-    virtual void SetPlacementData(s32 kind, s32 placementValue1, s32 placementValue2, u16 placementValue3,
-                                  u16 placementValue4, u16 placementValue5);
+    virtual void SetPlacementData(s32 kind, s32 startFrame, s32 intervalFrames, u16 dropHeight, u16 fallSpeed,
+                                  u16 placementValue5);
 };
 
 class CFieldTargetObjectStayRock : public CFieldTargetObject {

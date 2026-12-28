@@ -197,7 +197,7 @@ static inline void SetLow5Bits(u8 *byte, u8 value) {
     *byte |= (u8) (value & 0x1f);
 }
 
-static inline void SetBit5(u8 *byte, u8 value) {
+static inline void SetWaitingSexBit(u8 *byte, u8 value) {
     *byte &= 0xdf;
     *byte |= (u8) ((value != 0 ? 1 : 0) << 5);
 }
@@ -321,7 +321,7 @@ void CCommuWirelessScene::BuildSendPacket() {
                     struct CommuPlayer *player = &gCommuData.mPlayers[aid];
                     packet->mWaiting.mPokemonId = player->mPokemonId;
                     SetLow5Bits(&packet->mWaiting.mQuestAndFlags, gCommuData.mQuestId);
-                    SetBit5(&packet->mWaiting.mQuestAndFlags, player->mPlayerSex);
+                    SetWaitingSexBit(&packet->mWaiting.mQuestAndFlags, player->mPlayerSex);
                     SetByteBit(&packet->mWaiting.mQuestAndFlags, 6, gCommuData.mIsStartRequested & 1);
                     SetByteBit(&packet->mWaiting.mQuestAndFlags, 7, gCommuData.mIsPlayerReady[aid] & 1);
                     packet->mWaiting.mPartnerState = gCommuData.mPlayerPartners[aid].mPartnerState;

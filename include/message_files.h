@@ -61,7 +61,7 @@
 #define MESSAGE_FILE_WIRELESS_CHOICES 0x1000111
 #define MESSAGE_FILE_COMMU_FIELD 0x1000112
 
-// Fonts, by the height of a line, and the palettes for text.
+// Fonts, by the width of a character cell, and the palettes for text.
 #define FONT_FILE_14 0x1000113
 #define FONT_FILE_14_OTHER 0x1000114
 #define FONT_FILE_15 0x1000115

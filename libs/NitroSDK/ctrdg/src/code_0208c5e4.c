@@ -40,7 +40,7 @@ void CTRDGi_InitModuleInfo(void) {
     OSIrqMask savedIrqMask;
     u16 savedIme;
     u32 currentIme;
-    s32 savedBit15;
+    s32 savedMemoryPriority;
     s32 i;
     struct CartridgeHeaderCopy *headerCopy;
     CTRDGModuleInfo *moduleInfo;
@@ -56,12 +56,12 @@ void CTRDGi_InitModuleInfo(void) {
     savedIme = reg_OS_IME;
     reg_OS_IME = 1;
     CTRDGi_LockByProcessor(gCartridgeWork.id, &procLock);
-    savedBit15 = (reg_MI_EXMEMCNT & 0x8000) >> 15;
+    savedMemoryPriority = (reg_MI_EXMEMCNT & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle(&savedAccessCycle);
     reg_MI_EXMEMCNT &= ~0x8000;
     DC_InvalidateRange((u8 *) &gCartridgeHeaderCopy + 0x80, 0x40);
     MI_DmaCopy16(1, (const void *) 0x8000080, (u8 *) &gCartridgeHeaderCopy + 0x80, 0x40);
-    reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~0x8000) | (savedBit15 << 15);
+    reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~0x8000) | (savedMemoryPriority << 15);
     CTRDGi_RestoreAccessCycle(&savedAccessCycle);
     CTRDGi_UnlockByProcessor(gCartridgeWork.id, &procLock);
     if (SYSTEM_WORK_PTR->mCartridgeCheckFlags[1] != 0 || SYSTEM_WORK_PTR->mCartridgeCheckFlags[0] == 0) {

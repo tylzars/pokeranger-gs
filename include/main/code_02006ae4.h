@@ -31,7 +31,7 @@ struct ObjWidthTable {
 extern "C" s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32 originX, s32 originY,
                                    s32 color, s32 charName, s32 vramMode);
 
-void SetOamAttributes(OamEntry *entry, s32 count, s32 priority, s32 attr0Mode, s32 setBit12, s32 affineBits,
+void SetOamAttributes(OamEntry *entry, s32 count, s32 priority, s32 attr0Mode, s32 setMosaic, s32 affineBits,
                       s32 paletteIndex, s32 matrixIndex);
 void InitObjTextBox(COBJText *objText, s32 index, s32 screen, s32 oam, s32 width, s32 height, s32 x, s32 y,
                     s32 charIndex, s32 charSpacing, s32 lineSpacing, s32 paletteIndex, s32 fontId, s32 clearColor,
