@@ -282,7 +282,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             break;
         case GETOFF_STATE_END:
             context->GetPlayer(-1)->mIsRiding = FALSE;
-            context->mNextStateId = 1;
+            context->mNextStateId = FIELD_STATE_NORMAL;
             context->mNextStateArg = 0;
             gSoundManager.ClearRideSeqFlag();
             if (gSoundManager.HasStoredSeq()) {

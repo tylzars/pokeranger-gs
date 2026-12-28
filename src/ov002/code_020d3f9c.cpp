@@ -141,7 +141,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
 
         mPlayerGauge->SetGaugeValue(gaugeValue, FALSE);
     }
-    if (mStateId != 1) {
+    if (mStateId != FIELD_STATE_NORMAL) {
         gauge = mPlayerGauge;
         gauge->HideIfNoValueEffect();
     }
@@ -473,12 +473,12 @@ static inline BOOL IsPlayerJumpingOrKnockedBack(CFieldContext *context) {
 }
 
 void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
-    if (mStateId == 0x16) {
+    if (mStateId == FIELD_STATE_TO_GAME_OVER) {
         frames = 1;
     }
     u32 i;
     BOOL isUpdatingCompanions = FALSE;
-    if (mStateId == 1 && IsPlayerJumpingOrKnockedBack(this)) {
+    if (mStateId == FIELD_STATE_NORMAL && IsPlayerJumpingOrKnockedBack(this)) {
         isUpdatingCompanions = TRUE;
     }
     isUpdatingCompanions = !isUpdatingCompanions;
@@ -488,7 +488,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
     saveData->GetBlock()->mIsFrameFlagUpdated = 0;
     if (mUpdateFlags & FIELD_UPDATE_WORLD) {
         if ((GetActiveFlags() & FIELD_ACTIVE_PLAYER_UPDATE) && mPlayer->mEnabled) {
-            if (mStateId == 1) {
+            if (mStateId == FIELD_STATE_NORMAL) {
                 mPlayer->Update(frames);
             } else {
                 mPlayer->CFieldActor::Update(frames);
@@ -562,7 +562,8 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         gEnvEffectManage.SetEffectPosition(0xe8, &spotPosition, 0);
         gEnvEffectManage.SetEffectScale(0xe8, &spotScale, 0);
     }
-    if ((mUpdateFlags & FIELD_UPDATE_WORLD) && mNextStateId == 0 && mStateId == 1 && GetGauge(-1) && mContactPokemon) {
+    if ((mUpdateFlags & FIELD_UPDATE_WORLD) && mNextStateId == FIELD_STATE_NONE && mStateId == FIELD_STATE_NORMAL &&
+        GetGauge(-1) && mContactPokemon) {
         struct CaptureData *captureData = &gCaptureData;
         CFieldPokemon *contactPokemon;
         s32 behaviorIndex;
@@ -577,18 +578,18 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         gSoundManager.LoadSeqGroup(GRP_FAN_ENCOUNT_01);
         gSoundManager.StartSeq(SEQ_FAN_ENCOUNT_01, 0);
         SetScriptFunction("sToCapture", FALSE, 0);
-        SetNextState(7, 0);
+        SetNextState(FIELD_STATE_AUTHORING_EVENT, 0);
         mEffectManage.mCaptureSceneArg = -1;
         gSaveData.SetSceneArg(0, -1);
         gSaveData.SetSceneArg(1, -1);
         mUpdateFlags &= ~(FIELD_UPDATE_TOUCH | FIELD_UPDATE_WORLD);
         mUpdateFlags &= ~(FIELD_UPDATE_TOUCH | FIELD_UPDATE_WORLD);
     }
-    if (!GetGauge(-1) && mIsGameOver == FALSE && mStateId == 1) {
-        SetNextState(0x16, 0);
+    if (!GetGauge(-1) && mIsGameOver == FALSE && mStateId == FIELD_STATE_NORMAL) {
+        SetNextState(FIELD_STATE_TO_GAME_OVER, 0);
         mIsGameOver = TRUE;
     }
-    if (mStateId == 1) {
+    if (mStateId == FIELD_STATE_NORMAL) {
         gSaveData.GetBlock()->mMapFrames += frames;
         saveData->AdvanceScriptTimer(frames);
     }
@@ -1058,7 +1059,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     gNpcCollisions.mFirst = gTargetBlockCollisions.mFirst = gTargetAreaCollisions.mFirst = NULL;
     mMapKind = params->mMapKind;
     mWeather = params->mWeather;
-    if (params->mPlacementFileNumber != 0xffff) {
+    if (params->mPlacementFileNumber != FIELD_MAP_FILE_NONE) {
         mPlacementData.Load(params->mPlacementFileNumber + (params->mMapLetterIndex == 0 ? 0x1cad : 0x1e1b));
         mPlacementData.CreateLayers();
     } else {
@@ -1118,28 +1119,28 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
         mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0);
     }
     loadManage = gBinaryFileLoadManage;
-    if (params->mMapScriptNumber != 0xffff) {
+    if (params->mMapScriptNumber != FIELD_MAP_FILE_NONE) {
         loadManage->Load(&mMapScript, params->mMapScriptNumber + (params->mMapLetterIndex == 0 ? 8 : 0xee), NULL, 0);
     } else {
         mMapScript.Unload();
     }
-    if (params->mEventRectScriptNumber != 0xffff) {
+    if (params->mEventRectScriptNumber != FIELD_MAP_FILE_NONE) {
         loadManage->Load(&mEventRectScript,
                          params->mEventRectScriptNumber + (params->mMapLetterIndex == 0 ? 0xef : 0x1e5), NULL, 0);
     } else {
         mEventRectScript.Unload();
     }
-    if (params->mUnk_68 != 0xffff) {
+    if (params->mUnk_68 != FIELD_MAP_FILE_NONE) {
         loadManage->Load(&mUnk_1fe8, params->mUnk_68 + 0x4b0, NULL, 0);
     } else {
         mUnk_1fe8.Unload();
     }
-    if (params->mNpcScriptNumber != 0xffff) {
+    if (params->mNpcScriptNumber != FIELD_MAP_FILE_NONE) {
         loadManage->Load(&mNpcScript, params->mNpcScriptNumber + 0x2dc, NULL, 0);
     } else {
         mNpcScript.Unload();
     }
-    if (params->mTargetObjectScriptNumber != 0xffff) {
+    if (params->mTargetObjectScriptNumber != FIELD_MAP_FILE_NONE) {
         loadManage->Load(&mTargetObjectScript, params->mTargetObjectScriptNumber + 0x38b, NULL, 0);
     } else {
         mTargetObjectScript.Unload();
@@ -1147,16 +1148,16 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     if (mMapMessageFileId != 0xffff) {
         gMessageFiles.Unload(mMapMessageFileId);
     }
-    if (params->mMessageFileNumber == 0xffff) {
+    if (params->mMessageFileNumber == FIELD_MAP_FILE_NONE) {
         mMapMessageFileId = 0xffff;
     } else {
         gMessageFiles.FindOrLoad(params->mMessageFileNumber + 0x1000042);
         mMapMessageFileId = params->mMessageFileNumber + 0x1000042;
     }
-    if (params->mEventScriptNumber != 0xffff) {
+    if (params->mEventScriptNumber != FIELD_MAP_FILE_NONE) {
         mMapEventScript.Load(params->mEventScriptNumber + 0x1e6);
     }
-    if (params->mCollisionFileNumber != 0xffff) {
+    if (params->mCollisionFileNumber != FIELD_MAP_FILE_NONE) {
         struct FieldMapCollision *collision;
 
         loadManage->Load(&mCollisionFile,
@@ -1548,7 +1549,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
         }
     }
     behaviorOrHasRects = 0;
-    if (params->mEventRectScriptNumber != 0xffff) {
+    if (params->mEventRectScriptNumber != FIELD_MAP_FILE_NONE) {
         CMapPlacementDataLayerEventRect *rectLayer =
             (CMapPlacementDataLayerEventRect *) mPlacementData.FindLayer(MAP_LAYER_EVENT_RECT);
 
@@ -1756,45 +1757,45 @@ void CFieldContext::JumpToChapterStart(s32 chapter) {
 
 void *CFieldContext::GetState(s32 stateId) {
     switch (stateId) {
-        case 1:
+        case FIELD_STATE_NORMAL:
             return &gFieldNormalState;
-        case 2:
+        case FIELD_STATE_TARGET_CLEAR:
             return &gFieldTargetClearState;
-        case 3:
+        case FIELD_STATE_TO_CAPTURE:
             return &gFieldToCaptureState;
-        case 4:
+        case FIELD_STATE_MAP_JUMP:
             return &gFieldMapJumpState;
-        case 5:
+        case FIELD_STATE_RIDE_POKEMON:
             return &gFieldRidePokemonState;
-        case 6:
+        case FIELD_STATE_GETOFF_POKEMON:
             return &gFieldGetoffPokemonState;
-        case 7:
+        case FIELD_STATE_AUTHORING_EVENT:
             return &gFieldAuthoringEventState;
-        case 8:
+        case FIELD_STATE_TO_SIGN:
             return &gFieldToSignState;
-        case 9:
+        case FIELD_STATE_TO_TITLE:
             return &gFieldToTitleState;
-        case 0xd:
+        case FIELD_STATE_MENU:
             return &gFieldMenuState;
-        case 0xe:
+        case FIELD_STATE_TO_FREE_SKY:
             return &gFieldToFreeSkyState;
-        case 0xf:
+        case FIELD_STATE_TO_EVENT_SKY:
             return &gFieldToEventSkyState;
-        case 0x10:
+        case FIELD_STATE_CHAPTER_JUMP:
             return &gFieldChapterJumpState;
-        case 0x17:
+        case FIELD_STATE_RESTART:
             return &gFieldRestartState;
-        case 0x11:
+        case FIELD_STATE_CHARGE:
             return &gFieldChargeState;
-        case 0x12:
+        case FIELD_STATE_TELEPORT:
             return &gFieldTeleportState;
-        case 0x13:
+        case FIELD_STATE_POKE_PORT:
             return &gFieldPokePortState;
-        case 0x14:
+        case FIELD_STATE_PARTNER_ADD:
             return &gMultiPlayPartnerAddFieldPartyState;
-        case 0x15:
+        case FIELD_STATE_PARTY_ABSORB:
             return &gFieldPartyAbsorbState;
-        case 0x16:
+        case FIELD_STATE_TO_GAME_OVER:
             return &gFieldToGameOverState;
     }
     return NULL;
@@ -2757,7 +2758,7 @@ void CFieldContext::RestoreWildPokemonStates() {
 }
 
 void *CFieldContextP::GetState(s32 stateId) {
-    if (stateId == 3) {
+    if (stateId == FIELD_STATE_TO_CAPTURE) {
         return &gFieldToCaptureStateP;
     }
     return CFieldContext::GetState(stateId);

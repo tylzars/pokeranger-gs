@@ -114,7 +114,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
         case COMMU_TARGET_CLEAR_STATE_END:
             CCommuFieldTargetClearState::Leave(commuContext);
             (commuContext->GetPlayer(-1))->StopMoving();
-            commuContext->mNextStateId = 1;
+            commuContext->mNextStateId = FIELD_STATE_NORMAL;
             commuContext->mNextStateArg = 0;
             break;
     }

@@ -373,7 +373,7 @@ BOOL CFieldTargetObject::IsTouchHit(s32 x, s32 y) {
 }
 
 s32 CFieldTargetObject::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
-    if (context->mStateId == 1 && context->mNextStateId == 0 &&
+    if (context->mStateId == FIELD_STATE_NORMAL && context->mNextStateId == FIELD_STATE_NONE &&
         (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
          context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) &&
         (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE)) {
@@ -420,9 +420,10 @@ s32 CFieldTargetObject::OnTouchHeld(CFieldContext *context, s32 x, s32 y) {
     CFieldPokemon *pokemon;
     struct PokeParam *pokeParam;
 
-    if (context->mStateId == 2 && mEnabled && mState != TARGET_STATE_ON && (param = mParam) != NULL &&
-        (pokemon = gFieldTargetClearState.mSelectedPokemon) != NULL && (pokeParam = pokemon->mPokeParam) != NULL &&
-        pokeParam->mFieldMoveKind == param->mFieldMoveKind && pokeParam->mFieldMoveLevel >= param->mFieldMoveLevel) {
+    if (context->mStateId == FIELD_STATE_TARGET_CLEAR && mEnabled && mState != TARGET_STATE_ON &&
+        (param = mParam) != NULL && (pokemon = gFieldTargetClearState.mSelectedPokemon) != NULL &&
+        (pokeParam = pokemon->mPokeParam) != NULL && pokeParam->mFieldMoveKind == param->mFieldMoveKind &&
+        pokeParam->mFieldMoveLevel >= param->mFieldMoveLevel) {
         return 1;
     }
     return 0;
@@ -474,9 +475,9 @@ BOOL CFieldTargetObject::TryStartTouch(CFieldContext *context) {
     char funcName[32];
 
     stateId = context->mStateId;
-    if (stateId == 1) {
+    if (stateId == FIELD_STATE_NORMAL) {
         nextStateId = context->mNextStateId;
-        if (nextStateId == 0) {
+        if (nextStateId == FIELD_STATE_NONE) {
             if ((context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
                  context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) &&
                 (context->GetPlayer(-1)->mRideKind < 0 ||

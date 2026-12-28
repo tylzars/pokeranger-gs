@@ -240,9 +240,9 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
     }
     fieldContext = context;
     stateId = fieldContext->mStateId;
-    if (stateId == 1) {
+    if (stateId == FIELD_STATE_NORMAL) {
         nextStateId = fieldContext->mNextStateId;
-        if (nextStateId == 0) {
+        if (nextStateId == FIELD_STATE_NONE) {
             mapKind = context->mMapKind;
             switch (mapKind) {
                 case 1:
@@ -304,7 +304,7 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
         }
     }
     targetClearContext = context;
-    if (targetClearContext->mStateId != 2) {
+    if (targetClearContext->mStateId != FIELD_STATE_TARGET_CLEAR) {
         return;
     }
     targetClearContext->mTargetClearPokemon = pokemon;

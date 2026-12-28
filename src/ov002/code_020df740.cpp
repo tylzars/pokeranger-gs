@@ -114,7 +114,7 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
         player->mPartyPokemonIds[j] = partySaveData->GetPartyPokemonId(j, partyIndex);
         objectId = partySaveData->GetPartyObjectId(j, partyIndex);
         isSpecialEntry = FALSE;
-        if (objectId == 0x58010fff) {
+        if (objectId == MULTI_PARTNER_OBJECT_ID) {
             isSpecialEntry = TRUE;
             player->mMultiPartnerIndex = j;
         } else if (((objectId >> 16) & 0xfff) == 0x803) {

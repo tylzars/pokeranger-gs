@@ -138,7 +138,7 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
 }
 
 void CCommuFieldGameOverState::Leave(CFieldContext *context) {
-    context->mJumpMapId = 0xffff;
+    context->mJumpMapId = FIELD_JUMP_MAP_NONE;
     context->mJumpStartPoint = 0;
     context->mJumpX = 0;
     context->mJumpY = 0;

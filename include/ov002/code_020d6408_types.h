@@ -959,6 +959,36 @@ struct RideJumpPoint {
 #define PARTY_LOAD_STATE_NPC 5
 #define PARTY_LOAD_STATE_WAIT_NPC 6
 #define PARTY_LOAD_STATE_FINISH 7
+// CFieldContext.mStateId and mNextStateId: the states GetState returns, NONE when no change is asked
+#define FIELD_STATE_NONE 0
+#define FIELD_STATE_NORMAL 1
+#define FIELD_STATE_TARGET_CLEAR 2
+#define FIELD_STATE_TO_CAPTURE 3
+#define FIELD_STATE_MAP_JUMP 4
+#define FIELD_STATE_RIDE_POKEMON 5
+#define FIELD_STATE_GETOFF_POKEMON 6
+#define FIELD_STATE_AUTHORING_EVENT 7
+#define FIELD_STATE_TO_SIGN 8
+#define FIELD_STATE_TO_TITLE 9
+#define FIELD_STATE_COMMU_CLEAR 0xa
+#define FIELD_STATE_COMMU_GAME_OVER 0xb
+#define FIELD_STATE_COMMU_AREA_CHANGE 0xc
+#define FIELD_STATE_MENU 0xd
+#define FIELD_STATE_TO_FREE_SKY 0xe
+#define FIELD_STATE_TO_EVENT_SKY 0xf
+#define FIELD_STATE_CHAPTER_JUMP 0x10
+#define FIELD_STATE_CHARGE 0x11
+#define FIELD_STATE_TELEPORT 0x12
+#define FIELD_STATE_POKE_PORT 0x13
+#define FIELD_STATE_PARTNER_ADD 0x14
+#define FIELD_STATE_PARTY_ABSORB 0x15
+#define FIELD_STATE_TO_GAME_OVER 0x16
+#define FIELD_STATE_RESTART 0x17
+#define FIELD_STATE_COMMU_TARGET_CLEAR 0x18
+#define FIELD_STATE_COMMU_AUTHORING_EVENT 0x19
+#define FIELD_STATE_COMMU_WAITING_ROOM 0x1a
+// CFieldContext.mJumpMapId: no jump target, set when a state that may jump is left
+#define FIELD_JUMP_MAP_NONE 0xffff
 
 class CFieldContext {
 public:
@@ -1166,11 +1196,12 @@ public:
 };
 
 inline CFieldContext::CFieldContext()
-    : mPlayer(0), mMapCollision(0), mEventListener(0), mStateId(0), mNextStateId(0), mTargetClearPokemon(0),
-      mUpdateFlags(-1), mNextSceneId(-1), mWildPokemonManage(0), mTargetObjectManage(0), mCommuPlayerManage(0),
-      mNpcManage(0), mPlayerGauge(0), mChapterMessageFileId(-1), mFramesPerUpdate(1), mIsRide0JumpPointsClear(FALSE),
-      mIsRide2JumpPointsClear(FALSE), mTouchedChargePokemon(0), mTouchedTeleportPokemon(0), mTouchedRideObjectId(0),
-      mTouchedPokemon(0), mChapterScriptBuffer(0), mChapterMessageBuffer(0) {
+    : mPlayer(0), mMapCollision(0), mEventListener(0), mStateId(FIELD_STATE_NONE), mNextStateId(FIELD_STATE_NONE),
+      mTargetClearPokemon(0), mUpdateFlags(-1), mNextSceneId(-1), mWildPokemonManage(0), mTargetObjectManage(0),
+      mCommuPlayerManage(0), mNpcManage(0), mPlayerGauge(0), mChapterMessageFileId(-1), mFramesPerUpdate(1),
+      mIsRide0JumpPointsClear(FALSE), mIsRide2JumpPointsClear(FALSE), mTouchedChargePokemon(0),
+      mTouchedTeleportPokemon(0), mTouchedRideObjectId(0), mTouchedPokemon(0), mChapterScriptBuffer(0),
+      mChapterMessageBuffer(0) {
     for (s32 i = 0; i < 32; i++) {
         mScriptFunction[i] = 0;
     }

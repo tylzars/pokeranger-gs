@@ -38,7 +38,7 @@ void PartyListBase::Init() {
         mFieldMoveKinds[i] = pokemonRow->mFieldMoveKind;
         mRowAnims[i] = pokemonRow->mFieldMoveLevel;
         mAssistKinds[i] = pokemonRow->mAssistKind;
-        if (gSaveData.GetPartyObjectId(i, -1) == 0x58010fff ||
+        if (gSaveData.GetPartyObjectId(i, -1) == MULTI_PARTNER_OBJECT_ID ||
             ((gSaveData.GetPartyObjectId(i, -1) >> 16) & 0xfff) == 0x801 ||
             ((gSaveData.GetPartyObjectId(i, -1) >> 16) & 0xfff) == 0x803) {
             mHasMarker[i] = TRUE;

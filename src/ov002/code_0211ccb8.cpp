@@ -123,7 +123,7 @@ s32 RunScriptFunctionWithArgSyscall(struct ScriptFunctionSyscallArgs *args) {
     functionName = args->mFunctionName;
     if (context != NULL) {
         context->SetScriptFunction(functionName, TRUE, 0);
-        context->mNextStateId = 7;
+        context->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
         context->mNextStateArg = 0;
         context->mScriptArg = args->mScriptArg;
     }
@@ -138,7 +138,7 @@ s32 RunScriptNoFadeWithArgSyscall(struct ScriptFunctionSyscallArgs *args) {
     functionName = args->mFunctionName;
     if (context != NULL) {
         context->SetScriptFunction(functionName, FALSE, 0);
-        context->mNextStateId = 7;
+        context->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
         context->mNextStateArg = 0;
         context->mScriptArg = args->mScriptArg;
     }
@@ -165,7 +165,7 @@ s32 RequestStartPointJumpSyscall(struct RequestStartPointJumpSyscallArgs *args) 
         context->mJumpStartPoint = startPoint;
         context->mJumpX = 0;
         context->mJumpY = 0;
-        context->mNextStateId = 4;
+        context->mNextStateId = FIELD_STATE_MAP_JUMP;
         context->mNextStateArg = 0;
     }
     return 0;
@@ -189,7 +189,7 @@ s32 RequestMapJumpSameFacingSyscall(struct RequestMapJumpSameFacingSyscallArgs *
         context->mJumpX = x;
         context->mJumpY = y;
         context->mJumpFacingAngle = facingAngle;
-        context->mNextStateId = 4;
+        context->mNextStateId = FIELD_STATE_MAP_JUMP;
         context->mNextStateArg = 0;
     }
     return 0;
@@ -210,7 +210,7 @@ s32 RequestReturnPointJumpSyscall(void) {
         context->mJumpX = returnX;
         context->mJumpY = returnY;
         context->mJumpFacingAngle = facingAngle;
-        context->mNextStateId = 4;
+        context->mNextStateId = FIELD_STATE_MAP_JUMP;
         context->mNextStateArg = 0x28;
     }
     return 0;
@@ -366,7 +366,7 @@ s32 RequestEventSkySyscall(struct RequestEventSkySyscallArgs *args) {
     gSkyStartParams.mRunsStartFunction = 1;
     CFieldContext *ctx = gFieldContext;
     if (ctx) {
-        ctx->mNextStateId = 0xf;
+        ctx->mNextStateId = FIELD_STATE_TO_EVENT_SKY;
         ctx->mNextStateArg = 0;
     }
     return 0;
@@ -572,7 +572,7 @@ s32 RequestBossProduceSyscall(void) {
     CFieldContext *context;
 
     context = gFieldContext;
-    context->mNextStateId = 3;
+    context->mNextStateId = FIELD_STATE_TO_CAPTURE;
     context->mNextStateArg = 0;
     return 0;
 }

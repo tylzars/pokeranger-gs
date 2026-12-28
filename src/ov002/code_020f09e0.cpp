@@ -94,7 +94,7 @@ void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDat
         }
         fieldContext->SetJumpDestination(fieldContext->mMapId, -1, fieldContext->GetReturnPointX(),
                                          fieldContext->GetReturnPointY(), fieldContext->GetPlayer(-1)->mFacingAngle);
-        fieldContext->mNextStateId = 4;
+        fieldContext->mNextStateId = FIELD_STATE_MAP_JUMP;
         fieldContext->mNextStateArg = 30;
     } else if (height < -128) {
         mIsDropped = FALSE;

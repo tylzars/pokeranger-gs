@@ -64,6 +64,8 @@ public:
 #define ACTOR_GROUP_EVENT_ACTOR 4
 #define ACTOR_GROUP_PARTY_POKEMON 5
 #define ACTOR_GROUP_PARTY_NPC 6
+// The object id of the party entry of the multi play partner
+#define MULTI_PARTNER_OBJECT_ID 0x58010fff
 
 class CActor {
 public:

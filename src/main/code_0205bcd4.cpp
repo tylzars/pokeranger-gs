@@ -1031,9 +1031,9 @@ void SaveData::SetMultiPartner(s32 partner) {
     ClearParty(3);
     GetSaveBlock()->mMultiPartnerIndex = partner;
     for (i = 0; i < GetPartyCount(0); i++) {
-        if (GetPartyObjectId(i, 0) == 0x58010fff) {
+        if (GetPartyObjectId(i, 0) == MULTI_PARTNER_OBJECT_ID) {
             if (GetPartyPokemonId(i, 0) != LookupMultiPartnerPokemonId(partner)) {
-                RemovePartyPokemon(0x58010fff);
+                RemovePartyPokemon(MULTI_PARTNER_OBJECT_ID);
             }
             return;
         }

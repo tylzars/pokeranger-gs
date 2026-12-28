@@ -105,7 +105,7 @@ void CFieldNormalStateBase::Proc(CFieldContext *context, s32 frameStep) {
 }
 
 void CFieldNormalStateBase::Leave(CFieldContext *context) {
-    if (context->mNextStateId != 0x11) {
+    if (context->mNextStateId != FIELD_STATE_CHARGE) {
         context->mPlayerGauge->HideIfNoValueEffect();
     }
     context->mCamera.mIsShaking = FALSE;
@@ -133,7 +133,7 @@ void CFieldNormalState::Leave(CFieldContext *context) {
     CFieldPokemon *pokemon;
 
     isBitClear = (context->mUpdateFlags & FIELD_UPDATE_WORLD) ? FALSE : TRUE;
-    if (isBitClear == FALSE && context->mNextStateId != 0x16) {
+    if (isBitClear == FALSE && context->mNextStateId != FIELD_STATE_TO_GAME_OVER) {
         mOwnPlayerControl.ResetMovement();
     }
     CFieldNormalStateBase::Leave(context);
@@ -151,7 +151,7 @@ void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 frameStep) 
     s32 otherStateArg;
     s32 stateArg;
 
-    if (context->mNextStateId == 0) {
+    if (context->mNextStateId == FIELD_STATE_NONE) {
         if (context->GetGauge(-1) != 0) {
             if (context->GetPlayer(-1)->mMoveState != PLAYER_MOVE_STOPPED) {
                 if (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK) {
@@ -160,34 +160,34 @@ void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 frameStep) 
             } else {
             checkMenu:;
                 if (context->mTouchFlags.mStartsMenu) {
-                    context->mNextStateId = 0xd;
+                    context->mNextStateId = FIELD_STATE_MENU;
                     context->mNextStateArg = 0;
                 } else if (context->mTouchFlags.mStartsSign) {
-                    context->mNextStateId = 8;
+                    context->mNextStateId = FIELD_STATE_TO_SIGN;
                     context->mNextStateArg = 0;
                 } else if (context->mTouchFlags.mStartsGetoff) {
-                    context->mNextStateId = 6;
+                    context->mNextStateId = FIELD_STATE_GETOFF_POKEMON;
                     context->mNextStateArg = 0;
                 } else if (context->mTouchFlags.mStartsCharge) {
                     stateArg = context->mTouchedChargePokemon;
-                    context->mNextStateId = 0x11;
+                    context->mNextStateId = FIELD_STATE_CHARGE;
                     context->mNextStateArg = stateArg;
                 } else if (context->mTouchFlags.mStartsTeleport) {
                     otherStateArg = context->mTouchedTeleportPokemon;
-                    context->mNextStateId = 0x12;
+                    context->mNextStateId = FIELD_STATE_TELEPORT;
                     context->mNextStateArg = otherStateArg;
                 } else if (context->mTouchFlags.mStartsRide) {
                     context->SetScriptFunction("sRideMukuhalk", FALSE, 1);
-                    context->mNextStateId = 7;
+                    context->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
                     context->mNextStateArg = 0;
                     context->mEffectManage.mRideObjectId = context->mTouchedRideObjectId;
                 } else if (context->mTouchFlags.mStartsTargetClear) {
                     context->mTargetClearPokemon = context->mTouchedPokemon;
-                    context->mNextStateId = 2;
+                    context->mNextStateId = FIELD_STATE_TARGET_CLEAR;
                     context->mNextStateArg = 0;
                 } else if (context->mTouchFlags.mStartsPartyAbsorb && gSaveData.GetBlock()->mIsPartyHidden == FALSE &&
                            gFieldPartyManage.mActorCount != 0) {
-                    context->mNextStateId = 0x15;
+                    context->mNextStateId = FIELD_STATE_PARTY_ABSORB;
                     context->mNextStateArg = 0;
                 }
             }

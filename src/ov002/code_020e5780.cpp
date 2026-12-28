@@ -524,7 +524,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 gFieldPartyManage.SetAbsorbing(FALSE,
                                                ABSORB_PARTY_POKEMON | ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             }
-            context->mNextStateId = 1;
+            context->mNextStateId = FIELD_STATE_NORMAL;
             context->mNextStateArg = 0;
             return;
     }

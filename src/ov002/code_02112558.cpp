@@ -24,11 +24,11 @@ void CCommuFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CField
     if (player && player->mMoveState == PLAYER_MOVE_KNOCKBACK) {
         return;
     }
-    if (context->mStateId != 1) {
+    if (context->mStateId != FIELD_STATE_NORMAL) {
         return;
     }
     context->mTargetClearPokemon = pokemon;
-    context->mNextStateId = 0x18;
+    context->mNextStateId = FIELD_STATE_COMMU_TARGET_CLEAR;
     context->mNextStateArg = 0;
 }
 

@@ -107,7 +107,7 @@ void CCommuField::LoadResource() {
     mCommuDataManager = gCommuDataManager;
     mContext = gFieldContext;
     mState = &gCommuFieldState;
-    mContext->mStateId = 1;
+    mContext->mStateId = FIELD_STATE_NORMAL;
 
     MapEnterParams initData;
     MIi_CpuClearFast(0, &initData, sizeof(initData));
@@ -121,14 +121,14 @@ void CCommuField::LoadResource() {
     initData.mMapSubNumber = area->mMapSubNumber;
     initData.mCollisionFileNumber = area->mCollisionFileNumber;
     initData.mPlacementFileNumber = area->mPlacementFileNumber;
-    initData.mMapScriptNumber = 0xffff;
-    initData.mEventRectScriptNumber = 0xffff;
-    initData.mUnk_68 = 0xffff;
-    initData.mEventScriptNumber = 0xffff;
+    initData.mMapScriptNumber = FIELD_MAP_FILE_NONE;
+    initData.mEventRectScriptNumber = FIELD_MAP_FILE_NONE;
+    initData.mUnk_68 = FIELD_MAP_FILE_NONE;
+    initData.mEventScriptNumber = FIELD_MAP_FILE_NONE;
     initData.mUpperScreenFileId = area->mScreenFileId;
-    initData.mNpcScriptNumber = 0xffff;
-    initData.mTargetObjectScriptNumber = 0xffff;
-    initData.mMessageFileNumber = 0xffff;
+    initData.mNpcScriptNumber = FIELD_MAP_FILE_NONE;
+    initData.mTargetObjectScriptNumber = FIELD_MAP_FILE_NONE;
+    initData.mMessageFileNumber = FIELD_MAP_FILE_NONE;
     initData.mMapKind = 0;
     initData.mWeather = 0;
     initData.mFirstNpcId = (ACTOR_GROUP_NPC << 28);

@@ -93,14 +93,14 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case COMMU_JUMP_STEP_END:
-            context->mNextStateId = 1;
+            context->mNextStateId = FIELD_STATE_NORMAL;
             context->mNextStateArg = 0;
             break;
     }
 }
 
 void CCommuFieldMapJumpState::Leave(CFieldContext *context) {
-    context->mJumpMapId = 0xffff;
+    context->mJumpMapId = FIELD_JUMP_MAP_NONE;
     context->mJumpStartPoint = 0;
     context->mJumpX = 0;
     context->mJumpY = 0;

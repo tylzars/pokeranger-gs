@@ -63,8 +63,8 @@ void CSkyActorIcon::Reset() {
 void CSkyActorIcon::Show(s32 kind) {
     mKind = kind;
     switch (kind) {
-        case 2:
-        case 3:
+        case ACTOR_ICON_PULSING_PAIR:
+        case ACTOR_ICON_DRIFTING_PAIR:
             for (s32 i = 0; i < 2; i++) {
                 mIcons[i].Enable();
             }
@@ -129,19 +129,19 @@ void CSkyActorIcon::Update(s32 elapsedFrames) {
     }
     shownKind = mKind;
     switch (shownKind) {
-        case 0:
+        case ACTOR_ICON_RISING_SWAY:
             UpdateRisingSway(elapsedFrames);
             break;
-        case 1:
+        case ACTOR_ICON_WIDE_SWAY:
             UpdateWideSway(elapsedFrames);
             break;
-        case 2:
+        case ACTOR_ICON_PULSING_PAIR:
             UpdatePulsingPair(elapsedFrames);
             break;
-        case 3:
+        case ACTOR_ICON_DRIFTING_PAIR:
             UpdateDriftingPair(elapsedFrames);
             break;
-        case 4:
+        case ACTOR_ICON_POP_UP:
             UpdatePopUp(elapsedFrames);
             break;
         case 5:

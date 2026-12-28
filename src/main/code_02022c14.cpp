@@ -3190,7 +3190,7 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
     setup.mAnimRecords[0] = &animRecords[record->mAnimIndex];
     setup.mAnimRecords[1] = &animRecords[record->mFadeOutAnimIndex];
     if (placement->mDrawOrderOffset == 0xff) {
-        setup.mDrawOrder = 0xff;
+        setup.mDrawOrder = ENV_PARTICLE_DRAW_ORDER_BY_Y;
     }
     textureFileId = GetTextureFileId(setup.mParamRecord);
     if (textureFileId != 0) {

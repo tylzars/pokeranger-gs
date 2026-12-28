@@ -1387,22 +1387,22 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                         s32 linkIndices[4];
                         struct MapActorPlacement *current = FindPlacementEntryTwin(pointLayer, pointIndex);
                         s32 linkCount = 0;
-                        if (current->mFirstLinkId != 0xffff) {
+                        if (current->mFirstLinkId != PLACEMENT_LINK_NONE) {
                             linkIndices[linkCount] = current->mFirstLinkId;
                             links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mFirstLinkId);
                             linkCount++;
                         }
-                        if (current->mSecondLinkId != 0xffff) {
+                        if (current->mSecondLinkId != PLACEMENT_LINK_NONE) {
                             linkIndices[linkCount] = current->mSecondLinkId;
                             links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mSecondLinkId);
                             linkCount++;
                         }
-                        if (current->mThirdLinkId != 0xffff) {
+                        if (current->mThirdLinkId != PLACEMENT_LINK_NONE) {
                             linkIndices[linkCount] = current->mThirdLinkId;
                             links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mThirdLinkId);
                             linkCount++;
                         }
-                        if (current->mFourthLinkId != 0xffff) {
+                        if (current->mFourthLinkId != PLACEMENT_LINK_NONE) {
                             linkIndices[linkCount] = current->mFourthLinkId;
                             links[linkCount] = FindPlacementEntryTwin(pointLayer, current->mFourthLinkId);
                             linkCount++;
@@ -1462,22 +1462,22 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     s32 wanderLinks[4];
                     struct MapActorPlacement *wanderEntry = FindPlacementEntryTwin(wanderLayer, wanderIndex);
                     s32 wanderCount = 0;
-                    if (wanderEntry->mFirstLinkId != 0xffff) {
+                    if (wanderEntry->mFirstLinkId != PLACEMENT_LINK_NONE) {
                         wanderLinks[wanderCount] = wanderEntry->mFirstLinkId;
                         FindPlacementEntryTwin(wanderLayer, wanderEntry->mFirstLinkId);
                         wanderCount++;
                     }
-                    if (wanderEntry->mSecondLinkId != 0xffff) {
+                    if (wanderEntry->mSecondLinkId != PLACEMENT_LINK_NONE) {
                         wanderLinks[wanderCount] = wanderEntry->mSecondLinkId;
                         FindPlacementEntryTwin(wanderLayer, wanderEntry->mSecondLinkId);
                         wanderCount++;
                     }
-                    if (wanderEntry->mThirdLinkId != 0xffff) {
+                    if (wanderEntry->mThirdLinkId != PLACEMENT_LINK_NONE) {
                         wanderLinks[wanderCount] = wanderEntry->mThirdLinkId;
                         FindPlacementEntryTwin(wanderLayer, wanderEntry->mThirdLinkId);
                         wanderCount++;
                     }
-                    if (wanderEntry->mFourthLinkId != 0xffff) {
+                    if (wanderEntry->mFourthLinkId != PLACEMENT_LINK_NONE) {
                         wanderLinks[wanderCount] = wanderEntry->mFourthLinkId;
                         FindPlacementEntryTwin(wanderLayer, wanderEntry->mFourthLinkId);
                         wanderCount++;

@@ -129,7 +129,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
             CCommuDataManager *manager = gCommuDataManager;
             s32 aid = manager->GetAid();
             ClearPlayerInEvent(aid);
-            if (commuContext->mNextStateId != 0) {
+            if (commuContext->mNextStateId != FIELD_STATE_NONE) {
                 return;
             }
             if (gCommuData.mQuestState != COMMU_QUEST_STATE_CLEARED) {
@@ -144,7 +144,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
                         return;
                     }
                 }
-                commuContext->mNextStateId = 1;
+                commuContext->mNextStateId = FIELD_STATE_NORMAL;
                 commuContext->mNextStateArg = 0;
             } else {
                 s32 pokemonCount = gCommuData.mOwnPokemonCount;
@@ -153,7 +153,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
                     gCommuData.mPlayerPokemon[aid].mOwners[i] = aid;
                 }
                 gCommuData.mPlayerPokemon[aid].mCount = pokemonCount;
-                commuContext->mNextStateId = 10;
+                commuContext->mNextStateId = FIELD_STATE_COMMU_CLEAR;
                 commuContext->mNextStateArg = 0;
             }
             return;

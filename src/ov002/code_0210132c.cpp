@@ -144,7 +144,7 @@ u16 CFieldPlayerControl::OnKeyHeld(CFieldContext *context, u16 heldKeys) {
     BOOL hasDirection;
     s32 moveY;
 
-    if ((u32) context->mNextStateId <= 1) {
+    if ((u32) context->mNextStateId <= FIELD_STATE_NORMAL) {
         moveX = 0;
         hasDirection = FALSE;
         moveY = 0;
@@ -173,7 +173,7 @@ u16 CFieldPlayerControl::OnKeyHeld(CFieldContext *context, u16 heldKeys) {
 }
 
 u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
-    if (context->mStateId == 1 && context->mNextStateId == 0) {
+    if (context->mStateId == FIELD_STATE_NORMAL && context->mNextStateId == FIELD_STATE_NONE) {
         if ((pressedKeys & PAD_KEY_A) &&
             (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
              context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) &&

@@ -155,7 +155,7 @@ void CFieldScene::LoadResource() {
     BOOL isRideAfterSign = FALSE;
     if (scriptName[0] != 0) {
         mContext->SetScriptFunction(scriptName, isScriptArg, 0);
-        ChangeState(7);
+        ChangeState(FIELD_STATE_AUTHORING_EVENT);
         saveData->ClearNextScriptFunction();
     } else if (mPrevSceneId == SCENE_ID_SIGN) {
         s32 signValue;
@@ -163,17 +163,17 @@ void CFieldScene::LoadResource() {
             case 0:
             case 1:
             case 2:
-                ChangeState(5);
+                ChangeState(FIELD_STATE_RIDE_POKEMON);
                 isRideAfterSign = TRUE;
                 break;
             case 3:
                 signValue = gSignSceneData.GetSignScore();
                 gSaveData.GetBlock()->mRideScore = signValue;
                 mContext->SetScriptFunction("sRideRatys", FALSE, 0);
-                ChangeState(7);
+                ChangeState(FIELD_STATE_AUTHORING_EVENT);
                 break;
             case 24:
-                ChangeState(20);
+                ChangeState(FIELD_STATE_PARTNER_ADD);
                 break;
             default:
                 if (gSignSceneData.GetSignIndex() >= 10) {
@@ -181,21 +181,21 @@ void CFieldScene::LoadResource() {
                     signValue = gSignSceneData.GetSignIndex() - 10;
                     OS_SPrintf(functionName, "sSecSign%02d", signValue);
                     mContext->SetScriptFunction(functionName, FALSE, 0);
-                    ChangeState(7);
+                    ChangeState(FIELD_STATE_AUTHORING_EVENT);
                 } else if (gSignSceneData.GetSignIndex() >= 5) {
                     char functionName[32];
                     signValue = gSignSceneData.GetSignIndex() - 5;
                     OS_SPrintf(functionName, "sLegSign%02d", signValue);
                     mContext->SetScriptFunction(functionName, FALSE, 0);
-                    ChangeState(7);
+                    ChangeState(FIELD_STATE_AUTHORING_EVENT);
                 } else {
                     mContext->SetScriptFunction("sRetNoSign", FALSE, 0);
-                    ChangeState(7);
+                    ChangeState(FIELD_STATE_AUTHORING_EVENT);
                 }
                 break;
         }
     } else {
-        ChangeState(1);
+        ChangeState(FIELD_STATE_NORMAL);
     }
 
     if (!isGameOver) {
@@ -321,7 +321,7 @@ void CFieldScene::LoadResource() {
     }
 
     ScreenFaders *faders = &gScreenFaders;
-    if (mContext->mStateId != 7 && mContext->mStateId != 20) {
+    if (mContext->mStateId != FIELD_STATE_AUTHORING_EVENT && mContext->mStateId != FIELD_STATE_PARTNER_ADD) {
         faders->StartFadeIn(0, 30, 0);
         faders->StartFadeIn(1, 30, 0);
     } else {
@@ -360,7 +360,7 @@ void CFieldScene::InitData(MapEnterParams *mapParams, s32 initsMessage) {
     mContext->InitField(params);
     mState->Enter(mContext);
     context = mContext;
-    context->mNextStateId = 0;
+    context->mNextStateId = FIELD_STATE_NONE;
     context->mNextStateArg = 0;
     params->mStartPointNumber = -1;
     params->mStartX = mContext->GetPlayer(-1)->GetPosition()->mX >> 0xc;
@@ -482,7 +482,7 @@ s32 CFieldScene::UpdateContext(CFieldContext *context, CCommuDataManager *commuD
         afterState->UpdateAfterField(context, frames);
     }
     stateId = context->mNextStateId;
-    if (stateId != 0) {
+    if (stateId != FIELD_STATE_NONE) {
         gGameSystem.mFlags.mUpdatesInput = 1;
         context->mFramesPerUpdate = 1;
         context->mUpdateCount = 0;
@@ -502,7 +502,7 @@ s32 CFieldScene::UpdateContext(CFieldContext *context, CCommuDataManager *commuD
                 }
             }
         }
-        context->mNextStateId = 0;
+        context->mNextStateId = FIELD_STATE_NONE;
         context->mNextStateArg = 0;
         gFieldTouchManage.Reset();
         gFieldButtonManage.Reset();

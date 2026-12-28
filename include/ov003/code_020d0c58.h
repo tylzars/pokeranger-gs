@@ -95,6 +95,8 @@ public:
 #define CAPTURE_PLAYER_COMMAND_PICHU_SUPPORT_HIT 0x8e
 // CaptureCommand.mCommand: a command below this and not for a pokemon goes to a player
 #define CAPTURE_CONTEXT_COMMAND_FIRST 0xc0
+// CaptureCommand.mArgs.mBytes[0] of CAPTURE_PLAYER_COMMAND_POKE_ASSIST: past the assist count, it ends the assist
+#define CAPTURE_POKE_ASSIST_INDEX_END 0xff
 
 struct CaptureCommand {
     /* 0 */ u8 mTarget;

@@ -153,7 +153,7 @@ void CFieldTargetObjectPokeSwitch::ShowLinkedPokemon() {
         return;
     }
     for (s32 i = 0; i < 5; i++) {
-        if ((&mPlacementValue1)[i] != 0xffff) {
+        if ((&mPlacementValue1)[i] != PLACEMENT_LINK_NONE) {
             CFieldWildPokemon *pokemon = wildManage->GetActor((&mPlacementValue1)[i]);
             if (!IsBitInMaskSigned(gCommuData.mSharedMasks.mCaughtBits, pokemon->mObjectId) &&
                 !IsBitInMaskSigned(gCommuData.mSharedMasks.mShownBits, pokemon->mObjectId)) {

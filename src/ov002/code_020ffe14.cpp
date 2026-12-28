@@ -71,7 +71,7 @@ void CFieldPlayer::Update(s32 frames) {
             mIdleFrames = 0;
         }
     }
-    if (gFieldContext->mStateId == 1) {
+    if (gFieldContext->mStateId == FIELD_STATE_NORMAL) {
         gFieldTouchManage.Add(&mTouchable, TRUE);
     }
     if (mRideActionTimer > 0) {
@@ -286,7 +286,7 @@ BOOL CFieldPlayer::IsTouchHit(s32 touchX, s32 touchY) {
 }
 
 s32 CFieldPlayer::OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY) {
-    if (context->mStateId == 1 && context->mNextStateId == 0) {
+    if (context->mStateId == FIELD_STATE_NORMAL && context->mNextStateId == FIELD_STATE_NONE) {
         if (mRideKind < 0) {
             if (!gSaveData.GetBlock()->mIsPartyHidden && context->mMapKind != 6 && context->mMapKind != 5 &&
                 context->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {

@@ -265,7 +265,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             break;
         case RIDE_POKEMON_STATE_END:
             context->GetPlayer(-1)->mIsRiding = TRUE;
-            context->mNextStateId = 1;
+            context->mNextStateId = FIELD_STATE_NORMAL;
             context->mNextStateArg = 0;
             pokemonFileId = mPokemonFileId;
             switch (pokemonFileId) {

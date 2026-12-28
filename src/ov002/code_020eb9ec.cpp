@@ -64,7 +64,7 @@ void CFieldPartyNpc::Update(s32 frames) {
             StartMoveBySpeed(leaderPosition, 0x3000);
         }
     } else {
-        if (context && context->mStateId != 7) {
+        if (context && context->mStateId != FIELD_STATE_AUTHORING_EVENT) {
             if (mFollowTrail.mLeader == NULL) {
                 gFieldPartyNpcManage.SetFollowTargets(this);
             }
@@ -115,7 +115,7 @@ void CFieldPartyNpc::Update(s32 frames) {
         SetAnim(1, 0);
     }
     CFieldActor::Update(frames);
-    if (gFieldContext->mStateId != 1) {
+    if (gFieldContext->mStateId != FIELD_STATE_NORMAL) {
         return;
     }
     gFieldTouchManage.Add(&mTouchable, TRUE);
@@ -138,12 +138,12 @@ s32 CFieldPartyNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     if (mIsAbsorbing == TRUE) {
         return 1;
     }
-    if (context->mStateId == 1 && context->mNextStateId == 0) {
+    if (context->mStateId == FIELD_STATE_NORMAL && context->mNextStateId == FIELD_STATE_NONE) {
         if (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
             context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) {
             if (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE) {
                 context->SetScriptFunction(mTouchFunction, FALSE, 0);
-                context->mNextStateId = 7;
+                context->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
                 context->mNextStateArg = 0;
             }
         }

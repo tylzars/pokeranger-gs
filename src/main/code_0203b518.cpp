@@ -116,7 +116,7 @@ void CEnvEffectEmitPrim::Setup(void *data) {
     BuildQuad(&mQuad, 0);
     mAnimRecord->InitScaleAnim(&mScaleAnim);
     mParamRecord->InitFade(&mFade, TRUE);
-    if ((u16) setup->mDrawOrder == 0xff) {
+    if ((u16) setup->mDrawOrder == ENV_PARTICLE_DRAW_ORDER_BY_Y) {
         mSortsByY = TRUE;
     }
     if (mParamRecord->mRollPerFrame != 0) {

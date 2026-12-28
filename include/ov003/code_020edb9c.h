@@ -14,6 +14,8 @@ struct PokeParam;
 struct ScriptBlock;
 
 class IDrawableListener;
+// CaptureChangeAnim.mPokemonId of the entry that ends gCaptureChangeAnims
+#define CAPTURE_CHANGE_ANIM_END 0xffff
 
 struct CaptureChangeAnim {
     /* 00 */ u16 mPokemonId;

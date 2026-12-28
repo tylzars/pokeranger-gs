@@ -51,7 +51,7 @@ void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
     i = 0;
     if (saveData->GetPartyCount(isInParty) > 0) {
         do {
-            if (saveData->GetPartyObjectId(i, 0) == 0x58010fff) {
+            if (saveData->GetPartyObjectId(i, 0) == MULTI_PARTNER_OBJECT_ID) {
                 isInParty = TRUE;
                 break;
             }
@@ -107,7 +107,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (mActorDataLoader.StartLoad(&context->mPartyDataManage, partnerParam->mActorNumber + 0x6b7, 3, 12,
                                            context->GetPartyActorBuffer(mPartySlot), context->GetPartyActorBufferSize(),
                                            0, 0, 0, 0)) {
-                gSaveData.AddPartyPokemon(mPartnerPokemonId, 0x58010fff, -1);
+                gSaveData.AddPartyPokemon(mPartnerPokemonId, MULTI_PARTNER_OBJECT_ID, -1);
                 BOOL hasFullScore = gSignSceneData.GetSignScore() == 1000;
                 gSaveData.GetBlock()->mHasFullSignScore = hasFullScore;
             }
@@ -121,7 +121,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             CFieldPokemon *partner = gFieldPartyManage.AddActor(context->GetPartyPokemon(mPartySlot), FALSE);
             partner->ResetPokemonFields();
             partner->mIsPartyMember = TRUE;
-            partner->mObjectId = 0x58010fff;
+            partner->mObjectId = MULTI_PARTNER_OBJECT_ID;
             partner->mPokeParam = partnerParam;
             partner->mPokemonId = mPartnerPokemonId;
             partner->SetData(partnerData, context->GetPartyVramBlock(mPartySlot));
@@ -562,7 +562,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mState = PARTNER_ADD_STATE_END;
             return;
         case PARTNER_ADD_STATE_END:
-            context->mNextStateId = 1;
+            context->mNextStateId = FIELD_STATE_NORMAL;
             context->mNextStateArg = 0;
             if (gSaveData.GetBlock()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);

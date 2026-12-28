@@ -78,6 +78,8 @@ struct ArcMotion {
     /* 24 */ s32 mEndX;
     /* 28 */ s32 mEndY;
 };
+// CaptureSkillSlot.mSkillId of a cleared slot
+#define CAPTURE_SKILL_ID_NONE 0xffff
 
 struct CaptureSkillSlot {
     /* 0 */ u16 mSkillId;

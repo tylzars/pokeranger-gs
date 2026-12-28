@@ -2,7 +2,7 @@
 
 #include "main/code_02010000.h"
 
-// CActorIcon.mKind: the pictures, then the first kind of each of the three looks of a number
+// CActorIcon.mKind and CSkyActorIcon.mKind: the pictures, then the first kind of each of the three looks of a number
 #define ACTOR_ICON_RISING_SWAY 0
 #define ACTOR_ICON_WIDE_SWAY 1
 #define ACTOR_ICON_PULSING_PAIR 2

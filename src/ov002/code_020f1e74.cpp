@@ -21,7 +21,7 @@ void CFieldTargetObjectRaikouJump::Draw() {
     CFieldContext *context;
 
     context = gFieldContext;
-    if (context->GetPlayer(-1)->mRideKind == PLAYER_RIDE_RAIKOU && context->mStateId == 1) {
+    if (context->GetPlayer(-1)->mRideKind == PLAYER_RIDE_RAIKOU && context->mStateId == FIELD_STATE_NORMAL) {
         CFieldTargetObject::Draw();
     }
 }
@@ -37,7 +37,7 @@ void CFieldTargetObjectSuikunJump::Draw() {
     CFieldContext *context;
 
     context = gFieldContext;
-    if (context->GetPlayer(-1)->mRideKind == PLAYER_RIDE_SUIKUN && context->mStateId == 1) {
+    if (context->GetPlayer(-1)->mRideKind == PLAYER_RIDE_SUIKUN && context->mStateId == FIELD_STATE_NORMAL) {
         CFieldTargetObject::Draw();
     }
 }

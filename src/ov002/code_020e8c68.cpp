@@ -82,7 +82,7 @@ void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {
         context->GetPlayer(-1)->ApplyPlayerData();
         context->SetScriptFunction("sGameOver", TRUE, 1);
     }
-    context->mNextStateId = 7;
+    context->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
     context->mNextStateArg = 0;
 }
 

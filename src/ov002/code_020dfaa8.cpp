@@ -99,14 +99,14 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             gSaveData.GetNextScriptFunction(scriptName);
             if (scriptName[0] != 0) {
                 context->SetScriptFunction(scriptName, gSaveData.GetBlock()->mNextScriptUsesFade, 0);
-                context->SetNextState(7, 0);
+                context->SetNextState(FIELD_STATE_AUTHORING_EVENT, 0);
                 mState = MAP_JUMP_STATE_SCRIPT;
                 gSaveData.ClearNextScriptFunction();
             } else {
                 context->mUpper->mUsesFade = TRUE;
                 screenFaders->StartFadeIn(0, 16, 1);
                 screenFaders->StartFadeIn(1, 16, 1);
-                context->SetNextState(1, 0);
+                context->SetNextState(FIELD_STATE_NORMAL, 0);
             }
             break;
         }
@@ -116,7 +116,7 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case MAP_JUMP_STATE_END:
-            context->SetNextState(1, 0);
+            context->SetNextState(FIELD_STATE_NORMAL, 0);
             break;
         case MAP_JUMP_STATE_SCRIPT:
             break;
@@ -124,7 +124,7 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
 }
 
 void CFieldMapJumpState::Leave(CFieldContext *context) {
-    context->mJumpMapId = 0xffff;
+    context->mJumpMapId = FIELD_JUMP_MAP_NONE;
     context->mJumpStartPoint = 0;
     context->mJumpX = 0;
     context->mJumpY = 0;

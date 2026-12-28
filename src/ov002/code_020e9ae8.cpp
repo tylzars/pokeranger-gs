@@ -33,7 +33,7 @@
 #include "code_02074a94.h"
 
 void CFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon *pokemon) {
-    if (context->mStateId != 1) {
+    if (context->mStateId != FIELD_STATE_NORMAL) {
         return;
     }
     if ((mFollowFlags & COMPANION_FLAG_FOLLOWING) == 0) {
@@ -74,7 +74,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
     }
     if (mFollowFlags & COMPANION_FLAG_FOLLOWING) {
         if (pokemon->mPokemonId == 107) {
-            if (gFieldContext->mStateId == 1) {
+            if (gFieldContext->mStateId == FIELD_STATE_NORMAL) {
                 if (mAnimFrames < 0x1fa) {
                     mAnimFrames += frameStep;
                 } else if (pokemon->mAnimId != 0x80000) {

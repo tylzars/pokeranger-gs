@@ -77,7 +77,7 @@ void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CComm
             if (standFrames > collapseFrames) {
                 TurnOff(-1);
                 fieldContext->SetScriptFunction("sFallCrumbledFloor", FALSE, 0);
-                fieldContext->mNextStateId = 7;
+                fieldContext->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
                 fieldContext->mNextStateArg = 0;
                 mAnimSpeed = 0x1000;
                 return;

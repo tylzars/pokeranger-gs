@@ -45,7 +45,7 @@ void CFieldChapterJumpState::Proc(CFieldContext *context, s32 frameStep) {
     gBinaryFileLoadManage->SetAsync(TRUE, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
     OS_SPrintf(scriptName, "c%03d_start", chapterStart->mStartNo);
     context->SetScriptFunction(scriptName, TRUE, 0);
-    context->mNextStateId = 7;
+    context->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
     context->mNextStateArg = 0;
 }
 

@@ -467,7 +467,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mState = TELEPORT_STATE_END;
             break;
         case TELEPORT_STATE_END:
-            context->mNextStateId = 1;
+            context->mNextStateId = FIELD_STATE_NORMAL;
             context->mNextStateArg = 0;
             break;
     }

@@ -475,7 +475,7 @@ BOOL CFieldPartyManage::IsAbsorbChangePending() {
                 } while (hasNextReleaseMember != FALSE);
             }
         }
-        if ((mAbsorbMask & ABSORB_PARTY_NPCS) != 0 && gFieldContext->mStateId != 7 &&
+        if ((mAbsorbMask & ABSORB_PARTY_NPCS) != 0 && gFieldContext->mStateId != FIELD_STATE_AUTHORING_EVENT &&
             gFieldPartyNpcManage.IsReleasePending() == TRUE) {
             return TRUE;
         }

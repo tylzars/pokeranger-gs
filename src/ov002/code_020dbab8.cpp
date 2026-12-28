@@ -199,7 +199,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
                     fieldUpper->mReturnFrames = 0;
                     break;
             }
-            context->mNextStateId = 1;
+            context->mNextStateId = FIELD_STATE_NORMAL;
             context->mNextStateArg = 0;
             break;
         }

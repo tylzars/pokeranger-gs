@@ -335,7 +335,7 @@ BOOL CFieldUpperNormal::TryFinishIconLoads() {
             mMenuManager.SetExtObjAnimation(1, gPartyIconIds[i], mPartyIconFiles[i], 0);
             mMenuManager.SetExtObjAnimation(1, gFieldMoveIconIds[i], mFieldMoveIconFiles[i], 0);
             moveLevel = pokemonRow->mFieldMoveLevel;
-            hasMarker = saveData->GetPartyObjectId(i, -1) == 0x58010fff ||
+            hasMarker = saveData->GetPartyObjectId(i, -1) == MULTI_PARTNER_OBJECT_ID ||
                         (0xfff & (saveData->GetPartyObjectId(i, -1) >> 0x10)) == 0x801 ||
                         (0xfff & (saveData->GetPartyObjectId(i, -1) >> 0x10)) == 0x803;
             SetupPartyRow(i, moveLevel, hasMarker);

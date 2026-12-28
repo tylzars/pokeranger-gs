@@ -270,7 +270,8 @@ void CFieldActor::Update(s32 frames) {
             mFieldFlags |= FIELD_ACTOR_BLOCKED;
         }
     }
-    if (HasFieldFlag(FIELD_ACTOR_AUTO_WALK_ANIM) && context->mStateId == 7 && !HasFieldFlag(FIELD_ACTOR_ANIM_LOCKED)) {
+    if (HasFieldFlag(FIELD_ACTOR_AUTO_WALK_ANIM) && context->mStateId == FIELD_STATE_AUTHORING_EVENT &&
+        !HasFieldFlag(FIELD_ACTOR_ANIM_LOCKED)) {
         if (IsMoving()) {
             SetAnim(2, 0);
         } else {

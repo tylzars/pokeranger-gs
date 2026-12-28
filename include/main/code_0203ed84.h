@@ -32,6 +32,8 @@ struct PlacementColumn {
     /* 0 */ u8 mField;
     /* 1 */ u8 mSize;
 };
+// Placement link ids and the placement values used as links: no link
+#define PLACEMENT_LINK_NONE 0xffff
 
 struct MapActorPlacement {
     /* 00 */ s16 mX;
@@ -103,6 +105,8 @@ struct MapEnterPlayer {
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ struct Vec2 mPosition;
 };
+// The file numbers of MapEnterParams: no such file for the map
+#define FIELD_MAP_FILE_NONE 0xffff
 
 // Which map to enter and how.
 struct MapEnterParams {

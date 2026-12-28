@@ -81,7 +81,7 @@ void CFieldEnemyPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon
     s32 nextStateId;
 
     stateId = context->mStateId;
-    if (stateId != 1 || (nextStateId = context->mNextStateId) != 0) {
+    if (stateId != FIELD_STATE_NORMAL || (nextStateId = context->mNextStateId) != FIELD_STATE_NONE) {
         return;
     }
     if (!pokemon->mEnabled) {

@@ -1692,7 +1692,7 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
         if (pokemonManage->HasPokemonLeft() == FALSE) {
             playerIndex = mPlayerIndex;
             command.mCommand = CAPTURE_PLAYER_COMMAND_POKE_ASSIST;
-            command.mArgs.mBytes[0] = 0xff;
+            command.mArgs.mBytes[0] = CAPTURE_POKE_ASSIST_INDEX_END;
             command.mArgs.mBytes[2] = 0;
             command.mTarget = playerIndex;
             commandManage->StoreCommand(&command, 1);
@@ -1701,7 +1701,7 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
         if (mPokeAssist.Update(frames) == 0) {
             endedAssistPlayerIndex = mPlayerIndex;
             command.mCommand = CAPTURE_PLAYER_COMMAND_POKE_ASSIST;
-            command.mArgs.mBytes[0] = 0xff;
+            command.mArgs.mBytes[0] = CAPTURE_POKE_ASSIST_INDEX_END;
             command.mArgs.mBytes[2] = 0;
             command.mTarget = endedAssistPlayerIndex;
             commandManage->StoreCommand(&command, 1);

@@ -1462,7 +1462,7 @@ s32 RequestMapJumpSyscall(struct RequestMapJumpSyscallArgs *args) {
         context->mJumpX = jumpX;
         context->mJumpY = jumpY;
         context->mJumpFacingAngle = angle;
-        context->mNextStateId = 4;
+        context->mNextStateId = FIELD_STATE_MAP_JUMP;
         context->mNextStateArg = 0;
     }
     return 0;
@@ -1712,7 +1712,7 @@ s32 RequestChapterJumpSyscall(s32 *args) {
     context = gFieldContext;
     if (context != NULL) {
         gSaveData.GetBlock()->mChapter = chapter;
-        context->mNextStateId = 0x10;
+        context->mNextStateId = FIELD_STATE_CHAPTER_JUMP;
         context->mNextStateArg = 0;
     }
     return 0;
@@ -1967,7 +1967,7 @@ s32 RequestTitleSyscall(void) {
 
     context = gFieldContext;
     if (context != NULL) {
-        context->mNextStateId = 9;
+        context->mNextStateId = FIELD_STATE_TO_TITLE;
         context->mNextStateArg = 0;
         context->mUpdateFlags &= ~(FIELD_UPDATE_TOUCH | FIELD_UPDATE_WORLD);
     }
@@ -3012,7 +3012,7 @@ s32 RunScriptFunctionSyscall(char **args) {
     context = gFieldContext;
     if (context != NULL) {
         context->SetScriptFunction(name, TRUE, 0);
-        context->mNextStateId = 7;
+        context->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
         context->mNextStateArg = 0;
     }
     return 0;
@@ -3026,7 +3026,7 @@ s32 RunScriptFunctionNoFadeSyscall(char **args) {
     context = gFieldContext;
     if (context != NULL) {
         context->SetScriptFunction(name, FALSE, 0);
-        context->mNextStateId = 7;
+        context->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
         context->mNextStateArg = 0;
     }
     return 0;

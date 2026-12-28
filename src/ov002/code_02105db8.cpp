@@ -73,7 +73,7 @@ void CFieldNpc::Update(s32 elapsedFrames) {
     mCollisionShape.mRect.mHeight = 0x10000;
     mCollisionShape.mIsCapsule = TRUE;
     context = gFieldContext;
-    if (context->mStateId != 1) {
+    if (context->mStateId != FIELD_STATE_NORMAL) {
         return;
     }
     Vec2 center = context->mCamera.mCenter;
@@ -123,7 +123,7 @@ BOOL CFieldNpc::IsTouchHit(s32 x, s32 y) {
 }
 
 s32 CFieldNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
-    if (context->mStateId == 1 && context->mNextStateId == 0) {
+    if (context->mStateId == FIELD_STATE_NORMAL && context->mNextStateId == FIELD_STATE_NONE) {
         if ((context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
              context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) &&
             (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE)) {
@@ -158,7 +158,7 @@ s32 CFieldNpc::RunTouchScript(CFieldContext *context) {
     struct ScriptBlock *block;
     char functionName[0x20];
 
-    if (context->mStateId == 1) {
+    if (context->mStateId == FIELD_STATE_NORMAL) {
         if ((context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
              context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) &&
             (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE)) {

@@ -54,7 +54,7 @@ void CFieldPartyAbsorbState::Proc(CFieldContext *context, s32 frameStep) {
     if (gFieldPartyManage.IsAbsorbChangePending() != FALSE) {
         return;
     }
-    context->mNextStateId = 1;
+    context->mNextStateId = FIELD_STATE_NORMAL;
     context->mNextStateArg = 0;
     if (mIsReleasing != FALSE) {
         return;

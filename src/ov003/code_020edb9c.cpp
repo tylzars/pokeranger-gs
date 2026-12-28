@@ -88,7 +88,7 @@ void CCapturePokemon::InitPokemon() {
     i = 0;
     do {
         i++;
-        slot->mSkillId = 0xffff;
+        slot->mSkillId = CAPTURE_SKILL_ID_NONE;
         slot++;
     } while (i < 6);
     mScriptBlock = NULL;
@@ -789,10 +789,10 @@ BOOL CCapturePokemon::UpdateSetup() {
                     case CAPTURE_GUARD_STATE_NONE:
                         break;
                     case CAPTURE_GUARD_STATE_GUARD:
-                        pokemon->mGuardIcon.Show(2);
+                        pokemon->mGuardIcon.Show(ACTOR_ICON_PULSING_PAIR);
                         break;
                     case CAPTURE_GUARD_STATE_ALT_BEHAVIOR:
-                        pokemon->mGuardIcon.Show(3);
+                        pokemon->mGuardIcon.Show(ACTOR_ICON_DRIFTING_PAIR);
                         break;
                 }
                 status = pokemon->mStatus;
@@ -1066,7 +1066,7 @@ void CCapturePokemon::SetGuardState(s32 guardState, BOOL skipsOnEffect) {
             mGuardEffectTimer = 0x3c;
         }
         if (mSetupStep != 0) {
-            mGuardIcon.Show(2);
+            mGuardIcon.Show(ACTOR_ICON_PULSING_PAIR);
         }
         context = gCurrentCaptureContext;
         if (context->IsSkyCapture() == 0) {

@@ -36,7 +36,7 @@ void CFieldPlayerGauge::UpdateGauge(s32 frames) {
 
 static inline BOOL CanUsePlayerGauge(CFieldContext *context) {
     BOOL canUse = TRUE;
-    if (context->mStateId != 1 || context->mNextStateId != 0) {
+    if (context->mStateId != FIELD_STATE_NORMAL || context->mNextStateId != FIELD_STATE_NONE) {
         canUse = FALSE;
     } else if (context->GetPlayer(-1)->mRideKind < 0) {
         if (context->GetPlayer(-1)->mMoveState != PLAYER_MOVE_STOPPED &&

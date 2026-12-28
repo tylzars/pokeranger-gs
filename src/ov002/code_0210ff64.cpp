@@ -44,7 +44,7 @@ s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL is
     mCapturePokemonId = pokemonId;
     mCaptureTarget = captureTarget;
     mIsFinalCapture = isFinal;
-    mNextStateId = 3;
+    mNextStateId = FIELD_STATE_TO_CAPTURE;
     mNextStateArg = 0;
     bgIndex = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mCaptureBgIndex;
     seqKind = CAPTURE_SEQ_KIND_NORMAL;

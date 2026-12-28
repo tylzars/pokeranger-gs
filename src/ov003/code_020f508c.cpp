@@ -1187,8 +1187,10 @@ BOOL CCapturePokemon::IsLeavingScreen() {
 }
 
 struct CaptureChangeAnim gCaptureChangeAnims[8] = {
-    {0x40, 88, 120, 0x8, 0},   {0x41, 20, 120, 0x8, 0x10}, {0x42, 20, 120, 0x8, 0x10},  {0x43, 20, 120, 0x8, 0x10},
-    {0x149, 20, 40, 0x200, 0}, {0x14a, 20, 40, 0x40, 0},   {0x168, 20, 40, 0x40, 0x80}, {0xffff, 20, 40, 0x40, 0x80},
+    {0x40, 88, 120, 0x8, 0},     {0x41, 20, 120, 0x8, 0x10},
+    {0x42, 20, 120, 0x8, 0x10},  {0x43, 20, 120, 0x8, 0x10},
+    {0x149, 20, 40, 0x200, 0},   {0x14a, 20, 40, 0x40, 0},
+    {0x168, 20, 40, 0x40, 0x80}, {CAPTURE_CHANGE_ANIM_END, 20, 40, 0x40, 0x80},
 };
 
 void CCapturePokemon::StartDataChange(u16 changeId) {
@@ -1199,7 +1201,7 @@ void CCapturePokemon::StartDataChange(u16 changeId) {
     s32 lookupId = previousId != 0 ? previousId : mPokemonId;
     mChangeId = changeId;
     mChangeAnim = (CaptureChangeAnim *) i;
-    for (i = 0; gCaptureChangeAnims[i].mPokemonId != 0xffff; i++) {
+    for (i = 0; gCaptureChangeAnims[i].mPokemonId != CAPTURE_CHANGE_ANIM_END; i++) {
         if (lookupId == gCaptureChangeAnims[i].mPokemonId) {
             mChangeAnim = &gCaptureChangeAnims[i];
             break;
@@ -1246,7 +1248,7 @@ void CCapturePokemon::ApplyDataChange() {
     i = 0;
     do {
         i++;
-        skillSlot->mSkillId = 0xffff;
+        skillSlot->mSkillId = CAPTURE_SKILL_ID_NONE;
         skillSlot++;
     } while (i < 6);
     param = gCapturePokemonTable.GetEntry(changeId);
@@ -1377,7 +1379,7 @@ void CCapturePokemon::StartBgChange(u16 changeId) {
     CCapturePokemon *self = this;
     self->mChangeId = changeId;
     self->mChangeAnim = NULL;
-    for (s32 i = 0; gCaptureChangeAnims[i].mPokemonId != 0xffff; i++) {
+    for (s32 i = 0; gCaptureChangeAnims[i].mPokemonId != CAPTURE_CHANGE_ANIM_END; i++) {
         if (self->GetPokemonId() == gCaptureChangeAnims[i].mPokemonId) {
             self->mChangeAnim = &gCaptureChangeAnims[i];
             break;

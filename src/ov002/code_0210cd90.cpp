@@ -565,10 +565,10 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     mapParams.mMapSubNumber = area->mMapSubNumber;
     mapParams.mCollisionFileNumber = area->mCollisionFileNumber;
     mapParams.mPlacementFileNumber = area->mPlacementFileNumber;
-    mapParams.mMapScriptNumber = 0xffff;
-    mapParams.mEventRectScriptNumber = 0xffff;
-    mapParams.mUnk_68 = 0xffff;
-    mapParams.mEventScriptNumber = 0xffff;
+    mapParams.mMapScriptNumber = FIELD_MAP_FILE_NONE;
+    mapParams.mEventRectScriptNumber = FIELD_MAP_FILE_NONE;
+    mapParams.mUnk_68 = FIELD_MAP_FILE_NONE;
+    mapParams.mEventScriptNumber = FIELD_MAP_FILE_NONE;
     mapParams.mStartPointNumber = startPoint;
     mapParams.mUpperScreenFileId = area->mScreenFileId;
     mapParams.mMapKind = 0;
@@ -576,9 +576,9 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     mapParams.mStartX = 0;
     mapParams.mStartY = 0;
     mapParams.mFirstNpcId = (ACTOR_GROUP_NPC << 28);
-    mapParams.mNpcScriptNumber = 0xffff;
-    mapParams.mTargetObjectScriptNumber = 0xffff;
-    mapParams.mMessageFileNumber = 0xffff;
+    mapParams.mNpcScriptNumber = FIELD_MAP_FILE_NONE;
+    mapParams.mTargetObjectScriptNumber = FIELD_MAP_FILE_NONE;
+    mapParams.mMessageFileNumber = FIELD_MAP_FILE_NONE;
     if ((gCommuJumpPokemonPlacementsGuard & 1) == 0) {
         gCommuJumpPokemonPlacementsGuard |= 1;
     }
@@ -640,23 +640,23 @@ s32 CCommuContext::FillPokemonPlacements(s32 areaIndex, struct FieldPokemonPlace
 
 void *CCommuContext::GetState(s32 stateId) {
     switch (stateId) {
-        case 1:
+        case FIELD_STATE_NORMAL:
             return &gCommuFieldState;
-        case 4:
+        case FIELD_STATE_MAP_JUMP:
             return &gCommuFieldMapJumpState;
-        case 0xa:
+        case FIELD_STATE_COMMU_CLEAR:
             return &gCommuFieldClearState;
-        case 0xb:
+        case FIELD_STATE_COMMU_GAME_OVER:
             return &gCommuFieldGameOverState;
-        case 3:
+        case FIELD_STATE_TO_CAPTURE:
             return &gCommuFieldToCaptureState;
-        case 0xc:
+        case FIELD_STATE_COMMU_AREA_CHANGE:
             return &gCommuFieldAreaChangeState;
-        case 0x18:
+        case FIELD_STATE_COMMU_TARGET_CLEAR:
             return &gCommuFieldTargetClearState;
-        case 0x19:
+        case FIELD_STATE_COMMU_AUTHORING_EVENT:
             return &gCommuFieldAuthoringEventState;
-        case 0x1a:
+        case FIELD_STATE_COMMU_WAITING_ROOM:
             return &gCommuWaitingRoomState;
         default:
             return NULL;
@@ -1156,7 +1156,7 @@ void CCommuContext::CheckStateChange() {
         mJumpStartPoint = arg & 0xff;
         mJumpX = 0;
         mJumpY = 0;
-        mNextStateId = 4;
+        mNextStateId = FIELD_STATE_MAP_JUMP;
         mNextStateArg = 0;
         mIsExitBlocked = TRUE;
         gSoundManager.StartSeqArc(SE_FLD_WARP_02);
@@ -1177,7 +1177,7 @@ void CCommuContext::CheckStateChange() {
             gCommuData.mClearTimeLeft = 0;
         }
         gCommuData.mClearTimeLeft = -2;
-        mNextStateId = 0xb;
+        mNextStateId = FIELD_STATE_COMMU_GAME_OVER;
         mNextStateArg = 0;
         return;
     }
@@ -1193,7 +1193,7 @@ void CCommuContext::CheckStateChange() {
         if (!HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 1 << COMMU_SIGNAL_FAILED) &&
             mIsFinalRequested == FALSE && !HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 8)) {
             SetScriptFunction("endquest", TRUE, 0);
-            mNextStateId = 0x19;
+            mNextStateId = FIELD_STATE_COMMU_AUTHORING_EVENT;
             mNextStateArg = 0;
             gCommuData.mClearTimeLeft = commuData->GetTimeLeft();
             return;
@@ -1209,7 +1209,7 @@ void CCommuContext::CheckStateChange() {
     if (HasAnyBitLong(gCommuData.mPlayerStatuses[0].mFlags, 0x2000000000000)) {
         gCommuData.mQuestState = COMMU_QUEST_STATE_FINAL;
         SetScriptFunction("main", TRUE, 0);
-        mNextStateId = 0x19;
+        mNextStateId = FIELD_STATE_COMMU_AUTHORING_EVENT;
         mNextStateArg = 0;
     }
 }

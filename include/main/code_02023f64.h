@@ -28,6 +28,8 @@ struct EnvEffectParamRecord;
 struct EnvEffectAnimRecord;
 class CActor;
 
+// EnvParticleSetup.mDrawOrder: the emit primitive sorts by its y position
+#define ENV_PARTICLE_DRAW_ORDER_BY_Y 0xff
 // The parameter block of CEnvEffectBase::Setup differs from effect to effect. This one is what the particle effects
 // read.
 struct EnvParticleSetup {

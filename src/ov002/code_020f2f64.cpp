@@ -106,7 +106,7 @@ BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32
     }
     playerPosition = player->GetPosition();
     isInside = mAreaShape.mRect.ContainsPoint(playerPosition);
-    if (isInside != FALSE && context->mStateId == 1) {
+    if (isInside != FALSE && context->mStateId == FIELD_STATE_NORMAL) {
         if (frames < 0x1e) {
             frames = 0x1e;
         }
