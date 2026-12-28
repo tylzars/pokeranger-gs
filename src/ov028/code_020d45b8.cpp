@@ -416,7 +416,6 @@ s32 CDemoObject::CDraw::SetupDraw(s32 depth, struct Vec2 *view) {
     return 1;
 }
 
-// non-matching: sched
 void CDemoObject::CDraw::SubmitDraw(IDrawableListener *listener) {
     struct DemoTextureData *textureData;
     struct TexturePalette *palette;
@@ -434,24 +433,25 @@ void CDemoObject::CDraw::SubmitDraw(IDrawableListener *listener) {
     vramKey = palette->mVramKey;
     G3_TexPlttBase((u16) vramKey << 3, palette->mFormat);
     texture = mTextureData->mTexture;
-    reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x40000000 |
-                            (texture->mWidthCode << 0x14) | (texture->mHeightCode << 0x17) | 0x30000;
+    G3_TexImageParam((enum G3TexFormat) texture->mFormat, G3_TEX_GEN_TEXCOORD, (enum G3TexSizeS) texture->mWidthCode,
+                     (enum G3TexSizeT) texture->mHeightCode, G3_TEX_REPEAT_ST, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_USE,
+                     (u32) (u16) texture->mVramKey << 3);
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mActor->mAlpha, 0);
     G3_Color(0x7fff);
     sizeTexture = mTextureData->mTexture;
-    width = 8 << sizeTexture->mWidthCode;
-    height = 8 << sizeTexture->mHeightCode;
-    s32 halfWidth = width >> 1;
-    s32 halfHeight = height >> 1;
+    width = sizeTexture->mWidthCode;
+    height = sizeTexture->mHeightCode;
+    width = 8 << width;
+    height = 8 << height;
     G3_Begin(GX_BEGIN_QUADS);
     G3_TexCoord(0, 0);
-    G3_Vtx(-halfWidth, -halfHeight, 0);
+    G3_Vtx(-(width >> 1), -(height >> 1), 0);
     G3_TexCoord(width << 12, 0);
-    G3_VtxXY(halfWidth, -halfHeight);
+    G3_VtxXY(width >> 1, -(height >> 1));
     G3_TexCoord(width << 12, height << 12);
-    G3_VtxXY(halfWidth, halfHeight);
+    G3_VtxXY(width >> 1, height >> 1);
     G3_TexCoord(0, height << 12);
-    G3_VtxXY(-halfWidth, halfHeight);
+    G3_VtxXY(-(width >> 1), height >> 1);
     G3_End();
     if (!listener) {
         return;

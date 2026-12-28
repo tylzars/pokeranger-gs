@@ -381,8 +381,8 @@ void CSignMemoListState::InitTexts() {
 
 static inline void UploadSpriteFiles(ObjFiles *files, s32 *charOffset, s32 *paletteOffset, s32 paletteArg) {
     s32 charBytes = files->UploadChars(0, 0, *charOffset, 0);
-    s32 paletteBytes = files->UploadPalette(0, 0, *paletteOffset, paletteArg);
     *charOffset += charBytes;
+    s32 paletteBytes = files->UploadPalette(0, 0, *paletteOffset, paletteArg);
     files->UnloadCharFile();
     files->UnloadPaletteFile();
     *paletteOffset += paletteBytes;
@@ -394,12 +394,9 @@ static inline void PlaceSpriteAt(SignMemoListSprite *sprite, s32 x, s32 y) {
     sprite->mMover.mPosition.mY = y;
 }
 
-// non-matching: size
 void CSignMemoListState::InitSprites() {
     s32 charOffset;
     s32 paletteOffset;
-    s32 unused;
-    s32 unusedSecond;
 
     LoadBinaryFile(&mSpriteFiles[0].mCellFile, FILE_SIGN_MEMO_SCROLL_CELLS);
     LoadBinaryFile(&mSpriteFiles[0].mAnimFile, FILE_SIGN_MEMO_SCROLL_ANIMS);

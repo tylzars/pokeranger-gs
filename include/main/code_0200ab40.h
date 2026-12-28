@@ -103,5 +103,5 @@ struct ObjFiles {
     /* 74 */ s32 mPaletteVramOffset;
 };
 
-s32 LoadBinaryFile(void *file, s32 fileId);
+void LoadBinaryFile(void *file, s32 fileId);
 BOOL RemapOamCharNames(s32 mappingMode, s32 objCharMode, GXOamAttr *oams, s32 oamCount);

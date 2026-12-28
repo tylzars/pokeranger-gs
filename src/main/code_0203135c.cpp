@@ -311,7 +311,6 @@ void CEnvEffectAvalanche::Stop() {
     mState = AVALANCHE_STATE_STOP;
 }
 
-// non-matching: regs
 void CEnvEffectAvalanche::InitParticlesAndTrails() {
     u16 angle;
     struct AvalancheSprite *sprite = mParticleSprites;
@@ -356,13 +355,15 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
             particle->mFallDistance = 0;
             particle->mUnused0C = 0;
             u16 dir = RandGlobal16(0x20) * 0x40 + 0x3c00;
-            s64 cos = FX_SinCosTable_[(dir >> 4 << 1) + 1];
-            s64 sin = FX_SinCosTable_[dir >> 4 << 1];
+            s32 cos = FX_SinCosTable_[(dir >> 4 << 1) + 1];
+            s32 sin = FX_SinCosTable_[dir >> 4 << 1];
             particle->mVelocity.mX = MUL_FIXED12_ROUNDED(0x1400, cos);
             particle->mVelocity.mY = MUL_FIXED12_ROUNDED(0x1400, sin);
             s32 speed = MUL_FIXED12_ROUNDED((RandGlobal16(0) & 0x7fff) >> 3, 0x200) + 0x40;
-            particle->mAcceleration.mX = MUL_FIXED12_ROUNDED(cos, speed);
-            particle->mAcceleration.mY = MUL_FIXED12_ROUNDED(sin, speed);
+            cos = MUL_FIXED12_ROUNDED(speed, cos);
+            sin = MUL_FIXED12_ROUNDED(speed, sin);
+            particle->mAcceleration.mX = cos;
+            particle->mAcceleration.mY = sin;
         }
         particle->mTrailFrames = RandGlobal16(0x40);
         sprite->mPosition.mX = sprite->mX << 0xc;

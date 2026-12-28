@@ -1442,7 +1442,6 @@ static inline s32 GetAtanAngle(s32 x, s32 y) {
     return FX_Atan2Idx(x, y);
 }
 
-// non-matching: order
 void CEnvEffMassEmitter::AdvanceRadialParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
     if (particle->mDelayTimer != 0) {
         sprite->mAlpha = 0;
@@ -1486,10 +1485,10 @@ void CEnvEffMassEmitter::AdvanceRadialParticle(struct MassEmitterParticle *parti
     sprite->mPosition.mX = particle->mPositionX + dst.x;
     sprite->mPosition.mY = y;
     s32 dx, dy;
-    dx = sprite->mPosition.mX >> 0xc;
-    dy = particle->mAimOffsetY + (y >> 0xc);
-    dx -= particle->mPositionX >> 0xc;
-    dy -= particle->mPositionY >> 0xc;
+    dx = particle->mPositionX >> 0xc;
+    dy = particle->mPositionY >> 0xc;
+    dx = (sprite->mPosition.mX >> 0xc) - dx;
+    dy = particle->mAimOffsetY + (y >> 0xc) - dy;
     s32 aimAngleIndex = (u16) (FX_Atan2Idx(dx, dy) + ANGLE_HALF_TURN) >> 4;
     s32 aimCos = FX_SinCosTable_[aimAngleIndex * 2 + 1];
     sprite->mSin = FX_SinCosTable_[aimAngleIndex * 2];
@@ -1505,7 +1504,6 @@ void CEnvEffMassEmitter::AdvanceRadialParticle(struct MassEmitterParticle *parti
     sprite->mAlpha = sprite->mFade.mAlpha;
 }
 
-// non-matching: order
 void CEnvEffMassEmitter::AdvanceFadingRadialParticle(struct MassEmitterParticle *particle,
                                                      struct MassEmitterSprite *sprite) {
     if (particle->mDelayTimer != 0) {
@@ -1552,10 +1550,10 @@ void CEnvEffMassEmitter::AdvanceFadingRadialParticle(struct MassEmitterParticle 
     sprite->mPosition.mX = particle->mPositionX + dst.x;
     sprite->mPosition.mY = y;
     s32 dx, dy;
-    dx = sprite->mPosition.mX >> 0xc;
-    dy = particle->mAimOffsetY + (y >> 0xc);
-    dx -= particle->mPositionX >> 0xc;
-    dy -= particle->mPositionY >> 0xc;
+    dx = particle->mPositionX >> 0xc;
+    dy = particle->mPositionY >> 0xc;
+    dx = (sprite->mPosition.mX >> 0xc) - dx;
+    dy = particle->mAimOffsetY + (y >> 0xc) - dy;
     s32 aimAngleIndex = (u16) (s32) FX_Atan2Idx(dx, dy) >> 4;
     s32 aimCos = FX_SinCosTable_[aimAngleIndex * 2 + 1];
     sprite->mSin = FX_SinCosTable_[aimAngleIndex * 2];
