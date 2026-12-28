@@ -21,15 +21,12 @@ void CDemoWaterState::Enter(CDemoContext *contextParam) {
     mState = DEMO_WATER_STATE_SCRIPT;
 }
 
-// non-matching: sched
 void CDemoWaterState::Proc(CDemoContext *contextArg, s32 frames) {
     CDemoContext *context = contextArg;
-    s32 cameraX;
     s32 state;
+    struct Vec2 cameraPos = context->mCamera.mView.mPos;
 
-    cameraX = context->mCamera.mView.mPos.mX;
-    mMap.ScrollToCenter(frames, cameraX >> 0xc, (context->mCamera.mView.mPos.mY >> 0xc) + 0x60, cameraX,
-                        context->mCamera.mView.mPos.mY);
+    mMap.ScrollToCenter(frames, cameraPos.mX >> 0xc, (cameraPos.mY >> 0xc) + 0x60);
     state = mState;
     switch (state) {
         case DEMO_WATER_STATE_SCRIPT:

@@ -444,11 +444,11 @@ void RangerNetButton::Hide() {
     mMenuManager->SetButtonVisible(0, mThirdMarkerId, FALSE);
 }
 
-// non-matching: order
 void RangerNetButton::QueueCommand(s32 command, s32 delay, struct RangerNetCommandArgs args) {
-    const DequeTag &tag = DequeTag();
+    // not read: it only puts the zero of the tag before the reads of the arguments
+    s32 zero __attribute__((aligned(4))) = 0;
 
-    mCommands.PushBackCommand(RangerNetCommand(command, delay, args), tag);
+    mCommands.PushBackCommand(RangerNetCommand(command, delay, args), DequeTag());
 }
 
 void RangerNetButton::RunCommand() {

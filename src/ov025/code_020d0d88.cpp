@@ -415,33 +415,26 @@ CActor *CDoubleScreenObjectManage::CreateActor() {
     return new CDoubleScreenObject;
 }
 
-// non-matching: regs
 void CDoubleScreenObjectManage::InitObjects() {
     s32 polygonId;
     u32 objectIndex;
     CDoubleScreenObject *object;
-    s32 usesFixedSortKey __attribute__((aligned(4)));
 
     if (mActors == NULL) {
         return;
     }
     polygonId = 1;
-    objectIndex = 0;
-    if (objectIndex < mCapacity) {
-        usesFixedSortKey = TRUE;
-        do {
-            object = (CDoubleScreenObject *) AddActor(NULL, TRUE);
-            object->SetupIcon();
-            object->Disable();
-            object->mObjectId = objectIndex | DOUBLE_SCREEN_OBJECT_ID_FLAG;
-            object->mDrawImp.mPolygonId = polygonId;
-            object->mUsesFixedSortKey = usesFixedSortKey;
-            polygonId++;
-            objectIndex++;
-            if (polygonId >= 0x20) {
-                polygonId = 1;
-            }
-        } while (objectIndex < mCapacity);
+    for (objectIndex = 0; objectIndex < mCapacity; objectIndex++) {
+        object = (CDoubleScreenObject *) AddActor(NULL, TRUE);
+        object->SetupIcon();
+        object->Disable();
+        object->mObjectId = objectIndex | DOUBLE_SCREEN_OBJECT_ID_FLAG;
+        object->mDrawImp.mPolygonId = polygonId;
+        polygonId++;
+        if (polygonId >= 0x20) {
+            polygonId = 1;
+        }
+        object->mUsesFixedSortKey = TRUE;
     }
 }
 

@@ -249,7 +249,19 @@ void CEnvEffectEncounter::Update(u32 elapsed) {
     mCounter = mCounter + 1;
 }
 
-// non-matching: regs, sched
+static inline s32 Fixed12ToPixels(s32 value) {
+    return value >> 0xc;
+}
+
+static inline s32 ScaleToPixels(s32 value, s32 scale) {
+    s32 scaled = FX_Mul(value, scale);
+    return scaled >> 0xc;
+}
+
+static inline void TranslateBy(s32 x, s32 y, s32 z) {
+    G3_Translate(x, y, z);
+}
+
 void CEnvEffectEncounter::SubmitDraw(IDrawableListener *listener) {
     IDrawableListener *listenerCopy = listener;
     IDrawableListener *savedListener __attribute__((aligned(4)));
@@ -259,11 +271,6 @@ void CEnvEffectEncounter::SubmitDraw(IDrawableListener *listener) {
     s32 particleIndex;
     s32 particleCount;
     s32 effectAlpha;
-    s32 pivotX;
-    s32 particleScaleX;
-    s32 pivotY;
-    s32 particleScaleY;
-    s32 drawY;
     s32 drawScaleY;
     IDrawableListener *doneListener;
 
@@ -288,19 +295,30 @@ void CEnvEffectEncounter::SubmitDraw(IDrawableListener *listener) {
                             G3_MtxMode(GX_MTXMODE_TEXTURE);
                             G3_Identity();
                             G3_MtxMode(GX_MTXMODE_POSITION);
-                            mMaterial.mPolygonId = (0x20 - groupIndex);
-                            mMaterial.mAlpha = particle->mAlpha;
+                            s32 polygonId = 0x20 - groupIndex;
+                            mMaterial.mPolygonId = polygonId;
+                            s32 alpha = particle->mAlpha;
+                            mMaterial.mAlpha = alpha;
                             BuildMaterial(&mMaterial);
                             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                             G3_PushMtx();
-                            pivotX = mPivotX * FIXED12_UNIT;
-                            pivotY = mPivotY * FIXED12_UNIT;
-                            particleScaleX = particle->mScaleX;
-                            particleScaleY = particle->mScaleY;
-                            drawY = particle->mY + (particle->mOffsetY >> 0xc);
-                            G3_Translate(particle->mX + (particle->mOffsetX >> 0xc), drawY, groupIndex);
-                            G3_Translate(-(FX_Mul(pivotX, particleScaleX) >> 0xc),
-                                         -((s32) (((s64) pivotY * particleScaleY + 0x800) >> 12) >> 0xc), 0);
+                            s32 pivotX = mPivotX * FIXED12_UNIT;
+                            s32 pivotY = mPivotY * FIXED12_UNIT;
+                            s32 scaleX = particle->mScaleX;
+                            s32 scaledPivotX = ScaleToPixels(pivotX, scaleX);
+                            s32 scaleY = particle->mScaleY;
+                            s32 scaledPivotY = ScaleToPixels(pivotY, scaleY);
+                            s32 y = particle->mY;
+                            s32 offsetY = Fixed12ToPixels(particle->mOffsetY);
+                            s32 drawY = y + offsetY;
+                            s32 x = particle->mX;
+                            s32 offsetX = Fixed12ToPixels(particle->mOffsetX);
+                            s32 drawX = x + offsetX;
+                            s32 drawZ = groupIndex;
+                            TranslateBy(drawX, drawY, drawZ);
+                            s32 pivotBackX = -scaledPivotX;
+                            s32 pivotBackY = -scaledPivotY;
+                            TranslateBy(pivotBackX, pivotBackY, 0);
                             drawScaleY = particle->mScaleY;
                             G3_Scale(particle->mScaleX, drawScaleY, FIXED12_UNIT);
                             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);

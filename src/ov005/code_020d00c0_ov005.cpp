@@ -80,11 +80,10 @@ static inline s32 GetTargetKind(u16 first, u16 second) {
     return ret;
 }
 
-// non-matching: sched
 s32 CCommuAreaChangeScene::FieldInit() {
     CCommuDataManager *commuDataManager = gCommuDataManager;
     s32 i;
-    s32 aid = commuDataManager->GetAid();
+    u16 aid = commuDataManager->GetAid();
     CommuAreaMap *areaMap = &gCommuDataManager->mAreaMap;
     MapPlacementData *file = &mPlacementData;
     s32 appliedStartArea;

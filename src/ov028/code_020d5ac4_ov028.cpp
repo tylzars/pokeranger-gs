@@ -588,7 +588,7 @@ void CDemoLargeBmpMap::LoadBlockRow(s32 column, s32 row, BOOL isDirect) {
     GX_EndLoadTex();
 }
 
-void CDemoLargeBmpMap::ScrollToCenter(s32 frames, s32 x, s32 y, s32 fxX, s32 fxY) {
+void CDemoLargeBmpMap::ScrollToCenter(s32 frames, s32 x, s32 y) {
     ScrollTo(x - 0xa0, y - 0x100);
 }
 

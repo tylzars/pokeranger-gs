@@ -45,7 +45,7 @@ public:
     virtual void Reset();
     virtual void UpdateDataSharing();
     virtual void UpdateGameInfo(s32 unused);
-    virtual s32 GetAid();
+    virtual u16 GetAid();
     virtual void SetReceived(s32 aid, BOOL isReceived);
     virtual s32 HasReceived(s32 aid);
     virtual struct CommuPacket *GetReceivedPacket(s32 aid);

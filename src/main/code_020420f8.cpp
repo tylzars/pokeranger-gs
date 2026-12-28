@@ -342,7 +342,7 @@ s32 CCommuDataManager::HasReceived(s32 aid) {
     return 0;
 }
 
-s32 CCommuDataManager::GetAid() {
+u16 CCommuDataManager::GetAid() {
     return 0;
 }
 

@@ -67,7 +67,7 @@ void CCommuWireless::Reset() {
     gSharingFailedFrames = 0;
 }
 
-s32 CCommuWireless::GetAid() {
+u16 CCommuWireless::GetAid() {
     return WhGetAidTwin() & 0xff;
 }
 

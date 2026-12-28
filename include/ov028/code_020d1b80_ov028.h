@@ -170,7 +170,7 @@ public:
     void ReleaseDataWrapper();
     void LoadView(s32 x, s32 y);
     void ScrollTo(s32 x, s32 y);
-    void ScrollToCenter(s32 frames, s32 x, s32 y, s32 fxX, s32 fxY);
+    void ScrollToCenter(s32 frames, s32 x, s32 y);
     void AddDrawables(s32 x, s32 y, s32 unused);
     BOOL ReadEntry(s32 index, void *dest);
     s32 GetEntrySize(s32 index);

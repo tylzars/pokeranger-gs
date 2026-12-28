@@ -519,7 +519,7 @@ public:
     virtual s32 GetReceiveBufferIndex();
     virtual void SetReceiveBufferIndex(s32 index);
     virtual void SwapReceiveBuffer();
-    virtual s32 GetAid();
+    virtual u16 GetAid();
     virtual void SetReceived(s32 aid, BOOL isReceived);
     virtual s32 HasReceived(s32 aid);
     virtual struct CommuPacket *GetReceivedPacket(s32 aid);
