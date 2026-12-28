@@ -75,10 +75,10 @@ void CRenderer::DrawWrapper() {
 }
 
 void CRenderer::SetupMatrices() {
-    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, NULL);
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -FIXED12_UNIT, FIXED12_UNIT, 0x18000, 1, NULL);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(GX_MTXMODE_POSITION);
-    G3_Scale(0x1000000, 0x1000000, 0x1000);
+    G3_Scale(0x1000000, 0x1000000, FIXED12_UNIT);
     MultCameraViewMatrix(mCamera);
     reg_G3_MTX_STORE = 0;
 }
@@ -108,7 +108,7 @@ Camera::Camera() {
     mPos.mX = 0x80000;
     mPos.mY = 0x60000;
     mSin = 0;
-    mCos = 0x1000;
+    mCos = FIXED12_UNIT;
     mAngle = 0;
 }
 

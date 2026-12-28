@@ -112,7 +112,7 @@ BOOL CFieldTargetObjectSpout::CheckPlayerHit(CFieldContext *context) {
         pushX = hitPlayerPosition->mX - ownPosition->mX;
         pushY = hitPlayerPosition->mY - ownPosition->mY;
         if (pushX == 0 && pushY == 0) {
-            pushX = 0x1000;
+            pushX = FIXED12_UNIT;
             pushX = -pushX;
         }
         if (player->KnockBack(pushX, pushY, 0x14, mDamage, 0x1e, PLAYER_ANIM_KNOCKBACK) != 0) {

@@ -1001,7 +1001,7 @@ BOOL CFieldTargetClearState::UpdatePokemonMoves() {
             struct Vec2WithConstructors to(position);
             struct Vec2 delta;
             SubVec2IntoPtr(&delta, &pos, &to);
-            if (delta.LengthSquared() < 0x1000) {
+            if (delta.LengthSquared() < FIXED12_UNIT) {
                 if (mPokemon[i]->IsMoveDone() == 1) {
                     mPokemon[i]->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                     count++;
@@ -1842,12 +1842,12 @@ BOOL CFieldTargetClearState::UpdateShake(TargetShake *shake) {
             direction = shake->mDirection;
             switch (direction) {
                 case TARGET_SHAKE_ANTIDIAGONAL:
-                    shake->mOffsetX = shake->mAmplitude * 0x1000;
-                    shake->mOffsetY = -shake->mAmplitude * 0x1000;
+                    shake->mOffsetX = shake->mAmplitude * FIXED12_UNIT;
+                    shake->mOffsetY = -shake->mAmplitude * FIXED12_UNIT;
                     break;
                 case TARGET_SHAKE_BOTH_AXES:
-                    shake->mOffsetX = shake->mAmplitude * 0x1000;
-                    shake->mOffsetY = shake->mAmplitude * 0x1000;
+                    shake->mOffsetX = shake->mAmplitude * FIXED12_UNIT;
+                    shake->mOffsetY = shake->mAmplitude * FIXED12_UNIT;
                     break;
                 case TARGET_SHAKE_AXIS_X:
                     shake->mOffsetX = shake->mAmplitude << 0xc;

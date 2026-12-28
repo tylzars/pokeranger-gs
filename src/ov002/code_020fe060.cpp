@@ -22,8 +22,8 @@ void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, BOOL playsStream) {
     mRunawayPointIndex = areaIndex;
     mRunawaySpotIndex = spot;
     GetRunawaySpotPosition(runaway, mRunawayPointIndex, spot, &spotX, &spotY);
-    goalY = spotY * 0x1000;
-    goal.mX = spotX * 0x1000;
+    goalY = spotY * FIXED12_UNIT;
+    goal.mX = spotX * FIXED12_UNIT;
     goal.mY = goalY;
     SetFacingMode(ACTOR_FACING_MOVE, NULL);
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;

@@ -12,8 +12,8 @@ void CDemoObject::ResetParams() {
     mScaleFrameCount = 0;
     mAlphaFrameCount = 0;
     mRotationFrameCount = 0;
-    mDrawImp.mScaleX = 0x1000;
-    mDrawImp.mScaleY = 0x1000;
+    mDrawImp.mScaleX = FIXED12_UNIT;
+    mDrawImp.mScaleY = FIXED12_UNIT;
     mAlpha = 0x1f;
     mRotation = 0;
     mDrawImp.mAngle = 0;

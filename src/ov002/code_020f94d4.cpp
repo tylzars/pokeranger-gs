@@ -70,7 +70,7 @@ BOOL IntersectCircleFraction(FieldMapCollision *collision, struct Vec2 *origin, 
             if (fraction < 0) {
                 fraction = 0;
             }
-            if (fraction <= 0x1000) {
+            if (fraction <= FIXED12_UNIT) {
                 if (outFraction) {
                     *outFraction = fraction;
                 }
@@ -464,8 +464,8 @@ void CFieldPokemon::UpdateStretchMove(s32 elapsedFrames) {
     MeasureDistance(target, *player->GetPosition());
     switch (mShownMoveState) {
         default:
-            mDrawImp.mScaleX = 0x1000;
-            mDrawImp.mScaleY = 0x1000;
+            mDrawImp.mScaleX = FIXED12_UNIT;
+            mDrawImp.mScaleY = FIXED12_UNIT;
             if (cur.mX != target.mX || cur.mY != target.mY) {
                 mShownMoveFrames = 0;
                 mShownMoveState = SHOWN_MOVE_OUT;
@@ -497,8 +497,8 @@ void CFieldPokemon::UpdateStretchMove(s32 elapsedFrames) {
         case SHOWN_MOVE_IN:
             mShownMoveFrames += elapsedFrames;
             if (mShownMoveFrames >= 0x14) {
-                mDrawImp.mScaleX = 0x1000;
-                mDrawImp.mScaleY = 0x1000;
+                mDrawImp.mScaleX = FIXED12_UNIT;
+                mDrawImp.mScaleY = FIXED12_UNIT;
                 mShownMoveFrames = 0;
                 mShownMoveState = SHOWN_MOVE_END;
                 return;
@@ -511,8 +511,8 @@ void CFieldPokemon::UpdateStretchMove(s32 elapsedFrames) {
             }
             break;
         case SHOWN_MOVE_END:
-            mDrawImp.mScaleX = 0x1000;
-            mDrawImp.mScaleY = 0x1000;
+            mDrawImp.mScaleX = FIXED12_UNIT;
+            mDrawImp.mScaleY = FIXED12_UNIT;
             mShownMoveState = SHOWN_MOVE_IDLE;
             return;
         case 5:
@@ -727,8 +727,8 @@ s32 CFieldPokemon::StartLeavingView(struct Vec2 position) {
     mShownMoveState = SHOWN_MOVE_IDLE;
     mShownMoveFrames = 0;
     mAlpha = 0x1f;
-    mDrawImp.mScaleX = 0x1000;
-    mDrawImp.mScaleY = 0x1000;
+    mDrawImp.mScaleX = FIXED12_UNIT;
+    mDrawImp.mScaleY = FIXED12_UNIT;
     return ret;
 }
 
@@ -886,8 +886,8 @@ void CFieldPokemon::ResetShownPosition() {
     mHopXPerFrame = 0;
     mHopYPerFrame = 0;
     mAlpha = 0x1f;
-    mDrawImp.mScaleX = 0x1000;
-    mDrawImp.mScaleY = 0x1000;
+    mDrawImp.mScaleX = FIXED12_UNIT;
+    mDrawImp.mScaleY = FIXED12_UNIT;
 }
 
 void CFieldPokemon::OnLeaveJump() {

@@ -32,7 +32,7 @@ void CTutorialObject::Update(s32 frames) {
     if ((mObjectFlags & TUTORIAL_OBJECT_FLAG_FILES_PENDING) != 0 &&
         (objFiles = gTutorialManage.FindOrLoadObjFiles(mObjFilesId)) != NULL) {
         CG2DCell::mFiles = objFiles;
-        SetAnimation(mAnimIndex, 0x1000, 0);
+        SetAnimation(mAnimIndex, FIXED12_UNIT, 0);
         mObjectFlags = (mObjectFlags & ~TUTORIAL_OBJECT_FLAG_FILES_PENDING) | TUTORIAL_OBJECT_FLAG_FILES_READY;
     }
     CActor::Update(framesCopy);
@@ -264,7 +264,7 @@ void CTutorialObject::SetObjFiles(s32 objFilesId) {
     } else {
         mObjectFlags = flags | TUTORIAL_OBJECT_FLAG_FILES_PENDING;
     }
-    SetCellAnim(0, 0x1000);
+    SetCellAnim(0, FIXED12_UNIT);
 }
 
 void CTutorialObject::SetCellAnim(s32 animIndex, s32 unusedSpeed) {
@@ -272,5 +272,5 @@ void CTutorialObject::SetCellAnim(s32 animIndex, s32 unusedSpeed) {
     if ((mObjectFlags & TUTORIAL_OBJECT_FLAG_FILES_READY) == 0) {
         return;
     }
-    SetAnimation(mAnimIndex, 0x1000, 0);
+    SetAnimation(mAnimIndex, FIXED12_UNIT, 0);
 }

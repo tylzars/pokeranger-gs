@@ -15,7 +15,7 @@ CDemoLine::~CDemoLine() {}
 void CDemoLine::Reset() {
     mDrawSortKey = 0;
     mPointCount = 0;
-    mScale = 0x1000;
+    mScale = FIXED12_UNIT;
     mAlpha = 0x1f;
     mScaleFrameCount = 0;
     mAlphaFrameCount = 0;
@@ -120,7 +120,7 @@ s32 CDemoLine::SetupDraw(s32 depth, struct Vec2 *view) {
     G3_RestoreMtx(0);
     G3_Translate(0x80, 0x60, depth + 1);
     scale = mScale;
-    G3_Scale(scale, scale, 0x1000);
+    G3_Scale(scale, scale, FIXED12_UNIT);
     return mPointCount;
 }
 

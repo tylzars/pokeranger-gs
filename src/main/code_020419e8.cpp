@@ -77,7 +77,7 @@ void CCaptureBG::BuildCommandLists() {
     struct CommandListWriter writer;
 
     InitCommandList(&writer, mSetupList, 0x50);
-    AddCommandListScale(&writer, 0x1000000, 0x1000000, 0x1000);
+    AddCommandListScale(&writer, 0x1000000, 0x1000000, FIXED12_UNIT);
     AddCommandListMtxMode(&writer, 3);
     AddCommandListMtxIdentity(&writer);
     AddCommandListMtxMode(&writer, 1);

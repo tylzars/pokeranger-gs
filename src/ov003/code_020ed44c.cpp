@@ -74,7 +74,7 @@ BOOL PartyAssistMenu::UpdateSetup() {
         item->mIconFiles.UnloadCharFile();
         item->mIconFiles.UnloadPaletteFile();
         item->mIconCell.mFiles = &item->mIconFiles;
-        item->mIconCell.SetAnimation(0, 0x1000, 0);
+        item->mIconCell.SetAnimation(0, FIXED12_UNIT, 0);
         FlushCharData(&item->mAssistKindFiles);
         item->mAssistKindFiles.UploadChars(0, 0, kindCharOffset + charOffset, 0);
         ((s32(*)(...)) DC_FlushRange)(item->mAssistKindFiles.mPaletteFile.GetRawData(), 0x20);
@@ -82,9 +82,9 @@ BOOL PartyAssistMenu::UpdateSetup() {
         item->mAssistKindFiles.UnloadCharFile();
         item->mAssistKindFiles.UnloadPaletteFile();
         item->mAssistKindCell.mFiles = &item->mAssistKindFiles;
-        item->mAssistKindCell.SetAnimation(0, 0x1000, 0);
+        item->mAssistKindCell.SetAnimation(0, FIXED12_UNIT, 0);
         item->mGaugeCell.mFiles = &mFiles;
-        item->mGaugeCell.SetAnimation(0, 0x1000, 0);
+        item->mGaugeCell.SetAnimation(0, FIXED12_UNIT, 0);
         struct ActorData *markData = gCaptureActorDataManage.FindData(
             0x1000162, 0xf, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
         for (s32 j = 0; j < 2; j++) {
@@ -223,7 +223,7 @@ s32 PartyAssistMenu::GetTouchedItem(s32 touchX, s32 touchY) {
     touchY <<= 12;
     for (s32 i = 0; i < mItemCount; i++) {
         if (mItems[i].mIsUsable != FALSE && mItems[i].mSlideTimer == 0 && IsItemTouched(&mItems[i], touchX, touchY)) {
-            if (mItems[i].mRechargeRatio < 0x1000) {
+            if (mItems[i].mRechargeRatio < FIXED12_UNIT) {
                 return i + PARTY_MENU_ITEM_RECHARGING;
             }
             return i;

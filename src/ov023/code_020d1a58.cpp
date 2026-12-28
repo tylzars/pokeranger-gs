@@ -353,7 +353,7 @@ s32 MoveWaterPlayerByFramesSyscall(TimedPositionSyscallArgs *args) {
         player->mMover.StartMoveByFrames(&goal, frames);
         player->mMoveState = WATER_PLAYER_MOVE_SCRIPT;
         player->SetAnim(WATER_PLAYER_ANIM_NORMAL, 0);
-        player->mAnimSpeed = 0x1000;
+        player->mAnimSpeed = FIXED12_UNIT;
     }
     return 0;
 }

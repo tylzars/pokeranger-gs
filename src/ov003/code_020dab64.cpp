@@ -59,7 +59,7 @@ void CCapturePichuSupport::LoadActors() {
                                                      ACTOR_LOAD_NO_PLAIN_CELLS);
     if (actorData != NULL) {
         SetData(actorData, NULL);
-        mAnimSpeed = 0x1000;
+        mAnimSpeed = FIXED12_UNIT;
         SetAnim(PICHU_SUPPORT_ANIM_IDLE, 0);
         SetPositionXY(0x80000, 0xf0000);
     }
@@ -149,14 +149,14 @@ void CCapturePichuSupport::Draw() {
 }
 
 void CCapturePichuSupport::StartEnter(s32 x, s32 unused) {
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FIXED12_UNIT;
     SetAnim(PICHU_SUPPORT_ANIM_ENTER, 0);
     SetFacingAngle(ANGLE_DOWN_LEFT);
     SetPositionXY(0x80000, 0x60000);
     mSkillIndex = 0;
     mWaitTimer = 0x1e;
     mStep = PICHU_SUPPORT_STEP_START;
-    mPowerScale = 0x1000;
+    mPowerScale = FIXED12_UNIT;
     mState = PICHU_SUPPORT_STATE_ENTER;
     mPower = gLevelTable.GetEntry(GetPlayerManage()->mPlayers[0]->mLevel)->mPower;
     mFlags = (mFlags & ~PICHU_SUPPORT_HIDDEN) | PICHU_SUPPORT_ACTIVE;
@@ -222,7 +222,7 @@ void CCapturePichuSupport::RequestLeave() {
             leavePos.mX = 0x40000;
             leavePos.mY = 0xe0000;
             StartMoveBySpeed(&leavePos, 0x2000);
-            mAnimSpeed = 0x1000;
+            mAnimSpeed = FIXED12_UNIT;
             SetAnim(PICHU_SUPPORT_ANIM_FLY_OFF, 0);
             mStep = PICHU_SUPPORT_STEP_FLY_OFF;
             mState = PICHU_SUPPORT_STATE_LEAVE;
@@ -300,7 +300,7 @@ void CCapturePichuSupport::UpdateFirstAttack() {
     switch (step) {
         case PICHU_SUPPORT_STEP_START:
             gSoundManager.StartSeqArc(SE_ASS_PICHU_01);
-            mAnimSpeed = 0x1000;
+            mAnimSpeed = FIXED12_UNIT;
             SetAnim(PICHU_SUPPORT_ANIM_ATTACK, 0);
             skill = &mSkills[mSkillIndex];
             skill->StartAtAngle(this, 0);
@@ -344,7 +344,7 @@ void CCapturePichuSupport::UpdateFirstAttack() {
             break;
         }
         case PICHU_SUPPORT_STEP_LEAVE_WAIT:
-            mAnimSpeed = 0x1000;
+            mAnimSpeed = FIXED12_UNIT;
             SetAnim(PICHU_SUPPORT_ANIM_IDLE, 0);
             timeLeft = mLeaveTimer - 1;
             mLeaveTimer = timeLeft;
@@ -391,7 +391,7 @@ void CCapturePichuSupport::UpdateSecondAttack() {
             break;
         }
         case PICHU_SUPPORT_STEP_LEAVE_WAIT:
-            mAnimSpeed = 0x1000;
+            mAnimSpeed = FIXED12_UNIT;
             SetAnim(PICHU_SUPPORT_ANIM_IDLE, 0);
             timeLeft = mLeaveTimer - 1;
             mLeaveTimer = timeLeft;
@@ -438,7 +438,7 @@ void CCapturePichuSupport::UpdateThirdAttack() {
             break;
         }
         case PICHU_SUPPORT_STEP_LEAVE_WAIT:
-            mAnimSpeed = 0x1000;
+            mAnimSpeed = FIXED12_UNIT;
             SetAnim(PICHU_SUPPORT_ANIM_IDLE, 0);
             timeLeft = mLeaveTimer - 1;
             mLeaveTimer = timeLeft;
@@ -459,7 +459,7 @@ void CCapturePichuSupport::UpdateFourthAttack() {
     switch (step) {
         case PICHU_SUPPORT_STEP_START:
             gSoundManager.StartSeqArc(SE_ASS_PICHU_04);
-            mAnimSpeed = 0x1000;
+            mAnimSpeed = FIXED12_UNIT;
             SetAnim(PICHU_SUPPORT_ANIM_ATTACK_4, 0);
             skill = &mSkills[mSkillIndex];
             skill->StartAtAngle(this, 0);
@@ -473,7 +473,7 @@ void CCapturePichuSupport::UpdateFourthAttack() {
             mStep = PICHU_SUPPORT_STEP_LEAVE_WAIT;
             break;
         case PICHU_SUPPORT_STEP_LEAVE_WAIT:
-            mAnimSpeed = 0x1000;
+            mAnimSpeed = FIXED12_UNIT;
             SetAnim(PICHU_SUPPORT_ANIM_IDLE, 0);
             timeLeft = mLeaveTimer - 1;
             mLeaveTimer = timeLeft;

@@ -227,8 +227,8 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
             break;
         case CAPTURE_CHARGE_ANIM_PLAY:
             fullSizeMarker = &mChargeMarker;
-            fullSizeMarker->mDrawImp.mScaleX = 0x1000;
-            fullSizeMarker->mDrawImp.mScaleY = 0x1000;
+            fullSizeMarker->mDrawImp.mScaleX = FIXED12_UNIT;
+            fullSizeMarker->mDrawImp.mScaleY = FIXED12_UNIT;
             isAtStart = mChargeEffect.mAnimPlayer.mCommandPos == NULL;
             if (isAtStart != FALSE) {
                 mChargeAnimStep = CAPTURE_CHARGE_ANIM_DISAPPEAR;

@@ -68,7 +68,7 @@ void CSkyCapturePokemon::Update(s32 frames) {
     Vec2 delta;
     delta.mX = 0x80000 - posX;
     delta.mY = 0x60000 - posY;
-    if (delta.LengthSquared() <= 0x1000) {
+    if (delta.LengthSquared() <= FIXED12_UNIT) {
         to.mX = 0x80000;
         to.mY = 0x60000;
     } else {

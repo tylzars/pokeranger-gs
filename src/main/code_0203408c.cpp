@@ -3,8 +3,8 @@
 
 const struct AlphaRampPreset gFilterSlowFadeInRamp = {1, {0, 0}, 1, 0x30, 0xc00};
 const struct AlphaRampPreset gFilterPulseRamp = {3, {0, 0}, 0, 0x40, 0x800};
-const struct AlphaRampPreset gFilterStopRamp = {2, {0, 0}, 0x1000, -0x800, 0};
-const struct AlphaRampPreset gFilterFadeInRamp = {1, {0, 0}, 1, 0x800, 0x1000};
+const struct AlphaRampPreset gFilterStopRamp = {2, {0, 0}, FIXED12_UNIT, -0x800, 0};
+const struct AlphaRampPreset gFilterFadeInRamp = {1, {0, 0}, 1, 0x800, FIXED12_UNIT};
 
 CEnvEffectFilter::CEnvEffectFilter() {}
 

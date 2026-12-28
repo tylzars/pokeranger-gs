@@ -10,7 +10,8 @@
 #include "code_0207638c.h"
 #include "env_effect_ids.h"
 
-const struct AlphaRampPreset gStormEdgeRampPresets[2] = {{1, {0, 0}, 0, 0x80, 0x1000}, {2, {0, 0}, 0x1000, -0x40, 0}};
+const struct AlphaRampPreset gStormEdgeRampPresets[2] = {{1, {0, 0}, 0, 0x80, FIXED12_UNIT},
+                                                         {2, {0, 0}, FIXED12_UNIT, -0x40, 0}};
 
 CEnvEffectStormEdge::CEnvEffectStormEdge() {
     mCounter = 0;
@@ -78,7 +79,7 @@ void CEnvEffectStormEdge::TransformPoint(s32 pointX, s32 pointY, s16 *outX, s16 
     MTX_MultVec43(tiltVec, &matrix, tiltVec);
     MTX_Identity43_(&matrix);
     scale = mScale;
-    MTX_Scale43_(&matrix, scale, scale, 0x1000);
+    MTX_Scale43_(&matrix, scale, scale, FIXED12_UNIT);
     MTX_MultVec43(&point, &matrix, &scaled);
     *outX = (scaled.x >> 0xc) + 0x80;
     *outY = (scaled.y >> 0xc) + 0x58;

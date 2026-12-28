@@ -138,5 +138,5 @@ s32 CEnvEffectFilterBase::AdvanceFade() {
 }
 
 void CEnvEffectFilterBase::ResetFade() {
-    SetAlphaRampLevel(0x1000, &mFade);
+    SetAlphaRampLevel(FIXED12_UNIT, &mFade);
 }

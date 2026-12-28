@@ -629,7 +629,7 @@ void CSkyPlayer::StartFadeMove(Vec2WithConstructors endPos, Vec2WithConstructors
     mMoveFrameCount = frameCount;
     if (frameCount < 0) {
         mMoveFrames = -frameCount;
-        mFadeStartScale = 0x1000;
+        mFadeStartScale = FIXED12_UNIT;
     } else {
         mMoveFrames = 0;
         mFadeStartScale = mScale;
@@ -915,7 +915,7 @@ void InitSkyPlayer(CSkyPlayer *actor, SkyCamera *camera, CActorDataManage *actor
     }
     Vec3 pos = actor->mMapPosition;
     actor->mWorldPosition = pos;
-    actor->mScale = 0x1000;
+    actor->mScale = FIXED12_UNIT;
     actor->mYaw = 0;
 }
 
@@ -947,7 +947,7 @@ CSkyPlayer *CSkyPlayer::ClearTarget(CSkyEnemyObject *enemy) {
 void CSkyPlayer::StartControl() {
     mUnused26C = 0;
     mTargetEnemy = NULL;
-    mScale = 0x1000;
+    mScale = FIXED12_UNIT;
     mSpeed = 0;
     mAngle = 0;
     mFlags = mFlags & ~SKY_PLAYER_TARGET_LOCKED;
@@ -1269,7 +1269,7 @@ void CSkyPlayer::CDrawBlur::SubmitDraw(IDrawableListener *listener) {
             angleIndex = (u16) mAfterimages[i].mAngle >> 4;
             G3_RotZ(FX_SinCosTable_[angleIndex << 1], FX_SinCosTable_[(angleIndex << 1) + 1]);
             scale = mPlayer->GetPerspectiveScale(&((CDrawBlur *) this)->mAfterimages[i].mWorldPosition);
-            G3_Scale(scale, scale, 0x1000);
+            G3_Scale(scale, scale, FIXED12_UNIT);
             reg_G3_POLYGON_ATTR = 0x10000c0 | (mAfterimages[i].mAlpha << 0x10);
             mAfterimages[i].mCell->Draw(listener, 1);
         }

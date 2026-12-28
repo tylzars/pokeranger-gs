@@ -51,7 +51,7 @@ void CCaptureUpperPokemonScreen::ReleaseScreen() {
 }
 
 s32 CCaptureUpperPokemonScreen::UpdateScreen() {
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     return -2;
 }
 
@@ -221,7 +221,7 @@ void CCaptureUpperPartyScreen::ReleaseScreen() {
 }
 
 s32 CCaptureUpperPartyScreen::UpdateScreen() {
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     return -2;
 }
 

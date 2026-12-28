@@ -80,9 +80,9 @@ s32 SetSkyEnemyPositionSyscall(struct SetSkyEnemyPositionSyscallArgs *args) {
     s32 perspective;
     s32 scale;
 
-    x = args->mX * 0x1000;
-    y = args->mY * 0x1000;
-    z = -(args->mDepth * 0x1000);
+    x = args->mX * FIXED12_UNIT;
+    y = args->mY * FIXED12_UNIT;
+    z = -(args->mDepth * FIXED12_UNIT);
     enemy = (FindSkyEnemyObject(args->mEnemyId));
     if (enemy) {
         enemy->SetPositionXY(x, y);
@@ -352,7 +352,7 @@ s32 SetSkyEnemyMapPositionSyscall(struct EnemyMapPositionSyscallArgs *args) {
     Vec3 position;
 
     mapX = args->mMapX;
-    y = args->mY * 0x1000;
+    y = args->mY * FIXED12_UNIT;
     mapZ = args->mMapZ;
     enemy = (FindSkyEnemyObject(args->mEnemyId));
     if (enemy) {

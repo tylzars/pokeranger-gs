@@ -55,7 +55,7 @@ void CDoubleScreenColorFilter::AddToRenderer() {
 
 s32 CDoubleScreenColorFilter::SetupDraw(s32 depth, Vec2 *unused) {
     G3_Identity();
-    G3_Scale(0x1000000, 0x1000000, 0x1000);
+    G3_Scale(0x1000000, 0x1000000, FIXED12_UNIT);
     G3_Translate(0, 0, depth + 1);
     return 1;
 }

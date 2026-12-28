@@ -211,7 +211,7 @@ s32 CNameEntryScene::Update() {
     CPadKey *padKey = gKeyInput.GetPadKey();
     CTouchPanel *touch = gTouchInput.GetTouchPanel();
 
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     if (mState == NAME_ENTRY_STATE_INPUT && !gScreenFaders.IsFading(0)) {
         if (mPressTimer == 0 && mPressedButtonId == -1) {
             UpdatePageSelect();

@@ -225,8 +225,8 @@ BOOL CCommuContext::IsEveryPlayerNear(struct Vec2 center, s32 rangeX, s32 rangeY
     centerX = center.mX;
     for (i = 0; i < 4; i = (i + 1) & 0xff) {
         if (commuData->IsConnected(i) != 0) {
-            offsetY = (gCommuData.mPlayers[i].mPlayerState.mPosition[1] * 0x1000) - centerY;
-            if (AbsValue((gCommuData.mPlayers[i].mPlayerState.mPosition[0] * 0x1000) - centerX) > rangeX ||
+            offsetY = (gCommuData.mPlayers[i].mPlayerState.mPosition[1] * FIXED12_UNIT) - centerY;
+            if (AbsValue((gCommuData.mPlayers[i].mPlayerState.mPosition[0] * FIXED12_UNIT) - centerX) > rangeX ||
                 AbsValue(offsetY) > rangeY) {
                 return FALSE;
             }

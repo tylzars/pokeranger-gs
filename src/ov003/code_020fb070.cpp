@@ -153,7 +153,7 @@ void CCaptureResultState::SetupBlinkingText() {
     mObjFiles.UnloadCharFile();
     mObjFiles.UnloadPaletteFile();
     mCell.mFiles = &mObjFiles;
-    mCell.SetAnimation(0, 0x1000, 0);
+    mCell.SetAnimation(0, FIXED12_UNIT, 0);
     if (((gCurrentCaptureContext))->IsSkyCapture() == FALSE) {
         SetBgOffset(BG_MAIN_1, 0, 0);
     }

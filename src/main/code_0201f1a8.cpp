@@ -39,8 +39,8 @@ void MessageBanner::UpdateMissionClearBanner() {
             }
             mState = BANNER_MISSION_CLEAR_STATE_MEET;
             mStateFrames = 0;
-            mCells[2].SetAnimation(0, 0x1000, 0);
-            mCells[3].SetAnimation(1, 0x1000, 0);
+            mCells[2].SetAnimation(0, FIXED12_UNIT, 0);
+            mCells[3].SetAnimation(1, FIXED12_UNIT, 0);
             mCells[1].ClearCell();
             mCellPositions[1].mX = 0x81000;
             mCellPositions[1].mY = 0x2c000;
@@ -55,8 +55,8 @@ void MessageBanner::UpdateMissionClearBanner() {
             }
             mState = BANNER_MISSION_CLEAR_STATE_SPREAD;
             mStateFrames = 0;
-            mCells[4].SetAnimation(0, 0x1000, 0);
-            mCells[5].SetAnimation(1, 0x1000, 0);
+            mCells[4].SetAnimation(0, FIXED12_UNIT, 0);
+            mCells[5].SetAnimation(1, FIXED12_UNIT, 0);
             break;
         case BANNER_MISSION_CLEAR_STATE_SPREAD:
             mStateFrames++;
@@ -69,12 +69,12 @@ void MessageBanner::UpdateMissionClearBanner() {
                 mCellPositions[5].mX = 0xd8000;
             }
             if (mStateFrames == 1) {
-                mCells[6].SetAnimation(2, 0x1000, 0);
-                mCells[7].SetAnimation(2, 0x1000, 0);
-                mCells[8].SetAnimation(2, 0x1000, 0);
-                mCells[9].SetAnimation(2, 0x1000, 0);
-                mCells[10].SetAnimation(2, 0x1000, 0);
-                mCells[11].SetAnimation(2, 0x1000, 0);
+                mCells[6].SetAnimation(2, FIXED12_UNIT, 0);
+                mCells[7].SetAnimation(2, FIXED12_UNIT, 0);
+                mCells[8].SetAnimation(2, FIXED12_UNIT, 0);
+                mCells[9].SetAnimation(2, FIXED12_UNIT, 0);
+                mCells[10].SetAnimation(2, FIXED12_UNIT, 0);
+                mCells[11].SetAnimation(2, FIXED12_UNIT, 0);
             }
             if (mStateFrames > 1) {
                 mCellPositions[6].mX -= 0xc000;
@@ -107,14 +107,14 @@ void MessageBanner::UpdateMissionClearBanner() {
             }
             mState = BANNER_MISSION_CLEAR_STATE_SHRINK;
             mStateFrames = 0;
-            mCells[1].SetAnimation(0, 0x1000, 0);
+            mCells[1].SetAnimation(0, FIXED12_UNIT, 0);
             break;
         case BANNER_MISSION_CLEAR_STATE_SHRINK:
             mStateFrames++;
             value = 0x2000 - mStateFrames * 0x100;
             mCells[1].mScaleX = value;
             mCells[1].mScaleY = value;
-            if (value != 0x1000) {
+            if (value != FIXED12_UNIT) {
                 return;
             }
             mState = BANNER_MISSION_CLEAR_STATE_PAUSE;
@@ -127,7 +127,7 @@ void MessageBanner::UpdateMissionClearBanner() {
             }
             mState = BANNER_MISSION_CLEAR_STATE_ZOOM;
             mStateFrames = 0;
-            mCells[0].SetAnimation(1, 0x1000, 0);
+            mCells[0].SetAnimation(1, FIXED12_UNIT, 0);
             gScreenFaders.StartFadeOut(0, 10, FADE_COLOR_WHITE);
             break;
         case BANNER_MISSION_CLEAR_STATE_ZOOM:
@@ -135,7 +135,7 @@ void MessageBanner::UpdateMissionClearBanner() {
             if (mStateFrames == 10) {
                 gScreenFaders.StartFadeIn(0, 10, FADE_COLOR_WHITE);
             }
-            value = mStateFrames * 0x140 + 0x1000;
+            value = mStateFrames * 0x140 + FIXED12_UNIT;
             mCells[0].mScaleX = value;
             mCells[0].mScaleY = value;
             if (value < 0x2000) {
@@ -202,10 +202,10 @@ void MessageBanner::UpdateMissionClearBanner() {
             mCells[9].mIsBlended = FALSE;
             mCells[10].mIsBlended = FALSE;
             mCells[11].mIsBlended = FALSE;
-            mCells[0].mScaleX = 0x1000;
-            mCells[0].mScaleY = 0x1000;
-            mCells[1].mScaleX = 0x1000;
-            mCells[1].mScaleY = 0x1000;
+            mCells[0].mScaleX = FIXED12_UNIT;
+            mCells[0].mScaleY = FIXED12_UNIT;
+            mCells[1].mScaleX = FIXED12_UNIT;
+            mCells[1].mScaleY = FIXED12_UNIT;
             mState = BANNER_MISSION_CLEAR_STATE_WAIT_SOUND;
             mStateFrames = 0;
             break;

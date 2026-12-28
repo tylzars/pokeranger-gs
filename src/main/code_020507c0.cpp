@@ -23,7 +23,7 @@ void CActorEffect::ResetParams() {
     mSpeedLimit = 0;
     mUseSpeedChange = FALSE;
     mAnglePerCall = 0;
-    mFadeScale = 0x1000;
+    mFadeScale = FIXED12_UNIT;
 }
 
 void CActorEffect::ResetParamsTwin() {
@@ -35,7 +35,7 @@ void CActorEffect::ResetParamsTwin() {
     mUseSpeedChange = FALSE;
     mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
     mAnglePerCall = 0;
-    mFadeScale = 0x1000;
+    mFadeScale = FIXED12_UNIT;
 }
 
 void CActorEffect::Update(s32 elapsedFrames) {
@@ -165,7 +165,7 @@ s32 CActorEffect::UpdateFade() {
     if (mEffectState == EFFECT_STATE_START) {
         if (mStartFadeKind == EFFECT_FADE_BY_SCALE) {
             if (mStateFrames >= mStartDuration) {
-                mFadeScale = 0x1000;
+                mFadeScale = FIXED12_UNIT;
             } else {
                 frames = mStateFrames << 0xc;
                 length = mStartDuration << 0xc;
@@ -185,8 +185,8 @@ s32 CActorEffect::UpdateFade() {
     }
     if (mEndFadeKind == EFFECT_FADE_BY_SCALE) {
         if (mStateFrames >= mEndDuration) {
-            mFadeScale = 0x1000;
-            return 0x1000;
+            mFadeScale = FIXED12_UNIT;
+            return FIXED12_UNIT;
         }
         remaining = mEndDuration - mStateFrames << 0xc;
         endLength = mEndDuration << 0xc;
@@ -322,7 +322,7 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
                         scaleX = ray->mScaleLimit;
                     }
                     self->mDrawImp.mScaleX = scaleX;
-                    self->mDrawImp.mScaleY = 0x1000;
+                    self->mDrawImp.mScaleY = FIXED12_UNIT;
                     SetRayEnd(self, self->mMotionAngle, scaleX << 7);
                 } else if (ray->mAnglePerCall != 0) {
                     self->mMotionAngle += ray->mAnglePerCall;
@@ -461,7 +461,7 @@ s32 CActorEffect::StartEffect(s32 startDuration, s32 mainDuration, s32 endDurati
     mStartDuration = startDuration;
     mMainDuration = mainDuration;
     mEndDuration = endDuration;
-    mFadeScale = 0x1000;
+    mFadeScale = FIXED12_UNIT;
     mAlpha = 0x1f;
     if (startDuration) {
         if (mStartFadeKind == EFFECT_FADE_BY_SCALE) {
@@ -493,7 +493,7 @@ s32 CActorEffect::StopEffect(s32 endDuration) {
         mMover.HoldPosition();
     }
     if (mMotionKind == EFFECT_MOTION_RAY) {
-        mFadeScale = 0x1000;
+        mFadeScale = FIXED12_UNIT;
     }
     mAlpha = 0x1f;
     SetupStateAnim();
@@ -656,7 +656,7 @@ void CActorEffect::StartMotion() {
         case EFFECT_MOTION_RAY:
             mMotionAngle = mMotionParams.mRay.mAngle;
             mDrawImp.mScaleX = 0;
-            mDrawImp.mScaleY = 0x1000;
+            mDrawImp.mScaleY = FIXED12_UNIT;
             SetFacingAngle(mMotionAngle);
             mDrawImp.SetRotationTwin(mMotionAngle);
             mRayStart = *GetPosition();
@@ -683,7 +683,7 @@ void CActorEffect::StartMotion() {
 void CActorEffect::StartScaleAnim() {
     s32 kind;
 
-    mAnimScale = 0x1000;
+    mAnimScale = FIXED12_UNIT;
     kind = mScaleAnimKind;
     if (kind != EFFECT_SCALE_ANIM_PING_PONG) {
         if (kind == EFFECT_SCALE_ANIM_ONCE) {

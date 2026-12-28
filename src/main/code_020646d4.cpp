@@ -335,7 +335,7 @@ s32 SetTutorialCellObjectAnimSyscall(struct SetTutorialCellObjectAnimSyscallArgs
     animIndex = args->mAnimIndex;
     object = GetTutorialObject(args->mObjectId);
     if (object != NULL) {
-        object->SetCellAnim(animIndex, 0x1000);
+        object->SetCellAnim(animIndex, FIXED12_UNIT);
     }
     return 0;
 }

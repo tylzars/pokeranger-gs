@@ -12,7 +12,7 @@
 
 void DemoCamera::Init(s32 pitch, Vec3 *target) {
     mFlags = mFlags | DEMO_CAMERA_ON;
-    MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &mProjectionMtx);
+    MTX_PerspectiveW(0x800, 0xddb, 0x1555, FIXED12_UNIT, 0x800000, FIXED12_UNIT, &mProjectionMtx);
     mDefaultTarget.x = 0;
     mDefaultTarget.y = 0;
     mDefaultTarget.z = 0;

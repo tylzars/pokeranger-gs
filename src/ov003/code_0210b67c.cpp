@@ -55,7 +55,7 @@ void CSkyDirectionActor::Draw() {
         product = alpha * actorAlpha;
         alpha = product / 0x1f;
     }
-    if (alpha < 0x1000) {
+    if (alpha < FIXED12_UNIT) {
         return;
     }
     mDrawImp.mAlpha = alpha >> 0xc;

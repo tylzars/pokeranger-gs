@@ -58,7 +58,7 @@ void CCapturePlayer::InitResultValues() {
         mPowerGain = 0;
         mGaugeMaxGain = 0;
         mIsLevelUp = FALSE;
-        mPointsBarRate = 0x1000;
+        mPointsBarRate = FIXED12_UNIT;
         return;
     }
     points = mEarnedPoints + mLevelPoints;
@@ -91,12 +91,12 @@ void CCapturePlayer::InitResultValues() {
     mShownPointsNeeded = startRow->mPointsNeeded;
     mShownPowerGain = 0;
     mShownGaugeMaxGain = 0;
-    mBarPointsFx = mLevelPoints * 0x1000;
+    mBarPointsFx = mLevelPoints * FIXED12_UNIT;
     mCountedPointsFx = 0;
     pointsFx = mBarPointsFx;
-    neededFx = mShownPointsNeeded * 0x1000;
-    mPointsBarRate = (((s64) pointsFx * 0x1000) / neededFx);
-    fullBarFx = mShownPointsNeeded * 0x1000;
+    neededFx = mShownPointsNeeded * FIXED12_UNIT;
+    mPointsBarRate = (((s64) pointsFx * FIXED12_UNIT) / neededFx);
+    fullBarFx = mShownPointsNeeded * FIXED12_UNIT;
 // a full level of points takes 32 calls of UpdatePointCount
     mPointsPerFrameFx = (((s64) fullBarFx << 0xc) / 0x20000);
     pointsLeft = mShownPointsNeeded - mLevelPoints;
@@ -137,7 +137,7 @@ void CCapturePlayer::SkipPointCount() {
     neededFx = mShownPointsNeeded << 0xc;
     mPointsBarRate = (((s64) pointsFx << 0xc) / neededFx);
     if (mLevel == 0x63) {
-        mPointsBarRate = 0x1000;
+        mPointsBarRate = FIXED12_UNIT;
     }
 }
 
@@ -177,7 +177,7 @@ s32 CCapturePlayer::UpdatePointCount() {
         mCountedPointsFx = mCountedPointsFx + mPointsPerFrameFx;
         pointsNeeded = mShownPointsNeeded;
         pointsFx = mBarPointsFx;
-        neededFx = pointsNeeded * 0x1000;
+        neededFx = pointsNeeded * FIXED12_UNIT;
         if (pointsFx >= pointsNeeded << 0xc) {
             mBarPointsFx = 0;
             mCountedPointsFx = 0;
@@ -202,7 +202,7 @@ s32 CCapturePlayer::UpdatePointCount() {
             mOverflowPoints = newOverflow;
             fullBarFx = mShownPointsNeeded << 0xc;
             mPointsPerFrameFx = (((s64) fullBarFx << 0xc) / 0x20000);
-            mPointsBarRate = 0x1000;
+            mPointsBarRate = FIXED12_UNIT;
         } else {
             mPointsBarRate = (((s64) pointsFx << 0xc) / neededFx);
         }

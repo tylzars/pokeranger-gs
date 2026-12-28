@@ -35,7 +35,7 @@ CSkyContext gSkyContextObject;
 
 void SkyCamera::Init(s32 pitch, Vec3 *target) {
     mFlags = mFlags | SKY_CAMERA_ON;
-    MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &mProjectionMtx);
+    MTX_PerspectiveW(0x800, 0xddb, 0x1555, FIXED12_UNIT, 0x800000, FIXED12_UNIT, &mProjectionMtx);
     mDefaultTarget.x = 0;
     mDefaultTarget.y = 0;
     mDefaultTarget.z = 0;
@@ -167,11 +167,11 @@ BOOL SkyCamera::ProjectToScreen(Vec3 *point, s32 *screenX, s32 *screenY) {
     inverseW = FX_GetDivResultFx64c();
     scaledX = inverseW * clipX + 0x80000000;
     intermediate = scaledX >> 32;
-    halfX = intermediate + 0x1000 >> 1;
+    halfX = intermediate + FIXED12_UNIT >> 1;
     *screenX = (halfX << 8) - halfX + 0x800 >> 0xc;
     scaledY = (inverseW * clipY + 0x80000000);
     intermediate = 0xbf;
-    *screenY = intermediate - (((s32) (scaledY >> 32) + 0x1000 >> 1) * 0xbf + 0x800 >> 0xc);
+    *screenY = intermediate - (((s32) (scaledY >> 32) + FIXED12_UNIT >> 1) * 0xbf + 0x800 >> 0xc);
     return TRUE;
 }
 

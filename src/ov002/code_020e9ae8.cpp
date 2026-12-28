@@ -131,9 +131,10 @@ struct SpotDirection {
 
 void CFieldPartnerPokemonState::ArrangeAround(struct Vec2 *position) {
     static SpotDirection sSpotDirections[8] = {
-        SpotDirection(0x1000, 0x1000),  SpotDirection(0, 0x1000),        SpotDirection(-0x1000, 0x1000),
-        SpotDirection(-0x1000, 0),      SpotDirection(-0x1000, -0x1000), SpotDirection(0, -0x1000),
-        SpotDirection(0x1000, -0x1000), SpotDirection(0x1000, 0),
+        SpotDirection(FIXED12_UNIT, FIXED12_UNIT),   SpotDirection(0, FIXED12_UNIT),
+        SpotDirection(-FIXED12_UNIT, FIXED12_UNIT),  SpotDirection(-FIXED12_UNIT, 0),
+        SpotDirection(-FIXED12_UNIT, -FIXED12_UNIT), SpotDirection(0, -FIXED12_UNIT),
+        SpotDirection(FIXED12_UNIT, -FIXED12_UNIT),  SpotDirection(FIXED12_UNIT, 0),
     };
     u32 i;
     s32 directionX;

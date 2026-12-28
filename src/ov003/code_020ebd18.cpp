@@ -51,8 +51,8 @@ void CapturePartyAssistManage::Update(s32 frames) {
                 isLoaded = mCurrentAssist->mLoadState == CAPTURE_PARTY_ASSIST_LOAD_READY;
                 if (isLoaded != FALSE) {
                     placeActor = mEntryActor;
-                    placeActor->mDrawImp.mScaleX = 0x1000;
-                    placeActor->mDrawImp.mScaleY = 0x1000;
+                    placeActor->mDrawImp.mScaleX = FIXED12_UNIT;
+                    placeActor->mDrawImp.mScaleY = FIXED12_UNIT;
                     mCurrentAssist->Enter(this, mPlaceAngle, mEntryActor);
                     mState = ASSIST_MANAGE_STATE_ACTING;
                 }
@@ -128,8 +128,8 @@ void CapturePartyAssistManage::UpdateShadow(s32 frames) {
         placedShadow = mShadow;
         placedShadow->SetPosition(&shadowPos);
         headroom = 0x60000 - (actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset + GetAnimHeight(actor));
-        baseScale = mCurrentAssist->mPokeParam->mShadowScale * 0x1000 >> 6;
-        share = (((s64) headroom * 0x1000) / 0x60000);
+        baseScale = mCurrentAssist->mPokeParam->mShadowScale * FIXED12_UNIT >> 6;
+        share = (((s64) headroom * FIXED12_UNIT) / 0x60000);
         scale = FX_Mul(baseScale, share);
         scaledShadow = mShadow;
         scaledShadow->mDrawImp.mScaleX = scale;
@@ -373,8 +373,8 @@ BOOL CapturePartyAssistManage::SetCurrentAssist(s32 index) {
     current->ResetParams();
     actor = &mEntryActors[mCurrentAssistIndex];
     mEntryActor = actor;
-    actor->mDrawImp.mScaleX = 0x1000;
-    actor->mDrawImp.mScaleY = 0x1000;
+    actor->mDrawImp.mScaleX = FIXED12_UNIT;
+    actor->mDrawImp.mScaleY = FIXED12_UNIT;
     mEntryActor->mHeightMotion.mBaseHeight = 0;
     mEntryActor->mDrawImp.mPolygonId = 0x25;
     mEntryActor->mAlpha = 0x10;
@@ -455,8 +455,8 @@ BOOL CapturePartyAssistManage::StartAssistHitLeave() {
     if (mState != ASSIST_MANAGE_STATE_ACTING) {
         mEntryActor->mHeightMotion.mBaseHeight = 0;
         actor = mEntryActor;
-        actor->mDrawImp.mScaleX = 0x1000;
-        actor->mDrawImp.mScaleY = 0x1000;
+        actor->mDrawImp.mScaleX = FIXED12_UNIT;
+        actor->mDrawImp.mScaleY = FIXED12_UNIT;
         mCurrentAssist->Enter(this, mPlaceAngle, mEntryActor);
         mState = ASSIST_MANAGE_STATE_ACTING;
     }

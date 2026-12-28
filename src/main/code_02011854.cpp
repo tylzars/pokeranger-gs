@@ -143,7 +143,7 @@ BOOL CellAnimPlayer::Advance(s32 elapsed, s32 isForced) {
     frameTime = mFrameTimer;
     if (frameTime > 0) {
         if (elapsed != 0) {
-            stepLessFrame = elapsed - 0x1000;
+            stepLessFrame = elapsed - FIXED12_UNIT;
             mFrameTimer = frameTime - elapsed;
             stepLessFrameSquared = MUL_FIXED12_ROUNDED(stepLessFrame, stepLessFrame);
             if (mVelocityX != 0) {

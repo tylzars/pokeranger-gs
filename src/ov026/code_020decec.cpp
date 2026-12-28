@@ -273,7 +273,7 @@ void CMultiPlayQuestExperience::CalcResult() {
     mEndGainedPoints = gained;
     mGaugeMaxGain = 0;
     mPowerGain = 0;
-    startNeededFx = startNeeded * 0x1000;
+    startNeededFx = startNeeded * FIXED12_UNIT;
     mLevelsRemaining = mEndLevel - mStartLevel;
     mShownPoints = mStartPoints;
     mShownLevel = mStartLevel;

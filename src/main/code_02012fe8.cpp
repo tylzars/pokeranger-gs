@@ -137,12 +137,12 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
             s32 endT = height << 12;
 
             if (oam.bits.mFlipX) {
-                startS = endS - 0x1000;
-                endS = -0x1000;
+                startS = endS - FIXED12_UNIT;
+                endS = -FIXED12_UNIT;
             }
             if (oam.bits.mFlipY) {
-                startT = endT - 0x1000;
-                endT = -0x1000;
+                startT = endT - FIXED12_UNIT;
+                endT = -FIXED12_UNIT;
             }
 
             u32 oamX = GetOamX(&oam);
@@ -179,7 +179,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
             if (i == 0) {
                 AddCommandListVertex(list, (s16) x, y, 0);
             } else {
-                AddCommandListVertexDiff(list, x - previousRight, y - previousTop, -0x1000 >> 12);
+                AddCommandListVertexDiff(list, x - previousRight, y - previousTop, -FIXED12_UNIT >> 12);
             }
             AddCommandListTexCoord(list, startS, endT);
             AddCommandListVertexXy(list, x, y + height);

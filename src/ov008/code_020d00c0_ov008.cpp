@@ -238,7 +238,7 @@ s32 CBrowserScene::Update() {
 
     if (mState == BROWSER_SCENE_STATE_FADE_IN) {
         if (gScreenFaders.IsFading(0) != FALSE) {
-            mMenuManager.Update(0x1000);
+            mMenuManager.Update(FIXED12_UNIT);
             if (mPokemonDetail.mIsReloadPending == FALSE && mViewKind == BROWSER_VIEW_LIST) {
                 pokemonId = mListedPokemonIds[mMenuManager.GetScrollSelectedIndex()];
                 if (pokemonId != mPokemonDetail.mPokemonId) {
@@ -253,7 +253,7 @@ s32 CBrowserScene::Update() {
         mState = BROWSER_SCENE_STATE_INPUT;
         mMenuManager.SetScrollListEnabled(TRUE);
     }
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     if (mPokemonDetail.mIsReloadPending == FALSE && mViewKind == BROWSER_VIEW_LIST) {
         pokemonId = mListedPokemonIds[mMenuManager.GetScrollSelectedIndex()];
         if (pokemonId != mPokemonDetail.mPokemonId) {

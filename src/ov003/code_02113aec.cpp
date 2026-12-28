@@ -119,7 +119,7 @@ void SkyAreaMessage::Update(s32 frames) {
         controls->mFieldIndex = -1;
         controls->mFlags &= ~SKY_CONTROL_CAN_DESCEND;
         position.mY = -0x12000;
-        mMessage.StartMoveBySpeed(&position, 0x1000);
+        mMessage.StartMoveBySpeed(&position, FIXED12_UNIT);
         mMessageIndex = -1;
     } else {
         s32 fieldIndex = mFieldIndex;
@@ -129,7 +129,7 @@ void SkyAreaMessage::Update(s32 frames) {
             controls->mFlags |= SKY_CONTROL_CAN_DESCEND;
         }
         position.mY = 0;
-        mMessage.StartMoveBySpeed(&position, 0x1000);
+        mMessage.StartMoveBySpeed(&position, FIXED12_UNIT);
     }
     mMessage.Update(frames);
     mFlags &= ~(SKY_AREA_MESSAGE_REQUESTED | SKY_AREA_MESSAGE_BLOCKED);

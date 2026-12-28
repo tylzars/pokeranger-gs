@@ -59,14 +59,14 @@ void CMenuButton::OnHit(s32 unused, s32 unusedSecond) {}
 
 void CMenuButton::InitCell(s32 fileIndex, s32 seqIndex) {
     mCell.mFiles = mMenu->mObjFiles[fileIndex];
-    mCell.SetAnimation(seqIndex, 0x1000, 0);
+    mCell.SetAnimation(seqIndex, FIXED12_UNIT, 0);
 }
 
 void CMenuButton::SetAnimation(s32 seqIndex) {
     if (seqIndex == mCell.mSourceIndex) {
         return;
     }
-    mCell.SetAnimation(seqIndex, 0x1000, 0);
+    mCell.SetAnimation(seqIndex, FIXED12_UNIT, 0);
 }
 
 void CMenuButton::SetTouchableAndDrawLayer(BOOL isTouchable, s32 drawLayer) {
@@ -90,10 +90,10 @@ void CMenuButton::DisableBlend() {
 void CMenuButton::StartMove(s32 x, s32 y, s32 frames) {
     frames = frames > 0 ? frames : 1;
     mIsMoving = TRUE;
-    mTargetX = x * 0x1000;
-    mTargetY = y * 0x1000;
-    mMoveX = mX * 0x1000;
-    mMoveY = mY * 0x1000;
+    mTargetX = x * FIXED12_UNIT;
+    mTargetY = y * FIXED12_UNIT;
+    mMoveX = mX * FIXED12_UNIT;
+    mMoveY = mY * FIXED12_UNIT;
     mMoveTimer = frames;
     mMoveDelayTimer = 0;
     mMoveXPerFrame = (mTargetX - mMoveX) / mMoveTimer;

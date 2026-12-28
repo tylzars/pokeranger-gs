@@ -860,7 +860,7 @@ LineSegment *CCaptureStylerLine::FindRayHit(struct Segment *ray, s32 radius) {
     if (CLineBase::mPointCount < 2) {
         return NULL;
     }
-    startCircle.mRadius = radius + 0x1000;
+    startCircle.mRadius = radius + FIXED12_UNIT;
     for (position = 0; position < CLineBase::mPointCount - 1; position++) {
         struct LineSegment *segments = mSegments;
         index = GetRingIndex(this, position);

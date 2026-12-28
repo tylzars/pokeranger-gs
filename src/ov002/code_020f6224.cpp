@@ -466,7 +466,7 @@ s32 CFieldActor::StartLeavingView(struct Vec2 viewCenter) {
     mLeaveViewCenter.mX = viewCenter.mX;
     mLeaveViewCenter.mY = viewCenter.mY;
     diffX = GetPosition()->mX - viewCenter.mX;
-    side = AbsValue(diffX) < 0x1000 ? RandomBelow(2) : diffX <= 0;
+    side = AbsValue(diffX) < FIXED12_UNIT ? RandomBelow(2) : diffX <= 0;
     mLeaveState = FIELD_ACTOR_LEAVE_MOVE;
     if (side == 0) {
         leftViewX = viewCenter.mX;

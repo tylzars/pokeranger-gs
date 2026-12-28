@@ -98,8 +98,8 @@ void CBossProduceScene::LoadResource() {
         scene->mFrames = 0;
         affine._[1] = 0;
         affine._[2] = 0;
-        affine._[0] = 0x1000;
-        affine._[3] = 0x1000;
+        affine._[0] = FIXED12_UNIT;
+        affine._[3] = FIXED12_UNIT;
         G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &affine, 0x80, 0xa0, 0, scene->mScrollY);
         G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &affine, 0x80, 0xa0, 0, 0x40);
         gScreenFaders.SetMinBrightness(0);
@@ -133,16 +133,16 @@ void CBossProduceScene::ReleaseResource() {
 s32 CBossProduceScene::Update() {
     SoundManager *sound = &gSoundManager;
 
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     if (mBossIndex >= 0) {
         switch (mState) {
             case BOSS_PRODUCE_STATE_SLIDE: {
                 mScrollY += 8;
                 s32 matrix[4];
-                matrix[0] = 0x1000;
+                matrix[0] = FIXED12_UNIT;
                 matrix[1] = 0;
                 matrix[2] = 0;
-                matrix[3] = 0x1000;
+                matrix[3] = FIXED12_UNIT;
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0x80, 0xa0, 0, mScrollY);
                 if (mScrollY == 0x40) {
                     mState = BOSS_PRODUCE_STATE_ZOOM;
@@ -159,7 +159,7 @@ s32 CBossProduceScene::Update() {
             }
             case BOSS_PRODUCE_STATE_ZOOM: {
                 mFrames++;
-                s32 scale = 0x1000 - mFrames * 0x66;
+                s32 scale = FIXED12_UNIT - mFrames * 0x66;
                 s32 zoomMatrix[4];
                 zoomMatrix[0] = scale;
                 zoomMatrix[1] = 0;
@@ -196,7 +196,7 @@ s32 CBossProduceScene::Update() {
                 break;
             case BOSS_PRODUCE_STATE_SECOND_ZOOM: {
                 mFrames++;
-                s32 secondScale = 0x1000 - mFrames * 0x66;
+                s32 secondScale = FIXED12_UNIT - mFrames * 0x66;
                 s32 secondMatrix[4];
                 secondMatrix[0] = secondScale;
                 secondMatrix[1] = 0;

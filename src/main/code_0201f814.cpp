@@ -68,8 +68,8 @@ void MessageBanner::UpdatePichuBanner() {
             return;
         case BANNER_PICHU_STATE_BOUNCE:
             mStateFrames = mStateFrames + 1;
-            mCellPositions[0].mY = mCellPositions[0].mY - 0x1000;
-            mCellPositions[1].mY = mCellPositions[1].mY - 0x1000;
+            mCellPositions[0].mY = mCellPositions[0].mY - FIXED12_UNIT;
+            mCellPositions[1].mY = mCellPositions[1].mY - FIXED12_UNIT;
             riseFrames = mStateFrames;
             if (riseFrames != 4) {
                 return;

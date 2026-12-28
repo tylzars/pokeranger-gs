@@ -196,7 +196,7 @@ void CEnvEffectRain::SubmitDraw(IDrawableListener *listener) {
             G3_Translate(drop->mX, dropY, 0);
             G3_RotZ(drop->mSin, drop->mCos);
             dropScaleY = drop->mScaleY;
-            G3_Scale(drop->mScaleX, dropScaleY, 0x1000);
+            G3_Scale(drop->mScaleX, dropScaleY, FIXED12_UNIT);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
             drop++;
@@ -220,7 +220,7 @@ void CEnvEffectRain::SubmitDraw(IDrawableListener *listener) {
                 splashY = splash->mY;
                 G3_Translate(splash->mX, splashY, 0);
                 splashScaleY = splash->mScaleY;
-                G3_Scale(splash->mScaleX, splashScaleY, 0x1000);
+                G3_Scale(splash->mScaleX, splashScaleY, FIXED12_UNIT);
                 MI_SendGXCommand(3, mQuadLists[1], mQuadListSizes[1]);
             }
             G3_PopMtx(1);
@@ -278,7 +278,7 @@ void CEnvEffectRain::InitParticles(s32 unused) {
         sprite->mPositionX = (sprite->mX + mViewX) << 12;
         sprite->mPositionY = (sprite->mY + mViewY) << 12;
         sprite->mVelocityX = sprite->mVelocityY = 0;
-        sprite->mScaleX = sprite->mScaleY = 0x1000;
+        sprite->mScaleX = sprite->mScaleY = FIXED12_UNIT;
         mParamRecords[1]->InitTexAnim(&sprite->mTexAnim);
         InitAlphaRamp(&gRainSplashFadeOutRamp, &sprite->mFade);
     }

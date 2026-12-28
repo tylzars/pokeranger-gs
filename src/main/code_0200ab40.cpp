@@ -305,8 +305,8 @@ CG2DCell::CG2DCell() {
     mSourceIndex = 0;
     mAnimSpeed = 0;
     ClearDrawResults();
-    mScaleX = 0x1000;
-    mScaleY = 0x1000;
+    mScaleX = FIXED12_UNIT;
+    mScaleY = FIXED12_UNIT;
     mAngle = 0;
     mPaletteNumber = -1;
     mPriority = -1;
@@ -316,8 +316,8 @@ CG2DCell::CG2DCell() {
 CG2DCell::~CG2DCell() {}
 
 void CG2DCell::ResetDrawParams() {
-    mScaleX = 0x1000;
-    mScaleY = 0x1000;
+    mScaleX = FIXED12_UNIT;
+    mScaleY = FIXED12_UNIT;
     mAngle = 0;
     mPaletteNumber = -1;
     mPriority = -1;

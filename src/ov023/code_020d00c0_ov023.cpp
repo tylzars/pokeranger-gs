@@ -152,15 +152,15 @@ void CWaterScene::DrawWaterGraphics() {
     if (state) {
         state->Draw();
     }
-    MTX_OrthoW(0, 0x100000, 0, 0xc0000, -0x1000, 0x1000, 0x18000, (MtxFx44 *) projectionMtx);
-    MTX_RotZ44_(offsetMtx, -0x1000, 0);
+    MTX_OrthoW(0, 0x100000, 0, 0xc0000, -FIXED12_UNIT, FIXED12_UNIT, 0x18000, (MtxFx44 *) projectionMtx);
+    MTX_RotZ44_(offsetMtx, -FIXED12_UNIT, 0);
     projection = projectionMtx;
     MTX_Concat44((const MtxFx44 *) projection, (const MtxFx44 *) offsetMtx, (MtxFx44 *) projection);
     G3_MtxMode(GX_MTXMODE_PROJECTION);
     G3_LoadMtx44(projectionMtx);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(GX_MTXMODE_POSITION);
-    G3_Scale(0x1000000, 0x1000000, 0x1000);
+    G3_Scale(0x1000000, 0x1000000, FIXED12_UNIT);
     MultCameraViewMatrix(&context->mCamera);
     reg_G3_MTX_STORE = 0;
     renderer->Draw();

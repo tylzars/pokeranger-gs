@@ -151,15 +151,17 @@ MassEmitterStateFunc gMassEmitterStateFuncs[20] = {
     &CEnvEffMassEmitter::AdvanceRadialParticle,        &CEnvEffMassEmitter::AdvanceGrowingFlashingOrbitParticle,
     &CEnvEffMassEmitter::AdvanceFadingRadialParticle,  &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle};
 const struct AlphaRampPreset gMassEmitterFadeOutRamp = {2, {0, 0}, 4096, -128, 0};
-const struct AlphaRampPreset gMassEmitterStopFadeRamp = {2, {0, 0}, 0x1000, -64, 0};
+const struct AlphaRampPreset gMassEmitterStopFadeRamp = {2, {0, 0}, FIXED12_UNIT, -64, 0};
 const struct AlphaRampPreset gMassEmitterFastFadeRamp = {2, {0, 0}, 2048, -256, 0};
-const struct AlphaRampPreset gMassEmitterFastestFadeRamp = {2, {0, 0}, 0x1000, -512, 0};
-const struct AlphaRampPreset gMassEmitterFadeInRamp = {1, {0, 0}, 0, 0x400, 0x1000};
+const struct AlphaRampPreset gMassEmitterFastestFadeRamp = {2, {0, 0}, FIXED12_UNIT, -512, 0};
+const struct AlphaRampPreset gMassEmitterFadeInRamp = {1, {0, 0}, 0, 0x400, FIXED12_UNIT};
 const struct AlphaRampPreset gMassEmitterBrightenRamp = {1, {0, 0}, 0xa80, 0x40, 0xd68};
 const struct AlphaRampPreset gMassEmitterDimRamp = {2, {0, 0}, 0xd00, -128, 0xb00};
-const struct AlphaRampPreset gMassEmitterFallFadeRamp = {2, {0, 0}, 0x1000, -64, 0};
-const struct ScaleAnimPreset gMassEmitterOrbitStopScaleAnim = {0x1000, 0x1000, 5, 0x66, 0x1800, 0, 0x3000, 0, 0, 0};
-const struct ScaleAnimPreset gMassEmitterFlashingStopScaleAnim = {0x1000, 0x1000, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
+const struct AlphaRampPreset gMassEmitterFallFadeRamp = {2, {0, 0}, FIXED12_UNIT, -64, 0};
+const struct ScaleAnimPreset gMassEmitterOrbitStopScaleAnim = {
+    FIXED12_UNIT, FIXED12_UNIT, 5, 0x66, 0x1800, 0, 0x3000, 0, 0, 0};
+const struct ScaleAnimPreset gMassEmitterFlashingStopScaleAnim = {
+    FIXED12_UNIT, FIXED12_UNIT, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
 
 void CEnvEffMassEmitter::Advance() {
     s32 timer;
@@ -218,7 +220,7 @@ static inline void DrawParticleGroup(CEnvEffMassEmitter *emitter, s32 group) {
             G3_Translate(particle->mX, particle->mY, 0);
             G3_RotZ(particle->mSin, particle->mCos);
             G3_Translate(particle->mPivotOffsetX, particle->mPivotOffsetY, 0);
-            G3_Scale(particle->mScaleAnim.mValues.mScaleX, particle->mScaleAnim.mValues.mScaleY, 0x1000);
+            G3_Scale(particle->mScaleAnim.mValues.mScaleX, particle->mScaleAnim.mValues.mScaleY, FIXED12_UNIT);
             MI_SendGXCommand(3, emitter->mQuadLists[group], emitter->mQuadListSizes[group]);
         }
         G3_PopMtx(1);

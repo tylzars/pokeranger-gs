@@ -16,7 +16,7 @@ void CSkyPlayerControl::Init(CSkyContext *context) {
             control->mNormalSpeedMax = 0x1800;
             boostSpeedMax = 0x2800;
         } else {
-            control->mNormalSpeedMax = 0x1000;
+            control->mNormalSpeedMax = FIXED12_UNIT;
             boostSpeedMax = 0x2000;
         }
         control->mBoostSpeedMax = boostSpeedMax;

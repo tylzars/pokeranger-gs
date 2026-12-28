@@ -197,10 +197,10 @@ s32 CStylerCustomScene::Update() {
     s32 state;
 
     if (mState == STYLER_CUSTOM_STATE_INPUT && gScreenFaders.IsFading(0) != FALSE) {
-        mMenuManager.Update(0x1000);
+        mMenuManager.Update(FIXED12_UNIT);
         return -2;
     }
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     if (mIsTutorial == TRUE) {
         UpdateTutorial();
     }

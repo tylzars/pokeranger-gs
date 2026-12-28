@@ -83,8 +83,8 @@ void CMultiPlayQuestDictionaryScene::SetSubBgControls() {
     reg_G2S_DB_BG3OFS = 0;
     affine._[1] = 0;
     affine._[2] = 0;
-    affine._[0] = 0x1000;
-    affine._[3] = 0x1000;
+    affine._[0] = FIXED12_UNIT;
+    affine._[3] = FIXED12_UNIT;
     G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) &affine, 0x80, 0x60, 0, 0);
 }
 
@@ -515,7 +515,7 @@ void CMultiPlayQuestDictionaryScene::SetState(s32 state) {
             } else {
                 mListKind = DICTIONARY_LIST_NONE;
                 SetListKind(listKind, TRUE);
-                mMenuManager.Update(0x1000);
+                mMenuManager.Update(FIXED12_UNIT);
                 UpdateScrollList();
             }
             mPageIndex = 0;

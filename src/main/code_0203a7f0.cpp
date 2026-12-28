@@ -164,7 +164,7 @@ void CEnvEffectEventSign::SubmitDraw(IDrawableListener *listener) {
             translateY = sprite->mY;
             G3_Translate(sprite->mX, translateY, 0);
             scaleY = mScaleAnim.mValues.mScaleY;
-            G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, 0x1000);
+            G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, FIXED12_UNIT);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
             sprite++;

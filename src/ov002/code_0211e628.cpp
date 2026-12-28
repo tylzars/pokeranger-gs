@@ -553,8 +553,8 @@ s32 SetClearEffectSideOffsetSyscall(struct SetClearEffectSideOffsetSyscallArgs *
     struct Vec2 offset;
 
     side = args->mSide;
-    offset.mX = args->mX * 0x1000;
-    offset.mY = args->mY * 0x1000;
+    offset.mX = args->mX * FIXED12_UNIT;
+    offset.mY = args->mY * FIXED12_UNIT;
     struct Vec2 offsetCopy = offset;
     gFieldTargetClearState.mWork.mEffects.mPointEffects[side].mSideOffset = offsetCopy;
     return 0;

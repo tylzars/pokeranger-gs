@@ -281,7 +281,7 @@ void CFieldUpperMap::CopyTileRect(s32 tileX, s32 tileY, s32 columns, s32 rows) {
                     *entry = 0;
                 } else {
                     mapEntry = *GetScreenEntryPtr(mScreenData, column, rowNo, mapColumns, mapRows);
-                    *entry = (mapEntry & 0xfff) | (mapEntry + (mPaletteNo * 0x1000)) & 0xf000;
+                    *entry = (mapEntry & 0xfff) | (mapEntry + (mPaletteNo * FIXED12_UNIT)) & 0xf000;
                 }
             }
             nextColumn = i + 1;

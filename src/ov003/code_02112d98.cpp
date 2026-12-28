@@ -54,16 +54,16 @@ s32 CSkyUpperFreeFlight::LoadScreen() {
                 mMarkers[0].mIsShown = TRUE;
                 ObjFiles *objFiles = &mObjFiles[0];
                 mMarkers[0].mCell.mFiles = objFiles;
-                mMarkers[0].mCell.SetAnimation(1, 0x1000, 0);
+                mMarkers[0].mCell.SetAnimation(1, FIXED12_UNIT, 0);
                 mMarkers[1].mIsShown = TRUE;
                 mMarkers[1].mCell.mFiles = &mObjFiles[0];
-                mMarkers[1].mCell.SetAnimation(0, 0x1000, 0);
+                mMarkers[1].mCell.SetAnimation(0, FIXED12_UNIT, 0);
                 mMarkers[2].mCell.mFiles = &mObjFiles[1];
-                mMarkers[2].mCell.SetAnimation(0, 0x1000, 0);
+                mMarkers[2].mCell.SetAnimation(0, FIXED12_UNIT, 0);
                 CSkyContext *context = gCurrentSkyContext;
                 for (s32 i = 0; i < 4; i++) {
                     mMarkers[3 + i].mCell.mFiles = &mObjFiles[2];
-                    mMarkers[3 + i].mCell.SetAnimation(0, 0x1000, 0);
+                    mMarkers[3 + i].mCell.SetAnimation(0, FIXED12_UNIT, 0);
                     Vec2 markerPosition = context->mMarkerPositions[i];
                     mMarkers[3 + i].mPosition = markerPosition;
                     if (mMarkers[3 + i].mPosition.mX > 0) {
@@ -116,7 +116,7 @@ s32 CSkyUpperFreeFlight::UpdateScreen() {
         mMarkers[2].mPosition.mX = placeRow->mX << 0xc;
         mMarkers[2].mPosition.mY = placeY << 0xc;
     } else if (mMarkers[1].mCell.mSourceKind == CELL_SOURCE_CELL) {
-        mMarkers[1].mCell.SetAnimation(0, 0x1000, 0);
+        mMarkers[1].mCell.SetAnimation(0, FIXED12_UNIT, 0);
         mMarkers[2].mIsShown = FALSE;
     }
     target = mCamera->mTarget;
@@ -131,7 +131,7 @@ s32 CSkyUpperFreeFlight::UpdateScreen() {
     for (i = 0; i < 7; i++) {
         mMarkers[i].mCell.AdvanceAnimation();
     }
-    mMarkers[0].mCell.SetAnimation((((mCamera->mAngles.y + 0x800) & 0xf000) >> 0xc) + 1, 0x1000, 0);
+    mMarkers[0].mCell.SetAnimation((((mCamera->mAngles.y + 0x800) & 0xf000) >> 0xc) + 1, FIXED12_UNIT, 0);
     return 0;
 }
 

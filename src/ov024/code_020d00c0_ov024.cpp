@@ -370,7 +370,7 @@ BOOL CPlayerSelectScene::UpdateTurn() {
         CActor *actor = GetActor(i);
         u16 angle = baseAngle + mAngle;
         xOffset = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angle >> 4) * 2], 0x2c000);
-        s32 scale = 0x1000;
+        s32 scale = FIXED12_UNIT;
         s32 depth = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angle >> 4) * 2 + 1], 0x2c000);
         baseAngle += ANGLE_HALF_TURN;
         s32 alpha = 0x1f;

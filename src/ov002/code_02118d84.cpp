@@ -485,7 +485,7 @@ s32 MoveActorSyscall(struct ObjectPositionSyscallArgs *args) {
     if (actor) {
         target.mX = posX;
         target.mY = posY;
-        actor->StartMoveBySpeed(&target, 0x1000);
+        actor->StartMoveBySpeed(&target, FIXED12_UNIT);
     }
     return 0;
 }
@@ -873,7 +873,7 @@ s32 ResumeActorAnimSyscall(s32 *args) {
 
     actor = FindFieldActor(*args, 1);
     if (actor) {
-        actor->mAnimSpeed = 0x1000;
+        actor->mAnimSpeed = FIXED12_UNIT;
     }
     return 0;
 }

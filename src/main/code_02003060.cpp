@@ -199,19 +199,19 @@ BOOL CollideCircleRect(struct Circle *circle, struct RectS32 *rect, struct Vec2 
         if (weightX >= weightY) {
             if (x < left + (rect->mWidth >> 1)) {
                 x = left - radius;
-                normalX = -0x1000;
+                normalX = -FIXED12_UNIT;
             } else {
-                normalX = 0x1000;
+                normalX = FIXED12_UNIT;
                 x = radius + (left + rect->mWidth);
             }
             normalY = 0;
         } else if (weightX < weightY) {
             if (y < top + (rect->mHeight >> 1)) {
                 y = top - radius;
-                normalY = -0x1000;
+                normalY = -FIXED12_UNIT;
             } else {
                 y = radius + (top + rect->mHeight);
-                normalY = 0x1000;
+                normalY = FIXED12_UNIT;
             }
             normalX = 0;
         } else {
@@ -288,8 +288,8 @@ BOOL CollideCircleEllipse(struct Circle *circle, struct RectS32 *rect, struct Ve
         if (outPosition || outNormal) {
             sign = distance >> 0x1f;
             signCopy = sign;
-            normalX = (((s64) offsetX * 0x1000) / distance);
-            normalY = (((s64) offsetY * 0x1000) / distance);
+            normalX = (((s64) offsetX * FIXED12_UNIT) / distance);
+            normalY = (((s64) offsetY * FIXED12_UNIT) / distance);
             if (outPosition) {
                 radiusX = savedRadius;
                 outPosition->mX = edgeX + (rect->mX + (rect->mWidth >> 1)) + FX_Mul(radiusX, normalX);

@@ -161,7 +161,7 @@ void CActor::Draw() {
                 drawAlpha = scaledAlpha / 0x1f;
             }
             mDrawImp.mAlpha = drawAlpha >> 0xc;
-            if (drawAlpha < 0x1000) {
+            if (drawAlpha < FIXED12_UNIT) {
                 return;
             }
             gRenderer.AddDrawable(&mDrawImp);
@@ -323,8 +323,8 @@ void CActor::RestoreState(struct ActorSaveState *state) {
             break;
         }
         step = elapsedTime;
-        if (elapsedTime >= 0x1000) {
-            step = 0x1000;
+        if (elapsedTime >= FIXED12_UNIT) {
+            step = FIXED12_UNIT;
         }
         mAnimPlayer.Advance(step, 1);
         elapsedTime -= step;
@@ -441,11 +441,11 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
             }
         }
     }
-    BOOL hasOwnAttr =
-        mAlpha != 31 || mScaleX != 0x1000 || mScaleY != 0x1000 || mPolygonId != 0 || mColor != 0x7fff || mAngle != 0;
+    BOOL hasOwnAttr = mAlpha != 31 || mScaleX != FIXED12_UNIT || mScaleY != FIXED12_UNIT || mPolygonId != 0 ||
+                      mColor != 0x7fff || mAngle != 0;
     if (hasOwnAttr) {
         G3_RotZ(mSin, mCos);
-        G3_Scale(mScaleX, mScaleY, 0x1000);
+        G3_Scale(mScaleX, mScaleY, FIXED12_UNIT);
         SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mAlpha, 0);
         G3_Color(mColor);
     }
@@ -479,7 +479,7 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
                     break;
             }
             G3_RotZ(mSin, mCos);
-            G3_Scale(mScaleX, mScaleY, 0x1000);
+            G3_Scale(mScaleX, mScaleY, FIXED12_UNIT);
             SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mAlpha, 0);
             G3_Color(mOutlineColor);
             mPlainCell->Draw(listener, 1);
@@ -508,7 +508,7 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
             }
             G3_Translate(mAfterimageX[i] - mX, mAfterimageY[i] - mY, -((i + trailDepth) * GetCellOamCount(mCell)));
             G3_RotZ(mSin, mCos);
-            G3_Scale(mScaleX, mScaleY, 0x1000);
+            G3_Scale(mScaleX, mScaleY, FIXED12_UNIT);
             SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId,
                            gAfterimageAlphaTables[mAfterimageCount - 1][i], 0);
             G3_Color(mAfterimageColor);
@@ -527,7 +527,7 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
             SetPaletteBase(tintPalette);
         }
         G3_RotZ(mSin, mCos);
-        G3_Scale(mScaleX, mScaleY, 0x1000);
+        G3_Scale(mScaleX, mScaleY, FIXED12_UNIT);
         SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mTintAlpha, 0);
         G3_Color(mTintColor);
         mPlainCell->Draw(listener, 1);
@@ -663,7 +663,7 @@ void CActor::Reset() {
     actor->mObjectId = -1;
     actor->mAnimId = 0;
     actor->mAnim = NULL;
-    actor->mAnimSpeed = 0x1000;
+    actor->mAnimSpeed = FIXED12_UNIT;
     actor->mTransferredCellIndex = -1;
     actor->mData = NULL;
     actor->mFacingMode = ACTOR_FACING_FIXED;
@@ -677,8 +677,8 @@ void CActor::Reset() {
     actor->mDrawImp.mX = 0;
     actor->mDrawImp.mY = 0;
     actor->mDrawImp.mAlpha = 0x1f;
-    actor->mDrawImp.mScaleX = 0x1000;
-    actor->mDrawImp.mScaleY = 0x1000;
+    actor->mDrawImp.mScaleX = FIXED12_UNIT;
+    actor->mDrawImp.mScaleY = FIXED12_UNIT;
     actor->mDrawImp.mCell = NULL;
     actor->mDrawImp.mPlainCell = NULL;
     actor->mDrawImp.mVramBlock = 0;

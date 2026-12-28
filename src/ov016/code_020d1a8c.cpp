@@ -70,7 +70,7 @@ void CFieldMenuSuspendScene::ReleaseResource() {
 s32 CFieldMenuSuspendScene::Update() {
     s32 state;
 
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     mPartyList.NopPartyList();
     gMessageWindow.Update();
     state = mState;

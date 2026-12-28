@@ -224,7 +224,7 @@ s32 CSignScene::Update() {
     CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
     SoundManager *soundManager = &gSoundManager;
 
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     gMessageWindow.Update();
     if (mDrawTimer != mShownDrawTimer) {
         DrawTimeGauge();
@@ -360,7 +360,7 @@ s32 CSignScene::Update() {
             soundManager->StartSeqArc(SE_MEN_SIGN_MARK_01);
         }
         if (mTimer > 190) {
-            s32 scale = 0x1000 / (mTimer - 190);
+            s32 scale = FIXED12_UNIT / (mTimer - 190);
             s32 matrix[4];
             matrix[0] = scale;
             matrix[1] = 0;
@@ -614,8 +614,8 @@ s32 CSignScene::LoadSignPicture(s32 signIndex) {
     mBgFiles.UnloadCharFile();
     mBgFiles.UnloadScreenFile();
     mBgFiles.UnloadPaletteFile();
-    matrix._[0] = 0x1000;
-    matrix._[3] = 0x1000;
+    matrix._[0] = FIXED12_UNIT;
+    matrix._[3] = FIXED12_UNIT;
     matrix._[1] = 0;
     matrix._[2] = 0;
     G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &matrix, 0x80, 0x60, 0, 0);
@@ -703,8 +703,8 @@ void CSignScene::DrawTimeGauge() {
     s32 timer = mDrawTimer;
     s32 width = timer * 0xa8 / mDrawTimeLimit;
     mShownDrawTimer = timer;
-    matrix._[0] = 0x1000;
-    matrix._[3] = 0x1000;
+    matrix._[0] = FIXED12_UNIT;
+    matrix._[3] = FIXED12_UNIT;
     matrix._[1] = 0;
     matrix._[2] = 0;
     G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &matrix, 0x80, 0x60, -(width - 1), 0);

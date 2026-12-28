@@ -40,9 +40,9 @@ void CCommuTextPrimitive::Init() {
     mPositionY = -0x20;
     mPivotX = 0x40;
     mPivotY = 8;
-    mScaleY = 0x1000;
+    mScaleY = FIXED12_UNIT;
     messageNumber = gCommuPlayerTextMessageNumbers[0];
-    mScaleX = 0x1000;
+    mScaleX = FIXED12_UNIT;
     CopyString(mPlayerName, gMessageFiles.GetMessage(MESSAGE_FILE_COMMU_FIELD, messageNumber));
     mFont = gFonts.FindFont(FONT_FILE_15);
     InitTextCanvas();
@@ -211,7 +211,7 @@ void CCommuTextPrimitive::SubmitDraw(IDrawableListener *listener) {
             pivotY = FX_Mul(self->mPivotY << 0xc, self->mScaleY) >> 0xc;
             G3_Translate(self->mPositionX, self->mPositionY - 0x26, 0);
             G3_Translate(-pivotX, -pivotY, 0);
-            G3_Scale(self->mScaleX, self->mScaleY, 0x1000);
+            G3_Scale(self->mScaleX, self->mScaleY, FIXED12_UNIT);
             MI_SendGXCommand(3, self->mQuadCommands, self->mQuadCommandsSize);
         }
     }

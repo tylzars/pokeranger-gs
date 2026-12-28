@@ -7,7 +7,7 @@
 
 CSkyActor::CSkyActor()
     : mState(0), mCamera(NULL), mFlags(0), mUnused1F8(0), mUnused1FC(0), mDrawOffsetX(0), mDrawOffsetY(0),
-      mUnused208(0), mAngle(0), mUnused210(0), mScale(0x1000), mViewDepth(0xa646e), mBaseScale(0x1000),
+      mUnused208(0), mAngle(0), mUnused210(0), mScale(FIXED12_UNIT), mViewDepth(0xa646e), mBaseScale(FIXED12_UNIT),
       mDrawPers(this) {
     mHitRadius = 0;
     mHitX = 0;
@@ -48,7 +48,7 @@ void CSkyActor::Draw() {
         alpha = alpha * mAlpha / 0x1f;
     }
     mDrawImp.mAlpha = alpha >> 0xc;
-    if (alpha < 0x1000) {
+    if (alpha < FIXED12_UNIT) {
         return;
     }
     s32 angle = mAngle;
@@ -67,7 +67,7 @@ void CSkyActor::Draw() {
     MTX_Rot22_(matrix, FX_SinCosTable_[((u16) angle >> 4) * 2], FX_SinCosTable_[((u16) angle >> 4) * 2 + 1]);
     s32 scaledX;
     s32 scaledY;
-    if (mScale == 0x1000) {
+    if (mScale == FIXED12_UNIT) {
         scaledX = offsetX;
         scaledY = offsetY;
     } else {
@@ -183,7 +183,7 @@ void CSkyActor::GetPointOnScreen(Vec2 *offset, Vec2 *screenPos) {
         screenPos->mY = mMover.mPosition.mY;
         scale = mScale;
     }
-    if (scale != 0x1000) {
+    if (scale != FIXED12_UNIT) {
         offsetX = FX_Mul(offsetX, scale);
         offsetY = FX_Mul(offsetY, scale);
     }
@@ -245,7 +245,7 @@ s32 CSkyActor::CDrawPers::SetupDraw(s32 depth, Vec2 *unused) {
     y = mY;
     G3_Translate(mX, y, depth + depthCount);
     scale = mScale;
-    G3_Scale(scale, scale, 0x1000);
+    G3_Scale(scale, scale, FIXED12_UNIT);
     actor = (CSkyActor *) mActor;
     if ((actor->mFlags & SKY_ACTOR_PITCH_TILT) != 0 && (tilt = (u16) (0x2aaa - actor->mCamera->mAngles.x)) != 0) {
         MultRotationX(FX_SinCosTable_[tilt >> 4 << 1], FX_SinCosTable_[(tilt >> 4 << 1) + 1]);

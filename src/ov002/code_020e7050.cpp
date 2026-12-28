@@ -366,7 +366,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             struct Vec2 viewCenter = context->mCamera.mCenter;
             exitGoal.mX = exitGoal.mX - viewCenter.mX >= 0 ? viewCenter.mX - 0xc0000 : viewCenter.mX + 0xc0000;
             mSecondActor->StartMoveBySpeed(&exitGoal, 0x4000);
-            mSecondActor->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
+            mSecondActor->mHeightMotion.StartAccelerated(0, -FIXED12_UNIT, 0, -0x199);
             gSoundManager.StartStreamTwin(secondParam->mBrowserNumber, 0x40);
             mState = PARTNER_ADD_STATE_WAIT_SECOND_LEAVE;
             return;
@@ -523,7 +523,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             struct Vec2 viewCenter = context->mCamera.mCenter;
             leaveGoal.mX = leaveGoal.mX - viewCenter.mX >= 0 ? viewCenter.mX - 0xc0000 : viewCenter.mX + 0xc0000;
             mSecondActor->StartMoveBySpeed(&leaveGoal, 0x4000);
-            mSecondActor->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
+            mSecondActor->mHeightMotion.StartAccelerated(0, -FIXED12_UNIT, 0, -0x199);
             gSoundManager.StartStreamTwin(secondParam->mBrowserNumber, 0x40);
             mState = PARTNER_ADD_STATE_WAIT_JOIN_SECOND;
             return;

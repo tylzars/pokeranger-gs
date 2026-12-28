@@ -17,7 +17,7 @@ const struct AlphaRampPreset gStormSmokeRampPresets[2] = {{1, {0, 0}, 0, 0x80, 0
 const struct ScaleStepDeltas gStormSmokeScaleDeltas[2] = {{-0xc, -0xc, -0xc, -5}, {-0x1b, -0x1b, -0x1b, -5}};
 const struct ScaleLimits gStormSmokeScaleLimits[2] = {{0x200, 0x200, 0x200, 0x399}, {0x866, 0x866, 0x866, 0x399}};
 const struct StormSmokeScaleStart gStormSmokeScaleStarts[2] = {{0xa00, 0xa00, 0xa00, 0x1b, 0},
-                                                               {0x1000, 0x1000, 0x1000, 0x1b, 0}};
+                                                               {FIXED12_UNIT, FIXED12_UNIT, FIXED12_UNIT, 0x1b, 0}};
 
 // non-matching: sched
 CEnvEffectStormSmoke::CEnvEffectStormSmoke() {
@@ -302,7 +302,7 @@ void CEnvEffectStormSmoke::SubmitDraw(IDrawableListener *listener) {
                     s32 scaleY = puff->mScaleAnim.mScaleY;
                     reg_G3_MTX_SCALE = puff->mScaleAnim.mScaleX;
                     reg_G3_MTX_SCALE = scaleY;
-                    reg_G3_MTX_SCALE = 0x1000;
+                    reg_G3_MTX_SCALE = FIXED12_UNIT;
                     MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
                     G3_PopMtx(1);
                 }

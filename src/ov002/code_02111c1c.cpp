@@ -56,7 +56,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
                 mLineHandle.mEndY = position->mY;
                 mLineHandle.mStartX = position->mX;
                 mLineHandle.mStartY = position->mY;
-                mLineHandle.mStartX = mLineHandle.mStartX + 0x1000;
+                mLineHandle.mStartX = mLineHandle.mStartX + FIXED12_UNIT;
                 mLineHandle.mTargetLine.mStartX = position->mX;
                 mLineHandle.mTargetLine.mStartY = position->mY;
                 mLineHandle.mTargetLine.mEndX = position->mX;

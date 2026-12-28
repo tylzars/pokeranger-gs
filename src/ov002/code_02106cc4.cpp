@@ -231,7 +231,7 @@ s32 CFieldUpperNormal::UpdateScreen() {
         scale = GetMapScale();
         SetMapPosition((position->mX >> 0xc) / scale, (position->mY >> 0xc) / scale, scale);
     }
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     UpdateQuestMarkers();
     if (mMap != NULL) {
         NopFieldUpperMapUpdate();

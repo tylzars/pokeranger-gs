@@ -155,7 +155,7 @@ void CSkyGameScene::DrawSkyGraphics() {
     renderer->SetupMatrices();
     top = context->mShakeY << 0xc;
     left = context->mShakeX << 0xc;
-    G3i_OrthoW_(top, top + 0xc0000, left, left + 0x100000, -0x1000, 0x1000, 0x18000, TRUE, NULL);
+    G3i_OrthoW_(top, top + 0xc0000, left, left + 0x100000, -FIXED12_UNIT, FIXED12_UNIT, 0x18000, TRUE, NULL);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(GX_MTXMODE_POSITION);
     renderer->Draw();

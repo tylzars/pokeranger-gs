@@ -2,7 +2,7 @@
 #include "g3_inlines.h"
 
 CSignMemoObject::CSignMemoObject() {
-    mScale = 0x1000;
+    mScale = FIXED12_UNIT;
     mPositionX = 0x80000;
     mPositionY = 0x60000;
 }
@@ -24,7 +24,7 @@ s32 CSignMemoObject::SetupDraw(s32 depth, Vec2 *unused) {
     positionY = mPositionY;
     G3_Translate(mPositionX >> 0xc, positionY >> 0xc, depth + 1);
     scale = mScale;
-    G3_Scale(scale, scale, 0x1000);
+    G3_Scale(scale, scale, FIXED12_UNIT);
     offsetY = mCenterOffset.mY;
     G3_Translate(mCenterOffset.mX >> 0xc, offsetY >> 0xc, 0);
     return mPointCount + 1;

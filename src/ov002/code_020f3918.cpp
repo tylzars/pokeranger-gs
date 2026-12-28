@@ -53,7 +53,7 @@ BOOL CFieldTargetObjectMagmaFloor::CheckPlayerHit(CFieldContext *context) {
         pos.mX -= own->mX;
         pos.mY -= own->mY;
         if (pos.mX == 0 && pos.mY == 0) {
-            pos.mX = -0x1000;
+            pos.mX = -FIXED12_UNIT;
         }
         if (player->KnockBack(pos.mX, pos.mY, 0x14, mPlacementValue3, 0x1e, PLAYER_ANIM_KNOCKBACK) != 0) {
             StartSeqArcByDistance(SE_COM_DAMAGE_01);

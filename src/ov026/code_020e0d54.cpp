@@ -389,7 +389,7 @@ s32 CMultiPlayQuestResultScene::Update() {
     s32 result;
 
     result = CMultiPlayMenuScene::Update();
-    mSecondMenuManager->Update(0x1000);
+    mSecondMenuManager->Update(FIXED12_UNIT);
     return result;
 }
 

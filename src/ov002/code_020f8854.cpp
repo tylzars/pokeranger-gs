@@ -191,7 +191,7 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
                         continue;
                     }
                     s32 lineFraction = DivFixed(radius - distance, approach);
-                    if (lineFraction > 0x1000) {
+                    if (lineFraction > FIXED12_UNIT) {
                         continue;
                     }
                     s32 contactAlong =

@@ -340,10 +340,10 @@ s32 CPlayerStatusScene::Update() {
 
     sound = &gSoundManager;
     if (mState == PLAYER_STATUS_SCENE_STATE_INPUT && gScreenFaders.IsFading(0) != FALSE) {
-        mMenuManager.Update(0x1000);
+        mMenuManager.Update(FIXED12_UNIT);
         return -2;
     }
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     state = mState;
     if (state == PLAYER_STATUS_SCENE_STATE_INPUT) {
         buttonId = mMenuManager.GetPressedButtonId(1);

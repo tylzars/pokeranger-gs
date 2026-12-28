@@ -495,18 +495,18 @@ void CPlayerGauge::ArrangeParts() {
         mParts[0].SetPositionXY(mPosition.mX + mSlideOffset.mX, mPosition.mY + 0xa0000 + mSlideOffset.mY);
         mParts[1].SetPositionXY(mPosition.mX + 0x58000 + mSlideOffset.mX, mPosition.mY + 0xb0000 + mSlideOffset.mY);
         mParts[1].mDrawImp.mScaleX = 0x10800;
-        mParts[1].mDrawImp.mScaleY = 0x1000;
-        if (mGaugeRatio < 0x1000) {
-            s32 missingWidth = ((0x1000 - mGaugeRatio) * 0x84) & ~0xfff;
+        mParts[1].mDrawImp.mScaleY = FIXED12_UNIT;
+        if (mGaugeRatio < FIXED12_UNIT) {
+            s32 missingWidth = ((FIXED12_UNIT - mGaugeRatio) * 0x84) & ~0xfff;
             mParts[2].SetPositionXY(mPosition.mX + 0xdc000 + mSlideOffset.mX - missingWidth,
                                     mPosition.mY + 0xb0000 + mSlideOffset.mY);
             s32 missingScale = missingWidth >> 3;
             mParts[2].mDrawImp.mScaleX = missingScale;
-            mParts[2].mDrawImp.mScaleY = 0x1000;
+            mParts[2].mDrawImp.mScaleY = FIXED12_UNIT;
             mParts[3].SetPositionXY(mPosition.mX + 0xdc000 + mSlideOffset.mX - missingWidth,
                                     mPosition.mY + 0xb0000 + mSlideOffset.mY);
             mParts[3].mDrawImp.mScaleX = missingScale;
-            mParts[3].mDrawImp.mScaleY = 0x1000;
+            mParts[3].mDrawImp.mScaleY = FIXED12_UNIT;
         } else {
             mParts[2].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
             mParts[3].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
@@ -514,10 +514,10 @@ void CPlayerGauge::ArrangeParts() {
         s32 drainFrames = mDrainTimer;
         if (drainFrames > 0) {
             mParts[4].SetPositionXY(mPosition.mX + 0xdc000 + mSlideOffset.mX -
-                                        (((0x1000 - mGaugeRatio) * 0x84) & ~0xfff),
+                                        (((FIXED12_UNIT - mGaugeRatio) * 0x84) & ~0xfff),
                                     mPosition.mY + 0xb0000 + mSlideOffset.mY);
             mParts[4].mDrawImp.mScaleX = (drainFrames << 12) >> 3;
-            mParts[4].mDrawImp.mScaleY = 0x1000;
+            mParts[4].mDrawImp.mScaleY = FIXED12_UNIT;
         } else {
             mParts[4].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
         }
@@ -529,8 +529,8 @@ void CPlayerGauge::ArrangeParts() {
         mValueEffect.SetPositionXY(mPosition.mX + 0x80000 + mSlideOffset.mX, mPosition.mY + 0x5d000 + mSlideOffset.mY);
     } else {
         mParts[0].SetPositionXY(mPosition.mX + mSlideOffset.mX, mPosition.mY + 0xa8000 + mSlideOffset.mY);
-        if (mGaugeRatio < 0x1000) {
-            s32 missingWidth = ((0x1000 - mGaugeRatio) * 0x32) & ~0xfff;
+        if (mGaugeRatio < FIXED12_UNIT) {
+            s32 missingWidth = ((FIXED12_UNIT - mGaugeRatio) * 0x32) & ~0xfff;
             s32 missingScale = missingWidth >> 3;
             mParts[5].SetPositionXY(mPosition.mX + 0x37000 + mSlideOffset.mX - missingWidth,
                                     mPosition.mY + 0xbb000 + mSlideOffset.mY);
@@ -539,19 +539,19 @@ void CPlayerGauge::ArrangeParts() {
             mParts[8].SetPositionXY(mPosition.mX + 0x37000 + mSlideOffset.mX - missingWidth,
                                     mPosition.mY + 0xbb000 + mSlideOffset.mY);
             mParts[8].mDrawImp.mScaleX = missingScale;
-            mParts[8].mDrawImp.mScaleY = 0x1000;
+            mParts[8].mDrawImp.mScaleY = FIXED12_UNIT;
             s32 drainFrames = mDrainTimer;
             if (drainFrames > 0) {
                 mParts[6].SetPositionXY(mPosition.mX + 0x37000 + mSlideOffset.mX - missingWidth,
                                         mPosition.mY + 0xbb000 + mSlideOffset.mY);
                 mParts[6].mDrawImp.mScaleX = (drainFrames * 0x32000 / 0x84) >> 3;
-                mParts[6].mDrawImp.mScaleY = 0x1000;
+                mParts[6].mDrawImp.mScaleY = FIXED12_UNIT;
             }
             if (mGaugeRatio <= 0x666) {
                 mParts[7].SetPositionXY(mPosition.mX + 0x5000 + mSlideOffset.mX,
                                         mPosition.mY + 0xbb000 + mSlideOffset.mY);
                 mParts[7].mDrawImp.mScaleX = 0x6400;
-                mParts[7].mDrawImp.mScaleY = 0x1000;
+                mParts[7].mDrawImp.mScaleY = FIXED12_UNIT;
             }
         } else {
             mParts[5].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
@@ -627,7 +627,7 @@ void CPlayerGauge::Draw() {
         if (mDrainTimer > 0) {
             mParts[4].Draw();
         }
-        if (mGaugeRatio < 0x1000) {
+        if (mGaugeRatio < FIXED12_UNIT) {
             mParts[2].Draw();
             if (mGaugeRatio <= 0x333) {
                 if (mBlinkFrames >= 0x20) {
@@ -655,7 +655,7 @@ void CPlayerGauge::Draw() {
         if (mDrainTimer > 0) {
             mParts[6].Draw();
         }
-        if (mGaugeRatio < 0x1000) {
+        if (mGaugeRatio < FIXED12_UNIT) {
             mParts[5].Draw();
             if (mGaugeRatio <= 0x333) {
                 if (mBlinkFrames >= 0x20) {
@@ -706,9 +706,9 @@ void CPlayerGauge::SetGaugeValue(s32 value, s32 drains) {
     maxValue = mGaugeMax;
     cappedValue = mGaugeValue;
     if (cappedValue == maxValue) {
-        mGaugeRatio = 0x1000;
+        mGaugeRatio = FIXED12_UNIT;
     } else if (maxValue == 0) {
-        mGaugeRatio = 0x1000;
+        mGaugeRatio = FIXED12_UNIT;
     } else {
         mGaugeRatio = (cappedValue << 0xc) / maxValue;
     }

@@ -151,7 +151,7 @@ s32 CSkyEnvEffect::CDrawPers::SetupDraw(s32 z, Vec2 *unused) {
     y = mY;
     G3_Translate(mX, y, z + oamCount);
     scale = mScale;
-    G3_Scale(scale, scale, 0x1000);
+    G3_Scale(scale, scale, FIXED12_UNIT);
     return oamCount;
 }
 

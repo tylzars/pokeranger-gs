@@ -58,7 +58,7 @@ s32 CFieldTargetObject::UpdateTargetObject(s32 frames) {
     param = mParam;
     areaHeight = param->mAreaHeight << 0xc;
     areaWidth = param->mAreaWidth << 0xc;
-    areaTop = GetPosition()->mY + (param->mAreaY << 0xc) - param->mAreaHeight * 0x1000 / 2;
+    areaTop = GetPosition()->mY + (param->mAreaY << 0xc) - param->mAreaHeight * FIXED12_UNIT / 2;
     areaLeft = GetPosition()->mX + (mParam->mAreaX << 0xc) - (mParam->mAreaWidth << 0xc) / 2;
     isEllipse = mParam->mIsEllipse;
     mAreaShape.mRect.mX = areaLeft;

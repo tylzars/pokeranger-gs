@@ -727,7 +727,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         case ENV_EFFECT_RISING_FAST:
             params->mAngle = ANGLE_UP;
-            params->mSpeed = 0x1000;
+            params->mSpeed = FIXED12_UNIT;
             isHandled = TRUE;
             break;
         case ENV_EFFECT_RISING_FASTEST:

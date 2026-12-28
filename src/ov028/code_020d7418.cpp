@@ -34,7 +34,7 @@ s32 CDemoLargeBmpMapLayerObjects::SetupDraw(s32 depth, struct Vec2 *position) {
         G3_RotZ(view->mSin, view->mCos);
     }
     G3_Translate(-0x80000, -0x60000, 0);
-    G3_Scale(0x1000000, 0x1000000, 0x1000);
+    G3_Scale(0x1000000, 0x1000000, FIXED12_UNIT);
     G3_Color(0x7fff);
     offset.mX = view->mPos.mX - 0xa0000;
     offset.mY = view->mPos.mY - 0x100000;

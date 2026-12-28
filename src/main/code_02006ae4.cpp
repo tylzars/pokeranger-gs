@@ -301,7 +301,7 @@ void COBJText::ArrangeBox(s32 index) {
             mObjBoxes[index].mOamEntries[i].mX += x;
             x += widths.mWidths[mObjBoxes[index].mOamEntries[i].mShape][mObjBoxes[index].mOamEntries[i].mSize];
         }
-        scale[0] = 0x1000;
+        scale[0] = FIXED12_UNIT;
         scale[1] = 0x800;
         oam = mObjBoxes[index].mScreen == 0 ? 0x7000000 : 0x7000400;
         for (j = 0; j < 2; j++) {

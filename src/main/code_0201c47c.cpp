@@ -595,7 +595,7 @@ void MessageWindow::SetupLayout() {
     mWaitIconX = 0xf1000;
     mWaitIconY = iconY << 0xc;
     if (mSkipsWaitAnim == FALSE) {
-        mWaitIconCell.SetAnimation(4, 0x1000, 0);
+        mWaitIconCell.SetAnimation(4, FIXED12_UNIT, 0);
     }
     mLeftSlideX = -0x68000;
     mRightSlideX = 0x100000;

@@ -117,10 +117,10 @@ void CActorEffectPokemonSkill::UpdateHitCircle() {
         return;
     }
     if (state == EFFECT_STATE_START) {
-        mHitX = GetPosition()->mX + (mEffectData->mStartHitOffsetX * 0x1000);
+        mHitX = GetPosition()->mX + (mEffectData->mStartHitOffsetX * FIXED12_UNIT);
         startHeight = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-        mHitY = GetPosition()->mY - startHeight + (mEffectData->mStartHitOffsetY * 0x1000);
-        startRadius = mEffectData->mStartHitRadius * 0x1000;
+        mHitY = GetPosition()->mY - startHeight + (mEffectData->mStartHitOffsetY * FIXED12_UNIT);
+        startRadius = mEffectData->mStartHitRadius * FIXED12_UNIT;
         startScaleX = mDrawImp.mScaleX;
         startProduct = (s64) startRadius * startScaleX;
         startHitRadius = ((startProduct + 0x800) >> 12);
@@ -130,7 +130,7 @@ void CActorEffectPokemonSkill::UpdateHitCircle() {
         mHitRadius = startHitRadius;
         return;
     }
-    mHitX = GetPosition()->mX + (mEffectData->mMainHitOffsetX * 0x1000);
+    mHitX = GetPosition()->mX + (mEffectData->mMainHitOffsetX * FIXED12_UNIT);
     height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
     mHitY = GetPosition()->mY - height + (mEffectData->mMainHitOffsetY << 0xc);
     mainRadius = mEffectData->mMainHitRadius << 0xc;
@@ -303,15 +303,15 @@ void CActorEffectPokemonSkill::RestoreRecord(SkillEffectRecord *record) {
         SetAnim(1, 0);
         time = record->mElapsedTime;
         while (time > 0) {
-            if (time >= 0x1000) {
-                mAnimPlayer.Advance(0x1000, 1);
-                time -= 0x1000;
+            if (time >= FIXED12_UNIT) {
+                mAnimPlayer.Advance(FIXED12_UNIT, 1);
+                time -= FIXED12_UNIT;
             } else {
                 mAnimPlayer.Advance(time, 1);
                 time = 0;
             }
         }
-        mFadeScale = 0x1000;
+        mFadeScale = FIXED12_UNIT;
         mAlpha = 0x1f;
         UpdateFade();
         UpdateHitCircle();

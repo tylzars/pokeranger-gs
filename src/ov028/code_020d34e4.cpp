@@ -654,7 +654,7 @@ void CDemoObjectManage::SpawnRisingGroup(s32 x, s32 y, s32 sortKey, s32 firstSlo
     if (firstSlot < 0) {
         return;
     }
-    s32 speedY = -0x1000;
+    s32 speedY = -FIXED12_UNIT;
 
     for (s32 i = 0; i < DEMO_RISING_GROUP_SIZE; i++) {
         CDemoObject *object =
@@ -668,7 +668,7 @@ void CDemoObjectManage::SpawnRisingGroup(s32 x, s32 y, s32 sortKey, s32 firstSlo
         u16 degrees = RandGlobal16(5);
         u16 width = RandGlobal16(9);
         object->StartSway((u16) ((degrees << 16) / 360), width << 12);
-        object->mAnimSpeed = RandGlobal16(0x1000) + 0x800;
+        object->mAnimSpeed = RandGlobal16(FIXED12_UNIT) + 0x800;
         object->mSpeed = speedY;
     }
 }

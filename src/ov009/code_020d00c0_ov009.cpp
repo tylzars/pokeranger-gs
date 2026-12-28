@@ -94,8 +94,8 @@ void CDictionaryScene::InitGraphics() {
     SetBgPriority(BG_SUB_3, 3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
     reg_G2S_DB_BG3OFS = 0;
-    affine._[0] = 0x1000;
-    affine._[3] = 0x1000;
+    affine._[0] = FIXED12_UNIT;
+    affine._[3] = FIXED12_UNIT;
     affine._[1] = 0;
     affine._[2] = 0;
     G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) (&affine), 0x80, 0x60, 0, 0);
@@ -185,7 +185,7 @@ s32 CDictionaryScene::Update() {
 
     if (mState == DICTIONARY_SCENE_STATE_FADE_IN) {
         if (gScreenFaders.IsFading(0) != FALSE) {
-            mMenuManager.Update(0x1000);
+            mMenuManager.Update(FIXED12_UNIT);
             return -2;
         }
         mState = DICTIONARY_SCENE_STATE_INPUT;
@@ -195,7 +195,7 @@ s32 CDictionaryScene::Update() {
         objText = mObjText;
         objText->NopTextBox(i);
     }
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     state = mState;
     if (state == DICTIONARY_SCENE_STATE_INPUT) {
         if (mIsEntryOpen == FALSE) {
@@ -212,7 +212,7 @@ s32 CDictionaryScene::Update() {
             mStep = DICTIONARY_STEP_INPUT;
             return -2;
         }
-        mMenuManager.Update(0x1000);
+        mMenuManager.Update(FIXED12_UNIT);
         return UpdateEntryView();
     }
     if (state == DICTIONARY_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {

@@ -216,7 +216,7 @@ void CFieldUpperTarget::ReleaseScreen() {
 }
 
 s32 CFieldUpperTarget::UpdateScreen() {
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     return -2;
 }
 

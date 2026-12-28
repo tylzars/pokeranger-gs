@@ -71,8 +71,8 @@ void CEnvEffectMorpthPrimTri::Setup(void *data) {
     mMorph.mDeltaTriangles = NULL;
     mMorph.mTriangles = NULL;
     mMorph.mState = MORPTH_STATE_FADING_IN;
-    mMorph.mStartWeight = 0x1000;
-    mMorph.mGoalWeight = 0x1000;
+    mMorph.mStartWeight = FIXED12_UNIT;
+    mMorph.mGoalWeight = FIXED12_UNIT;
     mMorph.mUnused38 = 4;
     mMorph.mUnused3C = 5;
     mMorph.mUnused40 = 0x66;
@@ -335,7 +335,7 @@ void CEnvEffectMorpthPrimTri::AdvanceMorph() {
     } else {
         morph->mStartWeight = morph->mWeights[morph->mFrame];
     }
-    morph->mGoalWeight = 0x1000 - morph->mStartWeight;
+    morph->mGoalWeight = FIXED12_UNIT - morph->mStartWeight;
     morph->mFrame += 2;
     if (mAlpha < mAlphaRamp.mAlpha) {
         mMaterial.mAlpha = mAlpha;

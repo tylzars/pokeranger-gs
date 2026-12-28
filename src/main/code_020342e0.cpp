@@ -75,7 +75,7 @@ void CEnvEffectSpot::Setup(void *data) {
     mTexturePalettes[0] = setup->mPulseTexturePalette;
     mTextureWidth = baseTextureSize << texture->mWidthCode;
     mTextureHeight = baseTextureSize << texture->mHeightCode;
-    mScale = 0x1000;
+    mScale = FIXED12_UNIT;
     mPulseScaleOffset = 0x800;
     mPolygonId = 0x3f;
     mMaterial.mTexture = texture;
@@ -163,7 +163,7 @@ void CEnvEffectSpot::SubmitDraw(IDrawableListener *listener) {
                 G3_Translate(mX - offsetX, mY - offsetY, 0);
                 G3_Translate(offsetX, offsetY, 0);
                 G3_Translate(-offsetX, -offsetY, 0);
-                G3_Scale(scale, scale, 0x1000);
+                G3_Scale(scale, scale, FIXED12_UNIT);
                 MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
                 G3_PopMtx(1);
             }

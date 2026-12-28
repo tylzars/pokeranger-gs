@@ -139,7 +139,7 @@ void CCaptureDeltaPolygon::Setup(Vec2 *corners, s32 count) {
         }
     }
     for (i = 0; i < 5; i++) {
-        mEchoes[i].mScale = 0x1000;
+        mEchoes[i].mScale = FIXED12_UNIT;
         mEchoes[i].mState = CAPTURE_DELTA_ECHO_WAITING;
     }
 }
@@ -246,7 +246,7 @@ void CCaptureDeltaPolygon::DrawTriangle() {
             SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, i + 0xa, mAlpha, 0);
             G3_PushMtx();
             scale = mEchoes[i].mScale;
-            G3_Scale(scale, scale, 0x1000);
+            G3_Scale(scale, scale, FIXED12_UNIT);
             G3_Begin(GX_BEGIN_TRIANGLES);
             G3_Color(0x7fff);
             G3_Vtx(mCorners[0].mX >> 0xc, mCorners[0].mY >> 0xc, 1);
@@ -267,7 +267,7 @@ void CCaptureDeltaPolygon::DrawQuad() {
             SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, i + 0xa, mAlpha, 0);
             G3_PushMtx();
             scale = mEchoes[i].mScale;
-            G3_Scale(scale, scale, 0x1000);
+            G3_Scale(scale, scale, FIXED12_UNIT);
             G3_Begin(GX_BEGIN_QUADS);
             G3_Color(0x3ff);
             G3_Vtx(mCorners[0].mX >> 0xc, mCorners[0].mY >> 0xc, 1);
@@ -293,7 +293,7 @@ void CCaptureDeltaPolygon::DrawConcave() {
             G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, i + 0xa, mAlpha, 0);
             G3_PushMtx();
             scale = mEchoes[i].mScale;
-            G3_Scale(scale, scale, 0x1000);
+            G3_Scale(scale, scale, FIXED12_UNIT);
             G3_Color(0x3ff);
             G3_Begin(GX_BEGIN_TRIANGLES);
             G3_Vtx(mCorners[mInnerCorner].mX >> 0xc, mCorners[mInnerCorner].mY >> 0xc, 1);
@@ -322,7 +322,7 @@ void CCaptureDeltaPolygon::DrawCrossed() {
             G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, i + 0xa, mAlpha, 0);
             G3_PushMtx();
             scale = mEchoes[i].mScale;
-            G3_Scale(scale, scale, 0x1000);
+            G3_Scale(scale, scale, FIXED12_UNIT);
             G3_Begin(GX_BEGIN_TRIANGLES);
             G3_Color(0x3ff);
             G3_Vtx(mCrossPoint.mX >> 0xc, mCrossPoint.mY >> 0xc, 1);

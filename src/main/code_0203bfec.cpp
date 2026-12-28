@@ -83,10 +83,12 @@ void CEnvEffectRoar::Update(u32 frameCount) {
     }
 }
 
-const struct AlphaRampPreset gRoarOutwardAlphaRamp = {1, {0, 0}, 4, 0x100, 0x1000};
-const struct AlphaRampPreset gRoarCenterAlphaRamp = {1, {0, 0}, 4, 0x100, 0x1000};
-const struct ScaleAnimPreset gRoarCenterScaleAnim = {0x1000, 0x1000, 0, 0x666, 0x18000, 0x1000, 0x18000, 0x1000, 0, 0};
-const struct ScaleAnimPreset gRoarOutwardScaleAnim = {0x1000, 0x1000, 0, 0xa3, 0x2666, 0x1000, 0x2666, 0x1000, 0, 0};
+const struct AlphaRampPreset gRoarOutwardAlphaRamp = {1, {0, 0}, 4, 0x100, FIXED12_UNIT};
+const struct AlphaRampPreset gRoarCenterAlphaRamp = {1, {0, 0}, 4, 0x100, FIXED12_UNIT};
+const struct ScaleAnimPreset gRoarCenterScaleAnim = {FIXED12_UNIT, FIXED12_UNIT, 0, 0x666, 0x18000, FIXED12_UNIT,
+                                                     0x18000,      FIXED12_UNIT, 0, 0};
+const struct ScaleAnimPreset gRoarOutwardScaleAnim = {FIXED12_UNIT, FIXED12_UNIT, 0, 0xa3, 0x2666, FIXED12_UNIT,
+                                                      0x2666,       FIXED12_UNIT, 0, 0};
 
 void CEnvEffectRoar::Advance() {
     struct RoarParticle *particle;
@@ -166,7 +168,7 @@ void CEnvEffectRoar::SubmitDraw(IDrawableListener *listener) {
                     mPivotYs[0] = MUL_FIXED12_ROUNDED(pivotY, particle->mScaleAnim.mValues.mScaleY) >> 0xc;
                 }
                 G3_Translate(-mPivotXs[0], -mPivotYs[0], 0);
-                G3_Scale(particle->mScaleAnim.mValues.mScaleX, particle->mScaleAnim.mValues.mScaleY, 0x1000);
+                G3_Scale(particle->mScaleAnim.mValues.mScaleX, particle->mScaleAnim.mValues.mScaleY, FIXED12_UNIT);
                 MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             }
             G3_PopMtx(1);
@@ -191,7 +193,7 @@ void CEnvEffectRoar::SubmitDraw(IDrawableListener *listener) {
                 }
                 G3_Translate(-mPivotXs[1], -mPivotYs[1], 0);
                 G3_RotZ(particle->mSin, particle->mCos);
-                G3_Scale(particle->mScaleAnim.mValues.mScaleX, particle->mScaleAnim.mValues.mScaleY, 0x1000);
+                G3_Scale(particle->mScaleAnim.mValues.mScaleX, particle->mScaleAnim.mValues.mScaleY, FIXED12_UNIT);
                 MI_SendGXCommand(3, mQuadLists[1], mQuadListSizes[1]);
             }
             G3_PopMtx(1);

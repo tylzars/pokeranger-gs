@@ -111,7 +111,7 @@ void CSignMemoListState::Enter(CSignMemoContext *context) {
     QueueIconPalettes(mScroll << 2);
     mPreviewLine.Reset();
     mPreviewLine.SetData(lineData);
-    mPreviewLine.mScale = 0x1000;
+    mPreviewLine.mScale = FIXED12_UNIT;
     if (gSaveData.GetBlock()->mDrawnLineLengths[mWindows[mSelectedIndex].mSignIndex] != 0) {
         SetupPreviewLine();
     }
@@ -139,7 +139,7 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
         case SIGN_MEMO_LIST_STEP_INPUT:
             input = UpdateInput(context);
             if (input < 0) {
-                mSprites[3].mCell.SetAnimation(1, 0x1000, 0);
+                mSprites[3].mCell.SetAnimation(1, FIXED12_UNIT, 0);
                 gSoundManager.StartSeqArc(SE_MEN_CLOSE_01);
                 BOOL canEdit = (context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
                 if (canEdit == TRUE) {
@@ -429,25 +429,25 @@ void CSignMemoListState::InitSprites() {
     mSprites[1].mIsShown = TRUE;
     if (mScrollMax != 0) {
         mSprites[2].mCell.mFiles = &mSpriteFiles[0];
-        mSprites[2].mCell.SetAnimation(6, 0x1000, 0);
+        mSprites[2].mCell.SetAnimation(6, FIXED12_UNIT, 0);
         PlaceSpriteAt(&mSprites[2], 0xec000, (s32) (((s64) (mScroll << 0x12) << 0xc) / (mScrollMax << 0xc)) + 0x38000);
         mSprites[2].mMover.mMoveFrames = 0;
         mSprites[2].mMover.mMoveFrameCount = 0;
         mSprites[2].mIsShown = TRUE;
-        mSprites[0].mCell.SetAnimation(1, 0x1000, 0);
-        mSprites[1].mCell.SetAnimation(4, 0x1000, 0);
+        mSprites[0].mCell.SetAnimation(1, FIXED12_UNIT, 0);
+        mSprites[1].mCell.SetAnimation(4, FIXED12_UNIT, 0);
     } else {
-        mSprites[0].mCell.SetAnimation(0, 0x1000, 0);
-        mSprites[1].mCell.SetAnimation(3, 0x1000, 0);
+        mSprites[0].mCell.SetAnimation(0, FIXED12_UNIT, 0);
+        mSprites[1].mCell.SetAnimation(3, FIXED12_UNIT, 0);
     }
     mSprites[3].mCell.mFiles = &mSpriteFiles[1];
-    mSprites[3].mCell.SetAnimation(0, 0x1000, 0);
+    mSprites[3].mCell.SetAnimation(0, FIXED12_UNIT, 0);
     PlaceSpriteAt(&mSprites[3], 0xe6000, 0x2000);
     mSprites[3].mMover.mMoveFrames = 0;
     mSprites[3].mMover.mMoveFrameCount = 0;
     mSprites[3].mIsShown = TRUE;
     mSprites[4].mCell.mFiles = &mSpriteFiles[2];
-    mSprites[4].mCell.SetAnimation(0, 0x1000, 0);
+    mSprites[4].mCell.SetAnimation(0, FIXED12_UNIT, 0);
     PlaceSpriteAt(&mSprites[4], mSelectedColumn * 0x30000 + 0x17000, mSelectedRow * 0x38000 + 0x27000);
     mSprites[4].mMover.mMoveFrames = 0;
     mSprites[4].mMover.mMoveFrameCount = 0;
@@ -591,18 +591,18 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
             }
             switch (rectIndex) {
                 case 0:
-                    mSprites[3].mCell.SetAnimation(1, 0x1000, 0);
+                    mSprites[3].mCell.SetAnimation(1, FIXED12_UNIT, 0);
                     result = -1;
                     break;
                 case 1:
                     if (mScrollMax != 0) {
-                        mSprites[0].mCell.SetAnimation(2, 0x1000, 0);
+                        mSprites[0].mCell.SetAnimation(2, FIXED12_UNIT, 0);
                         MoveSelection(SIGN_MEMO_MOVE_SCROLL, -1, 1, 8);
                     }
                     break;
                 case 2:
                     if (mScrollMax != 0) {
-                        mSprites[1].mCell.SetAnimation(5, 0x1000, 0);
+                        mSprites[1].mCell.SetAnimation(5, FIXED12_UNIT, 0);
                         MoveSelection(SIGN_MEMO_MOVE_SCROLL, 1, 1, 8);
                     }
                     break;
@@ -667,8 +667,8 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
     } else if (touch->mReleased != 0) {
         mTouchedRectIndex = result - 1;
         if (mScrollMax != 0) {
-            mSprites[0].mCell.SetAnimation(1, 0x1000, result);
-            mSprites[1].mCell.SetAnimation(4, 0x1000, result);
+            mSprites[0].mCell.SetAnimation(1, FIXED12_UNIT, result);
+            mSprites[1].mCell.SetAnimation(4, FIXED12_UNIT, result);
         }
     }
     if (mSelectedIndex == oldIndex) {

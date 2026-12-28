@@ -56,8 +56,8 @@ void CEnvEffectVolcanoFilter::SubmitDraw(IDrawableListener *listener) {
         G3_Scale(self->mScaleX, scaleY, 0);
         distance = self->mScrollDistance;
         scroll = distance / 2;
-        offsetY = -(scroll % 0x800) * 0x1000;
-        offsetX = (scroll % 0x800) * 0x1000;
+        offsetY = -(scroll % 0x800) * FIXED12_UNIT;
+        offsetX = (scroll % 0x800) * FIXED12_UNIT;
         G3_Translate(offsetX, offsetY, 0);
         G3_MtxMode(GX_MTXMODE_POSITION);
         MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);

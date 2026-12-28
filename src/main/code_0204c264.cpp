@@ -339,7 +339,7 @@ s32 CCommuFieldUpperNormal::UpdateScreen() {
     SetMapPosition((x >> 0xc) / scale, (y >> 0xc) / scale, scale);
     heapIndex = gHeaps.mCurrentIndex;
     gHeaps.SetCurrent(1);
-    mMenuManager->Update(0x1000);
+    mMenuManager->Update(FIXED12_UNIT);
     gHeaps.SetCurrent(heapIndex);
     if (mMap != NULL) {
         NopFieldUpperMapUpdate();
@@ -1074,8 +1074,8 @@ void CCommuFieldUpperNormal::UpdateObjectMarkers(CCommuDataManager *manager) {
     s32 mapY;
 
     player = &gCommuData.mPlayers[manager->GetAid()];
-    s32 y = player->mSavedY * 0x1000;
-    x = player->mSavedX * 0x1000;
+    s32 y = player->mSavedY * FIXED12_UNIT;
+    x = player->mSavedX * FIXED12_UNIT;
     scale = GetMapScale();
     originX = (x >> 0xc) / scale;
     originY = (y >> 0xc) / scale;

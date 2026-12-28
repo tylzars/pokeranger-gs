@@ -47,8 +47,8 @@ BOOL CCapturePichuSupportBigIcon::ShouldSink() {
 void CCapturePichuSupportBigIcon::Disable() {
     CCapturePichuSupportBigIcon *self = this;
     self->SetPositionAndHeight(0xc0000, 0xf0000, 0);
-    self->mDrawImp.mScaleX = 0x1000;
-    self->mDrawImp.mScaleY = 0x1000;
+    self->mDrawImp.mScaleX = FIXED12_UNIT;
+    self->mDrawImp.mScaleY = FIXED12_UNIT;
     self->mHeightMotion.StartJump(0, 0, 0);
     self->mBounceGravity = 0;
     self->mFlags = 0;

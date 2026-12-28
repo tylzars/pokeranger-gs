@@ -482,16 +482,16 @@ s32 SetSkyEffectScaleSyscall(SetSkyEffectScaleSyscallArgs *args) {
 
     effectId = args->mEffectId;
     s32 percentY = args->mPercentY;
-    x = args->mPercentX * 0x1000;
-    y = percentY * 0x1000;
+    x = args->mPercentX * FIXED12_UNIT;
+    y = percentY * FIXED12_UNIT;
     scale.mX = x;
     scale.mY = y;
     if (scale.mX != 0) {
-        scale.mX = (((s64) scale.mX * 0x1000) / 0x64000);
+        scale.mX = (((s64) scale.mX * FIXED12_UNIT) / 0x64000);
     }
     scaledY = scale.mY;
     if (scaledY != 0) {
-        scale.mY = (((s64) scaledY * 0x1000) / 0x64000);
+        scale.mY = (((s64) scaledY * FIXED12_UNIT) / 0x64000);
     }
     gEnvEffectManage.SetEffectScale(effectId, &scale, 0);
     return 0;

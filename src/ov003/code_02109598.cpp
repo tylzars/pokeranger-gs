@@ -74,7 +74,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                 mObjFiles.UnloadCharFile();
                 mObjFiles.UnloadPaletteFile();
                 mCell->mFiles = &mObjFiles;
-                mCell->SetAnimation(0, 0x1000, 0);
+                mCell->SetAnimation(0, FIXED12_UNIT, 0);
                 mMessageFile = gMessageFiles.FindOrLoad(MESSAGE_FILE_CAPTURE_RESULT);
                 gSoundManager.StartSeqArc(SE_CAP_NEWPOKEGET_01);
                 SetState(SKY_ADD_BROWSER_STATE_OPEN_MESSAGE);

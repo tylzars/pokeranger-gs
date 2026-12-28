@@ -62,7 +62,7 @@ void CaptureComboCounter::Update(s32 frames) {
     if (mZoomTimer != 0) {
         mNumbers[2].SetPosition(0xc000, 0xe000, 13);
 
-        s32 scale = (16 - mZoomTimer) * 10 / 16 * 0x199 + 0x1000;
+        s32 scale = (16 - mZoomTimer) * 10 / 16 * 0x199 + FIXED12_UNIT;
 
         mNumbers[2].SetScale(scale, scale);
         mNumbers[2].SetAlpha(mZoomTimer * 31 / 16);
@@ -145,7 +145,7 @@ s32 CCaptureParticle::SetupDraw(s32 depth, struct Vec2 *camera) {
     positionY = mY;
     G3_Translate(mX >> 0xc, positionY >> 0xc, depth + 1);
     scaleY = mScaleY;
-    G3_Scale(mScaleX, scaleY, 0x1000);
+    G3_Scale(mScaleX, scaleY, FIXED12_UNIT);
     return 1;
 }
 

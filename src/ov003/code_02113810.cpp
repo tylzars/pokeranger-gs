@@ -32,7 +32,7 @@ CSkyUpperEventFlight::CSkyUpperEventFlight() {}
 
 static inline void SetupMarkerCell(CG2DCell *cell, ObjFiles *files) {
     cell->mFiles = files;
-    cell->SetAnimation(0, 0x1000, 0);
+    cell->SetAnimation(0, FIXED12_UNIT, 0);
 }
 s32 CSkyUpperEventFlight::LoadScreen() {
     switch (mLoadStep) {

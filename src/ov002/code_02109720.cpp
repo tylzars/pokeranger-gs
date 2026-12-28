@@ -210,7 +210,7 @@ void CFieldUpperLobby::ReleaseScreen() {
 }
 
 s32 CFieldUpperLobby::UpdateScreen() {
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     return -2;
 }
 

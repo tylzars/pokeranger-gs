@@ -5,11 +5,12 @@
 #include "g3_inlines.h"
 #include "fx_mtx44.h"
 
-const struct AlphaRampPreset gRecollectionAlphaRamps[2] = {{4, {0, 0}, 0x1000, -64, 0}, {3, {0, 0}, 0, 0x40, 0x1000}};
+const struct AlphaRampPreset gRecollectionAlphaRamps[2] = {{4, {0, 0}, FIXED12_UNIT, -64, 0},
+                                                           {3, {0, 0}, 0, 0x40, FIXED12_UNIT}};
 
 const struct ScaleAnimPreset gRecollectionScaleAnims[2] = {
-    {0x1400, 0x1400, 0xc, 0xc, 0x1400, 0x1000, 0x1400, 0x1000, 0, 0},
-    {0x1000, 0x1000, 0xc, 0xc, 0x1400, 0x1000, 0x1400, 0x1000, 0, 0}};
+    {0x1400, 0x1400, 0xc, 0xc, 0x1400, FIXED12_UNIT, 0x1400, FIXED12_UNIT, 0, 0},
+    {FIXED12_UNIT, FIXED12_UNIT, 0xc, 0xc, 0x1400, FIXED12_UNIT, 0x1400, FIXED12_UNIT, 0, 0}};
 
 CEnvEvRecollection::CEnvEvRecollection() {}
 
@@ -97,7 +98,7 @@ void CEnvEvRecollection::SubmitDraw(IDrawableListener *listener) {
         G3_Translate(0x80, 0x60, 0);
         G3_Translate(dx, dy, 0);
         layerScaleY = mScaleAnims[i].mValues.mScaleY;
-        G3_Scale(mScaleAnims[i].mValues.mScaleX, layerScaleY, 0x1000);
+        G3_Scale(mScaleAnims[i].mValues.mScaleX, layerScaleY, FIXED12_UNIT);
         MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
         G3_PopMtx(1);
         i++;

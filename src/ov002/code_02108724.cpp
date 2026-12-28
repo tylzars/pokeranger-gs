@@ -10,7 +10,7 @@ s32 CFieldUpperSingle::UpdateScreen() {
     u32 chapter;
     s32 markedMask;
 
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     if (mMenuNumber == 6) {
         if (mNewButtonFrames == 0 && gScreenFaders.IsFading(1) == FALSE) {
             newIndex = mNewButtonIndex;
@@ -98,7 +98,7 @@ void CFieldUpperPokemon::ReleaseScreen() {
 }
 
 s32 CFieldUpperPokemon::UpdateScreen() {
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     return -2;
 }
 

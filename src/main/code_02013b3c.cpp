@@ -131,7 +131,7 @@ void HeightMotion::Advance(s32 elapsed) {
             easeAngle = StepAngle(this, flags);
             easeEnd = mEndHeight;
             s32 easeStart = mStartOrPeakHeight;
-            remainder = 0x1000 - FX_SinCosTable_[(easeAngle >> 4) * 2];
+            remainder = FIXED12_UNIT - FX_SinCosTable_[(easeAngle >> 4) * 2];
             range = easeStart - easeEnd;
             mOffset = easeEnd + FX_Mul(remainder, range);
             if ((mFlags & HEIGHT_MOTION_ACTIVE) != 0) {
@@ -969,7 +969,7 @@ s32 CLargeBmpMapLayerPlane::SetupDraw(s32 depth, struct Vec2 *position) {
                                 -((offset.mY >> 0xc) % mViewHeight << 0xc), depth + 1);
     }
     scaleMtx = &mMatrix;
-    MTX_ScaleApply43(scaleMtx, scaleMtx, 0x1000000, 0x1000000, 0x1000);
+    MTX_ScaleApply43(scaleMtx, scaleMtx, 0x1000000, 0x1000000, FIXED12_UNIT);
     WriteCommandListMultMtx43(&mMatrixWriter, (s32) &mMatrix);
     DC_StoreRange(mSetupList, mSetupListSize);
     return 1;
@@ -1111,7 +1111,7 @@ s32 CLargeBmpMapLayerObjects::SetupDraw(s32 depth, struct Vec2 *position) {
         G3_RotZ(view->mSin, view->mCos);
     }
     G3_Translate(-0x80000, -0x60000, 0);
-    G3_Scale(0x1000000, 0x1000000, 0x1000);
+    G3_Scale(0x1000000, 0x1000000, FIXED12_UNIT);
     G3_Color(0x7fff);
     offset.mX = view->mX - (((u32) mViewWidth >> 1) << 12);
     offset.mY = view->mY - (((u32) mViewHeight >> 1) << 12);

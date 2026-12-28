@@ -250,7 +250,7 @@ BOOL DemoMenu::UpdateInput() {
 void DemoMenu::MoveCursor() {
     mSprites[0].mX = mItems[mSelectedIndex].mRect->mX << 0xc;
     mSprites[0].mY = mItems[mSelectedIndex].mRect->mY << 0xc;
-    mSprites[0].mCell.SetAnimation(mSelectedIndex, 0x1000, 0);
+    mSprites[0].mCell.SetAnimation(mSelectedIndex, FIXED12_UNIT, 0);
 }
 
 void DemoMenu::FormatPlayTime(char *buffer) {
@@ -283,7 +283,7 @@ void DemoMenu::LoadSprites() {
     mObjFiles[0].UnloadCharFile();
     mObjFiles[0].UnloadPaletteFile();
     mSprites[0].mCell.mFiles = &mObjFiles[0];
-    mSprites[0].mCell.SetAnimation(0, 0x1000, 0);
+    mSprites[0].mCell.SetAnimation(0, FIXED12_UNIT, 0);
     mSprites[0].mIsShown = TRUE;
     mSprites[0].mX = 0x130000;
     mSprites[0].mY = 0;
@@ -302,7 +302,7 @@ void DemoMenu::LoadSprites() {
         mObjFiles[1].UnloadCharFile();
         mObjFiles[1].UnloadPaletteFile();
         mSprites[1].mCell.mFiles = &mObjFiles[1];
-        mSprites[1].mCell.SetAnimation(gSaveData.GetPlayerSex(), 0x1000, 0);
+        mSprites[1].mCell.SetAnimation(gSaveData.GetPlayerSex(), FIXED12_UNIT, 0);
         mSprites[1].mIsShown = TRUE;
         mSprites[1].mX = 0x50000;
         mSprites[1].mY = 0x20000;

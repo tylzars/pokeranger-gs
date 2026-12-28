@@ -228,7 +228,7 @@ void CEnvEffectAvalanche::DrawParticles(s32 first, s32 end) {
         translateY = sprite->mY;
         G3_Translate(sprite->mX, translateY, 0);
         scaleY = sprite->mScaleY;
-        G3_Scale(sprite->mScaleX, scaleY, 0x1000);
+        G3_Scale(sprite->mScaleX, scaleY, FIXED12_UNIT);
         MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
         sprite++;
         i++;
@@ -257,7 +257,7 @@ void CEnvEffectAvalanche::DrawTrails() {
             s32 y = MUL_FIXED12_ROUNDED(halfHeight, sprite->mScaleY) >> 0xc;
             G3_Translate(sprite->mX, sprite->mY, 0);
             G3_Translate(-x, -y, 0);
-            G3_Scale(sprite->mScaleX, sprite->mScaleY, 0x1000);
+            G3_Scale(sprite->mScaleX, sprite->mScaleY, FIXED12_UNIT);
             MI_SendGXCommand(3, mQuadLists[2], mQuadListSizes[2]);
         }
         G3_PopMtx(1);
@@ -322,8 +322,8 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
     for (i = 0; i < 0x40; i++) {
         sprite->mAlpha = 0x1f;
         sprite->mColor = 0x7fff;
-        sprite->mScaleX = 0x1000;
-        sprite->mScaleY = 0x1000;
+        sprite->mScaleX = FIXED12_UNIT;
+        sprite->mScaleY = FIXED12_UNIT;
         particle->mVelocity.mX = gZeroVector.mX;
         particle->mVelocity.mY = gZeroVector.mY;
         particle->mAcceleration.mX = gZeroVector.mX;
@@ -372,7 +372,7 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
         AdvanceTexAnimRandomly(&particle->mTexAnim, 0x100);
         particle++;
     }
-    SetAlphaRampLevel(0x1000, &mFade);
+    SetAlphaRampLevel(FIXED12_UNIT, &mFade);
 
     struct AvalancheSprite *trailSprite = mTrailSprites;
     struct AvalancheTrail *trail = mTrails;
@@ -380,8 +380,8 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
     for (i = 0; i < 0x40; i++) {
         trailSprite->mAlpha = 0x1f;
         trailSprite->mColor = 0x7fff;
-        trailSprite->mScaleX = 0x1000;
-        trailSprite->mScaleY = 0x1000;
+        trailSprite->mScaleX = FIXED12_UNIT;
+        trailSprite->mScaleY = FIXED12_UNIT;
         trailSprite->mPresent = FALSE;
         trailSprite->mPolygonId = i % 0x10 + 0x1f;
         trail->mFadeDelayTimer = 0;

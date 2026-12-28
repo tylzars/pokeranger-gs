@@ -232,7 +232,7 @@ void SkyControls::UpdateInput() {
             isDescentPressed = TRUE;
         } else if (touch->mPressed != 0 &&
                    IsPointInBounds(touchX, touchY, 0x6c000, 0x94000, 0x98000, 0xc0000) == TRUE) {
-            touchY = -0x1000;
+            touchY = -FIXED12_UNIT;
             isDescentPressed = TRUE;
         }
         if (isDescentPressed == TRUE) {

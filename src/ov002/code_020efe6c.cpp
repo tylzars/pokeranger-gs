@@ -128,7 +128,7 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
         normal.z = 0;
         VEC_Normalize((const Vec3 *) endOffset, (Vec3 *) endOffset);
     } else {
-        sideY = 0x1000;
+        sideY = FIXED12_UNIT;
         if (isNegativeSide != FALSE) {
             sideY -= 0x2000;
         }

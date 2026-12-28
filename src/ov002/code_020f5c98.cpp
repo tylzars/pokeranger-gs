@@ -91,7 +91,7 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
                 return;
             }
             mAreaShape.mFlags &= ~FIELD_SHAPE_ENABLED;
-            if (fieldContext->GetPlayer(-1)->KnockBack(0, 0x1000, 0x14, 2, 0x1e, PLAYER_ANIM_KNOCKBACK) == 0) {
+            if (fieldContext->GetPlayer(-1)->KnockBack(0, FIXED12_UNIT, 0x14, 2, 0x1e, PLAYER_ANIM_KNOCKBACK) == 0) {
                 return;
             }
             StartSeqArcByDistance(SE_COM_DAMAGE_01);

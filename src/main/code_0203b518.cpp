@@ -259,8 +259,8 @@ void CEnvEffectEmitPrim::SubmitDraw(IDrawableListener *listener) {
         G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
         G3_MtxMode(GX_MTXMODE_POSITION);
-        pivotX = FX_Mul(self->mPivotX * 0x1000, self->mScaleAnim.mValues.mScaleX) >> 12;
-        pivotY = FX_Mul(self->mPivotY * 0x1000, self->mScaleAnim.mValues.mScaleY) >> 12;
+        pivotX = FX_Mul(self->mPivotX * FIXED12_UNIT, self->mScaleAnim.mValues.mScaleX) >> 12;
+        pivotY = FX_Mul(self->mPivotY * FIXED12_UNIT, self->mScaleAnim.mValues.mScaleY) >> 12;
         G3_Translate(self->mX, self->mY, 0);
         if (self->mIsRotated == TRUE) {
             xAngleIndex = self->mRotationX >> 4 << 1;
@@ -271,7 +271,7 @@ void CEnvEffectEmitPrim::SubmitDraw(IDrawableListener *listener) {
             G3_RotZ(FX_SinCosTable_[zAngleIndex], FX_SinCosTable_[zAngleIndex + 1]);
         }
         G3_Translate(-pivotX, -pivotY, 0);
-        G3_Scale(self->mScaleAnim.mValues.mScaleX, self->mScaleAnim.mValues.mScaleY, 0x1000);
+        G3_Scale(self->mScaleAnim.mValues.mScaleX, self->mScaleAnim.mValues.mScaleY, FIXED12_UNIT);
         MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);
         G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();

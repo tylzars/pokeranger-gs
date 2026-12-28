@@ -62,14 +62,14 @@ void CMenuExtObj::Draw() {
     if (mVisible == 0) {
         return;
     }
-    mCell.DrawAt(mX * 0x1000, mY * 0x1000, mMenu->mScreen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1]);
+    mCell.DrawAt(mX * FIXED12_UNIT, mY * FIXED12_UNIT, mMenu->mScreen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1]);
 }
 
 void CMenuExtObj::OnHit(s32 unused, s32 unusedSecond) {}
 
 void CMenuExtObj::SetCellAnimation(struct ObjFiles *files, s32 seqIndex) {
     mCell.mFiles = files;
-    mCell.SetAnimation(seqIndex, 0x1000, 0);
+    mCell.SetAnimation(seqIndex, FIXED12_UNIT, 0);
 }
 
 void CMenuExtObj::SetDrawLayer(s32 drawLayer) {
@@ -92,10 +92,10 @@ void CMenuExtObj::DisableBlend() {
 void CMenuExtObj::StartMove(s32 x, s32 y, s32 frames) {
     frames = frames > 0 ? frames : 1;
     mIsMoving = TRUE;
-    mTargetX = x * 0x1000;
-    mTargetY = y * 0x1000;
-    mMoveX = mX * 0x1000;
-    mMoveY = mY * 0x1000;
+    mTargetX = x * FIXED12_UNIT;
+    mTargetY = y * FIXED12_UNIT;
+    mMoveX = mX * FIXED12_UNIT;
+    mMoveY = mY * FIXED12_UNIT;
     mMoveTimer = frames;
     mMoveDelayTimer = 0;
     mMoveXPerFrame = (mTargetX - mMoveX) / mMoveTimer;

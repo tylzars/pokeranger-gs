@@ -459,7 +459,7 @@ s32 SignRecognizer::PickPattern(PrototypeEntry **entries, s32 *scores) {
             if (!entries[i]) {
                 break;
             }
-            mScore = (scores[i] & 0xfff) * 0x3e8 / 0x1000;
+            mScore = (scores[i] & 0xfff) * 0x3e8 / FIXED12_UNIT;
             if (scores[i] >> 0xc == 1 || mScore >= 0x352) {
                 s32 patternIndex = entries[i] ? entries[i]->mPatternIndex : -1;
                 if (mHoldStatus == SIGN_HOLD_ANIM_DONE) {
@@ -571,7 +571,7 @@ void SignRecognizer::InitMarkers() {
     if (penMarker) {
         penMarker->SetData(mPenMarkerData, 0);
         penMarker->SetPositionXY(0x80000, 0x60000);
-        penMarker->mAnimSpeed = 0x1000;
+        penMarker->mAnimSpeed = FIXED12_UNIT;
         penMarker->Disable();
         penMarker->mUsesFixedSortKey = TRUE;
         penMarker->mFixedSortKey = 0x3000;
@@ -583,7 +583,7 @@ void SignRecognizer::InitMarkers() {
     if (startMarker) {
         startMarker->SetData(mStartMarkerData, 0);
         startMarker->SetPositionXY(0x80000, 0x60000);
-        startMarker->mAnimSpeed = 0x1000;
+        startMarker->mAnimSpeed = FIXED12_UNIT;
         startMarker->Disable();
         startMarker->mUsesFixedSortKey = TRUE;
         startMarker->mFixedSortKey = 0x2000;
@@ -595,7 +595,7 @@ void SignRecognizer::InitMarkers() {
     if (holdMarker) {
         holdMarker->SetData(mHoldMarkerData, 0);
         holdMarker->SetPositionXY(0x80000, 0x60000);
-        holdMarker->mAnimSpeed = 0x1000;
+        holdMarker->mAnimSpeed = FIXED12_UNIT;
         holdMarker->Disable();
         holdMarker->mUsesFixedSortKey = TRUE;
         holdMarker->mFixedSortKey = 0x2000;

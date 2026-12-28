@@ -3,13 +3,14 @@
 
 const struct AlphaRampPreset gAlphaRampHoldPreset = {0, {0, 0}, 0, 0, 0};
 const u16 gPulseRampFrames[10] = {1, 4, 8, 0x10, 0x20, 0x30, 0x40, 0x40, 0x60, 0x80};
-const struct AlphaFadePreset gFadeInPresets[6] = {{1, {0, 0, 0, 0x10}, 0, 0x1000},  {1, {0, 0, 0, 0}, 0x400, 0x1000},
-                                                  {1, {0, 0, 0, 0}, 0x200, 0x1000}, {1, {0, 0, 0, 0}, 0x100, 0x1000},
-                                                  {1, {0, 0, 0, 0}, 0x80, 0x1000},  {1, {0, 0, 0, 0}, 0x40, 0x1000}};
-const struct AlphaFadePreset gFadeOutPresets[7] = {{2, {0, 0, 0, 0x10}, 0, 0x1000}, {2, {0, 0, 0, 0x10}, -1024, 0},
-                                                   {2, {0, 0, 0, 0x10}, -512, 0},   {2, {0, 0, 0, 0x10}, -256, 0},
-                                                   {2, {0, 0, 0, 0x10}, -128, 0},   {2, {0, 0, 0, 0x10}, -64, 0},
-                                                   {2, {0, 0, 0, 0x10}, -32, 0}};
+const struct AlphaFadePreset gFadeInPresets[6] = {
+    {1, {0, 0, 0, 0x10}, 0, FIXED12_UNIT},  {1, {0, 0, 0, 0}, 0x400, FIXED12_UNIT},
+    {1, {0, 0, 0, 0}, 0x200, FIXED12_UNIT}, {1, {0, 0, 0, 0}, 0x100, FIXED12_UNIT},
+    {1, {0, 0, 0, 0}, 0x80, FIXED12_UNIT},  {1, {0, 0, 0, 0}, 0x40, FIXED12_UNIT}};
+const struct AlphaFadePreset gFadeOutPresets[7] = {
+    {2, {0, 0, 0, 0x10}, 0, FIXED12_UNIT}, {2, {0, 0, 0, 0x10}, -1024, 0}, {2, {0, 0, 0, 0x10}, -512, 0},
+    {2, {0, 0, 0, 0x10}, -256, 0},         {2, {0, 0, 0, 0x10}, -128, 0},  {2, {0, 0, 0, 0x10}, -64, 0},
+    {2, {0, 0, 0, 0x10}, -32, 0}};
 
 static inline s32 DivFixed(s32 numerator, s32 denominator) {
     return (((s64) numerator << 12) / denominator);

@@ -2534,7 +2534,7 @@ void RangerNetBanner::Update() {
     }
     if (HasFlag(RANGER_NET_BANNER_GROWING)) {
         if (mScaleFrames >= 60) {
-            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0x1000, 0x1000);
+            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, FIXED12_UNIT, FIXED12_UNIT);
             ClearFlags(RANGER_NET_BANNER_GROWING);
             if (mIsRising != FALSE) {
                 SetFlags(RANGER_NET_BANNER_SCROLL_UP | RANGER_NET_BANNER_PULSE_SHRINKING);
@@ -2545,7 +2545,7 @@ void RangerNetBanner::Update() {
         } else {
             scale = ((s64) (mScaleFrames << 12) << 12) / 0x3c000;
             if (scale > 0) {
-                mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, 0x1000);
+                mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, FIXED12_UNIT);
             }
             mScaleFrames++;
         }
@@ -2554,24 +2554,24 @@ void RangerNetBanner::Update() {
         scale = ((s64) (0xa000 - (mScaleFrames << 12)) << 12) / 0xa000;
         scale = FX_Mul(scale, 0x4cd) + 0xb33;
         if (scale <= 0xb33) {
-            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0xb33, 0x1000);
+            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0xb33, FIXED12_UNIT);
             ClearFlags(RANGER_NET_BANNER_PULSE_SHRINKING);
             SetFlags(RANGER_NET_BANNER_PULSE_GROWING);
             mScaleFrames = 0;
         } else {
-            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, 0x1000);
+            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, FIXED12_UNIT);
             mScaleFrames++;
         }
     } else if (HasFlag(RANGER_NET_BANNER_PULSE_GROWING)) {
         scale = ((s64) (mScaleFrames << 12) << 12) / 0xa000;
         scale = FX_Mul(scale, 0x4cd) + 0xb33;
-        if (scale >= 0x1000) {
-            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0x1000, 0x1000);
+        if (scale >= FIXED12_UNIT) {
+            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, FIXED12_UNIT, FIXED12_UNIT);
             ClearFlags(RANGER_NET_BANNER_PULSE_GROWING);
             SetFlags(RANGER_NET_BANNER_PULSE_SHRINKING);
             mScaleFrames = 0;
         } else {
-            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, 0x1000);
+            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, FIXED12_UNIT);
             mScaleFrames++;
         }
     }
@@ -2582,7 +2582,7 @@ void RangerNetBanner::Update() {
         } else {
             scale = ((s64) ((30 - mScaleFrames) << 12) << 12) / 0x3c000;
             if (scale > 0) {
-                mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, 0x1000);
+                mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, FIXED12_UNIT);
             }
             mScaleFrames++;
         }
@@ -2675,7 +2675,7 @@ void RangerNetBanner::StartBannerUp(s32 kind) {
     mMoveFrames = 0;
     mIsRising = TRUE;
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_BANNER_ICON, TRUE);
-    mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0x32, 0x1000);
+    mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0x32, FIXED12_UNIT);
     mScaleFrames = 0;
 }
 
@@ -2697,7 +2697,7 @@ void RangerNetBanner::StartBannerDown(s32 kind) {
     mMoveFrames = 0;
     mIsRising = FALSE;
     mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_BANNER_ICON, TRUE);
-    mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0x32, 0x1000);
+    mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0x32, FIXED12_UNIT);
     mScaleFrames = 0;
 }
 

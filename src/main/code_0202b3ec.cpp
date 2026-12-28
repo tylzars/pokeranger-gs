@@ -9,7 +9,7 @@
 #include "env_effect_ids.h"
 
 const struct AlphaRampPreset gEncounterAlphaRamps[3] = {
-    {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};
+    {2, {0, 0}, FIXED12_UNIT, -256, 0}, {2, {0, 0}, FIXED12_UNIT, -256, 0}, {2, {0, 0}, FIXED12_UNIT, -256, 0}};
 const struct ScaleAnimPreset gEncounterScaleAnims[3] = {{0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
                                                         {0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
                                                         {0x33, 0x33, 0x14, 0xcc, 0x1200, 0, 0x1400, 0, 0x14, 0xcc}};
@@ -140,14 +140,14 @@ void CEnvEffectEncounter::Setup(void *setupData) {
             InitParticle(&group->mParticles[particleIndex]);
         }
     }
-    position.mX = mX * 0x1000;
-    position.mY = mY * 0x1000;
+    position.mX = mX * FIXED12_UNIT;
+    position.mY = mY * FIXED12_UNIT;
     SetPosition(&position, -1);
     mDepthCount = (mParticleCount << 2) * (mGroupCount << 2);
     mTimer = 0x78;
     mIsPlaced = FALSE;
-    mScaleX = 0x1000;
-    mScaleY = 0x1000;
+    mScaleX = FIXED12_UNIT;
+    mScaleY = FIXED12_UNIT;
 }
 
 void CEnvEffectEncounter::Release() {
@@ -293,8 +293,8 @@ void CEnvEffectEncounter::SubmitDraw(IDrawableListener *listener) {
                             BuildMaterial(&mMaterial);
                             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                             G3_PushMtx();
-                            pivotX = mPivotX * 0x1000;
-                            pivotY = mPivotY * 0x1000;
+                            pivotX = mPivotX * FIXED12_UNIT;
+                            pivotY = mPivotY * FIXED12_UNIT;
                             particleScaleX = particle->mScaleX;
                             particleScaleY = particle->mScaleY;
                             drawY = particle->mY + (particle->mOffsetY >> 0xc);
@@ -302,7 +302,7 @@ void CEnvEffectEncounter::SubmitDraw(IDrawableListener *listener) {
                             G3_Translate(-(FX_Mul(pivotX, particleScaleX) >> 0xc),
                                          -((s32) (((s64) pivotY * particleScaleY + 0x800) >> 12) >> 0xc), 0);
                             drawScaleY = particle->mScaleY;
-                            G3_Scale(particle->mScaleX, drawScaleY, 0x1000);
+                            G3_Scale(particle->mScaleX, drawScaleY, FIXED12_UNIT);
                             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
                             G3_PopMtx(1);
                             particle++;

@@ -40,8 +40,8 @@ void CEnvEfParamPrim::Reset() {
     mTexOffsetT = zero;
     mActorOffsetY = zero;
     mActorOffsetX = zero;
-    mScaleX = 0x1000;
-    mScaleY = 0x1000;
+    mScaleX = FIXED12_UNIT;
+    mScaleY = FIXED12_UNIT;
     mEndY = zero;
     mEndX = zero;
     mSortsByY = zero;
@@ -328,7 +328,7 @@ void CEnvEfParamPrim::SubmitDraw(IDrawableListener *listener) {
         }
         G3_Translate(-pivotX, -pivotY, 0);
         scaleY = mDrawScaleY;
-        G3_Scale(mDrawScaleX, scaleY, 0x1000);
+        G3_Scale(mDrawScaleX, scaleY, FIXED12_UNIT);
         MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
     }
     if (listener != NULL) {

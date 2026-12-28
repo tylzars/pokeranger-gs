@@ -120,9 +120,9 @@ BOOL CSkyMenuState::TryFinishLoad() {
     mObjFiles[1].UnloadCharFile();
     mObjFiles[1].UnloadPaletteFile();
     mCells[0].mFiles = &mObjFiles[0];
-    mCells[0].SetAnimation(0, 0x1000, 0);
+    mCells[0].SetAnimation(0, FIXED12_UNIT, 0);
     mCells[1].mFiles = &mObjFiles[1];
-    mCells[1].SetAnimation(0, 0x1000, 0);
+    mCells[1].SetAnimation(0, FIXED12_UNIT, 0);
     return TRUE;
 }
 
@@ -157,7 +157,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
                     mState = SKY_MENU_STATE_DECIDE_WAIT;
                     break;
                 case SKY_MENU_INPUT_CANCEL:
-                    mCells[0].SetAnimation(1, 0x1000, 0);
+                    mCells[0].SetAnimation(1, FIXED12_UNIT, 0);
                     mWaitTimer = 4;
                     mState = SKY_MENU_STATE_CANCEL_WAIT;
                     break;

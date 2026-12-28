@@ -233,7 +233,7 @@ s32 CCaptureUpperNormalScreen::UpdateScreen() {
     if ((mFlags & CAPTURE_NORMAL_FLAG_ROWS) != 0) {
         UpdateRows();
     }
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     return 0;
 }
 

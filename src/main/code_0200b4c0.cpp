@@ -55,13 +55,13 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
             default:
                 return 0;
         }
-        if (scaleX != 0x1000 || scaleY != 0x1000 || angle != 0) {
+        if (scaleX != FIXED12_UNIT || scaleY != FIXED12_UNIT || angle != 0) {
             isAffine = TRUE;
             MTX_Rot22_(&affineMtx, FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
             cellMtx = affineMtx;
             ScaleApplyMatrix2x2(&affineMtx, &affineMtx, 0x1000000LL / scaleX, 0x1000000LL / scaleY);
             ScaleApplyMatrix2x2(&cellMtx, &cellMtx, scaleX, scaleY);
-            if (angle != 0 || scaleX > 0x1000 || scaleY > 0x1000) {
+            if (angle != 0 || scaleX > FIXED12_UNIT || scaleY > FIXED12_UNIT) {
                 isDoubleSize = TRUE;
             }
         }

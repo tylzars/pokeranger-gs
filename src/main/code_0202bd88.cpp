@@ -33,16 +33,18 @@ void CEnvEffectLenzFlare::Reset() {
 }
 
 const struct AlphaRampPreset gLenzFlareAlphaRamps[3] = {
-    {2, {0, 0}, 0x1000, -128, 0}, {1, {0, 0}, 0, 0x80, 0x1000}, {2, {0, 0}, 0x20, -256, 0}};
+    {2, {0, 0}, FIXED12_UNIT, -128, 0}, {1, {0, 0}, 0, 0x80, FIXED12_UNIT}, {2, {0, 0}, 0x20, -256, 0}};
 
 const s32 gLenzFlareColors[11] = {0x2a9c, 0x5b3f, 0x23e8, 0x7fff, 0x7fff, 0x7fff,
                                   0x7fff, 0x7fff, 0x5210, 0x5210, 0x5210};
 
 const s32 gLenzFlareMaterialIndices[11] = {2, 1, 1, 1, 2, 2, 1, 1, 3, 0, 3};
 
-const s32 gLenzFlareScales[11] = {0x1000, 0xb33, 0x1000, 0x800, 0x1000, 0x1000, 0x1000, 0x1800, 0x800, 0x1000, 0x1000};
+const s32 gLenzFlareScales[11] = {FIXED12_UNIT, 0xb33,  FIXED12_UNIT, 0x800,        FIXED12_UNIT, FIXED12_UNIT,
+                                  FIXED12_UNIT, 0x1800, 0x800,        FIXED12_UNIT, FIXED12_UNIT};
 
-const struct ScaleAnimPreset gSingleFlareScaleAnim = {0x1000, 0x1000, 0, 0xcc, 0x1199, 0x1000, 0x1199, 0x1000, 0, 0xcc};
+const struct ScaleAnimPreset gSingleFlareScaleAnim = {FIXED12_UNIT, FIXED12_UNIT, 0, 0xcc, 0x1199, FIXED12_UNIT,
+                                                      0x1199,       FIXED12_UNIT, 0, 0xcc};
 
 const s16 gLenzFlareDistances[11] = {0x18, 0x1e, 0x26, 0x2e, 0x48, 0x5c, 0x64, 0x70, 0x82, 0x94, 0xa0};
 
@@ -69,7 +71,7 @@ void CEnvEffectLenzFlare::InitParticles(s32 unused) {
                 flare->mBaseDistance = -0x4000;
                 InitScaleAnimFromPreset(&gSingleFlareScaleAnim, &flare->mScaleAnim);
                 flare->mScaleAnim.mValues.mIsPingPong = TRUE;
-                flare->mBaseScale = 0x1000;
+                flare->mBaseScale = FIXED12_UNIT;
             } else {
                 flare->mColor = gLenzFlareColors[i];
                 flare->mBaseDistance = -(gLenzFlareDistances[i] << 0xc);
@@ -90,7 +92,7 @@ void CEnvEffectLenzFlare::InitParticles(s32 unused) {
             flare->mY = mY + i * 0x20;
             flare->mPosition.y = 0;
             flare->mPosition.z = 0;
-            flare->mScale = 0x1000;
+            flare->mScale = FIXED12_UNIT;
             InitAlphaRamp(&gLenzFlareAlphaRamps[2], &flare->mFade);
             i++;
         } while (i < mFlareCount);
@@ -119,7 +121,7 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
     } else {
         mIsSingle = FALSE;
         mFlareCount = 0xb;
-        mSpread = 0x1000;
+        mSpread = FIXED12_UNIT;
         mGoalSpread = 0x3000;
         mUnused3E8 = 0x28;
         mFlareAlpha = 1;
@@ -390,7 +392,7 @@ void CEnvEffectLenzFlare::SubmitDraw(IDrawableListener *listener) {
                     s32 offsetY = pivotY >> 0xc;
                     G3_Translate(-offsetX, -offsetY, 0);
                     scale = flare->mScale;
-                    G3_Scale(scale, scale, 0x1000);
+                    G3_Scale(scale, scale, FIXED12_UNIT);
                     MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
                     G3_PopMtx(1);
                     flare++;
@@ -431,7 +433,7 @@ void CEnvEffectLenzFlare::UpdateAlphaLimit() {
         } else {
             state->mDimLevel = 0xc00;
         }
-        strength = 0x1000 - state->mDimLevel;
+        strength = FIXED12_UNIT - state->mDimLevel;
         state->mAlphaLimit = MUL_FIXED12_ROUNDED(strength, 0x1f000) >> 0xc;
         return;
     }

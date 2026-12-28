@@ -195,10 +195,10 @@ s32 CFieldMenuScene::Update() {
     SoundManager *sound = &gSoundManager;
 
     if (mState == FIELD_MENU_SCENE_STATE_INPUT && gScreenFaders.IsFading(0)) {
-        mMenuManager.Update(0x1000);
+        mMenuManager.Update(FIXED12_UNIT);
         return -2;
     }
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     mPartyList.NopPartyList();
     if (mState == FIELD_MENU_SCENE_STATE_INPUT) {
         s32 nextIndex = -1;

@@ -46,7 +46,7 @@ void CFieldColorFilter::AddFilterDrawable() {
 
 s32 CFieldColorFilter::SetupDraw(s32 depth, struct Vec2 *position) {
     G3_Identity();
-    G3_Scale(0x1000000, 0x1000000, 0x1000);
+    G3_Scale(0x1000000, 0x1000000, FIXED12_UNIT);
     G3_Translate(0, 0, depth + 1);
     return 1;
 }

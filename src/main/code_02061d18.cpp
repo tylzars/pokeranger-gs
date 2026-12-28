@@ -152,7 +152,7 @@ void CMultiPlayMenuScene::SetSubBgControls() {
 s32 CMultiPlayMenuScene::Update() {
     s32 linkLevel;
 
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     if (IsFading()) {
         return -2;
     }

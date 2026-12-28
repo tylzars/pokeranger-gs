@@ -240,7 +240,7 @@ void MessageBanner::SetupDefaultKind() {
     mCellPositions[3].mY = 0xc0000;
     cell = &mCells[0];
     do {
-        cell->SetAnimation(0, 0x1000, 0);
+        cell->SetAnimation(0, FIXED12_UNIT, 0);
         cellIndex++;
         cell++;
     } while (cellIndex < 4);
@@ -316,20 +316,20 @@ void MessageBanner::SetupMissionClearBanner() {
     mCellPositions[10].mY = 0x18000;
     mCellPositions[11].mX = 0x70000;
     mCellPositions[11].mY = 0x18000;
-    mCells[0].SetAnimation(1, 0x1000, 0);
-    mCells[1].SetAnimation(0, 0x1000, 0);
-    mCells[2].SetAnimation(0, 0x1000, 0);
-    mCells[3].SetAnimation(1, 0x1000, 0);
-    mCells[4].SetAnimation(0, 0x1000, 0);
-    mCells[5].SetAnimation(1, 0x1000, 0);
-    mCells[6].SetAnimation(2, 0x1000, 0);
-    mCells[7].SetAnimation(2, 0x1000, 0);
-    mCells[8].SetAnimation(2, 0x1000, 0);
-    mCells[9].SetAnimation(2, 0x1000, 0);
-    mCells[10].SetAnimation(2, 0x1000, 0);
-    mCells[11].SetAnimation(2, 0x1000, 0);
-    mCells[0].mScaleX = 0x1000;
-    mCells[0].mScaleY = 0x1000;
+    mCells[0].SetAnimation(1, FIXED12_UNIT, 0);
+    mCells[1].SetAnimation(0, FIXED12_UNIT, 0);
+    mCells[2].SetAnimation(0, FIXED12_UNIT, 0);
+    mCells[3].SetAnimation(1, FIXED12_UNIT, 0);
+    mCells[4].SetAnimation(0, FIXED12_UNIT, 0);
+    mCells[5].SetAnimation(1, FIXED12_UNIT, 0);
+    mCells[6].SetAnimation(2, FIXED12_UNIT, 0);
+    mCells[7].SetAnimation(2, FIXED12_UNIT, 0);
+    mCells[8].SetAnimation(2, FIXED12_UNIT, 0);
+    mCells[9].SetAnimation(2, FIXED12_UNIT, 0);
+    mCells[10].SetAnimation(2, FIXED12_UNIT, 0);
+    mCells[11].SetAnimation(2, FIXED12_UNIT, 0);
+    mCells[0].mScaleX = FIXED12_UNIT;
+    mCells[0].mScaleY = FIXED12_UNIT;
     mCells[1].mScaleX = 0x1400;
     mCells[1].mScaleY = 0x1400;
     mCells[0].ClearCell();
@@ -365,8 +365,8 @@ void MessageBanner::SetupPichuBanner() {
     mCellPositions[0].mY = -0x40000;
     mCellPositions[1].mX = 0x80000;
     mCellPositions[1].mY = -0x40000;
-    mCells[0].SetAnimation(1, 0x1000, 0);
-    mCells[1].SetAnimation(0, 0x1000, 0);
+    mCells[0].SetAnimation(1, FIXED12_UNIT, 0);
+    mCells[1].SetAnimation(0, FIXED12_UNIT, 0);
     gSoundManager.LoadSeqGroupTwin(GRP_FAN_PICHU_01);
     mStatus = BANNER_STATUS_APPEARING;
 }

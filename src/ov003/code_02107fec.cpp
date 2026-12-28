@@ -62,7 +62,7 @@ void CSkyEventFlightState::Draw() {
 }
 
 s32 CSkyEventFlightState::SetupDraw(s32 depth, struct Vec2 *unused) {
-    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, TRUE, NULL);
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -FIXED12_UNIT, FIXED12_UNIT, 0x18000, TRUE, NULL);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(GX_MTXMODE_POSITION);
     return 0;

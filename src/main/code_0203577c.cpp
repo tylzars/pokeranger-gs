@@ -186,7 +186,7 @@ void CEnvEffectVolcano::SubmitDraw(IDrawableListener *listener) {
                 y = particle->mY;
                 G3_Translate(particle->mX, y, 0);
                 scaleY = mScaleAnim.mValues.mScaleY;
-                G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, 0x1000);
+                G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, FIXED12_UNIT);
                 MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             }
             G3_PopMtx(1);
@@ -331,4 +331,4 @@ void CEnvEffectVolcano::FadeIn(s32 frameCount) {
 
 CEnvEffectVolcano::~CEnvEffectVolcano() {}
 
-const struct AlphaRampPreset gVolcanoFadeOutRamp = {2, {0, 0}, 0x1000, -0x100, 0};
+const struct AlphaRampPreset gVolcanoFadeOutRamp = {2, {0, 0}, FIXED12_UNIT, -0x100, 0};

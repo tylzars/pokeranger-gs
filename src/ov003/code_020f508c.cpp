@@ -153,7 +153,7 @@ void CCapturePokemon::StorePointMoveCommand(s32 x, s32 y) {
 
     if (x == GetPosition()->mX) {
         if (y == GetPosition()->mY) {
-            y += 0x1000;
+            y += FIXED12_UNIT;
         }
     }
     s32 speed = mGuardState == CAPTURE_GUARD_STATE_ALT_BEHAVIOR ? param->mAltSpeed : param->mSpeed;
@@ -209,7 +209,7 @@ void CCapturePokemon::StorePointMoveAtSpeedCommand(s32 x, s32 y, s32 speed) {
     }
     distance.mY = diffY;
     length = FX_Sqrt(distance.LengthSquared());
-    command.mArgs.mHalves[3] = (s32) ((((s64) length * 0x1000) / moveSpeed)) >> 0xc;
+    command.mArgs.mHalves[3] = (s32) ((((s64) length * FIXED12_UNIT) / moveSpeed)) >> 0xc;
     commandManage->StoreCommand(&command, 1);
 }
 
@@ -371,7 +371,7 @@ void CCapturePokemon::StorePointHeightMoveCommand(s32 x, s32 y, s16 height) {
 
     if (x == GetPosition()->mX) {
         if (y == GetPosition()->mY) {
-            y += 0x1000;
+            y += FIXED12_UNIT;
         }
     }
     s32 speed = mGuardState == CAPTURE_GUARD_STATE_ALT_BEHAVIOR ? param->mAltSpeed : param->mSpeed;
@@ -428,7 +428,7 @@ void CCapturePokemon::StorePointHeightMoveAtSpeedCommand(s32 x, s32 y, s32 speed
     }
     distance.mY = diffY;
     length = FX_Sqrt(distance.LengthSquared());
-    command.mArgs.mHalves[3] = (s32) ((((s64) length * 0x1000) / moveSpeed)) >> 0xc;
+    command.mArgs.mHalves[3] = (s32) ((((s64) length * FIXED12_UNIT) / moveSpeed)) >> 0xc;
     command.mArgs.mHalves[2] = height;
     commandManage->StoreCommand(&command, 1);
 }
@@ -512,7 +512,7 @@ void CCapturePokemon::StorePointJumpCommand(s32 x, s32 y, s32 height) {
 
     if (x == GetPosition()->mX) {
         if (y == GetPosition()->mY) {
-            y += 0x1000;
+            y += FIXED12_UNIT;
         }
     }
     s32 speed = mGuardState == CAPTURE_GUARD_STATE_ALT_BEHAVIOR ? param->mAltSpeed : param->mSpeed;
@@ -1091,8 +1091,8 @@ void CCapturePokemon::UpdateSpecialWarp(s32 frames) {
                 return;
             }
             SetPositionXY(0x140000, 0);
-            mDrawImp.mScaleX = 0x1000;
-            mDrawImp.mScaleY = 0x1000;
+            mDrawImp.mScaleX = FIXED12_UNIT;
+            mDrawImp.mScaleY = FIXED12_UNIT;
             mActionStep = CAPTURE_WARP_STEP_AWAY;
             mActionTimer = 0x1e;
             break;

@@ -335,7 +335,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     if (context->mMapKind == MAP_KIND_UNDERSEA) {
                         speed = 0x1333;
                     } else if (floorTile == FLOOR_TILE_CLIMB || floorTile == FLOOR_TILE_CLIMB_OTHER) {
-                        speed = 0x1000;
+                        speed = FIXED12_UNIT;
                     } else {
                         speed = mPlayer->mMaxSpeed;
                     }
@@ -591,7 +591,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
             if (isMoving) {
                 speed = GetVectorLengthTwin(move);
             }
-            mPlayer->mAnimSpeed = 0x1000;
+            mPlayer->mAnimSpeed = FIXED12_UNIT;
             switch (mPlayer->mRideKind) {
                 case PLAYER_RIDE_RAIKOU:
                     UpdateRide0(isMoving, context, &move, speed, 0);
@@ -686,7 +686,7 @@ void CFieldPlayerControl::UpdateWalkPausingAnim(BOOL isMoving, CFieldContext *co
         goal.mX = move->mX + position->mX;
         goal.mY = move->mY + position->mY;
         mPlayer->MoveTowardPoint(context->mMapCollision, &goal, PLAYER_ANIM_CLIMB, frames, 1);
-        mPlayer->mAnimSpeed = 0x1000;
+        mPlayer->mAnimSpeed = FIXED12_UNIT;
         mVelocity.mX = move->mX;
         mVelocity.mY = move->mY;
     } else {
@@ -842,7 +842,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             s32 elapsed = mPlayer->mActionFrames;
             s32 now = elapsed * 0x2ccc;
             s32 end = frameCount * 0x2ccc;
-            s32 height = FX_Mul(DivFixed(FX_Mul(mDashJumpHeight * 4, now), end), 0x1000 - DivFixed(now, end));
+            s32 height = FX_Mul(DivFixed(FX_Mul(mDashJumpHeight * 4, now), end), FIXED12_UNIT - DivFixed(now, end));
 
             if (elapsed > frameCount) {
                 mPlayer->mRideActionState = RIDE_ACTION_DASH_END;
@@ -983,7 +983,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
 static inline s32 GetArcHeight(s32 peakHeight, s32 frames, s32 frameCount) {
     s32 now = frames * 0x2ccc;
     s32 end = frameCount * 0x2ccc;
-    return FX_Mul(DivFixed(FX_Mul(peakHeight * 4, now), end), 0x1000 - DivFixed(now, end));
+    return FX_Mul(DivFixed(FX_Mul(peakHeight * 4, now), end), FIXED12_UNIT - DivFixed(now, end));
 }
 
 void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused) {

@@ -116,7 +116,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
             break;
         case PICHU_SUPPORT_ICON_STATE_FLY:
             mFrames++;
-            scale = 0x1000 - mFrames * 0x999 / 0x2d;
+            scale = FIXED12_UNIT - mFrames * 0x999 / 0x2d;
             mDrawImp.mScaleX = scale;
             mDrawImp.mScaleY = scale;
             if (IsMoving() == 0) {
@@ -148,8 +148,8 @@ void CCapturePichuSupportBigIcon::StartRise(s32 targetY) {
     Vec2 targetPos;
 
     icon->SetPositionXY(0xc0000, 0xf0000);
-    icon->mDrawImp.mScaleX = 0x1000;
-    icon->mDrawImp.mScaleY = 0x1000;
+    icon->mDrawImp.mScaleX = FIXED12_UNIT;
+    icon->mDrawImp.mScaleY = FIXED12_UNIT;
     targetPos.mX = 0xc0000;
     targetPos.mY = targetY;
     icon->StartMoveBySpeed(&targetPos, 0x8000);

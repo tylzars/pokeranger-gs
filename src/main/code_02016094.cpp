@@ -951,8 +951,8 @@ void MenuManager::StartComponentMoveHome(s32 screen, s32 componentId, s32 frames
 
 void MenuManager::SetBgScroll(s32 screen, s32 bgNumber, s32 x, s32 y) {
     struct MenuScreenData *menuScreen = &mScreens[screen];
-    menuScreen->mBgScrolls[bgNumber].mScrollX = x * 0x1000;
-    menuScreen->mBgScrolls[bgNumber].mScrollY = y * 0x1000;
+    menuScreen->mBgScrolls[bgNumber].mScrollX = x * FIXED12_UNIT;
+    menuScreen->mBgScrolls[bgNumber].mScrollY = y * FIXED12_UNIT;
     switch (bgNumber + screen * 4) {
         case 0:
             reg_G2_BG0OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);

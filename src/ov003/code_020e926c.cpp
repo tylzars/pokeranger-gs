@@ -148,7 +148,7 @@ BOOL CapturePokeAssistManage::StartAssist(s32 index) {
         SetSecondGaugeValue(gauge, mPlayer->GetSecondGaugeValue());
     }
     mTimer = data->mDurationSeconds * 0x3c;
-    s32 timeRates[3] = {0x1000, 0x1333, 0x1666};
+    s32 timeRates[3] = {FIXED12_UNIT, 0x1333, 0x1666};
     mTimer = mTimer * timeRates[mPlayer->mAssistTimeUpgrade] >> 0xc;
     return TRUE;
 }

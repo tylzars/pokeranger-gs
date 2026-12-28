@@ -184,7 +184,7 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
         UpdateTotalSlide();
     }
     UpdatePrompt();
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     if (gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_BRIDGE) == 0 && gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_LEVELUP) == 0) {
         gSoundManager.LoadSeqGroup(GRP_FAN_CAP_BRIDGE);
         gSoundManager.StartSeq(SEQ_FAN_CAP_BRIDGE, 0);
@@ -551,8 +551,8 @@ void CCaptureUpperResultScreen::UpdateRankStamp() {
         case CAPTURE_RESULT_STAMP_STATE_SHRINK:
             scale = mStampScale - 0x200;
             mStampScale = scale;
-            if (scale < 0x1000) {
-                mStampScale = 0x1000;
+            if (scale < FIXED12_UNIT) {
+                mStampScale = FIXED12_UNIT;
                 mStampState = CAPTURE_RESULT_STAMP_STATE_DONE;
                 if (mRank == CAPTURE_RESULT_RANK_S) {
                     mStampState = CAPTURE_RESULT_STAMP_STATE_S_RANK;
@@ -707,14 +707,16 @@ void CCaptureUpperResultScreen::RefreshLevelDisplay() {
     timer = mStepTimer;
     if (timer > 0x2d) {
         zoom = (timer - 0x2d) << 8;
-        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, zoom + 0x1000, zoom + 0x1000);
-        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, zoom + 0x1000, zoom + 0x1000);
+        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, zoom + FIXED12_UNIT,
+                                    zoom + FIXED12_UNIT);
+        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, zoom + FIXED12_UNIT,
+                                    zoom + FIXED12_UNIT);
         spread = zoom * 8 >> 0xc;
         mMenuManager.SetComponentPosition(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, spread + 0xcb, 0x58);
         mMenuManager.SetComponentPosition(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, 0xbd - spread, 0x58);
     } else {
-        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, 0x1000, 0x1000);
-        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, 0x1000, 0x1000);
+        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, FIXED12_UNIT, FIXED12_UNIT);
+        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, FIXED12_UNIT, FIXED12_UNIT);
         mMenuManager.SetComponentPosition(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, 0xcb, 0x58);
         mMenuManager.SetComponentPosition(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, 0xbd, 0x58);
     }
@@ -783,12 +785,13 @@ void CCaptureUpperResultScreen::RefreshLevelDisplay() {
         if (barPixels >= 8) {
             mMenuManager.SetButtonVisible(0, piece + 0x19, TRUE);
             barPixels -= 8;
-            mMenuManager.SetButtonScale(0, piece + 0x19, 0x1000, 0x1000);
+            mMenuManager.SetButtonScale(0, piece + 0x19, FIXED12_UNIT, FIXED12_UNIT);
             mMenuManager.SetComponentPosition(0, piece + 0x19, pieceX, 0x78);
         } else if (barPixels > 0) {
             barWidthOrScale = (barWidthOrScale & 0x7fff) >> 3;
             mMenuManager.SetButtonVisible(0, piece + 0x19, TRUE);
-            mMenuManager.SetButtonScale(0, piece + CAPTURE_RESULT_LOWER_MENU_BAR_PIECE_FIRST, barWidthOrScale, 0x1000);
+            mMenuManager.SetButtonScale(0, piece + CAPTURE_RESULT_LOWER_MENU_BAR_PIECE_FIRST, barWidthOrScale,
+                                        FIXED12_UNIT);
             mMenuManager.SetComponentPosition(0, piece + CAPTURE_RESULT_LOWER_MENU_BAR_PIECE_FIRST, partPieceX, 0x78);
             barPixels = 0;
         } else {

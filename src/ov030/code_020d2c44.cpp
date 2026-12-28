@@ -295,7 +295,7 @@ void CSignMemoInputState::InitLines(CSignMemoContext *context) {
         FILE_FIELD_CAPTURE_LINE_ACTOR, 0xff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     mLine.Reset();
     mLine.SetData(lineData);
-    mLine.mScale = 0x1000;
+    mLine.mScale = FIXED12_UNIT;
     mLine.mPositionX = 0x80000;
     mLine.mPositionY = 0x60000;
 }

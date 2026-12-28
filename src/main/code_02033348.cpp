@@ -11,7 +11,7 @@
 #include "code_0207638c.h"
 #include "env_effect_ids.h"
 
-const struct AlphaRampPreset gPrimTriFadeOutRamp = {2, {0, 0}, 0x1000, -0x100, 0};
+const struct AlphaRampPreset gPrimTriFadeOutRamp = {2, {0, 0}, FIXED12_UNIT, -0x100, 0};
 const u16 gTextureSizeShifts[7] = {3, 4, 5, 6, 7, 8, 0};
 
 static inline u16 DegreesToAngle(s32 degrees) {
@@ -285,13 +285,13 @@ void CEnvEffectPrimTri::AdvanceTextureScroll() {
     if (frameAnim->mKind == TEX_FRAME_ANIM_KIND_X) {
         textureWidth = self->mTextureWidth;
         frameWidth = textureWidth / frameAnim->mFrameCount;
-        fixedTextureWidth = textureWidth * 0x1000;
-        quarterFrameWidth = frameWidth / 4 * 0x1000;
+        fixedTextureWidth = textureWidth * FIXED12_UNIT;
+        quarterFrameWidth = frameWidth / 4 * FIXED12_UNIT;
         offsetPerFrameX = FX_Mul(fixedTextureWidth, quarterFrameWidth);
-        frameX = frameAnim->mFrameIndex * 0x1000;
+        frameX = frameAnim->mFrameIndex * FIXED12_UNIT;
         self->mScrollX = FX_Mul(offsetPerFrameX, frameX);
     } else {
-        fixedCounterX = self->mCounter * 0x1000;
+        fixedCounterX = self->mCounter * FIXED12_UNIT;
         offsetX = FX_Mul(fixedCounterX, speedX);
         self->mScrollX = offsetX;
         if (self->mMaxScrollX < offsetX || self->mMinScrollX > offsetX) {
@@ -338,5 +338,5 @@ s32 CEnvEffectPrimTri::SetupDraw(s32 depth, struct Vec2 *camera) {
     CEnvEffectBase::SetupDraw(depth, camera);
 }
 
-const struct AlphaRampPreset gPrimTriStopRamp = {2, {0, 0}, 0x1000, -16, 0};
-const struct AlphaRampPreset gPrimTriFadeInRamp = {1, {0, 0}, 0, 0x400, 0x1000};
+const struct AlphaRampPreset gPrimTriStopRamp = {2, {0, 0}, FIXED12_UNIT, -16, 0};
+const struct AlphaRampPreset gPrimTriFadeInRamp = {1, {0, 0}, 0, 0x400, FIXED12_UNIT};

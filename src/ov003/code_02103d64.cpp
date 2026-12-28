@@ -227,8 +227,8 @@ s32 SpawnSkyEnemyChargeEffectSyscall(SpawnSkyEnemyChargeEffectSyscallArgs *args)
     CSkyEnemyObject *enemy;
     struct Vec2 position;
 
-    position.mX = args->mX * 0x1000;
-    position.mY = args->mY * 0x1000;
+    position.mX = args->mX * FIXED12_UNIT;
+    position.mY = args->mY * FIXED12_UNIT;
     duration = args->mDuration;
     drawOrder = 0xb80;
     enemy = (FindSkyEnemyObject(args->mEnemyId));
@@ -318,7 +318,7 @@ s32 SetSkyPlayerPositionSyscall(Vec2 *args) {
     context = gCurrentSkyContext;
     player = &context->mPlayer;
     player->SetPositionXY(args->mX << 0xc, args->mY << 0xc);
-    context->mPlayer.mScale = 0x1000;
+    context->mPlayer.mScale = FIXED12_UNIT;
     context->mPlayer.mViewDepth = 0xa646e;
     return 0;
 }

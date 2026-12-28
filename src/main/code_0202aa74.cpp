@@ -10,7 +10,7 @@
 #include "env_effect_ids.h"
 
 const struct StormSmokeScalePreset gStormAnimRows[1] = {{2, 0x18, 0, 0}};
-const struct ScaleLimits gStormScaleLimits[1] = {{0x1000, 0x1000, 0x1000, 0x399}};
+const struct ScaleLimits gStormScaleLimits[1] = {{FIXED12_UNIT, FIXED12_UNIT, FIXED12_UNIT, 0x399}};
 const struct ScaleStepDeltas gStormScaleDeltas[1] = {{-0x33, 0x100, 0, 0}};
 const struct StormSmokeScaleStart gStormAnimValues[1] = {{0xe00, 0xe00, 0xe00, 0x33, 5}};
 

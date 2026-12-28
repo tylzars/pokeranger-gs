@@ -29,7 +29,7 @@ CCapturePokemon::CCapturePokemon()
     mGuardEffectActor.mDrawImp.mPolygonId = 0x25;
     mCaptureStatus = CAPTURE_POKEMON_CAPTURE_STATUS_ACTIVE;
     mHitCircle.mRadius = 0x8000;
-    mSizeScale = 0x1000;
+    mSizeScale = FIXED12_UNIT;
 }
 
 CCapturePokemon::~CCapturePokemon() {
@@ -103,8 +103,8 @@ void CCapturePokemon::ResetPokemon() {
     actionTimer = &mActionTimer;
     *(u16 *) ((u8 *) actionTimer + 0x1e) = 0;
     *((u8 *) actionTimer + 0x20) = 0;
-    mDrawImp.mScaleX = 0x1000;
-    mDrawImp.mScaleY = 0x1000;
+    mDrawImp.mScaleX = FIXED12_UNIT;
+    mDrawImp.mScaleY = FIXED12_UNIT;
     mAlpha = 0x1f;
     if (mSkillSet != NULL) {
         mSkillSet->StopCurrentSkill();
@@ -298,8 +298,8 @@ void CCapturePokemon::UpdateShadow(s32 frames) {
             shadowPos.mY = y + self->mAnimPlayer.mOffset.mY;
             shadow->SetPosition(&shadowPos);
             headroom = 0x60000 - (self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + GetAnimHeight(self));
-            baseScale = self->mPokeParam->mShadowScale * 0x1000 >> 6;
-            share = (((s64) headroom * 0x1000) / 0x60000);
+            baseScale = self->mPokeParam->mShadowScale * FIXED12_UNIT >> 6;
+            share = (((s64) headroom * FIXED12_UNIT) / 0x60000);
             scale = FX_Mul(baseScale, share);
             self->mShadowActor.mDrawImp.mScaleX = scale;
             shownShadow = &self->mShadowActor;
@@ -342,7 +342,7 @@ void CCapturePokemon::UpdateGuardEffect(s32 frames) {
     mGuardEffectTimer--;
     timeRatio = (mGuardEffectTimer << 0xc) / 0x3c;
     if (mGuardState == CAPTURE_GUARD_STATE_GUARD) {
-        s32 scale = 0x1000 - timeRatio;
+        s32 scale = FIXED12_UNIT - timeRatio;
         s32 alpha = timeRatio << 6 >> 0xc;
         scale *= 3;
         if (alpha > 0x1f) {
@@ -352,7 +352,7 @@ void CCapturePokemon::UpdateGuardEffect(s32 frames) {
         mGuardEffectActor.mDrawImp.mScaleY = scale;
         mGuardEffectActor.mAlpha = alpha;
     } else {
-        s32 secondAlpha = (0x1000 - timeRatio) << 6 >> 0xc;
+        s32 secondAlpha = (FIXED12_UNIT - timeRatio) << 6 >> 0xc;
         s32 secondScale = timeRatio;
         secondScale *= 3;
         if (secondAlpha > 0x1f) {
@@ -487,7 +487,7 @@ void CCapturePokemon::UpdateStatusTimer(s32 frames) {
         return;
     }
     mStatus = mStatus & ~0x7f;
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FIXED12_UNIT;
 }
 
 void CCapturePokemon::UpdateAction(s32 frames) {
@@ -809,8 +809,8 @@ void CCapturePokemon::RefreshForNewAction(s32 frames) {
     CPokemonSkill *skill;
 
     if (!gCurrentCaptureContext->IsSinglePlay()) {
-        mDrawImp.mScaleX = 0x1000;
-        mDrawImp.mScaleY = 0x1000;
+        mDrawImp.mScaleX = FIXED12_UNIT;
+        mDrawImp.mScaleY = FIXED12_UNIT;
         mAlpha = 0x1f;
         mIsHittable = TRUE;
         if (mLoadFlags == 0x6c) {
@@ -1021,7 +1021,7 @@ void CCapturePokemon::LoadScript() {
 
 void CCapturePokemon::SetBigSize(BOOL isBig) {
     if (isBig == 0) {
-        SetSizeScale(0x1000);
+        SetSizeScale(FIXED12_UNIT);
         return;
     }
     SetSizeScale(0x2000);
@@ -1306,7 +1306,7 @@ void CCapturePokemon::SpawnCaptureParticles() {
         mCaptureParticles[i].mVelocityX = 0;
         mCaptureParticles[i].mVelocityY = speed;
         mCaptureParticles[i].mAccelerationX = 0;
-        mCaptureParticles[i].mAccelerationY = -0x1000;
+        mCaptureParticles[i].mAccelerationY = -FIXED12_UNIT;
         mCaptureParticles[i].mScaleX = 0x4cc;
         mCaptureParticles[i].mScaleY = 0x4cc;
     }
@@ -1902,7 +1902,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             Vec2 offset;
             offset.mX = current->mX - moveGoal.mX;
             offset.mY = current->mY - moveGoal.mY;
-            if (offset.LengthSquared() >= 0x1000) {
+            if (offset.LengthSquared() >= FIXED12_UNIT) {
                 mMover.StartMoveByFrames(&moveGoal, args->mMove.mFrames);
             }
             mActionTimer = args->mMove.mFrames;

@@ -646,7 +646,7 @@ s32 CDemoLargeBmpMapLayerPlane::SetupDraw(s32 depth, struct Vec2 *position) {
         TranslateApplyMatrix4x3(&mMatrix, &mMatrix, -((offset.mX >> 0xc) % 0x140 << 0xc),
                                 -((offset.mY >> 0xc) % 0x200 << 0xc), depth + 1);
     }
-    MTX_ScaleApply43(&mMatrix, &mMatrix, 0x1000000, 0x1000000, 0x1000);
+    MTX_ScaleApply43(&mMatrix, &mMatrix, 0x1000000, 0x1000000, FIXED12_UNIT);
     WriteCommandListMultMtx43(&mMatrixWriter, (s32) &mMatrix);
     DC_StoreRange(mSetupList, mSetupListSize);
     return 1;

@@ -1040,7 +1040,7 @@ void CFieldWildPokemon::UpdateShortJump(s32 elapsedFrames) {
             mActionStep = POKEMON_STEP_MAIN;
             jumpFrames = mStepTimer;
             halfFrames = jumpFrames / 2;
-            halfSquared = halfFrames * halfFrames * 0x1000;
+            halfSquared = halfFrames * halfFrames * FIXED12_UNIT;
             mHeightMotion.StartJump(FX_Mul(halfSquared, 0x199), jumpFrames, 0);
             targetX = mTargetPosition.mX;
             target.mY = mTargetPosition.mY;
@@ -1218,8 +1218,8 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
         case POKEMON_STEP_MAIN: {
             mMover.StartAngleMove(mFacingAngle, mPokeParam->mAttackSpeed);
             height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset - 0x2000;
-            if (height < 0x1000) {
-                height = 0x1000;
+            if (height < FIXED12_UNIT) {
+                height = FIXED12_UNIT;
             }
             mHeightMotion.mBaseHeight = height;
             TryKnockBackPlayer(0, mPokeParam->mAttackDamage);

@@ -60,7 +60,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     CSkyContext *skyContext = context;
     skyContext->mEnableFlags &= ~SKY_ENABLE_AREA_TRIGGERS;
     mStateFrames = 0;
-    skyContext->mEnvEffectManage->mSpeed = 0x1000;
+    skyContext->mEnvEffectManage->mSpeed = FIXED12_UNIT;
     CActorManage::InitActors(4);
     CActorDataManage *actorDataManage = &skyContext->mActorDataManage;
     ActorData *actorData = actorDataManage->FindData(0x100011b, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
@@ -73,8 +73,8 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
         actor->mFixedSortKey = i + 0x10000;
         actor->mDrawImp.mPolygonId = 5;
         actor->SetPositionXY(0x80000, 0x60000);
-        actor->mDrawImp.mScaleX = 0x1000;
-        actor->mDrawImp.mScaleY = 0x1000;
+        actor->mDrawImp.mScaleX = FIXED12_UNIT;
+        actor->mDrawImp.mScaleY = FIXED12_UNIT;
         actor->mAlpha = 31;
         actor->Disable();
     }
@@ -257,7 +257,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 struct Vec2 leavePos;
 
                 CActorManage::GetActor(1)->Enable();
-                GetDirectionActor(1)->StartScaleChange(0x1000, 10);
+                GetDirectionActor(1)->StartScaleChange(FIXED12_UNIT, 10);
                 message = &mMessage;
                 leavePos.mY = message->GetPosition()->mY;
                 leavePos.mX = -0x80000;

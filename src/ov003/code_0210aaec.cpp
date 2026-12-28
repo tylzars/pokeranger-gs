@@ -279,7 +279,7 @@ void CSkyActorIcon::UpdatePopUp(s32 unused) {
     mIcons[0].mDrawOffsetX = mOffsetX;
     mIcons[0].mDrawOffsetY = y;
     shownFrames = mShownFrames;
-    stretch = 0x1000;
+    stretch = FIXED12_UNIT;
     if (shownFrames < 0xa) {
         growth = shownFrames << 0xd;
         stretch = growth / 0xa;
@@ -306,7 +306,7 @@ void CSkyActorIcon::UpdatePopUpTwin(s32 unused) {
     mIcons[0].mDrawOffsetX = mOffsetX;
     mIcons[0].mDrawOffsetY = y;
     shownFrames = mShownFrames;
-    stretch = 0x1000;
+    stretch = FIXED12_UNIT;
     if (shownFrames < 0xa) {
         growth = shownFrames << 0xd;
         stretch = growth / 0xa;

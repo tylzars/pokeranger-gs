@@ -82,7 +82,7 @@ BOOL CFieldTargetObjectSplinterFloor::CheckPlayerHit(CFieldContext *context) {
         offset.mX -= position->mX;
         offset.mY -= position->mY;
         if (offset.mX == 0 && offset.mY == 0) {
-            offset.mX = -0x1000;
+            offset.mX = -FIXED12_UNIT;
         }
         if (player->KnockBack(offset.mX, offset.mY, 0x14, 8, 0x1e, PLAYER_ANIM_KNOCKBACK) != 0) {
             StartSeqArcByDistance(SE_COM_DAMAGE_01);

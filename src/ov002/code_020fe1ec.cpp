@@ -688,7 +688,7 @@ void CFieldWildPokemon::StartChargeAtPlayer(s32 playerIndex) {
     goal.mX = offsetX;
     goal.mY = offsetY;
     distance = ComputeApproxLength(offsetX, offsetY);
-    if (distance < 0x1000) {
+    if (distance < FIXED12_UNIT) {
         goal.mX = 0;
         goal.mY = 0;
     } else {

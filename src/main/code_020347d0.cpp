@@ -63,7 +63,7 @@ void CEnvEffectSnow::Setup(void *data) {
         mScaleAnim.mValues.mScaleX = 0x1400;
         mScaleAnim.mValues.mScaleY = 0x2000;
     } else if (effectId == ENV_EFFECT_SNOW_SLANTED_MEDIUM) {
-        mScaleAnim.mValues.mScaleX = 0x1000;
+        mScaleAnim.mValues.mScaleX = FIXED12_UNIT;
         mScaleAnim.mValues.mScaleY = 0x1400;
     } else if (effectId == ENV_EFFECT_SNOW_SLANTED_HEAVY) {
         mScaleAnim.mValues.mScaleX = 0x1400;
@@ -196,7 +196,7 @@ void CEnvEffectSnow::SubmitDraw(IDrawableListener *listener) {
             G3_Translate(particle->mScreenX, translateY, 0);
             G3_RotZ(particle->mSin, particle->mCos);
             scaleY = mScaleAnim.mValues.mScaleY;
-            G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, 0x1000);
+            G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, FIXED12_UNIT);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
             particle++;

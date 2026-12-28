@@ -3,7 +3,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 
-CSkyShadow::CSkyShadow() : mOwner(NULL), mSizeScale(0x1000) {}
+CSkyShadow::CSkyShadow() : mOwner(NULL), mSizeScale(FIXED12_UNIT) {}
 
 CSkyShadow::~CSkyShadow() {}
 
@@ -82,8 +82,8 @@ void CSkyShadow::Update(s32 frames) {
         mDrawImp.mScaleX = scale;
         mDrawImp.mScaleY = scale;
         animSpeed = gCurrentSkyContext->mEnvEffectManage->mSpeed;
-        if (animSpeed > 0x1000) {
-            animSpeed = 0x1000;
+        if (animSpeed > FIXED12_UNIT) {
+            animSpeed = FIXED12_UNIT;
         }
         mAnimSpeed = animSpeed;
     } else {

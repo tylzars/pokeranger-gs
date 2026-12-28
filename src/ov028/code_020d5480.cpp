@@ -72,7 +72,7 @@ void CDemoActor::Draw() {
             drawAlpha = product / 0x1f;
         }
         mDrawImp.mAlpha = drawAlpha >> 0xc;
-        if (drawAlpha < 0x1000) {
+        if (drawAlpha < FIXED12_UNIT) {
             return;
         }
         gRenderer.AddDrawable(&mDraw);

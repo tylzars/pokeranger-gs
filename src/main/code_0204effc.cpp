@@ -276,7 +276,7 @@ void CActorIcon::UpdateRisingSway(s32 unused) {
     icon = &mIcons[0];
     icon->SetPositionAndHeight(mX + (FX_SinIdx((u16) (cycleFrame << 0xa)) << 1), mY,
                                mHeight + (u16) (cycleFrame >> 3 << 0xc));
-    scale = 0x1000;
+    scale = FIXED12_UNIT;
     if (cycleFrame < 0x1e) {
         scale = (cycleFrame << 0xc) / 0x1e;
     }
@@ -313,8 +313,8 @@ void CActorIcon::UpdateWideSway(s32 unused) {
     frames = mShownFrames;
     icon = &mIcons[0];
     icon->SetPositionAndHeight(mX + (FX_SinIdx((u16) (frames << 0xa)) << 2), mY, mHeight + (u16) (frames >> 1 << 0xc));
-    mIcons[0].mDrawImp.mScaleX = 0x1000;
-    mIcons[0].mDrawImp.mScaleY = 0x1000;
+    mIcons[0].mDrawImp.mScaleX = FIXED12_UNIT;
+    mIcons[0].mDrawImp.mScaleY = FIXED12_UNIT;
 }
 
 void CActorIcon::SetupPulsingPair(s32 unused) {
@@ -460,7 +460,7 @@ void CActorIcon::UpdatePopUp(s32 unused) {
     icon = &mIcons[0];
     icon->SetPositionAndHeight(mX, mY, mHeight);
     frames = mShownFrames;
-    scaleY = 0x1000;
+    scaleY = FIXED12_UNIT;
     if (frames < 0xa) {
         growth = frames << 0xd;
         scaleY = growth / 0xa;
@@ -468,7 +468,7 @@ void CActorIcon::UpdatePopUp(s32 unused) {
         shrink = frames - 0xa << 0xc;
         scaleY = 0x2000 - shrink / 5;
     }
-    mIcons[0].mDrawImp.mScaleX = 0x1000;
+    mIcons[0].mDrawImp.mScaleX = FIXED12_UNIT;
     mIcons[0].mDrawImp.mScaleY = scaleY;
 }
 
@@ -504,7 +504,7 @@ void CActorIcon::UpdatePopUpTwin(s32 unused) {
     icon = &mIcons[0];
     icon->SetPositionAndHeight(mX, mY, mHeight);
     frames = mShownFrames;
-    scaleY = 0x1000;
+    scaleY = FIXED12_UNIT;
     if (frames < 0xa) {
         growth = frames << 0xd;
         scaleY = growth / 0xa;
@@ -512,7 +512,7 @@ void CActorIcon::UpdatePopUpTwin(s32 unused) {
         shrink = frames - 0xa << 0xc;
         scaleY = 0x2000 - shrink / 5;
     }
-    mIcons[0].mDrawImp.mScaleX = 0x1000;
+    mIcons[0].mDrawImp.mScaleX = FIXED12_UNIT;
     mIcons[0].mDrawImp.mScaleY = scaleY;
 }
 
@@ -533,8 +533,8 @@ void CActorIcon::UpdateGatheredPokemon(s32 unused) {
 
     icon = &mIcons[0];
     icon->SetPositionAndHeight(mX, mY, mHeight);
-    mIcons[0].mDrawImp.mScaleX = 0x1000;
-    mIcons[0].mDrawImp.mScaleY = 0x1000;
+    mIcons[0].mDrawImp.mScaleX = FIXED12_UNIT;
+    mIcons[0].mDrawImp.mScaleY = FIXED12_UNIT;
 }
 
 void CActorIcon::SetupOfferedQuest(s32 unused) {
@@ -554,8 +554,8 @@ void CActorIcon::UpdateOfferedQuest(s32 unused) {
 
     icon = &mIcons[0];
     icon->SetPositionAndHeight(mX, mY, mHeight);
-    mIcons[0].mDrawImp.mScaleX = 0x1000;
-    mIcons[0].mDrawImp.mScaleY = 0x1000;
+    mIcons[0].mDrawImp.mScaleX = FIXED12_UNIT;
+    mIcons[0].mDrawImp.mScaleY = FIXED12_UNIT;
 }
 
 void CActorIcon::SetupOngoingQuest(s32 unused) {
@@ -575,8 +575,8 @@ void CActorIcon::UpdateOngoingQuest(s32 unused) {
 
     icon = &mIcons[0];
     icon->SetPositionAndHeight(mX, mY, mHeight);
-    mIcons[0].mDrawImp.mScaleX = 0x1000;
-    mIcons[0].mDrawImp.mScaleY = 0x1000;
+    mIcons[0].mDrawImp.mScaleX = FIXED12_UNIT;
+    mIcons[0].mDrawImp.mScaleY = FIXED12_UNIT;
 }
 
 void CActorIcon::SetupDamageNumber(s32 unused) {
@@ -612,8 +612,8 @@ void CActorIcon::SetupDamageNumber(s32 unused) {
         mIcons[0].mDrawImp.mScaleX = 0x1666;
         mIcons[0].mDrawImp.mScaleY = 0x1666;
     } else {
-        mIcons[0].mDrawImp.mScaleX = 0x1000;
-        mIcons[0].mDrawImp.mScaleY = 0x1000;
+        mIcons[0].mDrawImp.mScaleX = FIXED12_UNIT;
+        mIcons[0].mDrawImp.mScaleY = FIXED12_UNIT;
     }
     UpdateDamageNumber(1);
 }
@@ -672,8 +672,8 @@ void CActorIcon::SetupGaugeNumber(s32 unused) {
         mIcons[0].mDrawImp.mScaleX = 0x1666;
         mIcons[0].mDrawImp.mScaleY = 0x1666;
     } else {
-        mIcons[0].mDrawImp.mScaleX = 0x1000;
-        mIcons[0].mDrawImp.mScaleY = 0x1000;
+        mIcons[0].mDrawImp.mScaleX = FIXED12_UNIT;
+        mIcons[0].mDrawImp.mScaleY = FIXED12_UNIT;
     }
     UpdateGaugeNumber(1);
 }
@@ -732,8 +732,8 @@ void CActorIcon::SetupTimeNumber(s32 unused) {
         mIcons[0].mDrawImp.mScaleX = 0x1666;
         mIcons[0].mDrawImp.mScaleY = 0x1666;
     } else {
-        mIcons[0].mDrawImp.mScaleX = 0x1000;
-        mIcons[0].mDrawImp.mScaleY = 0x1000;
+        mIcons[0].mDrawImp.mScaleX = FIXED12_UNIT;
+        mIcons[0].mDrawImp.mScaleY = FIXED12_UNIT;
     }
     UpdateTimeNumber(1);
 }

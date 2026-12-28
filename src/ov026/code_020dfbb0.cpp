@@ -56,7 +56,7 @@ s32 CMultiPlayQuestFailureScene::Update() {
     s32 nextSceneId;
 
     nextSceneId = CMultiPlayMenuScene::Update();
-    mSecondMenuManager->Update(0x1000);
+    mSecondMenuManager->Update(FIXED12_UNIT);
     return nextSceneId;
 }
 

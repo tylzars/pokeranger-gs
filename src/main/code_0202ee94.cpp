@@ -43,7 +43,7 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *setup) {
     if (setup->mOverrides.mAngle != 0xffff) {
         angle = setup->mAngle;
     } else {
-        angle = (((-emitterRecord->mAngleDegrees * 0x1000) * 0xb60b60b60bLL + 0x80000000000)) >> 44;
+        angle = (((-emitterRecord->mAngleDegrees * FIXED12_UNIT) * 0xb60b60b60bLL + 0x80000000000)) >> 44;
     }
     mAngle = angle;
     if (emitterRecord) {

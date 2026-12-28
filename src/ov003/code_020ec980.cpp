@@ -106,16 +106,16 @@ void PartyAssistMenuItem::Update(s32 frames) {
         }
         SetPosition(slideX << 0xc, 0x94000);
     }
-    mGaugeCell.SetAnimation(gaugeAnim, 0x1000, 0);
+    mGaugeCell.SetAnimation(gaugeAnim, FIXED12_UNIT, 0);
     mGaugeCell.AdvanceAnimation();
     partnerCell = mPartnerCell;
     if (partnerCell != NULL) {
         if (gaugeAnim < 9) {
-            partnerCell->SetAnimation(0xb, 0x1000, 0);
+            partnerCell->SetAnimation(0xb, FIXED12_UNIT, 0);
         } else if (gaugeAnim == 9) {
-            partnerCell->SetAnimation(0xc, 0x1000, 0);
+            partnerCell->SetAnimation(0xc, FIXED12_UNIT, 0);
         } else {
-            partnerCell->SetAnimation(0xd, 0x1000, 0);
+            partnerCell->SetAnimation(0xd, FIXED12_UNIT, 0);
         }
         mPartnerCell->AdvanceAnimation();
     }

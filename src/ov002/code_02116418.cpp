@@ -138,13 +138,13 @@ s32 CReleaseScene::Update() {
 
     if (mState == RELEASE_STATE_SELECT && gScreenFaders.IsFading(0)) {
         gPlayerGauge->UpdateGauge(1);
-        mMenuManager.Update(0x1000);
+        mMenuManager.Update(FIXED12_UNIT);
         gMessageWindow.Update();
         mActorManage.UpdateActors(1);
         return -2;
     }
     gPlayerGauge->UpdateGauge(1);
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     mPartyList.NopPartyList();
     UpdateRowSelection();
     gMessageWindow.Update();
@@ -381,7 +381,7 @@ void CReleaseScene::CreatePokemonActor(s32 slot, s32 fileId, PokeParam *param) {
         actor->SetData(mActorData[slot], NULL);
         slotX = GetSlotX(slot);
         actor->SetPositionXY(slotX - param->mBodyX << 0xc, GetSlotY(slot) - param->mBodyY << 0xc);
-        actor->mAnimSpeed = 0x1000;
+        actor->mAnimSpeed = FIXED12_UNIT;
         actor->Enable();
         actor->SetFacingAngle(mActors[slot].mSlotAngle);
         actor->mUsesFixedSortKey = TRUE;
@@ -393,7 +393,7 @@ void CReleaseScene::CreatePokemonActor(s32 slot, s32 fileId, PokeParam *param) {
     mActors[slot].mBrowserNumber = param->mBrowserNumber;
     shownActor = mActors[slot].mSlotActor;
     shownActor->SetAnim(1 << mActors[slot].mAnimIndex, 0);
-    mActors[slot].mSlotActor->mAnimSpeed = 0x1000;
+    mActors[slot].mSlotActor->mAnimSpeed = FIXED12_UNIT;
 }
 
 struct ActorData *CReleaseScene::FindOrLoadActorData(s32 fileId, s32 kindMask) {
@@ -598,7 +598,7 @@ void CReleaseScene::CreateUiActor(s32 dataIndex, s32 actorIndex, s32 animIndex, 
     mActors[actorIndex].mAnimIndex = animIndex;
     mActors[actorIndex].mUnused08 = 0xa;
     mActors[actorIndex].mSlotActor->SetAnim(1 << mActors[actorIndex].mAnimIndex, 0);
-    mActors[actorIndex].mSlotActor->mAnimSpeed = 0x1000;
+    mActors[actorIndex].mSlotActor->mAnimSpeed = FIXED12_UNIT;
 }
 
 void CReleaseScene::UpdateRowSelection() {
@@ -695,7 +695,7 @@ void CReleaseScene::UpdateLeaving() {
                 s32 diffX = mActors[i].mSlotActor->GetPosition()->mX - cameraPos.mX;
                 s32 side;
 
-                if (AbsValue(diffX) < 0x1000) {
+                if (AbsValue(diffX) < FIXED12_UNIT) {
                     side = RandomBelow(2);
                 } else {
                     side = diffX > 0 ? 0 : 1;

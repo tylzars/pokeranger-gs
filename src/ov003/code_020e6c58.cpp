@@ -6,7 +6,7 @@
 #include "main/code_0203e6e4.h"
 #include "actor_anims.h"
 
-const s32 gChargePulseScales[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x1199, 0x1000};
+const s32 gChargePulseScales[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x1199, FIXED12_UNIT};
 const s32 gHighChargePulseScales[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
 
 void CCaptureStylerChargePoint::DrawPulse(s32 level) {
@@ -18,7 +18,7 @@ void CCaptureStylerChargePoint::DrawPulse(s32 level) {
     if (frame >= 7) {
         mPulseFrame = 0;
     }
-    mPulseScale = 0x1000;
+    mPulseScale = FIXED12_UNIT;
     if (level == 1) {
         mPulseScale = gChargePulseScales[mPulseFrame];
     } else if (level >= 2) {
@@ -39,7 +39,7 @@ s32 CCaptureStylerChargePoint::SetupDraw(s32 depth, struct Vec2 *origin) {
     pulseScale = mPulseScale;
     baseScale = mBaseScale;
     scale = FX_Mul(pulseScale, baseScale);
-    G3_Scale(scale, scale, 0x1000);
+    G3_Scale(scale, scale, FIXED12_UNIT);
     return 1;
 }
 
@@ -69,7 +69,7 @@ s32 CCaptureDeltaChargePoint::SetupDraw(s32 depth, Vec2 *origin) {
     G3_RestoreMtx(0);
     y = mY;
     G3_Translate(mX >> 0xc, y >> 0xc, depth + 1);
-    G3_Scale(0x1000, 0x800, 0x1000);
+    G3_Scale(FIXED12_UNIT, 0x800, FIXED12_UNIT);
     return 3;
 }
 

@@ -284,7 +284,7 @@ s32 CSkyEnemyObject::UpdateReappear() {
         mFlags |= (SKY_ENEMY_PLAYER_CHECKS_ON | SKY_ENEMY_SCRIPT_RUNNING);
     }
     mFlags = mFlags & ~SKY_ENEMY_AWAITING_REAPPEAR;
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FIXED12_UNIT;
     mAlpha = 0x1f;
     mState = SKY_ENEMY_STATE_IDLE;
     return 1;

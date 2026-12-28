@@ -498,7 +498,7 @@ void CButtonStamper::Update() {
         return;
     }
     if (mFrames >= mFrameCount) {
-        SetStampScale(this, 0x1000, 0x1000);
+        SetStampScale(this, FIXED12_UNIT, FIXED12_UNIT);
         mMenuManager->SetComponentPosition(mScreen, mButtonId, mTargetX, mTargetY);
         mIsDone = TRUE;
         return;
@@ -507,7 +507,7 @@ void CButtonStamper::Update() {
         SetStampVisible(this, 1);
     }
     s32 startScale = mStartScale;
-    s32 scale = (startScale - (startScale - 0x1000) * mFrames / mFrameCount) & ~0xff;
+    s32 scale = (startScale - (startScale - FIXED12_UNIT) * mFrames / mFrameCount) & ~0xff;
     SetStampScale(this, scale, scale);
     s32 x = mTargetX - (((scale * mWidth) >> 0xc) - mWidth) / 2;
     s32 y = mTargetY - (((scale * mHeight) >> 0xc) - mHeight) / 2;

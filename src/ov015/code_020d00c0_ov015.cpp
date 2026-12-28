@@ -219,7 +219,7 @@ s32 CQuestScene::Update() {
     sound = &gSoundManager;
     if (mState == QUEST_SCENE_STATE_FADE_IN) {
         if (gScreenFaders.IsFading(0) != FALSE) {
-            mMenuManager.Update(0x1000);
+            mMenuManager.Update(FIXED12_UNIT);
             return -2;
         }
         mState = QUEST_SCENE_STATE_INPUT;
@@ -230,7 +230,7 @@ s32 CQuestScene::Update() {
         mNeedsListRebuild = FALSE;
         return -2;
     }
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     UpdateScrollRows();
     isPending = mIsQuestReloadPending;
     if (isPending == FALSE) {

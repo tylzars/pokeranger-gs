@@ -14,8 +14,9 @@
 #define TELEPORT_STATE_VANISHING 4
 
 const struct AlphaRampPreset gTeleportFirstAlphaRamp = {0, {0, 0}, 0xf00, 0, 0};
-const struct ScaleAnimPreset gTeleportScaleAnims[2] = {{0x1000, 0x1000, 0, 0xa, 0x1199, 0x1000, 0x1199, 0x1000, 0, 0},
-                                                       {0x10cc, 0x10cc, 0, 0x5, 0x1333, 0x1000, 0x1333, 0x1000, 0, 0}};
+const struct ScaleAnimPreset gTeleportScaleAnims[2] = {
+    {FIXED12_UNIT, FIXED12_UNIT, 0, 0xa, 0x1199, FIXED12_UNIT, 0x1199, FIXED12_UNIT, 0, 0},
+    {0x10cc, 0x10cc, 0, 0x5, 0x1333, FIXED12_UNIT, 0x1333, FIXED12_UNIT, 0, 0}};
 
 CEnvEffectPokemonTeleport::CEnvEffectPokemonTeleport() {}
 
@@ -185,7 +186,7 @@ void CEnvEffectPokemonTeleport::SubmitDraw(IDrawableListener *listener) {
             }
             G3_Translate(-scaledPivotX, -scaledPivotY, 0);
             scaleY = mScaleAnim.mValues.mScaleY;
-            G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, 0x1000);
+            G3_Scale(mScaleAnim.mValues.mScaleX, scaleY, FIXED12_UNIT);
             MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
             G3_PopMtx(1);
             sprite++;

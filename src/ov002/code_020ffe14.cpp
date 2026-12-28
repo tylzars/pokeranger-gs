@@ -147,9 +147,9 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
         delta.mY = hit.mY - position->mY;
         Vec2 offset = delta;
         length = ComputeApproxLength(offset.mX, offset.mY);
-        if (length > 0x1000) {
-            s32 dx = FX_Mul(((s64) delta.mX << 0xc) / length, 0x1000);
-            s32 dy = FX_Mul(((s64) delta.mY << 0xc) / length, 0x1000);
+        if (length > FIXED12_UNIT) {
+            s32 dx = FX_Mul(((s64) delta.mX << 0xc) / length, FIXED12_UNIT);
+            s32 dy = FX_Mul(((s64) delta.mY << 0xc) / length, FIXED12_UNIT);
             s32 hitX = position->mX + dx;
             s32 hitY = position->mY + dy;
             delta.mX = dx;
@@ -331,7 +331,7 @@ s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
         }
         if (tile == FLOOR_TILE_CLIMB || tile == FLOOR_TILE_CLIMB_OTHER) {
             StartJumpToTile(ANGLE_DOWN, 0, -0x2000, 0x333, 0x3000, 0, 0x10000, 0x10, PLAYER_JUMP_DROP_SKIP_BLOCKED);
-            mAnimSpeed = 0x1000;
+            mAnimSpeed = FIXED12_UNIT;
         } else {
             mMoveState = PLAYER_MOVE_KNOCKBACK;
             mMoveStateTimer = frameCount;

@@ -338,10 +338,10 @@ s32 CMapScene::Update() {
 
     sound = &gSoundManager;
     if (mState == MAP_SCENE_STATE_INPUT && gScreenFaders.IsFading(0) != FALSE) {
-        mMenuManager.Update(0x1000);
+        mMenuManager.Update(FIXED12_UNIT);
         return -2;
     }
-    mMenuManager.Update(0x1000);
+    mMenuManager.Update(FIXED12_UNIT);
     if (mState == MAP_SCENE_STATE_INPUT) {
         if (UpdateAreaButtons() == TRUE) {
             return -2;
