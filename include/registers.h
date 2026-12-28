@@ -24,6 +24,8 @@
 #define PAD_KEY_B 0x2
 #define PAD_KEY_DIRECTION_DOWN 0x80
 #define PAD_KEY_DIRECTION_LEFT 0x20
+#define PAD_KEY_DIRECTION_MASK                                                                                         \
+    (PAD_KEY_DIRECTION_RIGHT | PAD_KEY_DIRECTION_LEFT | PAD_KEY_DIRECTION_UP | PAD_KEY_DIRECTION_DOWN)
 #define PAD_KEY_DIRECTION_RIGHT 0x10
 #define PAD_KEY_DIRECTION_UP 0x40
 #define PAD_KEY_L 0x200

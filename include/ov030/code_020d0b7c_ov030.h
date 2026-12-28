@@ -28,6 +28,12 @@ struct SignMemoListSprite;
 #define SIGN_MEMO_LIST_STEP_FADE_IN 1
 #define SIGN_MEMO_LIST_STEP_INPUT 2
 #define SIGN_MEMO_LIST_STEP_LEAVE 4
+// the index in gSignMemoTouchRects of the sign list; a slot rect for each of the eight slots from SLOT_FIRST on
+#define SIGN_MEMO_RECT_CLOSE 0
+#define SIGN_MEMO_RECT_SCROLL_UP 1
+#define SIGN_MEMO_RECT_SCROLL_DOWN 2
+#define SIGN_MEMO_RECT_EDIT 3
+#define SIGN_MEMO_RECT_SLOT_FIRST 4
 // kinds of CSignMemoListState::MoveSelection
 #define SIGN_MEMO_MOVE_SLOT 0
 #define SIGN_MEMO_MOVE_COLUMN 1

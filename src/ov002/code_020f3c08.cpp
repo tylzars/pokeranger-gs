@@ -158,15 +158,15 @@ void CFieldTargetObjectSpout::AddEffect(s32 duration) {
     EnvEffectParams params;
     variant = mPlacementValue4;
     switch (variant) {
-        case 0:
+        case SPOUT_KIND_STEAM:
             mSeqArcIndex = 0x1e2;
             params.mEffectId = ENV_EFFECT_SPOUT_STEAM;
             break;
-        case 1:
+        case SPOUT_KIND_SILENT:
             mSeqArcIndex = -1;
             params.mEffectId = ENV_EFFECT_SPOUT_SILENT;
             break;
-        case 2:
+        case SPOUT_KIND_STEAM_STRONG:
             mSeqArcIndex = 0x1e2;
             params.mEffectId = ENV_EFFECT_SPOUT_STEAM_STRONG;
             break;

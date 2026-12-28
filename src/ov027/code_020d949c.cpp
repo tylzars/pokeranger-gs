@@ -388,7 +388,7 @@ void InitWirelessLink(struct LinkParams *params, void *buffer) {
     link->mRequestedState = LINK_STATE_INIT;
     link->mRole = LINK_ROLE_NONE;
     link->mPort = 4;
-    link->mGgid = 0x400131;
+    link->mGgid = LINK_GGID;
     link->mAid = 0;
     link->mWmBuffer = (void *) address;
     bufferAddress = address + 0xf00;
@@ -411,7 +411,7 @@ void InitWirelessLink(struct LinkParams *params, void *buffer) {
     link->mWasDisconnected = i;
     link->mResetRequested = i;
     link->mEnded = i;
-    link->mGameInfo.mFixedHeader.mMagic = 0xf;
+    link->mGameInfo.mFixedHeader.mMagic = LINK_PROTOCOL_MAGIC;
     link->mGameInfo.mFixedHeader.mVersion = 1;
     link->mGameInfo.mFixedHeader.mScrambled = 1;
     link->mGameInfo.mCallerHeader.mMagic = params->mHeader.mMagic;

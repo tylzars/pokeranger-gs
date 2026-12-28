@@ -630,9 +630,9 @@ void CEnvEffMassEmitter::AdvanceOrbitParticle(struct MassEmitterParticle *partic
             if (isAnimDone == 1) {
                 sprite->mScaleAnim.mValues.mAcceleration = -0xa;
                 sprite->mScaleAnim.mValues.mSpeed = -0x66;
-                particle->mDelayTimer = 0xff;
+                particle->mDelayTimer = MASS_PARTICLE_DELAY_SHRINKING;
             }
-        } else if (delay == 0xff) {
+        } else if (delay == MASS_PARTICLE_DELAY_SHRINKING) {
             if (isAnimDone == 1) {
                 mAnimRecords[0]->InitScaleAnim(&sprite->mScaleAnim);
                 sprite->mScaleAnim.mValues.mIsPingPong = 1;

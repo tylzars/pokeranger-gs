@@ -147,7 +147,7 @@ void CFieldScene::LoadResource() {
                 mContext->SetScriptFunction("sRideRatys", FALSE, 0);
                 ChangeState(FIELD_STATE_AUTHORING_EVENT);
                 break;
-            case 24:
+            case SIGN_INDEX_PARTNER_ADD:
                 ChangeState(FIELD_STATE_PARTNER_ADD);
                 break;
             default:

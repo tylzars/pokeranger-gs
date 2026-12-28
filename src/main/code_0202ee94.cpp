@@ -30,7 +30,7 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *setup) {
     }
     mPositionX = setup->mPositionX;
     mPositionY = setup->mPositionY;
-    mEndPosition.mX = 0xffff;
+    mEndPosition.mX = ENV_EFFECT_VALUE_UNSET;
     mRecordCount = setup->mRecordCount;
     for (recordIndex = 0; recordIndex < 4; recordIndex++) {
         mParamRecords[recordIndex] = setup->mParamRecords[recordIndex];
@@ -40,7 +40,7 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *setup) {
     mSortsByY = setup->mSortsByY;
     mDrawOrder = setup->mDrawOrder;
     emitterRecord = mEmitterRecords[0];
-    if (setup->mOverrides.mAngle != 0xffff) {
+    if (setup->mOverrides.mAngle != ENV_EFFECT_VALUE_UNSET) {
         angle = setup->mAngle;
     } else {
         angle = (((-emitterRecord->mAngleDegrees * FIXED12_UNIT) * 0xb60b60b60bLL + 0x80000000000)) >> 44;
@@ -50,7 +50,7 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *setup) {
         mSpeed = emitterRecord->mSpeed;
     }
     duration = setup->mOverrides.mDuration;
-    if (duration != 0xffff) {
+    if (duration != ENV_EFFECT_VALUE_UNSET) {
         mTimer = duration;
     } else {
         mTimer = emitterRecord->mDuration;

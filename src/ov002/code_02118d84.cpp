@@ -1300,7 +1300,7 @@ s32 FollowPlayerWithCameraSyscall(void) {
     CFieldActor *player;
 
     camera = &gFieldContext->mCamera;
-    if (camera != NULL && (player = FindFieldActor(-1, 1)) != NULL) {
+    if (camera != NULL && (player = FindFieldActor(FIELD_OBJECT_ID_PLAYER, 1)) != NULL) {
         camera->mTargetActor = player;
         camera->mMoveFrameCount = 0;
     }
@@ -2466,11 +2466,11 @@ s32 SuspendPokemonStateSyscall(s32 *args) {
     isPartner = FALSE;
     caseValue = objectId + 0xa;
     switch (caseValue) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 8:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_3 + 10:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_2 + 10:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_1 + 10:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_0 + 10:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON + 10:
             isPartner = TRUE;
             break;
     }
@@ -2491,11 +2491,11 @@ s32 ResumePokemonStateSyscall(s32 *args) {
     isPartner = FALSE;
     caseValue = objectId + 0xa;
     switch (caseValue) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 8:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_3 + 10:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_2 + 10:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_1 + 10:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_0 + 10:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON + 10:
             isPartner = TRUE;
             break;
     }

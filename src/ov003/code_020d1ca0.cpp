@@ -508,7 +508,7 @@ void CCaptureContext::UpdateFrame(s32 frames) {
                         mFreeSlotMask = 1 << i;
                     }
                 }
-            } else if (parentInfo->mPlayerCount == 4 && mFreeSlotMask != 0xff) {
+            } else if (parentInfo->mPlayerCount == 4 && mFreeSlotMask != CAPTURE_FREE_SLOT_MASK_NONE) {
                 mCommuNotice->AddPlayers(0, mFreeSlotMask);
             }
         }
@@ -620,7 +620,7 @@ void CCaptureContext::FollowHostState() {
     s32 state;
     s32 hostState;
 
-    if (gCapturePlayerManage->mHostPlayerIndex == 0xff) {
+    if (gCapturePlayerManage->mHostPlayerIndex == CAPTURE_PLAYER_INDEX_NONE) {
         mHostMissingFrames = mHostMissingFrames + 1;
         if (mHostMissingFrames < 0x258) {
             return;
@@ -1194,7 +1194,7 @@ s32 CCaptureContext::RequestState(s32 state) {
                     mUnusedRestartFlag = 0;
                 } else {
                     mChangedMembers = 0;
-                    mFreeSlotMask = 0xff;
+                    mFreeSlotMask = CAPTURE_FREE_SLOT_MASK_NONE;
                     mCommuNotice->AddPlayers(0, mHostStateArg);
                     mUnusedRestartFlag = 0;
                 }

@@ -365,21 +365,21 @@ void RangerNetMessageWindow::RequestErrorMessage(s32 errorCode, s32 errorType) {
 
     mErrorCode = errorCode;
     messageIndex = GetErrorMessageIndex(errorCode, errorType);
-    errorIndex = messageIndex - 0x17;
+    errorIndex = messageIndex - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED;
     mMessageIndex = messageIndex;
     switch (errorIndex) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
-        case 0xb:
+        case RANGER_NET_WINDOW_ERROR_CONNECT_FAILED - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_HIGH_TRAFFIC - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_ID_REMOVED - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_SERVICE_DISCONTINUED - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_NO_AP_IN_RANGE - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_NO_COMPATIBLE_AP - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_NO_COMPATIBLE_AP_2 - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_AP_BUSY - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_CONNECT_FAILED_SETTINGS - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_COMMUNICATION - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_DOWNLOAD_FAILED - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
+        case RANGER_NET_WINDOW_ERROR_UNUSABLE - RANGER_NET_WINDOW_ERROR_CONNECT_FAILED:
             SetLayout(0);
             break;
     }

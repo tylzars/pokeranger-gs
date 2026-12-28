@@ -68,6 +68,9 @@ typedef struct UserGameDetails {
     /* 36 */ UserGameNameBlock mNameInfo;
 } UserGameDetails;
 
+// UserGameInfo.mChunkIndex: the chunk is the info chunk, not a part of the data
+#define BEACON_CHUNK_INDEX_INFO 0xffff
+
 typedef struct UserGameInfo {
     union {
         struct {

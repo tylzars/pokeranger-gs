@@ -510,7 +510,7 @@ BOOL CCommuCaptureContext::IsHostInCapture() {
         return TRUE;
     }
     hostIndex = playerManage->mHostPlayerIndex;
-    if (hostIndex == 0xff) {
+    if (hostIndex == CAPTURE_PLAYER_INDEX_NONE) {
         return FALSE;
     }
     return (GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == COMMU_GROUP_CAPTURE_LEADER;
@@ -525,7 +525,7 @@ BOOL CCommuCaptureContext::IsHostCapturing() {
         return FALSE;
     }
     hostIndex = playerManage->mHostPlayerIndex;
-    if (hostIndex == 0xff) {
+    if (hostIndex == CAPTURE_PLAYER_INDEX_NONE) {
         return FALSE;
     }
     if ((GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == COMMU_GROUP_CAPTURE_LEADER &&
@@ -544,7 +544,7 @@ BOOL CCommuCaptureContext::IsHostAddingPlayer() {
         return FALSE;
     }
     hostIndex = playerManage->mHostPlayerIndex;
-    if (hostIndex == 0xff) {
+    if (hostIndex == CAPTURE_PLAYER_INDEX_NONE) {
         return FALSE;
     }
     if ((GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == COMMU_GROUP_CAPTURE_LEADER &&

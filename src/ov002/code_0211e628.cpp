@@ -11,6 +11,7 @@
 #include "main/code_0201c000.h"
 #include "env_effect_ids.h"
 #include "actor_anims.h"
+#include "ov002/code_021180a8.h"
 
 ScriptSyscallFunc gTargetClearSyscalls[57] = {
     (ScriptSyscallFunc) NopTargetClearSyscall0,
@@ -351,10 +352,10 @@ CActor *FindTargetClearScriptActor(u32 objectId) {
     actor = NULL;
     context = gFieldContext;
     switch (objectId) {
-        case 0xffffffff:
+        case FIELD_OBJECT_ID_PLAYER:
             actor = context->GetPlayer(-1);
             break;
-        case 0xfffffffe:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON:
             actor = context->GetCompanions(-1)->mFollowers[0];
             break;
         default:

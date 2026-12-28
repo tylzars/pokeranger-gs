@@ -286,7 +286,7 @@ void CapturePlayerManage::SetPlayer(s32 index, CCapturePlayer *player) {
 void CapturePlayerManage::Init(s32 playerCount, s32 isHost, CCaptureContext *context) {
     struct CaptureDeltaManage *deltaManage;
 
-    mHostPlayerIndex = 0xff;
+    mHostPlayerIndex = CAPTURE_PLAYER_INDEX_NONE;
     mPlayerCount = playerCount;
     mIsHost = isHost;
     for (u32 index = 0; index < 4; index++) {

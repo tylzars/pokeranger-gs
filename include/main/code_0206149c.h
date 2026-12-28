@@ -33,6 +33,9 @@ void InitCaptureData(struct CaptureData *data);
 #define CAPTURE_SETUP_NO_LEFT_BUTTON 2
 #define CAPTURE_SETUP_SMALL_ROLL_RANGE 4
 
+// CaptureSetup.mCaptureBgIndex: no background chosen yet
+#define CAPTURE_BG_INDEX_NONE 0xffff
+
 struct CaptureSetup {
     /* 00 */ u16 mSeqKind;
     /* 02 */ u16 mCaptureBgIndex;
@@ -73,6 +76,9 @@ struct CaptureOutcome {
     /* 08 */ u8 pad_08[0x20];
     /* 28 */ struct CaptureRecordUpdate mRecordUpdate;
 };
+
+// mMultiPartnerIndex and mSignPartnerIndex of a capture player: no party slot holds that partner
+#define CAPTURE_PARTY_INDEX_NONE 0xff
 
 /* one player of a capture */
 struct CapturePlayerEntry {

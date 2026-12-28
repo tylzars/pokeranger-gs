@@ -51,7 +51,7 @@ void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
     }
     player = context->GetPlayer(-1);
     player->ResetMoveState();
-    mSideIndex = 0;
+    mSideIndex = PARTNER_ADD_SIDE_DOWN_RIGHT;
     samePlayer = context->GetPlayer(-1);
     position = samePlayer->GetPosition();
     mEffectPosition.mX = position->mX;
@@ -131,7 +131,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             struct Vec2 besidePlayer = *context->GetPlayer(-1)->GetPosition();
             besidePlayer.mX += 0x10000;
             besidePlayer.mY += 0x10000;
-            mSideIndex = 0;
+            mSideIndex = PARTNER_ADD_SIDE_DOWN_RIGHT;
             if (!IsPathFromPlayerBlocked(context, context->GetPlayer(-1), &besidePlayer)) {
                 return;
             }
@@ -147,13 +147,13 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                     besidePlayer.mX -= 0x10000;
                     besidePlayer.mY -= 0x10000;
                     if (!IsPathFromPlayerBlocked(context, context->GetPlayer(-1), &besidePlayer)) {
-                        mSideIndex = 3;
+                        mSideIndex = PARTNER_ADD_SIDE_UP_LEFT;
                     }
                 } else {
-                    mSideIndex = 2;
+                    mSideIndex = PARTNER_ADD_SIDE_UP_RIGHT;
                 }
             } else {
-                mSideIndex = 1;
+                mSideIndex = PARTNER_ADD_SIDE_DOWN_LEFT;
             }
             return;
         }
@@ -165,23 +165,23 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mPartnerActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             struct Vec2 partnerPosition = *context->GetPlayer(-1)->GetPosition();
             switch (mSideIndex) {
-                case 0:
+                case PARTNER_ADD_SIDE_DOWN_RIGHT:
                 default:
                     partnerPosition.mX += 0x10000;
                     partnerPosition.mY += 0x10000;
                     mPartnerActor->SetFacingAngle(ANGLE_DOWN_LEFT);
                     break;
-                case 1:
+                case PARTNER_ADD_SIDE_DOWN_LEFT:
                     partnerPosition.mX -= 0x10000;
                     partnerPosition.mY += 0x10000;
                     mPartnerActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
                     break;
-                case 2:
+                case PARTNER_ADD_SIDE_UP_RIGHT:
                     partnerPosition.mX += 0x10000;
                     partnerPosition.mY -= 0x10000;
                     mPartnerActor->SetFacingAngle(ANGLE_DOWN_LEFT);
                     break;
-                case 3:
+                case PARTNER_ADD_SIDE_UP_LEFT:
                     partnerPosition.mX -= 0x10000;
                     partnerPosition.mY -= 0x10000;
                     mPartnerActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
@@ -214,7 +214,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             s32 spacing = ((partnerParam->mCollisionRadius / 2) << 12) + 0x10000;
             if (mAddResult != PARTNER_ADD_IN_PARTY) {
                 switch (mSideIndex) {
-                    case 0:
+                    case PARTNER_ADD_SIDE_DOWN_RIGHT:
                     default:
                         secondPosition.mX += spacing + 0x10000;
                         secondPosition.mY += 0x10000;
@@ -223,7 +223,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                         mEffectPosition.mY = secondPosition.mY;
                         mEffectPosition.mX -= spacing / 2;
                         break;
-                    case 1:
+                    case PARTNER_ADD_SIDE_DOWN_LEFT:
                         secondPosition.mX -= spacing + 0x10000;
                         secondPosition.mY += 0x10000;
                         mSecondActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
@@ -231,7 +231,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                         mEffectPosition.mY = secondPosition.mY;
                         mEffectPosition.mX += spacing / 2;
                         break;
-                    case 2:
+                    case PARTNER_ADD_SIDE_UP_RIGHT:
                         secondPosition.mX += spacing + 0x10000;
                         secondPosition.mY -= 0x10000;
                         mSecondActor->SetFacingAngle(ANGLE_DOWN_LEFT);
@@ -239,7 +239,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                         mEffectPosition.mY = secondPosition.mY;
                         mEffectPosition.mX -= spacing / 2;
                         break;
-                    case 3:
+                    case PARTNER_ADD_SIDE_UP_LEFT:
                         secondPosition.mX -= spacing + 0x10000;
                         secondPosition.mY -= 0x10000;
                         mSecondActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
@@ -251,23 +251,23 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 mEffectPosition.mY -= 0x8000;
             } else {
                 switch (mSideIndex) {
-                    case 0:
+                    case PARTNER_ADD_SIDE_DOWN_RIGHT:
                     default:
                         secondPosition.mX -= 0x10000;
                         secondPosition.mY += 0x10000;
                         mSecondActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
                         break;
-                    case 1:
+                    case PARTNER_ADD_SIDE_DOWN_LEFT:
                         secondPosition.mX += 0x10000;
                         secondPosition.mY += 0x10000;
                         mSecondActor->SetFacingAngle(ANGLE_DOWN_LEFT);
                         break;
-                    case 2:
+                    case PARTNER_ADD_SIDE_UP_RIGHT:
                         secondPosition.mX -= 0x10000;
                         secondPosition.mY -= 0x10000;
                         mSecondActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
                         break;
-                    case 3:
+                    case PARTNER_ADD_SIDE_UP_LEFT:
                         secondPosition.mX += 0x10000;
                         secondPosition.mY -= 0x10000;
                         mSecondActor->SetFacingAngle(ANGLE_DOWN_LEFT);

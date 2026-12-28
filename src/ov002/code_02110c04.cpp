@@ -1,11 +1,12 @@
 #include "ov002/code_0210ff64.h"
+#include "registers.h"
 
 s32 CCommuPlayerControl::UpdateMovement(CFieldContext *context) {
     return CFieldPlayerControl::UpdateMovement(context);
 }
 
 u16 CCommuPlayerControl::GetWantedKeys(u16 keys) {
-    return keys & 0xf0;
+    return keys & PAD_KEY_DIRECTION_MASK;
 }
 
 u16 CCommuPlayerControl::OnKeyPressed(CFieldContext *context, u16 keys) {

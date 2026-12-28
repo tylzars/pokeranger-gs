@@ -388,7 +388,7 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
     mVelocityX = FX_Mul(value, cosine);
     mVelocityY = FX_Mul(value, sine);
     CEnvEffectBase::SetVisible(TRUE, -1);
-    if (params->mEndPosition.mX != 0xffff) {
+    if (params->mEndPosition.mX != ENV_EFFECT_VALUE_UNSET) {
         travelTime = params->mTravelFrames << 12;
         mVelocityX = ((s64) (params->mEndPosition.mX - mPositionX) << 12) / travelTime;
         mEndX = params->mEndPosition.mX;
@@ -396,10 +396,10 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
         mEndY = params->mEndPosition.mY;
         mHasEndPosition = TRUE;
     }
-    if (params->mDuration != 0xffff) {
+    if (params->mDuration != ENV_EFFECT_VALUE_UNSET) {
         mTimer = params->mDuration;
     }
-    if (params->mStartDelay != 0xffff) {
+    if (params->mStartDelay != ENV_EFFECT_VALUE_UNSET) {
         mStartDelayTimer = params->mStartDelay;
     }
     if (mEffectId != ENV_EFFECT_THUNDER_BOLT && mEffectId != ENV_EFFECT_THUNDER_STRIKE &&
@@ -458,10 +458,10 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
     }
     switch (mFollowsActor) {
         case 1:
-            if (params->mPosition.mX != 0xffff) {
+            if (params->mPosition.mX != ENV_EFFECT_VALUE_UNSET) {
                 mActorOffsetX = params->mPosition.mX;
             }
-            if (params->mPosition.mY != 0xffff) {
+            if (params->mPosition.mY != ENV_EFFECT_VALUE_UNSET) {
                 mActorOffsetY = params->mPosition.mY;
             }
             break;
@@ -498,24 +498,24 @@ void CEnvEfParamPrim::SetParams(EnvEffectParams *params) {
     s32 fixedPrimHeight;
     s32 scaleY;
 
-    if (params->mAngle != 0xffff) {
+    if (params->mAngle != ENV_EFFECT_VALUE_UNSET) {
         mIsRotated = TRUE;
         mRotationAngle = params->mAngle;
     }
     x = params->mPosition.mX;
-    if (x != 0xffff) {
+    if (x != ENV_EFFECT_VALUE_UNSET) {
         mPositionX = x;
         mX = x >> 0xc;
     }
     y = params->mPosition.mY;
-    if (y != 0xffff) {
+    if (y != ENV_EFFECT_VALUE_UNSET) {
         mPositionY = y;
         mY = y >> 0xc;
     }
     mPrevPositionX = mPositionX;
     mPrevPositionY = mPositionY;
     height = params->mHeight;
-    if (height == 0xffff) {
+    if (height == ENV_EFFECT_VALUE_UNSET) {
         return;
     }
     fixedHeight = height << 0xc;

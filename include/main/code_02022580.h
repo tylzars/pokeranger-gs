@@ -152,6 +152,9 @@ struct EnvEffectModelFile {
     /* 10 */ struct EnvEffectModelRow mRows[1];
 };
 
+// EnvEffectParamsBase: the position, end position, height, duration, start delay or angle is not given
+#define ENV_EFFECT_VALUE_UNSET 0xffff
+
 class EnvEffectParamsBase {
 public:
     void Init();

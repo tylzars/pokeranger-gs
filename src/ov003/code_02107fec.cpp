@@ -15,7 +15,9 @@ void CSkyEventFlightState::Enter(CSkyContext *context) {
     mPlayerControl.Init(&skyContext->mPlayer, gSkyCameras);
     sound = &gSoundManager;
     if (skyContext->mPlayer.mGaugeValue > 0) {
-        if (skyContext->mEnableFlags == 0xf3) {
+        if (skyContext->mEnableFlags ==
+            (SKY_ENABLE_PLAYER_UPDATE | SKY_ENABLE_PLAYER_DRAW | SKY_ENABLE_ENEMIES_UPDATE | SKY_ENABLE_ENEMIES_DRAW |
+             SKY_ENABLE_EFFECTS_UPDATE | SKY_ENABLE_EFFECTS_DRAW)) {
             sound->LoadSeqGroupOtherTwin(GRP_BGM_SKY_EVENT_01);
             sound->StartSeq(SEQ_BGM_SKY_EVENT_01, 0);
         }

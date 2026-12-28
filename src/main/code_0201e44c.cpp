@@ -17,14 +17,14 @@ void MessageBanner::Update() {
 
     kindOffset = mKind - BANNER_KIND_MISSION_CLEAR;
     switch (kindOffset) {
-        case 0:
-        case 1:
+        case BANNER_KIND_MISSION_CLEAR - BANNER_KIND_MISSION_CLEAR:
+        case BANNER_KIND_QUEST_CLEAR - BANNER_KIND_MISSION_CLEAR:
             UpdateMissionClearBanner();
             break;
-        case 2:
+        case BANNER_KIND_EMPTY - BANNER_KIND_MISSION_CLEAR:
             UpdateEmptyBanner();
             break;
-        case 3:
+        case BANNER_KIND_PICHU - BANNER_KIND_MISSION_CLEAR:
             UpdatePichuBanner();
             break;
         default:
@@ -68,14 +68,14 @@ void MessageBanner::Start(s32 kind) {
     mStatus = BANNER_STATUS_LOADING;
     kindOffset = mKind - BANNER_KIND_MISSION_CLEAR;
     switch (kindOffset) {
-        case 0:
-        case 1:
+        case BANNER_KIND_MISSION_CLEAR - BANNER_KIND_MISSION_CLEAR:
+        case BANNER_KIND_QUEST_CLEAR - BANNER_KIND_MISSION_CLEAR:
             LoadMissionClearBanner();
             break;
-        case 2:
+        case BANNER_KIND_EMPTY - BANNER_KIND_MISSION_CLEAR:
             InitEmptyBanner();
             break;
-        case 3:
+        case BANNER_KIND_PICHU - BANNER_KIND_MISSION_CLEAR:
             LoadPichuBanner();
             break;
         default:

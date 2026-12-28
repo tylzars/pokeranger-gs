@@ -151,7 +151,7 @@ void CEnvEffectEmitter::UpdateFrame() {
                         params.mDrawOrder = (params.mPosition.mY >> 12) - 33;
                         params.mSortsByY = FALSE;
                     }
-                    if (mEndPosition.mX != 0xffff) {
+                    if (mEndPosition.mX != ENV_EFFECT_VALUE_UNSET) {
                         CopyVec2((Vec2 *) &params.mEndPosition, &mEndPosition);
                         params.mTravelFrames = params.mDuration = mTimer;
                     }

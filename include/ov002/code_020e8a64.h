@@ -31,6 +31,11 @@ public:
 #define PARTNER_ADD_IN_PARTY 0
 #define PARTNER_ADD_PARTY_FULL 1
 #define PARTNER_ADD_BLOCKED 2
+// CMultiPlayPartnerAddFieldPartyState::mSideIndex: the side of the player where the partner is placed
+#define PARTNER_ADD_SIDE_DOWN_RIGHT 0
+#define PARTNER_ADD_SIDE_DOWN_LEFT 1
+#define PARTNER_ADD_SIDE_UP_RIGHT 2
+#define PARTNER_ADD_SIDE_UP_LEFT 3
 // CMultiPlayPartnerAddFieldPartyState::mState
 #define PARTNER_ADD_STATE_LOAD_PARTNER 0
 #define PARTNER_ADD_STATE_ADD_PARTNER 1

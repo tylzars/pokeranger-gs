@@ -46,7 +46,7 @@ static inline u8 GetSavedCustomUpgradeLevel(SaveData *saveData, s32 upgradeIndex
 
 static inline void ResetCaptureSetup(struct CaptureSetup *setup) {
     setup->mSeqKind = CAPTURE_SEQ_KIND_NORMAL;
-    setup->mCaptureBgIndex = 0xffff;
+    setup->mCaptureBgIndex = CAPTURE_BG_INDEX_NONE;
     setup->mWeather = WEATHER_NONE;
     setup->mFlags = 0;
     setup->mUsesPartner = TRUE;
@@ -202,7 +202,9 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
         case SKY_BEFORE_STATE_ADD_POKEMON:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 AddFirstGroupPokemon(context);
-                context->mEnableFlags = 0x3000c3;
+                context->mEnableFlags = SKY_ENABLE_PLAYER_UPDATE | SKY_ENABLE_PLAYER_DRAW | SKY_ENABLE_EFFECTS_UPDATE |
+                                        SKY_ENABLE_EFFECTS_DRAW | SKY_ENABLE_CAPTURE_POKEMON_UPDATE |
+                                        SKY_ENABLE_CAPTURE_POKEMON_DRAW;
                 RestoreCapturedSkyEnemies(context->mEnemyObjectManage);
                 gEnvEffectManage.StopEffect(ENV_EFFECT_SKY_GROUP, -1);
                 mStateFrames = 0;

@@ -95,6 +95,7 @@ public:
 #define CAPTURE_RESULT_RANK_S 0
 #define CAPTURE_RESULT_RANK_SECOND 1
 #define CAPTURE_RESULT_RANK_THIRD 2
+#define CAPTURE_RESULT_RANK_FOURTH 3
 
 struct CaptureResultBonus {
     CaptureResultBonus() : mIsMenuReleaseRequested(FALSE), mImprovedPokemonCount(0) {}
@@ -116,6 +117,8 @@ struct CaptureResultBonus {
 #define CAPTURE_ENABLE_PLAY 2
 // CCaptureContext.mEnableFlags: the capture is drawn
 #define CAPTURE_ENABLE_DRAW 4
+// CCaptureContext.mFreeSlotMask: no free slot has been seen yet
+#define CAPTURE_FREE_SLOT_MASK_NONE 0xff
 
 struct CaptureCommand;
 class CCaptureContext {
@@ -126,9 +129,10 @@ public:
           mUnused24(0), mEnableFlags(0xffff), mIsInputEnabled(FALSE), mProgress(CAPTURE_PROGRESS_LOADING),
           mScriptValue(0), mScriptedMode(0), mIsPlayStarted(FALSE), mMemberMask(0), mPrevMemberMask(0),
           mChangedMembers(0), mFrameChangedMembers(0), mHostState(0), mHostStateArg(0), mIsHostNotCapturing(1),
-          mHasSeenHostPlayStarted(0), mFreeSlotMask(0xff), mNewMemberCount(0), mNewMemberMask(0), mUnused3A(0),
-          mHostNotStartedCount(0), mHostMissingFrames(0), mUnused40(0), mUnusedRestartFlag(0), mIsIntrusion(FALSE),
-          mBlinkMode(0), mBlinkFrames(0), mKeepsRunning(FALSE), mBonusPointsDisplay(0), mUnusedC8(1) {}
+          mHasSeenHostPlayStarted(0), mFreeSlotMask(CAPTURE_FREE_SLOT_MASK_NONE), mNewMemberCount(0), mNewMemberMask(0),
+          mUnused3A(0), mHostNotStartedCount(0), mHostMissingFrames(0), mUnused40(0), mUnusedRestartFlag(0),
+          mIsIntrusion(FALSE), mBlinkMode(0), mBlinkFrames(0), mKeepsRunning(FALSE), mBonusPointsDisplay(0),
+          mUnusedC8(1) {}
     void InitResources();
     void StorePokemonInfo();
     void LoadGraphics();

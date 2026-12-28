@@ -766,7 +766,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
             box->mParam = boxParam;
             box->InitAreaCollision(boxParam->mAreaX, boxParam->mAreaY, boxParam->mAreaWidth, boxParam->mAreaHeight,
                                    boxParam->mIsEllipse);
-            box->mParamIndex = 0x10c;
+            box->mParamIndex = TARGET_PARAM_INDEX_TREASURE_BOX;
             box->SetFacingAngle(0);
             box->SetPlacementData(TARGET_KIND_TREASURE_BOX, 0, 0, 0, 0, TREASURE_CONTENTS_POKEMON);
             ((CFieldTargetObjectTreasureBox *) box)->mPokemonId = gCommuData.mAreaObjects[i].mPokemonId;

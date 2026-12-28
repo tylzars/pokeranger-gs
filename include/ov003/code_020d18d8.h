@@ -81,6 +81,9 @@ struct CapturePokemonSkillManage {
     /* 1c9 */ u8 pad_1c9[0x3];
 };
 
+// CapturePlayerManage.mHostPlayerIndex: no host player is known
+#define CAPTURE_PLAYER_INDEX_NONE 0xff
+
 struct CapturePlayerManage {
     BOOL IsPointInDelta(struct Vec2 *point);
     CapturePlayerManage();

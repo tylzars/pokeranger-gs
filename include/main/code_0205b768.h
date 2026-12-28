@@ -55,6 +55,9 @@ struct ActorSaveSlot {
     u8 pad_fc[0x214 - sizeof(ActorSaveState)];
 };
 
+// mPartyNpcIds: the member is another player and takes a player actor instead of a parameter row
+#define PARTY_NPC_ID_OTHER_PLAYER 0x7fff
+
 struct SaveBlock {
     BOOL IsNpcEnabled(s32 npcIndex) {
         return (mEnabledNpcBits & (1 << npcIndex)) != 0;

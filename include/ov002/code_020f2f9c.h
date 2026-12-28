@@ -37,6 +37,10 @@ public:
 
     /* 924 */ s32 mUnused924;
 };
+// the spout kind that CFieldTargetObjectSpout takes from mPlacementValue4
+#define SPOUT_KIND_STEAM 0
+#define SPOUT_KIND_SILENT 1
+#define SPOUT_KIND_STEAM_STRONG 2
 // CFieldTargetObjectSpout::mState
 #define SPOUT_STATE_WAIT 0
 #define SPOUT_STATE_SPOUT 1

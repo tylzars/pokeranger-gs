@@ -32,6 +32,9 @@ public:
     /* 60 */ s32 mIconOffsetX;
 };
 
+// SignSceneData.mSignIndex: the sign that adds a partner
+#define SIGN_INDEX_PARTNER_ADD 24
+
 // The values passed to and from the sign scene; the release scene loads the background index too.
 struct SignSceneDataBase {
     /* 0 */ s32 mSignIndex;

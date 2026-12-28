@@ -54,7 +54,7 @@ BOOL InitLinkChannelSearch(void) {
     if (mask == 0 || mask == 0x8000) {
         return FALSE;
     }
-    work->mLowestBusyRatio = 0x66;
+    work->mLowestBusyRatio = LINK_BUSY_RATIO_NONE;
     work->mBestChannel = 0;
     return TRUE;
 }
@@ -202,7 +202,7 @@ void MeasureLinkChannelCallback(WirelessMessage *message) {
             ResetLinkOnError();
             return;
         }
-        if (work->mLowestBusyRatio < 0x66) {
+        if (work->mLowestBusyRatio < LINK_BUSY_RATIO_NONE) {
             SetLinkBeaconAndTgid();
             if (RequestLinkSetParentParameter() != 0) {
                 return;

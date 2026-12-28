@@ -34,7 +34,7 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     setup->mReturnSceneId = SCENE_ID_CAPTURE_TO_FIELD;
     saveData = &gSaveData;
     captureData = &gCaptureData;
-    if (setup->mCaptureBgIndex == 0xffff) {
+    if (setup->mCaptureBgIndex == CAPTURE_BG_INDEX_NONE) {
         setup->mCaptureBgIndex = context->GetCaptureBgIndex();
     }
     gSignSceneData.SetCaptureBgIndex(setup->mCaptureBgIndex);
@@ -67,8 +67,8 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
         player->mPichuSkillCount = gSaveData.GetBlock()->mPichuSkillCount;
         player->mUnk_1a = gSaveData.GetBlock()->mUnk_48;
     }
-    player->mMultiPartnerIndex = 0xff;
-    player->mSignPartnerIndex = 0xff;
+    player->mMultiPartnerIndex = CAPTURE_PARTY_INDEX_NONE;
+    player->mSignPartnerIndex = CAPTURE_PARTY_INDEX_NONE;
     player->mHasFullSignScore = 0;
     partySaveData = &gSaveData;
     partyIndex = 0;

@@ -20,6 +20,9 @@ struct LinkMember {
     /* a */ u8 mConnected;
 };
 
+// LinkParentWork::mLowestBusyRatio: no channel has been measured
+#define LINK_BUSY_RATIO_NONE 0x66
+
 // LinkParentWork::mStatus, progress of the parent start
 #define LINK_PARENT_STATUS_STARTING 1
 #define LINK_PARENT_STATUS_STARTED 2
@@ -71,6 +74,10 @@ struct LinkBssDesc {
 #define LINK_STATE_PARENT_MP 0xa
 #define LINK_STATE_CHILD_MP 0xb
 #define LINK_STATE_ENDED 0xc
+// WirelessLink::mGgid: the game group id that a found parent must have
+#define LINK_GGID 0x400131
+// mMagic of WirelessLink::mGameInfo.mFixedHeader: the protocol id in the beacon header
+#define LINK_PROTOCOL_MAGIC 0xf
 // WirelessLink::mRole
 #define LINK_ROLE_NONE 0
 #define LINK_ROLE_CHILD 1

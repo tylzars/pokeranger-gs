@@ -23,7 +23,8 @@ s32 SOC_Poll(struct SOCPollFD *entries, u32 entryCount, s64 ticksLeft) {
         readyCount = 0;
         entry = entries;
         for (index = 0; index < entryCount; entry++, index++) {
-            wantedEvents = entry->mEvents | 0xe0;
+            wantedEvents =
+                entry->mEvents | (SOCKET_POLL_CONNECT_FAILED | SOCKET_POLL_NOT_CONNECTED | SOCKET_POLL_INVALID);
             returnedEvents = wantedEvents & SOCL_GetStatus(entry->mSocket);
             entry->mReturnedEvents = returnedEvents;
             if (returnedEvents != 0) {

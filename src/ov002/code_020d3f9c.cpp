@@ -2150,7 +2150,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
         if (follower != NULL) {
             struct ActorData *npcData;
 
-            if (gSaveData.GetBlock()->mPartyNpcIds[i] != 0x7fff) {
+            if (gSaveData.GetBlock()->mPartyNpcIds[i] != PARTY_NPC_ID_OTHER_PLAYER) {
                 PartyNpcParam *npcParam = gPartyNpcParamTable.GetEntry(gSaveData.GetBlock()->mPartyNpcIds[i]);
                 npcData = mPartyDataManage.FindOrLoadData(npcParam->mActorNumber + FILE_PARTY_NPC_ACTOR_FIRST, 3,
                                                           ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
@@ -2320,7 +2320,7 @@ s32 CFieldContext::UpdatePartyLoad() {
             s32 npcIndex = mPartyLoadIndex;
             if (npcIndex < gSaveData.GetPartyNpcCount()) {
                 SaveBlock *saveBlock = gSaveData.GetBlock();
-                if (saveBlock->mPartyNpcIds[npcIndex] != 0x7fff) {
+                if (saveBlock->mPartyNpcIds[npcIndex] != PARTY_NPC_ID_OTHER_PLAYER) {
                     PartyNpcParam *npcParam = gPartyNpcParamTable.GetEntry(saveBlock->mPartyNpcIds[npcIndex]);
                     s32 npcBuffer = GetPartyNpcActorBuffer(mPartyLoadIndex);
                     mPartyLoader.StartLoad(&mPartyDataManage, npcParam->mActorNumber + 0x82c, 3,

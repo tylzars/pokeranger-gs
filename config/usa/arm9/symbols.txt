@@ -5823,7 +5823,7 @@ gUnusedSceneState kind:bss(size=0x9) addr:0x020aa7b0
 @2852 kind:bss addr:0x020aa7c8 local
 gScreenOamBuffers kind:bss(size=0x830) addr:0x020aa7d4
 gRampTexture kind:bss addr:0x020ab004
-@2339 kind:bss addr:0x020ab008 local
+@2421 kind:bss addr:0x020ab008 local
 gTexturePool kind:bss(size=0x210) addr:0x020ab014
 gWhitePalette kind:bss addr:0x020ab224
 @2459 kind:bss addr:0x020ab228 local

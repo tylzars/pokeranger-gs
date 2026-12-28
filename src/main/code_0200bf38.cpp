@@ -3,6 +3,7 @@
 #include "main/code_020096fc.h"
 #include "graphics_hardware_startup.h"
 #include "code_02079d64.h"
+#include "g3_inlines.h"
 
 TexturePool gTexturePool;
 CTexture *gRampTexture;
@@ -269,7 +270,7 @@ void TexturePool::Init(s32 banks) {
     SetCurrentHeap(prevHeap);
     mFirstBlock = mBlocks;
     mUsedBlockMask = 1;
-    charData.mPixelFmt = 6;
+    charData.mPixelFmt = G3_TEX_FORMAT_A5I3;
     charData.mRawData = gRampTexels;
     charData.mSzByte = 0x200;
     charData.mW = 0;

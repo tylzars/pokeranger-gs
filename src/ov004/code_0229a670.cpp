@@ -87,10 +87,11 @@ void HttpThreadMain(void *param) {
         result = HTTP_ERROR_NONE;
         if (socket >= 0) {
             poll.mSocket = (SOCLSocket *) socket;
-            poll.mEvents = 9;
+            poll.mEvents = SOCKET_POLL_READABLE | SOCKET_POLL_WRITABLE;
             if (SOC_Poll(&poll, 1, 0xcc8d) <= 0) {
                 connection = 0;
-            } else if ((poll.mReturnedEvents & 0xe0) != 0) {
+            } else if ((poll.mReturnedEvents &
+                        (SOCKET_POLL_CONNECT_FAILED | SOCKET_POLL_NOT_CONNECTED | SOCKET_POLL_INVALID)) != 0) {
                 connection = 0;
             }
         }

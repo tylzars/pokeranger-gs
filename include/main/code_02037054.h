@@ -72,6 +72,9 @@ struct MassEmitterSetup {
     /* bc */ s32 mUnusedBC;
 };
 
+// MassEmitterParticle.mDelayTimer: the scale animation is shrinking and its end is awaited
+#define MASS_PARTICLE_DELAY_SHRINKING 0xff
+
 // The motion record of one particle of CEnvEffMassEmitter.
 struct MassEmitterParticle {
     /* 00 */ s32 mPositionX;

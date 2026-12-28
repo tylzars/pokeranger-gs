@@ -91,7 +91,8 @@ void CSkyCaptureAfterState::Proc(CSkyContext *context, s32 frames) {
             gauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
             gauge->SetSmall(TRUE);
             gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
-            ctx->mEnableFlags = 0xf3;
+            ctx->mEnableFlags = SKY_ENABLE_PLAYER_UPDATE | SKY_ENABLE_PLAYER_DRAW | SKY_ENABLE_ENEMIES_UPDATE |
+                                SKY_ENABLE_ENEMIES_DRAW | SKY_ENABLE_EFFECTS_UPDATE | SKY_ENABLE_EFFECTS_DRAW;
         case SKY_CAPTURE_AFTER_STATE_FADE_IN: {
             Vec2WithConstructors pos(ctx->mPlayer.mFadeInEndPos);
             Vec2WithConstructors vel(ctx->mPlayer.mFadeInStartPos);

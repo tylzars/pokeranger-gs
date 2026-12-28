@@ -327,22 +327,22 @@ void CEnvEffectEmitPrim::SetParams(EnvEffectParams *params) {
     s32 fixedOwnHeight;
     s32 scaleY;
 
-    if (params->mAngle != 0xffff) {
+    if (params->mAngle != ENV_EFFECT_VALUE_UNSET) {
         mIsRotated = TRUE;
         mRotationZ = params->mAngle;
     }
     x = params->mPosition.mX;
-    if (x != 0xffff) {
+    if (x != ENV_EFFECT_VALUE_UNSET) {
         mPositionX = x;
         mX = x >> 0xc;
     }
     y = params->mPosition.mY;
-    if (y != 0xffff) {
+    if (y != ENV_EFFECT_VALUE_UNSET) {
         mPositionY = y;
         mY = y >> 0xc;
     }
     height = params->mHeight;
-    if (height == 0xffff) {
+    if (height == ENV_EFFECT_VALUE_UNSET) {
         return;
     }
     fixedHeight = height << 0xc;

@@ -140,7 +140,7 @@ class CEnvEffectEmitterBase;
 
 struct EnvEffectParamRecord;
 
-// 0xffff leaves the value of the emitter record.
+// ENV_EFFECT_VALUE_UNSET leaves the value of the emitter record.
 struct EmitterOverrides {
     /* 0 */ u16 mAngle;
     /* 2 */ u16 mDuration;

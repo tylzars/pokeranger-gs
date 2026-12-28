@@ -136,7 +136,7 @@ s32 CaptureResultBonus::GetBrowserState() {
             return BROWSER_ENTRY_CAUGHT_RANK_A;
         case CAPTURE_RESULT_RANK_THIRD:
             return BROWSER_ENTRY_CAUGHT_RANK_B;
-        case 3:
+        case CAPTURE_RESULT_RANK_FOURTH:
             return BROWSER_ENTRY_CAUGHT_RANK_C;
         default:
             return BROWSER_ENTRY_LISTED;

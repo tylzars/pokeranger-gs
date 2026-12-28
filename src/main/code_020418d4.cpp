@@ -11,7 +11,7 @@ void InitCaptureData(struct CaptureData *data) {
     data->mPlayerCount = 1;
     data->mOwnAid = i;
     data->mSetup.mSeqKind = i;
-    data->mSetup.mCaptureBgIndex = 0xffff;
+    data->mSetup.mCaptureBgIndex = CAPTURE_BG_INDEX_NONE;
     data->mSetup.mWeather = i;
     data->mSetup.mFlags = i;
     data->mSetup.mUsesPartner = TRUE;
@@ -28,8 +28,8 @@ void InitCaptureData(struct CaptureData *data) {
         data->mPlayers[i].mPartyCount = 0;
         data->mPlayers[i].mPichuSkillCount = 0;
         data->mPlayers[i].mUnk_1a = 0;
-        data->mPlayers[i].mMultiPartnerIndex = 0xff;
-        data->mPlayers[i].mSignPartnerIndex = 0xff;
+        data->mPlayers[i].mMultiPartnerIndex = CAPTURE_PARTY_INDEX_NONE;
+        data->mPlayers[i].mSignPartnerIndex = CAPTURE_PARTY_INDEX_NONE;
         data->mPlayers[i].mHasFullSignScore = 0;
         data->mPlayers[i].mSecondGaugeValue = 0;
         data->mPlayers[i].mSecondGaugeMax = 0xf;

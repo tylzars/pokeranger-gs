@@ -759,34 +759,34 @@ CFieldActor *FindFieldActor(u32 objectId, s32 includesParty) {
     CActor *actor = NULL;
 
     switch (objectId) {
-        case -1:
+        case FIELD_OBJECT_ID_PLAYER:
             actor = context->GetPlayer(-1);
             break;
-        case -3:
+        case FIELD_OBJECT_ID_PLAYER_ACTOR_0:
             actor = context->GetPlayerActor(0);
             break;
-        case -4:
+        case FIELD_OBJECT_ID_PLAYER_ACTOR_1:
             actor = context->GetPlayerActor(1);
             break;
-        case -5:
+        case FIELD_OBJECT_ID_PLAYER_ACTOR_2:
             actor = context->GetPlayerActor(2);
             break;
-        case -6:
+        case FIELD_OBJECT_ID_PLAYER_ACTOR_3:
             actor = context->GetPlayerActor(3);
             break;
-        case -2:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON:
             actor = context->mPartnerPokemon;
             break;
-        case -7:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_0:
             actor = context->GetPartnerPokemon(0);
             break;
-        case -8:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_1:
             actor = context->GetPartnerPokemon(1);
             break;
-        case -9:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_2:
             actor = context->GetPartnerPokemon(2);
             break;
-        case -10:
+        case FIELD_OBJECT_ID_PARTNER_POKEMON_3:
             actor = context->GetPartnerPokemon(3);
             break;
         default:

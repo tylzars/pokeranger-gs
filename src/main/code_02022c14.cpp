@@ -158,19 +158,19 @@ void EnvEffectManage::LoadWaterEffects() {
 void EnvEffectParamsBase::Init() {
     mSortsByY = TRUE;
     mDrawOrder = 0;
-    mAngle = 0xffff;
-    mUnused0C = 0xffff;
-    mDuration = 0xffff;
-    mStartDelay = 0xffff;
-    mUnused06 = 0xffff;
-    mHeight = 0xffff;
+    mAngle = ENV_EFFECT_VALUE_UNSET;
+    mUnused0C = ENV_EFFECT_VALUE_UNSET;
+    mDuration = ENV_EFFECT_VALUE_UNSET;
+    mStartDelay = ENV_EFFECT_VALUE_UNSET;
+    mUnused06 = ENV_EFFECT_VALUE_UNSET;
+    mHeight = ENV_EFFECT_VALUE_UNSET;
     mScaleY = 0;
     mScaleX = 0;
     mSpeed = 0;
-    mPosition.mX = 0xffff;
-    mPosition.mY = 0xffff;
-    mEndPosition.mX = 0xffff;
-    mEndPosition.mY = 0xffff;
+    mPosition.mX = ENV_EFFECT_VALUE_UNSET;
+    mPosition.mY = ENV_EFFECT_VALUE_UNSET;
+    mEndPosition.mX = ENV_EFFECT_VALUE_UNSET;
+    mEndPosition.mY = ENV_EFFECT_VALUE_UNSET;
     mRepeatMode = G3_TEX_REPEAT_NONE;
     mFlipMode = G3_TEX_FLIP_NONE;
     mPolygonId = -1;
@@ -816,7 +816,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             gSoundManager.StartSeqArc(SE_FLD_THUNDER_01);
             break;
         case ENV_EFFECT_THUNDER_BOLT:
-            params->mRepeatMode = 2;
+            params->mRepeatMode = G3_TEX_REPEAT_T;
             break;
     }
     switch (effectId) {
@@ -3263,7 +3263,7 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
     setup.mAnimRecord = &animRecords[record->mAnimIndex];
     setup.mAnimRecords[0] = &animRecords[record->mAnimIndex];
     setup.mAnimRecords[1] = &animRecords[record->mFadeOutAnimIndex];
-    if (placement->mDrawOrderOffset == 0xff) {
+    if (placement->mDrawOrderOffset == ENV_PLACEMENT_DRAW_ORDER_OFFSET_BY_Y) {
         setup.mDrawOrder = ENV_PARTICLE_DRAW_ORDER_BY_Y;
     }
     textureFileId = GetTextureFileId(setup.mParamRecord);
@@ -3284,7 +3284,7 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
     position.mX = positions[positionIndex].mX << 0xc;
     position.mY = y << 0xc;
     emitPrim->SetPosition(&position, -1);
-    if (placement->mDrawOrderOffset != 0xff) {
+    if (placement->mDrawOrderOffset != ENV_PLACEMENT_DRAW_ORDER_OFFSET_BY_Y) {
         s32 drawOrder = gModelDrawOrderBases[placement->mDrawOrderBase];
         drawOrder += placement->mDrawOrderOffset;
         emitPrim->mDrawSortKey = drawOrder;
@@ -3349,7 +3349,7 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
     params.mSpeed = 0;
     params.mParamIndex = paramIndex;
     orderOffset = placement->mDrawOrderOffset;
-    if (orderOffset != 0xff) {
+    if (orderOffset != ENV_PLACEMENT_DRAW_ORDER_OFFSET_BY_Y) {
         s32 speedIdx = placement->mDrawOrderBase;
         params.mSortsByY = FALSE;
         params.mDrawOrder = gModelDrawOrderBases[speedIdx];
@@ -3790,7 +3790,7 @@ void EnvEffectManage::SpawnWithParams(s32 effectId, s32 frames) {
     mSpawnParams.mEffectId = effectId;
     travelFrames = frames;
     mSpawnParams.mTravelFrames = travelFrames;
-    if (mSpawnParams.mDuration == 0xffff) {
+    if (mSpawnParams.mDuration == ENV_EFFECT_VALUE_UNSET) {
         mSpawnParams.mDuration = travelFrames;
     }
     if (effectId == ENV_EFFECT_SKY_RAY_LARGE) {

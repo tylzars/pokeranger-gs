@@ -78,16 +78,16 @@ void CCommuIcon::Update(s32 elapsedFrames) {
         if (mIsShown[i] == FALSE && (*iconBits & (1 << i) ? TRUE : FALSE)) {
             s32 messageId = MSG_COMMU_FIELD_SPEED_INCREASED;
             switch (i) {
-                case 0:
+                case COMMU_ICON_SPEED_UP:
                     messageId = MSG_COMMU_FIELD_SPEED_INCREASED;
                     break;
-                case 1:
+                case COMMU_ICON_DAMAGE_CUT:
                     messageId = MSG_COMMU_FIELD_DAMAGE_REDUCED;
                     break;
-                case 2:
+                case COMMU_ICON_POWER_UP:
                     messageId = MSG_COMMU_FIELD_POWER_INCREASED;
                     break;
-                case 3:
+                case COMMU_ICON_BOOST:
                     messageId = MSG_COMMU_FIELD_PARTNER_POWER_INCREASED;
                     break;
             }

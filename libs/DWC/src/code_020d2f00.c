@@ -55,7 +55,7 @@ void InitTransferBuffers(void) {
         gTransferState.mWork->mSkipFirst[i] = 1;
         gTransferState.mWork->mRecvKeys[i] = 0;
         gTransferState.mWork->mRecvCommand[i].mCommand = SESSION_COMMAND_NONE;
-        gTransferState.mWork->mRecvCommand[i].mSize = 0xffff;
+        gTransferState.mWork->mRecvCommand[i].mSize = RECV_COMMAND_SIZE_UNKNOWN;
         gTransferState.mWork->mRecvCommand[i].mBuf = 0;
         gTransferState.mWork->mRecvCommand[i].mReceivedSize = 0;
         gTransferState.mWork->mUnansweredParentSendCount[i] = 0;
@@ -63,7 +63,7 @@ void InitTransferBuffers(void) {
     gTransferState.mWork->mUnansweredSendCount = 0;
     gTransferState.mWork->mUnused62c = 1;
     gTransferState.mWork->mParentRecvCommand.mCommand = SESSION_COMMAND_NONE;
-    gTransferState.mWork->mParentRecvCommand.mSize = 0xffff;
+    gTransferState.mWork->mParentRecvCommand.mSize = RECV_COMMAND_SIZE_UNKNOWN;
     gTransferState.mWork->mParentRecvCommand.mBuf = 0;
     gTransferState.mWork->mParentRecvCommand.mReceivedSize = 0;
     gTransferState.mWork->mAwaitingParentStart = 1;
@@ -121,13 +121,13 @@ void ResetTransferBuffers(void) {
         gTransferState.mWork->mSkipFirst[i] = 1;
         gTransferState.mWork->mRecvKeys[i] = 0;
         gTransferState.mWork->mRecvCommand[i].mCommand = SESSION_COMMAND_NONE;
-        gTransferState.mWork->mRecvCommand[i].mSize = 0xffff;
+        gTransferState.mWork->mRecvCommand[i].mSize = RECV_COMMAND_SIZE_UNKNOWN;
         gTransferState.mWork->mRecvCommand[i].mBuf = 0;
         gTransferState.mWork->mRecvCommand[i].mReceivedSize = 0;
     }
     gTransferState.mWork->mUnused62c = 1;
     gTransferState.mWork->mParentRecvCommand.mCommand = SESSION_COMMAND_NONE;
-    gTransferState.mWork->mParentRecvCommand.mSize = 0xffff;
+    gTransferState.mWork->mParentRecvCommand.mSize = RECV_COMMAND_SIZE_UNKNOWN;
     gTransferState.mWork->mParentRecvCommand.mBuf = 0;
     gTransferState.mWork->mParentRecvCommand.mReceivedSize = 0;
     gTransferState.mWork->mAwaitingParentStart = 1;
@@ -149,7 +149,7 @@ void ResetTransferAid(s32 aid) {
                    gTransferState.mWork->mRecvRingData + aid * gTransferState.mWork->mRingSize,
                    gTransferState.mWork->mRingSize);
     gTransferState.mWork->mRecvCommand[aid].mCommand = SESSION_COMMAND_NONE;
-    gTransferState.mWork->mRecvCommand[aid].mSize = 0xffff;
+    gTransferState.mWork->mRecvCommand[aid].mSize = RECV_COMMAND_SIZE_UNKNOWN;
     gTransferState.mWork->mRecvCommand[aid].mBuf = 0;
     gTransferState.mWork->mRecvCommand[aid].mReceivedSize = 0;
 }

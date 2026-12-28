@@ -8,6 +8,7 @@
 #include "code_0229fcb8.h"
 #include "code_0229f740.h"
 #include "code_0229e1f4.h"
+#include "code_022a0224.h"
 
 s32 SOCL_InetAtoH(const char *hostname) {
     u32 interruptState = OS_DisableInterrupts();
@@ -52,19 +53,19 @@ u32 SOCL_GetStatus(SOCLSocket *socket) {
     BOOL isTcp;
     volatile SOCLSocket *volatileSocket = socket;
     if (SOCL_SocketIsInvalid(socket) != 0) {
-        status |= 0x80;
+        status |= SOCKET_POLL_INVALID;
     } else {
         if ((volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECT_FAILED) != 0) {
-            status |= 0x20;
+            status |= SOCKET_POLL_CONNECT_FAILED;
         }
         if (socket->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE ||
             (volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECTED) != 0) {
             interruptState = OS_DisableInterrupts();
             if (SOCLi_GetReadBufferOccpiedSize(socket) > 0) {
-                status |= 1;
+                status |= SOCKET_POLL_READABLE;
             }
             if (SOCLi_GetWriteBufferFreeSize(socket) > 0) {
-                status |= 8;
+                status |= SOCKET_POLL_WRITABLE;
             }
             OS_RestoreInterrupts(interruptState);
         }
@@ -74,12 +75,12 @@ u32 SOCL_GetStatus(SOCLSocket *socket) {
         }
         if (isTcp != FALSE) {
             if ((volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECTED) != 0 &&
-                socket->mCps.mState != SOCKET_STATE_ESTABLISHED && (status & 1) == 0) {
+                socket->mCps.mState != SOCKET_STATE_ESTABLISHED && (status & SOCKET_POLL_READABLE) == 0) {
                 volatileSocket->mStatusFlags &= ~(SOCKET_STATUS_CONNECTING | SOCKET_STATUS_CONNECTED);
             }
             if ((volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECTING) == 0 &&
                 (volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECTED) == 0) {
-                status |= 0x40;
+                status |= SOCKET_POLL_NOT_CONNECTED;
             }
         }
     }

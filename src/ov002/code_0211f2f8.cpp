@@ -6,6 +6,7 @@
 #include "ov002/code_0211e628.h"
 #include "main/code_020422a4.h"
 #include "actor_anims.h"
+#include "ov002/code_021180a8.h"
 
 ScriptSyscallFunc gCommuSyscalls[8] = {
     (ScriptSyscallFunc) SendFieldSignalSyscall,
@@ -73,7 +74,7 @@ s32 MoveCameraToPlayerSyscall(void) {
 
     camera = &gFieldContext->mCamera;
     if (camera) {
-        player = FindTargetClearScriptActor(-1);
+        player = FindTargetClearScriptActor(FIELD_OBJECT_ID_PLAYER);
         if (player) {
             x = player->GetPosition()->mX >> 0xc;
             y = player->GetPosition()->mY >> 0xc;

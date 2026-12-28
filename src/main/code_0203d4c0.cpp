@@ -138,7 +138,7 @@ void CEnvEffectEmitterMap::UpdateFrame() {
                 }
                 params.mPosition.mX = mPositionX + offsetX;
                 params.mPosition.mY = mPositionY + offsetY;
-                if (mEndPosition.mX == 0xffff) {
+                if (mEndPosition.mX == ENV_EFFECT_VALUE_UNSET) {
                     params.mDuration = record->mDuration;
                 } else {
                     CopyVec2((Vec2 *) &params.mEndPosition, &mEndPosition);

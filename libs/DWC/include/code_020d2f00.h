@@ -44,6 +44,9 @@ struct SessionCommGlobals;
 // SessionCommWork.mSendKeys: the bit kept apart from the keys themselves
 #define SESSION_KEYS_ENABLED 0x8000
 // A command that is being received.
+// RecvCommand.mSize: the size of the command has not been read yet
+#define RECV_COMMAND_SIZE_UNKNOWN 0xffff
+
 struct RecvCommand {
     /* 0 */ s32 mReceivedSize;
     /* 4 */ u8 *mBuf;

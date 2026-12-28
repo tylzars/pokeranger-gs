@@ -60,7 +60,7 @@ s32 StoreBeaconChunk(UserGameInfo *info) {
             return 0;
         }
     }
-    if (info->mChunkIndex == 0xffff) {
+    if (info->mChunkIndex == BEACON_CHUNK_INDEX_INFO) {
         MIi_CpuCopy32(info->mChunkData, gBeaconDownloadControl.mBeaconDownload->mInfoChunk, 0x68);
         gBeaconDownloadControl.mBeaconDownload->mHasInfoChunk = 1;
     } else {

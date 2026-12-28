@@ -182,7 +182,7 @@ BOOL CSkyGamePlayerControl::CheckTouchMove() {
 BOOL CSkyGamePlayerControl::CheckKeyMove() {
     u16 keys;
 
-    keys = gKeyInput.GetPadKey()->mDown & 0xf0;
+    keys = gKeyInput.GetPadKey()->mDown & PAD_KEY_DIRECTION_MASK;
     if (keys != 0) {
         Vec2 pos = *mPlayer->GetPosition();
         Vec2 to = *mPlayer->GetPosition();

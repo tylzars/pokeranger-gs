@@ -1732,7 +1732,7 @@ void ClearPollEntry(struct SOCPollFD *entry) {
 
 void SetPollEntryForRead(s32 descriptor, struct SOCPollFD *entry) {
     entry->mSocket = descriptor;
-    entry->mEvents = 1;
+    entry->mEvents = SOCKET_POLL_READABLE;
 }
 
 #pragma thumb off

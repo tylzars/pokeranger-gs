@@ -595,36 +595,36 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
                 rectIndex = -1;
             }
             switch (rectIndex) {
-                case 0:
+                case SIGN_MEMO_RECT_CLOSE:
                     mSprites[3].mCell.SetAnimation(1, FIXED12_UNIT, 0);
                     result = -1;
                     break;
-                case 1:
+                case SIGN_MEMO_RECT_SCROLL_UP:
                     if (mScrollMax != 0) {
                         mSprites[0].mCell.SetAnimation(2, FIXED12_UNIT, 0);
                         MoveSelection(SIGN_MEMO_MOVE_SCROLL, -1, 1, 8);
                     }
                     break;
-                case 2:
+                case SIGN_MEMO_RECT_SCROLL_DOWN:
                     if (mScrollMax != 0) {
                         mSprites[1].mCell.SetAnimation(5, FIXED12_UNIT, 0);
                         MoveSelection(SIGN_MEMO_MOVE_SCROLL, 1, 1, 8);
                     }
                     break;
-                case 3:
+                case SIGN_MEMO_RECT_EDIT:
                     if (CanEditSignMemoTwin(context) == TRUE) {
                         result = 1;
                     }
                     break;
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 0xa:
-                case 0xb:
-                    slot = rectIndex - 4;
+                case SIGN_MEMO_RECT_SLOT_FIRST:
+                case SIGN_MEMO_RECT_SLOT_FIRST + 1:
+                case SIGN_MEMO_RECT_SLOT_FIRST + 2:
+                case SIGN_MEMO_RECT_SLOT_FIRST + 3:
+                case SIGN_MEMO_RECT_SLOT_FIRST + 4:
+                case SIGN_MEMO_RECT_SLOT_FIRST + 5:
+                case SIGN_MEMO_RECT_SLOT_FIRST + 6:
+                case SIGN_MEMO_RECT_SLOT_FIRST + 7:
+                    slot = rectIndex - SIGN_MEMO_RECT_SLOT_FIRST;
                     if (CanEditSignMemoTwin(context) == TRUE) {
                         if (slot + (mScroll << 2) <= mSignCount) {
                             MoveSelection(SIGN_MEMO_MOVE_SLOT, slot, 1, 1);

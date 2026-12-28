@@ -25,6 +25,18 @@ struct StreamPanSyscallArgs {
     /* 4 */ s32 mPan;
 };
 
+// the objectId of FindFieldActor and FindTargetClearScriptActor that names a special actor
+#define FIELD_OBJECT_ID_PARTNER_POKEMON_3 (-10)
+#define FIELD_OBJECT_ID_PARTNER_POKEMON_2 (-9)
+#define FIELD_OBJECT_ID_PARTNER_POKEMON_1 (-8)
+#define FIELD_OBJECT_ID_PARTNER_POKEMON_0 (-7)
+#define FIELD_OBJECT_ID_PLAYER_ACTOR_3 (-6)
+#define FIELD_OBJECT_ID_PLAYER_ACTOR_2 (-5)
+#define FIELD_OBJECT_ID_PLAYER_ACTOR_1 (-4)
+#define FIELD_OBJECT_ID_PLAYER_ACTOR_0 (-3)
+#define FIELD_OBJECT_ID_PARTNER_POKEMON (-2)
+#define FIELD_OBJECT_ID_PLAYER (-1)
+
 CActor *GetEventActor(u32 index);
 CFieldActor *FindFieldActor(u32 objectId, s32 includesParty);
 s32 RequestEventActorSyscall(struct RequestEventActorSyscallArgs *args);

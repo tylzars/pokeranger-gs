@@ -75,6 +75,11 @@
 #define COMMU_ICON_BIT_DAMAGE_CUT 2
 #define COMMU_ICON_BIT_POWER_UP 4
 #define COMMU_ICON_BIT_BOOST 8
+// the bit numbers of CommuData.mIconBits, one for each icon of CCommuIcon
+#define COMMU_ICON_SPEED_UP 0
+#define COMMU_ICON_DAMAGE_CUT 1
+#define COMMU_ICON_POWER_UP 2
+#define COMMU_ICON_BOOST 3
 // CommuData.mQuestState
 #define COMMU_QUEST_STATE_PLAYING 0
 #define COMMU_QUEST_STATE_FINAL 1

@@ -134,7 +134,7 @@ static inline void SetHasFullSignScore(SaveData *saveData, u32 hasFullScore) {
 
 static inline void GetPartyNpcActorFile(s32 npcId, s32 *fileId, s32 *kindMask) {
     PartyNpcParamTable *table = &gPartyNpcParamTable;
-    if (npcId != 0x7fff) {
+    if (npcId != PARTY_NPC_ID_OTHER_PLAYER) {
         *fileId = table->GetEntry(npcId)->mActorNumber + 0x82c;
         *kindMask = 3;
     } else if (!GetSavedPlayerSex(&gSaveData)) {
@@ -252,7 +252,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     if (mPartyNpcIds[i] != -1) {
                         s32 kindMask;
                         s32 actorFileIndex;
-                        if (mPartyNpcIds[i] != 0x7fff) {
+                        if (mPartyNpcIds[i] != PARTY_NPC_ID_OTHER_PLAYER) {
                             actorFileIndex = gPartyNpcParamTable.GetEntry(mPartyNpcIds[i])->mActorNumber + 0x82c;
                             kindMask = 3;
                         } else {

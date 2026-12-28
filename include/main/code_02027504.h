@@ -8,6 +8,9 @@ struct MapTextureRow {
     /* 2 */ u8 mParamNos[8];
 };
 
+// mDrawOrderOffset of a map placement: the effect is sorted by y instead
+#define ENV_PLACEMENT_DRAW_ORDER_OFFSET_BY_Y 0xff
+
 struct MapEmitterPlacement {
     /* 00 */ u16 mMapId;
     /* 02 */ u16 mParamIndex;
