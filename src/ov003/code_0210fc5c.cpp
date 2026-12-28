@@ -271,7 +271,7 @@ s32 CSkyEnemyObject::UpdateReappear() {
     if (angleDiff < 0) {
         angleDiff = -angleDiff;
     }
-    if ((angleDiff <= 0x4000 || distance <= 0x258000) && distance <= 0x5dc000) {
+    if ((angleDiff <= ANGLE_QUARTER_TURN || distance <= 0x258000) && distance <= 0x5dc000) {
         return 0x5dc000;
     }
     HideIcon();
@@ -348,8 +348,9 @@ void CSkyEnemyObject::UpdateDropAway() {
         mWorldPosition.x = startX + frames * (mMoveGoalPos.x - startX) / frameCount;
         startZ = mMoveStartPos.z;
         mWorldPosition.z = startZ + mMoveFrames * (mMoveGoalPos.z - startZ) / mMoveFrameCount;
-        positionY = mMoveStartPos.y +
-                    (FX_SinCosTable_[((u16) ((mMoveFrames << 0xf) / mMoveFrameCount + 0x4000) >> 4) << 1] << 6);
+        positionY =
+            mMoveStartPos.y +
+            (FX_SinCosTable_[((u16) ((mMoveFrames << 0xf) / mMoveFrameCount + ANGLE_QUARTER_TURN) >> 4) << 1] << 6);
         mWorldPosition.y = positionY;
         if (positionY < -0x20000) {
             if (mEffectSlot < 0) {
@@ -574,9 +575,9 @@ void CSkyEnemyObject::StartRotation(s32 angle, s32 frames) {
     mStartAngle = (u16) mAngle;
     absAngle = angle < 0 ? -angle : angle;
     mGoalAngle = angle;
-    if (absAngle > 0x8000) {
+    if (absAngle > ANGLE_HALF_TURN) {
         startAngle = mStartAngle;
-        if (startAngle > 0x8000) {
+        if (startAngle > ANGLE_HALF_TURN) {
             mStartAngle = startAngle - 0x10000;
         }
         return;
@@ -881,7 +882,7 @@ BOOL CSkyEnemyObject::IsHittingPlayer() {
             playerPos = context->mPlayer.GetPosition();
             offsetX = playerPos->mX - mHitX;
             offsetY = playerPos->mY - mHitY;
-            angle = mAngle - 0x4000 - mCamera->mAngles.z;
+            angle = mAngle - ANGLE_QUARTER_TURN - mCamera->mAngles.z;
             if (angle != 0) {
                 MTX_Rot22_(matrix, FX_SinCosTable_[(u16) -angle >> 4 << 1],
                            FX_SinCosTable_[((u16) -angle >> 4 << 1) + 1]);
@@ -927,7 +928,7 @@ void CSkyEnemyObject::UpdateTargetAndMapBounds() {
     if (angleDiff < 0) {
         angleDiff = -angleDiff;
     }
-    if (angleDiff >= 0x4000 || distance >= 0x10000) {
+    if (angleDiff >= ANGLE_QUARTER_TURN || distance >= 0x10000) {
         return;
     }
     if (context->mPlayer.OfferTarget(this, distance) != TRUE) {
@@ -965,7 +966,7 @@ void CSkyEnemyObject::UpdatePlayerNearSide() {
         return;
     }
     angleDiff = (s16) FX_Atan2Idx(-offsetX, -offsetZ) - mCamera->mAngles.y;
-    if (angleDiff > 0x4000) {
+    if (angleDiff > ANGLE_QUARTER_TURN) {
         if (context->mPlayer.mSpeed > 0) {
             if (context->mPlayer.mNearEnemySide == SKY_PLAYER_SIDE_NONE) {
                 context->mPlayer.mNearEnemySide = SKY_PLAYER_SIDE_PLUS;
@@ -975,7 +976,7 @@ void CSkyEnemyObject::UpdatePlayerNearSide() {
         context->mPlayer.mNearEnemySide = SKY_PLAYER_SIDE_NONE;
         return;
     }
-    if (angleDiff >= -0x4000) {
+    if (angleDiff >= -ANGLE_QUARTER_TURN) {
         return;
     }
     if (context->mPlayer.mSpeed > 0) {

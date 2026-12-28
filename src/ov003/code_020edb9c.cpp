@@ -156,7 +156,7 @@ void CCapturePokemon::ResetAction() {
     mDelayedHitTimer = 0;
     mShownPoints = 0;
     SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
-    SetFacingAngle(0x6000);
+    SetFacingAngle(ANGLE_DOWN_LEFT);
     SetFacingMode(ACTOR_FACING_MOVE, NULL);
     mMover.mMoveKind = MOVER_KIND_HOLD;
     mMover.mMoveFrameCount = mMover.mMoveFrames = 0;

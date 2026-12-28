@@ -180,7 +180,7 @@ s32 MoveWaterEnemyByDistanceSyscall(MoveWaterEnemyByDistanceSyscallArgs *args) {
     angle = args->mAngle;
     enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
-        if (angle == 0xc000) {
+        if (angle == ANGLE_UP) {
             distance = -distance;
         }
         enemy->mSpeed = distance / frames;

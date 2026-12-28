@@ -363,16 +363,17 @@ void CellAnimPlayer::SetDirection(u32 direction) {
         case DIRECTION_KIND_TWO_ROTATED:
         case DIRECTION_KIND_FOUR_ROTATED:
         case DIRECTION_KIND_FOUR:
-            direction = (direction - 0x4000 << 0x10) >> 0x1d;
+            direction = (direction - ANGLE_QUARTER_TURN << 0x10) >> 0x1d;
             break;
         case DIRECTION_KIND_EIGHT:
             direction = (direction - 0x3000 << 0x10) >> 0x1d;
             break;
         case 5:
-            direction = (direction >= 0x3000 && direction < 0x5000) ? 0 : (direction - 0x4000 << 0x10) >> 0x1d;
+            direction =
+                (direction >= 0x3000 && direction < 0x5000) ? 0 : (direction - ANGLE_QUARTER_TURN << 0x10) >> 0x1d;
             break;
         case 6:
-            direction = (direction <= 0xb000 && direction < 0xd000) ? (direction - 0x4000 << 0x10) >> 0x1d
+            direction = (direction <= 0xb000 && direction < 0xd000) ? (direction - ANGLE_QUARTER_TURN << 0x10) >> 0x1d
                                                                     : (direction - 0x3000 << 0x10) >> 0x1d;
             break;
     }

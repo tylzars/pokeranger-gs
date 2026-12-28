@@ -250,7 +250,7 @@ s32 CEnvEffectRoar::InitParticlesAt(s32 x, s32 y, s32 polygonId) {
         outerParticle->mPolygonId = polygonId + j % 8;
         InitAlphaRamp(&gRoarOutwardAlphaRamp, &outerParticle->mFade);
         InitScaleAnimFromPreset(&gRoarOutwardScaleAnim, &outerParticle->mScaleAnim);
-        shiftedAngle = angle + 0x2000 << 0x10;
+        shiftedAngle = angle + ANGLE_EIGHTH_TURN << 0x10;
         angle = shiftedAngle >> 0x10;
         outerParticle++;
     }

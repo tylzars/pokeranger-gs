@@ -40,7 +40,7 @@ void CCommuDataManager::Reset() {
     for (s32 i = 0; i < 4; i++) {
         gCommuData.mPlayers[i].mPacketCounter = -1;
         gCommuData.mPlayers[i].mShownArea = 0xff;
-        gCommuData.mPlayers[i].mPlayerState.mAngle = 0x4000;
+        gCommuData.mPlayers[i].mPlayerState.mAngle = ANGLE_DOWN;
     }
     for (s32 i = 0; i < 0xb; i++) {
         gCommuData.mAreaPokemonGroups[i].mPacketCounter = -1;

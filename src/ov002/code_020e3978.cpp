@@ -137,7 +137,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
             mActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
-            mActor->SetFacingAngle(0x6000);
+            mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
             mActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             if (context->mMapKind == MAP_KIND_UNDERSEA) {
                 mActor->mShadow.Disable();

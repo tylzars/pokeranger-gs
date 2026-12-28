@@ -499,7 +499,7 @@ void CEnvEffectLenzFlare::SetAngleZ(s32 angle) {
 }
 
 void CEnvEffectLenzFlare::SetAngleY(s32 angle) {
-    mSourceYaw = (u16) (-0x4000 - angle);
+    mSourceYaw = (u16) (-ANGLE_QUARTER_TURN - angle);
 }
 
 void CEnvEffectLenzFlare::SetAngleX(s32 angle) {

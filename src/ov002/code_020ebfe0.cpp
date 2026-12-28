@@ -127,7 +127,7 @@ void CFieldFollowTrail::AdvanceNextPoint(struct Vec2 *position, struct Vec2 *goa
     if (angleDiff < 0) {
         angleDiff = -angleDiff;
     }
-    if (angleDiff <= 0x4000) {
+    if (angleDiff <= ANGLE_QUARTER_TURN) {
         return;
     }
     count = mPointCount;
@@ -138,7 +138,7 @@ void CFieldFollowTrail::AdvanceNextPoint(struct Vec2 *position, struct Vec2 *goa
         if (loopAngleDiff < 0) {
             loopAngleDiff = -loopAngleDiff;
         }
-        if (loopAngleDiff > 0x4000) {
+        if (loopAngleDiff > ANGLE_QUARTER_TURN) {
             Vec2WithConstructors point = mPoints[index];
             Vec2 hitPosition;
             if (gFieldPartyManage.IsPathBlocked(position, &point, 0x7000, &hitPosition, 1) == FALSE) {

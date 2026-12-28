@@ -330,7 +330,7 @@ s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
             tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(GetPosition()));
         }
         if (tile == FLOOR_TILE_CLIMB || tile == FLOOR_TILE_CLIMB_OTHER) {
-            StartJumpToTile(0x4000, 0, -0x2000, 0x333, 0x3000, 0, 0x10000, 0x10, PLAYER_JUMP_DROP_SKIP_BLOCKED);
+            StartJumpToTile(ANGLE_DOWN, 0, -0x2000, 0x333, 0x3000, 0, 0x10000, 0x10, PLAYER_JUMP_DROP_SKIP_BLOCKED);
             mAnimSpeed = 0x1000;
         } else {
             mMoveState = PLAYER_MOVE_KNOCKBACK;

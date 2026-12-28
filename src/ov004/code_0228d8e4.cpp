@@ -18,6 +18,7 @@
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
+#include "gx_inlines.h"
 
 const s8 gWayMoveTargets[2][4][4] = {
     {{-1, -2, -1, -2},
@@ -75,10 +76,10 @@ void LoadWayFilesAndSetBgCnt(void) {
 }
 
 void StartWayFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x14);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateWayFadeIn);
 }
 
@@ -178,8 +179,9 @@ void UpdateWayFadeOut(void) {
     if (gWayState.mChosen != FALSE) {
         StartSlideButtonsOut();
     }
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ,
+                             8);
     SetUpdateFunction(UpdateWayRelease);
 }
 
@@ -198,8 +200,8 @@ void UpdateWayRelease(void) {
     ReleaseSelectionObjectSlots();
     HideSubScreenMessage();
     DeleteLoadedFile(gWayState.mYbBgStep21Ncl);
-    ClearDispcntBits(1, 1);
-    ClearDispcntBits(0, 0x14);
+    ClearDispcntBits(1, GX_PLANEMASK_BG0);
+    ClearDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     if (gWayState.mChosen == FALSE) {
         SetPrimaryMenuPair(2, 0);
         SetUpdateFunction(CreateAp);

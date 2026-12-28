@@ -375,7 +375,7 @@ void CReleaseScene::CreatePokemonActor(s32 slot, s32 fileId, PokeParam *param) {
     } else {
         mActorData[slot] = FindOrLoadActorData(fileId, 3);
     }
-    mActors[slot].mSlotAngle = 0x6000;
+    mActors[slot].mSlotAngle = ANGLE_DOWN_LEFT;
     actor = mActorManage.AddActor(NULL, TRUE);
     if (actor) {
         actor->SetData(mActorData[slot], NULL);
@@ -706,7 +706,7 @@ void CReleaseScene::UpdateLeaving() {
                     leftTarget.mY = mActors[i].mSlotActor->GetPosition()->mY;
                     leftTarget.mX = cameraPos.mX - 0xc0000;
                     mActors[i].mSlotActor->StartMoveBySpeed(&leftTarget, 0x3000);
-                    (mActors[i].mSlotActor)->SetFacingAngle(0x6000);
+                    (mActors[i].mSlotActor)->SetFacingAngle(ANGLE_DOWN_LEFT);
                     mActors[i].mSlotActor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                 } else {
                     struct Vec2 rightTarget;
@@ -714,7 +714,7 @@ void CReleaseScene::UpdateLeaving() {
                     rightTarget.mY = mActors[i].mSlotActor->GetPosition()->mY;
                     rightTarget.mX = cameraPos.mX + 0xc0000;
                     mActors[i].mSlotActor->StartMoveBySpeed(&rightTarget, 0x3000);
-                    (mActors[i].mSlotActor)->SetFacingAngle(0x2000);
+                    (mActors[i].mSlotActor)->SetFacingAngle(ANGLE_DOWN_RIGHT);
                     mActors[i].mSlotActor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                 }
                 mActors[i].mSlotActor->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);

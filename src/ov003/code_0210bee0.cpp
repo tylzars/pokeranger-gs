@@ -17,10 +17,10 @@
 typedef enum { GX_BG_COLORMODE_16 = 0, GX_BG_COLORMODE_256 = 1 } GXBGColorMode;
 
 CSkyPlayer::CSkyPlayer()
-    : mMoveState(SKY_PLAYER_MOVE_IDLE), mSpeed(0), mYaw(0), mHoverAngle(0xc000), mMoveFrames(0), mMoveFrameCount(0),
-      mTargetEnemy(NULL), mFadeInEndPos(0x80000, 0x78000), mFadeInStartPos(0x80000, 0xc0000), mRotationFrameCount(0),
-      mTurnInPlace(SKY_PLAYER_TURN_NONE), mNearEnemySide(SKY_PLAYER_SIDE_NONE), mRequestedAnimSequence(-1),
-      mDrawBlur(this) {
+    : mMoveState(SKY_PLAYER_MOVE_IDLE), mSpeed(0), mYaw(0), mHoverAngle(ANGLE_MINUS_QUARTER_TURN), mMoveFrames(0),
+      mMoveFrameCount(0), mTargetEnemy(NULL), mFadeInEndPos(0x80000, 0x78000), mFadeInStartPos(0x80000, 0xc0000),
+      mRotationFrameCount(0), mTurnInPlace(SKY_PLAYER_TURN_NONE), mNearEnemySide(SKY_PLAYER_SIDE_NONE),
+      mRequestedAnimSequence(-1), mDrawBlur(this) {
     mHitTimer = 0;
     mDrawImp.mPolygonId = 1;
     mHitRadius = 0x7000;
@@ -250,7 +250,7 @@ void CSkyPlayer::UpdateRequestedAnimSequence() {
         state = mMoveState;
         if (state == SKY_PLAYER_MOVE_CONTROL) {
             variant = mIsVariant;
-            if (variant == TRUE && mHoverAngle > 0x8000) {
+            if (variant == TRUE && mHoverAngle > ANGLE_HALF_TURN) {
                 mNearEnemySide = SKY_PLAYER_SIDE_NONE;
             }
         }
@@ -391,7 +391,7 @@ void CSkyPlayer::SetAnimSequenceEntry(const SkyAnimStep *entries) {
     if ((entries[player->mAnimSequenceIndex + 1].mFlags & SKY_ANIM_STEP_FACES_FRONT) != 0) {
         player->SetFacingAngle(0);
     } else {
-        player->SetFacingAngle(0x8000);
+        player->SetFacingAngle(ANGLE_LEFT);
     }
 }
 
@@ -550,7 +550,7 @@ void CSkyPlayer::UpdateHover() {
             mHoverProgress = 0;
         }
         if (mSpeed > 0) {
-            if (mHoverAngle >= 0x8000) {
+            if (mHoverAngle >= ANGLE_HALF_TURN) {
                 mHoverProgressPerCall = 6;
                 sequence = 0;
             } else {
@@ -1087,7 +1087,7 @@ void CSkyPlayer::StartRotation(s32 angle, s32 frameCount) {
     mGoalAngle = angle;
     if (magnitude > 0x8000) {
         startAngle = mStartAngle;
-        if (startAngle > 0x8000) {
+        if (startAngle > ANGLE_HALF_TURN) {
             mStartAngle = startAngle - 0x10000;
         }
         return;

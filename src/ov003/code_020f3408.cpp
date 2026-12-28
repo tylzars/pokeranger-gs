@@ -131,7 +131,7 @@ CCapturePokemon *CCapturePokemonManage::AddInfoPokemon(struct CaptureParentPokem
     state->Reset();
     pokemon->SetPokemonState(state);
     pokemon->SetPositionXY(info->mX << 0xc, info->mY << 0xc);
-    pokemon->SetFacingAngle(0x6000);
+    pokemon->SetFacingAngle(ANGLE_DOWN_LEFT);
     pokemon->mPoints = info->mPoints;
     pokemon->SetStatus(info->mStatus, 0);
     pokemon->Enable();
@@ -217,7 +217,7 @@ CCapturePokemon *CCapturePokemonManage::AddEntryPokemon(s32 index, s32 count, Ca
     positionIndex = offset + index;
     Vec2 position = gCapturePokemonPositions[positionIndex];
     pokemon->SetPositionXY(position.mX, position.mY);
-    pokemon->SetFacingAngle(0x6000);
+    pokemon->SetFacingAngle(ANGLE_DOWN_LEFT);
     if (gCurrentCaptureContext->IsCaptureUndersea() != 0) {
         pokemon->mFlags = pokemon->mFlags & ~CAPTURE_POKEMON_FLAG_SHADOW;
     }
@@ -256,7 +256,7 @@ CCapturePokemon *CCapturePokemonManage::AddPokemonActor(s32 index, s32 count, Ca
     positionIndex = offset + index;
     Vec2 position = gCapturePokemonPositions[positionIndex];
     pokemon->SetPositionXY(position.mX, position.mY);
-    pokemon->SetFacingAngle(0x6000);
+    pokemon->SetFacingAngle(ANGLE_DOWN_LEFT);
     pokemon->mFlags = pokemon->mFlags | CAPTURE_POKEMON_FLAG_SHADOW;
     return pokemon;
 }

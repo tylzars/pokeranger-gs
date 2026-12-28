@@ -161,7 +161,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 actor->SetPosition(&position);
                 actor->mHeightMotion.mBaseHeight = pokemonParam->mBaseHeight << 12;
                 actor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
-                actor->SetFacingAngle(0x6000);
+                actor->SetFacingAngle(ANGLE_DOWN_LEFT);
                 actor->Enable();
                 SetActorShadowScale(actor, (pokemonParam->mShadowScale << 12) / 64);
                 actor->mObjectId = i + 0x80;
@@ -386,7 +386,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
         case POKE_PORT_STATE_JOIN_PARTY:
             gFieldEventActorManage.RemoveAllActors();
             context->mStateDataManage.DeleteAllData();
-            mSpeakerActor->SetFacingAngle(0x4000);
+            mSpeakerActor->SetFacingAngle(ANGLE_DOWN);
             context->mCamera.MoveTo(Vec2WithConstructors(0x118000, 0xaa000), 0x14);
             context->GetPlayer(-1)->mMover.StartMoveByFrames(&Vec2WithConstructors(0x118000, 0xaa000), 0x14);
             if (context->GetPlayer(-1)->mIsRiding) {
@@ -446,7 +446,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             }
             context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
             mSpeakerActor = mNpcActor;
-            mSpeakerActor->SetFacingAngle(0x4000);
+            mSpeakerActor->SetFacingAngle(ANGLE_DOWN);
             mSpeakerActor->Enable();
             mState = POKE_PORT_STATE_WAIT_CAMERA_BACK;
             return;

@@ -847,7 +847,7 @@ void CEnvEffMassEmitter::AdvanceAreaParticle(struct MassEmitterParticle *particl
                 if (particle->mEndAngle != 0) {
                     s32 angle = RandFromContext16S32(&gRandContext, particle->mEndAngle);
                     if (RandFromContext16S32(&gRandContext, 3) > 1) {
-                        angle = (u16) (angle + 0x8000);
+                        angle = (u16) (angle + ANGLE_HALF_TURN);
                     }
                     sprite->mSin = FX_SinIdx(angle);
                     sprite->mCos = FX_CosIdx(angle);
@@ -1488,7 +1488,7 @@ void CEnvEffMassEmitter::AdvanceRadialParticle(struct MassEmitterParticle *parti
     dy = particle->mAimOffsetY + (y >> 0xc);
     dx -= particle->mPositionX >> 0xc;
     dy -= particle->mPositionY >> 0xc;
-    s32 aimAngleIndex = (u16) (FX_Atan2Idx(dx, dy) + 0x8000) >> 4;
+    s32 aimAngleIndex = (u16) (FX_Atan2Idx(dx, dy) + ANGLE_HALF_TURN) >> 4;
     s32 aimCos = FX_SinCosTable_[aimAngleIndex * 2 + 1];
     sprite->mSin = FX_SinCosTable_[aimAngleIndex * 2];
     sprite->mCos = aimCos;

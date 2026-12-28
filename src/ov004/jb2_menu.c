@@ -17,6 +17,7 @@
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
+#include "gx_inlines.h"
 
 const Rect gJb2MenuRects[2] = {{8, 0x20, 0xac, 0xa0}, {0xb4, 0x20, 0xf8, 0xa0}};
 const Rect gJb2MenuSelectionRects[2] = {{6, 0x1e, 0x9e, 0x92}, {0xb2, 0x1e, 0xea, 0x92}};
@@ -48,10 +49,10 @@ void LoadJb2MenuFilesAndSetBgCnt(void) {
 }
 
 void StartJb2MenuFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x14);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateJb2MenuFadeIn);
 }
 
@@ -135,8 +136,9 @@ void UpdateJb2MenuFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x16, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     SetUpdateFunction(UpdateJb2MenuRelease);
 }
 
@@ -150,8 +152,8 @@ void UpdateJb2MenuRelease(void) {
     ReleaseSelectionObjectSlots();
     HideSubScreenMessage();
     DeleteLoadedFile(gYbBgStep11Ncl);
-    ClearDispcntBits(1, 1);
-    ClearDispcntBits(0, 0x14);
+    ClearDispcntBits(1, GX_PLANEMASK_BG0);
+    ClearDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     switch (gJb2MenuSelectedIndex) {
         case 0:
             SetPrimaryMenuPair(1, 0);

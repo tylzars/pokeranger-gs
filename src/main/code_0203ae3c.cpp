@@ -235,7 +235,7 @@ void CEnvEffectPokemonTeleport::InitParticles(s32 unused) {
             sprite->mAnglePerCall = 0x80;
             InitAlphaRamp(&gTeleportFirstAlphaRamp, &sprite->mFade);
         } else {
-            sprite->mAngle = 0x4000;
+            sprite->mAngle = ANGLE_QUARTER_TURN;
             sprite->mAnglePerCall = 0x110;
             InitAlphaRamp(&gTeleportSecondAlphaRamp, &sprite->mFade);
         }

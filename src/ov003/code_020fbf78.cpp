@@ -321,7 +321,7 @@ BOOL CCaptureCheckReleaseState::UpdatePokemonMoveOff() {
         target.mX = -0x40000;
         moveActor = mPokemonActor;
         moveActor->StartMoveBySpeed(&target, 0x3000);
-        mPokemonActor->SetFacingAngle(0x6000);
+        mPokemonActor->SetFacingAngle(ANGLE_DOWN_LEFT);
         animActor = mPokemonActor;
         animActor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
         mPokemonActor->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);

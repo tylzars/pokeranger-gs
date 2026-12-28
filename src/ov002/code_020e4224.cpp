@@ -179,7 +179,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                 mState = TELEPORT_STATE_WAIT_LOAD;
             }
             gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
-            context->GetPlayer(-1)->SetFacingAngle(0x4000);
+            context->GetPlayer(-1)->SetFacingAngle(ANGLE_DOWN);
             break;
         case TELEPORT_STATE_WAIT_LOAD:
             if (mActorDataLoader.UpdateLoad() == FALSE) {
@@ -194,7 +194,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
             mActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
-            mActor->SetFacingAngle(0x6000);
+            mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
             mActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetActorShadowOffset(mActor, mPokemon->mShadowOffset);
             SetActorShadowScale(mActor, mPokemon->mShadowScaleX);
@@ -214,31 +214,31 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             x = playerPosition->mX + 0x18000;
             goal.mY = y;
             goal.mX = x;
-            mActor->SetFacingAngle(0x6000);
+            mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
             mSideIndex = 0;
             if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                 goal = *context->GetPlayer(-1)->GetPosition();
                 goal.mX -= 0x18000;
                 goal.mY += 0x10000;
-                mActor->SetFacingAngle(0x2000);
+                mActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
                 mSideIndex = 1;
                 if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                     goal = *context->GetPlayer(-1)->GetPosition();
                     goal.mX += 0x18000;
                     goal.mY -= 0x10000;
-                    mActor->SetFacingAngle(0x6000);
+                    mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
                     mSideIndex = 2;
                     if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                         goal = *context->GetPlayer(-1)->GetPosition();
                         goal.mX -= 0x18000;
                         goal.mY -= 0x10000;
-                        mActor->SetFacingAngle(0x2000);
+                        mActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
                         mSideIndex = 3;
                         if (IsPlayerPathBlocked(context, &goal) != FALSE) {
                             goal = *context->GetPlayer(-1)->GetPosition();
                             goal.mX += 0x18000;
                             goal.mY += 0x10000;
-                            mActor->SetFacingAngle(0x6000);
+                            mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
                             mSideIndex = 0;
                         }
                     }
@@ -254,9 +254,9 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             if ((mSideIndex & 1) != 0) {
-                mActor->SetFacingAngle(0x2000);
+                mActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
             } else {
-                mActor->SetFacingAngle(0x6000);
+                mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
             }
             if (FinishEffectFileLoads(gEnvEffectManage.LoadEffectTextureAsync(ENV_EFFECT_POKEMON_TELEPORT)) != 1) {
                 return;
@@ -333,31 +333,31 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             x = playerPosition->mX + 0x18000;
             startPosition.mY = y;
             startPosition.mX = x;
-            mActor->SetFacingAngle(0x6000);
+            mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
             mSideIndex = 0;
             if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                 startPosition = *context->GetPlayer(-1)->GetPosition();
                 startPosition.mX -= 0x18000;
                 startPosition.mY += 0x10000;
-                mActor->SetFacingAngle(0x2000);
+                mActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
                 mSideIndex = 1;
                 if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                     startPosition = *context->GetPlayer(-1)->GetPosition();
                     startPosition.mX += 0x18000;
                     startPosition.mY -= 0x10000;
-                    mActor->SetFacingAngle(0x6000);
+                    mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
                     mSideIndex = 2;
                     if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                         startPosition = *context->GetPlayer(-1)->GetPosition();
                         startPosition.mX -= 0x18000;
                         startPosition.mY -= 0x10000;
-                        mActor->SetFacingAngle(0x2000);
+                        mActor->SetFacingAngle(ANGLE_DOWN_RIGHT);
                         mSideIndex = 3;
                         if (IsPlayerPathBlocked(context, &startPosition) != FALSE) {
                             startPosition = *context->GetPlayer(-1)->GetPosition();
                             startPosition.mX += 0x18000;
                             startPosition.mY += 0x10000;
-                            mActor->SetFacingAngle(0x6000);
+                            mActor->SetFacingAngle(ANGLE_DOWN_LEFT);
                             mSideIndex = 0;
                         }
                     }

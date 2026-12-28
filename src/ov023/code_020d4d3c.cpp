@@ -86,11 +86,11 @@ void StartWaterLaser(CWaterLaser *self, CActor *shooter, struct WaterShotParams 
     self->mFlags = 0;
     self->mMoveFrames = 0;
     if (self->mParams->mSpeed < 0) {
-        angle = 0xc000;
+        angle = ANGLE_MINUS_QUARTER_TURN;
         self->mHeadOffsetY = angle - 0x1c000;
     } else {
         self->mHeadOffsetY = 0x10000;
-        angle = 0x4000;
+        angle = ANGLE_QUARTER_TURN;
     }
     self->SetData(self->mParams->mActorData, NULL);
     self->SetDrawRotation(angle);

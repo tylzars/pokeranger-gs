@@ -102,7 +102,7 @@ s32 MoveDoubleScreenByDistanceSyscall(MoveDoubleScreenByDistanceSyscallArgs *arg
     angle = args->mAngle;
     object = FindDoubleScreenObject(args->mObjectIndex);
     if (object) {
-        if (angle == 0xc000) {
+        if (angle == ANGLE_UP) {
             distance = -distance;
         }
         object->mSpeed = distance / frames;

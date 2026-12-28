@@ -597,7 +597,7 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             SetParamAnim(mPokeParam->mEndAnim, 2);
             break;
         case POKEMON_STEP_BLOCKED:
-            mMover.StartAngleMove(mFacingAngle + 0x8000, mPokeParam->mAttackSpeed);
+            mMover.StartAngleMove(mFacingAngle + ANGLE_HALF_TURN, mPokeParam->mAttackSpeed);
             if (mHeightMotion.IsActive()) {
                 break;
             }
@@ -777,7 +777,7 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
             SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             break;
         case POKEMON_STEP_BLOCKED:
-            mMover.StartAngleMove(mFacingAngle + 0x8000, mPokeParam->mAttackSpeed);
+            mMover.StartAngleMove(mFacingAngle + ANGLE_HALF_TURN, mPokeParam->mAttackSpeed);
             BOOL isInAir = (mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0;
             if (!isInAir) {
                 mMover.mMoveKind = MOVER_KIND_HOLD;

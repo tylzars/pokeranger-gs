@@ -19,7 +19,7 @@ void CFieldPartyNpcManage::PlaceAt(struct Vec2 *position) {
             npc = (CFieldPartyNpc *) iterator.Next();
             SetFollowTargets(npc);
             npc->SetPosition(position);
-            npc->SetFacingAngle(0x4000);
+            npc->SetFacingAngle(ANGLE_DOWN);
             npc->mFollowFlags = npc->mFollowFlags | PARTY_NPC_FOLLOW_TAKES_FACING;
             hasNext = iterator.mIndex >= 0;
         } while (hasNext != FALSE);

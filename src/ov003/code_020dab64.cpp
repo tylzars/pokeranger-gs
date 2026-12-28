@@ -151,7 +151,7 @@ void CCapturePichuSupport::Draw() {
 void CCapturePichuSupport::StartEnter(s32 x, s32 unused) {
     mAnimSpeed = 0x1000;
     SetAnim(PICHU_SUPPORT_ANIM_ENTER, 0);
-    SetFacingAngle(0x6000);
+    SetFacingAngle(ANGLE_DOWN_LEFT);
     SetPositionXY(0x80000, 0x60000);
     mSkillIndex = 0;
     mWaitTimer = 0x1e;

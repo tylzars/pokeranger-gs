@@ -370,7 +370,7 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
                     if (newState != TARGET_STATE_ON && newState == TREASURE_BOX_STATE_MATCH_OPEN) {
                         SetFacingAngle(0);
                     } else {
-                        SetFacingAngle(0x6000);
+                        SetFacingAngle(ANGLE_DOWN_LEFT);
                     }
                     mHasNothingToTake = FALSE;
                 }

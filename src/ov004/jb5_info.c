@@ -15,6 +15,7 @@
 #include "code_020757a8.h"
 #include "code_020790cc.h"
 #include "sprite_animation_control.h"
+#include "gx_inlines.h"
 
 void SetupJb5Info(void) {
     LoadJb5InfoFileAndSetBgCnt();
@@ -71,10 +72,11 @@ void PrintJb5Info(void) {
 }
 
 void StartJb5InfoFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateJb5InfoFadeIn);
 }
 
@@ -129,8 +131,9 @@ void UpdateJb5InfoFadeOut(void) {
         return;
     }
     StartSlideButtonsOut();
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     SetUpdateFunction(UpdateJb5InfoRelease);
 }
 
@@ -139,8 +142,8 @@ void UpdateJb5InfoRelease(void) {
         IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0 && IsSlideButtonsNotSlidingOut() != FALSE) {
         ReleaseBgTextCanvasOfScreen(0);
         HideSubScreenMessage();
-        ClearDispcntBits(1, 1);
-        ClearDispcntBits(0, 0x15);
+        ClearDispcntBits(1, GX_PLANEMASK_BG0);
+        ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         SetPrimaryMenuPair(0, 1);
         SetUpdateFunction(SetupOptMenu);
     }

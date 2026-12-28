@@ -187,7 +187,7 @@ void CFieldCompanionState::UpdateFacing(CFieldPokemon *pokemon, Vec2 *start, Vec
     s32 dx = destination->mX - start->mX;
     s32 dy = destination->mY - start->mY;
     mFollowFlags |= COMPANION_FLAG_SETS_FACING;
-    u16 quarterAngle = (pokemon->mFacingAngle & ~0x3fff) + 0x2000;
+    u16 quarterAngle = (pokemon->mFacingAngle & ~0x3fff) + ANGLE_EIGHTH_TURN;
     s32 angle = FX_Atan2Idx(dy, dx);
     s32 difference = AbsValue(angle - quarterAngle);
     if (difference > 0x8000) {

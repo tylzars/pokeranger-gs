@@ -14,6 +14,7 @@
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
+#include "gx_inlines.h"
 
 const char *gLanguageBmgNames[7] = {"msg/jap.bmg.l", "msg/eng.bmg.l", "msg/fre.bmg.l", "msg/ger.bmg.l",
                                     "msg/ita.bmg.l", "msg/spa.bmg.l", "msg/kor.bmg.l"};
@@ -76,14 +77,14 @@ void LoadMainFilesAndSetBgCnt(void) {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
-    CombineDispcntBits(1, 2);
-    CombineDispcntBits(0, 2);
+    CombineDispcntBits(1, GX_PLANEMASK_BG1);
+    CombineDispcntBits(0, GX_PLANEMASK_BG1);
     SetUpdateFunction(StartMainFadeIn);
 }
 
 void StartMainFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 2, 0x14);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 2, 0x14);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG1, 0x14);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, GX_PLANEMASK_BG1, 0x14);
     SetUpdateFunction(SelectFirstScreenByMode);
 }
 

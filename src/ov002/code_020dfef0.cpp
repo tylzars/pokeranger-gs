@@ -116,7 +116,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             gSoundManager.SetRideSeqFlag();
             gSoundManager.StartRideSeq(0);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x80000;
-            context->GetPlayer(-1)->SetFacingAngle(0x4000);
+            context->GetPlayer(-1)->SetFacingAngle(ANGLE_DOWN);
             hiddenPlayer = context->GetPlayer(-1);
             hiddenPlayer->Disable();
             mState = RIDE_POKEMON_STATE_LOAD_POKEMON;
@@ -146,7 +146,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             pokemonActor->mShadowScaleY = shadowScale;
             animatedActor = mActors[0];
             animatedActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
-            mActors[0]->SetFacingAngle(0x2000);
+            mActors[0]->SetFacingAngle(ANGLE_DOWN_RIGHT);
             mState = RIDE_POKEMON_STATE_LOAD_SECOND;
             break;
         case RIDE_POKEMON_STATE_LOAD_SECOND:
@@ -230,7 +230,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             landedPlayer = context->GetPlayer(-1);
             landedPlayer->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
-            context->GetPlayer(-1)->SetFacingAngle(0x2000);
+            context->GetPlayer(-1)->SetFacingAngle(ANGLE_DOWN_RIGHT);
             context->mPlayerGauge->SetButtonVariant(1);
             mState = RIDE_POKEMON_STATE_REMOVE_ACTORS;
             break;

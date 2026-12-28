@@ -7,6 +7,7 @@
 #include "ov004/menu_pair_loading.h"
 #include "ov004/application.h"
 #include "ov004/sound_data.h"
+#include "gx_inlines.h"
 
 void SetupOptMenuMessageNext(void) {
     OptMenuMessageNextSetBgPriorities();
@@ -23,8 +24,9 @@ void OptMenuMessageNextSetBgPriorities(void) {
 }
 
 void StartOptMenuMessageNextFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateOptMenuMessageNextFadeIn);
 }
 
@@ -81,7 +83,8 @@ void UpdateOptMenuMessageNextFadeOut(void) {
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if (fadeSlotBusy == 0) {
         StartSlideButtonsOut();
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                                 GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
         SetUpdateFunction(UpdateOptMenuMessageNextRelease);
     }
 }
@@ -91,7 +94,7 @@ void UpdateOptMenuMessageNextRelease(void) {
     checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
     if ((checkResult == 0) && (checkResult = IsSlideButtonsNotSlidingOut(), checkResult != 0)) {
         ReleaseBgTextCanvasOfScreen(0);
-        ClearDispcntBits(0, 0x15);
+        ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         SetPrimaryMenuPair(0, 1);
         SetUpdateFunction(SetupChildWait);
     }

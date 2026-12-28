@@ -69,7 +69,7 @@ void CCommuWaitingRoom::ReleaseResource() {
     DeleteFieldContext();
     gGameSystem.mFlags.mUpdatesInput = 1;
     for (i = 0; i < 4; i++) {
-        GetPlayerState(i)->mAngle = 0x4000;
+        GetPlayerState(i)->mAngle = ANGLE_DOWN;
     }
 }
 
@@ -100,7 +100,7 @@ void CCommuWaitingRoom::LoadResource() {
     sceneData.mMessageFileNumber = FIELD_MAP_FILE_NONE;
     sceneData.mMapKind = MAP_KIND_OUTDOORS;
     sceneData.mWeather = WEATHER_NONE;
-    sceneData.mFacingAngle = 0x4000;
+    sceneData.mFacingAngle = ANGLE_DOWN;
     sceneData.mAid = mCommuDataManager->GetAid();
     InitOwnPlayerState();
     for (s32 i = 0; i < 4; i++) {
@@ -169,7 +169,7 @@ void CCommuWaitingRoom::InitOwnPlayerState() {
     }
     GetPlayerState(aid)->mPosition[0] = offsetX + 0xc0;
     GetPlayerState(aid)->mPosition[1] = offsetY + 0x14a;
-    GetPlayerState(aid)->mAngle = 0x4000;
+    GetPlayerState(aid)->mAngle = ANGLE_DOWN;
     dataManager->SavePlayerPosition(aid);
     gaugeMax = gMultiPlayLevelTable.GetGaugeMax(gCommuData.mPlayerPartners[aid].mMultiPlayLevel);
     gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = GetPlayerGauge(aid)[1] = gaugeMax;

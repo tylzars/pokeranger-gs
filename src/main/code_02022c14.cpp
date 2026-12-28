@@ -716,28 +716,28 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             isHandled = TRUE;
             break;
         case ENV_EFFECT_RISING_SLOWEST:
-            params->mAngle = 0xc000;
+            params->mAngle = ANGLE_UP;
             params->mSpeed = 0x600;
             isHandled = TRUE;
             break;
         case ENV_EFFECT_RISING_SLOW:
-            params->mAngle = 0xc000;
+            params->mAngle = ANGLE_UP;
             params->mSpeed = 0x800;
             isHandled = TRUE;
             break;
         case ENV_EFFECT_RISING_FAST:
-            params->mAngle = 0xc000;
+            params->mAngle = ANGLE_UP;
             params->mSpeed = 0x1000;
             isHandled = TRUE;
             break;
         case ENV_EFFECT_RISING_FASTEST:
-            params->mAngle = 0xc000;
+            params->mAngle = ANGLE_UP;
             params->mSpeed = 0x1400;
             isHandled = TRUE;
             break;
         case ENV_EFFECT_RISING_A:
         case ENV_EFFECT_RISING_B:
-            params->mAngle = 0xc000;
+            params->mAngle = ANGLE_UP;
             params->mSpeed = 0xa00;
             isHandled = TRUE;
             break;
@@ -748,13 +748,13 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         case ENV_EFFECT_RIDE_FOOTSTEP_0:
         case ENV_EFFECT_RIDE_FOOTSTEP_1:
-            params->mAngle -= 0x8000;
+            params->mAngle -= ANGLE_HALF_TURN;
             params->mSpeed = ((s64) params->mEmitSpeed << 12) / 0x8000;
             isHandled = TRUE;
             break;
         case ENV_EFFECT_RIDE_FOOTSTEP_2:
             if (partIndex != 0) {
-                params->mAngle -= 0x8000;
+                params->mAngle -= ANGLE_HALF_TURN;
                 params->mSpeed = ((s64) params->mEmitSpeed << 12) / 0x8000;
                 params->mStartDelay = partIndex << 2;
             }
@@ -3586,7 +3586,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
         case ENV_EFFECT_CHAPTER_24_RISING_SPIRAL:
             setup.mStartDelay = 0x10;
             setup.mRadiusPerCall = 0x800;
-            setup.mVelocityAngle = 0xc000;
+            setup.mVelocityAngle = ANGLE_UP;
             setup.mSpeed = 0x2800;
             setup.mLifeFrameCount = 0x18;
             setup.mDelayMin = 8;

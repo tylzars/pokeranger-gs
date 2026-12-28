@@ -35,6 +35,7 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02079d64.h"
 #include "code_0226d5b8.h"
+#include "gx_inlines.h"
 
 const s8 gJb3ListDigitColumns[8] = {-1, 0x23, 0x27, -1, 0x23, 0x2f, -1, 0};
 
@@ -126,10 +127,11 @@ void ResetJb3ListScrollAndSelection(void) {
 }
 
 void StartJb3ListFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x1d, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x1d);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateJb3ListFadeIn);
 }
 
@@ -420,8 +422,9 @@ void UpdateJb3ListFadeOut(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if (fadeSlotBusy == 0) {
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x1d, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                                 GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 8);
         SetUpdateFunction(UpdateJb3ListRelease);
     }
 }
@@ -459,8 +462,8 @@ void UpdateJb3ListRelease(void) {
         DeleteLoadedFile((&gJb3ListState.mList->mYbBgStep2Ncl)[i]);
     }
     LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
-    ClearDispcntBits(1, 1);
-    ClearDispcntBits(0, 0x1d);
+    ClearDispcntBits(1, GX_PLANEMASK_BG0);
+    ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     reg_G2_BG0OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xe10;

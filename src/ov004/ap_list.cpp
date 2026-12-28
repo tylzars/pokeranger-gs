@@ -26,6 +26,7 @@
 #include "code_020724c8.h"
 #include "code_02075988.h"
 #include "code_02079d64.h"
+#include "gx_inlines.h"
 
 const Rect gApListRowRects[5] = {{7, 0x32, 0xd0, 0x4c},
                                  {7, 0x4e, 0xd0, 0x68},
@@ -133,10 +134,11 @@ void CreateApListRowObjects(void) {
 }
 
 void StartApListFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x1d, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x1d);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateApListFadeIn);
 }
 
@@ -349,8 +351,9 @@ void UpdateApListFadeOut(void) {
     } else {
         DisableButtonTouch();
     }
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x1d, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 8);
     SetUpdateFunction(UpdateApListRelease);
 }
 
@@ -388,8 +391,8 @@ void UpdateApListRelease(void) {
     ReleaseBg2ScrBuffer();
     DeleteLoadedFile(gApList->mXb4ApListBackNsc);
     DeleteLoadedFile(gApList->mYbBgStep31Ncl);
-    ClearDispcntBits(1, 1);
-    ClearDispcntBits(0, 0x1d);
+    ClearDispcntBits(1, GX_PLANEMASK_BG0);
+    ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     reg_G2_BG0OFS = 0;
     reg_G2_BG2OFS = 0;
     apList = gApList;

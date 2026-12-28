@@ -14,6 +14,7 @@
 #include "code_020757a8.h"
 #include "mi_memory.h"
 #include "sprite_animation_control.h"
+#include "gx_inlines.h"
 
 struct Jb5MoveState gJb5MoveState;
 
@@ -47,8 +48,9 @@ void LoadJb5MoveFileAndSetBgCnt(void) {
 }
 
 void StartJb5MoveFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateJb5MoveFadeIn);
 }
 
@@ -96,9 +98,10 @@ void UpdateJb5MoveMessageClose(void) {
         return;
     }
     if (gJb5MoveState.mShowNext == 0) {
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     }
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     SetUpdateFunction(UpdateJb5MoveFadeOut);
 }
 
@@ -125,10 +128,10 @@ void UpdateJb5MoveRelease(void) {
         return;
     }
     ReleaseBgTextCanvasOfScreen(0);
-    ClearDispcntBits(0, 0x15);
+    ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     if (gJb5MoveState.mShowNext == 0) {
         HideSubScreenMessage();
-        ClearDispcntBits(1, 1);
+        ClearDispcntBits(1, GX_PLANEMASK_BG0);
     }
     SetPrimaryMenuPair(0, 1);
     if (gJb5MoveState.mChildWaitEvent != 0) {
@@ -136,7 +139,7 @@ void UpdateJb5MoveRelease(void) {
         return;
     }
     if (gJb5MoveState.mShowNext == 0) {
-        ClearDispcntBits(1, 1);
+        ClearDispcntBits(1, GX_PLANEMASK_BG0);
         SetUpdateFunction(SetupOptMenu);
         return;
     }

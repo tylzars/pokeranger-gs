@@ -160,7 +160,7 @@ s32 CPlayerSelectScene::Update() {
         case PLAYER_SELECT_STATE_SELECT:
             if (UpdateSelectInput() == TRUE) {
                 mStartAngle = mAngle;
-                mEndAngle = mSelectedIndex != 0 ? 0x4000 : -0x4000;
+                mEndAngle = mSelectedIndex != 0 ? ANGLE_QUARTER_TURN : -ANGLE_QUARTER_TURN;
                 mFrames = 0;
                 mDuration = 30;
                 mState = PLAYER_SELECT_STATE_TURN;
@@ -365,14 +365,14 @@ BOOL CPlayerSelectScene::UpdateTurn() {
     }
     mAngle = (mStartAngle * (mDuration - mFrames) + mEndAngle * mFrames) / mDuration;
     s32 xOffset;
-    s32 baseAngle = 0xc000;
+    s32 baseAngle = ANGLE_MINUS_QUARTER_TURN;
     for (s32 i = 0; i <= 1; i++) {
         CActor *actor = GetActor(i);
         u16 angle = baseAngle + mAngle;
         xOffset = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angle >> 4) * 2], 0x2c000);
         s32 scale = 0x1000;
         s32 depth = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angle >> 4) * 2 + 1], 0x2c000);
-        baseAngle += 0x8000;
+        baseAngle += ANGLE_HALF_TURN;
         s32 alpha = 0x1f;
         if (depth > 0) {
             alpha = (0x2c000 - depth) * 31 / 0x2c000;

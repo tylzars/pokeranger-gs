@@ -10,6 +10,7 @@
 #include "ov004/message_box.h"
 #include "ov004/sound_data.h"
 #include "code_020757a8.h"
+#include "gx_inlines.h"
 
 char gConnectMessageXb4NoneNscName[20] = "char/xb4None.nsc.l";
 
@@ -38,10 +39,10 @@ void LoadConnectMessageFileAndSetBgCnt(void) {
 }
 
 void StartConnectMessageFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x14);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateConnectMessageFadeIn);
 }
 
@@ -77,7 +78,8 @@ void UpdateConnectMessageClose(void) {
     int messageOpen;
     messageOpen = IsMessageBoxOpen();
     if (messageOpen == 0) {
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                                 GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
         SetUpdateFunction(UpdateConnectMessageFadeOut);
     }
 }
@@ -86,7 +88,7 @@ void UpdateConnectMessageFadeOut(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
     if (fadeSlotBusy == 0) {
-        ClearDispcntBits(0, 0x14);
+        ClearDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         SetPrimaryMenuPair(0, 1);
         SetUpdateFunction(SetupConnect);
     }

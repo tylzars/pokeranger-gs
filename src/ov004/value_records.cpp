@@ -17,6 +17,7 @@
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
+#include "gx_inlines.h"
 
 s32 ValueRecordsPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
@@ -51,10 +52,11 @@ s32 LoadValueRecordsFilesAndSetBgCnt(void) {
 }
 
 void StartValueRecordsFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateValueRecordsFadeIn);
 }
 
@@ -148,9 +150,10 @@ void UpdateValueRecordsFadeOut(void) {
     if (fadeSlotBusy == 0) {
         StartSlideButtonsOut();
         if (gValueRecordsShowNext == 0) {
-            StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+            StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
         }
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                                 GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
         SetUpdateFunction(UpdateValueRecordsRelease);
     }
 }
@@ -171,9 +174,9 @@ void UpdateValueRecordsRelease(void) {
         ReleaseBgTextCanvasOfScreen(0);
         if (gValueRecordsShowNext == 0) {
             HideSubScreenMessage();
-            ClearDispcntBits(1, 1);
+            ClearDispcntBits(1, GX_PLANEMASK_BG0);
         }
-        ClearDispcntBits(0, 0x15);
+        ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         if (gValueRecordsShowNext == 0) {
             SetPrimaryMenuPair(2, 1);
             SetUpdateFunction(SetupWay);

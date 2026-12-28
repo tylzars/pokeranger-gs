@@ -171,7 +171,7 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
                     s32 distance = GetVectorLength(offset);
                     if (distance < npcDistance && distance <= reach + npc->mTouchRadius) {
                         u16 angle = FX_Atan2Idx(offset.mY, offset.mX) - facing;
-                        if (angle <= 0x2000 || angle >= 0xe000) {
+                        if (angle <= ANGLE_EIGHTH_TURN || angle >= ANGLE_MINUS_EIGHTH_TURN) {
                             nearestNpc = npc;
                             npcDistance = distance;
                         }
@@ -194,7 +194,7 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
                     s32 distance = GetVectorLength(offset);
                     if (distance < targetDistance && distance <= reach + targetObject->GetTouchRadius()) {
                         u16 angle = FX_Atan2Idx(offset.mY, offset.mX) - facing;
-                        if (angle <= 0x2000 || angle >= 0xe000) {
+                        if (angle <= ANGLE_EIGHTH_TURN || angle >= ANGLE_MINUS_EIGHTH_TURN) {
                             nearestTarget = targetObject;
                             targetDistance = distance;
                         }
@@ -352,91 +352,91 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
             s32 angle;
             if (isMoving) {
                 angle = FX_Atan2Idx(move.mY, move.mX);
-                direction = (angle & 0xe000) + ((angle & 0x1000) ? 0x2000 : 0);
+                direction = (angle & 0xe000) + ((angle & 0x1000) ? ANGLE_EIGHTH_TURN : 0);
             }
             BOOL isJumping = FALSE;
             if (wallLayer != NULL) {
                 switch (wallLayer->GetTile(wallLayer->GetTileIndexAtPosition(mPlayer->GetPosition()))) {
                     case WALL_TILE_JUMP_RIGHT:
-                        if (direction == 0 || direction == 0xe000 || direction == 0x2000) {
-                            mPlayer->StartJumpToTile(0, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8,
+                        if (direction == ANGLE_RIGHT || direction == ANGLE_UP_RIGHT || direction == ANGLE_DOWN_RIGHT) {
+                            mPlayer->StartJumpToTile(ANGLE_RIGHT, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_JUMP_LEFT:
-                        if (direction == 0x8000 || direction == 0xa000 || direction == 0x6000) {
-                            mPlayer->StartJumpToTile(0x8000, -0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8,
+                        if (direction == ANGLE_LEFT || direction == ANGLE_UP_LEFT || direction == ANGLE_DOWN_LEFT) {
+                            mPlayer->StartJumpToTile(ANGLE_LEFT, -0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_JUMP_DOWN:
-                        if (direction == 0x4000 || direction == 0x6000 || direction == 0x2000) {
-                            mPlayer->StartJumpToTile(0x4000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x28000, 8,
+                        if (direction == ANGLE_DOWN || direction == ANGLE_DOWN_LEFT || direction == ANGLE_DOWN_RIGHT) {
+                            mPlayer->StartJumpToTile(ANGLE_DOWN, 0, -0x2000, 0x4cc, 0x2000, 0, 0x28000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_JUMP_UP:
-                        if (direction == 0xc000 || direction == 0xa000 || direction == 0xe000) {
-                            mPlayer->StartJumpToTile(0xc000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x28000, 8,
+                        if (direction == ANGLE_UP || direction == ANGLE_UP_LEFT || direction == ANGLE_UP_RIGHT) {
+                            mPlayer->StartJumpToTile(ANGLE_UP, 0, -0x2000, 0x4cc, 0x2000, 0, 0x28000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_HIGH_JUMP_RIGHT:
-                        if (direction == 0 || direction == 0xe000 || direction == 0x2000) {
-                            mPlayer->StartJumpToTile(0, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x20000, 8,
+                        if (direction == ANGLE_RIGHT || direction == ANGLE_UP_RIGHT || direction == ANGLE_DOWN_RIGHT) {
+                            mPlayer->StartJumpToTile(ANGLE_RIGHT, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x20000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_HIGH_JUMP_LEFT:
-                        if (direction == 0x8000 || direction == 0xa000 || direction == 0x6000) {
-                            mPlayer->StartJumpToTile(0x8000, -0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x20000, 8,
+                        if (direction == ANGLE_LEFT || direction == ANGLE_UP_LEFT || direction == ANGLE_DOWN_LEFT) {
+                            mPlayer->StartJumpToTile(ANGLE_LEFT, -0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x20000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_HIGH_JUMP_DOWN:
-                        if (direction == 0x4000 || direction == 0x6000 || direction == 0x2000) {
-                            mPlayer->StartJumpToTile(0x4000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x38000, 8,
+                        if (direction == ANGLE_DOWN || direction == ANGLE_DOWN_LEFT || direction == ANGLE_DOWN_RIGHT) {
+                            mPlayer->StartJumpToTile(ANGLE_DOWN, 0, -0x2000, 0x4cc, 0x2000, 0, 0x38000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_HIGH_JUMP_UP:
-                        if (direction == 0xc000 || direction == 0xa000 || direction == 0xe000) {
-                            mPlayer->StartJumpToTile(0xc000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x38000, 8,
+                        if (direction == ANGLE_UP || direction == ANGLE_UP_LEFT || direction == ANGLE_UP_RIGHT) {
+                            mPlayer->StartJumpToTile(ANGLE_UP, 0, -0x2000, 0x4cc, 0x2000, 0, 0x38000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_SKIP_JUMP_RIGHT:
-                        if (direction == 0 || direction == 0xe000 || direction == 0x2000) {
-                            mPlayer->StartJumpToTile(0, 0x2000, -0x2000, 0x333, 0x3000, 0x20000, 0x10000, 16,
+                        if (direction == ANGLE_RIGHT || direction == ANGLE_UP_RIGHT || direction == ANGLE_DOWN_RIGHT) {
+                            mPlayer->StartJumpToTile(ANGLE_RIGHT, 0x2000, -0x2000, 0x333, 0x3000, 0x20000, 0x10000, 16,
                                                      PLAYER_JUMP_SKIP_BLOCKED);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_SKIP_JUMP_LEFT:
-                        if (direction == 0x8000 || direction == 0xa000 || direction == 0x6000) {
-                            mPlayer->StartJumpToTile(0x8000, -0x2000, -0x2000, 0x333, 0x3000, 0x20000, 0x10000, 16,
+                        if (direction == ANGLE_LEFT || direction == ANGLE_UP_LEFT || direction == ANGLE_DOWN_LEFT) {
+                            mPlayer->StartJumpToTile(ANGLE_LEFT, -0x2000, -0x2000, 0x333, 0x3000, 0x20000, 0x10000, 16,
                                                      PLAYER_JUMP_SKIP_BLOCKED);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_SKIP_JUMP_DOWN:
-                        if (direction == 0x4000 || direction == 0x6000 || direction == 0x2000) {
-                            mPlayer->StartJumpToTile(0x4000, 0, -0x2000, 0x333, 0x3000, 0, 0x20000, 16,
+                        if (direction == ANGLE_DOWN || direction == ANGLE_DOWN_LEFT || direction == ANGLE_DOWN_RIGHT) {
+                            mPlayer->StartJumpToTile(ANGLE_DOWN, 0, -0x2000, 0x333, 0x3000, 0, 0x20000, 16,
                                                      PLAYER_JUMP_SKIP_BLOCKED);
                             isJumping = TRUE;
                         }
                         break;
                     case WALL_TILE_SKIP_JUMP_UP:
-                        if (direction == 0xc000 || direction == 0xa000 || direction == 0xe000) {
-                            mPlayer->StartJumpToTile(0xc000, 0, -0x2000, 0x333, 0x3000, 0, 0x20000, 16,
+                        if (direction == ANGLE_UP || direction == ANGLE_UP_LEFT || direction == ANGLE_UP_RIGHT) {
+                            mPlayer->StartJumpToTile(ANGLE_UP, 0, -0x2000, 0x333, 0x3000, 0, 0x20000, 16,
                                                      PLAYER_JUMP_SKIP_BLOCKED);
                             isJumping = TRUE;
                         }
@@ -1394,7 +1394,8 @@ void CFieldPlayerControl::UpdateRideAction(CFieldContext *context) {
 
     switch (mPlayer->mRideActionState) {
         case RIDE_ACTION_POSE_START:
-            mPlayer->SetFacingAngle((u16) (((mPlayer->mFacingAngle + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
+            mPlayer->SetFacingAngle(
+                (u16) (((mPlayer->mFacingAngle + ANGLE_QUARTER_TURN) & 0x8000) ? ANGLE_DOWN_LEFT : ANGLE_DOWN_RIGHT));
             mPlayer->SetAnim(PLAYER_ANIM_RIDE_POSE, 0);
             mPlayer->SetRideActionState(RIDE_ACTION_POSE);
             mPlayer->SetActionFrameCount(0x14);

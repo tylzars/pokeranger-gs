@@ -22,6 +22,7 @@
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
+#include "gx_inlines.h"
 
 void CreateAp(void) {
     struct ApScreen *apScreen;
@@ -46,7 +47,7 @@ void LoadApFilesAndSetBgCnt(void) {
     LoadFileToVram("char/jbBgStep1.ncl.l", GX_LoadBGPltt);
     LoadFileToVram("char/jb2Ap.nsc.l", GX_LoadBG2Scr);
     gApState.mAp->mYbBgStep11Ncl = LoadFile(BuildFilePathWithLanguage(ybBgStep11NclName), NULL, 4);
-    CombineDispcntBits(1, 0x10);
+    CombineDispcntBits(1, GX_PLANEMASK_OBJ);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
@@ -78,10 +79,10 @@ void CreateApEntryObjects(void) {
 }
 
 void StartApFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x14);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateApFadeIn);
 }
 
@@ -224,8 +225,9 @@ void UpdateApFadeOut(void) {
         (gApState.mSelectedIndex == AP_SELECTED_MULTI || GetApWorkCopy()->mEntry.mSetType != AP_SET_TYPE_EMPTY)) {
         StartSlideButtonsOut();
     }
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ,
+                             8);
     SetUpdateFunction(UpdateApRelease);
 }
 
@@ -264,8 +266,8 @@ void UpdateApRelease(void) {
     HideSubScreenMessage();
     DeleteLoadedFile(gApState.mAp->mYbBgStep11Ncl);
     LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
-    ClearDispcntBits(1, 1);
-    ClearDispcntBits(0, 0x14);
+    ClearDispcntBits(1, GX_PLANEMASK_BG0);
+    ClearDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     if (gApState.mAp->mCloseKind == AP_CLOSE_KIND_BACK) {
         SetPrimaryMenuPair(0, 0);
         SetUpdateFunction(SetupJb2Menu);

@@ -151,7 +151,7 @@ void SignRecognizer::Update() {
                     if (mPrevAngle == -1) {
                         mPrevAngle = angle;
                     }
-                    if (mPrevAngle - angle > 0x4000 || mPrevAngle - angle < -0x4000) {
+                    if (mPrevAngle - angle > ANGLE_QUARTER_TURN || mPrevAngle - angle < -ANGLE_QUARTER_TURN) {
                         if (length > 4) {
                             mStatus = SIGN_STATUS_TURNED;
                         }

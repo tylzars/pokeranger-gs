@@ -275,7 +275,7 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
         s32 angle;
         switch (mEffectId) {
             case 0x14:
-                angle = 0x2000;
+                angle = ANGLE_DOWN_RIGHT;
                 break;
             case 0x1a:
                 angle = 0x3555;
@@ -287,7 +287,7 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
                 angle = 0x2aab;
                 break;
             default:
-                angle = 0x4000;
+                angle = ANGLE_DOWN;
                 break;
         }
         particle->mVelocityX = FX_Mul(speed, FX_SinCosTable_[(angle >> 4) * 2 + 1]);
@@ -297,7 +297,7 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
                 angle = 0x6aab;
                 break;
             case 0x1a:
-                angle = 0x6000;
+                angle = ANGLE_DOWN_LEFT;
                 break;
             case 0x1b:
                 angle = 0x5b06;

@@ -151,7 +151,7 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, Vec2 offset, 
 // not reached: the laser kind takes the branch above
                     case WATER_SHOT_KIND_LASER:
                         shot->mState = WATER_SHOT_STATE_TIMED;
-                        shot->SetDrawRotation(0x4000);
+                        shot->SetDrawRotation(ANGLE_QUARTER_TURN);
                         break;
                 }
                 return (u16) shot->mObjectId;

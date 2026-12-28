@@ -624,24 +624,24 @@ s32 GetRoundedFacingAngleSyscall(s32 *args) {
     if (actor) {
         angle = actor->mFacingAngle;
         if (angle > 0xf000 || angle <= 0x1000) {
-            return 0;
+            return ANGLE_RIGHT;
         }
         if (angle <= 0x3000) {
-            return 0x2000;
+            return ANGLE_DOWN_RIGHT;
         }
         if (angle <= 0x5000) {
-            return 0x4000;
+            return ANGLE_DOWN;
         }
         if (angle <= 0x7000) {
-            return 0x6000;
+            return ANGLE_DOWN_LEFT;
         }
         if (angle <= 0x9000) {
-            return 0x8000;
+            return ANGLE_LEFT;
         }
         if (angle <= 0xb000) {
-            return 0xa000;
+            return ANGLE_UP_LEFT;
         }
-        return angle <= 0xd000 ? 0xc000 : 0xe000;
+        return angle <= 0xd000 ? ANGLE_UP : ANGLE_UP_RIGHT;
     }
     return 0;
 }
@@ -2626,7 +2626,7 @@ s32 SetEffectPairParamsSyscall(struct SetEffectPairParamsSyscallArgs *args) {
     params.mPosition.mY = posY << 0xc;
     gEnvEffectManage.SetEffectParams(ENV_EFFECT_MAP_PAIR_UNSTRETCHED, instanceIndex, &params);
     params.mHeight = height;
-    params.mAngle = angle + 0x4000;
+    params.mAngle = angle + ANGLE_QUARTER_TURN;
     gEnvEffectManage.SetEffectParams(ENV_EFFECT_MAP_PAIR_STRETCHED, instanceIndex, &params);
     return 0;
 }

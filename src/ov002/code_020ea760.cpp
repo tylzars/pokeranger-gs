@@ -186,7 +186,7 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
         if (i & 1) {
             angle = 0xd000;
         } else {
-            angle = 0xc000;
+            angle = ANGLE_UP;
         }
 
         for (j = 0; j < 8; j++) {
@@ -219,7 +219,7 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
                     }
                 }
             }
-            angle = angle + 0x2000;
+            angle = angle + ANGLE_EIGHTH_TURN;
         }
         if (freeCount >= memberCount) {
             for (u32 takenIndex = (i + 1) * 8; takenIndex < 56; takenIndex++) {

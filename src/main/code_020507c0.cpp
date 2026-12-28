@@ -267,7 +267,7 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
             curve->mAngle += curve->mAnglePerCall;
             self->mMover.StartAngleMove(curve->mAngle, self->mMotionSpeed);
             if (self->mIsRotatedToMotion != FALSE) {
-                SetEffectRotation(self, curve->mAngle - 0x4000);
+                SetEffectRotation(self, curve->mAngle - ANGLE_QUARTER_TURN);
             }
             break;
         }
@@ -292,7 +292,7 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
             self->mWaveCenter.mY += FX_Mul(trig, self->mMotionSpeed);
             self->mMotionAngle += wave->mWaveAnglePerCall;
             trig = GetSinValue(self->mMotionAngle);
-            PlaceAroundWaveCenter(this, self, wave->mAngle + 0x4000, FX_Mul(trig, wave->mAmplitude));
+            PlaceAroundWaveCenter(this, self, wave->mAngle + ANGLE_QUARTER_TURN, FX_Mul(trig, wave->mAmplitude));
             break;
         }
     }
@@ -441,7 +441,7 @@ void CActorEffect::SetScaleAnimParams(void *params) {
 void SetEffectFacingAngle(CActorEffect *effect, s32 angle) {
     effect->SetFacingAngle(angle);
     if (effect->mIsRotatedToMotion != FALSE && effect->mAnimPlayer.mDirectionKind == DIRECTION_KIND_NONE) {
-        effect->SetDrawRotation(angle - 0x4000);
+        effect->SetDrawRotation(angle - ANGLE_QUARTER_TURN);
         return;
     }
     effect->SetDrawRotation(0);
@@ -587,7 +587,7 @@ void CActorEffect::ApplyStateData() {
 
 static inline void FaceMotionAngle(CActorEffect *effect, const u16 &angle) {
     if (effect->mIsRotatedToMotion != FALSE) {
-        effect->mDrawImp.mAngle = angle - 0x4000;
+        effect->mDrawImp.mAngle = angle - ANGLE_QUARTER_TURN;
         effect->mDrawImp.mSin = FX_SinIdx(effect->mDrawImp.mAngle);
         effect->mDrawImp.mCos = FX_CosIdx(effect->mDrawImp.mAngle);
     } else {

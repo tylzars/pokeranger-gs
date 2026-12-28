@@ -23,6 +23,7 @@
 #include "code_0208e2f0.h"
 #include "code_02090ba8.h"
 #include "sprite_animation_control.h"
+#include "gx_inlines.h"
 
 u8 gEditAddrZeroGroupText[4] = "  0";
 
@@ -69,10 +70,11 @@ void LoadEditAddrFilesAndSetBgCnt(void) {
 }
 
 void StartEditAddrFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateEditAddrFadeIn);
 }
 
@@ -267,8 +269,8 @@ void ReleaseEditAddr(void) {
     DeleteOamEntry(gEditAddr->mOamEntry);
     ReleaseBgTextCanvasOfScreen(0);
     LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
-    ClearDispcntBits(1, 1);
-    ClearDispcntBits(0, 0x15);
+    ClearDispcntBits(1, GX_PLANEMASK_BG0);
+    ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     GetSecondaryMenuPair(&secondaryPair, NULL);
     if (secondaryPair >= 3) {
         secondaryPair++;

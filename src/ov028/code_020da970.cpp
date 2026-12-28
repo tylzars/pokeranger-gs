@@ -8,7 +8,7 @@ void CDemoWave::Update(s32 frames) {
     mColumnWaveAngle -= FX_Mul(mSpeed, 0x5b);
     mColumnWaveAngle = (u16) (mColumnWaveAngle + 0x5b);
     mTexT -= mSpeed;
-    s32 cosine = FX_SinCosTable_[((u16) (mRowWaveAngle - 0x2000) >> 4) * 2 + 1] >> 2;
+    s32 cosine = FX_SinCosTable_[((u16) (mRowWaveAngle - ANGLE_EIGHTH_TURN) >> 4) * 2 + 1] >> 2;
     if (cosine < 0) {
         mTexT += cosine;
     }

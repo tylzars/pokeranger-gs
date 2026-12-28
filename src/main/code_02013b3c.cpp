@@ -153,11 +153,11 @@ void HeightMotion::StartJump(s32 height, s32 frameCount, s32 endHeight) {
     mFrames = 0;
     mFrameCount = frameCount;
     if (endHeight == 0) {
-        mSweepAngle = 0x8000;
+        mSweepAngle = ANGLE_HALF_TURN;
         return;
     }
     ratio = (((s64) endHeight << 0xc) / height);
-    mSweepAngle = 0x8000 - FindAsinIdx(ratio, ratio >> 32);
+    mSweepAngle = ANGLE_HALF_TURN - FindAsinIdx(ratio, ratio >> 32);
 }
 
 void HeightMotion::ReverseJump() {
@@ -212,7 +212,7 @@ void HeightMotion::StartEase(s32 startHeight, s32 endHeight, s32 frameCount) {
     mFrameCount = frameCount;
     mOffset = mStartOrPeakHeight;
     mBaseHeight = 0;
-    mSweepAngle = 0x4000;
+    mSweepAngle = ANGLE_QUARTER_TURN;
 }
 
 CLargeBmpMapBase::CLargeBmpMapBase() {

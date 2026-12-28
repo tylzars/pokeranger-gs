@@ -43,7 +43,17 @@ typedef s32 BOOL;
 #define ANGLE_QUARTER_TURN 0x4000
 #define ANGLE_HALF_TURN 0x8000
 #define ANGLE_MINUS_QUARTER_TURN 0xc000
+#define ANGLE_MINUS_EIGHTH_TURN 0xe000
 #define ANGLE_FULL_TURN 0x10000
+// Angles as directions on the screen: 0 points right, y grows downward.
+#define ANGLE_RIGHT 0
+#define ANGLE_DOWN_RIGHT 0x2000
+#define ANGLE_DOWN 0x4000
+#define ANGLE_DOWN_LEFT 0x6000
+#define ANGLE_LEFT 0x8000
+#define ANGLE_UP_LEFT 0xa000
+#define ANGLE_UP 0xc000
+#define ANGLE_UP_RIGHT 0xe000
 #define COLOR15_WHITE 0x7fff
 #define COLOR15_MASK 0x7fff
 #define RADIANS_EIGHTH_TURN 0xc91

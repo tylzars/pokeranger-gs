@@ -210,7 +210,7 @@ s32 MoveDemoObjectByDistanceSyscall(MoveDemoObjectByDistanceSyscallArgs *args) {
     angle = args->mAngle;
     object = FindDemoObject(args->mObjectId);
     if (object) {
-        if (angle == 0xc000) {
+        if (angle == ANGLE_UP) {
             distance = -distance;
         }
         object->mSpeed = distance / frameCount;

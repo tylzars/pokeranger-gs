@@ -6,6 +6,7 @@
 #include "ov004/connect_message.h"
 #include "ov004/code_022969a4.h"
 #include "ov004/sub_screen_message.h"
+#include "gx_inlines.h"
 
 void UpdateValueRecordsNextRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
@@ -16,8 +17,8 @@ void UpdateValueRecordsNextRelease(void) {
     }
     ReleaseBgTextCanvasOfScreen(0);
     HideSubScreenMessage();
-    ClearDispcntBits(1, 1);
-    ClearDispcntBits(0, 0x15);
+    ClearDispcntBits(1, GX_PLANEMASK_BG0);
+    ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetPrimaryMenuPair(0, 0);
     SetSecondaryMenuPair(0, 1);
     SetUpdateFunction(SetupConnectMessage);

@@ -15,6 +15,7 @@
 #include "ov004/message_box.h"
 #include "code_020757a8.h"
 #include "code_020779a0.h"
+#include "gx_inlines.h"
 
 BOOL ExchangeEntryPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
@@ -41,8 +42,9 @@ void LoadExchangeEntryFileAndSetBgCnt(void) {
 }
 
 void StartExchangeEntryFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateExchangeEntryFadeIn);
 }
 
@@ -111,9 +113,10 @@ void UpdateExchangeEntryFadeOut(void) {
             StartSlideButtonsOut();
         }
         if (gExchangeEntryShowNext == FALSE) {
-            StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+            StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
         }
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                                 GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
         SetUpdateFunction(UpdateExchangeEntryRelease);
     }
 }
@@ -132,9 +135,9 @@ void UpdateExchangeEntryRelease(void) {
     ReleaseBgTextCanvasOfScreen(0);
     if (gExchangeEntryShowNext == FALSE) {
         HideSubScreenMessage();
-        ClearDispcntBits(1, 1);
+        ClearDispcntBits(1, GX_PLANEMASK_BG0);
     }
-    ClearDispcntBits(0, 0x15);
+    ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     if (gExchangeEntryShowNext == FALSE) {
         StopExchangeWithStatusRecord();
         SetPrimaryMenuPair(2, 1);

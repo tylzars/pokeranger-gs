@@ -399,7 +399,7 @@ BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
 
     player->SetPosition(&position);
     player->mPlacedPosition = position;
-    player->SetFacingAngle(0x4000);
+    player->SetFacingAngle(ANGLE_DOWN);
     player->Enable();
     player->mMaxSpeed = 0x1800;
     struct CommuPlayer *entry = &gCommuData.mPlayers[(u8) aid];

@@ -208,17 +208,17 @@ void CWaterEnemyObject::UpdateFacing() {
     }
     if (gWaterContextObject.mIsUpward != FALSE) {
         if (goalX > x) {
-            SetFacingAngle(0xe000);
+            SetFacingAngle(ANGLE_UP_RIGHT);
             return;
         }
-        SetFacingAngle(0xa000);
+        SetFacingAngle(ANGLE_UP_LEFT);
         return;
     }
     if (goalX > x) {
-        SetFacingAngle(0x2000);
+        SetFacingAngle(ANGLE_DOWN_RIGHT);
         return;
     }
-    SetFacingAngle(0x6000);
+    SetFacingAngle(ANGLE_DOWN_LEFT);
 }
 
 void CWaterEnemyObject::ShowIcon() {

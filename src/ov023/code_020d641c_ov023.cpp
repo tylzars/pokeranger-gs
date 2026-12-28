@@ -192,15 +192,15 @@ void CWaterPlayer::UpdateFacing() {
     Vec2 goal = mMover.mGoal;
     if (gWaterContextObject.mIsUpward != FALSE) {
         if (goal.mX > position.mX) {
-            SetFacingAngle(0xe000);
+            SetFacingAngle(ANGLE_UP_RIGHT);
         } else if (goal.mX < position.mX) {
-            SetFacingAngle(0xa000);
+            SetFacingAngle(ANGLE_UP_LEFT);
         }
     } else {
         if (goal.mX > position.mX) {
-            SetFacingAngle(0x2000);
+            SetFacingAngle(ANGLE_DOWN_RIGHT);
         } else if (goal.mX < position.mX) {
-            SetFacingAngle(0x6000);
+            SetFacingAngle(ANGLE_DOWN_LEFT);
         }
     }
 }
@@ -219,7 +219,7 @@ BOOL CWaterPlayer::TakeDamage(s32 knockback, s32 damage) {
     if (mMoveState == WATER_PLAYER_MOVE_CONTROL) {
         flags = mFlags;
         if ((flags & WATER_PLAYER_CAN_BE_HIT) != 0 && mGaugeValue > 0 && (flags & WATER_PLAYER_INVINCIBLE) == 0) {
-            mDrawImp.mAngle = mBaseAngle + 0x8000;
+            mDrawImp.mAngle = mBaseAngle + ANGLE_HALF_TURN;
             mDrawImp.mSin = FX_SinIdx(mDrawImp.mAngle);
             mDrawImp.mCos = FX_CosIdx(mDrawImp.mAngle);
             mMoveState = WATER_PLAYER_MOVE_KNOCKBACK;
@@ -274,7 +274,7 @@ void CWaterPlayer::Init(s32 x, s32 y) {
     Enable();
     mMoveState = WATER_PLAYER_MOVE_CONTROL;
     SetAnim(WATER_PLAYER_ANIM_NORMAL, 0);
-    SetFacingAngle(0x2000);
+    SetFacingAngle(ANGLE_DOWN_RIGHT);
     SetPositionXY(x, y);
     mBaseAngle = 0;
     mGaugeValue = gSaveData.GetGauge() & 0xff;

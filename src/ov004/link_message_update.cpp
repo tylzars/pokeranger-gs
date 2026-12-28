@@ -13,6 +13,7 @@
 #include "ov004/menu_pair_loading.h"
 #include "ov004/sound_data.h"
 #include "code_020757a8.h"
+#include "gx_inlines.h"
 
 void SetupLinkMessage(void) {
     LoadLinkMessageFileAndSetBgCnt();
@@ -33,8 +34,9 @@ void LoadLinkMessageFileAndSetBgCnt(void) {
 }
 
 void StartLinkMessageFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateLinkMessageFadeIn);
 }
 
@@ -55,7 +57,8 @@ void UpdateLinkMessageInputNop(void) {}
 void UpdateLinkMessageNop(void) {}
 
 void StartLinkMessageFadeOut(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     SetUpdateFunction(UpdateLinkMessageRelease);
 }
 
@@ -68,7 +71,7 @@ void UpdateLinkMessageRelease(void) {
         ReleaseLinkLevel();
         ReleaseAnimatedIcon();
         ReleaseBgTextCanvasOfScreen(0);
-        ClearDispcntBits(0, 0x15);
+        ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         SetPrimaryMenuPair(0, 1);
         if (gLinkMessageResult == 0) {
             SetUpdateFunction(SetupChildWaitMessage);

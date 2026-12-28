@@ -37,7 +37,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
 
     switch (mState) {
         case TO_SIGN_STATE_LOAD:
-            context->GetPlayer(-1)->SetFacingAngle(0x4000);
+            context->GetPlayer(-1)->SetFacingAngle(ANGLE_DOWN);
             if (!gSaveData.GetPlayerSex()) {
                 mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6ab, 0x6001,
                                            ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
@@ -62,7 +62,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetPositionXY(position->mX, context->GetPlayer(-1)->GetPosition()->mY);
             mActor->SetData(mActorData, NULL);
             mActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
-            mActor->SetFacingAngle(0x4000);
+            mActor->SetFacingAngle(ANGLE_DOWN);
             mActor->Enable();
             context->GetPlayer(-1)->Disable();
             gSoundManager.LoadGroup(GRP_COM_SIGN_POSE_01);

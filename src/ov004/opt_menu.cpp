@@ -22,6 +22,7 @@
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02079d64.h"
+#include "gx_inlines.h"
 
 const u8 gOptMenuPaletteRows[3] = {1, 2, 3};
 const u16 gOptMenuOamEntryPosition[2] = {0xe0, 0x84};
@@ -83,10 +84,10 @@ void LoadOptMenuFilesAndSetBgCnt(void) {
 }
 
 void StartOptMenuFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x14);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateOptMenuFadeIn);
 }
 
@@ -173,8 +174,9 @@ void UpdateOptMenuFadeOut(void) {
         if (gOptMenuEntryChosen != 0) {
             StartSlideButtonsOut();
         }
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                                 GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
         SetUpdateFunction(UpdateOptMenuRelease);
     }
 }
@@ -186,8 +188,8 @@ void UpdateOptMenuRelease(void) {
         ReleaseSelectionObjectSlots();
         HideSubScreenMessage();
         DeleteLoadedFile(gYbBgOption1Ncl);
-        ClearDispcntBits(1, 1);
-        ClearDispcntBits(0, 0x14);
+        ClearDispcntBits(1, GX_PLANEMASK_BG0);
+        ClearDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         if (gOptMenuEntryChosen == 0) {
             SetPrimaryMenuPair(0, 0);
             SetUpdateFunction(SetupJb2Menu);

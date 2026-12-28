@@ -7,6 +7,7 @@
 #include "ov004/application.h"
 #include "ov004/sound_data.h"
 #include "code_020757a8.h"
+#include "gx_inlines.h"
 
 char gValueRecordsNextXb4MultiNscName[20] = "char/xb4Multi.nsc.l";
 
@@ -32,8 +33,9 @@ s32 LoadValueRecordsNextFileAndSetBgCnt(void) {
 }
 
 void StartValueRecordsNextFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateValueRecordsNextFadeIn);
 }
 
@@ -52,8 +54,9 @@ void UpdateValueRecordsNext(void) {
 void UpdateValueRecordsNextNop(void) {}
 
 void StartValueRecordsNextFadeOut(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     SetUpdateFunction(UpdateValueRecordsNextRelease);
 }
 

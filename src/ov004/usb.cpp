@@ -19,6 +19,7 @@
 #include "vram_load_2d_graphics.h"
 #include "mi_memory.h"
 #include "code_020790cc.h"
+#include "gx_inlines.h"
 
 BOOL UsbPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
@@ -54,8 +55,9 @@ void LoadUsbFilesAndSetBgCnt(void) {
 }
 
 void StartUsbFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateUsbFadeIn);
 }
 
@@ -120,9 +122,10 @@ void UpdateUsbFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0) {
         StartSlideButtonsOut();
         if ((u8) (gUsbExitKind + 0xfe) <= 1) {
-            StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+            StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
         }
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                                 GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
         SetUpdateFunction(UpdateUsbRelease);
     }
 }
@@ -136,9 +139,9 @@ void UpdateUsbRelease(void) {
         ReleaseBgTextCanvasOfScreen(0);
         if (gUsbExitKind == USB_EXIT_KIND_AP || gUsbExitKind == USB_EXIT_KIND_XB3_MULTI) {
             HideSubScreenMessage();
-            ClearDispcntBits(1, 1);
+            ClearDispcntBits(1, GX_PLANEMASK_BG0);
         }
-        ClearDispcntBits(0, 0x15);
+        ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         if (gUsbExitKind == USB_EXIT_KIND_AP) {
             SetPrimaryMenuPair(2, 1);
             SetUpdateFunction(CreateAp);

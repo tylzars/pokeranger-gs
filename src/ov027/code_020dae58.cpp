@@ -2521,7 +2521,7 @@ void RangerNetBanner::Update() {
                 ClearFlags(RANGER_NET_BANNER_ACTOR_MOVING | RANGER_NET_BANNER_STOP_REQUESTED);
                 mScene->StartSeqArcWrapper(SE_EVE_COMPLETE);
                 mScrollActor->SetAnim(PLAYER_ANIM_POSE, 0);
-                mScrollActor->SetFacingAngle(0x4000);
+                mScrollActor->SetFacingAngle(ANGLE_DOWN);
             }
             if (++mScrollFrames >= 240) {
                 mScrollFrames = 0;
@@ -2640,7 +2640,7 @@ void RangerNetBanner::Draw() {
 void RangerNetBanner::StartScroll() {
     SetFlags(RANGER_NET_BANNER_ACTOR_SHOWN | RANGER_NET_BANNER_ACTOR_MOVING);
     mScrollActor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
-    mScrollActor->SetFacingAngle(0x8000);
+    mScrollActor->SetFacingAngle(ANGLE_LEFT);
     mScrollFrames = 0;
 }
 

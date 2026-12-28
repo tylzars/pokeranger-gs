@@ -11,6 +11,7 @@
 #include "ov004/sound_data.h"
 #include "ov004/sub_screen_message.h"
 #include "code_020757a8.h"
+#include "gx_inlines.h"
 
 u8 gExchangeResultFrames;
 
@@ -51,8 +52,9 @@ void LoadExchangeResultFileAndSetBgCnt(void) {
 }
 
 void StartExchangeResultFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateExchangeResultFadeIn);
 }
 
@@ -70,8 +72,9 @@ void UpdateExchangeResult(void) {
 void UpdateExchangeResultNop(void) {}
 
 void StartExchangeResultFadeOut(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     SetUpdateFunction(UpdateExchangeResultRelease);
 }
 
@@ -84,8 +87,8 @@ void UpdateExchangeResultRelease(void) {
     }
     ReleaseBgTextCanvasOfScreen(0);
     HideSubScreenMessage();
-    ClearDispcntBits(1, 1);
-    ClearDispcntBits(0, 0x15);
+    ClearDispcntBits(1, GX_PLANEMASK_BG0);
+    ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetPrimaryMenuPair(0, 0);
     SetSecondaryMenuPair(0, 1);
     SetUpdateFunction(SetupConnectMessage);

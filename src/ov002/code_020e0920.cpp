@@ -165,7 +165,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             (context->GetPlayer(-1))->ApplyPlayerData();
             context->GetPlayer(-1)->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
-            context->GetPlayer(-1)->SetFacingAngle(0x4000);
+            context->GetPlayer(-1)->SetFacingAngle(ANGLE_DOWN);
             gFieldPartyManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
             gFieldPartyNpcManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
             CActor *partnerPokemon = context->mPartnerPokemon;
@@ -195,7 +195,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             mPokemonActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
-            mPokemonActor->SetFacingAngle((u16) ((mExitDirection & 1) != 0 ? 0x6000 : 0x2000));
+            mPokemonActor->SetFacingAngle((u16) ((mExitDirection & 1) != 0 ? ANGLE_DOWN_LEFT : ANGLE_DOWN_RIGHT));
             mState = GETOFF_STATE_WAIT_LAND;
         case GETOFF_STATE_WAIT_LAND:
             if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {

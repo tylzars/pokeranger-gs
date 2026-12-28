@@ -14,6 +14,7 @@
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
+#include "gx_inlines.h"
 
 void SetupXb3Multi(void) {
     gXb3MultiChosen = FALSE;
@@ -37,10 +38,11 @@ void LoadXb3MultiFilesAndSetBgCnt(void) {
 }
 
 void StartXb3MultiFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(1, 1);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(1, GX_PLANEMASK_BG0);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateXb3MultiFadeIn);
 }
 
@@ -112,9 +114,10 @@ void UpdateXb3MultiFadeOut(void) {
     }
     StartSlideButtonsOut();
     if (gXb3MultiChosen == FALSE) {
-        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     }
-    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     SetUpdateFunction(UpdateXb3MultiRelease);
 }
 
@@ -128,9 +131,9 @@ void UpdateXb3MultiRelease(void) {
         ReleaseBgTextCanvasOfScreen(0);
         if (gXb3MultiChosen == FALSE) {
             HideSubScreenMessage();
-            ClearDispcntBits(1, 1);
+            ClearDispcntBits(1, GX_PLANEMASK_BG0);
         }
-        ClearDispcntBits(0, 0x15);
+        ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         if (gXb3MultiChosen == FALSE) {
             SetPrimaryMenuPair(2, 1);
             SetUpdateFunction(CreateAp);

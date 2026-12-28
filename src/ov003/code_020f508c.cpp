@@ -593,7 +593,7 @@ static inline u16 RandInRange(s32 range) {
     return RandFromContext16(&gRandContext, range);
 }
 static inline u16 RandQuadrantAngle(u16 base) {
-    return RandInRange(0x4000) + base;
+    return RandInRange(ANGLE_QUARTER_TURN) + base;
 }
 void CCapturePokemon::StoreSkillStartCommand(s32 slot, s32 skillArg) {
     class CCaptureCommandManage *commandManage;
@@ -613,16 +613,16 @@ void CCapturePokemon::StoreSkillStartCommand(s32 slot, s32 skillArg) {
     angle = mFacingAngle;
     switch (corner) {
         case CAPTURE_SCREEN_CORNER_TOP_LEFT:
-            angle = RandQuadrantAngle(0);
+            angle = RandQuadrantAngle(ANGLE_RIGHT);
             break;
         case CAPTURE_SCREEN_CORNER_TOP_RIGHT:
-            angle = RandQuadrantAngle(0x4000);
+            angle = RandQuadrantAngle(ANGLE_DOWN);
             break;
         case CAPTURE_SCREEN_CORNER_BOTTOM_LEFT:
-            angle = RandQuadrantAngle(0xc000);
+            angle = RandQuadrantAngle(ANGLE_UP);
             break;
         case CAPTURE_SCREEN_CORNER_BOTTOM_RIGHT:
-            angle = RandQuadrantAngle(0x8000);
+            angle = RandQuadrantAngle(ANGLE_LEFT);
             break;
     }
     command.mTarget = mObjectId;
@@ -1202,7 +1202,7 @@ void CCapturePokemon::StartDataChange(u16 changeId) {
     mActionStep = CAPTURE_CHANGE_STEP_FIRST_ANIM;
     SetFacingMode(ACTOR_FACING_MOVE, NULL);
     SetAnim(mChangeAnim->mFirstAnim, 1);
-    SetFacingAngle(0x6000);
+    SetFacingAngle(ANGLE_DOWN_LEFT);
     mMover.HoldPosition();
     RefreshForNewAction(1);
 }
@@ -1380,7 +1380,7 @@ void CCapturePokemon::StartBgChange(u16 changeId) {
     self->mActionStep = CAPTURE_CHANGE_STEP_FIRST_ANIM;
     self->SetFacingMode(ACTOR_FACING_MOVE, NULL);
     self->SetAnim(self->mChangeAnim->mFirstAnim, 1);
-    self->SetFacingAngle(0x6000);
+    self->SetFacingAngle(ANGLE_DOWN_LEFT);
     self->mMover.HoldPosition();
     self->mIsHittable = FALSE;
     self->RefreshForNewAction(1);

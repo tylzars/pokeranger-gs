@@ -7,6 +7,7 @@
 #include "ov004/sound_data.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0207ff84.h"
+#include "gx_inlines.h"
 
 void SetupLinkMessageNext(void) {
     SetBgPriorities();
@@ -23,8 +24,9 @@ void SetBgPriorities(void) {
 }
 
 void StartLinkMessageNextFadeIn(void) {
-    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
-    CombineDispcntBits(0, 0x15);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
+                             GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
+    CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetUpdateFunction(UpdateLinkMessageNextFadeIn);
 }
 
