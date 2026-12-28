@@ -7,6 +7,7 @@
 #include "main/code_020620e8.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CMultiPlaySealInfo::CMultiPlaySealInfo() : mMenuManager(NULL) {
     mOtherMemberCount = 0;
@@ -77,10 +78,10 @@ void CMultiPlaySealInfo::ShowCatches(s32 selectedIndex) {
         aid = mOtherMemberAids[column];
         if (mNeedsFullRedraw != FALSE ||
             (selectedIndex != mShownSelectedIndex && (column == selectedIndex || column == mShownSelectedIndex))) {
-            s32 copyIndex = column * 3 + 0xc;
+            s32 copyIndex = column * 3 + SEAL_INFO_MENU_COPY_MEMBER_NAME_PLATE_FIRST;
 
             if (column == selectedIndex) {
-                copyIndex = column * 3 + 0x15;
+                copyIndex = column * 3 + SEAL_INFO_MENU_COPY_MEMBER_NAME_SELECTED_FIRST;
             }
             for (s32 i = 0; i < 3; i++) {
                 mMenuManager->QueueScreenCopy(1, copyIndex + i);
@@ -149,9 +150,9 @@ void CMultiPlaySealInfo::HideCatches() {
 
     DrawMemberColumns();
     for (i = 0; i < 8; i++) {
-        mMenuManager->SetExtObjVisible(1, i + 4, FALSE);
-        mMenuManager->SetExtObjVisible(1, i + 0xc, FALSE);
-        mMenuManager->SetButtonVisible(1, i + 0x14, FALSE);
+        mMenuManager->SetExtObjVisible(1, i + SEAL_INFO_MENU_POKEMON_ICON_FIRST, FALSE);
+        mMenuManager->SetExtObjVisible(1, i + SEAL_INFO_MENU_ASSIST_ICON_FIRST, FALSE);
+        mMenuManager->SetButtonVisible(1, i + SEAL_INFO_MENU_NEW_PARTNER_MARK_FIRST, FALSE);
     }
 }
 
@@ -163,7 +164,7 @@ void CMultiPlaySealInfo::InitTextBoxes() {
     textBox = 0;
     mMenuManager->InitLabelTextBox(1, textBox++, 0, FONT_FILE_15, -1, -1);
     for (i = 0; i < 3; i++) {
-        mMenuManager->InitLabelTextBox(1, i + 0x1d, textBox++, FONT_FILE_15, -1, -1);
+        mMenuManager->InitLabelTextBox(1, i + SEAL_INFO_MENU_MEMBER_NAME_LABEL_FIRST, textBox++, FONT_FILE_15, -1, -1);
     }
     plainTextBox = 0;
     for (j = 0; j < 3; j++) {
@@ -191,7 +192,8 @@ void CMultiPlaySealInfo::LoadIconObjects() {
 }
 
 void CMultiPlaySealInfo::PrintFixedLabels() {
-    mMenuManager->PrintLabelText(1, 0, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 6), 0x38, 6, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, SEAL_INFO_MENU_GIFT_TIME_LABEL,
+                                 mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 6), 0x38, 6, 3, 1, FALSE);
 }
 
 void CMultiPlaySealInfo::DrawMemberColumns() {

@@ -10,6 +10,7 @@
 #include "main/code_020620e8.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CFieldUpperLobby::CFieldUpperLobby() {}
 
@@ -100,54 +101,56 @@ s32 CFieldUpperLobby::LoadScreen() {
             if (!mMenuManager.AdvanceObjLoads()) {
                 return 0;
             }
-            mMenuManager.SetExtObjAnimation(1, 0x21, mPartnerImageFiles, 0);
-            mMenuManager.SetExtObjAnimation(1, 0x1f, mAssistIconFiles, 0);
-            mMenuManager.SetExtObjAnimation(1, 0x20, mFieldMoveIconFiles, 0);
-            mMenuManager.InitLabelTextBox(1, 0x22, 0, FONT_FILE_15, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x23, 1, FONT_FILE_15, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x24, 2, FONT_FILE_15, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x25, 3, FONT_FILE_15, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x26, 4, FONT_FILE_15, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x27, 5, FONT_FILE_15, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x28, 6, FONT_FILE_15, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x29, 7, FONT_FILE_15, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x2a, 8, FONT_FILE_15, -1, -1);
-            mMenuManager.PrintLabelText(1, 0x22, gSaveData.GetBlock()->mPlayerName, 0x24, 0, 7, 1, FALSE);
-            mMenuManager.PrintLabelText(1, 0x23, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 10), 2, 1, 1, 0,
-                                        FALSE);
-            mMenuManager.PrintLabelText(1, 0x24, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 11), 2, 1, 1, 0,
-                                        FALSE);
-            mMenuManager.PrintLabelText(1, 0x25, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 12), 2, 0, 3, 0,
-                                        FALSE);
-            mMenuManager.PrintLabelText(1, 0x26, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 9), 0x3b, 2, 3, 1,
-                                        FALSE);
-            mMenuManager.PrintLabelText(1, 0x27, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 13), 0x29, 6, 1, 1,
-                                        FALSE);
-            mMenuManager.PrintLabelText(1, 0x28, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 14), 0x29, 6, 1, 1,
-                                        FALSE);
-            mMenuManager.PrintLabelText(1, 0x29, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 15), 0x29, 6, 1, 1,
-                                        FALSE);
-            mMenuManager.PrintLabelText(1, 0x2a, messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumber), 0x21,
-                                        3, 1, 1, TRUE);
+            mMenuManager.SetExtObjAnimation(1, FIELD_UPPER_LOBBY_MENU_PARTNER_IMAGE_ICON, mPartnerImageFiles, 0);
+            mMenuManager.SetExtObjAnimation(1, FIELD_UPPER_LOBBY_MENU_ASSIST_ICON, mAssistIconFiles, 0);
+            mMenuManager.SetExtObjAnimation(1, FIELD_UPPER_LOBBY_MENU_FIELD_MOVE_ICON, mFieldMoveIconFiles, 0);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_LOBBY_MENU_PLAYER_NAME_LABEL, 0, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_LOBBY_MENU_STYLER_ENERGY_LABEL, 1, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_LOBBY_MENU_STYLER_POWER_LABEL, 2, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_LOBBY_MENU_NEXT_LEVEL_LABEL, 3, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_LOBBY_MENU_STYLER_STATUS_LABEL, 4, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_LOBBY_MENU_ASSIST_LEVEL_LABEL, 5, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_LOBBY_MENU_RECOVERY_TIME_LABEL, 6, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_LOBBY_MENU_POWER_LABEL, 7, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_LOBBY_MENU_POKEMON_NAME_LABEL, 8, FONT_FILE_15, -1, -1);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_LOBBY_MENU_PLAYER_NAME_LABEL, gSaveData.GetBlock()->mPlayerName,
+                                        0x24, 0, 7, 1, FALSE);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_LOBBY_MENU_STYLER_ENERGY_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 10), 2, 1, 1, 0, FALSE);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_LOBBY_MENU_STYLER_POWER_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 11), 2, 1, 1, 0, FALSE);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_LOBBY_MENU_NEXT_LEVEL_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 12), 2, 0, 3, 0, FALSE);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_LOBBY_MENU_STYLER_STATUS_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 9), 0x3b, 2, 3, 1, FALSE);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_LOBBY_MENU_ASSIST_LEVEL_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 13), 0x29, 6, 1, 1, FALSE);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_LOBBY_MENU_RECOVERY_TIME_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 14), 0x29, 6, 1, 1, FALSE);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_LOBBY_MENU_POWER_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 15), 0x29, 6, 1, 1, FALSE);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_LOBBY_MENU_POKEMON_NAME_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumber), 0x21, 3, 1, 1,
+                                        TRUE);
             mMenuManager.QueueScreenCopy(1, GetBlockPlayerSex(gSaveData.GetBlock()));
-            mMenuManager.SetButtonAnimation(1, 2, mMultiPlayPoints / 10000 % 10);
-            mMenuManager.SetButtonAnimation(1, 3, mMultiPlayPoints / 1000 % 10);
-            mMenuManager.SetButtonAnimation(1, 4, mMultiPlayPoints / 100 % 10);
-            mMenuManager.SetButtonAnimation(1, 5, mMultiPlayPoints / 10 % 10);
-            mMenuManager.SetButtonAnimation(1, 6, mMultiPlayPoints % 10);
-            mMenuManager.SetButtonAnimation(1, 0, mMultiPlayLevel / 10 % 10);
-            mMenuManager.SetButtonAnimation(1, 1, mMultiPlayLevel % 10);
-            mMenuManager.SetButtonAnimation(1, 7, mGaugeMax / 100 % 10);
-            mMenuManager.SetButtonAnimation(1, 8, mGaugeMax / 10 % 10);
-            mMenuManager.SetButtonAnimation(1, 9, mGaugeMax % 10);
-            mMenuManager.SetButtonAnimation(1, 10, mPower / 100 % 10);
-            mMenuManager.SetButtonAnimation(1, 11, mPower / 10 % 10);
-            mMenuManager.SetButtonAnimation(1, 12, mPower % 10);
-            mMenuManager.SetButtonAnimation(1, 13, mLevelPointsRemaining / 10000 % 10);
-            mMenuManager.SetButtonAnimation(1, 14, mLevelPointsRemaining / 1000 % 10);
-            mMenuManager.SetButtonAnimation(1, 15, mLevelPointsRemaining / 100 % 10);
-            mMenuManager.SetButtonAnimation(1, 16, mLevelPointsRemaining / 10 % 10);
-            mMenuManager.SetButtonAnimation(1, 17, mLevelPointsRemaining % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_POINTS_DIGIT_1, mMultiPlayPoints / 10000 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_POINTS_DIGIT_2, mMultiPlayPoints / 1000 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_POINTS_DIGIT_3, mMultiPlayPoints / 100 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_POINTS_DIGIT_4, mMultiPlayPoints / 10 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_POINTS_DIGIT_5, mMultiPlayPoints % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_LEVEL_DIGIT_1, mMultiPlayLevel / 10 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_LEVEL_DIGIT_2, mMultiPlayLevel % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_ENERGY_DIGIT_1, mGaugeMax / 100 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_ENERGY_DIGIT_2, mGaugeMax / 10 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_ENERGY_DIGIT_3, mGaugeMax % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_STYLER_POWER_DIGIT_1, mPower / 100 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_STYLER_POWER_DIGIT_2, mPower / 10 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_STYLER_POWER_DIGIT_3, mPower % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_NEXT_DIGIT_1, mLevelPointsRemaining / 10000 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_NEXT_DIGIT_2, mLevelPointsRemaining / 1000 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_NEXT_DIGIT_3, mLevelPointsRemaining / 100 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_NEXT_DIGIT_4, mLevelPointsRemaining / 10 % 10);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_NEXT_DIGIT_5, mLevelPointsRemaining % 10);
             struct Vec2 tilePosition = gLevelPointsBarLayout.mTilePosition;
             s32 remainingPixels = mLevelPoints * 0x98 / mLevelPointsNeeded;
             s32 tilePixels;
@@ -166,32 +169,32 @@ s32 CFieldUpperLobby::LoadScreen() {
                 QueueScreenCopy(1, 3, 0, 30, 1, 2, tilePosition.mX + column, tilePosition.mY);
             }
             if (mFirstLevel < 5) {
-                mMenuManager.SetButtonAnimation(1, 19, mFirstLevel);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_ASSIST_LEVEL_DIGIT, mFirstLevel);
             } else {
-                mMenuManager.SetButtonAnimation(1, 18, 11);
-                mMenuManager.SetButtonVisible(1, 19, FALSE);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_ASSIST_LEVEL_MARK, 11);
+                mMenuManager.SetButtonVisible(1, FIELD_UPPER_LOBBY_MENU_ASSIST_LEVEL_DIGIT, FALSE);
             }
             if (mSecondLevel < 5) {
-                mMenuManager.SetButtonAnimation(1, 21, mSecondLevel);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_RECOVERY_LEVEL_DIGIT, mSecondLevel);
             } else {
-                mMenuManager.SetButtonAnimation(1, 20, 11);
-                mMenuManager.SetButtonVisible(1, 21, FALSE);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_RECOVERY_LEVEL_MARK, 11);
+                mMenuManager.SetButtonVisible(1, FIELD_UPPER_LOBBY_MENU_RECOVERY_LEVEL_DIGIT, FALSE);
             }
-            mMenuManager.SetButtonAnimation(1, 24, mSecondValue / 100 % 10 + 14);
-            mMenuManager.SetButtonAnimation(1, 26, mSecondValue / 10 % 10 + 14);
-            mMenuManager.SetButtonAnimation(1, 27, mSecondValue % 10 + 14);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_RECOVERY_DIGIT_1, mSecondValue / 100 % 10 + 14);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_RECOVERY_DIGIT_2, mSecondValue / 10 % 10 + 14);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_RECOVERY_DIGIT_3, mSecondValue % 10 + 14);
             if (mThirdLevel < 5) {
-                mMenuManager.SetButtonAnimation(1, 23, mThirdLevel);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_POWER_LEVEL_DIGIT, mThirdLevel);
             } else {
-                mMenuManager.SetButtonAnimation(1, 22, 11);
-                mMenuManager.SetButtonVisible(1, 23, FALSE);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_POWER_LEVEL_MARK, 11);
+                mMenuManager.SetButtonVisible(1, FIELD_UPPER_LOBBY_MENU_POWER_LEVEL_DIGIT, FALSE);
             }
-            mMenuManager.SetButtonAnimation(1, 28, mThirdValue / 100 % 10 + 14);
-            mMenuManager.SetButtonAnimation(1, 29, mThirdValue / 10 % 10 + 14);
-            mMenuManager.SetButtonAnimation(1, 30, mThirdValue % 10 + 14);
-            mMenuManager.QueueScreenCopy(1, mFirstLevel + 2);
-            mMenuManager.QueueScreenCopy(1, mSecondLevel + 8);
-            mMenuManager.QueueScreenCopy(1, mThirdLevel + 14);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_POWER_DIGIT_1, mThirdValue / 100 % 10 + 14);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_POWER_DIGIT_2, mThirdValue / 10 % 10 + 14);
+            mMenuManager.SetButtonAnimation(1, FIELD_UPPER_LOBBY_MENU_POWER_DIGIT_3, mThirdValue % 10 + 14);
+            mMenuManager.QueueScreenCopy(1, mFirstLevel + FIELD_UPPER_LOBBY_MENU_COPY_ASSIST_GAUGE_FIRST);
+            mMenuManager.QueueScreenCopy(1, mSecondLevel + FIELD_UPPER_LOBBY_MENU_COPY_RECOVERY_GAUGE_FIRST);
+            mMenuManager.QueueScreenCopy(1, mThirdLevel + FIELD_UPPER_LOBBY_MENU_COPY_POWER_GAUGE_FIRST);
             mLoadStep = LOBBY_SCREEN_LOAD_DONE;
             return 1;
         }

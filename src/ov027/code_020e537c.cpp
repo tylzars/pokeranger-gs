@@ -7,6 +7,7 @@
 #include "main/code_0205c000.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "menu_parts.h"
 
 RangerNetButtonGroup::RangerNetButtonGroup() : mScene(NULL), mMenuManager(NULL), mMessageFiles(NULL) {}
 
@@ -57,10 +58,10 @@ BOOL RangerNetButtonGroup::OnButtonPressed(s32 buttonId) {
 
     isHandled = TRUE;
     switch (buttonId) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
+        case RANGER_NET_LOWER_MENU_CHOICE_1_BUTTON:
+        case RANGER_NET_LOWER_MENU_CHOICE_2_BUTTON:
+        case RANGER_NET_LOWER_MENU_CHOICE_3_BUTTON:
+        case RANGER_NET_LOWER_MENU_CHOICE_4_BUTTON:
             button = GetButtonById(buttonId);
             if (button->IsNormal() != FALSE || button->IsSelected() != FALSE) {
                 mScene->StartSeqArcWrapper(SE_COM_YES_01);
@@ -1747,30 +1748,30 @@ void RangerNetConfirmButton::Init(CRangerNetScene *scene, MenuManager *menuManag
     mScene = scene;
     mMenuManager = menuManager;
     mMessageFiles = messageFiles;
-    mMenuManager->SetButtonPriority(0, 0x23, 1);
+    mMenuManager->SetButtonPriority(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, 1);
     Hide();
 }
 
 void RangerNetConfirmButton::Show(s32 messageIndex, s32 action, s32 showsExtraButton) {
-    mMenuManager->SetButtonVisible(0, 0x23, TRUE);
-    mMenuManager->SetButtonAnimation(0, 0x23, 0xa);
-    mMenuManager->ClearLabel(0, 0x1a, 0);
-    mMenuManager->PrintLabelText(0, 0x1a,
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, TRUE);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, 0xa);
+    mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL, 0);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL,
                                  ((mMessageFiles->GetMessage(gRangerNetConfirmMessages[messageIndex << 1],
                                                              gRangerNetConfirmMessages[(messageIndex << 1) + 1]))),
                                  0x5c, 0, 1, 1, FALSE);
     mAction = action;
     if (showsExtraButton != FALSE) {
-        mMenuManager->SetButtonVisible(0, 0x24, TRUE);
+        mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_CONFIRM_EXTRA_MARK, TRUE);
     }
     mState = RANGER_NET_CONFIRM_BUTTON_READY;
 }
 
 void RangerNetConfirmButton::Hide() {
-    mMenuManager->SetButtonVisible(0, 0x23, FALSE);
-    mMenuManager->SetButtonAnimation(0, 0x23, 0xa);
-    mMenuManager->ClearLabel(0, 0x1a, 0);
-    mMenuManager->SetButtonVisible(0, 0x24, FALSE);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, FALSE);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, 0xa);
+    mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL, 0);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_CONFIRM_EXTRA_MARK, FALSE);
     mState = RANGER_NET_CONFIRM_BUTTON_HIDDEN;
 }
 
@@ -1786,10 +1787,10 @@ BOOL RangerNetConfirmButton::OnButtonPressed(s32 buttonId) {
     }
     isHandled = 1;
     switch (buttonId) {
-        case 0x23:
+        case RANGER_NET_LOWER_MENU_CONFIRM_BUTTON:
             mScene->StartSeqArcWrapper(SE_COM_YES_01);
             mScene->RequestAction(isHandled, FALSE);
-            mMenuManager->SetButtonAnimation(0, 0x23, 0xb);
+            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_CONFIRM_BUTTON, 0xb);
             mPressFrames = 0;
             mState = isHandled;
             break;
@@ -1837,7 +1838,7 @@ void RangerNetInfoPanel::Init(MenuManager *menuManager, MessageFiles *messageFil
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, 4,
                        0xc);
     mObjFiles = mMenuManager->LoadObjFiles(1, 0xd96, 0xd95, 0xd97, 0xd98, 1, 1);
-    mMenuManager->SetExtObjAnimation(1, 1, mObjFiles, 0);
+    mMenuManager->SetExtObjAnimation(1, RANGER_NET_UPPER_MENU_INFO_SLOT_ICON, mObjFiles, 0);
     SetLayout(RANGER_NET_INFO_HIDDEN);
 }
 
@@ -1849,29 +1850,29 @@ void RangerNetInfoPanel::ShowSlotInfo(s32 slot) {
     s32 entryIndex;
 
     SetLayout(RANGER_NET_INFO_SLOT);
-    mMenuManager->ClearLabel(1, 0, 0);
+    mMenuManager->ClearLabel(1, RANGER_NET_UPPER_MENU_INFO_LABEL, 0);
     entryIndex = (slot << 1) + 1;
     mMenuManager->PrintLabelText(
-        1, 0,
+        1, RANGER_NET_UPPER_MENU_INFO_LABEL,
         (mMessageFiles->GetMessage(gRangerNetSlotTitleMessages[slot << 1], gRangerNetSlotTitleMessages[entryIndex])),
         0x70, 1, 3, 1, FALSE);
     mMenuManager->ReloadObjFiles(1, mObjFiles, gRangerNetSlotObjFileIds[(slot << 2) + 1],
                                  gRangerNetSlotObjFileIds[slot << 2], gRangerNetSlotObjFileIds[(slot << 2) + 2],
                                  gRangerNetSlotObjFileIds[(slot << 2) + 3], 1);
-    mMenuManager->PrintLabelText(1, 0,
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetSlotSubtitleMessages[slot << 1],
                                                             gRangerNetSlotSubtitleMessages[entryIndex])),
                                  0x80, 0x21, 1, 1, FALSE);
     mMenuManager->PrintLabelText(
-        1, 0,
+        1, RANGER_NET_UPPER_MENU_INFO_LABEL,
         (mMessageFiles->GetMessage(gRangerNetSlotTextMessages[slot << 1], gRangerNetSlotTextMessages[entryIndex])), 8,
         0x46, 1, 0, FALSE);
 }
 
 void RangerNetInfoPanel::ShowSendGuide(s32 guideIndex) {
     SetLayout(RANGER_NET_INFO_TEXT);
-    mMenuManager->ClearLabel(1, 0, 0);
-    mMenuManager->PrintLabelText(1, 0,
+    mMenuManager->ClearLabel(1, RANGER_NET_UPPER_MENU_INFO_LABEL, 0);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetSendGuideMessages[guideIndex << 1],
                                                             gRangerNetSendGuideMessages[(guideIndex << 1) + 1])),
                                  8, 0x10, 1, 0, FALSE);
@@ -1879,9 +1880,10 @@ void RangerNetInfoPanel::ShowSendGuide(s32 guideIndex) {
 
 void RangerNetInfoPanel::ShowSendingNote(s32 sendKind) {
     SetLayout(RANGER_NET_INFO_TEXT);
-    mMenuManager->ClearLabel(1, 0, 0);
-    mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0xc), 8, 4, 3, 0, FALSE);
-    mMenuManager->PrintLabelText(1, 0,
+    mMenuManager->ClearLabel(1, RANGER_NET_UPPER_MENU_INFO_LABEL, 0);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0xc), 8, 4, 3, 0, FALSE);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetSendingMessages[sendKind << 1],
                                                             gRangerNetSendingMessages[(sendKind << 1) + 1])),
                                  8, 0x14, 1, 0, FALSE);
@@ -1908,10 +1910,10 @@ void RangerNetInfoPanel::ShowSendConfirmNote(s32 noteIndex) {
     class MessageFiles *messageFiles;
 
     SetLayout(RANGER_NET_INFO_TEXT);
-    mMenuManager->ClearLabel(1, 0, 0);
-    mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0xc), 0x70, 4, 3, 1,
-                                 FALSE);
-    mMenuManager->PrintLabelText(1, 0,
+    mMenuManager->ClearLabel(1, RANGER_NET_UPPER_MENU_INFO_LABEL, 0);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0xc), 0x70, 4, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetSendConfirmMessages[noteIndex << 1],
                                                             gRangerNetSendConfirmMessages[(noteIndex << 1) + 1])),
                                  8, 0x14, 1, 0, FALSE);
@@ -1932,7 +1934,7 @@ void RangerNetInfoPanel::ShowPeerId(s32 peerNumber, s32 peerIdLow, s32 peerIdHig
     headerY = PrintPeerHeader(peerNumber);
     OS_SPrintf(text, "%s %04d%s%04d", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3b), peerIdLow, "-",
                peerIdHigh);
-    mMenuManager->PrintLabelText(1, 0, text, 8, headerY + 0x10, 1, 0, FALSE);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, headerY + 0x10, 1, 0, FALSE);
     PrintPlayerName();
 }
 
@@ -1942,7 +1944,7 @@ void RangerNetInfoPanel::ShowPeerName(s32 peerNumber, char *name) {
 
     headerY = PrintPeerHeader(peerNumber);
     OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3d), name);
-    mMenuManager->PrintLabelText(1, 0, text, 8, headerY + 0x10, 1, 0, FALSE);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, headerY + 0x10, 1, 0, FALSE);
     PrintPlayerName();
 }
 
@@ -1950,45 +1952,46 @@ s32 RangerNetInfoPanel::PrintPeerHeader(s32 peerNumber) {
     char text[52];
 
     SetLayout(RANGER_NET_INFO_PEER);
-    mMenuManager->ClearLabel(1, 0, 0);
-    mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x39), 0x70, 4, 3, 1,
-                                 FALSE);
-    mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3a), 8, 0x24, 1, 0,
-                                 FALSE);
+    mMenuManager->ClearLabel(1, RANGER_NET_UPPER_MENU_INFO_LABEL, 0);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x39), 0x70, 4, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3a), 8, 0x24, 1, 0, FALSE);
     OS_SPrintf(text, "%s %05d", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3c), peerNumber);
-    mMenuManager->PrintLabelText(1, 0, text, 8, 0x34, 1, 0, FALSE);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, 0x34, 1, 0, FALSE);
     return 0x34;
 }
 
 void RangerNetInfoPanel::PrintPlayerName() {
     char text[32];
 
-    mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x4c), 0x70, 0x64, 3, 1,
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL,
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x4c), 0x70, 0x64, 3, 1,
                                  FALSE);
     OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 0x3d),
                gSaveData.GetBlock()->mPlayerName);
-    mMenuManager->PrintLabelText(1, 0, text, 8, 0x84, 1, 0, FALSE);
+    mMenuManager->PrintLabelText(1, RANGER_NET_UPPER_MENU_INFO_LABEL, text, 8, 0x84, 1, 0, FALSE);
 }
 
 void RangerNetInfoPanel::SetLayout(s32 layout) {
     switch (layout) {
         case RANGER_NET_INFO_HIDDEN:
             GXS_SetVisiblePlane(GX_PLANEMASK_BG3);
-            (mMenuManager)->SetExtObjVisible(1, 1, FALSE);
+            (mMenuManager)->SetExtObjVisible(1, RANGER_NET_UPPER_MENU_INFO_SLOT_ICON, FALSE);
             break;
         case RANGER_NET_INFO_TEXT:
             GXS_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
-            (mMenuManager)->QueueScreenCopy(1, 1);
-            (mMenuManager)->SetExtObjVisible(1, 1, FALSE);
+            (mMenuManager)->QueueScreenCopy(1, RANGER_NET_UPPER_MENU_COPY_INFO_TEXT_WINDOW);
+            (mMenuManager)->SetExtObjVisible(1, RANGER_NET_UPPER_MENU_INFO_SLOT_ICON, FALSE);
             break;
         case RANGER_NET_INFO_PEER:
             GXS_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
-            (mMenuManager)->QueueScreenCopy(1, 0);
-            (mMenuManager)->SetExtObjVisible(1, 1, FALSE);
+            (mMenuManager)->QueueScreenCopy(1, RANGER_NET_UPPER_MENU_COPY_INFO_PEER_WINDOW);
+            (mMenuManager)->SetExtObjVisible(1, RANGER_NET_UPPER_MENU_INFO_SLOT_ICON, FALSE);
             break;
         case RANGER_NET_INFO_SLOT:
             GXS_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
-            (mMenuManager)->SetExtObjVisible(1, 1, TRUE);
+            (mMenuManager)->SetExtObjVisible(1, RANGER_NET_UPPER_MENU_INFO_SLOT_ICON, TRUE);
             break;
     }
 }

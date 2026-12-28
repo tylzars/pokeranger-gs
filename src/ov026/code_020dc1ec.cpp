@@ -4,6 +4,7 @@
 #include "main/code_0204ac88.h"
 #include "code_02076ecc.h"
 #include "sound_ids.h"
+#include "menu_parts.h"
 
 // CMultiPlayQuestSelectMemberScene::mViewKind
 #define MEMBER_SELECT_VIEW_NO_HOSTS 0
@@ -91,8 +92,8 @@ void CMultiPlayQuestSelectMemberScene::InitList() {
 }
 
 void CMultiPlayQuestSelectMemberScene::InitButtons() {
-    mMenuManager.SetButtonVisible(0, 2, FALSE);
-    mMenuManager.SetButtonVisible(1, 0x16, TRUE);
+    mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_LEADER_ICON, FALSE);
+    mMenuManager.SetButtonVisible(1, QUEST_SELECT_UPPER_MENU_LINK_LEVEL_ICON, TRUE);
     SetLinkLevelButton(1, 0x16, LINK_LEVEL_SOURCE_COMMU);
 }
 
@@ -102,12 +103,12 @@ void CMultiPlayQuestSelectMemberScene::PrintListRow(s32 row, s32 index) {
     struct CommuHost *host;
     char nameText[56];
 
-    mMenuManager.ClearLabelArea(0, 0xa, 0, 0, row << 4, 0xb0, 0x10);
+    mMenuManager.ClearLabelArea(0, QUEST_SELECT_LOWER_MENU_LIST_LABEL, 0, 0, row << 4, 0xb0, 0x10);
     if (index < mHostList.GetCount()) {
         host = mHostList.Get(index);
         QueueQuestKindIcon(GetMultiQuestKind(host->mQuestId), row);
         OS_SPrintf(nameText, "%s", host->mName);
-        mMenuManager.PrintLabelText(0, 0xa, nameText, 3, (row << 4) + 1, 1, 0, FALSE);
+        mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_LIST_LABEL, nameText, 3, (row << 4) + 1, 1, 0, FALSE);
         return;
     }
     QueueQuestKindIcon(8, row);
@@ -142,46 +143,52 @@ void CMultiPlayQuestSelectMemberScene::SetView(s32 viewKind) {
         return;
     }
     mViewKind = viewKind;
-    mMenuManager.ClearLabel(0, 4, 0);
-    mMenuManager.ClearLabel(0, 0xb, 0);
+    mMenuManager.ClearLabel(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL, 0);
+    mMenuManager.ClearLabel(0, QUEST_SELECT_LOWER_MENU_MESSAGE_LABEL, 0);
     switch (mViewKind) {
         case MEMBER_SELECT_VIEW_HOST_LIST:
             GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             mMenuManager.SetScrollListEnabled(TRUE);
-            mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 7), 0x34, 0, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f3, 8), 0x48, 0, 1, 1, FALSE);
-            mMenuManager.SetButtonVisible(0, 0, TRUE);
-            mMenuManager.SetButtonVisible(0, 1, TRUE);
-            mMenuManager.SetButtonVisible(0, 7, TRUE);
-            mMenuManager.SetButtonVisible(0, 8, TRUE);
-            mMenuManager.SetButtonVisible(0, 9, TRUE);
-            mMenuManager.SetButtonVisible(0, 6, TRUE);
+            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL, mMessages->GetMessage(0x10000f3, 7),
+                                        0x34, 0, 3, 1, FALSE);
+            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL, mMessages->GetMessage(0x10000f3, 8),
+                                        0x48, 0, 1, 1, FALSE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON, TRUE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON, TRUE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_UP_BUTTON, TRUE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_SCROLL_BAR_BUTTON, TRUE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_DOWN_BUTTON, TRUE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_ROW_CURSOR, TRUE);
             break;
         case MEMBER_SELECT_VIEW_NO_HOSTS:
             GX_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
             mMenuManager.SetScrollListEnabled(FALSE);
-            mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 9), 0x34, 0, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xb, mMessages->GetMessage(0x10000f3, 0xa), 0, 0, 1, 0, FALSE);
-            mMenuManager.ClearLabel(0, 5, 0);
-            mMenuManager.SetButtonVisible(0, 0, TRUE);
-            mMenuManager.SetButtonVisible(0, 1, FALSE);
-            mMenuManager.SetButtonVisible(0, 7, FALSE);
-            mMenuManager.SetButtonVisible(0, 8, FALSE);
-            mMenuManager.SetButtonVisible(0, 9, FALSE);
-            mMenuManager.SetButtonVisible(0, 6, FALSE);
+            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL, mMessages->GetMessage(0x10000f3, 9),
+                                        0x34, 0, 3, 1, FALSE);
+            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_MESSAGE_LABEL, mMessages->GetMessage(0x10000f3, 0xa),
+                                        0, 0, 1, 0, FALSE);
+            mMenuManager.ClearLabel(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL, 0);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON, TRUE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON, FALSE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_UP_BUTTON, FALSE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_SCROLL_BAR_BUTTON, FALSE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_DOWN_BUTTON, FALSE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_ROW_CURSOR, FALSE);
             break;
         case MEMBER_SELECT_VIEW_RETRY_WAIT:
             GX_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
             mMenuManager.SetScrollListEnabled(FALSE);
-            mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 0xc), 0x34, 0, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xb, mMessages->GetMessage(0x10000f3, 0xd), 0, 0, 1, 0, FALSE);
-            mMenuManager.ClearLabel(0, 5, 0);
-            mMenuManager.SetButtonVisible(0, 0, FALSE);
-            mMenuManager.SetButtonVisible(0, 1, FALSE);
-            mMenuManager.SetButtonVisible(0, 7, FALSE);
-            mMenuManager.SetButtonVisible(0, 8, FALSE);
-            mMenuManager.SetButtonVisible(0, 9, FALSE);
-            mMenuManager.SetButtonVisible(0, 6, FALSE);
+            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL, mMessages->GetMessage(0x10000f3, 0xc),
+                                        0x34, 0, 3, 1, FALSE);
+            mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_MESSAGE_LABEL, mMessages->GetMessage(0x10000f3, 0xd),
+                                        0, 0, 1, 0, FALSE);
+            mMenuManager.ClearLabel(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL, 0);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON, FALSE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON, FALSE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_UP_BUTTON, FALSE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_SCROLL_BAR_BUTTON, FALSE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_DOWN_BUTTON, FALSE);
+            mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_ROW_CURSOR, FALSE);
             break;
     }
 }

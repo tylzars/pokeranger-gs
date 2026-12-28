@@ -8,6 +8,7 @@
 #include "gx_inlines.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CFieldUpperTarget::CFieldUpperTarget() {}
 
@@ -115,8 +116,8 @@ s32 CFieldUpperTarget::LoadScreen() {
                                                           mTargetIconNumber * 2 + FILE_TARGET_ICON_CHARS_FIRST,
                                                           mTargetIconNumber * 2 + FILE_TARGET_ICON_PALETTE_FIRST, 1, 1);
                 for (s32 i = 0; i < 7; i++) {
-                    mMenuManager.SetButtonVisible(1, i + 2, FALSE);
-                    mMenuManager.SetButtonVisible(1, i + 16, FALSE);
+                    mMenuManager.SetButtonVisible(1, i + FIELD_UPPER_TARGET_MENU_MATCH_MARK_FIRST, FALSE);
+                    mMenuManager.SetButtonVisible(1, i + FIELD_UPPER_TARGET_MENU_NEED_LEVEL_FIRST, FALSE);
                 }
                 mIconFiles[1] =
                     mMenuManager.LoadObjFiles(1, mTargetFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_CELLS_FIRST,
@@ -124,13 +125,14 @@ s32 CFieldUpperTarget::LoadScreen() {
                                               mTargetFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_CHARS_FIRST,
                                               mTargetFieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_PALETTE_FIRST, 2, 1);
                 for (s32 i = 0; i < mTargetPokemonCount; i++) {
-                    mMenuManager.SetButtonAnimation(1, i + 16, mTargetFieldMoveLevel);
-                    mMenuManager.SetButtonVisible(1, i + 2, TRUE);
-                    mMenuManager.SetButtonVisible(1, i + 16, TRUE);
+                    mMenuManager.SetButtonAnimation(1, i + FIELD_UPPER_TARGET_MENU_NEED_LEVEL_FIRST,
+                                                    mTargetFieldMoveLevel);
+                    mMenuManager.SetButtonVisible(1, i + FIELD_UPPER_TARGET_MENU_MATCH_MARK_FIRST, TRUE);
+                    mMenuManager.SetButtonVisible(1, i + FIELD_UPPER_TARGET_MENU_NEED_LEVEL_FIRST, TRUE);
                 }
                 for (s32 i = 0; i < 7; i++) {
-                    mMenuManager.SetButtonVisible(1, i + 9, FALSE);
-                    mMenuManager.SetButtonVisible(1, i + 23, FALSE);
+                    mMenuManager.SetButtonVisible(1, i + FIELD_UPPER_TARGET_MENU_PARTY_SLOT_MARK_FIRST, FALSE);
+                    mMenuManager.SetButtonVisible(1, i + FIELD_UPPER_TARGET_MENU_PARTY_LEVEL_FIRST, FALSE);
                 }
                 for (s32 i = 0; i < mPartyCount; i++) {
                     mIconFiles[i + 2] = mMenuManager.LoadObjFiles(
@@ -138,9 +140,10 @@ s32 CFieldUpperTarget::LoadScreen() {
                         mPartyFieldMoveKinds[i] * 4 + FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
                         mPartyFieldMoveKinds[i] * 4 + FILE_FIELD_MOVE_ICON_CHARS_FIRST,
                         mPartyFieldMoveKinds[i] * 4 + FILE_FIELD_MOVE_ICON_PALETTE_FIRST, -2, 1);
-                    mMenuManager.SetButtonAnimation(1, i + 23, mPartyFieldMoveLevels[i]);
-                    mMenuManager.SetButtonVisible(1, i + 9, TRUE);
-                    mMenuManager.SetButtonVisible(1, i + 23, TRUE);
+                    mMenuManager.SetButtonAnimation(1, i + FIELD_UPPER_TARGET_MENU_PARTY_LEVEL_FIRST,
+                                                    mPartyFieldMoveLevels[i]);
+                    mMenuManager.SetButtonVisible(1, i + FIELD_UPPER_TARGET_MENU_PARTY_SLOT_MARK_FIRST, TRUE);
+                    mMenuManager.SetButtonVisible(1, i + FIELD_UPPER_TARGET_MENU_PARTY_LEVEL_FIRST, TRUE);
                 }
                 for (s32 i = 0; i < mPartyCount; i++) {
                     mIconFiles[i + 9] = mMenuManager.LoadObjFiles(
@@ -154,30 +157,33 @@ s32 CFieldUpperTarget::LoadScreen() {
             if (!mMenuManager.AdvanceObjLoads()) {
                 return 0;
             }
-            mMenuManager.SetExtObjAnimation(1, 58, mIconFiles[0], 0);
+            mMenuManager.SetExtObjAnimation(1, FIELD_UPPER_TARGET_MENU_IMAGE_ICON, mIconFiles[0], 0);
             for (s32 i = 0; i < mTargetPokemonCount; i++) {
-                mMenuManager.SetExtObjAnimation(1, i + 37, mIconFiles[1], 0);
+                mMenuManager.SetExtObjAnimation(1, i + FIELD_UPPER_TARGET_MENU_NEED_MOVE_ICON_FIRST, mIconFiles[1], 0);
             }
             for (s32 i = 0; i < mPartyCount; i++) {
-                mMenuManager.SetExtObjAnimation(1, i + 51, mIconFiles[i + 2], 0);
-                mMenuManager.SetExtObjAnimation(1, i + 44, mIconFiles[i + 9], 0);
+                mMenuManager.SetExtObjAnimation(1, i + FIELD_UPPER_TARGET_MENU_PARTY_MOVE_ICON_FIRST, mIconFiles[i + 2],
+                                                0);
+                mMenuManager.SetExtObjAnimation(1, i + FIELD_UPPER_TARGET_MENU_PARTY_ICON_FIRST, mIconFiles[i + 9], 0);
             }
-            mMenuManager.SetButtonVisible(1, 59, FALSE);
+            mMenuManager.SetButtonVisible(1, FIELD_UPPER_TARGET_MENU_PARTNER_MARK, FALSE);
             for (s32 i = 0; i < mPartyCount; i++) {
                 if (mHasMarker[i] == TRUE) {
-                    s32 iconX = mMenuManager.GetComponentX(1, i + 9);
-                    s32 iconY = mMenuManager.GetComponentY(1, i + 9);
-                    mMenuManager.SetComponentPosition(1, 59, iconX, iconY);
-                    mMenuManager.SetButtonVisible(1, 59, TRUE);
+                    s32 iconX = mMenuManager.GetComponentX(1, i + FIELD_UPPER_TARGET_MENU_PARTY_SLOT_MARK_FIRST);
+                    s32 iconY = mMenuManager.GetComponentY(1, i + FIELD_UPPER_TARGET_MENU_PARTY_SLOT_MARK_FIRST);
+                    mMenuManager.SetComponentPosition(1, FIELD_UPPER_TARGET_MENU_PARTNER_MARK, iconX, iconY);
+                    mMenuManager.SetButtonVisible(1, FIELD_UPPER_TARGET_MENU_PARTNER_MARK, TRUE);
                 }
             }
-            mMenuManager.InitLabelTextBox(1, 0, 0, FONT_FILE_15, -1, -1);
-            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 1), 48, 5, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 48, 17, 3, 1,
-                                        FALSE);
-            mMenuManager.InitLabelTextBox(1, 1, 1, FONT_FILE_15, -1, -1);
-            mMenuManager.PrintLabelText(1, 1, messages->GetMessage(MESSAGE_FILE_TARGET_OBJECT_NAMES, mTargetNameNumber),
-                                        44, 1, 1, 1, FALSE);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_TARGET_MENU_NEED_MOVE_LABEL, 0, FONT_FILE_15, -1, -1);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_TARGET_MENU_NEED_MOVE_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 1), 48, 5, 3, 1, FALSE);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_TARGET_MENU_NEED_MOVE_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 48, 17, 3, 1, FALSE);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_TARGET_MENU_NAME_LABEL, 1, FONT_FILE_15, -1, -1);
+            mMenuManager.PrintLabelText(1, FIELD_UPPER_TARGET_MENU_NAME_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_TARGET_OBJECT_NAMES, mTargetNameNumber), 44,
+                                        1, 1, 1, FALSE);
             for (s32 i = 0; i < 7; i++) {
                 SetMatchMarkerVisible(i, FALSE);
                 SetPartyButtonVisible(i, FALSE);
@@ -227,25 +233,25 @@ void CFieldUpperTarget::UpdateAfterVBlank() {
 }
 
 void CFieldUpperTarget::SetMatchMarkerVisible(s32 index, BOOL isVisible) {
-    mMenuManager.SetButtonVisible(1, index + 2, isVisible);
+    mMenuManager.SetButtonVisible(1, index + FIELD_UPPER_TARGET_MENU_MATCH_MARK_FIRST, isVisible);
 }
 
 void CFieldUpperTarget::SetPartyMemberMatched(s32 index, BOOL isMatched) {
     if (isMatched == TRUE) {
-        mMenuManager.SetButtonAnimation(1, index + 9, 1);
+        mMenuManager.SetButtonAnimation(1, index + FIELD_UPPER_TARGET_MENU_PARTY_SLOT_MARK_FIRST, 1);
         if (mHasMarker[index] != TRUE) {
             return;
         }
-        mMenuManager.SetButtonAnimation(1, 0x3b, 5);
+        mMenuManager.SetButtonAnimation(1, FIELD_UPPER_TARGET_MENU_PARTNER_MARK, 5);
         return;
     }
-    mMenuManager.SetButtonAnimation(1, index + 9, 0);
+    mMenuManager.SetButtonAnimation(1, index + FIELD_UPPER_TARGET_MENU_PARTY_SLOT_MARK_FIRST, 0);
     if (mHasMarker[index] != TRUE) {
         return;
     }
-    mMenuManager.SetButtonAnimation(1, 0x3b, 4);
+    mMenuManager.SetButtonAnimation(1, FIELD_UPPER_TARGET_MENU_PARTNER_MARK, 4);
 }
 
 void CFieldUpperTarget::SetPartyButtonVisible(s32 index, BOOL isVisible) {
-    mMenuManager.SetButtonVisible(1, index + 0x1e, isVisible);
+    mMenuManager.SetButtonVisible(1, index + FIELD_UPPER_TARGET_MENU_PARTY_TAG_MARK_FIRST, isVisible);
 }

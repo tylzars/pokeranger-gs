@@ -31,6 +31,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "menu_parts.h"
 
 CRangerNetScene::CRangerNetScene()
     : CMultiPlayMenuScene(TRUE), mBackupManager(NULL), mState(RANGER_NET_SCENE_INIT), mIsInputEnabled(FALSE),
@@ -1425,11 +1426,11 @@ void CRangerNetScene::LoadMenuResource() {
     InitBlendClearAndViewport();
     for (s32 i = 0; i < 4; i++) {
         mMenuManager.SetButtonPriority(0, i, 3);
-        mMenuManager.SetButtonPriority(0, i + 10, 3);
-        mMenuManager.SetButtonPriority(0, i + 14, 3);
-        mMenuManager.SetButtonPriority(0, i + 18, 3);
+        mMenuManager.SetButtonPriority(0, i + RANGER_NET_LOWER_MENU_BEACON_MARK_FIRST, 3);
+        mMenuManager.SetButtonPriority(0, i + RANGER_NET_LOWER_MENU_WIFI_MARK_FIRST, 3);
+        mMenuManager.SetButtonPriority(0, i + RANGER_NET_LOWER_MENU_STATE_MARK_FIRST, 3);
     }
-    mMenuManager.SetButtonVisible(0, 25, FALSE);
+    mMenuManager.SetButtonVisible(0, RANGER_NET_LOWER_MENU_CANCEL_BUTTON, FALSE);
     ShowLinkLevelButton(RANGER_NET_LINK_ICON_NONE);
     struct BackupManager *backupManager = new BackupManager(1);
     mBackupManager = backupManager;
@@ -1568,13 +1569,13 @@ void CRangerNetScene::ReleaseMenuResource() {
 }
 
 void CMultiPlayMenuScene::InitRangerNetLabels() {
-    mMenuManager.InitLabelTextBox(0, 5, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 6, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 7, 2, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 8, 3, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1a, 4, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x16, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, RANGER_NET_LOWER_MENU_CHOICE_LABEL_FIRST, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, RANGER_NET_LOWER_MENU_CHOICE_2_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, RANGER_NET_LOWER_MENU_CHOICE_3_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, RANGER_NET_LOWER_MENU_CHOICE_4_LABEL, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, RANGER_NET_UPPER_MENU_INFO_LABEL, 0, FONT_FILE_15, -1, -1);
 }
 
 void CRangerNetScene::InitBlendClearAndViewport() {
@@ -1816,31 +1817,31 @@ s32 CRangerNetScene::UpdateKeyInput() {
     isHandled = TRUE;
     pressed = gKeyInput.GetPadKey()->mPressed;
     if ((u16) (pressed & PAD_KEY_B) != 0) {
-        OnButtonPressed(4);
+        OnButtonPressed(RANGER_NET_LOWER_MENU_BACK_BUTTON);
     } else if ((u16) (pressed & PAD_KEY_A) != 0) {
         buttonId = mButtons->GetSelectedButtonId();
         if (buttonId != -1) {
             OnButtonPressed(buttonId);
         } else if (mPrompt->IsShown() != FALSE) {
             if (mPromptCursor->IsOnLeft() != FALSE) {
-                mPrompt->OnButtonPressed(0x1f);
+                mPrompt->OnButtonPressed(RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON);
             } else {
-                mPrompt->OnButtonPressed(0x20);
+                mPrompt->OnButtonPressed(RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON);
             }
         } else if (mConfirmButton->IsShown() != FALSE) {
-            mConfirmButton->OnButtonPressed(0x23);
+            mConfirmButton->OnButtonPressed(RANGER_NET_LOWER_MENU_CONFIRM_BUTTON);
         }
     } else if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0) {
         if (mPrompt->IsShown() != FALSE) {
             mPromptCursor->MoveLeft();
         } else if (mPageButtons->IsShown() != FALSE && mPageButtons->IsPrevButtonShown() != FALSE) {
-            mPageButtons->OnButtonPressed(0x21);
+            mPageButtons->OnButtonPressed(RANGER_NET_LOWER_MENU_PREV_BUTTON);
         }
     } else if ((u16) (pressed & PAD_KEY_DIRECTION_RIGHT) != 0) {
         if (mPrompt->IsShown() != FALSE) {
             mPromptCursor->MoveRight();
         } else if (mPageButtons->IsShown() != FALSE && mPageButtons->IsNextButtonShown() != FALSE) {
-            mPageButtons->OnButtonPressed(0x22);
+            mPageButtons->OnButtonPressed(RANGER_NET_LOWER_MENU_NEXT_BUTTON);
         }
     } else if ((u16) (pressed & PAD_KEY_DIRECTION_UP) != 0) {
         if (mButtons->SelectUp() != FALSE) {
@@ -1868,24 +1869,24 @@ s32 CRangerNetScene::OnButtonPressed(s32 buttonId) {
 void CRangerNetScene::ShowLinkLevelButton(s32 kind) {
     switch (kind) {
         case RANGER_NET_LINK_ICON_NONE:
-            mMenuManager.SetButtonVisible(0, 0x17, FALSE);
-            mMenuManager.SetButtonVisible(0, 0x18, FALSE);
+            mMenuManager.SetButtonVisible(0, RANGER_NET_LOWER_MENU_WM_LINK_ICON, FALSE);
+            mMenuManager.SetButtonVisible(0, RANGER_NET_LOWER_MENU_WIFI_LINK_ICON, FALSE);
             ClearLinkLevelButton();
             break;
         case RANGER_NET_LINK_ICON_WCM:
-            mMenuManager.SetButtonVisible(0, 0x17, FALSE);
-            mMenuManager.SetButtonVisible(0, 0x18, TRUE);
-            SetLinkLevelButton(0, 0x18, LINK_LEVEL_SOURCE_WIFI);
+            mMenuManager.SetButtonVisible(0, RANGER_NET_LOWER_MENU_WM_LINK_ICON, FALSE);
+            mMenuManager.SetButtonVisible(0, RANGER_NET_LOWER_MENU_WIFI_LINK_ICON, TRUE);
+            SetLinkLevelButton(0, RANGER_NET_LOWER_MENU_WIFI_LINK_ICON, LINK_LEVEL_SOURCE_WIFI);
             break;
         case RANGER_NET_LINK_ICON_WM:
-            mMenuManager.SetButtonVisible(0, 0x17, TRUE);
-            mMenuManager.SetButtonVisible(0, 0x18, FALSE);
-            SetLinkLevelButton(0, 0x17, LINK_LEVEL_SOURCE_WM);
+            mMenuManager.SetButtonVisible(0, RANGER_NET_LOWER_MENU_WM_LINK_ICON, TRUE);
+            mMenuManager.SetButtonVisible(0, RANGER_NET_LOWER_MENU_WIFI_LINK_ICON, FALSE);
+            SetLinkLevelButton(0, RANGER_NET_LOWER_MENU_WM_LINK_ICON, LINK_LEVEL_SOURCE_WM);
             break;
         case RANGER_NET_LINK_ICON_BEACON:
-            mMenuManager.SetButtonVisible(0, 0x17, TRUE);
-            mMenuManager.SetButtonVisible(0, 0x18, FALSE);
-            SetLinkLevelButton(0, 0x17, LINK_LEVEL_SOURCE_SCENE);
+            mMenuManager.SetButtonVisible(0, RANGER_NET_LOWER_MENU_WM_LINK_ICON, TRUE);
+            mMenuManager.SetButtonVisible(0, RANGER_NET_LOWER_MENU_WIFI_LINK_ICON, FALSE);
+            SetLinkLevelButton(0, RANGER_NET_LOWER_MENU_WM_LINK_ICON, LINK_LEVEL_SOURCE_SCENE);
             break;
     }
 }
@@ -2487,8 +2488,8 @@ void RangerNetBanner::Init(CRangerNetScene *scene, MenuManager *menuManager) {
         mBannerActors[i] = new CActor();
         mBannerActors[i]->SetData(bannerData, NULL);
     }
-    mMenuManager->SetButtonPriority(0, 0x2f, 3);
-    mMenuManager->SetButtonVisible(0, 0x2f, FALSE);
+    mMenuManager->SetButtonPriority(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 3);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_BANNER_ICON, FALSE);
 }
 
 void RangerNetBanner::Release() {
@@ -2533,7 +2534,7 @@ void RangerNetBanner::Update() {
     }
     if (HasFlag(RANGER_NET_BANNER_GROWING)) {
         if (mScaleFrames >= 60) {
-            mMenuManager->SetButtonScale(0, 0x2f, 0x1000, 0x1000);
+            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0x1000, 0x1000);
             ClearFlags(RANGER_NET_BANNER_GROWING);
             if (mIsRising != FALSE) {
                 SetFlags(RANGER_NET_BANNER_SCROLL_UP | RANGER_NET_BANNER_PULSE_SHRINKING);
@@ -2544,7 +2545,7 @@ void RangerNetBanner::Update() {
         } else {
             scale = ((s64) (mScaleFrames << 12) << 12) / 0x3c000;
             if (scale > 0) {
-                mMenuManager->SetButtonScale(0, 0x2f, scale, 0x1000);
+                mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, 0x1000);
             }
             mScaleFrames++;
         }
@@ -2553,35 +2554,35 @@ void RangerNetBanner::Update() {
         scale = ((s64) (0xa000 - (mScaleFrames << 12)) << 12) / 0xa000;
         scale = FX_Mul(scale, 0x4cd) + 0xb33;
         if (scale <= 0xb33) {
-            mMenuManager->SetButtonScale(0, 0x2f, 0xb33, 0x1000);
+            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0xb33, 0x1000);
             ClearFlags(RANGER_NET_BANNER_PULSE_SHRINKING);
             SetFlags(RANGER_NET_BANNER_PULSE_GROWING);
             mScaleFrames = 0;
         } else {
-            mMenuManager->SetButtonScale(0, 0x2f, scale, 0x1000);
+            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, 0x1000);
             mScaleFrames++;
         }
     } else if (HasFlag(RANGER_NET_BANNER_PULSE_GROWING)) {
         scale = ((s64) (mScaleFrames << 12) << 12) / 0xa000;
         scale = FX_Mul(scale, 0x4cd) + 0xb33;
         if (scale >= 0x1000) {
-            mMenuManager->SetButtonScale(0, 0x2f, 0x1000, 0x1000);
+            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0x1000, 0x1000);
             ClearFlags(RANGER_NET_BANNER_PULSE_GROWING);
             SetFlags(RANGER_NET_BANNER_PULSE_SHRINKING);
             mScaleFrames = 0;
         } else {
-            mMenuManager->SetButtonScale(0, 0x2f, scale, 0x1000);
+            mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, 0x1000);
             mScaleFrames++;
         }
     }
     if (HasFlag(RANGER_NET_BANNER_CLOSING)) {
         if (mScaleFrames >= 30) {
-            mMenuManager->SetButtonVisible(0, 0x2f, FALSE);
+            mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_BANNER_ICON, FALSE);
             ClearFlags(RANGER_NET_BANNER_CLOSING);
         } else {
             scale = ((s64) ((30 - mScaleFrames) << 12) << 12) / 0x3c000;
             if (scale > 0) {
-                mMenuManager->SetButtonScale(0, 0x2f, scale, 0x1000);
+                mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, scale, 0x1000);
             }
             mScaleFrames++;
         }
@@ -2673,8 +2674,8 @@ void RangerNetBanner::StartBannerUp(s32 kind) {
     shownActor->SetPositionXY(0, 0);
     mMoveFrames = 0;
     mIsRising = TRUE;
-    mMenuManager->SetButtonVisible(0, 0x2f, TRUE);
-    mMenuManager->SetButtonScale(0, 0x2f, 0x32, 0x1000);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_BANNER_ICON, TRUE);
+    mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0x32, 0x1000);
     mScaleFrames = 0;
 }
 
@@ -2695,8 +2696,8 @@ void RangerNetBanner::StartBannerDown(s32 kind) {
     shownActor->SetPositionXY(0, -0x80000);
     mMoveFrames = 0;
     mIsRising = FALSE;
-    mMenuManager->SetButtonVisible(0, 0x2f, TRUE);
-    mMenuManager->SetButtonScale(0, 0x2f, 0x32, 0x1000);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_BANNER_ICON, TRUE);
+    mMenuManager->SetButtonScale(0, RANGER_NET_LOWER_MENU_BANNER_ICON, 0x32, 0x1000);
     mScaleFrames = 0;
 }
 
@@ -2709,7 +2710,7 @@ void RangerNetBanner::ClearBanner() {
     mBannerActor = NULL;
     mMoveFrames = 0;
     mScaleFrames = 0;
-    mMenuManager->SetButtonVisible(0, 0x2f, FALSE);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_BANNER_ICON, FALSE);
     ClearScreen();
 }
 
@@ -2774,7 +2775,7 @@ void RangerNetWaitAnim::SetVisible(s32 isVisible) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        mMenuManager->SetButtonVisible(0, i + 0x2b, isVisible);
+        mMenuManager->SetButtonVisible(0, i + RANGER_NET_LOWER_MENU_WAIT_MARK_FIRST, isVisible);
     }
 }
 
@@ -2793,9 +2794,9 @@ void RangerNetWaitAnim::ApplyAnimation() {
 
     for (i = 0; i < 3; i++) {
         if (mLitIndex == i) {
-            mMenuManager->SetButtonAnimation(0, i + 0x2b, 0x11);
+            mMenuManager->SetButtonAnimation(0, i + RANGER_NET_LOWER_MENU_WAIT_MARK_FIRST, 0x11);
         } else {
-            mMenuManager->SetButtonAnimation(0, i + 0x2b, 0x10);
+            mMenuManager->SetButtonAnimation(0, i + RANGER_NET_LOWER_MENU_WAIT_MARK_FIRST, 0x10);
         }
     }
 }
@@ -2816,32 +2817,32 @@ void RangerNetPrompt::Init(CRangerNetScene *scene, MenuManager *menuManager, Mes
     mScene = scene;
     mMenuManager = menuManager;
     mMessageFiles = messageFiles;
-    mMenuManager->SetButtonPriority(0, 0x1f, 1);
-    mMenuManager->SetButtonPriority(0, 0x20, 1);
+    mMenuManager->SetButtonPriority(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, 1);
+    mMenuManager->SetButtonPriority(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, 1);
     Hide();
 }
 
 void RangerNetPrompt::Show(s32 firstAction, s32 secondAction) {
     mFirstAction = firstAction;
     mSecondAction = secondAction;
-    mMenuManager->SetButtonVisible(0, 0x1f, TRUE);
-    mMenuManager->SetButtonAnimation(0, 0x1f, 6);
-    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 8), 0x2c, 0, 1, 1,
-                                 FALSE);
-    mMenuManager->SetButtonVisible(0, 0x20, TRUE);
-    mMenuManager->SetButtonAnimation(0, 0x20, 8);
-    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 9), 0x8c, 0, 1, 1,
-                                 FALSE);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, TRUE);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, 6);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL,
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 8), 0x2c, 0, 1, 1, FALSE);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, TRUE);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, 8);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL,
+                                 mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 9), 0x8c, 0, 1, 1, FALSE);
     mState = RANGER_NET_PROMPT_READY;
     mScene->ShowPromptCursor(FALSE);
 }
 
 void RangerNetPrompt::Hide() {
-    mMenuManager->SetButtonVisible(0, 0x1f, FALSE);
-    mMenuManager->SetButtonAnimation(0, 0x1f, 6);
-    mMenuManager->SetButtonVisible(0, 0x20, FALSE);
-    mMenuManager->SetButtonAnimation(0, 0x20, 8);
-    mMenuManager->ClearLabel(0, 0x1a, 0);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, FALSE);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, 6);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, FALSE);
+    mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, 8);
+    mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL, 0);
     mState = RANGER_NET_PROMPT_HIDDEN;
     mScene->HidePromptCursor();
 }

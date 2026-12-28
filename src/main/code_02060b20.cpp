@@ -11,6 +11,7 @@
 #include "main/code_0205f000.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 static char sNumberFormat[] = "%03d";
 
@@ -50,21 +51,24 @@ void PokemonDetail::ReadPokemonData() {
 }
 
 void PokemonDetail::InitTextBoxes() {
-    mMenuManager->InitLabelTextBox(1, 0, 0, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 1, 1, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 2, 2, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 3, 3, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 4, 4, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 5, 5, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 6, 6, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 7, 7, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 0xa, 8, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, POKEMON_DETAIL_MENU_GROUP_HEADING_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, POKEMON_DETAIL_MENU_GROUP_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, POKEMON_DETAIL_MENU_ASSIST_HEADING_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, POKEMON_DETAIL_MENU_ASSIST_KIND_LABEL, 3, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, POKEMON_DETAIL_MENU_FIELD_MOVE_HEADING_LABEL, 4, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, POKEMON_DETAIL_MENU_FIELD_MOVE_LABEL, 5, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, POKEMON_DETAIL_MENU_NAME_LABEL, 6, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, POKEMON_DETAIL_MENU_NUMBER_LABEL, 7, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, POKEMON_DETAIL_MENU_CAPTURE_HINT_LABEL, 8, FONT_FILE_15, -1, -1);
 }
 
 void PokemonDetail::PrintHeadings() {
-    mMenuManager->PrintLabelText(1, 0, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 3), 0, 1, 3, 0, FALSE);
-    mMenuManager->PrintLabelText(1, 2, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 4), 0, 1, 3, 0, FALSE);
-    mMenuManager->PrintLabelText(1, 4, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 0, 1, 3, 0, FALSE);
+    mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_GROUP_HEADING_LABEL,
+                                 gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 3), 0, 1, 3, 0, FALSE);
+    mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_ASSIST_HEADING_LABEL,
+                                 gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 4), 0, 1, 3, 0, FALSE);
+    mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_FIELD_MOVE_HEADING_LABEL,
+                                 gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 0, 1, 3, 0, FALSE);
 }
 
 void PokemonDetail::PrintPokemonText() {
@@ -74,67 +78,75 @@ void PokemonDetail::PrintPokemonText() {
 
     messages = &gMessageFiles;
     if (mBrowserState > BROWSER_ENTRY_LISTED) {
-        mMenuManager->PrintLabelText(1, 1, messages->GetMessage(MESSAGE_FILE_ASSIST_RATES, mAssistRateIndex + 1), 0x26,
-                                     1, 1, 1, FALSE);
-    }
-    if (mBrowserState > BROWSER_ENTRY_MET) {
-        mMenuManager->PrintLabelText(1, 3, messages->GetMessage(MESSAGE_FILE_ASSIST_KINDS, mAssistKind + 1), 0x26, 1, 1,
+        mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_GROUP_LABEL,
+                                     messages->GetMessage(MESSAGE_FILE_ASSIST_RATES, mAssistRateIndex + 1), 0x26, 1, 1,
                                      1, FALSE);
     }
     if (mBrowserState > BROWSER_ENTRY_MET) {
-        mMenuManager->PrintLabelText(1, 5, messages->GetMessage(MESSAGE_FILE_FIELD_MOVES, mFieldMoveKind + 1), 0x26, 1,
-                                     1, 1, FALSE);
+        mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_ASSIST_KIND_LABEL,
+                                     messages->GetMessage(MESSAGE_FILE_ASSIST_KINDS, mAssistKind + 1), 0x26, 1, 1, 1,
+                                     FALSE);
+    }
+    if (mBrowserState > BROWSER_ENTRY_MET) {
+        mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_FIELD_MOVE_LABEL,
+                                     messages->GetMessage(MESSAGE_FILE_FIELD_MOVES, mFieldMoveKind + 1), 0x26, 1, 1, 1,
+                                     FALSE);
     }
     if (mBrowserState > BROWSER_ENTRY_UNKNOWN) {
-        mMenuManager->PrintLabelText(1, 6, messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumber), 0x22, 2, 1,
-                                     1, TRUE);
+        mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NAME_LABEL,
+                                     messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumber), 0x22, 2, 1, 1,
+                                     TRUE);
     }
     number = LookupShownNumber(mPokemonId);
     if (mPokemonId >= 0x1f4) {
         number = gSaveData.GetMultiPartnerIndex() + 1;
         if (number == 0xdf) {
             number = 1;
-            mMenuManager->PrintLabelText(number, 7, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 0x10), 0xe, 0, 7,
-                                         0, FALSE);
+            mMenuManager->PrintLabelText(number, POKEMON_DETAIL_MENU_NUMBER_LABEL,
+                                         messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 0x10), 0xe, 0, 7, 0, FALSE);
         } else {
-            mMenuManager->PrintLabelText(1, 7, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 8), 0xe, 0, 7, 0,
-                                         FALSE);
+            mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NUMBER_LABEL,
+                                         messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 8), 0xe, 0, 7, 0, FALSE);
         }
     } else if (number <= 0x12d) {
-        mMenuManager->PrintLabelText(1, 7, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 5), 0xe, 0, 7, 0, FALSE);
+        mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NUMBER_LABEL,
+                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 5), 0xe, 0, 7, 0, FALSE);
     } else {
         number -= 0x12d;
-        mMenuManager->PrintLabelText(1, 7, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 7), 0xe, 0, 7, 0, FALSE);
+        mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NUMBER_LABEL,
+                                     messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 7), 0xe, 0, 7, 0, FALSE);
     }
     OS_SPrintf(numberText, sNumberFormat, number);
-    mMenuManager->PrintLabelText(1, 7, numberText, 0x1b, 0, 7, 0, FALSE);
+    mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_NUMBER_LABEL, numberText, 0x1b, 0, 7, 0, FALSE);
     if (mPokemonId >= 0x1f4) {
-        mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, 0x1f1), 4, 1, 0xb,
-                                     0, FALSE);
+        mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_CAPTURE_HINT_LABEL,
+                                     messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, 0x1f1), 4, 1, 0xb, 0,
+                                     FALSE);
         return;
     }
     if (mBrowserState <= BROWSER_ENTRY_MET) {
         return;
     }
-    mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, mBrowserNumber), 4, 1,
-                                 0xb, 0, FALSE);
+    mMenuManager->PrintLabelText(1, POKEMON_DETAIL_MENU_CAPTURE_HINT_LABEL,
+                                 messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, mBrowserNumber), 4, 1, 0xb, 0,
+                                 FALSE);
 }
 
 void PokemonDetail::RefreshVisibility() {
-    mMenuManager->SetButtonVisible(1, 0xb, FALSE);
-    mMenuManager->SetExtObjVisible(1, 0xe, FALSE);
-    mMenuManager->SetExtObjVisible(1, 0xd, FALSE);
-    mMenuManager->SetExtObjVisible(1, 0xc, FALSE);
+    mMenuManager->SetButtonVisible(1, POKEMON_DETAIL_MENU_FIELD_MOVE_LEVEL_ICON, FALSE);
+    mMenuManager->SetExtObjVisible(1, POKEMON_DETAIL_MENU_POKEMON_IMAGE, FALSE);
+    mMenuManager->SetExtObjVisible(1, POKEMON_DETAIL_MENU_ASSIST_ICON, FALSE);
+    mMenuManager->SetExtObjVisible(1, POKEMON_DETAIL_MENU_FIELD_MOVE_ICON, FALSE);
     if (mBrowserState > BROWSER_ENTRY_MET) {
-        mMenuManager->SetButtonAnimation(1, 0xb, mButtonAnim);
-        mMenuManager->SetButtonVisible(1, 0xb, TRUE);
-        mMenuManager->SetExtObjVisible(1, 0xd, TRUE);
-        mMenuManager->SetExtObjVisible(1, 0xc, TRUE);
+        mMenuManager->SetButtonAnimation(1, POKEMON_DETAIL_MENU_FIELD_MOVE_LEVEL_ICON, mButtonAnim);
+        mMenuManager->SetButtonVisible(1, POKEMON_DETAIL_MENU_FIELD_MOVE_LEVEL_ICON, TRUE);
+        mMenuManager->SetExtObjVisible(1, POKEMON_DETAIL_MENU_ASSIST_ICON, TRUE);
+        mMenuManager->SetExtObjVisible(1, POKEMON_DETAIL_MENU_FIELD_MOVE_ICON, TRUE);
     }
     if (mBrowserState <= BROWSER_ENTRY_UNKNOWN) {
         return;
     }
-    mMenuManager->SetExtObjVisible(1, 0xe, TRUE);
+    mMenuManager->SetExtObjVisible(1, POKEMON_DETAIL_MENU_POKEMON_IMAGE, TRUE);
 }
 
 SubMapMarkerScreen::SubMapMarkerScreen() {}
@@ -207,62 +219,63 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
     }
     mMenuManager->StartLoadMenu(1, FILE_MAP_MENU, 0x2220, 0x2c00, 0, 1, 0);
     if (mHidesFirstAreas == 1) {
-        mMenuManager->QueueScreenCopy(1, 0);
-        mMenuManager->SetButtonAnimation(1, 0, 12);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_FIRST_AREAS_HIDDEN);
+        mMenuManager->SetButtonAnimation(1, MAP_MENU_COCONA_VILLAGE_BUTTON, 12);
     }
     if (mAreaFlags[3] == 0) {
-        mMenuManager->QueueScreenCopy(1, 1);
-        mMenuManager->QueueScreenCopy(1, 2);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_AREA_FLAG_3_HIDDEN_1);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_AREA_FLAG_3_HIDDEN_2);
     }
     if (mAreaFlags[15] == 0) {
-        mMenuManager->QueueScreenCopy(1, 3);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_TILT_VILLAGE_HIDDEN);
     }
     if (mAreaFlags[22] == 0) {
-        mMenuManager->QueueScreenCopy(1, 4);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_FALDERA_VOLCANO_HIDDEN);
     }
     if (mAreaFlags[23] == 0) {
-        mMenuManager->QueueScreenCopy(1, 5);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_AQUA_RESORT_HIDDEN);
     }
     if (mAreaFlags[30] == 0) {
-        mMenuManager->QueueScreenCopy(1, 6);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_TILIKULE_MONUMENT_HIDDEN);
     }
     if (mAreaFiveValue == 1) {
-        mMenuManager->QueueScreenCopy(1, 7);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_UNDERSEA_CAVERN_OPEN);
     }
     if (mAreaFlags[32] == 0) {
-        mMenuManager->QueueScreenCopy(1, 8);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_MOUNT_LAYUDA_HIDDEN);
     }
     if (mAreaSevenValue != 0) {
-        mMenuManager->QueueScreenCopy(1, 9);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_RAINBOW_DAIS_OPEN);
     }
     if (mAreaEightValue != 0) {
-        mMenuManager->QueueScreenCopy(1, 10);
+        mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_SKY_FORTRESS_OPEN);
     }
-    mMenuManager->SetButtonVisible(1, 0, FALSE);
-    mMenuManager->SetButtonVisible(1, 1, FALSE);
-    mMenuManager->SetButtonVisible(1, 2, FALSE);
-    mMenuManager->SetButtonVisible(1, 3, FALSE);
-    mMenuManager->SetButtonVisible(1, 4, FALSE);
-    mMenuManager->SetButtonVisible(1, 5, FALSE);
-    mMenuManager->SetButtonVisible(1, 6, FALSE);
-    mMenuManager->SetButtonVisible(1, 7, FALSE);
-    mMenuManager->SetButtonVisible(1, 8, FALSE);
-    mMenuManager->SetButtonVisible(1, 9, FALSE);
-    mMenuManager->SetButtonVisible(1, 11, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_COCONA_VILLAGE_BUTTON, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_TILT_VILLAGE_BUTTON, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_FALDERA_VOLCANO_BUTTON, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_AQUA_RESORT_BUTTON, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_TILIKULE_MONUMENT_BUTTON, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_UNDERSEA_CAVERN_BUTTON, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_MOUNT_LAYUDA_BUTTON, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_RAINBOW_DAIS_BUTTON, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_SKY_FORTRESS_BUTTON, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_OLD_MANSION_BUTTON, FALSE);
+    mMenuManager->SetButtonVisible(1, MAP_MENU_CLOSE_BUTTON, FALSE);
     mMenuManager->SetButtonVisible(1, buttonId, TRUE);
     mapId = GetSaveBlock()->mMapId;
     pairIndex = gFieldMapDataManage.GetRow(mapId)->mAreaNumber * 2;
     markerX = gSubMapMarkerPositions[pairIndex];
     if (markerX != 0) {
-        mMenuManager->SetComponentPosition(1, 10, markerX - 8, gSubMapMarkerPositions[pairIndex + 1] - 16);
-        mMenuManager->SetButtonVisible(1, 10, TRUE);
+        mMenuManager->SetComponentPosition(1, MAP_MENU_PLAYER_POSITION_MARK, markerX - 8,
+                                           gSubMapMarkerPositions[pairIndex + 1] - 16);
+        mMenuManager->SetButtonVisible(1, MAP_MENU_PLAYER_POSITION_MARK, TRUE);
         if (GetBlockPlayerSex(GetSaveBlock()) == 1) {
-            mMenuManager->SetButtonAnimation(1, 10, 1);
+            mMenuManager->SetButtonAnimation(1, MAP_MENU_PLAYER_POSITION_MARK, 1);
         }
     } else {
-        mMenuManager->SetButtonVisible(1, 10, FALSE);
+        mMenuManager->SetButtonVisible(1, MAP_MENU_PLAYER_POSITION_MARK, FALSE);
     }
     gFieldMapDataManage.GetRow(mapId);
-    mMenuManager->InitLabelTextBox(1, 12, 0, FONT_FILE_15, -1, -1);
-    mMenuManager->QueueScreenCopy(1, 12);
+    mMenuManager->InitLabelTextBox(1, MAP_MENU_REGION_NAME_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager->QueueScreenCopy(1, MAP_MENU_COPY_TOP_BAR);
 }

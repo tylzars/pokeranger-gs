@@ -13,6 +13,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CBrowserScene::CBrowserScene() {
     gSoundManager.ResetToMenuGroup();
@@ -118,40 +119,56 @@ void CBrowserScene::LoadResource() {
     messageFiles->FindOrLoad(MESSAGE_FILE_BROWSER_CAPTURE_HINTS);
     mMenuManager.Init(1, 0);
     mMenuManager.StartLoadMenu(0, FILE_BROWSER_MENU, 0x2b00, 0x4000, 0, 1, 0);
-    mMenuManager.InitLabelTextBox(0, 29, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 30, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 13, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 14, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 15, 2, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 16, 3, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 17, 4, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 18, 5, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 19, 6, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 20, 7, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 21, 8, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 22, 9, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 23, 10, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 24, 11, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 25, 12, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 26, 13, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 27, 14, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 28, 15, FONT_FILE_15, -1, -1);
-    mMenuManager.SetComponentPosition(0, 13, mMenuManager.GetComponentX(0, 13), mMenuManager.GetComponentY(0, 13) + 1);
-    mMenuManager.SetComponentPosition(0, 14, mMenuManager.GetComponentX(0, 14), mMenuManager.GetComponentY(0, 14) - 2);
-    mMenuManager.SetComponentPosition(0, 15, mMenuManager.GetComponentX(0, 15), mMenuManager.GetComponentY(0, 15) - 2);
-    mMenuManager.SetComponentPosition(0, 16, mMenuManager.GetComponentX(0, 16), mMenuManager.GetComponentY(0, 16) - 1);
-    mMenuManager.SetComponentPosition(0, 17, mMenuManager.GetComponentX(0, 17), mMenuManager.GetComponentY(0, 17) - 2);
-    mMenuManager.SetComponentPosition(0, 18, mMenuManager.GetComponentX(0, 18), mMenuManager.GetComponentY(0, 18) - 1);
-    mMenuManager.SetComponentPosition(0, 19, mMenuManager.GetComponentX(0, 19), mMenuManager.GetComponentY(0, 19) - 2);
-    mMenuManager.SetComponentPosition(0, 20, mMenuManager.GetComponentX(0, 20), mMenuManager.GetComponentY(0, 20) - 2);
-    mMenuManager.SetComponentPosition(0, 21, mMenuManager.GetComponentX(0, 21), mMenuManager.GetComponentY(0, 21) - 2);
-    mMenuManager.SetComponentPosition(0, 22, mMenuManager.GetComponentX(0, 22), mMenuManager.GetComponentY(0, 22) - 2);
-    mMenuManager.SetComponentPosition(0, 23, mMenuManager.GetComponentX(0, 23), mMenuManager.GetComponentY(0, 23) - 2);
-    mMenuManager.SetComponentPosition(0, 24, mMenuManager.GetComponentX(0, 24), mMenuManager.GetComponentY(0, 24) - 2);
-    mMenuManager.SetComponentPosition(0, 25, mMenuManager.GetComponentX(0, 25), mMenuManager.GetComponentY(0, 25) - 2);
-    mMenuManager.SetComponentPosition(0, 26, mMenuManager.GetComponentX(0, 26), mMenuManager.GetComponentY(0, 26) - 2);
-    mMenuManager.SetComponentPosition(0, 27, mMenuManager.GetComponentX(0, 27), mMenuManager.GetComponentY(0, 27) - 2);
-    mMenuManager.SetComponentPosition(0, 28, mMenuManager.GetComponentX(0, 28), mMenuManager.GetComponentY(0, 28) - 2);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_ROW_NUMBER_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_ROW_NAME_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_VIEW_NAME_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_COUNT_HEADING_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_COUNT_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_CURSOR_NAME_LABEL, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_SEARCH_LABEL, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_AREA_LABEL, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_GROUP_NAME_LABEL_FIRST, 6, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_GROUP_NAME_LABEL_2, 7, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_GROUP_NAME_LABEL_3, 8, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_GROUP_NAME_LABEL_4, 9, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_GROUP_NAME_LABEL_5, 10, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_GROUP_NAME_LABEL_6, 11, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_GROUP_NAME_LABEL_7, 12, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_GROUP_NAME_LABEL_8, 13, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_GROUP_NAME_LABEL_9, 14, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, BROWSER_MENU_GROUP_NAME_LABEL_10, 15, FONT_FILE_15, -1, -1);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_VIEW_NAME_LABEL, mMenuManager.GetComponentX(0, 13),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_VIEW_NAME_LABEL) + 1);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_COUNT_HEADING_LABEL, mMenuManager.GetComponentX(0, 14),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_COUNT_HEADING_LABEL) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_COUNT_LABEL, mMenuManager.GetComponentX(0, 15),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_COUNT_LABEL) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_CURSOR_NAME_LABEL, mMenuManager.GetComponentX(0, 16),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_CURSOR_NAME_LABEL) - 1);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL, mMenuManager.GetComponentX(0, 17),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_SEARCH_LABEL) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_AREA_LABEL, mMenuManager.GetComponentX(0, 18),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_AREA_LABEL) - 1);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_NAME_LABEL_FIRST, mMenuManager.GetComponentX(0, 19),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_GROUP_NAME_LABEL_FIRST) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_NAME_LABEL_2, mMenuManager.GetComponentX(0, 20),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_GROUP_NAME_LABEL_2) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_NAME_LABEL_3, mMenuManager.GetComponentX(0, 21),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_GROUP_NAME_LABEL_3) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_NAME_LABEL_4, mMenuManager.GetComponentX(0, 22),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_GROUP_NAME_LABEL_4) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_NAME_LABEL_5, mMenuManager.GetComponentX(0, 23),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_GROUP_NAME_LABEL_5) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_NAME_LABEL_6, mMenuManager.GetComponentX(0, 24),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_GROUP_NAME_LABEL_6) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_NAME_LABEL_7, mMenuManager.GetComponentX(0, 25),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_GROUP_NAME_LABEL_7) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_NAME_LABEL_8, mMenuManager.GetComponentX(0, 26),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_GROUP_NAME_LABEL_8) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_NAME_LABEL_9, mMenuManager.GetComponentX(0, 27),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_GROUP_NAME_LABEL_9) - 2);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_NAME_LABEL_10, mMenuManager.GetComponentX(0, 28),
+                                      mMenuManager.GetComponentY(0, BROWSER_MENU_GROUP_NAME_LABEL_10) - 2);
     savedCount = gSaveData.GetSceneArg(0);
     savedViewKind = gSaveData.GetSceneArg(1);
     savedFilterValue = gSaveData.GetSceneArg(2);
@@ -165,7 +182,9 @@ void CBrowserScene::LoadResource() {
         mCompleteCount = savedCount - 1;
     }
     BuildList(mListedViewKind);
-    mMenuManager.CreateScrollList(7, mListedCount, 256, 16, 40, 208, 112, 6, 7, 8, 9, 2);
+    mMenuManager.CreateScrollList(7, mListedCount, 256, 16, 40, 208, 112, BROWSER_MENU_SCROLL_UP_BUTTON,
+                                  BROWSER_MENU_SCROLL_DOWN_BUTTON, BROWSER_MENU_SCROLL_BAR_BUTTON,
+                                  BROWSER_MENU_ROW_CURSOR, 2);
     mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
     if (savedCount == 0) {
         for (i = 0; i < 7; i++) {
@@ -179,14 +198,14 @@ void CBrowserScene::LoadResource() {
         RedrawRows();
     }
     if (mListedViewKind == BROWSER_VIEW_LIST) {
-        mMenuManager.PrintLabelText(0, 14, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 6), 40, 2, 5, 1,
-                                    FALSE);
+        mMenuManager.PrintLabelText(0, BROWSER_MENU_COUNT_HEADING_LABEL,
+                                    messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 6), 40, 2, 5, 1, FALSE);
     } else {
-        mMenuManager.PrintLabelText(0, 14, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 8), 40, 2, 5, 1,
-                                    FALSE);
+        mMenuManager.PrintLabelText(0, BROWSER_MENU_COUNT_HEADING_LABEL,
+                                    messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 8), 40, 2, 5, 1, FALSE);
     }
     OS_SPrintf(countText, "%03d", mShownCount);
-    mMenuManager.PrintLabelText(0, 15, countText, 16, 2, 5, 1, FALSE);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_COUNT_LABEL, countText, 16, 2, 5, 1, FALSE);
     mMenuManager.SetButtonPriority(0, BROWSER_BUTTON_CONFIRM, 1);
     SetupView();
     DrawViewText();
@@ -439,16 +458,18 @@ BOOL CBrowserScene::UpdateGroupView() {
     if (mMenuManager.GetPressedButtonId(1) == BROWSER_BUTTON_CONFIRM) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
         mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
-        buttonX = mMenuManager.GetComponentX(0, 0x11);
-        mMenuManager.SetComponentPosition(0, 0x11, buttonX, mMenuManager.GetComponentY(0, 0x11) + 1);
+        buttonX = mMenuManager.GetComponentX(0, BROWSER_MENU_SEARCH_LABEL);
+        mMenuManager.SetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL, buttonX,
+                                          mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
         return TRUE;
     }
     if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_A) != 0) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
         mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
-        keyButtonX = mMenuManager.GetComponentX(0, 0x11);
-        mMenuManager.SetComponentPosition(0, 0x11, keyButtonX, mMenuManager.GetComponentY(0, 0x11) + 1);
+        keyButtonX = mMenuManager.GetComponentX(0, BROWSER_MENU_SEARCH_LABEL);
+        mMenuManager.SetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL, keyButtonX,
+                                          mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
         return TRUE;
     }
@@ -487,23 +508,25 @@ BOOL CBrowserScene::UpdateAssistView() {
     if (mMenuManager.GetPressedButtonId(1) == BROWSER_BUTTON_CONFIRM) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
         mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
-        buttonX = mMenuManager.GetComponentX(0, 0x11);
-        mMenuManager.SetComponentPosition(0, 0x11, buttonX, mMenuManager.GetComponentY(0, 0x11) + 1);
+        buttonX = mMenuManager.GetComponentX(0, BROWSER_MENU_SEARCH_LABEL);
+        mMenuManager.SetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL, buttonX,
+                                          mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
         return TRUE;
     }
     if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_A) != 0) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
         mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
-        keyButtonX = mMenuManager.GetComponentX(0, 0x11);
-        mMenuManager.SetComponentPosition(0, 0x11, keyButtonX, mMenuManager.GetComponentY(0, 0x11) + 1);
+        keyButtonX = mMenuManager.GetComponentX(0, BROWSER_MENU_SEARCH_LABEL);
+        mMenuManager.SetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL, keyButtonX,
+                                          mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
         return TRUE;
     }
     if (MoveCellCursor() != FALSE) {
         if (mPrevCursorIndex != mCursorIndex) {
-            mMenuManager.ClearLabel(0, 0x10, 0);
-            mMenuManager.PrintLabelText(0, 0x10,
+            mMenuManager.ClearLabel(0, BROWSER_MENU_CURSOR_NAME_LABEL, 0);
+            mMenuManager.PrintLabelText(0, BROWSER_MENU_CURSOR_NAME_LABEL,
                                         ((gMessageFiles.GetMessage(MESSAGE_FILE_ASSIST_KINDS, mCursorIndex + 1))), 0x28,
                                         2, 1, 1, FALSE);
         }
@@ -553,25 +576,28 @@ BOOL CBrowserScene::UpdateFieldMoveView() {
     if (mMenuManager.GetPressedButtonId(1) == BROWSER_BUTTON_CONFIRM) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
         mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
-        buttonX = mMenuManager.GetComponentX(0, 0x11);
-        mMenuManager.SetComponentPosition(0, 0x11, buttonX, mMenuManager.GetComponentY(0, 0x11) + 1);
+        buttonX = mMenuManager.GetComponentX(0, BROWSER_MENU_SEARCH_LABEL);
+        mMenuManager.SetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL, buttonX,
+                                          mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
         return TRUE;
     }
     if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_A) != 0) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
         mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
-        keyButtonX = mMenuManager.GetComponentX(0, 0x11);
-        mMenuManager.SetComponentPosition(0, 0x11, keyButtonX, mMenuManager.GetComponentY(0, 0x11) + 1);
+        keyButtonX = mMenuManager.GetComponentX(0, BROWSER_MENU_SEARCH_LABEL);
+        mMenuManager.SetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL, keyButtonX,
+                                          mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
         return TRUE;
     }
     if (MoveCellCursor() != FALSE) {
         if (mPrevCursorIndex != mCursorIndex) {
-            mMenuManager.ClearLabel(0, 0x10, 0);
+            mMenuManager.ClearLabel(0, BROWSER_MENU_CURSOR_NAME_LABEL, 0);
             mMenuManager.PrintLabelText(
-                0, 0x10, (gMessageFiles.GetMessage(MESSAGE_FILE_FIELD_MOVES, kinds.mKinds.mValues[mCursorIndex] + 1)),
-                0x28, 2, 1, 1, FALSE);
+                0, BROWSER_MENU_CURSOR_NAME_LABEL,
+                (gMessageFiles.GetMessage(MESSAGE_FILE_FIELD_MOVES, kinds.mKinds.mValues[mCursorIndex] + 1)), 0x28, 2,
+                1, 1, FALSE);
         }
         return TRUE;
     }
@@ -599,7 +625,8 @@ BOOL CBrowserScene::MoveCellCursor() {
                     if (touchX > left && touchX < right && touchY > top && touchY < bottom) {
                         soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                         mCursorIndex = i;
-                        mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
+                        mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_CURSOR, groupX[mCursorIndex],
+                                                          groupY[mCursorIndex]);
                         return TRUE;
                     }
                 }
@@ -613,7 +640,8 @@ BOOL CBrowserScene::MoveCellCursor() {
                     if (touchX > left && touchX < right && touchY > top && touchY < bottom) {
                         soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                         mCursorIndex = i;
-                        mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
+                        mMenuManager.SetComponentPosition(0, BROWSER_MENU_CELL_CURSOR, cellX[mCursorIndex],
+                                                          cellY[mCursorIndex]);
                         return TRUE;
                     }
                 }
@@ -627,7 +655,8 @@ BOOL CBrowserScene::MoveCellCursor() {
                     if (touchX > left && touchX < right && touchY > top && touchY < bottom) {
                         soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                         mCursorIndex = i;
-                        mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
+                        mMenuManager.SetComponentPosition(0, BROWSER_MENU_CELL_CURSOR, cellX[mCursorIndex],
+                                                          cellY[mCursorIndex]);
                         return TRUE;
                     }
                 }
@@ -641,7 +670,8 @@ BOOL CBrowserScene::MoveCellCursor() {
                 mCursorIndex > 4) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 5;
-                mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_CURSOR, groupX[mCursorIndex],
+                                                  groupY[mCursorIndex]);
                 return TRUE;
             }
             if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_DOWN) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_DOWN)) &&
@@ -651,21 +681,24 @@ BOOL CBrowserScene::MoveCellCursor() {
                 if (mCursorIndex == 9) {
                     mCursorIndex = 8;
                 }
-                mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_CURSOR, groupX[mCursorIndex],
+                                                  groupY[mCursorIndex]);
                 return TRUE;
             }
             if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_RIGHT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_RIGHT)) &&
                 mCursorIndex != 4 && mCursorIndex != 8) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex += 1;
-                mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_CURSOR, groupX[mCursorIndex],
+                                                  groupY[mCursorIndex]);
                 return TRUE;
             }
             if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_LEFT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_LEFT)) &&
                 mCursorIndex != 0 && mCursorIndex != 5) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 1;
-                mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_GROUP_CURSOR, groupX[mCursorIndex],
+                                                  groupY[mCursorIndex]);
                 return TRUE;
             }
             break;
@@ -674,28 +707,32 @@ BOOL CBrowserScene::MoveCellCursor() {
                 mCursorIndex > 5) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 6;
-                mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_CELL_CURSOR, cellX[mCursorIndex],
+                                                  cellY[mCursorIndex]);
                 return TRUE;
             }
             if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_DOWN) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_DOWN)) &&
                 mCursorIndex < 12) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex += 6;
-                mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_CELL_CURSOR, cellX[mCursorIndex],
+                                                  cellY[mCursorIndex]);
                 return TRUE;
             }
             if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_RIGHT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_RIGHT)) &&
                 mCursorIndex != 5 && mCursorIndex != 11 && mCursorIndex != 17) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex += 1;
-                mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_CELL_CURSOR, cellX[mCursorIndex],
+                                                  cellY[mCursorIndex]);
                 return TRUE;
             }
             if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_LEFT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_LEFT)) &&
                 mCursorIndex != 0 && mCursorIndex != 6 && mCursorIndex != 12) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 1;
-                mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_CELL_CURSOR, cellX[mCursorIndex],
+                                                  cellY[mCursorIndex]);
                 return TRUE;
             }
             break;
@@ -704,7 +741,8 @@ BOOL CBrowserScene::MoveCellCursor() {
                 mCursorIndex > 5) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 6;
-                mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_CELL_CURSOR, cellX[mCursorIndex],
+                                                  cellY[mCursorIndex]);
                 return TRUE;
             }
             if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_DOWN) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_DOWN)) &&
@@ -714,7 +752,8 @@ BOOL CBrowserScene::MoveCellCursor() {
                 if (mCursorIndex == 11) {
                     mCursorIndex = 10;
                 }
-                mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_CELL_CURSOR, cellX[mCursorIndex],
+                                                  cellY[mCursorIndex]);
                 return TRUE;
             }
             if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_RIGHT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_RIGHT)) &&
@@ -724,14 +763,16 @@ BOOL CBrowserScene::MoveCellCursor() {
                 if (mCursorIndex == 11) {
                     mCursorIndex = 5;
                 }
-                mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_CELL_CURSOR, cellX[mCursorIndex],
+                                                  cellY[mCursorIndex]);
                 return TRUE;
             }
             if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_LEFT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_LEFT)) &&
                 mCursorIndex != 0 && mCursorIndex != 6 && mCursorIndex != 12) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 1;
-                mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_CELL_CURSOR, cellX[mCursorIndex],
+                                                  cellY[mCursorIndex]);
                 return TRUE;
             }
             break;
@@ -760,9 +801,9 @@ s32 CBrowserScene::DrawRow(s32 row, s32 index) {
 
     pokemonId = mListedPokemonIds[index];
     messageFiles = &gMessageFiles;
-    mMenuManager.ClearLabelArea(0, 0x1d, 0, 0, row * 0x10, 0x40, 0x10);
-    mMenuManager.ClearLabelArea(0, 0x1e, 0, 0, row * 0x10, 0x40, 0x10);
-    mMenuManager.QueueScreenCopy(0, (row * 5 + 0x4a));
+    mMenuManager.ClearLabelArea(0, BROWSER_MENU_ROW_NUMBER_LABEL, 0, 0, row * 0x10, 0x40, 0x10);
+    mMenuManager.ClearLabelArea(0, BROWSER_MENU_ROW_NAME_LABEL, 0, 0, row * 0x10, 0x40, 0x10);
+    mMenuManager.QueueScreenCopy(0, (row * 5 + BROWSER_MENU_COPY_ROW_STATE_FIRST));
     listedCount = mListedCount;
     if (listedCount <= row) {
         return listedCount;
@@ -770,27 +811,28 @@ s32 CBrowserScene::DrawRow(s32 row, s32 index) {
     number = LookupShownNumber(pokemonId);
     if (number <= 0x12d) {
         y = (row << 4) + 1;
-        mMenuManager.PrintLabelText(0, 0x1d, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 5), 6, y, 1, 0,
-                                    FALSE);
+        mMenuManager.PrintLabelText(0, BROWSER_MENU_ROW_NUMBER_LABEL,
+                                    messageFiles->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 5), 6, y, 1, 0, FALSE);
     } else {
         number -= 0x12d;
         y = (row << 4) + 1;
-        mMenuManager.PrintLabelText(0, 0x1d, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 7), 6, y, 1, 0,
-                                    FALSE);
+        mMenuManager.PrintLabelText(0, BROWSER_MENU_ROW_NUMBER_LABEL,
+                                    messageFiles->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 7), 6, y, 1, 0, FALSE);
     }
     OS_SPrintf(numberText, "%03d", number);
-    mMenuManager.PrintLabelText(0, 0x1d, numberText, 0x13, y, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_ROW_NUMBER_LABEL, numberText, 0x13, y, 1, 0, FALSE);
     param = gPokeParamTable.GetEntry(pokemonId);
     s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState;
     browserState > BROWSER_ENTRY_UNKNOWN
-        ? mMenuManager.PrintLabelText(
-              0, 0x1e, messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, param->mBrowserNumber), 3, y, 1, 0, TRUE)
-        : mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, 0), 3, y, 1, 0,
-                                      FALSE);
+        ? mMenuManager.PrintLabelText(0, BROWSER_MENU_ROW_NAME_LABEL,
+                                      messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, param->mBrowserNumber), 3, y,
+                                      1, 0, TRUE)
+        : mMenuManager.PrintLabelText(0, BROWSER_MENU_ROW_NAME_LABEL,
+                                      messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, 0), 3, y, 1, 0, FALSE);
     if (browserState <= BROWSER_ENTRY_MET) {
         return;
     }
-    mMenuManager.QueueScreenCopy(0, browserState - 2 + (row * 5 + 0x4a));
+    mMenuManager.QueueScreenCopy(0, browserState - 2 + (row * 5 + BROWSER_MENU_COPY_ROW_STATE_FIRST));
 }
 
 void CBrowserScene::RedrawRows() {
@@ -832,17 +874,17 @@ void CBrowserScene::BuildList(s32 viewKind) {
             break;
     }
     MessageFiles *messageFiles = &gMessageFiles;
-    mMenuManager.ClearLabel(0, 0xe, 0);
-    mMenuManager.ClearLabel(0, 0xf, 0);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_COUNT_HEADING_LABEL, 0);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_COUNT_LABEL, 0);
     if (mListedViewKind == BROWSER_VIEW_LIST) {
-        mMenuManager.PrintLabelText(0, 0xe, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 6), 0x28, 2, 5, 1,
-                                    FALSE);
+        mMenuManager.PrintLabelText(0, BROWSER_MENU_COUNT_HEADING_LABEL,
+                                    messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 6), 0x28, 2, 5, 1, FALSE);
     } else {
-        mMenuManager.PrintLabelText(0, 0xe, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 8), 0x28, 2, 5, 1,
-                                    FALSE);
+        mMenuManager.PrintLabelText(0, BROWSER_MENU_COUNT_HEADING_LABEL,
+                                    messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 8), 0x28, 2, 5, 1, FALSE);
     }
     OS_SPrintf(countText, "%03d", mShownCount);
-    mMenuManager.PrintLabelText(0, 0xf, countText, 0x10, 2, 5, 1, FALSE);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_COUNT_LABEL, countText, 0x10, 2, 5, 1, FALSE);
     mFirstPokemonId = mListedPokemonIds[0];
 }
 
@@ -982,8 +1024,8 @@ void CBrowserScene::SetupView() {
     s32 viewKind;
 
     mCursorIndex = 0;
-    mMenuManager.ResetComponentPosition(0, 0xb);
-    mMenuManager.ResetComponentPosition(0, 0xc);
+    mMenuManager.ResetComponentPosition(0, BROWSER_MENU_GROUP_CURSOR);
+    mMenuManager.ResetComponentPosition(0, BROWSER_MENU_CELL_CURSOR);
     mNeedsViewDraw = TRUE;
     viewKind = mViewKind;
     switch (viewKind) {
@@ -1057,18 +1099,18 @@ void CBrowserScene::SetupListView() {
             mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 9);
             break;
     }
-    mMenuManager.SetButtonVisible(0, 6, TRUE);
-    mMenuManager.SetButtonVisible(0, 7, TRUE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_UP_BUTTON, TRUE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_DOWN_BUTTON, TRUE);
     mMenuManager.SetButtonVisible(0, BROWSER_BUTTON_CONFIRM, FALSE);
-    mMenuManager.SetButtonVisible(0, 0xb, FALSE);
-    mMenuManager.SetButtonVisible(0, 0xc, FALSE);
-    mMenuManager.QueueScreenCopy(0, 0x9a);
-    mMenuManager.QueueScreenCopy(0, 0x9b);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_GROUP_CURSOR, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_CELL_CURSOR, FALSE);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_SCROLL_TRACK_TOP);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_SCROLL_TRACK_BOTTOM);
     RefreshMapButton();
     if (mCanOpenMap != TRUE) {
         return;
     }
-    mMenuManager.QueueScreenCopy(0, 0x9e);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_MAP_BUTTON);
 }
 
 void CBrowserScene::DrawListViewText() {
@@ -1078,17 +1120,18 @@ void CBrowserScene::DrawListViewText() {
     messageFiles = &gMessageFiles;
     mMenuManager.SetScrollListEnabled(TRUE);
     GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, mListedViewKind + 1),
-                                0x28, 1, 3, 1, FALSE);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_VIEW_NAME_LABEL, 0);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_VIEW_NAME_LABEL,
+                                gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, mListedViewKind + 1), 0x28, 1, 3,
+                                1, FALSE);
     if (mCanOpenMap == TRUE) {
-        mMenuManager.PrintLabelText(0, 0x12, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 5), 0x21, 2, 1, 1,
-                                    FALSE);
+        mMenuManager.PrintLabelText(0, BROWSER_MENU_AREA_LABEL,
+                                    messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 5), 0x21, 2, 1, 1, FALSE);
     }
-    mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.ClearLabel(0, 0x11, 0);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_CURSOR_NAME_LABEL, 0);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_SEARCH_LABEL, 0);
     for (i = 0; i < 0xa; i++) {
-        mMenuManager.ClearLabel(0, i + 0x13, 0);
+        mMenuManager.ClearLabel(0, i + BROWSER_MENU_GROUP_NAME_LABEL_FIRST, 0);
     }
 }
 
@@ -1103,26 +1146,26 @@ void CBrowserScene::SetupGroupView() {
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_GROUP, 3);
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ASSIST, 7);
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 0xa);
-    mMenuManager.SetButtonVisible(0, 6, FALSE);
-    mMenuManager.SetButtonVisible(0, 7, FALSE);
-    mMenuManager.SetButtonVisible(0, 8, FALSE);
-    mMenuManager.SetButtonVisible(0, 9, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_UP_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_DOWN_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_BAR_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_ROW_CURSOR, FALSE);
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 0);
     mMenuManager.SetButtonVisible(0, BROWSER_BUTTON_CONFIRM, TRUE);
-    mMenuManager.SetButtonVisible(0, 0xb, TRUE);
-    mMenuManager.SetButtonVisible(0, 0xc, FALSE);
-    mMenuManager.QueueScreenCopy(0, 0x9c);
-    mMenuManager.QueueScreenCopy(0, 0x9d);
-    mMenuManager.QueueScreenCopy(0, 0xa0);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_GROUP_CURSOR, TRUE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_CELL_CURSOR, FALSE);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_SCROLL_TRACK_TOP_BLANK);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_SCROLL_TRACK_BOTTOM_BLANK);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_MAP_BUTTON_BLANK);
     for (i = 0; i < 0x12; i++) {
-        mMenuManager.QueueScreenCopy(0, i + 0x38);
+        mMenuManager.QueueScreenCopy(0, i + BROWSER_MENU_COPY_CELL_BLANK_FIRST);
     }
     for (j = 0; j < 9; j++) {
         mMenuManager.QueueScreenCopy(0, j);
     }
-    mMenuManager.ResetComponentPosition(0, 0x11);
-    buttonX = mMenuManager.GetComponentX(0, 0x11);
-    mMenuManager.SetComponentPosition(0, 0x11, buttonX, mMenuManager.GetComponentY(0, 0x11) - 2);
+    mMenuManager.ResetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL);
+    buttonX = mMenuManager.GetComponentX(0, BROWSER_MENU_SEARCH_LABEL);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL, buttonX, mMenuManager.GetComponentY(0, 0x11) - 2);
 }
 
 void CBrowserScene::DrawGroupViewText() {
@@ -1131,16 +1174,16 @@ void CBrowserScene::DrawGroupViewText() {
 
     messageFiles = &gMessageFiles;
     GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
-    mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 2), 0x28, 1, 3, 1,
-                                FALSE);
-    mMenuManager.ClearLabel(0, 0x12, 0);
-    mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.PrintLabelText(0, 0x11, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 7), 0x20, 3, 1, 1,
-                                FALSE);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_VIEW_NAME_LABEL, 0);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_VIEW_NAME_LABEL,
+                                messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 2), 0x28, 1, 3, 1, FALSE);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_AREA_LABEL, 0);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_CURSOR_NAME_LABEL, 0);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_SEARCH_LABEL, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 7),
+                                0x20, 3, 1, 1, FALSE);
     for (i = 0; i < 9; i++) {
-        mMenuManager.PrintLabelText(0, i + 0x13, (messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, i + 9)), 8, 3,
-                                    1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, i + BROWSER_MENU_GROUP_NAME_LABEL_FIRST,
+                                    (messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, i + 9)), 8, 3, 1, 1, FALSE);
     }
 }
 
@@ -1154,40 +1197,41 @@ void CBrowserScene::SetupAssistView() {
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_GROUP, 4);
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ASSIST, 6);
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 0xa);
-    mMenuManager.SetButtonVisible(0, 6, FALSE);
-    mMenuManager.SetButtonVisible(0, 7, FALSE);
-    mMenuManager.SetButtonVisible(0, 8, FALSE);
-    mMenuManager.SetButtonVisible(0, 9, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_UP_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_DOWN_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_BAR_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_ROW_CURSOR, FALSE);
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 0);
     mMenuManager.SetButtonVisible(0, BROWSER_BUTTON_CONFIRM, TRUE);
-    mMenuManager.SetButtonVisible(0, 0xb, FALSE);
-    mMenuManager.SetButtonVisible(0, 0xc, TRUE);
-    mMenuManager.QueueScreenCopy(0, 0x9c);
-    mMenuManager.QueueScreenCopy(0, 0x9d);
-    mMenuManager.QueueScreenCopy(0, 0xa0);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_GROUP_CURSOR, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_CELL_CURSOR, TRUE);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_SCROLL_TRACK_TOP_BLANK);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_SCROLL_TRACK_BOTTOM_BLANK);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_MAP_BUTTON_BLANK);
     for (i = 0; i < 0x12; i++) {
-        mMenuManager.QueueScreenCopy(0, i + 0x26);
+        mMenuManager.QueueScreenCopy(0, i + BROWSER_MENU_COPY_ASSIST_CELL_FIRST);
     }
-    mMenuManager.ResetComponentPosition(0, 0x11);
-    buttonX = mMenuManager.GetComponentX(0, 0x11);
-    mMenuManager.SetComponentPosition(0, 0x11, buttonX, mMenuManager.GetComponentY(0, 0x11) - 2);
+    mMenuManager.ResetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL);
+    buttonX = mMenuManager.GetComponentX(0, BROWSER_MENU_SEARCH_LABEL);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL, buttonX, mMenuManager.GetComponentY(0, 0x11) - 2);
 }
 
 void CBrowserScene::DrawAssistViewText() {
     s32 i;
 
     GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
-    mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 3), 0x28, 1, 3, 1,
+    mMenuManager.ClearLabel(0, BROWSER_MENU_VIEW_NAME_LABEL, 0);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_VIEW_NAME_LABEL,
+                                gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 3), 0x28, 1, 3, 1, FALSE);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_AREA_LABEL, 0);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_CURSOR_NAME_LABEL, 0);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_CURSOR_NAME_LABEL,
+                                gMessageFiles.GetMessage(MESSAGE_FILE_ASSIST_KINDS, mCursorIndex + 1), 0x28, 2, 1, 1,
                                 FALSE);
-    mMenuManager.ClearLabel(0, 0x12, 0);
-    mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.PrintLabelText(0, 0x10, gMessageFiles.GetMessage(MESSAGE_FILE_ASSIST_KINDS, mCursorIndex + 1), 0x28, 2,
-                                1, 1, FALSE);
-    mMenuManager.PrintLabelText(0, 0x11, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 7), 0x20, 3, 1, 1,
-                                FALSE);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_SEARCH_LABEL, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 7),
+                                0x20, 3, 1, 1, FALSE);
     for (i = 0; i < 0xa; i++) {
-        mMenuManager.ClearLabel(0, i + 0x13, 0);
+        mMenuManager.ClearLabel(0, i + BROWSER_MENU_GROUP_NAME_LABEL_FIRST, 0);
     }
 }
 
@@ -1202,43 +1246,44 @@ void CBrowserScene::SetupFieldMoveView() {
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_GROUP, 4);
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ASSIST, 7);
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 9);
-    mMenuManager.SetButtonVisible(0, 6, FALSE);
-    mMenuManager.SetButtonVisible(0, 7, FALSE);
-    mMenuManager.SetButtonVisible(0, 8, FALSE);
-    mMenuManager.SetButtonVisible(0, 9, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_UP_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_DOWN_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_SCROLL_BAR_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_ROW_CURSOR, FALSE);
     mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 0);
     mMenuManager.SetButtonVisible(0, BROWSER_BUTTON_CONFIRM, TRUE);
-    mMenuManager.SetButtonVisible(0, 0xb, FALSE);
-    mMenuManager.SetButtonVisible(0, 0xc, TRUE);
-    mMenuManager.QueueScreenCopy(0, 0x9c);
-    mMenuManager.QueueScreenCopy(0, 0x9d);
-    mMenuManager.QueueScreenCopy(0, 0xa0);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_GROUP_CURSOR, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_MENU_CELL_CURSOR, TRUE);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_SCROLL_TRACK_TOP_BLANK);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_SCROLL_TRACK_BOTTOM_BLANK);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_MAP_BUTTON_BLANK);
     for (i = 0; i < 0xb; i++) {
-        mMenuManager.QueueScreenCopy(0, i + 0x14);
+        mMenuManager.QueueScreenCopy(0, i + BROWSER_MENU_COPY_FIELD_MOVE_CELL_FIRST);
     }
     for (j = 0; j < 7; j++) {
-        mMenuManager.QueueScreenCopy(0, j + 0x43);
+        mMenuManager.QueueScreenCopy(0, j + BROWSER_MENU_COPY_CELL_BLANK_12);
     }
-    mMenuManager.ResetComponentPosition(0, 0x11);
-    buttonX = mMenuManager.GetComponentX(0, 0x11);
-    mMenuManager.SetComponentPosition(0, 0x11, buttonX, mMenuManager.GetComponentY(0, 0x11) - 2);
+    mMenuManager.ResetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL);
+    buttonX = mMenuManager.GetComponentX(0, BROWSER_MENU_SEARCH_LABEL);
+    mMenuManager.SetComponentPosition(0, BROWSER_MENU_SEARCH_LABEL, buttonX, mMenuManager.GetComponentY(0, 0x11) - 2);
 }
 
 void CBrowserScene::DrawFieldMoveViewText() {
     s32 i;
 
     GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
-    mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 4), 0x28, 1, 3, 1,
+    mMenuManager.ClearLabel(0, BROWSER_MENU_VIEW_NAME_LABEL, 0);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_VIEW_NAME_LABEL,
+                                gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 4), 0x28, 1, 3, 1, FALSE);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_AREA_LABEL, 0);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_CURSOR_NAME_LABEL, 0);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_CURSOR_NAME_LABEL,
+                                gMessageFiles.GetMessage(MESSAGE_FILE_FIELD_MOVES, mCursorIndex + 1), 0x28, 2, 1, 1,
                                 FALSE);
-    mMenuManager.ClearLabel(0, 0x12, 0);
-    mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.PrintLabelText(0, 0x10, gMessageFiles.GetMessage(MESSAGE_FILE_FIELD_MOVES, mCursorIndex + 1), 0x28, 2,
-                                1, 1, FALSE);
-    mMenuManager.PrintLabelText(0, 0x11, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 7), 0x20, 3, 1, 1,
-                                FALSE);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_SEARCH_LABEL, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 7),
+                                0x20, 3, 1, 1, FALSE);
     for (i = 0; i < 0xa; i++) {
-        mMenuManager.ClearLabel(0, i + 0x13, 0);
+        mMenuManager.ClearLabel(0, i + BROWSER_MENU_GROUP_NAME_LABEL_FIRST, 0);
     }
 }
 
@@ -1248,20 +1293,20 @@ void CBrowserScene::RefreshMapButton() {
     param = gPokeParamTable.GetEntry(mListedPokemonIds[mMenuManager.GetScrollSelectedIndex()]);
     if (param == NULL) {
         mCanOpenMap = FALSE;
-        mMenuManager.ClearLabel(0, 0x12, 0);
-        mMenuManager.QueueScreenCopy(0, 0xa0);
+        mMenuManager.ClearLabel(0, BROWSER_MENU_AREA_LABEL, 0);
+        mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_MAP_BUTTON_BLANK);
         return;
     }
     if (gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState == BROWSER_ENTRY_UNKNOWN) {
         mCanOpenMap = FALSE;
-        mMenuManager.ClearLabel(0, 0x12, 0);
-        mMenuManager.QueueScreenCopy(0, 0xa0);
+        mMenuManager.ClearLabel(0, BROWSER_MENU_AREA_LABEL, 0);
+        mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_MAP_BUTTON_BLANK);
         return;
     }
     mCanOpenMap = TRUE;
-    mMenuManager.PrintLabelText(0, 0x12, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 5), 0x21, 2, 1, 1,
-                                FALSE);
-    mMenuManager.QueueScreenCopy(0, 0x9e);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_AREA_LABEL, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 5),
+                                0x21, 2, 1, 1, FALSE);
+    mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_MAP_BUTTON);
 }
 
 BOOL CBrowserScene::TryOpenMap() {
@@ -1291,9 +1336,10 @@ BOOL CBrowserScene::TryOpenMap() {
             }
             if (isInside != FALSE) {
                 soundManager->StartSeqArc(SE_MEN_OPEN_01);
-                mMenuManager.QueueScreenCopy(0, 0x9f);
-                buttonX = mMenuManager.GetComponentX(0, 0x12);
-                mMenuManager.SetComponentPosition(0, 0x12, buttonX, mMenuManager.GetComponentY(0, 0x12) + 1);
+                mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_MAP_BUTTON_PRESSED);
+                buttonX = mMenuManager.GetComponentX(0, BROWSER_MENU_AREA_LABEL);
+                mMenuManager.SetComponentPosition(0, BROWSER_MENU_AREA_LABEL, buttonX,
+                                                  mMenuManager.GetComponentY(0, 0x12) + 1);
                 gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
                 gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 mState = BROWSER_SCENE_STATE_FADE_OUT;
@@ -1304,9 +1350,10 @@ BOOL CBrowserScene::TryOpenMap() {
         }
         if ((u16) (padKey->mPressed & PAD_KEY_A) != 0 && mViewKind == BROWSER_VIEW_LIST) {
             soundManager->StartSeqArc(SE_MEN_OPEN_01);
-            mMenuManager.QueueScreenCopy(0, 0x9f);
-            keyButtonX = mMenuManager.GetComponentX(0, 0x12);
-            mMenuManager.SetComponentPosition(0, 0x12, keyButtonX, mMenuManager.GetComponentY(0, 0x12) + 1);
+            mMenuManager.QueueScreenCopy(0, BROWSER_MENU_COPY_MAP_BUTTON_PRESSED);
+            keyButtonX = mMenuManager.GetComponentX(0, BROWSER_MENU_AREA_LABEL);
+            mMenuManager.SetComponentPosition(0, BROWSER_MENU_AREA_LABEL, keyButtonX,
+                                              mMenuManager.GetComponentY(0, 0x12) + 1);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = BROWSER_SCENE_STATE_FADE_OUT;
@@ -1321,10 +1368,10 @@ BOOL CBrowserScene::TryOpenMap() {
 void CBrowserScene::PrintCompleteCount() {
     char countText[4];
 
-    mMenuManager.ClearLabel(0, 0xe, 0);
-    mMenuManager.ClearLabel(0, 0xf, 0);
-    mMenuManager.PrintLabelText(0, 0xe, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 6), 0x28, 2, 5, 1,
-                                FALSE);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_COUNT_HEADING_LABEL, 0);
+    mMenuManager.ClearLabel(0, BROWSER_MENU_COUNT_LABEL, 0);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_COUNT_HEADING_LABEL,
+                                gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 6), 0x28, 2, 5, 1, FALSE);
     OS_SPrintf(countText, "%03d", mCompleteCount);
-    mMenuManager.PrintLabelText(0, 0xf, countText, 0x10, 2, 5, 1, FALSE);
+    mMenuManager.PrintLabelText(0, BROWSER_MENU_COUNT_LABEL, countText, 0x10, 2, 5, 1, FALSE);
 }

@@ -18,6 +18,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "menu_parts.h"
 
 // CMultiPlayQuestStartScene::mState
 #define QUEST_START_STATE_START 0
@@ -142,20 +143,22 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     mMenuManager.StartLoadMenu(0, FILE_MULTI_PLAY_QUEST_START_MENU, 0x1500, 0x1800, 0, 1, 0);
     paletteSrc = ((GetMultiQuestKind(mQuestId) << 1) * 4 << 2) + HW_BG_PLTT;
     MIi_CpuCopy32((void *) paletteSrc, (void *) HW_BG_PLTT, 0x20);
-    mMenuManager.InitLabelTextBox(0, 5, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 6, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.SetComponentPosition(0, 5, 0x28, 0x39);
-    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, mQuestId), 0x58, 0, 1, 1,
-                                FALSE);
+    mMenuManager.InitLabelTextBox(0, QUEST_START_MENU_TITLE_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, QUEST_START_MENU_TARGET_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.SetComponentPosition(0, QUEST_START_MENU_TITLE_LABEL, 0x28, 0x39);
+    mMenuManager.PrintLabelText(0, QUEST_START_MENU_TITLE_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, mQuestId), 0x58, 0, 1, 1, FALSE);
     s32 timeLimit = gCommuQuestTable.GetQuest(mQuestId)->mTimeLimit;
     s32 seconds = timeLimit / 100 * 60 + timeLimit % 100;
-    mTimeCounter = new CAnimatedTimeCounter(&mMenuManager, 0, 0, 1, 0, 2, 3, 0, seconds, 60);
+    mTimeCounter =
+        new CAnimatedTimeCounter(&mMenuManager, 0, QUEST_START_MENU_TIME_DIGIT_1, QUEST_START_MENU_TIME_DIGIT_2, 0,
+                                 QUEST_START_MENU_TIME_DIGIT_3, QUEST_START_MENU_TIME_DIGIT_4, 0, seconds, 60);
     mTimeCounter->Finish();
-    mMenuManager.SetButtonPriority(0, 0, 1);
-    mMenuManager.SetButtonPriority(0, 1, 1);
-    mMenuManager.SetButtonPriority(0, 2, 1);
-    mMenuManager.SetButtonPriority(0, 3, 1);
-    mMenuManager.SetButtonPriority(0, 4, 1);
+    mMenuManager.SetButtonPriority(0, QUEST_START_MENU_TIME_DIGIT_1, 1);
+    mMenuManager.SetButtonPriority(0, QUEST_START_MENU_TIME_DIGIT_2, 1);
+    mMenuManager.SetButtonPriority(0, QUEST_START_MENU_TIME_DIGIT_3, 1);
+    mMenuManager.SetButtonPriority(0, QUEST_START_MENU_TIME_DIGIT_4, 1);
+    mMenuManager.SetButtonPriority(0, QUEST_START_MENU_TIME_SEPARATOR_MARK, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
@@ -182,20 +185,20 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
         mMemberActors[i]->mDrawImp.mPaletteNumber = mMemberAids[i];
     }
     mTargetIconFiles = mMenuManager.LoadObjFiles(0, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
-    mMenuManager.SetExtObjAnimation(0, 7, mTargetIconFiles, 0);
+    mMenuManager.SetExtObjAnimation(0, QUEST_START_MENU_TARGET_POKEMON_ICON, mTargetIconFiles, 0);
     BuildTargetText(targetText, mTargetKind, mTargetPokemonId, mTargetCount);
-    mMenuManager.ClearLabel(0, 6, 0);
-    mMenuManager.PrintLabelText(0, 6, targetText, 0x78, 0, 0xb, 1, FALSE);
-    mMenuManager.SetButtonPriority(0, 8, 1);
-    mMenuManager.SetButtonPriority(0, 9, 1);
-    mMenuManager.StartComponentMove(0, 8, 0, 0xc0, 1);
-    mMenuManager.StartComponentMove(0, 6, 8, 0xc5, 1);
+    mMenuManager.ClearLabel(0, QUEST_START_MENU_TARGET_LABEL, 0);
+    mMenuManager.PrintLabelText(0, QUEST_START_MENU_TARGET_LABEL, targetText, 0x78, 0, 0xb, 1, FALSE);
+    mMenuManager.SetButtonPriority(0, QUEST_START_MENU_TARGET_BAR_IMAGE, 1);
+    mMenuManager.SetButtonPriority(0, QUEST_START_MENU_TARGET_ICON_MARK, 1);
+    mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_BAR_IMAGE, 0, 0xc0, 1);
+    mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_LABEL, 8, 0xc5, 1);
     SetState(QUEST_START_STATE_START);
     if (mMemberCount > 1) {
         SetLinkLevelButton(0, 0xa, LINK_LEVEL_SOURCE_COMMU);
         return;
     }
-    mMenuManager.SetButtonVisible(0, 0xa, FALSE);
+    mMenuManager.SetButtonVisible(0, QUEST_START_MENU_LINK_LEVEL_ICON, FALSE);
 }
 
 void CMultiPlayQuestStartScene::ReleaseMenuResource() {
@@ -272,12 +275,12 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
                 }
             }
             if (mStateFrames == 0x77) {
-                mMenuManager.StartComponentMove(0, 6, 8, 0x9d, 8);
+                mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_LABEL, 8, 0x9d, 8);
             }
             if (mStateFrames == 0x78) {
-                mMenuManager.StartComponentMove(0, 8, 0, 0x98, 8);
-                mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0x9c, 8);
-                mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0x9c, 8);
+                mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_BAR_IMAGE, 0, 0x98, 8);
+                mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_POKEMON_ICON, mTargetIconX, 0x9c, 8);
+                mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_ICON_MARK, mTargetIconX, 0x9c, 8);
             }
             mStateFrames++;
             break;
@@ -291,13 +294,15 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
             }
             break;
         case QUEST_START_STATE_MOVE_TEXT:
-            mMenuManager.StartComponentMove(0, 6, 8, 0x9d, 8);
+            mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_LABEL, 8, 0x9d, 8);
             SetState(QUEST_START_STATE_MOVE_ICONS);
             break;
         case QUEST_START_STATE_MOVE_ICONS:
-            mMenuManager.StartComponentMove(0, 8, 0, 0x98, 8);
-            mMenuManager.StartComponentMove(0, 7, gTargetIconXByKind[mTargetKind], 0x9c, 8);
-            mMenuManager.StartComponentMove(0, 9, gTargetIconXByKind[mTargetKind], 0x9c, 8);
+            mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_BAR_IMAGE, 0, 0x98, 8);
+            mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_POKEMON_ICON, gTargetIconXByKind[mTargetKind],
+                                            0x9c, 8);
+            mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_ICON_MARK, gTargetIconXByKind[mTargetKind], 0x9c,
+                                            8);
             SetState(QUEST_START_STATE_WAIT_EXIT);
             break;
         case QUEST_START_STATE_WAIT_EXIT:
@@ -353,14 +358,14 @@ void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 
     iconGap = "            ";
     if (pokemonId == 0) {
         kindText = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + 5);
-        mMenuManager.SetExtObjVisible(0, 7, FALSE);
-        mMenuManager.SetButtonVisible(0, 9, FALSE);
+        mMenuManager.SetExtObjVisible(0, QUEST_START_MENU_TARGET_POKEMON_ICON, FALSE);
+        mMenuManager.SetButtonVisible(0, QUEST_START_MENU_TARGET_ICON_MARK, FALSE);
     } else {
         s32 iconOffset;
 
         kindText = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + 2);
-        mMenuManager.SetExtObjVisible(0, 7, TRUE);
-        mMenuManager.SetButtonVisible(0, 9, TRUE);
+        mMenuManager.SetExtObjVisible(0, QUEST_START_MENU_TARGET_POKEMON_ICON, TRUE);
+        mMenuManager.SetButtonVisible(0, QUEST_START_MENU_TARGET_ICON_MARK, TRUE);
         iconOffset = gPokeParamTable.GetEntry(pokemonId)->mIconNumber << 2;
         mMenuManager.ReloadObjFiles(0, mTargetIconFiles, iconOffset + 0xe7a, iconOffset + 0xe79, iconOffset + 0xe7b,
                                     iconOffset + 0xe7c, 1);
@@ -381,8 +386,8 @@ void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 
                     OS_SPrintf(line, "%s%s%d%s%s", prefix, " ", targetCount, iconGap, "!");
                 }
                 mTargetIconX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) line, 0) / 2 + 0x60;
-                mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0xc4, 1);
-                mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_POKEMON_ICON, mTargetIconX, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_ICON_MARK, mTargetIconX, 0xc4, 1);
                 OS_SPrintf(text, "%s", line);
             }
             break;
@@ -407,8 +412,8 @@ void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 
                     mTargetIconX =
                         NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) line, 0) / 2 + 0x60;
                 }
-                mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0xc4, 1);
-                mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_POKEMON_ICON, mTargetIconX, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_ICON_MARK, mTargetIconX, 0xc4, 1);
                 OS_SPrintf(text, "%s", line);
             }
             break;
@@ -432,8 +437,8 @@ void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 
                     mTargetIconX =
                         NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) line, 0) / 2 + 0x60;
                 }
-                mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0xc4, 1);
-                mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_POKEMON_ICON, mTargetIconX, 0xc4, 1);
+                mMenuManager.StartComponentMove(0, QUEST_START_MENU_TARGET_ICON_MARK, mTargetIconX, 0xc4, 1);
                 OS_SPrintf(text, "%s", line);
             }
             break;

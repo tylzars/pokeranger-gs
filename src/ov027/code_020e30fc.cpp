@@ -2,6 +2,7 @@
 #include "code_02076ecc.h"
 #include "ov027/code_020e7c50.h"
 #include "ov027/code_020db65c_types.h"
+#include "menu_parts.h"
 
 void RangerNetMessageWindow::PrintPeerIdForm() {
     s32 headerY;
@@ -9,7 +10,7 @@ void RangerNetMessageWindow::PrintPeerIdForm() {
 
     headerY = PrintPeerHeader(mPeerNumber, TRUE);
     OS_SPrintf(text, "%s%04d%s%04d", mMessageFiles->GetMessage(0x10000f9, 0x3b), mPeerIdLow, "-", mPeerIdHigh);
-    mMenuManager->PrintLabelText(0, 0x16, text, 2, headerY + 0x10, 0xd, 0, FALSE);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text, 2, headerY + 0x10, 0xd, 0, FALSE);
     if (mIsConfirming != FALSE) {
         PrintFooter(RANGER_NET_FOOTER_CONFIRM, TRUE);
         return;
@@ -23,7 +24,7 @@ void RangerNetMessageWindow::PrintPeerNameForm() {
 
     headerY = PrintPeerHeader(mPeerNumber, FALSE);
     OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), mNameText);
-    mMenuManager->PrintLabelText(0, 0x16, text, 0x14, headerY + 0x10, 0xd, 0, FALSE);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text, 0x14, headerY + 0x10, 0xd, 0, FALSE);
     PrintFooter(mFooterIndex, FALSE);
 }
 
@@ -33,18 +34,19 @@ s32 RangerNetMessageWindow::PrintPeerHeader(s32 peerNumber, s32 isIdForm) {
     MessageFiles *messageFiles;
     char text[52];
 
-    mMenuManager->ClearLabel(0, 0x16, 0);
+    mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, 0);
     left = isIdForm != 0 ? 2 : 0x14;
     headingOffset = 0x50;
     messageFiles = mMessageFiles;
     if (isIdForm != 0) {
         headingOffset += 0x12;
     }
-    mMenuManager->PrintLabelText(0, 0x16, messageFiles->GetMessage(0x10000f9, 0x39), left + headingOffset, 5, 3, 1,
-                                 FALSE);
-    mMenuManager->PrintLabelText(0, 0x16, mMessageFiles->GetMessage(0x10000f9, 0x3a), left, 0x15, 0xd, 0, FALSE);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, messageFiles->GetMessage(0x10000f9, 0x39),
+                                 left + headingOffset, 5, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, mMessageFiles->GetMessage(0x10000f9, 0x3a),
+                                 left, 0x15, 0xd, 0, FALSE);
     OS_SPrintf(text, "%s %05d", mMessageFiles->GetMessage(0x10000f9, 0x3c), peerNumber);
-    mMenuManager->PrintLabelText(0, 0x16, text, left, 0x25, 0xd, 0, FALSE);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text, left, 0x25, 0xd, 0, FALSE);
     return 0x25;
 }
 
@@ -68,7 +70,7 @@ void RangerNetMessageWindow::PrintFooter(s32 footerIndex, BOOL isIdForm) {
         footer = footerIndex == RANGER_NET_RESULT_KIND_VARIANT ? messageFiles->GetMessage(0x10000f9, 0x54)
                                                                : messageFiles->GetMessage(0x10000f9, 0x41);
     }
-    mMenuManager->PrintLabelText(0, 0x16, footer, left, 0x55, 0xd, 0, FALSE);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, footer, left, 0x55, 0xd, 0, FALSE);
 }
 
 RangerNetPageButtons::RangerNetPageButtons() {
@@ -85,7 +87,7 @@ RangerNetPageButtons::~RangerNetPageButtons() {}
 void RangerNetPageButtons::Init(CRangerNetScene *scene, MenuManager *menuManager) {
     mScene = scene;
     mMenuManager = menuManager;
-    menuManager->SetButtonPriority(0, 0x21, 1);
-    mMenuManager->SetButtonPriority(0, 0x22, 1);
+    menuManager->SetButtonPriority(0, RANGER_NET_LOWER_MENU_PREV_BUTTON, 1);
+    mMenuManager->SetButtonPriority(0, RANGER_NET_LOWER_MENU_NEXT_BUTTON, 1);
     Hide();
 }

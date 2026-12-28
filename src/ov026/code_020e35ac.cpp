@@ -13,6 +13,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 #define TRADE_CURSOR_LAST_CATCH 0xa
 #define TRADE_CURSOR_SEND 0xb
@@ -229,10 +230,10 @@ void CMultiPlayTradeScene::LoadMenuResource() {
     InitTouchRects();
     InitLockedMarks();
     mSealInfo.Init(&mMenuManager, mOtherMemberAids, mOtherMemberCount);
-    mMenuManager.SetButtonPriority(0, 5, 1);
-    mMenuManager.SetButtonPriority(0, 6, 1);
-    mMenuManager.SetButtonPriority(0, 0x28, 1);
-    mMenuManager.SetButtonPriority(0, 0x34, 1);
+    mMenuManager.SetButtonPriority(0, TRADE_MENU_GIVE_BUTTON, 1);
+    mMenuManager.SetButtonPriority(0, TRADE_MENU_DONE_BUTTON, 1);
+    mMenuManager.SetButtonPriority(0, TRADE_MENU_REJOIN_BUTTON, 1);
+    mMenuManager.SetButtonPriority(0, TRADE_MENU_GUIDE_BAR_ICON, 1);
     PrintFixedLabels();
     ShowCatches();
     ClearCursor();
@@ -250,16 +251,16 @@ void CMultiPlayTradeScene::InitTextBoxes() {
     s32 i;
     s32 textBox = 0;
 
-    mMenuManager.InitLabelTextBox(0, 0x17, textBox++, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, TRADE_MENU_GUIDE_LABEL, textBox++, FONT_FILE_15, -1, -1);
     for (i = 0; i < 3; i++) {
-        mMenuManager.InitLabelTextBox(0, i + 0x18, textBox++, FONT_FILE_15, -1, -1);
+        mMenuManager.InitLabelTextBox(0, i + TRADE_MENU_MEMBER_LABEL_FIRST, textBox++, FONT_FILE_15, -1, -1);
     }
-    mMenuManager.InitLabelTextBox(0, 0x1b, textBox++, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, TRADE_MENU_OWN_CATCHES_LABEL, textBox++, FONT_FILE_15, -1, -1);
     for (i = 0; i < 8; i++) {
-        mMenuManager.InitLabelTextBox(0, i + 0x1c, textBox++, FONT_FILE_15, -1, -1);
+        mMenuManager.InitLabelTextBox(0, i + TRADE_MENU_CATCH_NAME_LABEL_FIRST, textBox++, FONT_FILE_15, -1, -1);
     }
-    mMenuManager.InitLabelTextBox(0, 0x24, textBox++, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x25, textBox, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, TRADE_MENU_GIVE_LABEL, textBox++, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, TRADE_MENU_DONE_REJOIN_LABEL, textBox, FONT_FILE_15, -1, -1);
 }
 
 void CMultiPlayTradeScene::LoadIconObjects() {
@@ -270,17 +271,17 @@ void CMultiPlayTradeScene::LoadIconObjects() {
 
     for (i = 0, j = 0; i < 8; i++) {
         mIconFiles[i] = mMenuManager.LoadObjFiles(0, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
-        mMenuManager.SetExtObjAnimation(0, i + 7, mIconFiles[i], 0);
-        mMenuManager.SetExtObjVisible(0, i + 7, FALSE);
-        mMenuManager.EnableExtObjBlend(0, i + 7);
+        mMenuManager.SetExtObjAnimation(0, i + TRADE_MENU_CATCH_ICON_FIRST, mIconFiles[i], 0);
+        mMenuManager.SetExtObjVisible(0, i + TRADE_MENU_CATCH_ICON_FIRST, FALSE);
+        mMenuManager.EnableExtObjBlend(0, i + TRADE_MENU_CATCH_ICON_FIRST);
         j += 4;
     }
     for (k = 0, assistOffset = 0; k < 8; k++) {
         mAssistIconFiles[k] = mMenuManager.LoadObjFiles(0, assistOffset + 0xe02, assistOffset + 0xe01,
                                                         assistOffset + 0xe03, assistOffset + 0xe04, k == 0 ? 2 : -2, 1);
-        mMenuManager.SetExtObjAnimation(0, k + 0xf, mAssistIconFiles[k], 0);
-        mMenuManager.SetExtObjVisible(0, k + 0xf, FALSE);
-        mMenuManager.EnableExtObjBlend(0, k + 0xf);
+        mMenuManager.SetExtObjAnimation(0, k + TRADE_MENU_ASSIST_ICON_FIRST, mAssistIconFiles[k], 0);
+        mMenuManager.SetExtObjVisible(0, k + TRADE_MENU_ASSIST_ICON_FIRST, FALSE);
+        mMenuManager.EnableExtObjBlend(0, k + TRADE_MENU_ASSIST_ICON_FIRST);
         assistOffset += 4;
     }
 }
@@ -293,10 +294,11 @@ void CMultiPlayTradeScene::InitMemberButtons() {
         if (i < mOtherMemberCount) {
             mMenuManager.SetButtonVisible(0, i, TRUE);
             mMenuManager.SetButtonAnimation(0, i, mOtherMemberAids[i]);
-            mMenuManager.ClearLabel(0, i + 0x18, 0);
+            mMenuManager.ClearLabel(0, i + TRADE_MENU_MEMBER_LABEL_FIRST, 0);
             if (i < mOtherMemberCount) {
-                mMenuManager.PrintLabelText(0, i + 0x18, gCommuDataManager->GetPlayerName(mOtherMemberAids[i]),
-                                            mLabelPositions[j], mLabelPositions[j + 1], 1, 1, FALSE);
+                mMenuManager.PrintLabelText(0, i + TRADE_MENU_MEMBER_LABEL_FIRST,
+                                            gCommuDataManager->GetPlayerName(mOtherMemberAids[i]), mLabelPositions[j],
+                                            mLabelPositions[j + 1], 1, 1, FALSE);
             }
             mMenuManager.SetButtonPriority(0, i, 1);
         } else {
@@ -323,13 +325,14 @@ void CMultiPlayTradeScene::InitLockedMarks() {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        mMenuManager.EnableButtonBlend(0, i + 0x2c);
+        mMenuManager.EnableButtonBlend(0, i + TRADE_MENU_LOCKED_MARK_FIRST);
     }
 }
 
 void CMultiPlayTradeScene::PrintFixedLabels() {
-    mMenuManager.ClearLabel(0, 0x1b, 0);
-    mMenuManager.PrintLabelText(0, 0x1b, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xc), mLabelPositions[8],
+    mMenuManager.ClearLabel(0, TRADE_MENU_OWN_CATCHES_LABEL, 0);
+    mMenuManager.PrintLabelText(0, TRADE_MENU_OWN_CATCHES_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xc), mLabelPositions[8],
                                 mLabelPositions[9], 3, 1, FALSE);
 }
 
@@ -341,23 +344,23 @@ void CMultiPlayTradeScene::ShowCatches() {
     for (i = 0; i < count; i++) {
         s32 j = i * 2 + 10;
         PokeParam *pokeParam = gPokeParamTable.GetEntry(mOwnCatches.Get(i));
-        mMenuManager.ClearLabel(0, i + 0x1c, 0);
-        mMenuManager.SetExtObjVisible(0, i + 7, TRUE);
-        mMenuManager.SetExtObjVisible(0, i + 0xf, TRUE);
+        mMenuManager.ClearLabel(0, i + TRADE_MENU_CATCH_NAME_LABEL_FIRST, 0);
+        mMenuManager.SetExtObjVisible(0, i + TRADE_MENU_CATCH_ICON_FIRST, TRUE);
+        mMenuManager.SetExtObjVisible(0, i + TRADE_MENU_ASSIST_ICON_FIRST, TRUE);
         s32 iconOffset = pokeParam->mIconNumber << 2;
         mMenuManager.ReloadObjFiles(0, mIconFiles[i], iconOffset + 0xe7a, iconOffset + 0xe79, iconOffset + 0xe7b,
                                     iconOffset + 0xe7c, 1);
         s32 assistOffset = pokeParam->mAssistKind << 2;
         mMenuManager.ReloadObjFiles(0, mAssistIconFiles[i], assistOffset + 0xe02, assistOffset + 0xe01,
                                     assistOffset + 0xe03, assistOffset + 0xe04, -2);
-        mMenuManager.PrintLabelText(0, i + 0x1c,
+        mMenuManager.PrintLabelText(0, i + TRADE_MENU_CATCH_NAME_LABEL_FIRST,
                                     mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber),
                                     mLabelPositions[j], mLabelPositions[j + 1], 1, 1, TRUE);
     }
     for (; count < 8; count++) {
-        mMenuManager.ClearLabel(0, count + 0x1c, 0);
-        mMenuManager.SetExtObjVisible(0, count + 7, FALSE);
-        mMenuManager.SetExtObjVisible(0, count + 0xf, FALSE);
+        mMenuManager.ClearLabel(0, count + TRADE_MENU_CATCH_NAME_LABEL_FIRST, 0);
+        mMenuManager.SetExtObjVisible(0, count + TRADE_MENU_CATCH_ICON_FIRST, FALSE);
+        mMenuManager.SetExtObjVisible(0, count + TRADE_MENU_ASSIST_ICON_FIRST, FALSE);
     }
 }
 
@@ -393,59 +396,65 @@ void CMultiPlayTradeScene::RefreshCatchRows() {
             if (i < mOwnCatches.GetCount()) {
                 mMenuManager.QueueScreenCopy(0, i);
             } else {
-                mMenuManager.QueueScreenCopy(0, i + 0x30);
+                mMenuManager.QueueScreenCopy(0, i + TRADE_MENU_COPY_ROW_BLANK_FIRST);
             }
         } else if (i < mOwnCatches.GetCount()) {
             if (mSelectFlags.Get(i) != FALSE) {
                 memberOffset = GetSelectedAid() << 3;
-                mMenuManager.QueueScreenCopy(0, memberOffset + 0x10 + i);
+                mMenuManager.QueueScreenCopy(0, memberOffset + TRADE_MENU_COPY_ROW_GIVEN_FIRST + i);
             } else {
                 mMenuManager.QueueScreenCopy(0, i);
             }
         } else {
-            mMenuManager.QueueScreenCopy(0, i + 0x30);
+            mMenuManager.QueueScreenCopy(0, i + TRADE_MENU_COPY_ROW_BLANK_FIRST);
         }
     }
 }
 
 void CMultiPlayTradeScene::RefreshButtonsAndGuide() {
-    mMenuManager.ClearLabel(0, 0x24, 0);
-    mMenuManager.ClearLabel(0, 0x25, 0);
-    mMenuManager.ClearLabel(0, 0x17, 0);
-    mMenuManager.SetButtonVisible(0, 5, FALSE);
-    mMenuManager.SetButtonVisible(0, 6, FALSE);
-    mMenuManager.SetButtonVisible(0, 0x28, FALSE);
-    mMenuManager.SetButtonAnimation(0, 5, 0);
-    mMenuManager.SetButtonAnimation(0, 6, 0);
-    mMenuManager.SetButtonAnimation(0, 0x28, 0);
+    mMenuManager.ClearLabel(0, TRADE_MENU_GIVE_LABEL, 0);
+    mMenuManager.ClearLabel(0, TRADE_MENU_DONE_REJOIN_LABEL, 0);
+    mMenuManager.ClearLabel(0, TRADE_MENU_GUIDE_LABEL, 0);
+    mMenuManager.SetButtonVisible(0, TRADE_MENU_GIVE_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, TRADE_MENU_DONE_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, TRADE_MENU_REJOIN_BUTTON, FALSE);
+    mMenuManager.SetButtonAnimation(0, TRADE_MENU_GIVE_BUTTON, 0);
+    mMenuManager.SetButtonAnimation(0, TRADE_MENU_DONE_BUTTON, 0);
+    mMenuManager.SetButtonAnimation(0, TRADE_MENU_REJOIN_BUTTON, 0);
     if (mSelectFlags.HasAny()) {
-        mMenuManager.SetButtonVisible(0, 5, TRUE);
-        mMenuManager.PrintLabelText(0, 0x24, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xf),
-                                    mLabelPositions[26], mLabelPositions[27], 1, 1, FALSE);
-        mMenuManager.SetButtonVisible(0, 6, TRUE);
-        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xd),
-                                    mLabelPositions[28], mLabelPositions[29], 1, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xa),
-                                    mLabelPositions[0], mLabelPositions[1], 0xb, 0, FALSE);
+        mMenuManager.SetButtonVisible(0, TRADE_MENU_GIVE_BUTTON, TRUE);
+        mMenuManager.PrintLabelText(0, TRADE_MENU_GIVE_LABEL,
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xf), mLabelPositions[26],
+                                    mLabelPositions[27], 1, 1, FALSE);
+        mMenuManager.SetButtonVisible(0, TRADE_MENU_DONE_BUTTON, TRUE);
+        mMenuManager.PrintLabelText(0, TRADE_MENU_DONE_REJOIN_LABEL,
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xd), mLabelPositions[28],
+                                    mLabelPositions[29], 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, TRADE_MENU_GUIDE_LABEL,
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xa), mLabelPositions[0],
+                                    mLabelPositions[1], 0xb, 0, FALSE);
     } else if (mIsFinished != FALSE) {
-        mMenuManager.SetButtonVisible(0, 0x28, TRUE);
-        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xe),
-                                    mLabelPositions[28], mLabelPositions[29], 1, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 9),
+        mMenuManager.SetButtonVisible(0, TRADE_MENU_REJOIN_BUTTON, TRUE);
+        mMenuManager.PrintLabelText(0, TRADE_MENU_DONE_REJOIN_LABEL,
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xe), mLabelPositions[28],
+                                    mLabelPositions[29], 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, TRADE_MENU_GUIDE_LABEL, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 9),
                                     mLabelPositions[0], mLabelPositions[1], 0xb, 0, FALSE);
     } else {
         s32 messageIndex;
 
-        mMenuManager.SetButtonVisible(0, 6, TRUE);
-        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xd),
-                                    mLabelPositions[28], mLabelPositions[29], 1, 1, FALSE);
+        mMenuManager.SetButtonVisible(0, TRADE_MENU_DONE_BUTTON, TRUE);
+        mMenuManager.PrintLabelText(0, TRADE_MENU_DONE_REJOIN_LABEL,
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xd), mLabelPositions[28],
+                                    mLabelPositions[29], 1, 1, FALSE);
         messageIndex = 8;
         if (mOwnCatches.GetCount() == 0) {
             messageIndex = 0xb;
         } else if (mSelectedMemberIndex != TRADE_MEMBER_NONE) {
             messageIndex = 0xa;
         }
-        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, messageIndex),
+        mMenuManager.PrintLabelText(0, TRADE_MENU_GUIDE_LABEL,
+                                    mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, messageIndex),
                                     mLabelPositions[0], mLabelPositions[1], 0xb, 0, FALSE);
     }
 }
@@ -458,7 +467,7 @@ void CMultiPlayTradeScene::RefreshLockedMarks() {
     if (mOwnCatches.GetCount() > 0) {
         do {
             isLocked = gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(mOwnCatches.Get(i))) == FALSE;
-            mMenuManager.SetButtonVisible(0, i + 0x2c, isLocked);
+            mMenuManager.SetButtonVisible(0, i + TRADE_MENU_LOCKED_MARK_FIRST, isLocked);
             i++;
         } while (i < mOwnCatches.GetCount());
     }
@@ -466,7 +475,7 @@ void CMultiPlayTradeScene::RefreshLockedMarks() {
         return;
     }
     do {
-        mMenuManager.SetButtonVisible(0, i + 0x2c, FALSE);
+        mMenuManager.SetButtonVisible(0, i + TRADE_MENU_LOCKED_MARK_FIRST, FALSE);
         i++;
     } while (i < 8);
 }
@@ -535,7 +544,7 @@ void CMultiPlayTradeScene::UpdateMenu() {
     }
     if (mIsCancelPending != FALSE && IsSceneChangeRequested() == FALSE) {
         StartSeqArc(SE_COM_NO_01);
-        mMenuManager.SetButtonAnimation(0, 0x28, 1);
+        mMenuManager.SetButtonAnimation(0, TRADE_MENU_REJOIN_BUTTON, 1);
         if (SelectMember(TRADE_MEMBER_NONE, FALSE) != FALSE) {
             mSealInfo.ShowCatches(mSelectedMemberIndex);
         }
@@ -635,9 +644,10 @@ l_end:
 }
 
 void CMultiPlayTradeScene::PrintCancelFinishLabel() {
-    mMenuManager.ClearLabel(0, 0x25, 0);
-    mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xe),
-                                mLabelPositions[28], mLabelPositions[29], 1, 1, FALSE);
+    mMenuManager.ClearLabel(0, TRADE_MENU_DONE_REJOIN_LABEL, 0);
+    mMenuManager.PrintLabelText(0, TRADE_MENU_DONE_REJOIN_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xe), mLabelPositions[28],
+                                mLabelPositions[29], 1, 1, FALSE);
 }
 
 BOOL CMultiPlayTradeScene::UpdateKeyInput() {
@@ -656,11 +666,11 @@ BOOL CMultiPlayTradeScene::UpdateKeyInput() {
                 if (IsCatchCursor(mCursorIndex) != FALSE) {
                     ToggleCatch(mCursorIndex - TRADE_CURSOR_FIRST_CATCH);
                 } else if (mCursorIndex == TRADE_CURSOR_SEND) {
-                    OnButtonPressed(5);
+                    OnButtonPressed(TRADE_MENU_GIVE_BUTTON);
                 } else if (mIsFinished != FALSE) {
-                    OnButtonPressed(0x28);
+                    OnButtonPressed(TRADE_MENU_REJOIN_BUTTON);
                 } else {
-                    OnButtonPressed(6);
+                    OnButtonPressed(TRADE_MENU_DONE_BUTTON);
                 }
             }
         }
@@ -685,25 +695,25 @@ BOOL CMultiPlayTradeScene::OnButtonPressed(s32 buttonId) {
         buttonId = -1;
     }
     switch (buttonId) {
-        case 0:
+        case TRADE_MENU_MEMBER_BUTTON_FIRST:
             if (SelectMember(0, FALSE)) {
                 StartSeqArc(SE_COM_TOUCH_01);
                 mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
-        case 1:
+        case TRADE_MENU_MEMBER_BUTTON_2:
             if (SelectMember(1, FALSE)) {
                 StartSeqArc(SE_COM_TOUCH_01);
                 mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
-        case 2:
+        case TRADE_MENU_MEMBER_BUTTON_3:
             if (SelectMember(2, FALSE)) {
                 StartSeqArc(SE_COM_TOUCH_01);
                 mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
-        case 5: {
+        case TRADE_MENU_GIVE_BUTTON: {
             CCommuDataManager *commuDataManager;
             s32 sentCount;
             s32 targetAid;
@@ -751,20 +761,20 @@ BOOL CMultiPlayTradeScene::OnButtonPressed(s32 buttonId) {
                 gCommuData.mListChangeCounts[mOwnAid]++;
             }
             mNeedsListRedraw = TRUE;
-            mMenuManager.SetButtonAnimation(0, 5, 1);
+            mMenuManager.SetButtonAnimation(0, TRADE_MENU_GIVE_BUTTON, 1);
             SelectMember(TRADE_MEMBER_NONE, TRUE);
             break;
         }
-        case 6:
+        case TRADE_MENU_DONE_BUTTON:
             StartSeqArc(SE_COM_YES_01);
             mIsFinished = TRUE;
             mIsCancelPending = FALSE;
-            mMenuManager.SetButtonAnimation(0, 6, 1);
+            mMenuManager.SetButtonAnimation(0, TRADE_MENU_DONE_BUTTON, 1);
             if (SelectMember(TRADE_MEMBER_NONE, FALSE)) {
                 mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
-        case 0x28:
+        case TRADE_MENU_REJOIN_BUTTON:
             if (IsSceneChangeRequested() == FALSE) {
                 mIsFinished = FALSE;
                 mIsCancelPending = TRUE;
@@ -845,13 +855,14 @@ void CMultiPlayTradeScene::SetCursor(s32 cursor) {
     mCursorIndex = cursor;
     if (cursor >= 0 && cursor <= 2) {
         SetCursorShape(TRADE_CURSOR_SHAPE_MEMBER);
-        mMenuManager.SetComponentPosition(0, 0x29, cursor * 0x4f + 8, 0);
+        mMenuManager.SetComponentPosition(0, TRADE_MENU_MEMBER_CURSOR, cursor * 0x4f + 8, 0);
         return;
     }
     if (cursor >= TRADE_CURSOR_FIRST_CATCH && cursor <= TRADE_CURSOR_LAST_CATCH) {
         SetCursorShape(TRADE_CURSOR_SHAPE_CATCH);
         catchIndex = cursor - TRADE_CURSOR_FIRST_CATCH;
-        mMenuManager.SetComponentPosition(0, 0x2a, catchIndex % 2 * 0x78 + 8, catchIndex / 2 * 0x18 + 0x17);
+        mMenuManager.SetComponentPosition(0, TRADE_MENU_CATCH_CURSOR, catchIndex % 2 * 0x78 + 8,
+                                          catchIndex / 2 * 0x18 + 0x17);
         return;
     }
     if (cursor < TRADE_CURSOR_SEND) {
@@ -861,7 +872,7 @@ void CMultiPlayTradeScene::SetCursor(s32 cursor) {
         return;
     }
     SetCursorShape(TRADE_CURSOR_SHAPE_BOTTOM_BUTTON);
-    mMenuManager.SetComponentPosition(0, 0x2b, (cursor - TRADE_CURSOR_SEND) * 0x78 + 0xa, 0x87);
+    mMenuManager.SetComponentPosition(0, TRADE_MENU_BOTTOM_CURSOR, (cursor - TRADE_CURSOR_SEND) * 0x78 + 0xa, 0x87);
 }
 
 s32 CMultiPlayTradeScene::GetNextCursor(s32 direction, u32 cursor) {
@@ -975,17 +986,18 @@ BOOL CMultiPlayTradeScene::IsBottomButtonCursor(s32 cursor) {
 }
 
 BOOL CMultiPlayTradeScene::IsCursorVisible() {
-    if (mMenuManager.IsButtonVisible(0, 0x29) != FALSE || mMenuManager.IsButtonVisible(0, 0x2a) != FALSE ||
-        mMenuManager.IsButtonVisible(0, 0x2b) != FALSE) {
+    if (mMenuManager.IsButtonVisible(0, TRADE_MENU_MEMBER_CURSOR) != FALSE ||
+        mMenuManager.IsButtonVisible(0, TRADE_MENU_CATCH_CURSOR) != FALSE ||
+        mMenuManager.IsButtonVisible(0, TRADE_MENU_BOTTOM_CURSOR) != FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
 void CMultiPlayTradeScene::HideCursors() {
-    mMenuManager.SetButtonVisible(0, 0x29, FALSE);
-    mMenuManager.SetButtonVisible(0, 0x2a, FALSE);
-    mMenuManager.SetButtonVisible(0, 0x2b, FALSE);
+    mMenuManager.SetButtonVisible(0, TRADE_MENU_MEMBER_CURSOR, FALSE);
+    mMenuManager.SetButtonVisible(0, TRADE_MENU_CATCH_CURSOR, FALSE);
+    mMenuManager.SetButtonVisible(0, TRADE_MENU_BOTTOM_CURSOR, FALSE);
 }
 
 void CMultiPlayTradeScene::ClearCursor() {
@@ -995,7 +1007,7 @@ void CMultiPlayTradeScene::ClearCursor() {
 
 void CMultiPlayTradeScene::SetCursorShape(s32 shape) {
     HideCursors();
-    mMenuManager.SetButtonVisible(0, shape + 0x29, TRUE);
+    mMenuManager.SetButtonVisible(0, shape + TRADE_MENU_MEMBER_CURSOR, TRUE);
 }
 
 void CMultiPlayTradeScene::SyncCatches() {

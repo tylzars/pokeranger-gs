@@ -17,6 +17,7 @@
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
+#include "menu_parts.h"
 
 // CMultiPlayQuestResultScene::mState
 #define QUEST_RESULT_STATE_RESET 0
@@ -230,23 +231,27 @@ void CMultiPlayQuestResultScene::LoadMenuResource() {
     InitQuestResultTextBoxes(self);
     NopQuestResultScene(self);
     self->InitStamperAndQuestText();
-    captureCounter = new CAnimatedDoubleDigitCounter(&self->mMenuManager, 0, 0x14, 0x15, 0, self->mCaptureCount, 0x3c);
+    captureCounter = new CAnimatedDoubleDigitCounter(&self->mMenuManager, 0, QUEST_RESULT_MENU_CAPTURE_DIGIT_1,
+                                                     QUEST_RESULT_MENU_CAPTURE_DIGIT_2, 0, self->mCaptureCount, 0x3c);
     self->mCaptureCounter = captureCounter;
-    pointsCounter = new CAnimatedQuadrupleDigitCounter(&self->mMenuManager, 0, 0x19, 0x1a, 0x1b, 0x1c, 0,
-                                                       self->mGainedPoints, 0x3c);
+    pointsCounter = new CAnimatedQuadrupleDigitCounter(
+        &self->mMenuManager, 0, QUEST_RESULT_MENU_POINTS_DIGIT_1, QUEST_RESULT_MENU_POINTS_DIGIT_2,
+        QUEST_RESULT_MENU_POINTS_DIGIT_3, QUEST_RESULT_MENU_POINTS_DIGIT_4, 0, self->mGainedPoints, 0x3c);
     self->mPointsCounter = pointsCounter;
-    timeCounter = new CAnimatedTimeCounter(&self->mMenuManager, 0, 0xc, 0xd, 0, 0xf, 0x10, 0, self->mSecondsLeft, 0x3c);
+    timeCounter = new CAnimatedTimeCounter(&self->mMenuManager, 0, QUEST_RESULT_MENU_TIME_DIGIT_1,
+                                           QUEST_RESULT_MENU_TIME_DIGIT_2, 0, QUEST_RESULT_MENU_TIME_DIGIT_3,
+                                           QUEST_RESULT_MENU_TIME_DIGIT_4, 0, self->mSecondsLeft, 0x3c);
     self->mTimeCounter = timeCounter;
-    self->mMenuManager.SetButtonVisible(0, 0, FALSE);
+    self->mMenuManager.SetButtonVisible(0, QUEST_RESULT_MENU_RESULT_IMAGE, FALSE);
     self->mExperience.ShowNextButton(FALSE, TRUE);
-    self->mMenuManager.SetButtonVisible(0, 0xe, FALSE);
+    self->mMenuManager.SetButtonVisible(0, QUEST_RESULT_MENU_TIME_SEPARATOR_MARK, FALSE);
     self->mCaptureCounter->SetVisible(FALSE);
     self->mPointsCounter->SetVisible(FALSE);
     self->mTimeCounter->SetVisible(FALSE);
     if (self->mMemberCount > 1) {
         self->SetLinkLevelButton(0, 0xb, LINK_LEVEL_SOURCE_COMMU);
     } else {
-        self->mMenuManager.SetButtonVisible(0, 0xb, FALSE);
+        self->mMenuManager.SetButtonVisible(0, QUEST_RESULT_MENU_LINK_LEVEL_ICON, FALSE);
     }
     self->SetState(QUEST_RESULT_STATE_RESET, FALSE, 0);
 }
@@ -349,10 +354,10 @@ void CMultiPlayQuestResultScene::SetState(s32 state, s32 isDelayed, s32 waitFram
 }
 
 void InitQuestResultTextBoxes(CMultiPlayMenuScene *scene) {
-    scene->mMenuManager.InitLabelTextBox(0, 1, 0, FONT_FILE_15, -1, -1);
-    scene->mMenuManager.InitLabelTextBox(0, 6, 1, FONT_FILE_15, -1, -1);
-    scene->mMenuManager.InitLabelTextBox(0, 7, 2, FONT_FILE_15, -1, -1);
-    scene->mMenuManager.InitLabelTextBox(0, 8, 3, FONT_FILE_15, -1, -1);
+    scene->mMenuManager.InitLabelTextBox(0, QUEST_RESULT_MENU_TEXT_LABEL, 0, FONT_FILE_15, -1, -1);
+    scene->mMenuManager.InitLabelTextBox(0, QUEST_RESULT_MENU_CLEAR_TIME_LABEL, 1, FONT_FILE_15, -1, -1);
+    scene->mMenuManager.InitLabelTextBox(0, QUEST_RESULT_MENU_CAPTURES_LABEL, 2, FONT_FILE_15, -1, -1);
+    scene->mMenuManager.InitLabelTextBox(0, QUEST_RESULT_MENU_EARNED_AP_LABEL, 3, FONT_FILE_15, -1, -1);
 }
 
 void NopQuestResultScene(void *scene) {}
@@ -369,14 +374,15 @@ void CMultiPlayQuestResultScene::InitStamperAndQuestText() {
         questState = mQuestState;
         if (IsQuestStateOfRow(questState, i) != 0) {
             stampWidth = questState == MULTI_QUEST_STATE_CLEARED_RANK_0 ? 0x30 : 0x40;
-            mMenuManager.SetButtonVisible(0, i + 0x1d, TRUE);
-            mStamper = new CButtonStamper(&mMenuManager, 0, i + 0x1d, 0xa, 0x3fc00000, stampWidth, 0x38, FALSE);
+            mMenuManager.SetButtonVisible(0, i + QUEST_RESULT_MENU_STAMP_MARK_FIRST, TRUE);
+            mStamper = new CButtonStamper(&mMenuManager, 0, i + QUEST_RESULT_MENU_STAMP_MARK_FIRST, 0xa, 0x3fc00000,
+                                          stampWidth, 0x38, FALSE);
         } else {
-            mMenuManager.SetButtonVisible(0, i + 0x1d, FALSE);
+            mMenuManager.SetButtonVisible(0, i + QUEST_RESULT_MENU_STAMP_MARK_FIRST, FALSE);
         }
     }
-    mMenuManager.PrintLabelText(0, 1, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_RESULTS, mQuestId), 0, 0, 0xb, 0,
-                                FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_RESULT_MENU_TEXT_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_RESULTS, mQuestId), 0, 0, 0xb, 0, FALSE);
 }
 
 s32 CMultiPlayQuestResultScene::Update() {
@@ -425,10 +431,10 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             StopSeq(1);
             StartSeqIfStopped(GRP_BGM_MISSION_BRIDGE, SEQ_BGM_MISSION_BRIDGE);
             mIsSkippable = FALSE;
-            GetSceneMenuManager(this)->ClearLabel(0, 6, 0);
-            GetSceneMenuManager(this)->ClearLabel(0, 7, 0);
-            GetSceneMenuManager(this)->ClearLabel(0, 8, 0);
-            GetSceneMenuManager(this)->SetButtonVisible(0, 14, FALSE);
+            GetSceneMenuManager(this)->ClearLabel(0, QUEST_RESULT_MENU_CLEAR_TIME_LABEL, 0);
+            GetSceneMenuManager(this)->ClearLabel(0, QUEST_RESULT_MENU_CAPTURES_LABEL, 0);
+            GetSceneMenuManager(this)->ClearLabel(0, QUEST_RESULT_MENU_EARNED_AP_LABEL, 0);
+            GetSceneMenuManager(this)->SetButtonVisible(0, QUEST_RESULT_MENU_TIME_SEPARATOR_MARK, FALSE);
             mExperience.Reset();
             mCaptureCounter->Reset();
             mCaptureCounter->SetVisible(FALSE);
@@ -436,16 +442,16 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             mPointsCounter->SetVisible(FALSE);
             mTimeCounter->Reset();
             mTimeCounter->SetVisible(FALSE);
-            GetSceneMenuManager(this)->SetButtonPriority(0, 0, 1);
-            GetSceneMenuManager(this)->SetButtonVisible(0, 0, FALSE);
+            GetSceneMenuManager(this)->SetButtonPriority(0, QUEST_RESULT_MENU_RESULT_IMAGE, 1);
+            GetSceneMenuManager(this)->SetButtonVisible(0, QUEST_RESULT_MENU_RESULT_IMAGE, FALSE);
             GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             mExperience.ShowNextButton(FALSE, TRUE);
             mStamper->Reset();
             SetState(QUEST_RESULT_STATE_BEGIN, FALSE, 0);
             break;
         case QUEST_RESULT_STATE_SHOW_IMAGE:
-            GetSceneMenuManager(this)->SetButtonVisible(0, 0, TRUE);
-            GetSceneMenuManager(this)->EnableButtonBlend(0, 0);
+            GetSceneMenuManager(this)->SetButtonVisible(0, QUEST_RESULT_MENU_RESULT_IMAGE, TRUE);
+            GetSceneMenuManager(this)->EnableButtonBlend(0, QUEST_RESULT_MENU_RESULT_IMAGE);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_BG1, 0, 16);
             GX_SetVisiblePlane(GX_PLANEMASK_ALL);
             SetState(QUEST_RESULT_STATE_FADE_IMAGE_IN, FALSE, 0);
@@ -462,8 +468,8 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             break;
         case QUEST_RESULT_STATE_FADE_IMAGE_OUT:
             if (mStateFrames >= 30) {
-                GetSceneMenuManager(this)->SetButtonVisible(0, 0, FALSE);
-                GetSceneMenuManager(this)->DisableButtonBlend(0, 0);
+                GetSceneMenuManager(this)->SetButtonVisible(0, QUEST_RESULT_MENU_RESULT_IMAGE, FALSE);
+                GetSceneMenuManager(this)->DisableButtonBlend(0, QUEST_RESULT_MENU_RESULT_IMAGE);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_BG1, 0, 16);
                 SetState(QUEST_RESULT_STATE_SHOW_TIME, FALSE, 0);
             } else {
@@ -520,7 +526,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
         case QUEST_RESULT_STATE_STAMP:
             if (mStamper->IsDone()) {
                 StartSeqArc(SE_CAP_RESULT_05);
-                if (mStamper->GetButtonId() == 32) {
+                if (mStamper->GetButtonId() == QUEST_RESULT_MENU_TOP_STAMP_MARK) {
                     SetState(QUEST_RESULT_STATE_START_STAMP_ANIM, TRUE, 10);
                 } else {
                     SetState(QUEST_RESULT_STATE_WAIT_CAPTURES, FALSE, 0);
@@ -531,14 +537,14 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             break;
         case QUEST_RESULT_STATE_START_STAMP_ANIM:
             StartSeqArc(SE_CAP_S_RANK);
-            GetSceneMenuManager(this)->SetButtonAnimation(0, 32, 1);
+            GetSceneMenuManager(this)->SetButtonAnimation(0, QUEST_RESULT_MENU_TOP_STAMP_MARK, 1);
             SetState(QUEST_RESULT_STATE_PLAY_STAMP_ANIM, FALSE, 0);
             break;
         case QUEST_RESULT_STATE_PLAY_STAMP_ANIM:
             if (mStateFrames < 20) {
                 mStateFrames++;
             } else {
-                GetSceneMenuManager(this)->SetButtonAnimation(0, 32, 0);
+                GetSceneMenuManager(this)->SetButtonAnimation(0, QUEST_RESULT_MENU_TOP_STAMP_MARK, 0);
                 SetState(QUEST_RESULT_STATE_WAIT_CAPTURES, FALSE, 0);
             }
             break;
@@ -668,23 +674,26 @@ void CMultiPlayQuestResultScene::Draw() {
 }
 
 void CMultiPlayQuestResultScene::ShowTimeRow() {
-    mMenuManager.SetButtonVisible(0, 0xe, TRUE);
+    mMenuManager.SetButtonVisible(0, QUEST_RESULT_MENU_TIME_SEPARATOR_MARK, TRUE);
     mTimeCounter->SetVisible(TRUE);
-    mMenuManager.PrintLabelText(0, 6, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 1), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_RESULT_MENU_CLEAR_TIME_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 1), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ShowCaptureRow() {
     mCaptureCounter->SetVisible(TRUE);
-    mMenuManager.PrintLabelText(0, 7, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 2), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_RESULT_MENU_CAPTURES_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 2), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ShowPointsRow() {
     mPointsCounter->SetVisible(TRUE);
-    mMenuManager.PrintLabelText(0, 8, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0x11), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_RESULT_MENU_EARNED_AP_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0x11), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ResetTopStampAnim() {
-    mMenuManager.SetButtonAnimation(0, 0x20, 0);
+    mMenuManager.SetButtonAnimation(0, QUEST_RESULT_MENU_TOP_STAMP_MARK, 0);
 }
 
 class CCommuDataManager;

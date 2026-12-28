@@ -12,6 +12,7 @@
 #include "code_02079c48.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CMultiPlayPartnerSelectScene::CMultiPlayPartnerSelectScene()
     : CMultiPlayScrollMenuScene(0), mSelectedIndex(0), mListedPokemonIds(NULL), mEntryCount(0), mListedCount(0),
@@ -54,9 +55,9 @@ void CMultiPlayPartnerSelectScene::LoadMenuResource() {
     mPartnerInfo.Init(&mMenuManager, 0);
     mMenuManager.CreateScrollList(7, mEntryCount, 0x100, 0x10, 0x28, 0xd0, 0x70, 2, 4, 3, 1, 2);
     mMenuManager.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
-    mMenuManager.SetButtonPriority(0, 0xd, 3);
-    mMenuManager.SetButtonPriority(0, 0xe, 3);
-    mMenuManager.SetButtonPriority(0, 0xf, 3);
+    mMenuManager.SetButtonPriority(0, PARTNER_SELECT_MENU_CONFIRM_BUTTON, 3);
+    mMenuManager.SetButtonPriority(0, PARTNER_SELECT_MENU_GROUP_CURSOR, 3);
+    mMenuManager.SetButtonPriority(0, PARTNER_SELECT_MENU_KIND_CURSOR, 3);
     PrintViewTitle(PARTNER_VIEW_LIST);
     InitListState();
     mSkipsRowRedraw = TRUE;
@@ -141,25 +142,26 @@ s32 CMultiPlayPartnerSelectScene::GetTouchedRect() {
 void CMultiPlayPartnerSelectScene::InitTextBoxes() {
     s32 labelX;
 
-    mMenuManager.InitLabelTextBox(0, 5, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 6, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xc, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x10, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x11, 2, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x12, 3, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x13, 4, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x14, 5, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x15, 6, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x16, 7, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x17, 8, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x18, 9, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x19, 0xa, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1a, 0xb, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1b, 0xc, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1c, 0xd, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1d, 0xe, FONT_FILE_15, -1, -1);
-    labelX = mMenuManager.GetComponentX(0, 0xc);
-    mMenuManager.SetComponentPosition(0, 0xc, labelX, mMenuManager.GetComponentY(0, 0xc) + 3);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_NUMBER_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_NAME_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_VIEW_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_LEVEL_UP_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_TAKE_ALONG_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_CELL_NAME_LABEL, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_CONFIRM_LABEL, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_GROUP_LABEL_FIRST, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_GROUP_2_LABEL, 6, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_GROUP_3_LABEL, 7, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_GROUP_4_LABEL, 8, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_GROUP_5_LABEL, 9, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_GROUP_6_LABEL, 0xa, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_GROUP_7_LABEL, 0xb, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_GROUP_8_LABEL, 0xc, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_GROUP_9_LABEL, 0xd, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PARTNER_SELECT_MENU_GROUP_10_LABEL, 0xe, FONT_FILE_15, -1, -1);
+    labelX = mMenuManager.GetComponentX(0, PARTNER_SELECT_MENU_VIEW_LABEL);
+    mMenuManager.SetComponentPosition(0, PARTNER_SELECT_MENU_VIEW_LABEL, labelX,
+                                      mMenuManager.GetComponentY(0, 0xc) + 3);
 }
 
 void CMultiPlayPartnerSelectScene::ReleaseMenuResource() {
@@ -215,7 +217,7 @@ void CMultiPlayPartnerSelectScene::UpdateMenu() {
             }
             ClearCellName();
             ClearGroupNames();
-            mMenuManager.ClearLabel(0, 0x13, 0);
+            mMenuManager.ClearLabel(0, PARTNER_SELECT_MENU_CONFIRM_LABEL, 0);
             GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         } else {
             GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
@@ -239,37 +241,37 @@ BOOL CMultiPlayPartnerSelectScene::UpdateKeyInput() {
     isHandled = TRUE;
     padKey = gKeyInput.GetPadKey();
     if ((u16) (padKey->mPressed & PAD_KEY_B)) {
-        OnButtonPressed(0);
+        OnButtonPressed(PARTNER_SELECT_MENU_CLOSE_BUTTON);
     } else if ((u16) (padKey->mPressed & PAD_KEY_L)) {
         s32 tabView = GetPressedTabView();
         if (tabView == 0) {
-            OnButtonPressed(0xa);
+            OnButtonPressed(PARTNER_SELECT_MENU_MOVE_TAB_BUTTON);
         } else if (tabView == 1) {
-            OnButtonPressed(7);
+            OnButtonPressed(PARTNER_SELECT_MENU_LIST_TAB_BUTTON);
         } else if (tabView == 3) {
-            OnButtonPressed(8);
+            OnButtonPressed(PARTNER_SELECT_MENU_GROUP_TAB_BUTTON);
         } else if (tabView == 2) {
-            OnButtonPressed(9);
+            OnButtonPressed(PARTNER_SELECT_MENU_ASSIST_TAB_BUTTON);
         } else {
-            OnButtonPressed(0xa);
+            OnButtonPressed(PARTNER_SELECT_MENU_MOVE_TAB_BUTTON);
         }
     } else if ((u16) (padKey->mPressed & PAD_KEY_R)) {
         s32 tabView = GetPressedTabView();
         if (tabView == 0) {
-            OnButtonPressed(8);
+            OnButtonPressed(PARTNER_SELECT_MENU_GROUP_TAB_BUTTON);
         } else if (tabView == 1) {
-            OnButtonPressed(9);
+            OnButtonPressed(PARTNER_SELECT_MENU_ASSIST_TAB_BUTTON);
         } else if (tabView == 3) {
-            OnButtonPressed(0xa);
+            OnButtonPressed(PARTNER_SELECT_MENU_MOVE_TAB_BUTTON);
         } else if (tabView == 2) {
-            OnButtonPressed(7);
+            OnButtonPressed(PARTNER_SELECT_MENU_LIST_TAB_BUTTON);
         } else {
-            OnButtonPressed(8);
+            OnButtonPressed(PARTNER_SELECT_MENU_GROUP_TAB_BUTTON);
         }
     } else if ((u16) (padKey->mPressed & PAD_KEY_A)) {
         if (mViewKind == PARTNER_VIEW_GROUP || mViewKind == PARTNER_VIEW_FIELD_MOVE ||
             mViewKind == PARTNER_VIEW_ASSIST) {
-            OnButtonPressed(0xd);
+            OnButtonPressed(PARTNER_SELECT_MENU_CONFIRM_BUTTON);
         } else if (mViewKind == PARTNER_VIEW_LIST) {
             SelectRect(0);
         }
@@ -330,8 +332,8 @@ BOOL CMultiPlayPartnerSelectScene::OnButtonPressed(s32 buttonId) {
 
     isHandled = TRUE;
     switch (buttonId) {
-        case 7:
-            isOtherTab = mMenuManager.GetButtonAnimation(0, 7) == 1;
+        case PARTNER_SELECT_MENU_LIST_TAB_BUTTON:
+            isOtherTab = mMenuManager.GetButtonAnimation(0, PARTNER_SELECT_MENU_LIST_TAB_BUTTON) == 1;
             if (isOtherTab != FALSE) {
                 BuildList(-1);
                 ClearView();
@@ -340,24 +342,24 @@ BOOL CMultiPlayPartnerSelectScene::OnButtonPressed(s32 buttonId) {
                 StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             }
             break;
-        case 8:
+        case PARTNER_SELECT_MENU_GROUP_TAB_BUTTON:
             if (SetView(isHandled) != FALSE) {
                 StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             }
             break;
-        case 9:
+        case PARTNER_SELECT_MENU_ASSIST_TAB_BUTTON:
             if (SetView(PARTNER_VIEW_ASSIST) != FALSE) {
                 StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             }
             break;
-        case 0xa:
+        case PARTNER_SELECT_MENU_MOVE_TAB_BUTTON:
             if (SetView(PARTNER_VIEW_FIELD_MOVE) != FALSE) {
                 StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             }
             break;
-        case 0xd:
+        case PARTNER_SELECT_MENU_CONFIRM_BUTTON:
             StartSeqArc(SE_MEN_OPEN_01);
-            mMenuManager.SetButtonAnimation(0, 0xd, isHandled);
+            mMenuManager.SetButtonAnimation(0, PARTNER_SELECT_MENU_CONFIRM_BUTTON, isHandled);
             if (mViewKind == PARTNER_VIEW_GROUP) {
                 BuildList(mCursorIndex - 2);
             } else {
@@ -365,20 +367,20 @@ BOOL CMultiPlayPartnerSelectScene::OnButtonPressed(s32 buttonId) {
             }
             SetView(PARTNER_VIEW_CHOSEN);
             break;
-        case 0:
+        case PARTNER_SELECT_MENU_CLOSE_BUTTON:
             StartSeqArc(SE_COM_NO_01);
-            mMenuManager.SetButtonAnimation(0, 0, isHandled);
+            mMenuManager.SetButtonAnimation(0, PARTNER_SELECT_MENU_CLOSE_BUTTON, isHandled);
             StorePartnerThirdValue();
             RequestScene(isHandled);
             break;
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 0xb:
-        case 0xc:
+        case PARTNER_SELECT_MENU_ROW_CURSOR:
+        case PARTNER_SELECT_MENU_UP_BUTTON:
+        case PARTNER_SELECT_MENU_SCROLL_BAR_BUTTON:
+        case PARTNER_SELECT_MENU_DOWN_BUTTON:
+        case PARTNER_SELECT_MENU_NUMBER_LABEL:
+        case PARTNER_SELECT_MENU_NAME_LABEL:
+        case PARTNER_SELECT_MENU_VIEW_ICON:
+        case PARTNER_SELECT_MENU_VIEW_LABEL:
         default:
             isHandled = FALSE;
             break;
@@ -395,8 +397,8 @@ void CMultiPlayPartnerSelectScene::SelectRect(s32 rectIndex) {
             return;
         }
         StartSeqArc(SE_COM_TOUCH_01);
-        mMenuManager.QueueScreenCopy(0, 0x4f);
-        mMenuManager.SetComponentPosition(0, 0x10, 0x10, 0xa9);
+        mMenuManager.QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_LEVEL_UP_PRESSED);
+        mMenuManager.SetComponentPosition(0, PARTNER_SELECT_MENU_LEVEL_UP_LABEL, 0x10, 0xa9);
         gSaveData.SetSceneArg(0, (s16) mListedPokemonIds[mSelectedIndex]);
         gSaveData.SetSceneArg(1, (s16) mMenuManager.GetListScroll());
         gSaveData.SetSceneArg(2, (s16) mMenuManager.GetListRow());
@@ -409,8 +411,8 @@ void CMultiPlayPartnerSelectScene::SelectRect(s32 rectIndex) {
             return;
         }
         StartSeqArc(SE_COM_YES_01);
-        mMenuManager.QueueScreenCopy(0, 0x52);
-        mMenuManager.SetComponentPosition(0, 0x11, 0xa0, 0xa9);
+        mMenuManager.QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_TAKE_ALONG_PRESSED);
+        mMenuManager.SetComponentPosition(0, PARTNER_SELECT_MENU_TAKE_ALONG_LABEL, 0xa0, 0xa9);
         gSaveData.SetMultiPartner(FindMultiPartnerIndex(mListedPokemonIds[mSelectedIndex]));
         StorePartnerThirdValue();
         RequestScene(SCENE_ID_FIELD);
@@ -582,8 +584,8 @@ void CMultiPlayPartnerSelectScene::DrawRow(s32 row, s32 listIndex) {
     s32 emptyMarkY;
     char numberText[24];
 
-    mMenuManager.ClearLabelArea(0, 5, 0, 0, row << 4, 0x40, 0x10);
-    mMenuManager.ClearLabelArea(0, 6, 0, 0, row << 4, 0x40, 0x10);
+    mMenuManager.ClearLabelArea(0, PARTNER_SELECT_MENU_NUMBER_LABEL, 0, 0, row << 4, 0x40, 0x10);
+    mMenuManager.ClearLabelArea(0, PARTNER_SELECT_MENU_NAME_LABEL, 0, 0, row << 4, 0x40, 0x10);
     if (listIndex < mListedCount) {
         saveData = &gSaveData;
         pokemonId = mListedPokemonIds[listIndex];
@@ -597,16 +599,16 @@ void CMultiPlayPartnerSelectScene::DrawRow(s32 row, s32 listIndex) {
         }
         OS_SPrintf(numberText, "%s%03d", prefix, number);
         textY = (row << 4) + 1;
-        mMenuManager.PrintLabelText(0, 5, numberText, 5, textY, 1, 0, FALSE);
+        mMenuManager.PrintLabelText(0, PARTNER_SELECT_MENU_NUMBER_LABEL, numberText, 5, textY, 1, 0, FALSE);
         if (saveData->IsMultiPartnerUnlocked(partnerIndex) != 0) {
             mMenuManager.PrintLabelText(
-                0, 6,
+                0, PARTNER_SELECT_MENU_NAME_LABEL,
                 (mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES,
                                        gPokeParamTable.GetEntry(mListedPokemonIds[listIndex])->mBrowserNumber)),
                 0, textY, 1, 0, TRUE);
         } else {
-            mMenuManager.PrintLabelText(0, 6, mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, 0), 0, textY, 1, 0,
-                                        FALSE);
+            mMenuManager.PrintLabelText(0, PARTNER_SELECT_MENU_NAME_LABEL,
+                                        mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, 0), 0, textY, 1, 0, FALSE);
         }
         firstLevel = saveData->GetMultiPartnerFirstLevel(partnerIndex);
         secondLevel = saveData->GetMultiPartnerSecondLevel(partnerIndex);
@@ -666,19 +668,19 @@ void CMultiPlayPartnerSelectScene::RefreshChoiceButtons() {
     if (mCanChoose == canChoose) {
         return;
     }
-    mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.ClearLabel(0, 0x11, 0);
+    mMenuManager.ClearLabel(0, PARTNER_SELECT_MENU_LEVEL_UP_LABEL, 0);
+    mMenuManager.ClearLabel(0, PARTNER_SELECT_MENU_TAKE_ALONG_LABEL, 0);
     unlockedOrManager = &mMenuManager;
     if (canChoose != 0) {
-        unlockedOrManager->QueueScreenCopy(0, 0x4e);
-        mMenuManager.QueueScreenCopy(0, 0x51);
-        mMenuManager.PrintLabelText(0, 0x10, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x17)), 0x28, 0, 1, 1,
-                                    FALSE);
-        mMenuManager.PrintLabelText(0, 0x11, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x18)), 0x28, 0, 1, 1,
-                                    FALSE);
+        unlockedOrManager->QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_LEVEL_UP_ENABLED);
+        mMenuManager.QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_TAKE_ALONG_ENABLED);
+        mMenuManager.PrintLabelText(0, PARTNER_SELECT_MENU_LEVEL_UP_LABEL,
+                                    (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x17)), 0x28, 0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, PARTNER_SELECT_MENU_TAKE_ALONG_LABEL,
+                                    (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x18)), 0x28, 0, 1, 1, FALSE);
     } else {
-        unlockedOrManager->QueueScreenCopy(0, 0x50);
-        mMenuManager.QueueScreenCopy(0, 0x53);
+        unlockedOrManager->QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_LEVEL_UP_DISABLED);
+        mMenuManager.QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_TAKE_ALONG_DISABLED);
     }
     mCanChoose = canChoose;
 }
@@ -700,7 +702,7 @@ BOOL CMultiPlayPartnerSelectScene::SetView(s32 viewKind) {
                     DrawView(PARTNER_VIEW_LIST);
                     SetViewTabs(PARTNER_VIEW_LIST);
                 }
-                mMenuManager.SetButtonAnimation(0, 0xd, 0);
+                mMenuManager.SetButtonAnimation(0, PARTNER_SELECT_MENU_CONFIRM_BUTTON, 0);
                 SetListShown(TRUE);
                 break;
             case PARTNER_VIEW_GROUP:
@@ -745,18 +747,18 @@ void CMultiPlayPartnerSelectScene::SetListShown(BOOL isShown) {
     hasEntries = mListedCount > 0;
     needsScrollBar = mListedCount > 7;
     mMenuManager.SetScrollListEnabled(isShown && hasEntries);
-    mMenuManager.SetButtonVisible(0, 2, isShown && needsScrollBar);
-    mMenuManager.SetButtonVisible(0, 4, isShown && needsScrollBar);
-    mMenuManager.SetButtonVisible(0, 3, isShown && needsScrollBar);
-    mMenuManager.SetButtonVisible(0, 1, isShown && hasEntries);
-    mMenuManager.SetButtonVisible(0, 0xd, !isShown);
+    mMenuManager.SetButtonVisible(0, PARTNER_SELECT_MENU_UP_BUTTON, isShown && needsScrollBar);
+    mMenuManager.SetButtonVisible(0, PARTNER_SELECT_MENU_DOWN_BUTTON, isShown && needsScrollBar);
+    mMenuManager.SetButtonVisible(0, PARTNER_SELECT_MENU_SCROLL_BAR_BUTTON, isShown && needsScrollBar);
+    mMenuManager.SetButtonVisible(0, PARTNER_SELECT_MENU_ROW_CURSOR, isShown && hasEntries);
+    mMenuManager.SetButtonVisible(0, PARTNER_SELECT_MENU_CONFIRM_BUTTON, !isShown);
     if (isShown) {
         if (needsScrollBar) {
-            mMenuManager.QueueScreenCopy(0, 0);
-            mMenuManager.QueueScreenCopy(0, 1);
+            mMenuManager.QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_SCROLL_SHOWN_1);
+            mMenuManager.QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_SCROLL_SHOWN_2);
         } else {
-            mMenuManager.QueueScreenCopy(0, 2);
-            mMenuManager.QueueScreenCopy(0, 3);
+            mMenuManager.QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_SCROLL_HIDDEN_1);
+            mMenuManager.QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_SCROLL_HIDDEN_2);
         }
         mMenuManager.ResetScrollList(mListedCount);
         for (s32 i = mRestoreScroll; i < 7; i++) {
@@ -767,10 +769,10 @@ void CMultiPlayPartnerSelectScene::SetListShown(BOOL isShown) {
         mRestoreRow = 0;
         mNeedsPageRedraw = TRUE;
     } else {
-        mMenuManager.QueueScreenCopy(0, 2);
-        mMenuManager.QueueScreenCopy(0, 3);
-        mMenuManager.PrintLabelText(0, 0x13, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0xc)), 0x38, 0, 1, 1,
-                                    FALSE);
+        mMenuManager.QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_SCROLL_HIDDEN_1);
+        mMenuManager.QueueScreenCopy(0, PARTNER_SELECT_MENU_COPY_SCROLL_HIDDEN_2);
+        mMenuManager.PrintLabelText(0, PARTNER_SELECT_MENU_CONFIRM_LABEL,
+                                    (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0xc)), 0x38, 0, 1, 1, FALSE);
         GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     }
     RefreshSelection();
@@ -781,9 +783,9 @@ void CMultiPlayPartnerSelectScene::SetVisibleCellCursor(s32 cursorKind) {
     BOOL showsKind;
 
     showsGroup = cursorKind == 0;
-    mMenuManager.SetButtonVisible(0, 0xe, showsGroup);
+    mMenuManager.SetButtonVisible(0, PARTNER_SELECT_MENU_GROUP_CURSOR, showsGroup);
     showsKind = cursorKind == 1;
-    mMenuManager.SetButtonVisible(0, 0xf, showsKind);
+    mMenuManager.SetButtonVisible(0, PARTNER_SELECT_MENU_KIND_CURSOR, showsKind);
 }
 
 void CMultiPlayPartnerSelectScene::DrawView(s32 viewKind) {
@@ -824,29 +826,29 @@ void CMultiPlayPartnerSelectScene::SetViewIcon(s32 viewKind) {
     if (viewKind == PARTNER_VIEW_CHOSEN) {
         return;
     }
-    mMenuManager.SetButtonAnimation(0, 0xb, viewKind + 0xc);
+    mMenuManager.SetButtonAnimation(0, PARTNER_SELECT_MENU_VIEW_ICON, viewKind + 0xc);
 }
 
 void CMultiPlayPartnerSelectScene::PrintViewTitle(s32 viewKind) {
     if (viewKind == PARTNER_VIEW_CHOSEN) {
         return;
     }
-    mMenuManager.ClearLabel(0, 0xc, 0);
-    mMenuManager.PrintLabelText(0, 0xc, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, viewKind + 8)), 0x28, 1, 3, 1,
-                                FALSE);
+    mMenuManager.ClearLabel(0, PARTNER_SELECT_MENU_VIEW_LABEL, 0);
+    mMenuManager.PrintLabelText(0, PARTNER_SELECT_MENU_VIEW_LABEL,
+                                (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, viewKind + 8)), 0x28, 1, 3, 1, FALSE);
 }
 
 s32 CMultiPlayPartnerSelectScene::GetPressedTabView() {
-    if (mMenuManager.GetButtonAnimation(0, 7) == 0) {
+    if (mMenuManager.GetButtonAnimation(0, PARTNER_SELECT_MENU_LIST_TAB_BUTTON) == 0) {
         return 0;
     }
-    if (mMenuManager.GetButtonAnimation(0, 8) == 3) {
+    if (mMenuManager.GetButtonAnimation(0, PARTNER_SELECT_MENU_GROUP_TAB_BUTTON) == 3) {
         return 1;
     }
-    if (mMenuManager.GetButtonAnimation(0, 9) == 6) {
+    if (mMenuManager.GetButtonAnimation(0, PARTNER_SELECT_MENU_ASSIST_TAB_BUTTON) == 6) {
         return 3;
     }
-    return mMenuManager.GetButtonAnimation(0, 0xa) == 9 ? 2 : 4;
+    return mMenuManager.GetButtonAnimation(0, PARTNER_SELECT_MENU_MOVE_TAB_BUTTON) == 9 ? 2 : 4;
 }
 
 void CMultiPlayPartnerSelectScene::SetViewTabs(s32 viewKind) {
@@ -856,22 +858,22 @@ void CMultiPlayPartnerSelectScene::SetViewTabs(s32 viewKind) {
     s32 fieldMoveAnim __attribute__((aligned(4)));
 
     listAnim = viewKind == PARTNER_VIEW_LIST ? 0 : 1;
-    mMenuManager.SetButtonAnimation(0, 7, listAnim);
+    mMenuManager.SetButtonAnimation(0, PARTNER_SELECT_MENU_LIST_TAB_BUTTON, listAnim);
     groupAnim = viewKind == PARTNER_VIEW_GROUP ? 3 : 4;
-    mMenuManager.SetButtonAnimation(0, 8, groupAnim);
+    mMenuManager.SetButtonAnimation(0, PARTNER_SELECT_MENU_GROUP_TAB_BUTTON, groupAnim);
     assistAnim = viewKind == PARTNER_VIEW_ASSIST ? 6 : 7;
-    mMenuManager.SetButtonAnimation(0, 9, assistAnim);
+    mMenuManager.SetButtonAnimation(0, PARTNER_SELECT_MENU_ASSIST_TAB_BUTTON, assistAnim);
     fieldMoveAnim = viewKind == PARTNER_VIEW_FIELD_MOVE ? 9 : 0xa;
-    mMenuManager.SetButtonAnimation(0, 0xa, fieldMoveAnim);
+    mMenuManager.SetButtonAnimation(0, PARTNER_SELECT_MENU_MOVE_TAB_BUTTON, fieldMoveAnim);
 }
 
 void CMultiPlayPartnerSelectScene::ShowGroupCells() {
     s32 i;
 
     for (i = 0; i < 9; i++) {
-        mMenuManager.QueueScreenCopy(0, i + 4);
-        mMenuManager.PrintLabelText(0, i + 0x14, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, i + 0xd)), 8, 0, 1,
-                                    1, FALSE);
+        mMenuManager.QueueScreenCopy(0, i + PARTNER_SELECT_MENU_COPY_GROUP_CELL_FIRST);
+        mMenuManager.PrintLabelText(0, i + PARTNER_SELECT_MENU_GROUP_LABEL_FIRST,
+                                    (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, i + 0xd)), 8, 0, 1, 1, FALSE);
     }
 }
 
@@ -879,7 +881,7 @@ void CMultiPlayPartnerSelectScene::HideGroupCells() {
     s32 i;
 
     for (i = 0; i < 9; i++) {
-        mMenuManager.QueueScreenCopy(0, i + 0xe);
+        mMenuManager.QueueScreenCopy(0, i + PARTNER_SELECT_MENU_COPY_GROUP_BLANK_FIRST);
     }
 }
 
@@ -887,7 +889,7 @@ void CMultiPlayPartnerSelectScene::ClearGroupNames() {
     s32 i;
 
     for (i = 0; i < 9; i++) {
-        mMenuManager.ClearLabel(0, i + 0x14, 0);
+        mMenuManager.ClearLabel(0, i + PARTNER_SELECT_MENU_GROUP_LABEL_FIRST, 0);
     }
 }
 
@@ -895,7 +897,7 @@ void CMultiPlayPartnerSelectScene::ShowAssistCells() {
     s32 i;
 
     for (i = 0; i < 0x11; i++) {
-        mMenuManager.QueueScreenCopy(0, i + 0x2a);
+        mMenuManager.QueueScreenCopy(0, i + PARTNER_SELECT_MENU_COPY_ASSIST_CELL_FIRST);
     }
 }
 
@@ -904,10 +906,10 @@ void CMultiPlayPartnerSelectScene::ShowFieldMoveCells() {
     s32 j;
 
     for (i = 0; i < 7; i++) {
-        mMenuManager.QueueScreenCopy(0, i + 0x18);
+        mMenuManager.QueueScreenCopy(0, i + PARTNER_SELECT_MENU_COPY_MOVE_CELL_FIRST);
     }
     for (j = 7; j < 0x11; j++) {
-        mMenuManager.QueueScreenCopy(0, j + 0x3c);
+        mMenuManager.QueueScreenCopy(0, j + PARTNER_SELECT_MENU_COPY_KIND_BLANK_FIRST);
     }
 }
 
@@ -915,12 +917,12 @@ void CMultiPlayPartnerSelectScene::HideKindCells() {
     s32 i;
 
     for (i = 0; i < 0x11; i++) {
-        mMenuManager.QueueScreenCopy(0, i + 0x3c);
+        mMenuManager.QueueScreenCopy(0, i + PARTNER_SELECT_MENU_COPY_KIND_BLANK_FIRST);
     }
 }
 
 void CMultiPlayPartnerSelectScene::ClearCellName() {
-    mMenuManager.ClearLabel(0, 0x12, 0);
+    mMenuManager.ClearLabel(0, PARTNER_SELECT_MENU_CELL_NAME_LABEL, 0);
 }
 
 void CMultiPlayPartnerSelectScene::MoveGroupCursor(s32 rectIndex) {
@@ -931,7 +933,8 @@ void CMultiPlayPartnerSelectScene::MoveGroupCursor(s32 rectIndex) {
     }
     cell = rectIndex - 2;
     mCursorIndex = rectIndex;
-    mMenuManager.StartComponentMove(0, 0xe, (cell % 5 << 5) + 0x28, (cell / 5 << 5) + 0x40, 1);
+    mMenuManager.StartComponentMove(0, PARTNER_SELECT_MENU_GROUP_CURSOR, (cell % 5 << 5) + 0x28, (cell / 5 << 5) + 0x40,
+                                    1);
 }
 
 void CMultiPlayPartnerSelectScene::MoveKindCursor(s32 rectIndex) {
@@ -940,16 +943,19 @@ void CMultiPlayPartnerSelectScene::MoveKindCursor(s32 rectIndex) {
 
     cell = rectIndex - 0xc;
     mCursorIndex = rectIndex;
-    mMenuManager.StartComponentMove(0, 0xf, (cell % 6 << 5) + 0x18, cell / 6 * 0x18 + 0x38, 1);
-    mMenuManager.ClearLabel(0, 0x12, 0);
+    mMenuManager.StartComponentMove(0, PARTNER_SELECT_MENU_KIND_CURSOR, (cell % 6 << 5) + 0x18, cell / 6 * 0x18 + 0x38,
+                                    1);
+    mMenuManager.ClearLabel(0, PARTNER_SELECT_MENU_CELL_NAME_LABEL, 0);
     cursorIndex = mCursorIndex;
     if (mViewKind == PARTNER_VIEW_ASSIST) {
-        mMenuManager.PrintLabelText(0, 0x12, mMessages->GetMessage(MESSAGE_FILE_ASSIST_KINDS, cursorIndex - 0xb), 0x28,
-                                    0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, PARTNER_SELECT_MENU_CELL_NAME_LABEL,
+                                    mMessages->GetMessage(MESSAGE_FILE_ASSIST_KINDS, cursorIndex - 0xb), 0x28, 0, 1, 1,
+                                    FALSE);
         return;
     }
-    mMenuManager.PrintLabelText(0, 0x12, mMessages->GetMessage(MESSAGE_FILE_FIELD_MOVES, cursorIndex - 0xa), 0x28, 0, 1,
-                                1, FALSE);
+    mMenuManager.PrintLabelText(0, PARTNER_SELECT_MENU_CELL_NAME_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_FIELD_MOVES, cursorIndex - 0xa), 0x28, 0, 1, 1,
+                                FALSE);
 }
 
 s32 CMultiPlayPartnerSelectScene::DrawLevelMark(u16 x, u16 y, BOOL hasFirst, BOOL hasSecond, BOOL hasThird) {

@@ -6,6 +6,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CMultiPlayQuestExperience::CMultiPlayQuestExperience() {
     mScene = NULL;
@@ -41,23 +42,28 @@ void CMultiPlayQuestExperience::Init(CMultiPlayMenuScene *scene, MenuManager *me
     mMenuManager->StartLoadMenu(mScreen, FILE_MULTI_PLAY_QUEST_EXPERIENCE_MENU, 0x3500, 0x400, 0, 1, 0);
     levelCounter = new CDoubleDigitCounter();
     mLevelCounter = levelCounter;
-    mLevelCounter->Init(mMenuManager, mScreen, 8, 9, 0);
+    mLevelCounter->Init(mMenuManager, mScreen, QUEST_EXPERIENCE_MENU_LEVEL_DIGIT_1, QUEST_EXPERIENCE_MENU_LEVEL_DIGIT_2,
+                        0);
     pointsCounter = new CQuadrupleDigitCounter();
     mPointsCounter = pointsCounter;
-    mPointsCounter->Init(mMenuManager, mScreen, 0xa, 0xb, 0xc, 0xd, 0);
+    mPointsCounter->Init(mMenuManager, mScreen, QUEST_EXPERIENCE_MENU_POINTS_DIGIT_1,
+                         QUEST_EXPERIENCE_MENU_POINTS_DIGIT_2, QUEST_EXPERIENCE_MENU_POINTS_DIGIT_3,
+                         QUEST_EXPERIENCE_MENU_POINTS_DIGIT_4, 0);
     gaugeMaxGainCounter = new CDoubleDigitCounter();
     mGaugeMaxGainCounter = gaugeMaxGainCounter;
-    mGaugeMaxGainCounter->Init(mMenuManager, mScreen, 0x10, 0x11, 0);
+    mGaugeMaxGainCounter->Init(mMenuManager, mScreen, QUEST_EXPERIENCE_MENU_GAUGE_GAIN_DIGIT_1,
+                               QUEST_EXPERIENCE_MENU_GAUGE_GAIN_DIGIT_2, 0);
     powerGainCounter = new CDoubleDigitCounter();
     mPowerGainCounter = powerGainCounter;
-    mPowerGainCounter->Init(mMenuManager, mScreen, 0x13, 0x14, 0);
+    mPowerGainCounter->Init(mMenuManager, mScreen, QUEST_EXPERIENCE_MENU_POWER_GAIN_DIGIT_1,
+                            QUEST_EXPERIENCE_MENU_POWER_GAIN_DIGIT_2, 0);
     SetVisiblePlanes();
     InitTextBoxes();
     PrintFixedLabels();
-    mMenuManager->SetButtonPriority(mScreen, 0, 1);
-    mMenuManager->SetButtonPriority(mScreen, 1, 1);
-    mMenuManager->SetButtonPriority(mScreen, 2, 1);
-    mMenuManager->SetButtonPriority(mScreen, 0x28, 1);
+    mMenuManager->SetButtonPriority(mScreen, QUEST_EXPERIENCE_MENU_LEVEL_PANEL_IMAGE, 1);
+    mMenuManager->SetButtonPriority(mScreen, QUEST_EXPERIENCE_MENU_GAUGE_GAIN_ROW_IMAGE, 1);
+    mMenuManager->SetButtonPriority(mScreen, QUEST_EXPERIENCE_MENU_POWER_GAIN_ROW_IMAGE, 1);
+    mMenuManager->SetButtonPriority(mScreen, QUEST_EXPERIENCE_MENU_NEXT_BUTTON, 1);
     mNextButtonX = 0x48;
     mNextButtonY = 0xa4;
     mNextButtonWidth = 0x70;
@@ -179,18 +185,18 @@ void CMultiPlayQuestExperience::SetVisiblePlanes() {
 }
 
 void CMultiPlayQuestExperience::InitTextBoxes() {
-    mMenuManager->InitLabelTextBox(mScreen, 4, 0, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(mScreen, 5, 1, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(mScreen, 7, 2, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(mScreen, 6, 3, FONT_FILE_15, -1, -1);
-    mMenuManager->InitLabelTextBox(mScreen, 0x29, 4, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, QUEST_EXPERIENCE_MENU_LEVEL_HEADING_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, QUEST_EXPERIENCE_MENU_POINTS_HEADING_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, QUEST_EXPERIENCE_MENU_POWER_GAIN_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, QUEST_EXPERIENCE_MENU_GAUGE_GAIN_LABEL, 3, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, QUEST_EXPERIENCE_MENU_NEXT_LABEL, 4, FONT_FILE_15, -1, -1);
 }
 
 void CMultiPlayQuestExperience::PrintFixedLabels() {
-    mMenuManager->PrintLabelText(mScreen, 4, mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x1f), 0x40, 0, 3, 1,
-                                 FALSE);
-    mMenuManager->PrintLabelText(mScreen, 5, mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x20), 0, 0, 3, 0,
-                                 FALSE);
+    mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_LEVEL_HEADING_LABEL,
+                                 mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x1f), 0x40, 0, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_POINTS_HEADING_LABEL,
+                                 mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x20), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestExperience::CalcResult() {
@@ -279,10 +285,10 @@ void CMultiPlayQuestExperience::CalcResult() {
 }
 
 void CMultiPlayQuestExperience::ShowStartValues() {
-    mMenuManager->SetButtonVisible(mScreen, 3, FALSE);
+    mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_LEVEL_UP_MARK, FALSE);
     mLevelCounter->SetValue(mStartLevel, FALSE);
     ShowGainedPoints(mStartGainedPoints);
-    mMenuManager->SetComponentPosition(mScreen, 0x2c, (mStartGauge << 3) + 0x31, 0x5d);
+    mMenuManager->SetComponentPosition(mScreen, QUEST_EXPERIENCE_MENU_BAR_START_MARK, (mStartGauge << 3) + 0x31, 0x5d);
     SetGaugeCells(mStartGauge);
     ShowStatGains(FALSE, 0, 0);
 }
@@ -294,7 +300,7 @@ BOOL CMultiPlayQuestExperience::UpdateTouchInput() {
     s32 touchY;
     BOOL isInside;
 
-    if (mMenuManager->IsButtonVisible(mScreen, 0x28) != FALSE) {
+    if (mMenuManager->IsButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_NEXT_BUTTON) != FALSE) {
         panel = gTouchInput.GetTouchPanel();
         if (panel->mPressed != 0) {
             touchY = panel->mY;
@@ -313,8 +319,8 @@ BOOL CMultiPlayQuestExperience::UpdateTouchInput() {
 
 void CMultiPlayQuestExperience::PressNextButton() {
     mScene->StartSeqArc(SE_CAP_YES_01);
-    mMenuManager->SetButtonAnimation(mScreen, 0x28, 1);
-    mMenuManager->SetComponentPosition(mScreen, 0x29, 0x48, 0xa5);
+    mMenuManager->SetButtonAnimation(mScreen, QUEST_EXPERIENCE_MENU_NEXT_BUTTON, 1);
+    mMenuManager->SetComponentPosition(mScreen, QUEST_EXPERIENCE_MENU_NEXT_LABEL, 0x48, 0xa5);
 }
 
 void CMultiPlayQuestExperience::ShowNextButton(BOOL isShown, BOOL isResultScene) {
@@ -325,12 +331,12 @@ void CMultiPlayQuestExperience::ShowNextButton(BOOL isShown, BOOL isResultScene)
         messageFiles = mMessages;
         text = isResultScene != FALSE ? messageFiles->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0x13)
                                       : messageFiles->GetMessage(MESSAGE_FILE_QUEST_FAILURE, 0x1e);
-        mMenuManager->SetButtonVisible(mScreen, 0x28, TRUE);
-        mMenuManager->PrintLabelText(mScreen, 0x29, text, 0x38, 0, 1, 1, FALSE);
+        mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_NEXT_BUTTON, TRUE);
+        mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_NEXT_LABEL, text, 0x38, 0, 1, 1, FALSE);
         return;
     }
-    mMenuManager->SetButtonVisible(mScreen, 0x28, FALSE);
-    mMenuManager->ClearLabel(mScreen, 0x29, 0);
+    mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_NEXT_BUTTON, FALSE);
+    mMenuManager->ClearLabel(mScreen, QUEST_EXPERIENCE_MENU_NEXT_LABEL, 0);
 }
 
 void CMultiPlayQuestExperience::SetGainedPoints(s32 points) {
@@ -363,28 +369,28 @@ void CMultiPlayQuestExperience::SetGaugeCells(s32 cellCount) {
     s32 i;
 
     for (i = 0; i < 0x13; i++) {
-        mMenuManager->SetButtonVisible(mScreen, i + 0x15, i < cellCount);
+        mMenuManager->SetButtonVisible(mScreen, i + QUEST_EXPERIENCE_MENU_GAUGE_CELL_FIRST, i < cellCount);
     }
 }
 
 void CMultiPlayQuestExperience::ShowStatGains(BOOL isShown, s32 gaugeMaxGain, s32 powerGain) {
-    mMenuManager->SetButtonVisible(mScreen, 1, isShown);
-    mMenuManager->SetButtonVisible(mScreen, 2, isShown);
-    mMenuManager->SetButtonVisible(mScreen, 0xf, isShown);
-    mMenuManager->SetButtonVisible(mScreen, 0x12, isShown);
+    mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_GAUGE_GAIN_ROW_IMAGE, isShown);
+    mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_POWER_GAIN_ROW_IMAGE, isShown);
+    mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_GAUGE_GAIN_SIGN_MARK, isShown);
+    mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_POWER_GAIN_SIGN_MARK, isShown);
     mGaugeMaxGainCounter->SetVisible(isShown);
     mPowerGainCounter->SetVisible(isShown);
     if (isShown != FALSE) {
-        mMenuManager->PrintLabelText(mScreen, 6, mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x22), 0, 0, 3, 0,
-                                     FALSE);
-        mMenuManager->PrintLabelText(mScreen, 7, mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x21), 0, 0, 3, 0,
-                                     FALSE);
+        mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_GAUGE_GAIN_LABEL,
+                                     mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x22), 0, 0, 3, 0, FALSE);
+        mMenuManager->PrintLabelText(mScreen, QUEST_EXPERIENCE_MENU_POWER_GAIN_LABEL,
+                                     mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x21), 0, 0, 3, 0, FALSE);
         mGaugeMaxGainCounter->SetValue(gaugeMaxGain, TRUE);
         mPowerGainCounter->SetValue(powerGain, TRUE);
         return;
     }
-    mMenuManager->ClearLabel(mScreen, 6, 0);
-    mMenuManager->ClearLabel(mScreen, 7, 0);
+    mMenuManager->ClearLabel(mScreen, QUEST_EXPERIENCE_MENU_GAUGE_GAIN_LABEL, 0);
+    mMenuManager->ClearLabel(mScreen, QUEST_EXPERIENCE_MENU_POWER_GAIN_LABEL, 0);
 }
 
 void CMultiPlayQuestExperience::AddLevels(s32 levelCount) {
@@ -393,7 +399,7 @@ void CMultiPlayQuestExperience::AddLevels(s32 levelCount) {
 
     mShownLevel = mShownLevel + levelCount;
     mLevelsRemaining = mLevelsRemaining - levelCount;
-    mMenuManager->SetButtonVisible(mScreen, 3, TRUE);
+    mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_LEVEL_UP_MARK, TRUE);
     gaugeMax = gMultiPlayLevelTable.GetGaugeMax(mShownLevel);
     mGaugeMaxGain = gaugeMax - gMultiPlayLevelTable.GetGaugeMax(mStartLevel);
     power = gMultiPlayLevelTable.GetPower(mShownLevel);
@@ -416,6 +422,6 @@ void CMultiPlayQuestExperience::ShowGainedPoints(s32 points) {
             buttonX -= 8;
         } while (rest > 9);
     }
-    mMenuManager->SetComponentPosition(mScreen, 0x2a, buttonX, 0x4b);
-    mMenuManager->SetButtonVisible(mScreen, 0x2a, points > 0);
+    mMenuManager->SetComponentPosition(mScreen, QUEST_EXPERIENCE_MENU_POINTS_SIGN_MARK, buttonX, 0x4b);
+    mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_POINTS_SIGN_MARK, points > 0);
 }

@@ -11,6 +11,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CPlayerStatusScene::CPlayerStatusScene() {
     gSoundManager.ResetToMenuGroup();
@@ -147,43 +148,46 @@ void CPlayerStatusScene::LoadResource() {
     mMenuManager.Init(1, 0);
     mMenuManager.StartLoadMenu(0, FILE_PLAYER_STATUS_LOWER_MENU, 0x540, 0x400, 0, 1, 0);
     if (mHidesPageButtons == TRUE) {
-        mMenuManager.SetButtonVisible(0, 1, FALSE);
-        mMenuManager.SetButtonVisible(0, 0, FALSE);
+        mMenuManager.SetButtonVisible(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON, FALSE);
+        mMenuManager.SetButtonVisible(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON, FALSE);
     }
-    mMenuManager.SetButtonPriority(0, 1, 3);
-    mMenuManager.SetButtonPriority(0, 0, 3);
-    mMenuManager.InitLabelTextBox(0, 2, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.SetButtonPriority(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON, 3);
+    mMenuManager.SetButtonPriority(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON, 3);
+    mMenuManager.InitLabelTextBox(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL, 0, FONT_FILE_15, -1, -1);
     if (gSaveData.GetPlayerSex() == 0) {
-        mMenuManager.SetLabelInsertId(0, 2, 0, 16);
-        mMenuManager.SetLabelInsertId(0, 2, 1, 0x17d);
+        mMenuManager.SetLabelInsertId(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL, 0, 16);
+        mMenuManager.SetLabelInsertId(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL, 1, 0x17d);
     } else {
-        mMenuManager.SetLabelInsertId(0, 2, 0, 15);
-        mMenuManager.SetLabelInsertId(0, 2, 1, 0x17c);
+        mMenuManager.SetLabelInsertId(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL, 0, 15);
+        mMenuManager.SetLabelInsertId(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL, 1, 0x17c);
     }
     mMenuManager.PrintLabelText(
-        0, 2, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetHeadingMessageIndex(mShownChapter, mTextVariant)), 68,
-        2, 3, 1, FALSE);
+        0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL,
+        messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetHeadingMessageIndex(mShownChapter, mTextVariant)), 68, 2, 3,
+        1, FALSE);
     if (mHidesPageButtons == FALSE) {
-        mMenuManager.InitLabelTextBox(0, 3, 1, FONT_FILE_15, -1, -1);
+        mMenuManager.InitLabelTextBox(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_LABEL, 1, FONT_FILE_15, -1, -1);
         if (mShownChapter > 1) {
-            mMenuManager.PrintLabelText(0, 3, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 8), 48, 1, 1, 1, FALSE);
+            mMenuManager.PrintLabelText(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 8), 48, 1, 1, 1, FALSE);
         } else {
-            mMenuManager.SetButtonVisible(0, 1, FALSE);
+            mMenuManager.SetButtonVisible(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON, FALSE);
         }
-        mMenuManager.InitLabelTextBox(0, 4, 2, FONT_FILE_15, -1, -1);
-        mMenuManager.SetButtonVisible(0, 0, FALSE);
+        mMenuManager.InitLabelTextBox(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_LABEL, 2, FONT_FILE_15, -1, -1);
+        mMenuManager.SetButtonVisible(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON, FALSE);
     }
-    mMenuManager.InitLabelTextBox(0, 5, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL, 0, FONT_FILE_15, -1, -1);
     if (gSaveData.GetPlayerSex() == 0) {
-        mMenuManager.SetLabelInsertId(0, 5, 0, 16);
-        mMenuManager.SetLabelInsertId(0, 5, 1, 0x17d);
+        mMenuManager.SetLabelInsertId(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL, 0, 16);
+        mMenuManager.SetLabelInsertId(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL, 1, 0x17d);
     } else {
-        mMenuManager.SetLabelInsertId(0, 5, 0, 15);
-        mMenuManager.SetLabelInsertId(0, 5, 1, 0x17c);
+        mMenuManager.SetLabelInsertId(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL, 0, 15);
+        mMenuManager.SetLabelInsertId(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL, 1, 0x17c);
     }
     mMenuManager.PrintLabelText(
-        0, 5, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetBodyMessageIndex(mShownChapter, mTextVariant)), 0, 6,
-        11, 0, FALSE);
+        0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL,
+        messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetBodyMessageIndex(mShownChapter, mTextVariant)), 0, 6, 11, 0,
+        FALSE);
     mMenuManager.StartLoadMenu(1, FILE_PLAYER_STATUS_UPPER_MENU, 0xe40, 0x2c00, 0, 1, 0);
     s32 sex = gSaveData.GetPlayerSex();
     s32 level = gSaveData.GetLevel();
@@ -206,15 +210,15 @@ void CPlayerStatusScene::LoadResource() {
     mMenuManager.QueueScreenCopy(1, sex * 2);
     mMenuManager.QueueScreenCopy(1, sex * 2 + 1);
     mMenuManager.QueueScreenCopy(1, sex + 4);
-    mMenuManager.SetButtonVisible(1, 2, showsPartner);
-    mMenuManager.SetButtonAnimation(1, 8, level / 10);
-    mMenuManager.SetButtonAnimation(1, 9, level % 10);
-    mMenuManager.SetButtonAnimation(1, 10, gauge / 100);
-    mMenuManager.SetButtonAnimation(1, 11, gauge / 10 % 10);
-    mMenuManager.SetButtonAnimation(1, 12, gauge % 10);
-    mMenuManager.SetButtonAnimation(1, 14, gaugeMax / 100 + 11);
-    mMenuManager.SetButtonAnimation(1, 15, gaugeMax / 10 % 10 + 11);
-    mMenuManager.SetButtonAnimation(1, 16, gaugeMax % 10 + 11);
+    mMenuManager.SetButtonVisible(1, PLAYER_STATUS_UPPER_MENU_PARTNER_ICON, showsPartner);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_LEVEL_DIGIT_1, level / 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_LEVEL_DIGIT_2, level % 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_GAUGE_DIGIT_1, gauge / 100);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_GAUGE_DIGIT_2, gauge / 10 % 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_GAUGE_DIGIT_3, gauge % 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_GAUGE_MAX_DIGIT_1, gaugeMax / 100 + 11);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_GAUGE_MAX_DIGIT_2, gaugeMax / 10 % 10 + 11);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_GAUGE_MAX_DIGIT_3, gaugeMax % 10 + 11);
     s32 srcRowOffset = 0;
     s32 cell[2] = {8, 8};
     s32 gaugeWidth = gauge * 75 / gaugeMax + 2;
@@ -242,17 +246,17 @@ void CPlayerStatusScene::LoadResource() {
     for (; column < 10; column++) {
         QueueScreenCopy(1, 3, 0, srcRowOffset + 24, 1, 2, cell[0] + column, cell[1]);
     }
-    mMenuManager.SetButtonAnimation(1, 17, power / 100);
-    mMenuManager.SetButtonAnimation(1, 18, power / 10 % 10);
-    mMenuManager.SetButtonAnimation(1, 19, power % 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_POWER_DIGIT_1, power / 100);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_POWER_DIGIT_2, power / 10 % 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_POWER_DIGIT_3, power % 10);
     for (s32 i = shownCount; i < 2; i++) {
         mMenuManager.SetButtonVisible(1, i, FALSE);
     }
-    mMenuManager.SetButtonAnimation(1, 20, pointsLeft / 10000 % 10);
-    mMenuManager.SetButtonAnimation(1, 21, pointsLeft / 1000 % 10);
-    mMenuManager.SetButtonAnimation(1, 22, pointsLeft / 100 % 10);
-    mMenuManager.SetButtonAnimation(1, 23, pointsLeft / 10 % 10);
-    mMenuManager.SetButtonAnimation(1, 24, pointsLeft % 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_POINTS_LEFT_DIGIT_1, pointsLeft / 10000 % 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_POINTS_LEFT_DIGIT_2, pointsLeft / 1000 % 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_POINTS_LEFT_DIGIT_3, pointsLeft / 100 % 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_POINTS_LEFT_DIGIT_4, pointsLeft / 10 % 10);
+    mMenuManager.SetButtonAnimation(1, PLAYER_STATUS_UPPER_MENU_POINTS_LEFT_DIGIT_5, pointsLeft % 10);
     cell[0] = 1;
     cell[1] = 21;
     s32 pointsWidth = levelPoints * 132 / pointsNeeded + 3;
@@ -270,11 +274,11 @@ void CPlayerStatusScene::LoadResource() {
         QueueScreenCopy(1, 3, 0, 30, 1, 1, cell[0] + pointColumn, cell[1]);
     }
     s32 buttonBits = gSaveData.GetSaveValue(SAVE_VALUE_STATUS_BUTTON_MASK);
-    mMenuManager.SetButtonVisible(1, 3, FALSE);
-    mMenuManager.SetButtonVisible(1, 4, FALSE);
-    mMenuManager.SetButtonVisible(1, 5, FALSE);
-    mMenuManager.SetButtonVisible(1, 6, FALSE);
-    mMenuManager.SetButtonVisible(1, 7, FALSE);
+    mMenuManager.SetButtonVisible(1, PLAYER_STATUS_UPPER_MENU_MARK_1, FALSE);
+    mMenuManager.SetButtonVisible(1, PLAYER_STATUS_UPPER_MENU_MARK_2, FALSE);
+    mMenuManager.SetButtonVisible(1, PLAYER_STATUS_UPPER_MENU_MARK_3, FALSE);
+    mMenuManager.SetButtonVisible(1, PLAYER_STATUS_UPPER_MENU_MARK_4, FALSE);
+    mMenuManager.SetButtonVisible(1, PLAYER_STATUS_UPPER_MENU_MARK_5, FALSE);
     s32 state6Count = 0;
     for (s32 j = 0; j < 301; j++) {
         if (gSaveData.GetBrowserEntry(gPokeParamTable.GetEntry(gBrowserTable.GetEntry(j)->mPokemonId)->mBrowserNumber)
@@ -286,29 +290,35 @@ void CPlayerStatusScene::LoadResource() {
         buttonBits |= 4;
     }
     if (buttonBits & 2) {
-        mMenuManager.SetButtonVisible(1, 3, TRUE);
+        mMenuManager.SetButtonVisible(1, PLAYER_STATUS_UPPER_MENU_MARK_1, TRUE);
     }
     if (buttonBits & 1) {
-        mMenuManager.SetButtonVisible(1, 4, TRUE);
+        mMenuManager.SetButtonVisible(1, PLAYER_STATUS_UPPER_MENU_MARK_2, TRUE);
     }
     if (buttonBits & 4) {
-        mMenuManager.SetButtonVisible(1, 5, TRUE);
+        mMenuManager.SetButtonVisible(1, PLAYER_STATUS_UPPER_MENU_MARK_3, TRUE);
     }
     if (buttonBits & 8) {
-        mMenuManager.SetButtonVisible(1, 6, TRUE);
+        mMenuManager.SetButtonVisible(1, PLAYER_STATUS_UPPER_MENU_MARK_4, TRUE);
     }
-    mMenuManager.InitLabelTextBox(1, 25, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 26, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 27, 2, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 28, 3, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 29, 4, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 30, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.PrintLabelText(1, 25, gSaveData.GetBlock()->mPlayerName, 37, 2, 1, 1, FALSE);
-    mMenuManager.PrintLabelText(1, 26, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 1), 2, 3, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 27, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 3), 2, 0, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 28, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 4), 2, 3, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 29, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 5), 2, 4, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 30, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 6), 2, 1, 3, 0, FALSE);
+    mMenuManager.InitLabelTextBox(1, PLAYER_STATUS_UPPER_MENU_NAME_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, PLAYER_STATUS_UPPER_MENU_LEVEL_HEADING_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, PLAYER_STATUS_UPPER_MENU_GAUGE_HEADING_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, PLAYER_STATUS_UPPER_MENU_POWER_HEADING_LABEL, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, PLAYER_STATUS_UPPER_MENU_CHARGE_HEADING_LABEL, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, PLAYER_STATUS_UPPER_MENU_NEXT_LEVEL_HEADING_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.PrintLabelText(1, PLAYER_STATUS_UPPER_MENU_NAME_LABEL, gSaveData.GetBlock()->mPlayerName, 37, 2, 1, 1,
+                                FALSE);
+    mMenuManager.PrintLabelText(1, PLAYER_STATUS_UPPER_MENU_LEVEL_HEADING_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 1), 2, 3, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(1, PLAYER_STATUS_UPPER_MENU_GAUGE_HEADING_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 3), 2, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(1, PLAYER_STATUS_UPPER_MENU_POWER_HEADING_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 4), 2, 3, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(1, PLAYER_STATUS_UPPER_MENU_CHARGE_HEADING_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 5), 2, 4, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(1, PLAYER_STATUS_UPPER_MENU_NEXT_LEVEL_HEADING_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 6), 2, 1, 3, 0, FALSE);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 30, FADE_COLOR_BLACK);
@@ -341,21 +351,21 @@ s32 CPlayerStatusScene::Update() {
             default:
                 if (buttonId == 6) {
                     sound->StartSeqArc(SE_MEN_CLOSE_01);
-                    mMenuManager.SetButtonAnimation(0, 6, 1);
+                    mMenuManager.SetButtonAnimation(0, PLAYER_STATUS_LOWER_MENU_CLOSE_BUTTON, 1);
                     gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
                     gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                     mState = PLAYER_STATUS_SCENE_STATE_FADE_OUT;
                     return -2;
                 }
                 break;
-            case 1:
+            case PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON:
                 if (mHidesPageButtons == FALSE) {
                     PressPrevButton();
                     mState = PLAYER_STATUS_SCENE_STATE_PREV_CHAPTER;
                     return -2;
                 }
                 break;
-            case 0:
+            case PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON:
                 if (mHidesPageButtons == FALSE) {
                     PressNextButton();
                     mState = PLAYER_STATUS_SCENE_STATE_NEXT_CHAPTER;
@@ -367,19 +377,21 @@ s32 CPlayerStatusScene::Update() {
         pressed = keys->mPressed;
         if ((u16) (pressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, 6, 1);
+            mMenuManager.SetButtonAnimation(0, PLAYER_STATUS_LOWER_MENU_CLOSE_BUTTON, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = PLAYER_STATUS_SCENE_STATE_FADE_OUT;
             return -2;
         }
-        if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0 && mMenuManager.IsButtonVisible(0, 1) != FALSE &&
+        if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0 &&
+            mMenuManager.IsButtonVisible(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON) != FALSE &&
             mHidesPageButtons == FALSE) {
             PressPrevButton();
             mState = PLAYER_STATUS_SCENE_STATE_PREV_CHAPTER;
             return -2;
         }
-        if ((u16) (keys->mPressed & PAD_KEY_DIRECTION_RIGHT) != 0 && mMenuManager.IsButtonVisible(0, 0) != FALSE &&
+        if ((u16) (keys->mPressed & PAD_KEY_DIRECTION_RIGHT) != 0 &&
+            mMenuManager.IsButtonVisible(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON) != FALSE &&
             mHidesPageButtons == FALSE) {
             PressNextButton();
             mState = PLAYER_STATUS_SCENE_STATE_NEXT_CHAPTER;
@@ -419,9 +431,10 @@ void CPlayerStatusScene::PressPrevButton() {
     s32 x;
 
     gSoundManager.StartSeqArc(SE_MEN_CATEGORY_CHANGE);
-    mMenuManager.SetButtonAnimation(0, 1, 3);
-    x = mMenuManager.GetComponentX(0, 3);
-    mMenuManager.SetComponentPosition(0, 3, x, mMenuManager.GetComponentY(0, 3) + 1);
+    mMenuManager.SetButtonAnimation(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON, 3);
+    x = mMenuManager.GetComponentX(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_LABEL);
+    mMenuManager.SetComponentPosition(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_LABEL, x,
+                                      mMenuManager.GetComponentY(0, 3) + 1);
     mWaitsOneFrame = TRUE;
 }
 
@@ -436,9 +449,10 @@ void CPlayerStatusScene::ShowPrevChapter() {
         return;
     }
     messages = &gMessageFiles;
-    mMenuManager.SetButtonAnimation(0, 1, 2);
-    x = mMenuManager.GetComponentX(0, 3);
-    mMenuManager.SetComponentPosition(0, 3, x, mMenuManager.GetComponentY(0, 3) - 1);
+    mMenuManager.SetButtonAnimation(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON, 2);
+    x = mMenuManager.GetComponentX(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_LABEL);
+    mMenuManager.SetComponentPosition(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_LABEL, x,
+                                      mMenuManager.GetComponentY(0, 3) - 1);
     chapter = mShownChapter;
     if (chapter > 1) {
         mShownChapter = chapter - 1;
@@ -447,20 +461,22 @@ void CPlayerStatusScene::ShowPrevChapter() {
     if (prevChapter == 0x11) {
         mShownChapter = prevChapter - 1;
     }
-    mMenuManager.ClearLabel(0, 2, 0);
-    mMenuManager.ClearLabel(0, 5, 0);
+    mMenuManager.ClearLabel(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL, 0);
+    mMenuManager.ClearLabel(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL, 0);
     mMenuManager.PrintLabelText(
-        0, 2, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetHeadingMessageIndex(mShownChapter, -1)), 0x44, 2, 3,
-        1, FALSE);
-    mMenuManager.PrintLabelText(
-        0, 5, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetBodyMessageIndex(mShownChapter, -1)), 0, 6, 0xb, 0,
+        0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL,
+        messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetHeadingMessageIndex(mShownChapter, -1)), 0x44, 2, 3, 1,
         FALSE);
+    mMenuManager.PrintLabelText(
+        0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL,
+        messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetBodyMessageIndex(mShownChapter, -1)), 0, 6, 0xb, 0, FALSE);
     if (mShownChapter == 1) {
-        mMenuManager.ClearLabel(0, 3, 0);
-        mMenuManager.SetButtonVisible(0, 1, FALSE);
+        mMenuManager.ClearLabel(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_LABEL, 0);
+        mMenuManager.SetButtonVisible(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON, FALSE);
     } else {
-        mMenuManager.PrintLabelText(0, 4, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 7), 0x30, 1, 1, 1, FALSE);
-        mMenuManager.SetButtonVisible(0, 0, TRUE);
+        mMenuManager.PrintLabelText(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 7), 0x30, 1, 1, 1, FALSE);
+        mMenuManager.SetButtonVisible(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON, TRUE);
     }
     mState = PLAYER_STATUS_SCENE_STATE_INPUT;
 }
@@ -469,9 +485,10 @@ void CPlayerStatusScene::PressNextButton() {
     s32 x;
 
     gSoundManager.StartSeqArc(SE_MEN_CATEGORY_CHANGE);
-    mMenuManager.SetButtonAnimation(0, 0, 1);
-    x = mMenuManager.GetComponentX(0, 4);
-    mMenuManager.SetComponentPosition(0, 4, x, mMenuManager.GetComponentY(0, 4) + 1);
+    mMenuManager.SetButtonAnimation(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON, 1);
+    x = mMenuManager.GetComponentX(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_LABEL);
+    mMenuManager.SetComponentPosition(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_LABEL, x,
+                                      mMenuManager.GetComponentY(0, 4) + 1);
     mWaitsOneFrame = TRUE;
 }
 
@@ -516,9 +533,10 @@ void CPlayerStatusScene::ShowNextChapter() {
         return;
     }
     messages = &gMessageFiles;
-    mMenuManager.SetButtonAnimation(0, 0, 0);
-    x = mMenuManager.GetComponentX(0, 4);
-    mMenuManager.SetComponentPosition(0, 4, x, mMenuManager.GetComponentY(0, 4) - 1);
+    mMenuManager.SetButtonAnimation(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON, 0);
+    x = mMenuManager.GetComponentX(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_LABEL);
+    mMenuManager.SetComponentPosition(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_LABEL, x,
+                                      mMenuManager.GetComponentY(0, 4) - 1);
     chapter = mShownChapter;
     if (chapter < mChapter) {
         mShownChapter = chapter + 1;
@@ -527,27 +545,31 @@ void CPlayerStatusScene::ShowNextChapter() {
     if (nextChapter == 0x11) {
         mShownChapter = nextChapter + 1;
     }
-    mMenuManager.ClearLabel(0, 2, 0);
-    mMenuManager.ClearLabel(0, 5, 0);
+    mMenuManager.ClearLabel(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL, 0);
+    mMenuManager.ClearLabel(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL, 0);
     shown = mShownChapter;
     if (shown == mChapter) {
         mMenuManager.PrintLabelText(
-            0, 2, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetHeadingMessageIndex(shown, mTextVariant)), 0x44,
-            2, 3, 1, FALSE);
+            0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL,
+            messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetHeadingMessageIndex(shown, mTextVariant)), 0x44, 2, 3,
+            1, FALSE);
         mMenuManager.PrintLabelText(
-            0, 5, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetBodyMessageIndex(mShownChapter, mTextVariant)), 0,
-            6, 0xb, 0, FALSE);
-        mMenuManager.ClearLabel(0, 4, 0);
-        mMenuManager.SetButtonVisible(0, 0, FALSE);
+            0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL,
+            messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetBodyMessageIndex(mShownChapter, mTextVariant)), 0, 6,
+            0xb, 0, FALSE);
+        mMenuManager.ClearLabel(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_LABEL, 0);
+        mMenuManager.SetButtonVisible(0, PLAYER_STATUS_LOWER_MENU_NEXT_CHAPTER_BUTTON, FALSE);
     } else {
-        mMenuManager.PrintLabelText(0, 2,
+        mMenuManager.PrintLabelText(0, PLAYER_STATUS_LOWER_MENU_CHAPTER_HEADING_LABEL,
                                     messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetHeadingMessageIndex(shown, -1)),
                                     0x44, 2, 3, 1, FALSE);
         mMenuManager.PrintLabelText(
-            0, 5, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetBodyMessageIndex(mShownChapter, -1)), 0, 6, 0xb,
-            0, FALSE);
-        mMenuManager.PrintLabelText(0, 3, messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 8), 0x30, 1, 1, 1, FALSE);
-        mMenuManager.SetButtonVisible(0, 1, TRUE);
+            0, PLAYER_STATUS_LOWER_MENU_CHAPTER_BODY_LABEL,
+            messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, GetBodyMessageIndex(mShownChapter, -1)), 0, 6, 0xb, 0,
+            FALSE);
+        mMenuManager.PrintLabelText(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_STYLER_STATUS, 8), 0x30, 1, 1, 1, FALSE);
+        mMenuManager.SetButtonVisible(0, PLAYER_STATUS_LOWER_MENU_PREV_CHAPTER_BUTTON, TRUE);
     }
     mState = PLAYER_STATUS_SCENE_STATE_INPUT;
 }

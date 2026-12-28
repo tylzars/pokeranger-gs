@@ -16,6 +16,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CFieldMenuScene::CFieldMenuScene() {
     SoundManager *sound = &gSoundManager;
@@ -99,76 +100,79 @@ void CFieldMenuScene::LoadResource() {
     self->mChosenItem = FIELD_MENU_ITEM_NONE;
     self->mMenuManager.Init(1, 0);
     self->mMenuManager.StartLoadMenu(0, FILE_FIELD_MENU, 0x1900, 0x1000, 0, 3, 0);
-    self->mMenuManager.SetButtonAnimation(0, 1, gSaveData.GetPlayerSex());
-    self->mMenuManager.SetButtonVisible(0, 2, gSaveData.GetBlock()->mShowsPartner);
+    self->mMenuManager.SetButtonAnimation(0, FIELD_MENU_PLAYER_STATUS_ICON, gSaveData.GetPlayerSex());
+    self->mMenuManager.SetButtonVisible(0, FIELD_MENU_PARTNER_ICON, gSaveData.GetBlock()->mShowsPartner);
     if (self->mCanOpenStylerCustom == 0) {
-        self->mMenuManager.SetButtonVisible(0, 4, FALSE);
-        self->mMenuManager.QueueScreenCopy(0, 0x12);
+        self->mMenuManager.SetButtonVisible(0, FIELD_MENU_STYLER_CUSTOM_ICON, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_STYLER_CUSTOM_DISABLED);
     }
     if (self->mCanOpenSignMemo == 0) {
-        self->mMenuManager.SetButtonVisible(0, 5, FALSE);
-        self->mMenuManager.QueueScreenCopy(0, 0x13);
+        self->mMenuManager.SetButtonVisible(0, FIELD_MENU_SIGN_MEMO_ICON, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_SIGN_MEMO_DISABLED);
     }
     if (self->mCanOpenQuest == 0) {
-        self->mMenuManager.SetButtonVisible(0, 6, FALSE);
-        self->mMenuManager.QueueScreenCopy(0, 0x14);
+        self->mMenuManager.SetButtonVisible(0, FIELD_MENU_QUEST_ICON, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_QUEST_DISABLED);
     }
     if (self->mCanOpenBrowser == 0) {
-        self->mMenuManager.SetButtonVisible(0, 7, FALSE);
-        self->mMenuManager.QueueScreenCopy(0, 0x15);
+        self->mMenuManager.SetButtonVisible(0, FIELD_MENU_BROWSER_ICON, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_BROWSER_DISABLED);
     }
     if (self->mCanOpenMap == 0) {
-        self->mMenuManager.SetButtonVisible(0, 8, FALSE);
-        self->mMenuManager.QueueScreenCopy(0, 0x16);
+        self->mMenuManager.SetButtonVisible(0, FIELD_MENU_MAP_ICON, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_MAP_DISABLED);
     }
     if (self->mCanOpenDictionary == 0) {
-        self->mMenuManager.SetButtonVisible(0, 9, FALSE);
-        self->mMenuManager.QueueScreenCopy(0, 0x17);
+        self->mMenuManager.SetButtonVisible(0, FIELD_MENU_DICTIONARY_ICON, FALSE);
+        self->mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_DICTIONARY_DISABLED);
     }
     if (self->mCanSuspend == 0) {
-        self->mMenuManager.QueueScreenCopy(0, 0x18);
+        self->mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_SUSPEND_DISABLED);
     }
-    self->mMenuManager.InitLabelTextBox(0, 0xb, 0, FONT_FILE_15, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0xc, 1, FONT_FILE_15, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0xd, 2, FONT_FILE_15, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0xe, 3, FONT_FILE_15, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0xf, 4, FONT_FILE_15, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0x10, 5, FONT_FILE_15, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0x11, 6, FONT_FILE_15, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0x12, 7, FONT_FILE_15, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0x13, 8, FONT_FILE_15, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0x14, 9, FONT_FILE_15, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 1), 0x2a, 0, 1, 1, FALSE);
-    self->mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 3), 0x28, 0, 1, 1, FALSE);
+    self->mMenuManager.InitLabelTextBox(0, FIELD_MENU_PLAYER_STATUS_LABEL, 0, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, FIELD_MENU_RELEASE_LABEL, 1, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, FIELD_MENU_STYLER_CUSTOM_LABEL, 2, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, FIELD_MENU_SIGN_MEMO_LABEL, 3, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, FIELD_MENU_QUEST_LABEL, 4, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, FIELD_MENU_BROWSER_LABEL, 5, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, FIELD_MENU_MAP_LABEL, 6, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, FIELD_MENU_DICTIONARY_LABEL, 7, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, FIELD_MENU_SUSPEND_LABEL, 8, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, FIELD_MENU_TITLE_LABEL, 9, FONT_FILE_15, -1, -1);
+    self->mMenuManager.PrintLabelText(0, FIELD_MENU_PLAYER_STATUS_LABEL,
+                                      messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 1), 0x2a, 0, 1, 1, FALSE);
+    self->mMenuManager.PrintLabelText(0, FIELD_MENU_RELEASE_LABEL, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 3),
+                                      0x28, 0, 1, 1, FALSE);
     if (self->mCanOpenStylerCustom != 0) {
-        self->mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 2), 0x28, 0, 1, 1,
-                                          FALSE);
+        self->mMenuManager.PrintLabelText(0, FIELD_MENU_STYLER_CUSTOM_LABEL,
+                                          messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 2), 0x28, 0, 1, 1, FALSE);
     }
     if (self->mCanOpenSignMemo != 0) {
-        self->mMenuManager.PrintLabelText(0, 0xe, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 9), 0x28, 0, 1, 1,
-                                          FALSE);
+        self->mMenuManager.PrintLabelText(0, FIELD_MENU_SIGN_MEMO_LABEL,
+                                          messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 9), 0x28, 0, 1, 1, FALSE);
     }
     if (self->mCanOpenQuest != 0) {
-        self->mMenuManager.PrintLabelText(0, 0xf, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 4), 0x28, 0, 1, 1,
-                                          FALSE);
+        self->mMenuManager.PrintLabelText(0, FIELD_MENU_QUEST_LABEL, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 4),
+                                          0x28, 0, 1, 1, FALSE);
     }
     if (self->mCanOpenBrowser != 0) {
-        self->mMenuManager.PrintLabelText(0, 0x10, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 5), 0x28, 0, 1, 1,
-                                          FALSE);
+        self->mMenuManager.PrintLabelText(0, FIELD_MENU_BROWSER_LABEL, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 5),
+                                          0x28, 0, 1, 1, FALSE);
     }
     if (self->mCanOpenMap != 0) {
-        self->mMenuManager.PrintLabelText(0, 0x11, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 6), 0x28, 0, 1, 1,
-                                          FALSE);
+        self->mMenuManager.PrintLabelText(0, FIELD_MENU_MAP_LABEL, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 6),
+                                          0x28, 0, 1, 1, FALSE);
     }
     if (self->mCanOpenDictionary != 0) {
-        self->mMenuManager.PrintLabelText(0, 0x12, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 7), 0x28, 0, 1, 1,
-                                          FALSE);
+        self->mMenuManager.PrintLabelText(0, FIELD_MENU_DICTIONARY_LABEL,
+                                          messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 7), 0x28, 0, 1, 1, FALSE);
     }
     if (self->mCanSuspend != 0) {
-        self->mMenuManager.PrintLabelText(0, 0x13, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 8), 0x29, 6, 1, 1,
-                                          FALSE);
+        self->mMenuManager.PrintLabelText(0, FIELD_MENU_SUSPEND_LABEL, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 8),
+                                          0x29, 6, 1, 1, FALSE);
     }
-    self->mMenuManager.PrintLabelText(0, 0x14, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 0xa), 0x24, 2, 3, 1, FALSE);
+    self->mMenuManager.PrintLabelText(0, FIELD_MENU_TITLE_LABEL, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 0xa),
+                                      0x24, 2, 3, 1, FALSE);
     self->mPrevCursorIndex = -1;
     self->mCursorIndex = gSaveData.GetSceneArg(0);
     (self)->SetCursor();
@@ -257,32 +261,34 @@ s32 CFieldMenuScene::Update() {
         }
         switch (mChosenItem) {
             case FIELD_MENU_ITEM_PLAYER_STATUS:
-                mMenuManager.QueueScreenCopy(0, 1);
-                mMenuManager.ClearLabel(0, 11, 0);
-                mMenuManager.PrintLabelText(0, 11, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 1), 43, 2, 1, 1, FALSE);
-                mMenuManager.MoveComponentByTwin(0, 1, 1, 2);
-                mMenuManager.MoveComponentByTwin(0, 2, 1, 2);
-                mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
+                mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_PLAYER_STATUS_PRESSED);
+                mMenuManager.ClearLabel(0, FIELD_MENU_PLAYER_STATUS_LABEL, 0);
+                mMenuManager.PrintLabelText(0, FIELD_MENU_PLAYER_STATUS_LABEL,
+                                            messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 1), 43, 2, 1, 1, FALSE);
+                mMenuManager.MoveComponentByTwin(0, FIELD_MENU_PLAYER_STATUS_ICON, 1, 2);
+                mMenuManager.MoveComponentByTwin(0, FIELD_MENU_PARTNER_ICON, 1, 2);
+                mMenuManager.MoveComponentByTwin(0, FIELD_MENU_ITEM_CURSOR, 1, 2);
                 sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_PLAYER_STATUS;
                 break;
             case FIELD_MENU_ITEM_RELEASE:
-                mMenuManager.QueueScreenCopy(0, 3);
-                mMenuManager.ClearLabel(0, 12, 0);
-                mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 3), 41, 2, 1, 1, FALSE);
-                mMenuManager.MoveComponentByTwin(0, 3, 1, 2);
-                mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
+                mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_RELEASE_PRESSED);
+                mMenuManager.ClearLabel(0, FIELD_MENU_RELEASE_LABEL, 0);
+                mMenuManager.PrintLabelText(0, FIELD_MENU_RELEASE_LABEL,
+                                            messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 3), 41, 2, 1, 1, FALSE);
+                mMenuManager.MoveComponentByTwin(0, FIELD_MENU_RELEASE_ICON, 1, 2);
+                mMenuManager.MoveComponentByTwin(0, FIELD_MENU_ITEM_CURSOR, 1, 2);
                 sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_RELEASE;
                 break;
             case FIELD_MENU_ITEM_STYLER_CUSTOM:
                 if (mCanOpenStylerCustom) {
-                    mMenuManager.QueueScreenCopy(0, 5);
-                    mMenuManager.ClearLabel(0, 13, 0);
-                    mMenuManager.PrintLabelText(0, 13, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 2), 41, 2, 1, 1,
-                                                FALSE);
-                    mMenuManager.MoveComponentByTwin(0, 4, 1, 2);
-                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
+                    mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_STYLER_CUSTOM_PRESSED);
+                    mMenuManager.ClearLabel(0, FIELD_MENU_STYLER_CUSTOM_LABEL, 0);
+                    mMenuManager.PrintLabelText(0, FIELD_MENU_STYLER_CUSTOM_LABEL,
+                                                messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 2), 41, 2, 1, 1, FALSE);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_STYLER_CUSTOM_ICON, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_ITEM_CURSOR, 1, 2);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
                     gSaveData.SetSaveValue(SAVE_VALUE_UPGRADE_TUTORIAL, 0);
                     mNextSceneId = SCENE_ID_STYLER_CUSTOM;
@@ -292,12 +298,12 @@ s32 CFieldMenuScene::Update() {
                 break;
             case FIELD_MENU_ITEM_SIGN_MEMO:
                 if (mCanOpenSignMemo) {
-                    mMenuManager.QueueScreenCopy(0, 7);
-                    mMenuManager.ClearLabel(0, 14, 0);
-                    mMenuManager.PrintLabelText(0, 14, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 9), 41, 2, 1, 1,
-                                                FALSE);
-                    mMenuManager.MoveComponentByTwin(0, 5, 1, 2);
-                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
+                    mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_SIGN_MEMO_PRESSED);
+                    mMenuManager.ClearLabel(0, FIELD_MENU_SIGN_MEMO_LABEL, 0);
+                    mMenuManager.PrintLabelText(0, FIELD_MENU_SIGN_MEMO_LABEL,
+                                                messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 9), 41, 2, 1, 1, FALSE);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_SIGN_MEMO_ICON, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_ITEM_CURSOR, 1, 2);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_SIGN_MEMO;
                 } else {
@@ -306,12 +312,12 @@ s32 CFieldMenuScene::Update() {
                 break;
             case FIELD_MENU_ITEM_QUEST:
                 if (mCanOpenQuest) {
-                    mMenuManager.QueueScreenCopy(0, 9);
-                    mMenuManager.ClearLabel(0, 15, 0);
-                    mMenuManager.PrintLabelText(0, 15, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 4), 41, 2, 1, 1,
-                                                FALSE);
-                    mMenuManager.MoveComponentByTwin(0, 6, 1, 2);
-                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
+                    mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_QUEST_PRESSED);
+                    mMenuManager.ClearLabel(0, FIELD_MENU_QUEST_LABEL, 0);
+                    mMenuManager.PrintLabelText(0, FIELD_MENU_QUEST_LABEL,
+                                                messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 4), 41, 2, 1, 1, FALSE);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_QUEST_ICON, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_ITEM_CURSOR, 1, 2);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_QUEST;
                 } else {
@@ -320,12 +326,12 @@ s32 CFieldMenuScene::Update() {
                 break;
             case FIELD_MENU_ITEM_BROWSER:
                 if (mCanOpenBrowser) {
-                    mMenuManager.QueueScreenCopy(0, 11);
-                    mMenuManager.ClearLabel(0, 16, 0);
-                    mMenuManager.PrintLabelText(0, 16, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 5), 41, 2, 1, 1,
-                                                FALSE);
-                    mMenuManager.MoveComponentByTwin(0, 7, 1, 2);
-                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
+                    mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_BROWSER_PRESSED);
+                    mMenuManager.ClearLabel(0, FIELD_MENU_BROWSER_LABEL, 0);
+                    mMenuManager.PrintLabelText(0, FIELD_MENU_BROWSER_LABEL,
+                                                messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 5), 41, 2, 1, 1, FALSE);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_BROWSER_ICON, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_ITEM_CURSOR, 1, 2);
                     gSaveData.SetSceneArg(0, 0);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_BROWSER;
@@ -335,12 +341,12 @@ s32 CFieldMenuScene::Update() {
                 break;
             case FIELD_MENU_ITEM_MAP:
                 if (mCanOpenMap) {
-                    mMenuManager.QueueScreenCopy(0, 13);
-                    mMenuManager.ClearLabel(0, 17, 0);
-                    mMenuManager.PrintLabelText(0, 17, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 6), 41, 2, 1, 1,
-                                                FALSE);
-                    mMenuManager.MoveComponentByTwin(0, 8, 1, 2);
-                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
+                    mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_MAP_PRESSED);
+                    mMenuManager.ClearLabel(0, FIELD_MENU_MAP_LABEL, 0);
+                    mMenuManager.PrintLabelText(0, FIELD_MENU_MAP_LABEL,
+                                                messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 6), 41, 2, 1, 1, FALSE);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_MAP_ICON, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_ITEM_CURSOR, 1, 2);
                     gSaveData.SetSceneArg(0, 0);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_MAP;
@@ -350,12 +356,12 @@ s32 CFieldMenuScene::Update() {
                 break;
             case FIELD_MENU_ITEM_DICTIONARY:
                 if (mCanOpenDictionary) {
-                    mMenuManager.QueueScreenCopy(0, 15);
-                    mMenuManager.ClearLabel(0, 18, 0);
-                    mMenuManager.PrintLabelText(0, 18, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 7), 41, 2, 1, 1,
-                                                FALSE);
-                    mMenuManager.MoveComponentByTwin(0, 9, 1, 2);
-                    mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
+                    mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_DICTIONARY_PRESSED);
+                    mMenuManager.ClearLabel(0, FIELD_MENU_DICTIONARY_LABEL, 0);
+                    mMenuManager.PrintLabelText(0, FIELD_MENU_DICTIONARY_LABEL,
+                                                messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 7), 41, 2, 1, 1, FALSE);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_DICTIONARY_ICON, 1, 2);
+                    mMenuManager.MoveComponentByTwin(0, FIELD_MENU_ITEM_CURSOR, 1, 2);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_DICTIONARY;
                 } else {
@@ -364,18 +370,18 @@ s32 CFieldMenuScene::Update() {
                 break;
             case FIELD_MENU_ITEM_SUSPEND:
                 if (mCanSuspend) {
-                    mMenuManager.QueueScreenCopy(0, 17);
-                    mMenuManager.ClearLabel(0, 19, 0);
-                    mMenuManager.PrintLabelText(0, 19, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 8), 41, 7, 1, 1,
-                                                FALSE);
-                    mMenuManager.MoveComponentBy(0, 10, 0, 1);
+                    mMenuManager.QueueScreenCopy(0, FIELD_MENU_COPY_SUSPEND_PRESSED);
+                    mMenuManager.ClearLabel(0, FIELD_MENU_SUSPEND_LABEL, 0);
+                    mMenuManager.PrintLabelText(0, FIELD_MENU_SUSPEND_LABEL,
+                                                messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 8), 41, 7, 1, 1, FALSE);
+                    mMenuManager.MoveComponentBy(0, FIELD_MENU_ITEM_CURSOR, 0, 1);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_FIELD_MENU_SUSPEND;
                 }
                 break;
             case FIELD_MENU_ITEM_BACK:
                 sound->StartSeqArc(SE_MEN_CLOSE_01);
-                mMenuManager.SetButtonAnimation(0, 0, 1);
+                mMenuManager.SetButtonAnimation(0, FIELD_MENU_CLOSE_BUTTON, 1);
                 mNextSceneId = SCENE_ID_FIELD;
                 break;
         }
@@ -420,7 +426,7 @@ void CFieldMenuScene::SetCursor() {
                                                  95, 127, 95,  7,  127, 127, 127, 78, 164};
     struct FieldMenuCursorAnims anims = {0, 1, 1, 1, 1, 1, 1, 1, 2};
 
-    mMenuManager.SetComponentPosition(0, 0xa, positions.mPositions[mCursorIndex][0],
+    mMenuManager.SetComponentPosition(0, FIELD_MENU_ITEM_CURSOR, positions.mPositions[mCursorIndex][0],
                                       positions.mPositions[mCursorIndex][1]);
-    mMenuManager.SetButtonAnimation(0, 0xa, anims.mAnimIds[mCursorIndex]);
+    mMenuManager.SetButtonAnimation(0, FIELD_MENU_ITEM_CURSOR, anims.mAnimIds[mCursorIndex]);
 }

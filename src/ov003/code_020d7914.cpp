@@ -12,6 +12,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CCaptureUpperResultScreen::CCaptureUpperResultScreen() {}
 
@@ -112,7 +113,7 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
         case CAPTURE_RESULT_LOAD_STEP_RANK_FILES:
             if (mMenuManager.AdvanceObjLoads() != 0) {
                 mLoadStep = CAPTURE_RESULT_LOAD_STEP_DONE;
-                mMenuManager.SetExtObjAnimation(1, 0x11, mRankObjFiles, 0);
+                mMenuManager.SetExtObjAnimation(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, mRankObjFiles, 0);
                 InitSlideIn();
                 InitPrompt();
             }
@@ -218,8 +219,22 @@ s32 gResultBonusMessages[31] = {0,    1,    2,    3,    4,    5,    5,    7,    
                                 0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
                                 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e};
 struct CaptureResultRowComponents gCaptureResultRowComponents[8] = {
-    {{7, 0xf, 0x1b, 0x23}}, {{6, 0xe, 0x1a, 0x22}}, {{5, 0xd, 0x19, 0x21}}, {{4, 0xc, 0x18, 0x20}},
-    {{3, 0xb, 0x17, 0x1f}}, {{2, 0xa, 0x16, 0x1e}}, {{1, 9, 0x15, 0x1d}},   {{0, 8, 0x14, 0x1c}}};
+    {{CAPTURE_RESULT_UPPER_MENU_ROW_IMAGE_8, CAPTURE_RESULT_UPPER_MENU_BONUS_NAME_LABEL_8,
+      CAPTURE_RESULT_UPPER_MENU_ROW_8_DIGIT_2, CAPTURE_RESULT_UPPER_MENU_ROW_8_DIGIT_1}},
+    {{CAPTURE_RESULT_UPPER_MENU_ROW_IMAGE_7, CAPTURE_RESULT_UPPER_MENU_BONUS_NAME_LABEL_7,
+      CAPTURE_RESULT_UPPER_MENU_ROW_7_DIGIT_2, CAPTURE_RESULT_UPPER_MENU_ROW_7_DIGIT_1}},
+    {{CAPTURE_RESULT_UPPER_MENU_ROW_IMAGE_6, CAPTURE_RESULT_UPPER_MENU_BONUS_NAME_LABEL_6,
+      CAPTURE_RESULT_UPPER_MENU_ROW_6_DIGIT_2, CAPTURE_RESULT_UPPER_MENU_ROW_6_DIGIT_1}},
+    {{CAPTURE_RESULT_UPPER_MENU_ROW_IMAGE_5, CAPTURE_RESULT_UPPER_MENU_BONUS_NAME_LABEL_5,
+      CAPTURE_RESULT_UPPER_MENU_ROW_5_DIGIT_2, CAPTURE_RESULT_UPPER_MENU_ROW_5_DIGIT_1}},
+    {{CAPTURE_RESULT_UPPER_MENU_ROW_IMAGE_4, CAPTURE_RESULT_UPPER_MENU_BONUS_NAME_LABEL_4,
+      CAPTURE_RESULT_UPPER_MENU_ROW_4_DIGIT_2, CAPTURE_RESULT_UPPER_MENU_ROW_4_DIGIT_1}},
+    {{CAPTURE_RESULT_UPPER_MENU_ROW_IMAGE_3, CAPTURE_RESULT_UPPER_MENU_BONUS_NAME_LABEL_3,
+      CAPTURE_RESULT_UPPER_MENU_ROW_3_DIGIT_2, CAPTURE_RESULT_UPPER_MENU_ROW_3_DIGIT_1}},
+    {{CAPTURE_RESULT_UPPER_MENU_ROW_IMAGE_2, CAPTURE_RESULT_UPPER_MENU_BONUS_NAME_LABEL_2,
+      CAPTURE_RESULT_UPPER_MENU_ROW_2_DIGIT_2, CAPTURE_RESULT_UPPER_MENU_ROW_2_DIGIT_1}},
+    {{CAPTURE_RESULT_UPPER_MENU_ROW_IMAGE_1, CAPTURE_RESULT_UPPER_MENU_BONUS_NAME_LABEL_1,
+      CAPTURE_RESULT_UPPER_MENU_ROW_1_DIGIT_2, CAPTURE_RESULT_UPPER_MENU_ROW_1_DIGIT_1}}};
 
 static inline struct CaptureResultBonus *GetResultBonus(CCaptureUpperResultScreen *screen) {
     return &screen->mContext->mResultBonus;
@@ -280,34 +295,36 @@ void CCaptureUpperResultScreen::SetupBonusRows() {
         mMenuManager.SetButtonVisible(1, emptyRow + 0x1c, FALSE);
     }
     total = resultBonus->mTotalPoints;
-    mMenuManager.SetButtonAnimation(1, 0x25, total % 0xa);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_2, total % 0xa);
     if (total >= 0xa) {
-        mMenuManager.SetButtonAnimation(1, 0x24, total / 0xa);
+        mMenuManager.SetButtonAnimation(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_1, total / 0xa);
         return;
     }
-    mMenuManager.SetButtonVisible(1, 0x24, FALSE);
+    mMenuManager.SetButtonVisible(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_1, FALSE);
 }
 
 void CCaptureUpperResultScreen::InitTextBoxes() {
-    mMenuManager.SetButtonPriority(0, 0, 1);
-    mMenuManager.SetButtonPriority(0, 2, 1);
-    mMenuManager.SetButtonPriority(0, 3, 1);
-    mMenuManager.InitLabelTextBox(0, 5, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 6, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 7, 2, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 8, 3, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 9, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.SetButtonPriority(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_PANEL_IMAGE, 1);
+    mMenuManager.SetButtonPriority(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_ROW_IMAGE, 1);
+    mMenuManager.SetButtonPriority(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_ROW_IMAGE, 1);
+    mMenuManager.InitLabelTextBox(0, CAPTURE_RESULT_LOWER_MENU_SKIP_PROMPT_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_HEADING_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, CAPTURE_RESULT_LOWER_MENU_POINTS_HEADING_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_LABEL, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_LABEL, 4, FONT_FILE_15, -1, -1);
 }
 
 void CCaptureUpperResultScreen::PrintPanelLabels() {
-    mMenuManager.PrintLabelText(0, 6, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x1f), 2, 1, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 7, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x20), 2, 1, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_HEADING_LABEL,
+                                gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x1f), 2, 1, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_POINTS_HEADING_LABEL,
+                                gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x20), 2, 1, 3, 0, FALSE);
 }
 
 #pragma opt_strength_reduction off
 
 void CCaptureUpperResultScreen::InitSlideIn() {
-    mMenuManager.SetExtObjVisible(1, 0x11, FALSE);
+    mMenuManager.SetExtObjVisible(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, FALSE);
     s32 row;
     s32 column;
     CaptureResultRowComponents *components;
@@ -329,27 +346,27 @@ void CCaptureUpperResultScreen::InitSlideIn() {
         components++;
         delay += 5;
     }
-    s32 partX = mMenuManager.GetComponentX(1, 0x13);
-    s32 partY = mMenuManager.GetComponentY(1, 0x13);
+    s32 partX = mMenuManager.GetComponentX(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_ROW_IMAGE);
+    s32 partY = mMenuManager.GetComponentY(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_ROW_IMAGE);
     mTotalPartX = partX;
     mTotalPartY = partY;
-    mMenuManager.SetComponentPosition(1, 0x13, partX - 0x100, partY);
-    s32 onesX = mMenuManager.GetComponentX(1, 0x25);
-    s32 onesY = mMenuManager.GetComponentY(1, 0x25);
+    mMenuManager.SetComponentPosition(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_ROW_IMAGE, partX - 0x100, partY);
+    s32 onesX = mMenuManager.GetComponentX(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_2);
+    s32 onesY = mMenuManager.GetComponentY(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_2);
     mTotalOnesX = onesX;
     mTotalOnesY = onesY;
-    mMenuManager.SetComponentPosition(1, 0x25, onesX - 0x100, onesY);
-    s32 tensX = mMenuManager.GetComponentX(1, 0x24);
-    s32 tensY = mMenuManager.GetComponentY(1, 0x24);
-    mMenuManager.SetComponentPosition(1, 0x24, tensX - 0x100, tensY);
+    mMenuManager.SetComponentPosition(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_2, onesX - 0x100, onesY);
+    s32 tensX = mMenuManager.GetComponentX(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_1);
+    s32 tensY = mMenuManager.GetComponentY(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_1);
+    mMenuManager.SetComponentPosition(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_1, tensX - 0x100, tensY);
     mTotalTensX = tensX;
     mTotalTensY = tensY;
 }
 
 void CCaptureUpperResultScreen::InitPrompt() {
     mMenuManager.SetButtonsAndExtObjsVisible(0, FALSE);
-    mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 0x40, 3, 9, 1,
-                                FALSE);
+    mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_SKIP_PROMPT_LABEL,
+                                gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 0x40, 3, 9, 1, FALSE);
 }
 
 void CCaptureUpperResultScreen::UpdateBonusPhase() {
@@ -364,9 +381,9 @@ void CCaptureUpperResultScreen::UpdateBonusPhase() {
             mFlags = mFlags | CAPTURE_RESULT_FLAG_LEVEL_PANEL;
             mMenuManager.SetButtonsAndExtObjsVisible(0, TRUE);
             PrintPanelLabels();
-            mMenuManager.SetButtonVisible(0, 4, FALSE);
-            mMenuManager.SetButtonVisible(0, 2, FALSE);
-            mMenuManager.SetButtonVisible(0, 3, FALSE);
+            mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_UP_MARK, FALSE);
+            mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_ROW_IMAGE, FALSE);
+            mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_ROW_IMAGE, FALSE);
             RefreshLevelValues();
             mStartPointsBarRate = mPointsBarRate;
             RefreshLevelDisplay();
@@ -482,14 +499,17 @@ void CCaptureUpperResultScreen::UpdateTotalSlide() {
     framesLeft = timeLeft & 0xff;
     if (framesLeft != 0) {
         offset = framesLeft * (framesLeft + 1 << 1);
-        mMenuManager.SetComponentPosition(1, 0x13, mTotalPartX - (offset >> 1), mTotalPartY);
-        mMenuManager.SetComponentPosition(1, 0x25, mTotalOnesX - (offset >> 1), mTotalOnesY);
-        mMenuManager.SetComponentPosition(1, 0x24, mTotalTensX - (offset >> 1), mTotalTensY);
+        mMenuManager.SetComponentPosition(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_ROW_IMAGE, mTotalPartX - (offset >> 1),
+                                          mTotalPartY);
+        mMenuManager.SetComponentPosition(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_2, mTotalOnesX - (offset >> 1),
+                                          mTotalOnesY);
+        mMenuManager.SetComponentPosition(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_1, mTotalTensX - (offset >> 1),
+                                          mTotalTensY);
         return;
     }
-    mMenuManager.SetComponentPosition(1, 0x13, mTotalPartX, mTotalPartY);
-    mMenuManager.SetComponentPosition(1, 0x25, mTotalOnesX, mTotalOnesY);
-    mMenuManager.SetComponentPosition(1, 0x24, mTotalTensX, mTotalTensY);
+    mMenuManager.SetComponentPosition(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_ROW_IMAGE, mTotalPartX, mTotalPartY);
+    mMenuManager.SetComponentPosition(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_2, mTotalOnesX, mTotalOnesY);
+    mMenuManager.SetComponentPosition(1, CAPTURE_RESULT_UPPER_MENU_TOTAL_DIGIT_1, mTotalTensX, mTotalTensY);
     mFlags = mFlags & ~CAPTURE_RESULT_FLAG_TOTAL_SLIDE;
     mSlideTimer = 0;
 }
@@ -504,7 +524,7 @@ void CCaptureUpperResultScreen::UpdateRankStamp() {
     s32 timeLeft;
     s32 rank;
 
-    mMenuManager.mScreens[1].mCurrentMenu->FindComponent(0x11);
+    mMenuManager.mScreens[1].mCurrentMenu->FindComponent(CAPTURE_RESULT_UPPER_MENU_RANK_ICON);
     stampState = mStampState;
     switch (stampState) {
         case CAPTURE_RESULT_STAMP_STATE_START:
@@ -537,21 +557,21 @@ void CCaptureUpperResultScreen::UpdateRankStamp() {
                 if (mRank == CAPTURE_RESULT_RANK_S) {
                     mStampState = CAPTURE_RESULT_STAMP_STATE_S_RANK;
                     mStampTimer = 0x14;
-                    mMenuManager.SetExtObjAnimation(1, 0x11, mRankObjFiles, 1);
+                    mMenuManager.SetExtObjAnimation(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, mRankObjFiles, 1);
                 }
             }
-            mMenuManager.SetExtObjVisible(1, 0x11, TRUE);
+            mMenuManager.SetExtObjVisible(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, TRUE);
             shownScale = mStampScale;
-            mMenuManager.SetExtObjScale(1, 0x11, shownScale, shownScale);
+            mMenuManager.SetExtObjScale(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, shownScale, shownScale);
             halfSize = mStampScale << 5 >> 0xc;
-            mMenuManager.SetComponentPosition(1, 0x11, 0xd0 - halfSize, 0xa0 - halfSize);
+            mMenuManager.SetComponentPosition(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, 0xd0 - halfSize, 0xa0 - halfSize);
             break;
         case CAPTURE_RESULT_STAMP_STATE_S_RANK:
             timer = mStampTimer;
             mStampTimer = timer - 1;
             if (timer == 0) {
                 mStampState = CAPTURE_RESULT_STAMP_STATE_DONE;
-                mMenuManager.SetExtObjAnimation(1, 0x11, mRankObjFiles, 0);
+                mMenuManager.SetExtObjAnimation(1, CAPTURE_RESULT_UPPER_MENU_RANK_ICON, mRankObjFiles, 0);
             }
             timeLeft = mStampTimer;
             if (timeLeft != 0xe || (rank = mRank) != CAPTURE_RESULT_RANK_S) {
@@ -682,24 +702,24 @@ void CCaptureUpperResultScreen::RefreshLevelDisplay() {
     s32 markX;
 
     level = mLevel;
-    mMenuManager.SetButtonAnimation(0, 0x17, level % 0xa);
-    mMenuManager.SetButtonAnimation(0, 0x18, level / 0xa);
+    mMenuManager.SetButtonAnimation(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, level % 0xa);
+    mMenuManager.SetButtonAnimation(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, level / 0xa);
     timer = mStepTimer;
     if (timer > 0x2d) {
         zoom = (timer - 0x2d) << 8;
-        mMenuManager.SetButtonScale(0, 0x17, zoom + 0x1000, zoom + 0x1000);
-        mMenuManager.SetButtonScale(0, 0x18, zoom + 0x1000, zoom + 0x1000);
+        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, zoom + 0x1000, zoom + 0x1000);
+        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, zoom + 0x1000, zoom + 0x1000);
         spread = zoom * 8 >> 0xc;
-        mMenuManager.SetComponentPosition(0, 0x17, spread + 0xcb, 0x58);
-        mMenuManager.SetComponentPosition(0, 0x18, 0xbd - spread, 0x58);
+        mMenuManager.SetComponentPosition(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, spread + 0xcb, 0x58);
+        mMenuManager.SetComponentPosition(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, 0xbd - spread, 0x58);
     } else {
-        mMenuManager.SetButtonScale(0, 0x17, 0x1000, 0x1000);
-        mMenuManager.SetButtonScale(0, 0x18, 0x1000, 0x1000);
-        mMenuManager.SetComponentPosition(0, 0x17, 0xcb, 0x58);
-        mMenuManager.SetComponentPosition(0, 0x18, 0xbd, 0x58);
+        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, 0x1000, 0x1000);
+        mMenuManager.SetButtonScale(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, 0x1000, 0x1000);
+        mMenuManager.SetComponentPosition(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_2, 0xcb, 0x58);
+        mMenuManager.SetComponentPosition(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_DIGIT_1, 0xbd, 0x58);
     }
     if (mHasLeveledUp != FALSE) {
-        mMenuManager.SetButtonVisible(0, 4, TRUE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_UP_MARK, TRUE);
     }
     digitCount = 0;
     points = mGainedPoints;
@@ -709,49 +729,50 @@ void CCaptureUpperResultScreen::RefreshLevelDisplay() {
         points /= 0xa;
         digitCount++;
     }
-    mMenuManager.SetButtonVisible(0, 0x2d, TRUE);
-    digitX = mMenuManager.GetComponentX(0, 0xc);
-    mMenuManager.SetComponentPosition(0, 0x2d, digitX - (digitCount + (digitCount << 3)),
-                                      mMenuManager.GetComponentY(0, 0x2d));
+    mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POINTS_SIGN_MARK, TRUE);
+    digitX = mMenuManager.GetComponentX(0, CAPTURE_RESULT_LOWER_MENU_POINTS_DIGIT_5);
+    mMenuManager.SetComponentPosition(0, CAPTURE_RESULT_LOWER_MENU_POINTS_SIGN_MARK,
+                                      digitX - (digitCount + (digitCount << 3)),
+                                      mMenuManager.GetComponentY(0, CAPTURE_RESULT_LOWER_MENU_POINTS_SIGN_MARK));
     while (digitCount < 5) {
         mMenuManager.SetButtonVisible(0, digitCount + 0xc, FALSE);
         digitCount++;
     }
     if ((mFlags & CAPTURE_RESULT_FLAG_POWER_GAIN) != 0) {
         powerGain = mPowerGain;
-        mMenuManager.SetButtonVisible(0, 0x11, TRUE);
-        mMenuManager.SetButtonAnimation(0, 0x11, powerGain % 0xa);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_DIGIT_2, TRUE);
+        mMenuManager.SetButtonAnimation(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_DIGIT_2, powerGain % 0xa);
         powerTens = powerGain / 0xa;
         if (powerTens > 0) {
-            mMenuManager.SetButtonVisible(0, 0x12, TRUE);
-            mMenuManager.SetButtonAnimation(0, 0x12, powerTens);
+            mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_DIGIT_1, TRUE);
+            mMenuManager.SetButtonAnimation(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_DIGIT_1, powerTens);
         } else {
-            mMenuManager.SetButtonVisible(0, 0x12, FALSE);
+            mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_DIGIT_1, FALSE);
         }
-        mMenuManager.SetButtonVisible(0, 0x13, TRUE);
-        mMenuManager.SetButtonVisible(0, 3, TRUE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_SIGN_MARK, TRUE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_ROW_IMAGE, TRUE);
     } else {
-        mMenuManager.SetButtonVisible(0, 0x11, FALSE);
-        mMenuManager.SetButtonVisible(0, 0x12, FALSE);
-        mMenuManager.SetButtonVisible(0, 0x13, FALSE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_DIGIT_2, FALSE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_DIGIT_1, FALSE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_SIGN_MARK, FALSE);
     }
     if ((mFlags & CAPTURE_RESULT_FLAG_GAUGE_GAIN) != 0) {
         gaugeGain = mGaugeMaxGain;
-        mMenuManager.SetButtonVisible(0, 0x14, TRUE);
-        mMenuManager.SetButtonAnimation(0, 0x14, gaugeGain % 0xa);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_DIGIT_2, TRUE);
+        mMenuManager.SetButtonAnimation(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_DIGIT_2, gaugeGain % 0xa);
         gaugeTens = gaugeGain / 0xa;
         if (gaugeTens > 0) {
-            mMenuManager.SetButtonVisible(0, 0x15, TRUE);
-            mMenuManager.SetButtonAnimation(0, 0x15, gaugeTens);
+            mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_DIGIT_1, TRUE);
+            mMenuManager.SetButtonAnimation(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_DIGIT_1, gaugeTens);
         } else {
-            mMenuManager.SetButtonVisible(0, 0x15, FALSE);
+            mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_DIGIT_1, FALSE);
         }
-        mMenuManager.SetButtonVisible(0, 0x16, TRUE);
-        mMenuManager.SetButtonVisible(0, 2, TRUE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_SIGN_MARK, TRUE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_ROW_IMAGE, TRUE);
     } else {
-        mMenuManager.SetButtonVisible(0, 0x14, FALSE);
-        mMenuManager.SetButtonVisible(0, 0x15, FALSE);
-        mMenuManager.SetButtonVisible(0, 0x16, FALSE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_DIGIT_2, FALSE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_DIGIT_1, FALSE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_SIGN_MARK, FALSE);
     }
     barWidthOrScale = mPointsBarRate * 0x98;
     barPixels = barWidthOrScale >> 0xc;
@@ -767,8 +788,8 @@ void CCaptureUpperResultScreen::RefreshLevelDisplay() {
         } else if (barPixels > 0) {
             barWidthOrScale = (barWidthOrScale & 0x7fff) >> 3;
             mMenuManager.SetButtonVisible(0, piece + 0x19, TRUE);
-            mMenuManager.SetButtonScale(0, piece + 0x19, barWidthOrScale, 0x1000);
-            mMenuManager.SetComponentPosition(0, piece + 0x19, partPieceX, 0x78);
+            mMenuManager.SetButtonScale(0, piece + CAPTURE_RESULT_LOWER_MENU_BAR_PIECE_FIRST, barWidthOrScale, 0x1000);
+            mMenuManager.SetComponentPosition(0, piece + CAPTURE_RESULT_LOWER_MENU_BAR_PIECE_FIRST, partPieceX, 0x78);
             barPixels = 0;
         } else {
             mMenuManager.SetButtonVisible(0, piece + 0x19, FALSE);
@@ -778,7 +799,8 @@ void CCaptureUpperResultScreen::RefreshLevelDisplay() {
         piece++;
     } while (piece < 0x13);
     markX = mStartPointsBarRate * 0x98;
-    mMenuManager.SetComponentPosition(0, 0x2c, (markX >> 0xc) + 0x31, mMenuManager.GetComponentY(0, 0x2c));
+    mMenuManager.SetComponentPosition(0, CAPTURE_RESULT_LOWER_MENU_BAR_START_MARK, (markX >> 0xc) + 0x31,
+                                      mMenuManager.GetComponentY(0, CAPTURE_RESULT_LOWER_MENU_BAR_START_MARK));
 }
 
 void CCaptureUpperResultScreen::PrintPowerGain() {
@@ -790,7 +812,8 @@ void CCaptureUpperResultScreen::PrintPowerGain() {
         return;
     }
     mFlags = flags | CAPTURE_RESULT_FLAG_POWER_GAIN;
-    mMenuManager.PrintLabelText(0, 8, messages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x21), 2, 1, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x21), 2, 1, 3, 0, FALSE);
 }
 
 void CCaptureUpperResultScreen::PrintGaugeMaxGain() {
@@ -803,7 +826,8 @@ void CCaptureUpperResultScreen::PrintGaugeMaxGain() {
     }
     mFlags = flags | CAPTURE_RESULT_FLAG_GAUGE_GAIN;
     gSaveData.GetLanguage();
-    mMenuManager.PrintLabelText(0, 9, messages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x22), 2, 1, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x22), 2, 1, 3, 0, FALSE);
 }
 
 void CCaptureUpperResultScreen::UpdatePrompt() {
@@ -811,13 +835,13 @@ void CCaptureUpperResultScreen::UpdatePrompt() {
         return;
     }
     if (mContext->IsBlinkLit() != 0) {
-        mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 0x40, 3, 9, 1,
-                                    FALSE);
-        mMenuManager.SetButtonVisible(0, 1, TRUE);
+        mMenuManager.PrintLabelText(0, CAPTURE_RESULT_LOWER_MENU_SKIP_PROMPT_LABEL,
+                                    gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 0x40, 3, 9, 1, FALSE);
+        mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_SKIP_PROMPT_ICON, TRUE);
         return;
     }
-    mMenuManager.ClearLabel(0, 5, 0);
-    mMenuManager.SetButtonVisible(0, 1, FALSE);
+    mMenuManager.ClearLabel(0, CAPTURE_RESULT_LOWER_MENU_SKIP_PROMPT_LABEL, 0);
+    mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_SKIP_PROMPT_ICON, FALSE);
 }
 
 void CCaptureUpperResultScreen::SkipBonusRows() {
@@ -844,9 +868,9 @@ void CCaptureUpperResultScreen::SkipLevelUp(BOOL isSilent) {
     player->SkipPointCount();
     hasRisen = mPlayer->mLevel > oldLevel;
     PrintPanelLabels();
-    mMenuManager.SetButtonVisible(0, 4, FALSE);
-    mMenuManager.SetButtonVisible(0, 2, FALSE);
-    mMenuManager.SetButtonVisible(0, 3, FALSE);
+    mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_LEVEL_UP_MARK, FALSE);
+    mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_GAUGE_GAIN_ROW_IMAGE, FALSE);
+    mMenuManager.SetButtonVisible(0, CAPTURE_RESULT_LOWER_MENU_POWER_GAIN_ROW_IMAGE, FALSE);
     if (isSilent == 0) {
         gSoundManager.StopSeqArc(SE_CAP_RESULT_03, 0);
         gSoundManager.StartSeqArc(SE_CAP_TOUCH_01);

@@ -4,10 +4,13 @@
 #include "string.h"
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
+#include "menu_parts.h"
 
 const s32 gRangerNetTitleMessages[6] = {0x10000f9, 0xa, 0x10000f9, 0xb, 0x10000f9, 0x10};
 
-const s32 gRangerNetWindowCopyStarts[6] = {0, 0x10, 0x20, 0x20, 0x30, 0x40};
+const s32 gRangerNetWindowCopyStarts[6] = {
+    RANGER_NET_LOWER_MENU_COPY_MESSAGE_WINDOW_0_FIRST, RANGER_NET_LOWER_MENU_COPY_MESSAGE_WINDOW_1_FIRST, 0x20, 0x20,
+    RANGER_NET_LOWER_MENU_COPY_MESSAGE_WINDOW_3_FIRST, RANGER_NET_LOWER_MENU_COPY_MESSAGE_WINDOW_4_FIRST};
 const s32 gRangerNetWindowTextPositions[12] = {0x14, 5, 0x14, 0x55, 0x14, 0x6d, 0x14, 0x67, 0x14, 5, 0x14, 5};
 const s32 gRangerNetWindowMessages[162] = {
     0x10000f9, 0xd,  0x10000f8, 2,    0x10000f8, 3,    0x10000f9, 0x13, 0x10000f9, 0x14, 0x10000f8, 4,
@@ -32,18 +35,18 @@ BOOL RangerNetPrompt::OnButtonPressed(s32 buttonId) {
     }
     isHandled = 1;
     switch (buttonId) {
-        case 0x1f:
+        case RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON:
             mScene->StartSeqArcWrapper(SE_COM_YES_01);
             mScene->RequestAction(isHandled, FALSE);
-            mMenuManager->SetButtonAnimation(0, 0x1f, 7);
+            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_YES_BUTTON, 7);
             mState = RANGER_NET_PROMPT_FIRST_PRESSED;
             mPressFrames = 0;
             mScene->ShowPromptCursor(TRUE);
             break;
-        case 0x20:
+        case RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON:
             mScene->StartSeqArcWrapper(SE_COM_NO_01);
             mScene->RequestAction(isHandled, FALSE);
-            mMenuManager->SetButtonAnimation(0, 0x20, 9);
+            mMenuManager->SetButtonAnimation(0, RANGER_NET_LOWER_MENU_PROMPT_NO_BUTTON, 9);
             mState = RANGER_NET_PROMPT_SECOND_PRESSED;
             mPressFrames = 0;
             mScene->ShowPromptCursor(FALSE);
@@ -75,11 +78,11 @@ void RangerNetPromptCursor::Show(s32 isLeft) {
     } else {
         MoveRight();
     }
-    mMenuManager->SetButtonVisible(0, 0x2e, TRUE);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PROMPT_CURSOR, TRUE);
 }
 
 void RangerNetPromptCursor::Hide() {
-    mMenuManager->SetButtonVisible(0, 0x2e, FALSE);
+    mMenuManager->SetButtonVisible(0, RANGER_NET_LOWER_MENU_PROMPT_CURSOR, FALSE);
     mIsShown = FALSE;
 }
 
@@ -87,7 +90,7 @@ void RangerNetPromptCursor::MoveLeft() {
     if (mIsShown == FALSE) {
         return;
     }
-    mMenuManager->StartComponentMove(0, 0x2e, 0x36, 0xa8, 1);
+    mMenuManager->StartComponentMove(0, RANGER_NET_LOWER_MENU_PROMPT_CURSOR, 0x36, 0xa8, 1);
     mSide = RANGER_NET_SIDE_LEFT;
 }
 
@@ -95,7 +98,7 @@ void RangerNetPromptCursor::MoveRight() {
     if (mIsShown == FALSE) {
         return;
     }
-    mMenuManager->StartComponentMove(0, 0x2e, 0x96, 0xa8, 1);
+    mMenuManager->StartComponentMove(0, RANGER_NET_LOWER_MENU_PROMPT_CURSOR, 0x96, 0xa8, 1);
     mSide = RANGER_NET_SIDE_RIGHT;
 }
 
@@ -119,17 +122,17 @@ void RangerNetTitle::Init(MenuManager *menuManager, MessageFiles *messageFiles) 
 }
 
 void RangerNetTitle::Show(s32 titleIndex) {
-    mMenuManager->ClearLabel(0, 0x1a, 0);
-    mMenuManager->PrintLabelText(0, 0x1a,
+    mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL, 0);
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetTitleMessages[titleIndex << 1],
                                                             gRangerNetTitleMessages[(titleIndex << 1) + 1])),
                                  0x5c, 1, 3, 1, FALSE);
-    mMenuManager->QueueScreenCopy(0, 0x51);
+    mMenuManager->QueueScreenCopy(0, RANGER_NET_LOWER_MENU_COPY_TITLE_BAR);
 }
 
 void RangerNetTitle::Hide() {
-    mMenuManager->QueueScreenCopy(0, 0x50);
-    mMenuManager->ClearLabel(0, 0x1a, 0);
+    mMenuManager->QueueScreenCopy(0, RANGER_NET_LOWER_MENU_COPY_TITLE_BAR_BLANK);
+    mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_BOTTOM_LABEL, 0);
 }
 
 RangerNetMessageWindow::RangerNetMessageWindow() {
@@ -330,7 +333,7 @@ void RangerNetMessageWindow::RequestPeerName(s32 peerNumber, char *name, s32 foo
 void RangerNetMessageWindow::Hide() {
     SetLayout(5);
     mMessageIndex = RANGER_NET_MESSAGE_NONE;
-    mMenuManager->ClearLabel(0, 0x16, 0);
+    mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, 0);
 }
 
 void RangerNetMessageWindow::SetLayout(s32 layout) {
@@ -346,9 +349,9 @@ void RangerNetMessageWindow::SetLayout(s32 layout) {
 void RangerNetMessageWindow::PrintMessage(s32 messageIndex) {
     s32 positionIndex;
 
-    mMenuManager->ClearLabel(0, 0x16, 0);
+    mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, 0);
     positionIndex = mLayout << 1;
-    mMenuManager->PrintLabelText(0, 0x16,
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL,
                                  (mMessageFiles->GetMessage(gRangerNetWindowMessages[messageIndex << 1],
                                                             gRangerNetWindowMessages[(messageIndex << 1) + 1])),
                                  gRangerNetWindowTextPositions[positionIndex],
@@ -362,7 +365,7 @@ void RangerNetMessageWindow::PrintErrorMessage(s32 messageIndex, s32 errorCode) 
     const char *secondPrefix;
     char text[512];
 
-    mMenuManager->ClearLabel(0, 0x16, 0);
+    mMenuManager->ClearLabel(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, 0);
     positionIndex = mLayout << 1;
     message = mMessageFiles->GetMessage((gRangerNetWindowMessages[messageIndex << 1]),
                                         gRangerNetWindowMessages[(messageIndex << 1) + 1]);
@@ -370,6 +373,7 @@ void RangerNetMessageWindow::PrintErrorMessage(s32 messageIndex, s32 errorCode) 
     secondPrefix = mMessageFiles->GetMessage(0x10000f7, 0xd);
     OS_SPrintf(text, "%s%s%s%05d%s", message, firstPrefix, secondPrefix, errorCode,
                mMessageFiles->GetMessage(0x10000f7, 0xe));
-    mMenuManager->PrintLabelText(0, 0x16, text, gRangerNetWindowTextPositions[positionIndex],
+    mMenuManager->PrintLabelText(0, RANGER_NET_LOWER_MENU_MESSAGE_LABEL, text,
+                                 gRangerNetWindowTextPositions[positionIndex],
                                  gRangerNetWindowTextPositions[positionIndex + 1], 0xd, 0, FALSE);
 }

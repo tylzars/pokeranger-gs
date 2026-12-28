@@ -11,6 +11,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CStylerCustomScene::CStylerCustomScene() {
     mSoundManager = &gSoundManager;
@@ -176,8 +177,8 @@ void CStylerCustomScene::LoadResource() {
         mSavedLevel5 = mLevels[5];
         mSavedLevel6 = mLevels[6];
     }
-    mMenuManager.SetButtonVisible(0, 0x46, FALSE);
-    mMenuManager.SetButtonVisible(0, 0x45, FALSE);
+    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, FALSE);
+    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, FALSE);
     InitStatusPanel();
     InitUpgradeList();
     gScreenFaders.SetMinBrightness(0);
@@ -273,76 +274,79 @@ void CStylerCustomScene::DrawPoints() {
     s32 spentOnes;
 
     if (mPoints < 0x3e8) {
-        mMenuManager.SetButtonVisible(0, 0x25, FALSE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_POINTS_DIGIT_1, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(0, 0x25, TRUE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_POINTS_DIGIT_1, TRUE);
         points = mPoints;
-        mMenuManager.SetButtonAnimation(0, 0x25, points / 0x3e8);
+        mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_POINTS_DIGIT_1, points / 0x3e8);
     }
     if (mPoints < 0x64) {
-        mMenuManager.SetButtonVisible(0, 0x26, FALSE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_POINTS_DIGIT_2, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(0, 0x26, TRUE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_POINTS_DIGIT_2, TRUE);
         hundredsValue = mPoints;
         hundreds = hundredsValue / 0x64;
-        mMenuManager.SetButtonAnimation(0, 0x26, hundreds % 0xa);
+        mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_POINTS_DIGIT_2, hundreds % 0xa);
     }
     if (mPoints < 0xa) {
-        mMenuManager.SetButtonVisible(0, 0x27, FALSE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_POINTS_DIGIT_3, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(0, 0x27, TRUE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_POINTS_DIGIT_3, TRUE);
         tensValue = mPoints;
         tens = tensValue / 0xa;
-        mMenuManager.SetButtonAnimation(0, 0x27, tens % 0xa);
+        mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_POINTS_DIGIT_3, tens % 0xa);
     }
     onesValue = mPoints;
-    mMenuManager.SetButtonAnimation(0, 0x28, onesValue % 0xa);
+    mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_POINTS_DIGIT_4, onesValue % 0xa);
     if (mSpentPoints == 0) {
-        mMenuManager.SetButtonVisible(0, 0x29, FALSE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_SPENT_MINUS_MARK, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(0, 0x29, TRUE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_SPENT_MINUS_MARK, TRUE);
         spent = mSpentPoints;
         if (spent < 0xa) {
-            tensX = mMenuManager.GetComponentX(0, 0x2c);
-            mMenuManager.SetComponentPosition(0, 0x29, tensX, mMenuManager.GetComponentY(0, 0x29));
+            tensX = mMenuManager.GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_3);
+            mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_SPENT_MINUS_MARK, tensX,
+                                              mMenuManager.GetComponentY(0, 0x29));
         } else if (spent < 0x64) {
-            hundredsX = mMenuManager.GetComponentX(0, 0x2b);
-            mMenuManager.SetComponentPosition(0, 0x29, hundredsX, mMenuManager.GetComponentY(0, 0x29));
+            hundredsX = mMenuManager.GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_2);
+            mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_SPENT_MINUS_MARK, hundredsX,
+                                              mMenuManager.GetComponentY(0, 0x29));
         } else {
             menu = &mMenuManager;
             if (spent < 0x3e8) {
-                thousandsX = menu->GetComponentX(0, 0x2a);
-                mMenuManager.SetComponentPosition(0, 0x29, thousandsX, mMenuManager.GetComponentY(0, 0x29));
+                thousandsX = menu->GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_1);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_SPENT_MINUS_MARK, thousandsX,
+                                                  mMenuManager.GetComponentY(0, 0x29));
             } else {
-                menu->ResetComponentPosition(0, 0x29);
+                menu->ResetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_SPENT_MINUS_MARK);
             }
         }
     }
     if (mSpentPoints < 0x3e8) {
-        mMenuManager.SetButtonVisible(0, 0x2a, FALSE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_1, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(0, 0x2a, TRUE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_1, TRUE);
         spentThousands = mSpentPoints;
-        mMenuManager.SetButtonAnimation(0, 0x2a, spentThousands / 0x3e8 + 0xe);
+        mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_1, spentThousands / 0x3e8 + 0xe);
     }
     if (mSpentPoints < 0x64) {
-        mMenuManager.SetButtonVisible(0, 0x2b, FALSE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_2, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(0, 0x2b, TRUE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_2, TRUE);
         spentValue = mSpentPoints;
         spentHundreds = spentValue / 0x64;
-        mMenuManager.SetButtonAnimation(0, 0x2b, spentHundreds % 0xa + 0xe);
+        mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_2, spentHundreds % 0xa + 0xe);
     }
     if (mSpentPoints < 0xa) {
-        mMenuManager.SetButtonVisible(0, 0x2c, FALSE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_3, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(0, 0x2c, TRUE);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_3, TRUE);
         spentLow = mSpentPoints;
         spentTens = spentLow / 0xa;
-        mMenuManager.SetButtonAnimation(0, 0x2c, spentTens % 0xa + 0xe);
+        mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_3, spentTens % 0xa + 0xe);
     }
     spentOnes = mSpentPoints;
-    mMenuManager.SetButtonAnimation(0, 0x2d, spentOnes % 0xa + 0xe);
+    mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_SPENT_DIGIT_4, spentOnes % 0xa + 0xe);
 }
 
 void CStylerCustomScene::RefreshLevelButtons() {
@@ -380,49 +384,53 @@ void CStylerCustomScene::DrawUpgradeRows() {
         cost = LookupUpgradeCost(i);
         nextLevel = LookupNextLevel(i);
         if (nextLevel == -1) {
-            mMenuManager.ResetComponentPosition(0, i * 3 + 0x2e);
-            x = mMenuManager.GetComponentX(0, i * 3 + 0x2e);
-            mMenuManager.SetComponentPosition(0, i * 3 + 0x2e, x + 7, mMenuManager.GetComponentY(0, i * 3 + 0x2e));
-            mMenuManager.SetButtonAnimation(0, i * 3 + 0x2e, 0xb);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x2f, FALSE);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x30, FALSE);
+            mMenuManager.ResetComponentPosition(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_LEVEL_MARK_FIRST);
+            x = mMenuManager.GetComponentX(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_LEVEL_MARK_FIRST);
+            mMenuManager.SetComponentPosition(
+                0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_LEVEL_MARK_FIRST, x + 7,
+                mMenuManager.GetComponentY(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_LEVEL_MARK_FIRST));
+            mMenuManager.SetButtonAnimation(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_LEVEL_MARK_FIRST, 0xb);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_TENS_DIGIT_FIRST, FALSE);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_ONES_DIGIT_FIRST, FALSE);
         } else {
-            mMenuManager.ResetComponentPosition(0, i * 3 + 0x2e);
-            mMenuManager.SetButtonAnimation(0, i * 3 + 0x2e, 0xd);
-            mMenuManager.SetButtonAnimation(0, i * 3 + 0x2f, nextLevel / 10);
-            mMenuManager.SetButtonAnimation(0, i * 3 + 0x30, nextLevel % 10);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x2f, TRUE);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x30, TRUE);
+            mMenuManager.ResetComponentPosition(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_LEVEL_MARK_FIRST);
+            mMenuManager.SetButtonAnimation(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_LEVEL_MARK_FIRST, 0xd);
+            mMenuManager.SetButtonAnimation(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_TENS_DIGIT_FIRST, nextLevel / 10);
+            mMenuManager.SetButtonAnimation(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_ONES_DIGIT_FIRST, nextLevel % 10);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_TENS_DIGIT_FIRST, TRUE);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_ONES_DIGIT_FIRST, TRUE);
         }
         if (cost < 0) {
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x10, TRUE);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x11, TRUE);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x12, TRUE);
-            mMenuManager.SetButtonAnimation(0, i * 3 + 0x10, 0x18);
-            mMenuManager.SetButtonAnimation(0, i * 3 + 0x11, 0x18);
-            mMenuManager.SetButtonAnimation(0, i * 3 + 0x12, 0x18);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_1_FIRST, TRUE);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_2_FIRST, TRUE);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_3_FIRST, TRUE);
+            mMenuManager.SetButtonAnimation(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_1_FIRST, 0x18);
+            mMenuManager.SetButtonAnimation(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_2_FIRST, 0x18);
+            mMenuManager.SetButtonAnimation(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_3_FIRST, 0x18);
         } else {
             if (cost < 100) {
-                mMenuManager.SetButtonVisible(0, i * 3 + 0x10, FALSE);
+                mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_1_FIRST, FALSE);
             } else {
-                mMenuManager.SetButtonVisible(0, i * 3 + 0x10, TRUE);
-                mMenuManager.SetButtonAnimation(0, i * 3 + 0x10, cost / 100 + 0xe);
+                mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_1_FIRST, TRUE);
+                mMenuManager.SetButtonAnimation(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_1_FIRST,
+                                                cost / 100 + 0xe);
             }
             if (cost < 10) {
-                mMenuManager.SetButtonVisible(0, i * 3 + 0x11, FALSE);
+                mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_2_FIRST, FALSE);
             } else {
-                mMenuManager.SetButtonVisible(0, i * 3 + 0x11, TRUE);
-                mMenuManager.SetButtonAnimation(0, i * 3 + 0x11, cost / 10 % 10 + 0xe);
+                mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_2_FIRST, TRUE);
+                mMenuManager.SetButtonAnimation(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_2_FIRST,
+                                                cost / 10 % 10 + 0xe);
             }
-            mMenuManager.SetButtonAnimation(0, i * 3 + 0x12, cost % 10 + 0xe);
+            mMenuManager.SetButtonAnimation(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_3_FIRST, cost % 10 + 0xe);
         }
         if (i >= 3 && mUpgradeSet == 0) {
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x2e, FALSE);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x2f, FALSE);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x30, FALSE);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x10, FALSE);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x11, FALSE);
-            mMenuManager.SetButtonVisible(0, i * 3 + 0x12, FALSE);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_LEVEL_MARK_FIRST, FALSE);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_TENS_DIGIT_FIRST, FALSE);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_NEXT_ONES_DIGIT_FIRST, FALSE);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_1_FIRST, FALSE);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_2_FIRST, FALSE);
+            mMenuManager.SetButtonVisible(0, i * 3 + STYLER_CUSTOM_LOWER_MENU_COST_DIGIT_3_FIRST, FALSE);
         }
     }
 }
@@ -456,46 +464,50 @@ s32 CStylerCustomScene::LookupNextLevel(s32 upgrade) {
 }
 
 void CStylerCustomScene::InitUpgradeList() {
-    mMenuManager.InitLabelTextBox(0, 0x47, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x48, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x49, 2, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4a, 3, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4b, 4, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4c, 5, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4d, 6, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4e, 7, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4f, 8, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x50, 9, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x52, 10, FONT_FILE_15, -1, -1);
-    mMenuManager.PrintLabelText(0, 0x47, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 1), 6, 7, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 0x48, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 2), 2, 1, 11, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 0x49, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 3), 2, 1, 11, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 0x4a, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 4), 2, 1, 11, 0, FALSE);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_RANGER_POINTS_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_ENERGY_PLUS_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_POWER_PLUS_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_LINE_PLUS_LABEL, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_DEFENSE_PLUS_LABEL, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_CHARGE_PLUS_LABEL, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_RECOVERY_PLUS_LABEL, 6, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_LATENT_PLUS_LABEL, 7, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_RESET_LABEL, 8, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_LEVEL_UP_LABEL, 9, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, STYLER_CUSTOM_LOWER_MENU_HELP_LABEL, 10, FONT_FILE_15, -1, -1);
+    mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_RANGER_POINTS_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 1), 6, 7, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_ENERGY_PLUS_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 2), 2, 1, 11, 0, FALSE);
+    mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_POWER_PLUS_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 3), 2, 1, 11, 0, FALSE);
+    mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_LINE_PLUS_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 4), 2, 1, 11, 0, FALSE);
     if (mUpgradeSet == 1) {
-        mMenuManager.PrintLabelText(0, 0x4b, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 5), 2, 1, 11, 0,
-                                    FALSE);
-        mMenuManager.PrintLabelText(0, 0x4c, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 6), 2, 1, 11, 0,
-                                    FALSE);
-        mMenuManager.PrintLabelText(0, 0x4d, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 7), 2, 1, 11, 0,
-                                    FALSE);
-        mMenuManager.PrintLabelText(0, 0x4e, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 8), 2, 1, 11, 0,
-                                    FALSE);
+        mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_DEFENSE_PLUS_LABEL,
+                                    mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 5), 2, 1, 11, 0, FALSE);
+        mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_CHARGE_PLUS_LABEL,
+                                    mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 6), 2, 1, 11, 0, FALSE);
+        mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_RECOVERY_PLUS_LABEL,
+                                    mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 7), 2, 1, 11, 0, FALSE);
+        mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_LATENT_PLUS_LABEL,
+                                    mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 8), 2, 1, 11, 0, FALSE);
     } else {
         for (s32 i = 3; i < 7; i++) {
-            mMenuManager.QueueScreenCopy(0, i + 0x14);
+            mMenuManager.QueueScreenCopy(0, i + STYLER_CUSTOM_LOWER_MENU_COPY_ROW_DISABLED_FIRST);
         }
     }
-    mMenuManager.PrintLabelText(0, 0x52, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 11), 2, 5, 11, 0,
-                                FALSE);
+    mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_HELP_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 11), 2, 5, 11, 0, FALSE);
     DrawPoints();
     RefreshLevelButtons();
     DrawUpgradeRows();
     SetCursor(0, 0);
     RefreshBottomButtons();
-    mMenuManager.SetButtonAnimation(0, 0x43, 1);
-    mMenuManager.SetButtonAnimation(0, 0x44, 3);
-    mMenuManager.SetButtonVisible(0, 0x43, FALSE);
-    mMenuManager.SetButtonVisible(0, 0x44, FALSE);
+    mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, 1);
+    mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 3);
+    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, FALSE);
 }
 
 struct CursorPosition {
@@ -515,45 +527,47 @@ void CStylerCustomScene::SetCursor(s32 column, s32 row) {
                                  190, 95, 219, 95, 190, 111, 219, 111, 190, 127, 219, 127, 29,  146, 141, 146};
     if (prevRow != row) {
         if (prevRow >= 0 && prevRow < 7) {
-            self->mMenuManager.QueueScreenCopy(0, prevRow + 0xd);
+            self->mMenuManager.QueueScreenCopy(0, prevRow + STYLER_CUSTOM_LOWER_MENU_COPY_ROW_PLAIN_FIRST);
             self->mMenuManager.PrintLabelText(
-                0, prevRow + 0x48, (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, prevRow + 2)), 2, 1,
-                0xb, 0, FALSE);
+                0, prevRow + STYLER_CUSTOM_LOWER_MENU_ENERGY_PLUS_LABEL,
+                (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, prevRow + 2)), 2, 1, 0xb, 0, FALSE);
             self->mMenuManager.QueueScreenCopy(1, prevRow);
             self->mMenuManager.PrintLabelText(
-                1, prevRow + 0x2c, (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, prevRow + 0x16)), 5, 1,
-                1, 0, FALSE);
+                1, prevRow + STYLER_CUSTOM_UPPER_MENU_ENERGY_LABEL,
+                (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, prevRow + 0x16)), 5, 1, 1, 0, FALSE);
         }
         if (row < 7) {
-            self->mMenuManager.QueueScreenCopy(0, row + 6);
-            self->mMenuManager.PrintLabelText(0, row + 0x48,
+            self->mMenuManager.QueueScreenCopy(0, row + STYLER_CUSTOM_LOWER_MENU_COPY_ROW_CHOSEN_FIRST);
+            self->mMenuManager.PrintLabelText(0, row + STYLER_CUSTOM_LOWER_MENU_ENERGY_PLUS_LABEL,
                                               (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, row + 2)),
                                               2, 1, 5, 0, FALSE);
-            self->mMenuManager.QueueScreenCopy(1, row + 7);
+            self->mMenuManager.QueueScreenCopy(1, row + STYLER_CUSTOM_UPPER_MENU_COPY_STATUS_ROW_CHOSEN_FIRST);
             self->mMenuManager.PrintLabelText(
-                1, row + 0x2c, (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, row + 0x16)), 5, 1, 5, 0,
-                FALSE);
+                1, row + STYLER_CUSTOM_UPPER_MENU_ENERGY_LABEL,
+                (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, row + 0x16)), 5, 1, 5, 0, FALSE);
         }
     }
     if (row < 7) {
-        self->mMenuManager.SetButtonAnimation(0, 0xf, 0);
+        self->mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CUSTOM_CURSOR, 0);
     } else {
-        self->mMenuManager.SetButtonAnimation(0, 0xf, 1);
+        self->mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CUSTOM_CURSOR, 1);
     }
-    self->mMenuManager.SetComponentPosition(0, 0xf, positions.mPositions[row][column].mX,
-                                            positions.mPositions[row][column].mY);
+    self->mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_CUSTOM_CURSOR,
+                                            positions.mPositions[row][column].mX, positions.mPositions[row][column].mY);
     self->mCursorColumn = column;
     self->mCursorRow = row;
-    self->mMenuManager.ClearLabel(0, 0x52, 0);
+    self->mMenuManager.ClearLabel(0, STYLER_CUSTOM_LOWER_MENU_HELP_LABEL, 0);
     newRow = self->mCursorRow;
     if (newRow < 7) {
-        self->mMenuManager.PrintLabelText(
-            0, 0x52, (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, newRow + 0xb)), 2, 5, 0xb, 0, FALSE);
+        self->mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_HELP_LABEL,
+                                          (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, newRow + 0xb)),
+                                          2, 5, 0xb, 0, FALSE);
         return;
     }
     self->mMenuManager.PrintLabelText(
-        0, 0x52, (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, newRow + 0xb + self->mCursorColumn)), 2,
-        5, 0xb, 0, FALSE);
+        0, STYLER_CUSTOM_LOWER_MENU_HELP_LABEL,
+        (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, newRow + 0xb + self->mCursorColumn)), 2, 5, 0xb,
+        0, FALSE);
 }
 
 struct UpgradeRowRects {
@@ -672,9 +686,10 @@ BOOL CStylerCustomScene::UpdateButtonInput() {
             PressBottomButton();
             return TRUE;
         }
-        if ((u16) (keys->mPressed & PAD_KEY_B) && mMenuManager.IsButtonVisible(0, 0) == TRUE) {
+        if ((u16) (keys->mPressed & PAD_KEY_B) &&
+            mMenuManager.IsButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_CLOSE_BUTTON) == TRUE) {
             mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, 0, 1);
+            mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CLOSE_BUTTON, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = STYLER_CUSTOM_STATE_FADE_OUT;
@@ -682,7 +697,7 @@ BOOL CStylerCustomScene::UpdateButtonInput() {
         }
         if (mMenuManager.GetPressedButtonId(1) == 0) {
             mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, 0, 1);
+            mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CLOSE_BUTTON, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = STYLER_CUSTOM_STATE_FADE_OUT;
@@ -771,21 +786,21 @@ void CStylerCustomScene::UpdateConfirm() {
 
     if (mConfirmStep == STYLER_CUSTOM_STEP_SLIDE_IN) {
         mConfirmTimer--;
-        x = mMenuManager.GetComponentX(0, 0x43);
-        mMenuManager.SetComponentPosition(0, 0x43, x + 20, 0x40);
-        x = mMenuManager.GetComponentX(0, 0x44);
-        mMenuManager.SetComponentPosition(0, 0x44, x - 20, 0x40);
+        x = mMenuManager.GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON);
+        mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, x + 20, 0x40);
+        x = mMenuManager.GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON);
+        mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, x - 20, 0x40);
         if (mConfirmTimer == 0) {
             mConfirmTimer = 15;
-            mMenuManager.SetComponentPosition(0, 0x43, 0, 0x40);
-            mMenuManager.SetComponentPosition(0, 0x44, 0x98, 0x40);
+            mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, 0, 0x40);
+            mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 0x98, 0x40);
             mConfirmStep = STYLER_CUSTOM_STEP_WAIT;
         }
     } else if (mConfirmStep == STYLER_CUSTOM_STEP_WAIT) {
         if (--mConfirmTimer == 0) {
             mSoundManager->StartSeqArc(SE_MEN_BUTTON_UP);
-            mMenuManager.SetButtonAnimation(0, 0x43, 0);
-            mMenuManager.SetButtonAnimation(0, 0x44, 2);
+            mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, 0);
+            mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 2);
             mConfirmStep = STYLER_CUSTOM_STEP_INPUT;
         }
     } else if (mConfirmStep == STYLER_CUSTOM_STEP_INPUT) {
@@ -796,21 +811,21 @@ void CStylerCustomScene::UpdateConfirm() {
                 mChoice = STYLER_CUSTOM_CHOICE_APPLY;
                 mConfirmTimer = 5;
                 mDelayTimer = 20;
-                mMenuManager.SetButtonAnimation(0, 0x43, 1);
+                mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, 1);
             } else if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->GetPressedKeys(PAD_KEY_B)) {
                 mSoundManager->StartSeqArc(SE_MEN_NO_01);
                 mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER;
                 mChoice = STYLER_CUSTOM_CHOICE_CANCEL;
                 mConfirmTimer = 5;
                 mDelayTimer = 20;
-                mMenuManager.SetButtonAnimation(0, 0x44, 3);
+                mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 3);
             } else if (touch->mPressed != 0) {
                 if (touch->mX < 0x68 && touch->mY >= 0x40 && touch->mY < 0x80) {
                     mTouchedChoice = STYLER_CUSTOM_CHOICE_APPLY;
-                    mMenuManager.SetButtonAnimation(0, 0x43, 1);
+                    mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, 1);
                 } else if (touch->mX >= 0x98 && touch->mX < 0x100 && touch->mY >= 0x40 && touch->mY < 0x80) {
                     mTouchedChoice = STYLER_CUSTOM_CHOICE_CANCEL;
-                    mMenuManager.SetButtonAnimation(0, 0x44, 3);
+                    mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 3);
                 }
             } else if (mTouchedChoice != STYLER_CUSTOM_CHOICE_NONE && touch->mReleased != 0) {
                 if (mTouchedChoice == STYLER_CUSTOM_CHOICE_APPLY && touch->mX < 0x68 && touch->mY >= 0x40 &&
@@ -831,8 +846,8 @@ void CStylerCustomScene::UpdateConfirm() {
                     mTouchedChoice = STYLER_CUSTOM_CHOICE_NONE;
                 } else {
                     mTouchedChoice = STYLER_CUSTOM_CHOICE_NONE;
-                    mMenuManager.SetButtonAnimation(0, 0x43, 0);
-                    mMenuManager.SetButtonAnimation(0, 0x44, 2);
+                    mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, 0);
+                    mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 2);
                 }
             }
         } else if (mHasDemoPress == TRUE) {
@@ -841,27 +856,27 @@ void CStylerCustomScene::UpdateConfirm() {
             mChoice = STYLER_CUSTOM_CHOICE_APPLY;
             mConfirmTimer = 5;
             mDelayTimer = 20;
-            mMenuManager.SetButtonAnimation(0, 0x43, 1);
+            mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, 1);
         }
     } else if (mConfirmStep == STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER) {
         mConfirmTimer--;
         if (mChoice == STYLER_CUSTOM_CHOICE_APPLY) {
             if (mConfirmTimer == 0) {
-                mMenuManager.SetComponentPosition(0, 0x44, 0x100, 0x40);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 0x100, 0x40);
                 mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_CHOSEN;
                 mConfirmTimer = 5;
             } else {
-                x = mMenuManager.GetComponentX(0, 0x44);
-                mMenuManager.SetComponentPosition(0, 0x44, x + 20, 0x40);
+                x = mMenuManager.GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, x + 20, 0x40);
             }
         } else {
             if (mConfirmTimer == 0) {
-                mMenuManager.SetComponentPosition(0, 0x43, -0x68, 0x40);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, -0x68, 0x40);
                 mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_CHOSEN;
                 mConfirmTimer = 5;
             } else {
-                x = mMenuManager.GetComponentX(0, 0x43);
-                mMenuManager.SetComponentPosition(0, 0x43, x - 20, 0x40);
+                x = mMenuManager.GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, x - 20, 0x40);
             }
         }
     } else if (mConfirmStep == STYLER_CUSTOM_STEP_SLIDE_OUT_CHOSEN) {
@@ -872,38 +887,40 @@ void CStylerCustomScene::UpdateConfirm() {
         mConfirmTimer--;
         if (mChoice == STYLER_CUSTOM_CHOICE_APPLY) {
             if (mConfirmTimer == 0) {
-                mMenuManager.SetComponentPosition(0, 0x43, -0x68, 0x40);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, -0x68, 0x40);
                 mConfirmStep = STYLER_CUSTOM_STEP_NONE;
-                mMenuManager.SetButtonAnimation(0, 0x43, 1);
-                mMenuManager.SetButtonAnimation(0, 0x44, 3);
-                mMenuManager.SetButtonVisible(0, 0x43, FALSE);
-                mMenuManager.SetButtonVisible(0, 0x44, FALSE);
+                mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, 1);
+                mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 3);
+                mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, FALSE);
+                mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, FALSE);
                 ApplyUpgrades();
                 mState = STYLER_CUSTOM_STATE_INPUT;
             } else {
-                x = mMenuManager.GetComponentX(0, 0x43);
-                mMenuManager.SetComponentPosition(0, 0x43, x - 20, 0x40);
+                x = mMenuManager.GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, x - 20, 0x40);
             }
         } else {
             if (mConfirmTimer == 0) {
-                mMenuManager.SetComponentPosition(0, 0x44, 0x100, 0x40);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 0x100, 0x40);
                 mConfirmStep = STYLER_CUSTOM_STEP_NONE;
-                mMenuManager.SetButtonAnimation(0, 0x43, 1);
-                mMenuManager.SetButtonAnimation(0, 0x44, 3);
-                mMenuManager.SetButtonVisible(0, 0x43, FALSE);
-                mMenuManager.SetButtonVisible(0, 0x44, FALSE);
-                mMenuManager.ClearLabel(0, 0x50, 0);
-                mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 10), 40, 6,
-                                            1, 1, FALSE);
-                mMenuManager.QueueScreenCopy(0, 4);
-                mMenuManager.MoveComponentBy(0, 15, 0, -1);
-                mMenuManager.ClearLabel(0, 0x52, 0);
-                mMenuManager.PrintLabelText(0, 0x52, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 19), 2, 5,
-                                            11, 0, FALSE);
+                mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, 1);
+                mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 3);
+                mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, FALSE);
+                mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, FALSE);
+                mMenuManager.ClearLabel(0, STYLER_CUSTOM_LOWER_MENU_LEVEL_UP_LABEL, 0);
+                mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_LEVEL_UP_LABEL,
+                                            mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 10), 40, 6, 1, 1,
+                                            FALSE);
+                mMenuManager.QueueScreenCopy(0, STYLER_CUSTOM_LOWER_MENU_COPY_LEVEL_UP_ENABLED);
+                mMenuManager.MoveComponentBy(0, STYLER_CUSTOM_LOWER_MENU_CUSTOM_CURSOR, 0, -1);
+                mMenuManager.ClearLabel(0, STYLER_CUSTOM_LOWER_MENU_HELP_LABEL, 0);
+                mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_HELP_LABEL,
+                                            mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 19), 2, 5, 11, 0,
+                                            FALSE);
                 mState = STYLER_CUSTOM_STATE_INPUT;
             } else {
-                x = mMenuManager.GetComponentX(0, 0x44);
-                mMenuManager.SetComponentPosition(0, 0x44, x + 20, 0x40);
+                x = mMenuManager.GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, x + 20, 0x40);
             }
         }
     }
@@ -961,21 +978,21 @@ void CStylerCustomScene::ChangeUpgradeLevel() {
 
 void CStylerCustomScene::RefreshBottomButtons() {
     if (mSpentPoints > 0) {
-        mMenuManager.SetButtonVisible(0, 0, FALSE);
-        mMenuManager.PrintLabelText(0, 0x4f, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 9), 0x28, 6, 1, 1,
-                                    FALSE);
-        mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0xa), 0x28, 6, 1, 1,
-                                    FALSE);
-        mMenuManager.QueueScreenCopy(0, 1);
-        mMenuManager.QueueScreenCopy(0, 4);
+        mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_CLOSE_BUTTON, FALSE);
+        mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_RESET_LABEL,
+                                    mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 9), 0x28, 6, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_LEVEL_UP_LABEL,
+                                    mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0xa), 0x28, 6, 1, 1, FALSE);
+        mMenuManager.QueueScreenCopy(0, STYLER_CUSTOM_LOWER_MENU_COPY_RESET_ENABLED);
+        mMenuManager.QueueScreenCopy(0, STYLER_CUSTOM_LOWER_MENU_COPY_LEVEL_UP_ENABLED);
         mHasSpending = TRUE;
         return;
     }
-    mMenuManager.SetButtonVisible(0, 0, TRUE);
-    mMenuManager.ClearLabel(0, 0x4f, 0);
-    mMenuManager.ClearLabel(0, 0x50, 0);
-    mMenuManager.QueueScreenCopy(0, 0);
-    mMenuManager.QueueScreenCopy(0, 3);
+    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_CLOSE_BUTTON, TRUE);
+    mMenuManager.ClearLabel(0, STYLER_CUSTOM_LOWER_MENU_RESET_LABEL, 0);
+    mMenuManager.ClearLabel(0, STYLER_CUSTOM_LOWER_MENU_LEVEL_UP_LABEL, 0);
+    mMenuManager.QueueScreenCopy(0, STYLER_CUSTOM_LOWER_MENU_COPY_RESET_DISABLED);
+    mMenuManager.QueueScreenCopy(0, STYLER_CUSTOM_LOWER_MENU_COPY_LEVEL_UP_DISABLED);
     mHasSpending = FALSE;
 }
 
@@ -983,15 +1000,16 @@ void CStylerCustomScene::PressBottomButton() {
     s32 x;
     s32 secondX;
 
-    mMenuManager.ClearLabel(0, 0x52, 0);
+    mMenuManager.ClearLabel(0, STYLER_CUSTOM_LOWER_MENU_HELP_LABEL, 0);
     if (mCursorColumn == 0) {
         mSoundManager->StartSeqArc(SE_MEN_TAP_CANCEL_01);
-        mMenuManager.ClearLabel(0, 0x4f, 0);
-        mMenuManager.PrintLabelText(0, 0x4f, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 9), 0x28, 7, 1, 1,
-                                    FALSE);
-        mMenuManager.QueueScreenCopy(0, 2);
-        x = mMenuManager.GetComponentX(0, 0xf);
-        mMenuManager.SetComponentPosition(0, 0xf, x, mMenuManager.GetComponentY(0, 0xf) + 1);
+        mMenuManager.ClearLabel(0, STYLER_CUSTOM_LOWER_MENU_RESET_LABEL, 0);
+        mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_RESET_LABEL,
+                                    mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 9), 0x28, 7, 1, 1, FALSE);
+        mMenuManager.QueueScreenCopy(0, STYLER_CUSTOM_LOWER_MENU_COPY_RESET_PRESSED);
+        x = mMenuManager.GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_CUSTOM_CURSOR);
+        mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_CUSTOM_CURSOR, x,
+                                          mMenuManager.GetComponentY(0, 0xf) + 1);
         mSpentPoints = 0;
         mNewLevels[0] = mLevels[0];
         mNewLevels[1] = mLevels[1];
@@ -1010,19 +1028,20 @@ void CStylerCustomScene::PressBottomButton() {
         return;
     }
     mSoundManager->StartSeqArc(SE_MEN_TOUCH_01);
-    mMenuManager.ClearLabel(0, 0x50, 0);
-    mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0xa), 0x28, 7, 1, 1,
-                                FALSE);
-    mMenuManager.QueueScreenCopy(0, 5);
-    secondX = mMenuManager.GetComponentX(0, 0xf);
-    mMenuManager.SetComponentPosition(0, 0xf, secondX, mMenuManager.GetComponentY(0, 0xf) + 1);
-    mMenuManager.SetButtonVisible(0, 0x43, TRUE);
-    mMenuManager.SetButtonVisible(0, 0x44, TRUE);
-    mMenuManager.SetComponentPosition(0, 0x43, -0x68, 0x40);
-    mMenuManager.SetComponentPosition(0, 0x44, 0x100, 0x40);
-    mMenuManager.ClearLabel(0, 0x52, 0);
-    mMenuManager.PrintLabelText(0, 0x52, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x14), 2, 5, 0xb, 0,
-                                FALSE);
+    mMenuManager.ClearLabel(0, STYLER_CUSTOM_LOWER_MENU_LEVEL_UP_LABEL, 0);
+    mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_LEVEL_UP_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0xa), 0x28, 7, 1, 1, FALSE);
+    mMenuManager.QueueScreenCopy(0, STYLER_CUSTOM_LOWER_MENU_COPY_LEVEL_UP_PRESSED);
+    secondX = mMenuManager.GetComponentX(0, STYLER_CUSTOM_LOWER_MENU_CUSTOM_CURSOR);
+    mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_CUSTOM_CURSOR, secondX,
+                                      mMenuManager.GetComponentY(0, 0xf) + 1);
+    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, TRUE);
+    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, TRUE);
+    mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_APPLY_BUTTON, -0x68, 0x40);
+    mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_CANCEL_BUTTON, 0x100, 0x40);
+    mMenuManager.ClearLabel(0, STYLER_CUSTOM_LOWER_MENU_HELP_LABEL, 0);
+    mMenuManager.PrintLabelText(0, STYLER_CUSTOM_LOWER_MENU_HELP_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x14), 2, 5, 0xb, 0, FALSE);
     mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_IN;
     mDelayTimer = 0;
     mChoice = STYLER_CUSTOM_CHOICE_NONE;
@@ -1060,30 +1079,30 @@ void CStylerCustomScene::ApplyUpgrades() {
 }
 
 void CStylerCustomScene::InitStatusPanel() {
-    mMenuManager.InitLabelTextBox(1, 0x2b, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x2c, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x2d, 2, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x2e, 3, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x2f, 4, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x30, 5, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x31, 6, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x32, 7, FONT_FILE_15, -1, -1);
-    mMenuManager.PrintLabelText(1, 0x2b, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x15), 0x50, 6, 3, 1,
-                                FALSE);
-    mMenuManager.PrintLabelText(1, 0x2c, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x16), 5, 1, 1, 0,
-                                FALSE);
-    mMenuManager.PrintLabelText(1, 0x2d, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x17), 5, 1, 1, 0,
-                                FALSE);
-    mMenuManager.PrintLabelText(1, 0x2e, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x18), 5, 1, 1, 0,
-                                FALSE);
-    mMenuManager.PrintLabelText(1, 0x2f, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x19), 5, 1, 1, 0,
-                                FALSE);
-    mMenuManager.PrintLabelText(1, 0x30, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x1a), 5, 1, 1, 0,
-                                FALSE);
-    mMenuManager.PrintLabelText(1, 0x31, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x1b), 5, 1, 1, 0,
-                                FALSE);
-    mMenuManager.PrintLabelText(1, 0x32, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x1c), 5, 1, 1, 0,
-                                FALSE);
+    mMenuManager.InitLabelTextBox(1, STYLER_CUSTOM_UPPER_MENU_HEADING_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, STYLER_CUSTOM_UPPER_MENU_POWER_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, STYLER_CUSTOM_UPPER_MENU_LINE_LABEL, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, STYLER_CUSTOM_UPPER_MENU_DAMAGE_CUT_LABEL, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_LABEL, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, STYLER_CUSTOM_UPPER_MENU_RECOVERY_LABEL, 6, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, STYLER_CUSTOM_UPPER_MENU_LATENT_POWER_LABEL, 7, FONT_FILE_15, -1, -1);
+    mMenuManager.PrintLabelText(1, STYLER_CUSTOM_UPPER_MENU_HEADING_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x15), 0x50, 6, 3, 1, FALSE);
+    mMenuManager.PrintLabelText(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x16), 5, 1, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(1, STYLER_CUSTOM_UPPER_MENU_POWER_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x17), 5, 1, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(1, STYLER_CUSTOM_UPPER_MENU_LINE_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x18), 5, 1, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(1, STYLER_CUSTOM_UPPER_MENU_DAMAGE_CUT_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x19), 5, 1, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x1a), 5, 1, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(1, STYLER_CUSTOM_UPPER_MENU_RECOVERY_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x1b), 5, 1, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(1, STYLER_CUSTOM_UPPER_MENU_LATENT_POWER_LABEL,
+                                mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x1c), 5, 1, 1, 0, FALSE);
     ClearStatIncreases();
     DrawStatIncreases();
     DrawStatusValues();
@@ -1109,143 +1128,148 @@ void CStylerCustomScene::DrawStatusValues() {
 
     gaugeMax = gSaveData.GetGaugeMax();
     if (gaugeMax < 0x64) {
-        mMenuManager.SetButtonVisible(1, 0, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_DIGIT_1, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(1, 0, TRUE);
-        mMenuManager.SetButtonAnimation(1, 0, gaugeMax / 0x64);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_DIGIT_1, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_DIGIT_1, gaugeMax / 0x64);
     }
     gaugeTens = gaugeMax / 0xa;
-    mMenuManager.SetButtonAnimation(1, 1, gaugeTens % 0xa);
-    mMenuManager.SetButtonAnimation(1, 2, gaugeMax % 0xa);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_DIGIT_2, gaugeTens % 0xa);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_DIGIT_3, gaugeMax % 0xa);
     power = gSaveData.GetPower();
     if (power < 0x64) {
-        mMenuManager.SetButtonVisible(1, 3, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_POWER_DIGIT_1, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(1, 3, TRUE);
-        mMenuManager.SetButtonAnimation(1, 3, power / 0x64);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_POWER_DIGIT_1, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_POWER_DIGIT_1, power / 0x64);
     }
     powerTens = power / 0xa;
-    mMenuManager.SetButtonAnimation(1, 4, powerTens % 0xa);
-    mMenuManager.SetButtonAnimation(1, 5, power % 0xa);
-    mMenuManager.SetButtonAnimation(1, 7, gSaveData.GetBlock()->mCustomUpgradeLevels[2]);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_POWER_DIGIT_2, powerTens % 0xa);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_POWER_DIGIT_3, power % 0xa);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_LINE_DIGIT,
+                                    gSaveData.GetBlock()->mCustomUpgradeLevels[2]);
     struct FourLevelValues damageCutValues = {0, 20, 40, 50};
     shownDamageCut = damageCutValues.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[3]];
     if (shownDamageCut < 0xa) {
-        mMenuManager.SetButtonVisible(1, 8, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CUT_DIGIT_1, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(1, 8, TRUE);
-        mMenuManager.SetButtonAnimation(1, 8, shownDamageCut / 0xa);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CUT_DIGIT_1, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_CUT_DIGIT_1, shownDamageCut / 0xa);
     }
-    mMenuManager.SetButtonAnimation(1, 9, shownDamageCut % 0xa);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_CUT_DIGIT_2, shownDamageCut % 0xa);
     struct ThreeLevelValues chargeValues = {166, 133, 100};
     shownCharge = chargeValues.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[4]];
-    mMenuManager.SetButtonAnimation(1, 0xb, shownCharge / 0x64);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_DIGIT_1, shownCharge / 0x64);
     chargeTens = shownCharge / 0xa;
-    mMenuManager.SetButtonAnimation(1, 0xd, chargeTens % 0xa + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0xe, shownCharge % 0xa + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0xf, gSaveData.GetBlock()->mCustomUpgradeLevels[5]);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_DIGIT_2, chargeTens % 0xa + 0xe);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_DIGIT_3, shownCharge % 0xa + 0xe);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_RECOVERY_DIGIT,
+                                    gSaveData.GetBlock()->mCustomUpgradeLevels[5]);
     struct ThreeLevelValues lowGaugeValues = {0, 20, 40};
     shownLowGauge = lowGaugeValues.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[6]];
     if (shownLowGauge < 0xa) {
-        mMenuManager.SetButtonVisible(1, 0x10, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LATENT_DIGIT_1, FALSE);
     } else {
-        mMenuManager.SetButtonVisible(1, 0x10, TRUE);
-        mMenuManager.SetButtonAnimation(1, 0x10, shownLowGauge / 0xa);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LATENT_DIGIT_1, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_LATENT_DIGIT_1, shownLowGauge / 0xa);
     }
-    mMenuManager.SetButtonAnimation(1, 0x11, shownLowGauge % 0xa);
+    mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_LATENT_DIGIT_2, shownLowGauge % 0xa);
 }
 
 void CStylerCustomScene::DrawStatIncreases() {
     if (mStatIncreases[0] > 0) {
-        mMenuManager.SetButtonVisible(1, 0x13, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_UP_SIGN_MARK, TRUE);
         if (mStatIncreases[0] < 0xa) {
-            mMenuManager.SetButtonVisible(1, 0x14, FALSE);
+            mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_UP_DIGIT_1, FALSE);
         } else {
-            mMenuManager.SetButtonVisible(1, 0x14, TRUE);
-            mMenuManager.SetButtonAnimation(1, 0x14, mStatIncreases[0] / 0xa + 0xe);
+            mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_UP_DIGIT_1, TRUE);
+            mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_UP_DIGIT_1,
+                                            mStatIncreases[0] / 0xa + 0xe);
         }
-        mMenuManager.SetButtonVisible(1, 0x15, TRUE);
-        mMenuManager.SetButtonAnimation(1, 0x15, mStatIncreases[0] % 0xa + 0xe);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_UP_DIGIT_2, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_UP_DIGIT_2, mStatIncreases[0] % 0xa + 0xe);
     } else {
-        mMenuManager.SetButtonVisible(1, 0x13, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x14, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x15, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_UP_SIGN_MARK, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_UP_DIGIT_1, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_ENERGY_UP_DIGIT_2, FALSE);
     }
     if (mStatIncreases[1] > 0) {
-        mMenuManager.SetButtonVisible(1, 0x16, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_POWER_UP_SIGN_MARK, TRUE);
         if (mStatIncreases[1] < 0xa) {
-            mMenuManager.SetButtonVisible(1, 0x17, FALSE);
+            mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_POWER_UP_DIGIT_1, FALSE);
         } else {
-            mMenuManager.SetButtonVisible(1, 0x17, TRUE);
-            mMenuManager.SetButtonAnimation(1, 0x17, mStatIncreases[1] / 0xa + 0xe);
+            mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_POWER_UP_DIGIT_1, TRUE);
+            mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_POWER_UP_DIGIT_1,
+                                            mStatIncreases[1] / 0xa + 0xe);
         }
-        mMenuManager.SetButtonVisible(1, 0x18, TRUE);
-        mMenuManager.SetButtonAnimation(1, 0x18, mStatIncreases[1] % 0xa + 0xe);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_POWER_UP_DIGIT_2, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_POWER_UP_DIGIT_2, mStatIncreases[1] % 0xa + 0xe);
     } else {
-        mMenuManager.SetButtonVisible(1, 0x16, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x17, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x18, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_POWER_UP_SIGN_MARK, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_POWER_UP_DIGIT_1, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_POWER_UP_DIGIT_2, FALSE);
     }
     if (mStatIncreases[2] > 0) {
-        mMenuManager.SetButtonVisible(1, 0x19, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x1a, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x1b, TRUE);
-        mMenuManager.SetButtonAnimation(1, 0x1b, mStatIncreases[2] + 0xe);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LINE_UP_SIGN_MARK, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LINE_UP_MARK, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LINE_UP_DIGIT, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_LINE_UP_DIGIT, mStatIncreases[2] + 0xe);
     } else {
-        mMenuManager.SetButtonVisible(1, 0x19, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x1a, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x1b, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LINE_UP_SIGN_MARK, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LINE_UP_MARK, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LINE_UP_DIGIT, FALSE);
     }
     if (mStatIncreases[3] > 0) {
-        mMenuManager.SetButtonVisible(1, 0x1c, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x1d, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x1e, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x1f, TRUE);
-        mMenuManager.SetButtonAnimation(1, 0x1d, mStatIncreases[3] / 0xa + 0xe);
-        mMenuManager.SetButtonAnimation(1, 0x1e, mStatIncreases[3] % 0xa + 0xe);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CUT_UP_SIGN_MARK, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CUT_UP_DIGIT_1, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CUT_UP_DIGIT_2, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CUT_UP_PERCENT_MARK, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_CUT_UP_DIGIT_1, mStatIncreases[3] / 0xa + 0xe);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_CUT_UP_DIGIT_2, mStatIncreases[3] % 0xa + 0xe);
     } else {
-        mMenuManager.SetButtonVisible(1, 0x1c, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x1d, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x1e, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x1f, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CUT_UP_SIGN_MARK, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CUT_UP_DIGIT_1, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CUT_UP_DIGIT_2, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CUT_UP_PERCENT_MARK, FALSE);
     }
     if (mStatIncreases[4] > 0) {
-        mMenuManager.SetButtonVisible(1, 0x20, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x21, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x22, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x23, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x24, TRUE);
-        mMenuManager.SetButtonAnimation(1, 0x21, mStatIncreases[4] / 0x64 + 0xe);
-        mMenuManager.SetButtonAnimation(1, 0x23, mStatIncreases[4] / 0xa % 0xa + 0xe);
-        mMenuManager.SetButtonAnimation(1, 0x24, mStatIncreases[4] % 0xa + 0xe);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_SIGN_MARK, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_DIGIT_1, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_POINT_MARK, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_DIGIT_2, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_DIGIT_3, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_DIGIT_1, mStatIncreases[4] / 0x64 + 0xe);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_DIGIT_2,
+                                        mStatIncreases[4] / 0xa % 0xa + 0xe);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_DIGIT_3, mStatIncreases[4] % 0xa + 0xe);
     } else {
-        mMenuManager.SetButtonVisible(1, 0x20, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x21, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x22, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x23, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x24, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_SIGN_MARK, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_DIGIT_1, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_POINT_MARK, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_DIGIT_2, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_CHARGE_UP_DIGIT_3, FALSE);
     }
     if (mStatIncreases[5] > 0) {
-        mMenuManager.SetButtonVisible(1, 0x25, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x26, TRUE);
-        mMenuManager.SetButtonAnimation(1, 0x26, mStatIncreases[5] + 0xe);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_RECOVERY_UP_SIGN_MARK, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_RECOVERY_UP_DIGIT, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_RECOVERY_UP_DIGIT, mStatIncreases[5] + 0xe);
     } else {
-        mMenuManager.SetButtonVisible(1, 0x25, FALSE);
-        mMenuManager.SetButtonVisible(1, 0x26, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_RECOVERY_UP_SIGN_MARK, FALSE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_RECOVERY_UP_DIGIT, FALSE);
     }
     if (mStatIncreases[6] > 0) {
-        mMenuManager.SetButtonVisible(1, 0x27, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x28, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x29, TRUE);
-        mMenuManager.SetButtonVisible(1, 0x2a, TRUE);
-        mMenuManager.SetButtonAnimation(1, 0x28, mStatIncreases[6] / 0xa + 0xe);
-        mMenuManager.SetButtonAnimation(1, 0x29, mStatIncreases[6] % 0xa + 0xe);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LATENT_UP_SIGN_MARK, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LATENT_UP_DIGIT_1, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LATENT_UP_DIGIT_2, TRUE);
+        mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LATENT_UP_UNIT_MARK, TRUE);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_LATENT_UP_DIGIT_1, mStatIncreases[6] / 0xa + 0xe);
+        mMenuManager.SetButtonAnimation(1, STYLER_CUSTOM_UPPER_MENU_LATENT_UP_DIGIT_2, mStatIncreases[6] % 0xa + 0xe);
         return;
     }
-    mMenuManager.SetButtonVisible(1, 0x27, FALSE);
-    mMenuManager.SetButtonVisible(1, 0x28, FALSE);
-    mMenuManager.SetButtonVisible(1, 0x29, FALSE);
-    mMenuManager.SetButtonVisible(1, 0x2a, FALSE);
+    mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LATENT_UP_SIGN_MARK, FALSE);
+    mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LATENT_UP_DIGIT_1, FALSE);
+    mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LATENT_UP_DIGIT_2, FALSE);
+    mMenuManager.SetButtonVisible(1, STYLER_CUSTOM_UPPER_MENU_LATENT_UP_UNIT_MARK, FALSE);
 }
 
 s32 CStylerCustomScene::LookupStatIncrease(s32 upgrade) {
@@ -1280,9 +1304,9 @@ void CStylerCustomScene::UpdateTutorial() {
             if (mTutorialFrames == 0) {
                 gMessageWindow.StartMessage(MESSAGE_FILE_STYLER_UPGRADE_HELP, 1, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
-                mMenuManager.SetButtonVisible(0, 0x45, TRUE);
-                mMenuManager.SetComponentPosition(0, 0x45, 122, 18);
-                mMenuManager.SetButtonAnimation(0, 0x45, 3);
+                mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, TRUE);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, 122, 18);
+                mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, 3);
                 return;
             }
             if (gMessageWindow.IsMessageActive() != FALSE) {
@@ -1306,8 +1330,8 @@ void CStylerCustomScene::UpdateTutorial() {
             if (mTutorialFrames == 0) {
                 gMessageWindow.StartMessage(MESSAGE_FILE_STYLER_UPGRADE_HELP, 2, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
-                mMenuManager.SetComponentPosition(0, 0x45, 208, 32);
-                mMenuManager.SetButtonAnimation(0, 0x45, 3);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, 208, 32);
+                mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, 3);
                 return;
             }
             if (gMessageWindow.IsMessageActive() != FALSE) {
@@ -1321,9 +1345,9 @@ void CStylerCustomScene::UpdateTutorial() {
         case STYLER_CUSTOM_TUTORIAL_DEMO_FIRST:
             switch (mTutorialStep) {
                 case 0:
-                    mMenuManager.SetButtonVisible(0, 0x46, TRUE);
-                    mMenuManager.SetComponentPosition(0, 0x46, 128, 96);
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 40, 60);
+                    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, TRUE);
+                    mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 128, 96);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 40, 60);
                     mTutorialStep = 1;
                     return;
                 case 1:
@@ -1337,7 +1361,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     if (++mTutorialFrames != 60) {
                         return;
                     }
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 44, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 44, 10);
                     mTutorialStep = 3;
                     return;
                 case 3:
@@ -1347,7 +1371,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     mHasDemoPress = TRUE;
                     mDemoPressX = 208;
                     mDemoPressY = 44;
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 40, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 40, 10);
                     mTutorialStep = 4;
                     return;
                 case 4:
@@ -1361,7 +1385,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     if (++mTutorialFrames != 30) {
                         return;
                     }
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 44, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 44, 10);
                     mTutorialStep = 6;
                     return;
                 case 6:
@@ -1371,7 +1395,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     mHasDemoPress = TRUE;
                     mDemoPressX = 208;
                     mDemoPressY = 44;
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 40, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 40, 10);
                     mTutorialStep = 7;
                     return;
                 case 7:
@@ -1388,7 +1412,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     mTutorialFrames = 0;
                     mTutorialState = STYLER_CUSTOM_TUTORIAL_MESSAGE_THIRD;
                     mTutorialStep = 0;
-                    mMenuManager.SetButtonVisible(0, 0x45, FALSE);
+                    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, FALSE);
                     return;
             }
             break;
@@ -1396,9 +1420,9 @@ void CStylerCustomScene::UpdateTutorial() {
             if (mTutorialFrames == 0) {
                 gMessageWindow.StartMessage(MESSAGE_FILE_STYLER_UPGRADE_HELP, 3, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
-                mMenuManager.SetButtonVisible(0, 0x45, TRUE);
-                mMenuManager.SetComponentPosition(0, 0x45, 237, 32);
-                mMenuManager.SetButtonAnimation(0, 0x45, 3);
+                mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, TRUE);
+                mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, 237, 32);
+                mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, 3);
                 return;
             }
             if (gMessageWindow.IsMessageActive() != FALSE) {
@@ -1412,7 +1436,7 @@ void CStylerCustomScene::UpdateTutorial() {
         case STYLER_CUSTOM_TUTORIAL_DEMO_SECOND:
             switch (mTutorialStep) {
                 case 0:
-                    mMenuManager.StartComponentMove(0, 0x46, 238, 40, 40);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 238, 40, 40);
                     mTutorialStep = 1;
                     return;
                 case 1:
@@ -1426,7 +1450,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     if (++mTutorialFrames != 60) {
                         return;
                     }
-                    mMenuManager.StartComponentMove(0, 0x46, 238, 44, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 238, 44, 10);
                     mTutorialStep = 3;
                     return;
                 case 3:
@@ -1436,7 +1460,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     mHasDemoPress = TRUE;
                     mDemoPressX = 238;
                     mDemoPressY = 44;
-                    mMenuManager.StartComponentMove(0, 0x46, 238, 40, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 238, 40, 10);
                     mTutorialStep = 4;
                     return;
                 case 4:
@@ -1450,7 +1474,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     if (++mTutorialFrames != 30) {
                         return;
                     }
-                    mMenuManager.StartComponentMove(0, 0x46, 238, 44, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 238, 44, 10);
                     mTutorialStep = 6;
                     return;
                 case 6:
@@ -1460,7 +1484,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     mHasDemoPress = TRUE;
                     mDemoPressX = 238;
                     mDemoPressY = 44;
-                    mMenuManager.StartComponentMove(0, 0x46, 238, 40, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 238, 40, 10);
                     mTutorialStep = 7;
                     return;
                 case 7:
@@ -1477,7 +1501,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     mTutorialFrames = 0;
                     mTutorialState = STYLER_CUSTOM_TUTORIAL_MESSAGE_FOURTH;
                     mTutorialStep = 0;
-                    mMenuManager.SetButtonVisible(0, 0x45, FALSE);
+                    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, FALSE);
                     return;
             }
             break;
@@ -1498,7 +1522,7 @@ void CStylerCustomScene::UpdateTutorial() {
         case STYLER_CUSTOM_TUTORIAL_DEMO_THIRD:
             switch (mTutorialStep) {
                 case 0:
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 40, 40);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 40, 40);
                     mTutorialStep = 1;
                     return;
                 case 1:
@@ -1512,7 +1536,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     if (++mTutorialFrames != 60) {
                         return;
                     }
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 44, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 44, 10);
                     mTutorialStep = 3;
                     return;
                 case 3:
@@ -1522,10 +1546,10 @@ void CStylerCustomScene::UpdateTutorial() {
                     mHasDemoPress = TRUE;
                     mDemoPressX = 208;
                     mDemoPressY = 44;
-                    mMenuManager.SetButtonVisible(0, 0x45, TRUE);
-                    mMenuManager.SetComponentPosition(0, 0x45, 184, 148);
-                    mMenuManager.SetButtonAnimation(0, 0x45, 3);
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 40, 10);
+                    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, TRUE);
+                    mMenuManager.SetComponentPosition(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, 184, 148);
+                    mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, 3);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 40, 10);
                     mTutorialStep = 4;
                     return;
                 case 4:
@@ -1539,7 +1563,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     if (++mTutorialFrames != 40) {
                         return;
                     }
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 56, 40);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 56, 40);
                     mTutorialStep = 6;
                     return;
                 case 6:
@@ -1553,7 +1577,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     if (++mTutorialFrames != 60) {
                         return;
                     }
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 60, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 60, 10);
                     mTutorialStep = 8;
                     return;
                 case 8:
@@ -1563,7 +1587,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     mHasDemoPress = TRUE;
                     mDemoPressX = 208;
                     mDemoPressY = 60;
-                    mMenuManager.StartComponentMove(0, 0x46, 208, 56, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 208, 56, 10);
                     mTutorialStep = 9;
                     return;
                 case 9:
@@ -1586,7 +1610,7 @@ void CStylerCustomScene::UpdateTutorial() {
         case STYLER_CUSTOM_TUTORIAL_DEMO_FOURTH:
             switch (mTutorialStep) {
                 case 0:
-                    mMenuManager.StartComponentMove(0, 0x46, 184, 152, 120);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 184, 152, 120);
                     mTutorialStep = 1;
                     return;
                 case 1:
@@ -1600,7 +1624,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     if (++mTutorialFrames != 60) {
                         return;
                     }
-                    mMenuManager.StartComponentMove(0, 0x46, 184, 156, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 184, 156, 10);
                     mTutorialStep = 3;
                     return;
                 case 3:
@@ -1610,7 +1634,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     mHasDemoPress = TRUE;
                     mDemoPressX = 184;
                     mDemoPressY = 156;
-                    mMenuManager.StartComponentMove(0, 0x46, 184, 152, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 184, 152, 10);
                     mTutorialStep = 4;
                     return;
                 case 4:
@@ -1627,14 +1651,14 @@ void CStylerCustomScene::UpdateTutorial() {
                     mTutorialFrames = 0;
                     mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_FIFTH;
                     mTutorialStep = 0;
-                    mMenuManager.SetButtonVisible(0, 0x45, FALSE);
+                    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_POINT_MARK, FALSE);
                     return;
             }
             break;
         case STYLER_CUSTOM_TUTORIAL_DEMO_FIFTH:
             switch (mTutorialStep) {
                 case 0:
-                    mMenuManager.StartComponentMove(0, 0x46, 48, 88, 120);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 48, 88, 120);
                     mTutorialStep = 1;
                     return;
                 case 1:
@@ -1648,7 +1672,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     if (++mTutorialFrames != 60) {
                         return;
                     }
-                    mMenuManager.StartComponentMove(0, 0x46, 48, 92, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 48, 92, 10);
                     mTutorialStep = 3;
                     return;
                 case 3:
@@ -1658,7 +1682,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     mHasDemoPress = TRUE;
                     mDemoPressX = 48;
                     mDemoPressY = 92;
-                    mMenuManager.StartComponentMove(0, 0x46, 48, 88, 10);
+                    mMenuManager.StartComponentMove(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, 48, 88, 10);
                     mTutorialStep = 4;
                     return;
                 case 4:
@@ -1675,7 +1699,7 @@ void CStylerCustomScene::UpdateTutorial() {
                     mTutorialFrames = 0;
                     mTutorialState = STYLER_CUSTOM_TUTORIAL_MESSAGE_LAST;
                     mTutorialStep = 0;
-                    mMenuManager.SetButtonVisible(0, 0x46, FALSE);
+                    mMenuManager.SetButtonVisible(0, STYLER_CUSTOM_LOWER_MENU_DEMO_TOUCH_CURSOR, FALSE);
                     return;
             }
             break;
@@ -1699,7 +1723,7 @@ void CStylerCustomScene::UpdateTutorial() {
                 return;
             }
             mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, 0, 1);
+            mMenuManager.SetButtonAnimation(0, STYLER_CUSTOM_LOWER_MENU_CLOSE_BUTTON, 1);
             gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
             mState = STYLER_CUSTOM_STATE_FADE_OUT;

@@ -12,6 +12,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CCaptureUpperNormalScreen::CCaptureUpperNormalScreen() {}
 
@@ -158,7 +159,7 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                     mIconObjFiles[i + 4] = mMenuManager.LoadObjFiles(1, cellId, animId, charId, paletteId, k, 1);
                 }
                 InitTextBoxes();
-                mMenuManager.SetButtonVisible(1, 8, FALSE);
+                mMenuManager.SetButtonVisible(1, CAPTURE_UPPER_NORMAL_MENU_DAMAGE_TAKEN_MARK, FALSE);
                 mLoadStep = CAPTURE_NORMAL_LOAD_STEP_OBJ_FILES;
             }
             return 0;
@@ -174,13 +175,17 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                 mBackBgFiles.UnloadScreenFile();
                 mBackBgFiles.UnloadPaletteFile();
                 for (i = 0; i < 4; i++) {
-                    mMenuManager.SetExtObjAnimation(1, i + 0x23, mIconObjFiles[i], 0);
-                    mMenuManager.SetExtObjAnimation(1, i + 0x27, mIconObjFiles[i + 4], 0);
+                    mMenuManager.SetExtObjAnimation(1, i + CAPTURE_UPPER_NORMAL_MENU_POKEMON_ICON_1, mIconObjFiles[i],
+                                                    0);
+                    mMenuManager.SetExtObjAnimation(1, i + CAPTURE_UPPER_NORMAL_MENU_ASSIST_ICON_1,
+                                                    mIconObjFiles[i + 4], 0);
                 }
-                componentX = mMenuManager.GetComponentX(1, 0);
-                mMenuManager.SetComponentPosition(1, 0, componentX + 0x90, mMenuManager.GetComponentY(1, 0));
-                componentX = mMenuManager.GetComponentX(1, 0x33);
-                mMenuManager.SetComponentPosition(1, 0x33, componentX + 0x90, mMenuManager.GetComponentY(1, 0x33));
+                componentX = mMenuManager.GetComponentX(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_IMAGE);
+                mMenuManager.SetComponentPosition(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_IMAGE, componentX + 0x90,
+                                                  mMenuManager.GetComponentY(1, 0));
+                componentX = mMenuManager.GetComponentX(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_LABEL);
+                mMenuManager.SetComponentPosition(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_LABEL, componentX + 0x90,
+                                                  mMenuManager.GetComponentY(1, 0x33));
                 for (i = 0; i < 4; i++) {
                     InitRow(i);
                 }
@@ -242,10 +247,22 @@ void CCaptureUpperNormalScreen::NopScreen() {
 
 // Component ids of each row: [0] the row button, [2] its count, [6] its name box.
 struct CaptureUpperRowComponents gCaptureUpperRowComponents[4] = {
-    {{1, 9}, 10, {35, 39, 43, 47}},
-    {{2, 11}, 12, {36, 40, 44, 48}},
-    {{3, 13}, 14, {37, 41, 45, 49}},
-    {{4, 15}, 16, {38, 42, 46, 50}},
+    {{CAPTURE_UPPER_NORMAL_MENU_ROW_IMAGE_1, CAPTURE_UPPER_NORMAL_MENU_COUNT_SIGN_MARK_1},
+     CAPTURE_UPPER_NORMAL_MENU_COUNT_DIGIT_1,
+     {CAPTURE_UPPER_NORMAL_MENU_POKEMON_ICON_1, CAPTURE_UPPER_NORMAL_MENU_ASSIST_ICON_1,
+      CAPTURE_UPPER_NORMAL_MENU_ICON_FRAME_MARK_1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_NAME_LABEL_1}},
+    {{CAPTURE_UPPER_NORMAL_MENU_ROW_IMAGE_2, CAPTURE_UPPER_NORMAL_MENU_COUNT_SIGN_MARK_2},
+     CAPTURE_UPPER_NORMAL_MENU_COUNT_DIGIT_2,
+     {CAPTURE_UPPER_NORMAL_MENU_POKEMON_ICON_2, CAPTURE_UPPER_NORMAL_MENU_ASSIST_ICON_2,
+      CAPTURE_UPPER_NORMAL_MENU_ICON_FRAME_MARK_2, CAPTURE_UPPER_NORMAL_MENU_POKEMON_NAME_LABEL_2}},
+    {{CAPTURE_UPPER_NORMAL_MENU_ROW_IMAGE_3, CAPTURE_UPPER_NORMAL_MENU_COUNT_SIGN_MARK_3},
+     CAPTURE_UPPER_NORMAL_MENU_COUNT_DIGIT_3,
+     {CAPTURE_UPPER_NORMAL_MENU_POKEMON_ICON_3, CAPTURE_UPPER_NORMAL_MENU_ASSIST_ICON_3,
+      CAPTURE_UPPER_NORMAL_MENU_ICON_FRAME_MARK_3, CAPTURE_UPPER_NORMAL_MENU_POKEMON_NAME_LABEL_3}},
+    {{CAPTURE_UPPER_NORMAL_MENU_ROW_IMAGE_4, CAPTURE_UPPER_NORMAL_MENU_COUNT_SIGN_MARK_4},
+     CAPTURE_UPPER_NORMAL_MENU_COUNT_DIGIT_4,
+     {CAPTURE_UPPER_NORMAL_MENU_POKEMON_ICON_4, CAPTURE_UPPER_NORMAL_MENU_ASSIST_ICON_4,
+      CAPTURE_UPPER_NORMAL_MENU_ICON_FRAME_MARK_4, CAPTURE_UPPER_NORMAL_MENU_POKEMON_NAME_LABEL_4}},
 };
 
 void CCaptureUpperNormalScreen::UpdateAfterVBlank() {
@@ -311,9 +328,10 @@ void CCaptureUpperNormalScreen::InitTextBoxes() {
     s32 row;
 
     boxIndex = 0;
-    mMenuManager.InitLabelTextBox(1, 0x33, boxIndex++, FONT_FILE_15, -1, -1);
-    mMenuManager.PrintLabelText(1, 0x33, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_ADD, 1), 0x28, 1, 3, 1, FALSE);
-    mMenuManager.SetButtonPriority(1, 0, 1);
+    mMenuManager.InitLabelTextBox(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_LABEL, boxIndex++, FONT_FILE_15, -1, -1);
+    mMenuManager.PrintLabelText(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_LABEL,
+                                gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_ADD, 1), 0x28, 1, 3, 1, FALSE);
+    mMenuManager.SetButtonPriority(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_IMAGE, 1);
     struct CaptureUpperRowComponents *components = gCaptureUpperRowComponents;
     row = 0;
     for (; row < 4; row++) {
@@ -372,7 +390,7 @@ void CCaptureUpperNormalScreen::LoadIconFiles() {
                 LoadBinaryFile(&mIconObjFiles[i + 4]->mPaletteFile, paletteId);
                 mIconObjFiles[i + 4]->UnloadCellFile();
                 LoadBinaryFile(&mIconObjFiles[i + 4]->mCellFile, cellId);
-                mMenuManager.ClearComponentCell(1, i + 0x27);
+                mMenuManager.ClearComponentCell(1, i + CAPTURE_UPPER_NORMAL_MENU_ASSIST_ICON_1);
             }
         }
     }
@@ -394,7 +412,8 @@ BOOL CCaptureUpperNormalScreen::UploadLoadedIconFiles() {
                     (mIconObjFiles[row])->UploadPalette(1, 0, mIconObjFiles[row]->mPaletteVramOffset, 0x20);
                     (mIconObjFiles[row])->UploadPalette(1, 0, mIconObjFiles[row]->mPaletteVramOffset, 0x20);
                     (mIconObjFiles[row + 4])->UploadChars(1, 0, mIconObjFiles[row + 4]->mCharVramOffset, 0);
-                    mMenuManager.SetExtObjAnimation(1, row + 0x27, mIconObjFiles[row + 4], 0);
+                    mMenuManager.SetExtObjAnimation(1, row + CAPTURE_UPPER_NORMAL_MENU_ASSIST_ICON_1,
+                                                    mIconObjFiles[row + 4], 0);
                 }
             }
             mIsIconUploadPending = FALSE;
@@ -427,8 +446,8 @@ void CCaptureUpperNormalScreen::UpdateIntro() {
             }
             mSpinBgX = 0x40;
             mSpinBgAngle = 0;
-            mMenuManager.StartComponentMoveHome(1, 0, 0xa);
-            mMenuManager.StartComponentMoveHome(1, 0x33, 0xa);
+            mMenuManager.StartComponentMoveHome(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_IMAGE, 0xa);
+            mMenuManager.StartComponentMoveHome(1, CAPTURE_UPPER_NORMAL_MENU_POKEMON_HEADING_LABEL, 0xa);
             mIntroStep = CAPTURE_NORMAL_INTRO_STEP_SLIDE;
             mIntroFrames = 0;
             break;
@@ -481,14 +500,14 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
         lowPair = 59;
         hundredths = 99;
     }
-    mMenuManager.SetButtonAnimation(1, 0x17, hundredths % 10 + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0x16, hundredths / 10 + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0x15, lowPair % 10);
-    mMenuManager.SetButtonAnimation(1, 0x14, lowPair / 10);
-    mMenuManager.SetButtonAnimation(1, 0x13, highPair % 10);
-    mMenuManager.SetButtonAnimation(1, 0x12, highPair / 10);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_6, hundredths % 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_5, hundredths / 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_4, lowPair % 10);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_3, lowPair / 10);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_2, highPair % 10);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_TIME_DIGIT_1, highPair / 10);
     if (mUnk_24e4 == 0 && mPlayer->mStats.mTookDamage != FALSE) {
-        mMenuManager.SetButtonVisible(1, 8, TRUE);
+        mMenuManager.SetButtonVisible(1, CAPTURE_UPPER_NORMAL_MENU_DAMAGE_TAKEN_MARK, TRUE);
     }
     value = mPlayer->mStats.mShortestLoopFrames;
     mShortestLoopFrames = value;
@@ -498,13 +517,13 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
         highPair = 59;
         lowPair = 99;
     }
-    mMenuManager.SetButtonAnimation(1, 0x1f, lowPair % 10 + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0x1e, lowPair / 10 + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0x1d, highPair % 10);
-    mMenuManager.SetButtonAnimation(1, 0x1c, highPair / 10);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_LOOP_TIME_DIGIT_4, lowPair % 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_LOOP_TIME_DIGIT_3, lowPair / 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_LOOP_TIME_DIGIT_2, highPair % 10);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_LOOP_TIME_DIGIT_1, highPair / 10);
     mHighestComboCount = mPlayer->mStats.mHighestCombo;
-    mMenuManager.SetButtonAnimation(1, 0x22, mHighestComboCount % 10);
-    mMenuManager.SetButtonAnimation(1, 0x21, mHighestComboCount / 10);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_COMBO_DIGIT_2, mHighestComboCount % 10);
+    mMenuManager.SetButtonAnimation(1, CAPTURE_UPPER_NORMAL_MENU_COMBO_DIGIT_1, mHighestComboCount / 10);
 }
 
 void CCaptureUpperNormalScreen::InitRow(s32 row) {

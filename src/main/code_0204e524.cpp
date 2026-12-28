@@ -7,6 +7,7 @@
 #include "main/code_020422a4.h"
 #include "main/code_0205c000.h"
 #include "message_files.h"
+#include "menu_parts.h"
 
 CCommuFieldUpperMap::CCommuFieldUpperMap() {
     mUnused2924 = -1;
@@ -36,7 +37,7 @@ void CommuMessageBar::Init(MenuManager *menuManager, CCommuDataManager *commuDat
     mFlags = 0;
     mStatusMessageIndex = -1;
     mRemainingCount = -1;
-    mMenuManager->InitLabelTextBox(1, 0x36, 0, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, 0, FONT_FILE_15, -1, -1);
 }
 
 void CommuMessageBar::Update() {
@@ -234,8 +235,8 @@ void CommuMessageBar::UpdateSlideOut() {
     s32 timeRemaining;
 
     if (mMenuManager->IsScreenMoving(1) == FALSE) {
-        x = mMenuManager->GetComponentX(1, 0x36);
-        y = mMenuManager->GetComponentY(1, 0x36);
+        x = mMenuManager->GetComponentX(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL);
+        y = mMenuManager->GetComponentY(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL);
         if (x == -0x100) {
             mFlags = mFlags & ~0x12;
             return;
@@ -243,7 +244,7 @@ void CommuMessageBar::UpdateSlideOut() {
         isRequested = (mFlags & 1) != 0;
         if (isRequested == TRUE) {
             mFlags = mFlags | 4;
-            mMenuManager->StartComponentMove(1, 0x36, -0x100, y, 0x1e);
+            mMenuManager->StartComponentMove(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, -0x100, y, 0x1e);
             return;
         }
         mFlags = mFlags & ~4;
@@ -256,7 +257,7 @@ void CommuMessageBar::UpdateSlideOut() {
         if (timeRemaining > 0) {
             return;
         }
-        mMenuManager->StartComponentMove(1, 0x36, -0x100, y, 0x1e);
+        mMenuManager->StartComponentMove(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, -0x100, y, 0x1e);
         mFlags = mFlags | 0x25;
         return;
     }
@@ -297,25 +298,25 @@ void CommuMessageBar::UpdateSlideIn() {
             }
             PrintText(text);
             mFlags |= 6;
-            y = mMenuManager->GetComponentY(1, 0x36);
-            mMenuManager->SetComponentPosition(1, 0x36, 0x100, y);
-            mMenuManager->StartComponentMove(1, 0x36, 8, y, 0x1e);
+            y = mMenuManager->GetComponentY(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL);
+            mMenuManager->SetComponentPosition(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, 0x100, y);
+            mMenuManager->StartComponentMove(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, 8, y, 0x1e);
         }
     }
     hasIcon = (mFlags & 0x10) != 0;
     menuManager = mMenuManager;
     if (hasIcon != FALSE) {
-        iconX = menuManager->GetComponentX(1, 0x36);
+        iconX = menuManager->GetComponentX(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL);
         iconX = mIconOffsetX + iconX;
-        iconY = mMenuManager->GetExtObjY(1, 0x3a);
-        mMenuManager->SetExtObjPosition(1, 0x3a, iconX, iconY);
-        mMenuManager->SetExtObjVisible(1, 0x3a, TRUE);
-        mMenuManager->SetComponentPosition(1, 0x39, iconX, iconY);
-        mMenuManager->SetButtonVisible(1, 0x39, TRUE);
+        iconY = mMenuManager->GetExtObjY(1, COMMU_FIELD_UPPER_NORMAL_MENU_TARGET_POKEMON_ICON);
+        mMenuManager->SetExtObjPosition(1, COMMU_FIELD_UPPER_NORMAL_MENU_TARGET_POKEMON_ICON, iconX, iconY);
+        mMenuManager->SetExtObjVisible(1, COMMU_FIELD_UPPER_NORMAL_MENU_TARGET_POKEMON_ICON, TRUE);
+        mMenuManager->SetComponentPosition(1, COMMU_FIELD_UPPER_NORMAL_MENU_TARGET_ICON_MARK, iconX, iconY);
+        mMenuManager->SetButtonVisible(1, COMMU_FIELD_UPPER_NORMAL_MENU_TARGET_ICON_MARK, TRUE);
         return;
     }
-    menuManager->SetExtObjVisible(1, 0x3a, FALSE);
-    mMenuManager->SetButtonVisible(1, 0x39, FALSE);
+    menuManager->SetExtObjVisible(1, COMMU_FIELD_UPPER_NORMAL_MENU_TARGET_POKEMON_ICON, FALSE);
+    mMenuManager->SetButtonVisible(1, COMMU_FIELD_UPPER_NORMAL_MENU_TARGET_ICON_MARK, FALSE);
 }
 
 void CommuMessageBar::RequestMessage(s32 messageIndex) {
@@ -340,6 +341,6 @@ void CommuMessageBar::PrintText(const void *text) {
             mFlags = mFlags | 0x10;
         }
     }
-    mMenuManager->ClearLabel(1, 0x36, 0);
-    mMenuManager->PrintLabelText(1, 0x36, (void *) text, 0, 1, 1, 0, FALSE);
+    mMenuManager->ClearLabel(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, 0);
+    mMenuManager->PrintLabelText(1, COMMU_FIELD_UPPER_NORMAL_MENU_MESSAGE_BAR_LABEL, (void *) text, 0, 1, 1, 0, FALSE);
 }

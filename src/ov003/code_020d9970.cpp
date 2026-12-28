@@ -6,6 +6,7 @@
 #include "ov003/code_020d8cc8_ov003.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 void CCaptureUpperPokemonScreen::InitScreen() {
     mNameMessages = gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
@@ -114,14 +115,14 @@ s32 CapturePartyList::AdvanceLoad() {
             break;
         case CAPTURE_PARTY_LIST_LOAD_MENU:
             if (mMenuManager->AdvanceMenuLoad()) {
-                mMenuManager->SetButtonPriority(1, 0, 3);
-                mMenuManager->SetButtonPriority(1, 1, 3);
-                mMenuManager->SetButtonPriority(1, 2, 3);
-                mMenuManager->SetButtonPriority(1, 3, 3);
-                mMenuManager->SetButtonPriority(1, 4, 3);
-                mMenuManager->SetButtonPriority(1, 5, 3);
-                mMenuManager->SetButtonPriority(1, 6, 3);
-                mMenuManager->SetButtonPriority(1, 7, 3);
+                mMenuManager->SetButtonPriority(1, PARTY_LIST_MENU_ROW_IMAGE_1, 3);
+                mMenuManager->SetButtonPriority(1, PARTY_LIST_MENU_ROW_IMAGE_2, 3);
+                mMenuManager->SetButtonPriority(1, PARTY_LIST_MENU_ROW_IMAGE_3, 3);
+                mMenuManager->SetButtonPriority(1, PARTY_LIST_MENU_ROW_IMAGE_4, 3);
+                mMenuManager->SetButtonPriority(1, PARTY_LIST_MENU_ROW_IMAGE_5, 3);
+                mMenuManager->SetButtonPriority(1, PARTY_LIST_MENU_ROW_IMAGE_6, 3);
+                mMenuManager->SetButtonPriority(1, PARTY_LIST_MENU_ROW_IMAGE_7, 3);
+                mMenuManager->SetButtonPriority(1, PARTY_LIST_MENU_ROW_IMAGE_8, 3);
                 for (s32 i = mPokemonCount; i < 8; i++) {
                     mMenuManager->SetButtonVisible(1, i, FALSE);
                     mMenuManager->SetButtonVisible(1, i + 8, FALSE);
@@ -166,9 +167,9 @@ s32 CapturePartyList::AdvanceLoad() {
                 for (s32 i = 0; i < mPokemonCount; i++) {
                     mMenuManager->SetExtObjAnimation(1, i + 0x18, mAssistFiles[i], 0);
                 }
-                mMenuManager->InitLabelTextBox(1, 0x29, 0, FONT_FILE_15, -1, -1);
+                mMenuManager->InitLabelTextBox(1, PARTY_LIST_MENU_NAME_LIST_LABEL, 0, FONT_FILE_15, -1, -1);
                 for (s32 i = 0; i < mPokemonCount; i++) {
-                    mMenuManager->PrintLabelText(1, 0x29,
+                    mMenuManager->PrintLabelText(1, PARTY_LIST_MENU_NAME_LIST_LABEL,
                                                  messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumbers[i]),
                                                  0x29, i * 0x16 - 1, 1, 1, TRUE);
                 }

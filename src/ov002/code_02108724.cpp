@@ -2,6 +2,7 @@
 #include "main/code_0203e6e4.h"
 #include "main/code_02060010.h"
 #include "sound_ids.h"
+#include "menu_parts.h"
 
 s32 CFieldUpperSingle::UpdateScreen() {
     s32 newIndex;
@@ -31,27 +32,27 @@ s32 CFieldUpperSingle::UpdateScreen() {
             if (chapter == 0x21) {
                 markedMask = mMarkedButtonMask;
                 if ((markedMask & 0x1f) == 0x1f) {
-                    mMenuManager.SetButtonVisible(1, 5, TRUE);
-                    mMenuManager.SetButtonAnimation(1, 5, 6);
+                    mMenuManager.SetButtonVisible(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, TRUE);
+                    mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, 6);
                 } else if ((markedMask & 0xf) == 0xf) {
-                    mMenuManager.SetButtonVisible(1, 5, TRUE);
-                    mMenuManager.SetButtonAnimation(1, 5, 5);
+                    mMenuManager.SetButtonVisible(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, TRUE);
+                    mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, 5);
                 } else if ((markedMask & 7) == 7) {
-                    mMenuManager.SetButtonVisible(1, 5, TRUE);
-                    mMenuManager.SetButtonAnimation(1, 5, 4);
+                    mMenuManager.SetButtonVisible(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, TRUE);
+                    mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, 4);
                 } else if ((markedMask & 3) == 3) {
-                    mMenuManager.SetButtonVisible(1, 5, TRUE);
-                    mMenuManager.SetButtonAnimation(1, 5, 3);
+                    mMenuManager.SetButtonVisible(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, TRUE);
+                    mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, 3);
                 } else {
-                    mMenuManager.SetButtonVisible(1, 5, FALSE);
+                    mMenuManager.SetButtonVisible(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, FALSE);
                 }
             } else if (chapter > 0x21) {
-                mMenuManager.SetButtonAnimation(1, 0, 2);
-                mMenuManager.SetButtonAnimation(1, 1, 2);
-                mMenuManager.SetButtonAnimation(1, 2, 2);
-                mMenuManager.SetButtonAnimation(1, 3, 2);
-                mMenuManager.SetButtonAnimation(1, 4, 2);
-                mMenuManager.SetButtonAnimation(1, 5, 6);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_1, 2);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_2, 2);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_3, 2);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_4, 2);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_MARK_5, 2);
+                mMenuManager.SetButtonAnimation(1, FIELD_UPPER_CHAPTER_MENU_COUNT_MARK, 6);
             }
             mNewButtonFrames = 0x1f;
         }

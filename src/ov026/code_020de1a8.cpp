@@ -7,6 +7,7 @@
 #include "main/code_020620e8.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() : mMenuManager(NULL) {
     mRankPokemon.mX = FALSE;
@@ -37,7 +38,7 @@ void CMultiPlayCaptureInfo::Init(MenuManager *menuManager, s32 hasRankPokemon) {
         ShowRankPokemon();
     }
     ShowCatches();
-    mMenuManager->SetButtonPriority(1, 0, 1);
+    mMenuManager->SetButtonPriority(1, CAPTURE_INFO_MENU_NEXT_BUTTON, 1);
     mNextButtonX = 0x48;
     mNextButtonY = 0xa4;
     mNextButtonWidth = 0x70;
@@ -75,9 +76,9 @@ void CMultiPlayCaptureInfo::InitTextBoxes() {
     s32 i;
 
     textBox = 0;
-    mMenuManager->InitLabelTextBox(1, 1, textBox, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, CAPTURE_INFO_MENU_OBTAINED_SEALS_LABEL, textBox, FONT_FILE_15, -1, -1);
     textBox += 2;
-    mMenuManager->InitLabelTextBox(1, 2, 1, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, CAPTURE_INFO_MENU_NEXT_LABEL, 1, FONT_FILE_15, -1, -1);
     for (i = 0; i < 9; i++) {
         mMenuManager->InitLabelTextBox(1, i + 3, textBox, FONT_FILE_15, -1, -1);
         s32 nameTextBox = textBox + 1;
@@ -107,7 +108,8 @@ s32 CMultiPlayCaptureInfo::LoadIconObjects() {
 }
 
 void CMultiPlayCaptureInfo::PrintFixedLabels() {
-    mMenuManager->PrintLabelText(1, 1, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 5), 0x38, 4, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, CAPTURE_INFO_MENU_OBTAINED_SEALS_LABEL,
+                                 mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 5), 0x38, 4, 3, 1, FALSE);
 }
 
 void CMultiPlayCaptureInfo::ShowRankPokemon() {
@@ -118,26 +120,27 @@ void CMultiPlayCaptureInfo::ShowRankPokemon() {
     BOOL isUnlocked;
     s32 aid;
 
-    mMenuManager->ClearLabel(1, 3, 0);
-    mMenuManager->ClearLabel(1, 0xc, 0);
+    mMenuManager->ClearLabel(1, CAPTURE_INFO_MENU_POKEMON_NAME_LABEL_FIRST, 0);
+    mMenuManager->ClearLabel(1, CAPTURE_INFO_MENU_PLAYER_NAME_LABEL_FIRST, 0);
     partnerIndex = FindMultiPartnerIndex(mRankPokemon.mY);
     pokeParam = gPokeParamTable.GetEntry(mRankPokemon.mY);
-    mMenuManager->SetExtObjVisible(1, 0x15, TRUE);
-    mMenuManager->SetExtObjVisible(1, 0x1e, TRUE);
+    mMenuManager->SetExtObjVisible(1, CAPTURE_INFO_MENU_POKEMON_ICON_FIRST, TRUE);
+    mMenuManager->SetExtObjVisible(1, CAPTURE_INFO_MENU_ASSIST_ICON_FIRST, TRUE);
     iconOffset = pokeParam->mIconNumber << 2;
     mMenuManager->ReloadObjFiles(1, mIconFiles[0], iconOffset + 0xe7a, iconOffset + 0xe79, iconOffset + 0xe7b,
                                  iconOffset + 0xe7c, 1);
     assistOffset = pokeParam->mAssistKind << 2;
     mMenuManager->ReloadObjFiles(1, mAssistIconFiles[0], assistOffset + 0xe02, assistOffset + 0xe01,
                                  assistOffset + 0xe03, assistOffset + 0xe04, -2);
-    mMenuManager->PrintLabelText(1, 3, mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber), 3,
-                                 1, 1, 0, TRUE);
-    mMenuManager->PrintLabelText(1, 0xc, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0x12), 9, 1, 1, 0,
-                                 FALSE);
+    mMenuManager->PrintLabelText(1, CAPTURE_INFO_MENU_POKEMON_NAME_LABEL_FIRST,
+                                 mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber), 3, 1, 1,
+                                 0, TRUE);
+    mMenuManager->PrintLabelText(1, CAPTURE_INFO_MENU_PLAYER_NAME_LABEL_FIRST,
+                                 mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0x12), 9, 1, 1, 0, FALSE);
     isUnlocked = gSaveData.IsMultiPartnerUnlocked(partnerIndex);
-    mMenuManager->SetButtonVisible(1, 0x27, isUnlocked == FALSE);
+    mMenuManager->SetButtonVisible(1, CAPTURE_INFO_MENU_NEW_PARTNER_MARK_FIRST, isUnlocked == FALSE);
     aid = mOwnAid;
-    mMenuManager->QueueScreenCopy(1, aid + (aid << 3) + 0x24);
+    mMenuManager->QueueScreenCopy(1, aid + (aid << 3) + CAPTURE_INFO_MENU_COPY_OWN_ROW_FIRST);
 }
 
 void CMultiPlayCaptureInfo::ShowCatches() {
@@ -186,7 +189,8 @@ void CMultiPlayCaptureInfo::ShowCatches() {
                 mMenuManager->PrintLabelText(1, row + 0xc, gCommuDataManager->GetPlayerName(aid), 9, 1, 1, 0, FALSE);
                 isUnlocked = gSaveData.IsMultiPartnerUnlocked(partnerIndex);
                 mMenuManager->SetButtonVisible(1, row + 0x27, isUnlocked == FALSE);
-                mMenuManager->QueueScreenCopy(1, row + (aid == mOwnAid ? aid * 9 + 0x24 : aid * 9));
+                mMenuManager->QueueScreenCopy(
+                    1, row + (aid == mOwnAid ? aid * 9 + CAPTURE_INFO_MENU_COPY_OWN_ROW_FIRST : aid * 9));
             } else {
                 mMenuManager->SetExtObjVisible(1, row + 0x15, FALSE);
                 mMenuManager->SetExtObjVisible(1, row + 0x1e, FALSE);
@@ -208,7 +212,7 @@ BOOL CMultiPlayCaptureInfo::UpdateTouchInput() {
     s32 touchY;
     BOOL isInside;
 
-    if (mMenuManager->IsButtonVisible(1, 0) != FALSE) {
+    if (mMenuManager->IsButtonVisible(1, CAPTURE_INFO_MENU_NEXT_BUTTON) != FALSE) {
         panel = gTouchInput.GetTouchPanel();
         if (panel->mPressed != 0) {
             touchY = panel->mY;
@@ -226,21 +230,21 @@ BOOL CMultiPlayCaptureInfo::UpdateTouchInput() {
 }
 
 void CMultiPlayCaptureInfo::PressNextButton() {
-    mMenuManager->SetButtonAnimation(1, 0, 1);
+    mMenuManager->SetButtonAnimation(1, CAPTURE_INFO_MENU_NEXT_BUTTON, 1);
     mNextLabelOffsetY = 0;
-    mMenuManager->ClearLabel(1, 2, 0);
+    mMenuManager->ClearLabel(1, CAPTURE_INFO_MENU_NEXT_LABEL, 0);
     ShowNextButton(TRUE, mHasTrade);
 }
 
 void CMultiPlayCaptureInfo::ShowNextButton(BOOL isShown, BOOL hasTrade) {
     mHasTrade = hasTrade;
     if (isShown != FALSE) {
-        mMenuManager->SetButtonVisible(1, 0, TRUE);
-        mMenuManager->PrintLabelText(1, 2,
+        mMenuManager->SetButtonVisible(1, CAPTURE_INFO_MENU_NEXT_BUTTON, TRUE);
+        mMenuManager->PrintLabelText(1, CAPTURE_INFO_MENU_NEXT_LABEL,
                                      mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, hasTrade != FALSE ? 6 : 7),
                                      0x38, mNextLabelOffsetY + 3, 1, 1, FALSE);
         return;
     }
-    mMenuManager->SetButtonVisible(1, 0, FALSE);
-    mMenuManager->ClearLabel(1, 2, 0);
+    mMenuManager->SetButtonVisible(1, CAPTURE_INFO_MENU_NEXT_BUTTON, FALSE);
+    mMenuManager->ClearLabel(1, CAPTURE_INFO_MENU_NEXT_LABEL, 0);
 }

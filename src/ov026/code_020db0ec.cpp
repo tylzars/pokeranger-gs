@@ -7,6 +7,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene()
     : CMultiPlayScrollMenuScene(1), mSelectedIndex(0), mNeedsDetailsRedraw(FALSE) {}
@@ -71,10 +72,12 @@ void CMultiPlayQuestSelectScene::LoadMenuResource() {
     mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_TITLES);
     mMenuManager.StartLoadMenu(0, FILE_MULTI_PLAY_QUEST_SELECT_LOWER_MENU, 0x1500, 0x1000, 0, 1, 0);
     mMenuManager.StartLoadMenu(1, FILE_MULTI_PLAY_QUEST_SELECT_UPPER_MENU, 0x1500, 0x800, 0, 1, 0);
-    mMenuManager.SetButtonPriority(0, 1, 1);
-    mMinuteCounter.Init(&mMenuManager, 1, 0x10, 0x11, 0);
-    mSecondCounter.Init(&mMenuManager, 1, 0x13, 0x14, 0);
-    mMenuManager.SetButtonVisible(1, 0xa, FALSE);
+    mMenuManager.SetButtonPriority(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON, 1);
+    mMinuteCounter.Init(&mMenuManager, 1, QUEST_SELECT_UPPER_MENU_MINUTE_DIGIT_1,
+                        QUEST_SELECT_UPPER_MENU_MINUTE_DIGIT_2, 0);
+    mSecondCounter.Init(&mMenuManager, 1, QUEST_SELECT_UPPER_MENU_SECOND_DIGIT_1,
+                        QUEST_SELECT_UPPER_MENU_SECOND_DIGIT_2, 0);
+    mMenuManager.SetButtonVisible(1, QUEST_SELECT_UPPER_MENU_RANK_ICON, FALSE);
     InitTextBoxes();
     PrintFixedLabels();
     PrintModeLabels();
@@ -93,19 +96,21 @@ s32 CMultiPlayQuestSelectScene::GetSelectedQuestId() {
 }
 
 void CMultiPlayQuestSelectScene::InitTextBoxes() {
-    mMenuManager.InitLabelTextBox(0, 0xa, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 4, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xb, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 5, 2, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 2, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 4, 1, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 5, 2, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 6, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, QUEST_SELECT_LOWER_MENU_LIST_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, QUEST_SELECT_LOWER_MENU_MESSAGE_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, QUEST_SELECT_UPPER_MENU_TITLE_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, QUEST_SELECT_UPPER_MENU_DETAIL_LABEL, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, QUEST_SELECT_UPPER_MENU_TIME_LIMIT_LABEL, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, QUEST_SELECT_UPPER_MENU_HIGHEST_RANK_LABEL, 3, FONT_FILE_15, -1, -1);
 }
 
 void CMultiPlayQuestSelectScene::PrintFixedLabels() {
-    mMenuManager.PrintLabelText(1, 5, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 3), 0, 0, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 6, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 4), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(1, QUEST_SELECT_UPPER_MENU_TIME_LIMIT_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 3), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(1, QUEST_SELECT_UPPER_MENU_HIGHEST_RANK_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 4), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestSelectScene::UpdateMenu() {
@@ -154,28 +159,30 @@ void CMultiPlayQuestSelectScene::ShowQuestDetails(s32 questId) {
         case MULTI_QUEST_STATE_LOCKED:
         case MULTI_QUEST_STATE_OPEN:
         case MULTI_QUEST_STATE_FAILED:
-            mMenuManager.SetButtonVisible(1, 0xa, isCleared);
+            mMenuManager.SetButtonVisible(1, QUEST_SELECT_UPPER_MENU_RANK_ICON, isCleared);
             break;
         case MULTI_QUEST_STATE_CLEARED:
         case MULTI_QUEST_STATE_CLEARED_RANK_2:
         case MULTI_QUEST_STATE_CLEARED_RANK_1:
         case MULTI_QUEST_STATE_CLEARED_RANK_0:
-            mMenuManager.SetButtonVisible(1, 0xa, TRUE);
-            mMenuManager.SetButtonAnimation(1, 0xa, MULTI_QUEST_STATE_CLEARED_RANK_0 - questState);
+            mMenuManager.SetButtonVisible(1, QUEST_SELECT_UPPER_MENU_RANK_ICON, TRUE);
+            mMenuManager.SetButtonAnimation(1, QUEST_SELECT_UPPER_MENU_RANK_ICON,
+                                            MULTI_QUEST_STATE_CLEARED_RANK_0 - questState);
             isCleared = TRUE;
             break;
     }
-    mMenuManager.ClearLabel(1, 2, 0);
-    mMenuManager.PrintLabelText(1, 2, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, questId), 0, 0, 1, 0,
-                                FALSE);
+    mMenuManager.ClearLabel(1, QUEST_SELECT_UPPER_MENU_TITLE_LABEL, 0);
+    mMenuManager.PrintLabelText(1, QUEST_SELECT_UPPER_MENU_TITLE_LABEL,
+                                mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, questId), 0, 0, 1, 0, FALSE);
     textOffset = 0;
     menuManager = &mMenuManager;
     if (isCleared != FALSE) {
         textOffset = 0x19;
     }
-    menuManager->ClearLabel(1, 4, 0);
-    mMenuManager.PrintLabelText(1, 4, (mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TEXTS, textOffset + questId)), 0,
-                                0, 0xb, 0, FALSE);
+    menuManager->ClearLabel(1, QUEST_SELECT_UPPER_MENU_DETAIL_LABEL, 0);
+    mMenuManager.PrintLabelText(1, QUEST_SELECT_UPPER_MENU_DETAIL_LABEL,
+                                (mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TEXTS, textOffset + questId)), 0, 0,
+                                0xb, 0, FALSE);
     quest = gCommuQuestTable.GetQuest(questId);
     timeLimit = quest->mTimeLimit;
     mMinuteCounter.SetValue(timeLimit / 0x64, FALSE);
@@ -184,10 +191,10 @@ void CMultiPlayQuestSelectScene::ShowQuestDetails(s32 questId) {
     fullCount = (u32) rating >> 1;
     hasHalf = rating % 2 == 1;
     for (index = 0; index < fullCount; index++) {
-        mMenuManager.QueueScreenCopy(1, index + 0xa);
+        mMenuManager.QueueScreenCopy(1, index + QUEST_SELECT_UPPER_MENU_COPY_STAR_FULL_FIRST);
     }
     if (hasHalf != FALSE) {
-        mMenuManager.QueueScreenCopy(1, index + 5);
+        mMenuManager.QueueScreenCopy(1, index + QUEST_SELECT_UPPER_MENU_COPY_STAR_HALF_FIRST);
         index++;
     }
     if (index >= 5) {
@@ -202,9 +209,9 @@ void CMultiPlayQuestSelectScene::ShowQuestDetails(s32 questId) {
 void CMultiPlayQuestSelectMemberScene::ClearQuestDetails() {
     s32 i;
 
-    mMenuManager.ClearLabel(1, 2, 0);
-    mMenuManager.ClearLabel(1, 4, 0);
-    mMenuManager.SetButtonVisible(1, 0xa, FALSE);
+    mMenuManager.ClearLabel(1, QUEST_SELECT_UPPER_MENU_TITLE_LABEL, 0);
+    mMenuManager.ClearLabel(1, QUEST_SELECT_UPPER_MENU_DETAIL_LABEL, 0);
+    mMenuManager.SetButtonVisible(1, QUEST_SELECT_UPPER_MENU_RANK_ICON, FALSE);
     for (i = 0; i < 5; i++) {
         mMenuManager.QueueScreenCopy(1, i);
     }
@@ -219,7 +226,7 @@ BOOL CMultiPlayQuestSelectScene::UpdateKeyInput() {
     handled = 1;
     pressed = gKeyInput.GetPadKey()->mPressed;
     if ((u16) (pressed & PAD_KEY_B) != 0) {
-        OnButtonPressed(0);
+        OnButtonPressed(QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON);
     } else if ((u16) (pressed & PAD_KEY_A) != 0) {
         if (mMenuManager.IsButtonVisible(0, handled) != FALSE) {
             OnButtonPressed(handled);
@@ -234,13 +241,13 @@ BOOL CMultiPlayQuestSelectScene::OnButtonPressed(s32 buttonId) {
     if (buttonId != 0) {
         if (buttonId == 1) {
             StartSeqArc(SE_COM_YES_01);
-            mMenuManager.SetButtonAnimation(0, 1, 0);
+            mMenuManager.SetButtonAnimation(0, QUEST_SELECT_LOWER_MENU_DECIDE_BUTTON, 0);
             SetQuestMessageText();
             RequestScene(-4);
         }
     } else {
         StartSeqArc(SE_COM_NO_01);
-        mMenuManager.SetButtonAnimation(0, 0, 1);
+        mMenuManager.SetButtonAnimation(0, QUEST_SELECT_LOWER_MENU_CLOSE_BUTTON, 1);
         RequestScene(-3);
     }
     return TRUE;

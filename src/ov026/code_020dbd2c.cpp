@@ -3,6 +3,7 @@
 #include "main/code_0204ac88.h"
 #include "main/alloc_memory.h"
 #include "code_02079c48.h"
+#include "menu_parts.h"
 
 CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
     mListedQuestIds = NULL;
@@ -46,13 +47,15 @@ void CMultiPlayQuestSelectLeaderScene::InitList() {
 }
 
 void CMultiPlayQuestSelectLeaderScene::InitButtons() {
-    mMenuManager.SetButtonVisible(0, 2, TRUE);
-    mMenuManager.SetButtonVisible(1, 0x16, FALSE);
+    mMenuManager.SetButtonVisible(0, QUEST_SELECT_LOWER_MENU_LEADER_ICON, TRUE);
+    mMenuManager.SetButtonVisible(1, QUEST_SELECT_UPPER_MENU_LINK_LEVEL_ICON, FALSE);
 }
 
 void CMultiPlayQuestSelectLeaderScene::PrintModeLabels() {
-    mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 5), 0x34, 0, 3, 1, FALSE);
-    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f3, 6), 0x48, 0, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_HEADING_LABEL, mMessages->GetMessage(0x10000f3, 5), 0x34, 0,
+                                3, 1, FALSE);
+    mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_DECIDE_LABEL, mMessages->GetMessage(0x10000f3, 6), 0x48, 0,
+                                1, 1, FALSE);
 }
 
 void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
@@ -60,7 +63,7 @@ void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
     s32 kind;
     BOOL isCleared;
 
-    mMenuManager.ClearLabelArea(0, 0xa, 0, 0, row << 4, 0xb0, 0x10);
+    mMenuManager.ClearLabelArea(0, QUEST_SELECT_LOWER_MENU_LIST_LABEL, 0, 0, row << 4, 0xb0, 0x10);
     if (index < mListedCount) {
         questId = mListedQuestIds[index];
         kind = GetMultiQuestKind(questId);
@@ -69,7 +72,8 @@ void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
         if (isCleared != FALSE) {
             QueueClearedMark(kind, row);
         }
-        mMenuManager.PrintLabelText(0, 0xa, mMessages->GetMessage(0x10000f4, questId), 3, (row << 4) + 1, 1, 0, FALSE);
+        mMenuManager.PrintLabelText(0, QUEST_SELECT_LOWER_MENU_LIST_LABEL, mMessages->GetMessage(0x10000f4, questId), 3,
+                                    (row << 4) + 1, 1, 0, FALSE);
         return;
     }
     QueueQuestKindIcon(8, row);

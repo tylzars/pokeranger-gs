@@ -11,6 +11,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CFieldUpperNormal::CFieldUpperNormal() {
     mMap = NULL;
@@ -148,8 +149,8 @@ s32 CFieldUpperNormal::LoadScreen() {
             mMap->InitShownArea(0x65, 2, 0xa0, 0x90);
             mLoadStep = NORMAL_SCREEN_LOAD_AREA_NAMES;
         case NORMAL_SCREEN_LOAD_AREA_NAMES:
-            mMenuManager.InitLabelTextBox(1, 0, 0, FONT_FILE_15, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 1, 1, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_NORMAL_MENU_REGION_NAME_LABEL, 0, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, FIELD_UPPER_NORMAL_MENU_AREA_NAME_LABEL, 1, FONT_FILE_15, -1, -1);
             ShowAreaNamesAndMarker();
             mLoadStep = NORMAL_SCREEN_LOAD_MAP;
             SetPlayerIconVisible(gSaveData.mUpperPlayerIconVisible);
@@ -281,12 +282,12 @@ void CFieldUpperNormal::PlacePlayerIcon() {
 
     x = gPlayerIconPosition.mY;
     y = gPlayerIconPosition.mX;
-    mMenuManager.SetButtonVisible(1, 0xa, TRUE);
-    mMenuManager.SetComponentPosition(1, 0xa, x, y);
+    mMenuManager.SetButtonVisible(1, FIELD_UPPER_NORMAL_MENU_PLAYER_ICON, TRUE);
+    mMenuManager.SetComponentPosition(1, FIELD_UPPER_NORMAL_MENU_PLAYER_ICON, x, y);
 }
 
 void CFieldUpperNormal::SetPlayerIconVisible(BOOL isVisible) {
-    mMenuManager.SetExtObjVisible(1, 0xa, isVisible);
+    mMenuManager.SetExtObjVisible(1, FIELD_UPPER_NORMAL_MENU_PLAYER_ICON, isVisible);
 }
 
 void CFieldUpperNormal::LoadIconFiles() {
@@ -302,8 +303,15 @@ void CFieldUpperNormal::LoadIconFiles() {
 }
 
 BOOL CFieldUpperNormal::TryFinishIconLoads() {
-    static s32 gPartyIconIds[7] = {0xb, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
-    static s32 gFieldMoveIconIds[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
+    static s32 gPartyIconIds[7] = {FIELD_UPPER_NORMAL_MENU_PARTY_ICON_1, FIELD_UPPER_NORMAL_MENU_PARTY_ICON_2,
+                                   FIELD_UPPER_NORMAL_MENU_PARTY_ICON_3, FIELD_UPPER_NORMAL_MENU_PARTY_ICON_4,
+                                   FIELD_UPPER_NORMAL_MENU_PARTY_ICON_5, FIELD_UPPER_NORMAL_MENU_PARTY_ICON_6,
+                                   FIELD_UPPER_NORMAL_MENU_PARTY_ICON_7};
+    static s32 gFieldMoveIconIds[7] = {
+        FIELD_UPPER_NORMAL_MENU_PARTY_MOVE_ICON_1, FIELD_UPPER_NORMAL_MENU_PARTY_MOVE_ICON_2,
+        FIELD_UPPER_NORMAL_MENU_PARTY_MOVE_ICON_3, FIELD_UPPER_NORMAL_MENU_PARTY_MOVE_ICON_4,
+        FIELD_UPPER_NORMAL_MENU_PARTY_MOVE_ICON_5, FIELD_UPPER_NORMAL_MENU_PARTY_MOVE_ICON_6,
+        FIELD_UPPER_NORMAL_MENU_PARTY_MOVE_ICON_7};
     s32 i;
     SaveData *saveData;
     struct PokeParam *pokemonRow;
@@ -311,8 +319,8 @@ BOOL CFieldUpperNormal::TryFinishIconLoads() {
     BOOL hasMarker;
 
     if (mMenuManager.AdvanceObjLoads() != 0) {
-        mMenuManager.mScreens[1].mCurrentMenu->FindComponent(0x2c)->mVisible = FALSE;
-        mMenuManager.SetExtObjAnimation(1, 0xa, mPlayerIconFiles, 0);
+        mMenuManager.mScreens[1].mCurrentMenu->FindComponent(FIELD_UPPER_NORMAL_MENU_PARTNER_MARK)->mVisible = FALSE;
+        mMenuManager.SetExtObjAnimation(1, FIELD_UPPER_NORMAL_MENU_PLAYER_ICON, mPlayerIconFiles, 0);
         saveData = &gSaveData;
         i = 0;
         for (; i < saveData->GetPartyCount(-1); i++) {
@@ -376,8 +384,16 @@ void CFieldUpperNormal::SetupPartyRow(s32 row, s32 moveLevel, BOOL hasMarker) {
     CMenuComponent *rowComponent;
     CMenuComponent *marker;
     s32 markerY;
-    struct PartyRowIds levelButtonIds = {29, 30, 31, 32, 33, 34, 35};
-    struct PartyRowIds rowComponentIds = {2, 3, 4, 5, 6, 7, 8};
+    struct PartyRowIds levelButtonIds = {
+        FIELD_UPPER_NORMAL_MENU_PARTY_LEVEL_ICON_1, FIELD_UPPER_NORMAL_MENU_PARTY_LEVEL_ICON_2,
+        FIELD_UPPER_NORMAL_MENU_PARTY_LEVEL_ICON_3, FIELD_UPPER_NORMAL_MENU_PARTY_LEVEL_ICON_4,
+        FIELD_UPPER_NORMAL_MENU_PARTY_LEVEL_ICON_5, FIELD_UPPER_NORMAL_MENU_PARTY_LEVEL_ICON_6,
+        FIELD_UPPER_NORMAL_MENU_PARTY_LEVEL_ICON_7};
+    struct PartyRowIds rowComponentIds = {
+        FIELD_UPPER_NORMAL_MENU_PARTY_SLOT_MARK_1, FIELD_UPPER_NORMAL_MENU_PARTY_SLOT_MARK_2,
+        FIELD_UPPER_NORMAL_MENU_PARTY_SLOT_MARK_3, FIELD_UPPER_NORMAL_MENU_PARTY_SLOT_MARK_4,
+        FIELD_UPPER_NORMAL_MENU_PARTY_SLOT_MARK_5, FIELD_UPPER_NORMAL_MENU_PARTY_SLOT_MARK_6,
+        FIELD_UPPER_NORMAL_MENU_PARTY_SLOT_MARK_7};
 
     menu = GetPartyRowMenu(this);
     levelButton = menu->FindComponent(levelButtonIds.mIds[row]);
@@ -393,7 +409,7 @@ void CFieldUpperNormal::SetupPartyRow(s32 row, s32 moveLevel, BOOL hasMarker) {
     if (hasMarker == 0) {
         return;
     }
-    marker = menu->FindComponent(0x2c);
+    marker = menu->FindComponent(FIELD_UPPER_NORMAL_MENU_PARTNER_MARK);
     marker->mVisible = TRUE;
     markerY = rowComponent->mY;
     marker->mX = rowComponent->mX;
@@ -404,11 +420,11 @@ void CFieldUpperNormal::QueueScreenCopies() {
     CMenu *menu;
 
     menu = mMenuManager.mScreens[1].mCurrentMenu;
-    menu->QueueScreenCopy(0);
+    menu->QueueScreenCopy(FIELD_UPPER_NORMAL_MENU_COPY_MAP_BASE);
     if (gSaveData.GetSaveValue(SAVE_VALUE_FIRST_AREAS_HIDDEN) == 0) {
         return;
     }
-    menu->QueueScreenCopy(9);
+    menu->QueueScreenCopy(FIELD_UPPER_NORMAL_MENU_COPY_FIRST_AREAS_HIDDEN);
 }
 
 void CFieldUpperNormal::ShowAreaNamesAndMarker() {
@@ -423,15 +439,16 @@ void CFieldUpperNormal::ShowAreaNamesAndMarker() {
     }
     nameIndex = context->GetMapParams()->mRegionNumber;
     secondNameIndex = context->GetMapParams()->mAreaNumber;
-    mMenuManager.ClearLabel(1, 0, 0);
-    mMenuManager.ClearLabel(1, 1, 0);
+    mMenuManager.ClearLabel(1, FIELD_UPPER_NORMAL_MENU_REGION_NAME_LABEL, 0);
+    mMenuManager.ClearLabel(1, FIELD_UPPER_NORMAL_MENU_AREA_NAME_LABEL, 0);
     if (nameIndex != 0 && nameIndex >= 0) {
-        mMenuManager.PrintLabelText(1, 0, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, nameIndex), 0x38, 0, 7, 1,
-                                    FALSE);
+        mMenuManager.PrintLabelText(1, FIELD_UPPER_NORMAL_MENU_REGION_NAME_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, nameIndex), 0x38, 0, 7, 1, FALSE);
     }
     if (secondNameIndex != 0 && secondNameIndex >= 0) {
-        mMenuManager.PrintLabelText(1, 1, (messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, secondNameIndex + 0xd)), 0x38,
-                                    0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(1, FIELD_UPPER_NORMAL_MENU_AREA_NAME_LABEL,
+                                    (messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, secondNameIndex + 0xd)), 0x38, 0, 1,
+                                    1, FALSE);
     }
     PlaceAreaMarker();
 }
@@ -447,29 +464,29 @@ void CFieldUpperNormal::QueueAreaScreenCopy(s32 nameIndex) {
         case 0xd:
             return;
         case 1:
-            copyIndex = 7;
+            copyIndex = FIELD_UPPER_NORMAL_MENU_COPY_REGION_1_LIT;
             break;
         case 2:
-            menu->QueueScreenCopy(0xa);
-            copyIndex = 5;
+            menu->QueueScreenCopy(FIELD_UPPER_NORMAL_MENU_COPY_REGION_2_LIT_1);
+            copyIndex = FIELD_UPPER_NORMAL_MENU_COPY_REGION_2_LIT_2;
             break;
         case 3:
-            copyIndex = 4;
+            copyIndex = FIELD_UPPER_NORMAL_MENU_COPY_REGION_3_LIT;
             break;
         case 5:
-            copyIndex = 1;
+            copyIndex = FIELD_UPPER_NORMAL_MENU_COPY_REGION_5_LIT;
             break;
         case 4:
-            copyIndex = 3;
+            copyIndex = FIELD_UPPER_NORMAL_MENU_COPY_REGION_4_LIT;
             break;
         case 7:
-            copyIndex = 0xb;
+            copyIndex = FIELD_UPPER_NORMAL_MENU_COPY_REGION_7_LIT;
             break;
         case 6:
-            copyIndex = 2;
+            copyIndex = FIELD_UPPER_NORMAL_MENU_COPY_REGION_6_LIT;
             break;
         case 0xc:
-            copyIndex = 6;
+            copyIndex = FIELD_UPPER_NORMAL_MENU_COPY_REGION_12_LIT;
             break;
     }
     if (copyIndex == -1) {
@@ -498,7 +515,7 @@ void CFieldUpperNormal::PlaceAreaMarker() {
         return;
     }
     nameIndex = ctx->GetMapParams()->mAreaNumber;
-    marker = mMenuManager.mScreens[1].mCurrentMenu->FindComponent(9);
+    marker = mMenuManager.mScreens[1].mCurrentMenu->FindComponent(FIELD_UPPER_NORMAL_MENU_AREA_MARK);
     isShown = TRUE;
     if (nameIndex == 0 || nameIndex == 2 || nameIndex == 3) {
         isShown = FALSE;
@@ -533,12 +550,15 @@ void CFieldUpperNormal::UpdateQuestMarkers() {
     s32 scale;
     s32 screenX;
 
-    s32 markerIds[8] = {36, 37, 38, 39, 40, 41, 42, 43};
+    s32 markerIds[8] = {FIELD_UPPER_NORMAL_MENU_QUEST_MARK_1, FIELD_UPPER_NORMAL_MENU_QUEST_MARK_2,
+                        FIELD_UPPER_NORMAL_MENU_QUEST_MARK_3, FIELD_UPPER_NORMAL_MENU_QUEST_MARK_4,
+                        FIELD_UPPER_NORMAL_MENU_QUEST_MARK_5, FIELD_UPPER_NORMAL_MENU_QUEST_MARK_6,
+                        FIELD_UPPER_NORMAL_MENU_QUEST_MARK_7, FIELD_UPPER_NORMAL_MENU_QUEST_MARK_8};
     menu = mMenuManager.mScreens[1].mCurrentMenu;
     if (menu == NULL) {
         return;
     }
-    playerIcon = menu->FindComponent(0xa);
+    playerIcon = menu->FindComponent(FIELD_UPPER_NORMAL_MENU_PLAYER_ICON);
     if (playerIcon == NULL || (context = gFieldContext) == NULL) {
         return;
     }

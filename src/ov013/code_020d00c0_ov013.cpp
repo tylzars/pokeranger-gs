@@ -15,6 +15,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CSubMap003Scene::CSubMap003Scene() {
     gSoundManager.ResetToMenuGroup();
@@ -125,8 +126,8 @@ void CSubMap003Scene::LoadResource() {
             }
         }
     }
-    mMenuManager.InitLabelTextBox(0, 11, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 12, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, SUB_MAP_003_MENU_REGION_NAME_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, SUB_MAP_003_MENU_AREA_NAME_LABEL, 1, FONT_FILE_15, -1, -1);
     s32 areaButtons[8] = {3, 4, 5, 7, 9, 6, 8, 8};
     u16 mapId = gSaveData.GetBlock()->mMapId;
     s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
@@ -135,20 +136,22 @@ void CSubMap003Scene::LoadResource() {
         s32 mapButton = areaButtons[areaNumber - 30];
         s32 x = mMenuManager.GetComponentX(0, mapButton);
         s32 y = mMenuManager.GetComponentY(0, mapButton);
-        mMenuManager.SetComponentPosition(0, 13, x, y);
-        mMenuManager.SetButtonVisible(0, 13, TRUE);
+        mMenuManager.SetComponentPosition(0, SUB_MAP_003_MENU_PLAYER_ICON, x, y);
+        mMenuManager.SetButtonVisible(0, SUB_MAP_003_MENU_PLAYER_ICON, TRUE);
         if (gSaveData.GetPlayerSex() == 1) {
-            mMenuManager.SetButtonAnimation(0, 13, 1);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_PLAYER_ICON, 1);
         }
-        mMenuManager.PrintLabelText(0, 11, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, 7, 1,
-                                    FALSE);
+        mMenuManager.PrintLabelText(0, SUB_MAP_003_MENU_REGION_NAME_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, 7, 1, FALSE);
         if (mShowsPokemonDetail == 0) {
-            mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 13), 52, 6,
-                                        1, 1, FALSE);
+            mMenuManager.PrintLabelText(0, SUB_MAP_003_MENU_AREA_NAME_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 13), 52, 6, 1, 1,
+                                        FALSE);
         }
     } else {
-        mMenuManager.SetButtonVisible(0, 13, FALSE);
-        mMenuManager.PrintLabelText(0, 11, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, 5), 52, 6, 7, 1, FALSE);
+        mMenuManager.SetButtonVisible(0, SUB_MAP_003_MENU_PLAYER_ICON, FALSE);
+        mMenuManager.PrintLabelText(0, SUB_MAP_003_MENU_REGION_NAME_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, 5), 52, 6, 7, 1, FALSE);
     }
     if (mShowsPokemonDetail == 0) {
         mMarkerScreen.Init(3);
@@ -182,34 +185,34 @@ void CSubMap003Scene::LoadResource() {
         }
         u64 mapBits = gBrowserTable.GetEntry(entryIndex)->mMapBits;
         if ((mapBits & 0x800000) && mAreaFlags[23] != 0) {
-            mMenuManager.SetButtonAnimation(0, 3, 3);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_AREA_1_BUTTON, 3);
             mAreaAnimIds[0]++;
         }
         if ((mapBits & 0x1000000) && mAreaFlags[24] != 0) {
-            mMenuManager.SetButtonAnimation(0, 4, 7);
-            mMenuManager.SetButtonAnimation(0, 0, 1);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_AREA_2_BUTTON, 7);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_AREA_2_IMAGE, 1);
             mAreaAnimIds[1]++;
         }
         if ((mapBits & 0x2000000) && mAreaFlags[25] != 0) {
-            mMenuManager.SetButtonAnimation(0, 5, 7);
-            mMenuManager.SetButtonAnimation(0, 1, 3);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_AREA_3_BUTTON, 7);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_AREA_3_IMAGE, 3);
             mAreaAnimIds[2]++;
         }
         if ((mapBits & 0x4000000) && mAreaFlags[26] != 0) {
-            mMenuManager.SetButtonAnimation(0, 6, 5);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_AREA_4_BUTTON, 5);
             mAreaAnimIds[3]++;
         }
         if ((mapBits & 0x8000000) && mAreaFlags[27] != 0) {
-            mMenuManager.SetButtonAnimation(0, 7, 5);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_AREA_5_BUTTON, 5);
             mAreaAnimIds[4]++;
         }
         if ((mapBits & 0x10000000) && mAreaFlags[28] != 0) {
-            mMenuManager.SetButtonAnimation(0, 8, 7);
-            mMenuManager.SetButtonAnimation(0, 2, 5);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_AREA_6_BUTTON, 7);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_AREA_6_IMAGE, 5);
             mAreaAnimIds[5]++;
         }
         if ((mapBits & 0x20000000) && mAreaFlags[29] != 0) {
-            mMenuManager.SetButtonAnimation(0, 9, 5);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_AREA_7_BUTTON, 5);
             mAreaAnimIds[6]++;
         }
     }
@@ -241,7 +244,7 @@ s32 CSubMap003Scene::Update() {
         UpdateAreaButtons();
         if (mMenuManager.GetPressedButtonId(1) == 0xa) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, 0xa, 1);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_CLOSE_BUTTON, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = SUB_MAP_SCENE_STATE_FADE_OUT;
@@ -249,7 +252,7 @@ s32 CSubMap003Scene::Update() {
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, 0xa, 1);
+            mMenuManager.SetButtonAnimation(0, SUB_MAP_003_MENU_CLOSE_BUTTON, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = SUB_MAP_SCENE_STATE_FADE_OUT;
@@ -310,9 +313,10 @@ void CSubMap003Scene::UpdateAreaButtons() {
     }
     s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
     s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mRegionNumber;
-    mMenuManager.ClearLabel(0, 0xb, 0);
-    mMenuManager.ClearLabel(0, 0xc, 0);
-    mMenuManager.PrintLabelText(0, 0xb, msg->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 0x34, 6, 7, 1, FALSE);
-    mMenuManager.PrintLabelText(0, 0xc, (msg->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 0xd)), 0x34, 6, 1, 1,
-                                FALSE);
+    mMenuManager.ClearLabel(0, SUB_MAP_003_MENU_REGION_NAME_LABEL, 0);
+    mMenuManager.ClearLabel(0, SUB_MAP_003_MENU_AREA_NAME_LABEL, 0);
+    mMenuManager.PrintLabelText(0, SUB_MAP_003_MENU_REGION_NAME_LABEL,
+                                msg->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 0x34, 6, 7, 1, FALSE);
+    mMenuManager.PrintLabelText(0, SUB_MAP_003_MENU_AREA_NAME_LABEL,
+                                (msg->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 0xd)), 0x34, 6, 1, 1, FALSE);
 }

@@ -16,6 +16,7 @@
 #include "mi_memory.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 s32 gCommuMapRight = 254;
 s32 gCommuMapLeft = 105;
@@ -822,9 +823,9 @@ BOOL CCommuFieldUpperNormal::TryShowTargetIcon() {
     if (mMenuManager->AdvanceSlotObjLoads() == 0) {
         return FALSE;
     }
-    mMenuManager->SetExtObjAnimation(1, 0x3a, mIconFiles[4], 0);
-    mMenuManager->SetExtObjVisible(1, 0x3a, TRUE);
-    mIconFiles[5] = (struct ObjFiles *) mMenuManager->GetExtObjX(1, 0x3a);
+    mMenuManager->SetExtObjAnimation(1, COMMU_FIELD_UPPER_NORMAL_MENU_TARGET_POKEMON_ICON, mIconFiles[4], 0);
+    mMenuManager->SetExtObjVisible(1, COMMU_FIELD_UPPER_NORMAL_MENU_TARGET_POKEMON_ICON, TRUE);
+    mIconFiles[5] = (struct ObjFiles *) mMenuManager->GetExtObjX(1, COMMU_FIELD_UPPER_NORMAL_MENU_TARGET_POKEMON_ICON);
     return TRUE;
 }
 

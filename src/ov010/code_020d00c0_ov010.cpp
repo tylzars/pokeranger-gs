@@ -16,6 +16,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CMapScene::CMapScene() {
     gSoundManager.ResetToMenuGroup();
@@ -144,18 +145,18 @@ void CMapScene::LoadResource() {
     messages->FindOrLoad(MESSAGE_FILE_PLACE_NAMES);
     mMenuManager.Init(1, 0);
     mMenuManager.StartLoadMenu(0, FILE_MAP_MENU, 0x2220, 0x2c00, 0, 1, 0);
-    mMenuManager.SetButtonPriority(0, 0, 2);
-    mMenuManager.SetButtonPriority(0, 1, 2);
-    mMenuManager.SetButtonPriority(0, 2, 2);
-    mMenuManager.SetButtonPriority(0, 3, 2);
-    mMenuManager.SetButtonPriority(0, 4, 2);
-    mMenuManager.SetButtonPriority(0, 5, 2);
-    mMenuManager.SetButtonPriority(0, 6, 2);
-    mMenuManager.SetButtonPriority(0, 7, 2);
-    mMenuManager.SetButtonPriority(0, 8, 2);
-    mMenuManager.SetButtonPriority(0, 9, 2);
-    mMenuManager.SetButtonPriority(0, 10, 2);
-    mMenuManager.SetButtonPriority(0, 14, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_COCONA_VILLAGE_BUTTON, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_TILT_VILLAGE_BUTTON, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_FALDERA_VOLCANO_BUTTON, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_AQUA_RESORT_BUTTON, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_TILIKULE_MONUMENT_BUTTON, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_UNDERSEA_CAVERN_BUTTON, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_MOUNT_LAYUDA_BUTTON, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_RAINBOW_DAIS_BUTTON, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_SKY_FORTRESS_BUTTON, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_OLD_MANSION_BUTTON, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_PLAYER_POSITION_MARK, 2);
+    mMenuManager.SetButtonPriority(0, MAP_MENU_AREA_CURSOR, 2);
     mHidesFirstAreas = gSaveData.GetSaveValue(SAVE_VALUE_FIRST_AREAS_HIDDEN);
     mAreaFiveValue = gSaveData.GetSaveValue(SAVE_VALUE_UNDERSEA_CAVERN_OPEN);
     mAreaSevenValue = gSaveData.GetSaveValue(SAVE_VALUE_RAINBOW_DAIS_OPEN);
@@ -164,69 +165,70 @@ void CMapScene::LoadResource() {
         mAreaFlags[i] = gSaveData.GetBlock()->mAreaFlags[i];
     }
     if (mHidesFirstAreas == 1) {
-        mMenuManager.QueueScreenCopy(0, 0);
-        mMenuManager.SetButtonAnimation(0, 0, 12);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_FIRST_AREAS_HIDDEN);
+        mMenuManager.SetButtonAnimation(0, MAP_MENU_COCONA_VILLAGE_BUTTON, 12);
     }
     if (mAreaFlags[3] == 0) {
-        mMenuManager.QueueScreenCopy(0, 1);
-        mMenuManager.QueueScreenCopy(0, 2);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_AREA_FLAG_3_HIDDEN_1);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_AREA_FLAG_3_HIDDEN_2);
     }
     if (mAreaFlags[15] == 0) {
-        mMenuManager.QueueScreenCopy(0, 3);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_TILT_VILLAGE_HIDDEN);
     }
     if (mAreaFlags[22] == 0) {
-        mMenuManager.QueueScreenCopy(0, 4);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_FALDERA_VOLCANO_HIDDEN);
     }
     if (mAreaFlags[23] == 0) {
-        mMenuManager.QueueScreenCopy(0, 5);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_AQUA_RESORT_HIDDEN);
     }
     if (mAreaFlags[30] == 0) {
-        mMenuManager.QueueScreenCopy(0, 6);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_TILIKULE_MONUMENT_HIDDEN);
     }
     if (mAreaFiveValue == 1) {
-        mMenuManager.QueueScreenCopy(0, 7);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_UNDERSEA_CAVERN_OPEN);
     }
     if (mAreaFlags[32] == 0) {
-        mMenuManager.QueueScreenCopy(0, 8);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_MOUNT_LAYUDA_HIDDEN);
     }
     if (mAreaSevenValue != 0) {
-        mMenuManager.QueueScreenCopy(0, 9);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_RAINBOW_DAIS_OPEN);
     }
     if (mAreaEightValue != 0) {
-        mMenuManager.QueueScreenCopy(0, 10);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_SKY_FORTRESS_OPEN);
     }
     if (mShowsPokemonDetail != FALSE) {
-        mMenuManager.QueueScreenCopy(0, 11);
+        mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_OLD_MANSION);
     }
-    mMenuManager.SetButtonVisible(0, 0, FALSE);
-    mMenuManager.SetButtonVisible(0, 1, FALSE);
-    mMenuManager.SetButtonVisible(0, 2, FALSE);
-    mMenuManager.SetButtonVisible(0, 3, FALSE);
-    mMenuManager.SetButtonVisible(0, 4, FALSE);
-    mMenuManager.SetButtonVisible(0, 5, FALSE);
-    mMenuManager.SetButtonVisible(0, 6, FALSE);
-    mMenuManager.SetButtonVisible(0, 7, FALSE);
-    mMenuManager.SetButtonVisible(0, 8, FALSE);
-    mMenuManager.SetButtonVisible(0, 9, FALSE);
+    mMenuManager.SetButtonVisible(0, MAP_MENU_COCONA_VILLAGE_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, MAP_MENU_TILT_VILLAGE_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, MAP_MENU_FALDERA_VOLCANO_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, MAP_MENU_AQUA_RESORT_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, MAP_MENU_TILIKULE_MONUMENT_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, MAP_MENU_UNDERSEA_CAVERN_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, MAP_MENU_MOUNT_LAYUDA_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, MAP_MENU_RAINBOW_DAIS_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, MAP_MENU_SKY_FORTRESS_BUTTON, FALSE);
+    mMenuManager.SetButtonVisible(0, MAP_MENU_OLD_MANSION_BUTTON, FALSE);
     u16 mapId = gSaveData.GetBlock()->mMapId;
     s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
     if (gMapMarkerPositions[areaNumber * 2] != 0) {
-        mMenuManager.SetComponentPosition(0, 10, gMapMarkerPositions[areaNumber * 2] - 8,
+        mMenuManager.SetComponentPosition(0, MAP_MENU_PLAYER_POSITION_MARK, gMapMarkerPositions[areaNumber * 2] - 8,
                                           gMapMarkerPositions[areaNumber * 2 + 1] - 16);
-        mMenuManager.SetButtonVisible(0, 10, TRUE);
+        mMenuManager.SetButtonVisible(0, MAP_MENU_PLAYER_POSITION_MARK, TRUE);
         if (gSaveData.GetPlayerSex() == 1) {
-            mMenuManager.SetButtonAnimation(0, 10, 1);
+            mMenuManager.SetButtonAnimation(0, MAP_MENU_PLAYER_POSITION_MARK, 1);
         }
     } else {
-        mMenuManager.SetButtonVisible(0, 10, FALSE);
+        mMenuManager.SetButtonVisible(0, MAP_MENU_PLAYER_POSITION_MARK, FALSE);
     }
     s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mRegionNumber;
-    mMenuManager.InitLabelTextBox(0, 12, 0, FONT_FILE_15, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 13, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, MAP_MENU_REGION_NAME_LABEL, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, MAP_MENU_AREA_NAME_LABEL, 1, FONT_FILE_15, -1, -1);
     if (mShowsPokemonDetail == FALSE) {
-        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, 7, 1,
-                                    FALSE);
-        mMenuManager.PrintLabelText(0, 13, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 13), 52, 6, 1, 1,
+        mMenuManager.PrintLabelText(0, MAP_MENU_REGION_NAME_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, 7, 1, FALSE);
+        mMenuManager.PrintLabelText(0, MAP_MENU_AREA_NAME_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 13), 52, 6, 1, 1,
                                     FALSE);
     }
     if (mShowsPokemonDetail == FALSE) {
@@ -265,49 +267,49 @@ void CMapScene::LoadResource() {
         if (mapBits & 0x7fff) {
             if (mHidesFirstAreas == 1) {
                 if (mapBits & 0x7ff8) {
-                    mMenuManager.SetButtonVisible(0, 0, TRUE);
+                    mMenuManager.SetButtonVisible(0, MAP_MENU_COCONA_VILLAGE_BUTTON, TRUE);
                     mAreaButtonCount++;
                 }
             } else {
-                mMenuManager.SetButtonVisible(0, 0, TRUE);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_COCONA_VILLAGE_BUTTON, TRUE);
                 mAreaButtonCount++;
             }
         }
         if ((mapBits & 0x3f8000) && mAreaFlags[15] != 0) {
-            mMenuManager.SetButtonVisible(0, 1, TRUE);
+            mMenuManager.SetButtonVisible(0, MAP_MENU_TILT_VILLAGE_BUTTON, TRUE);
             mAreaButtonCount++;
         }
         if ((mapBits & 0x400000) && mAreaFlags[22] != 0) {
-            mMenuManager.SetButtonVisible(0, 2, TRUE);
+            mMenuManager.SetButtonVisible(0, MAP_MENU_FALDERA_VOLCANO_BUTTON, TRUE);
             mAreaButtonCount++;
         }
         if ((mapBits & 0x3f800000) && mAreaFlags[23] != 0) {
-            mMenuManager.SetButtonVisible(0, 3, TRUE);
+            mMenuManager.SetButtonVisible(0, MAP_MENU_AQUA_RESORT_BUTTON, TRUE);
             mAreaButtonCount++;
         }
         if ((mapBits & 0x40000000) && mAreaFlags[30] != 0) {
-            mMenuManager.SetButtonVisible(0, 4, TRUE);
+            mMenuManager.SetButtonVisible(0, MAP_MENU_TILIKULE_MONUMENT_BUTTON, TRUE);
             mAreaButtonCount++;
         }
         if ((mapBits & 0x80000000) && mAreaFlags[31] != 0) {
-            mMenuManager.SetButtonVisible(0, 5, TRUE);
+            mMenuManager.SetButtonVisible(0, MAP_MENU_UNDERSEA_CAVERN_BUTTON, TRUE);
             mAreaButtonCount++;
         }
         if (((mapBits >> 32) & 1) && mAreaFlags[32] != 0) {
-            mMenuManager.SetButtonVisible(0, 6, TRUE);
+            mMenuManager.SetButtonVisible(0, MAP_MENU_MOUNT_LAYUDA_BUTTON, TRUE);
             mAreaButtonCount++;
         }
         if (((mapBits >> 32) & 2) && mAreaFlags[33] != 0) {
-            mMenuManager.SetButtonVisible(0, 7, TRUE);
+            mMenuManager.SetButtonVisible(0, MAP_MENU_RAINBOW_DAIS_BUTTON, TRUE);
             mAreaButtonCount++;
         }
         if (((mapBits >> 32) & 4) && mAreaFlags[34] != 0) {
-            mMenuManager.SetButtonVisible(0, 8, TRUE);
+            mMenuManager.SetButtonVisible(0, MAP_MENU_SKY_FORTRESS_BUTTON, TRUE);
             mAreaButtonCount++;
         }
         if ((mapBits >> 32) & 8) {
-            mMenuManager.QueueScreenCopy(0, 11);
-            mMenuManager.SetButtonVisible(0, 9, TRUE);
+            mMenuManager.QueueScreenCopy(0, MAP_MENU_COPY_OLD_MANSION);
+            mMenuManager.SetButtonVisible(0, MAP_MENU_OLD_MANSION_BUTTON, TRUE);
             mAreaButtonCount++;
         }
         if (mAreaButtonCount == 0) {
@@ -346,7 +348,7 @@ s32 CMapScene::Update() {
         }
         if (mMenuManager.GetPressedButtonId(1) == 0xb) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, 0xb, 1);
+            mMenuManager.SetButtonAnimation(0, MAP_MENU_CLOSE_BUTTON, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = MAP_SCENE_STATE_FADE_OUT;
@@ -359,7 +361,7 @@ s32 CMapScene::Update() {
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, 0xb, 1);
+            mMenuManager.SetButtonAnimation(0, MAP_MENU_CLOSE_BUTTON, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = MAP_SCENE_STATE_FADE_OUT;
@@ -399,15 +401,15 @@ BOOL CMapScene::UpdateAreaButtons() {
     s32 buttonId = mMenuManager.GetPressedButtonId(0);
     s32 mapId = -1;
     switch (buttonId) {
-        case 0:
+        case MAP_MENU_COCONA_VILLAGE_BUTTON:
             if (mAreaFlags[0] == 1 && mSelectedIndex != 0) {
                 mPressedIndex = 0;
                 sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = MAP_ID_COCONA_VILLAGE;
-                s32 x = mMenuManager.GetComponentX(0, 0);
-                s32 y = mMenuManager.GetComponentY(0, 0);
-                mMenuManager.SetComponentPosition(0, 14, x + 24, y + 20);
-                mMenuManager.SetButtonVisible(0, 14, TRUE);
+                s32 x = mMenuManager.GetComponentX(0, MAP_MENU_COCONA_VILLAGE_BUTTON);
+                s32 y = mMenuManager.GetComponentY(0, MAP_MENU_COCONA_VILLAGE_BUTTON);
+                mMenuManager.SetComponentPosition(0, MAP_MENU_AREA_CURSOR, x + 24, y + 20);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_AREA_CURSOR, TRUE);
             } else if (mAreaFlags[0] == 1 && mSelectedIndex == 0) {
                 gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
                 gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
@@ -416,15 +418,15 @@ BOOL CMapScene::UpdateAreaButtons() {
                 mNextSceneId = SCENE_ID_SUB_MAP_001;
             }
             break;
-        case 1:
+        case MAP_MENU_TILT_VILLAGE_BUTTON:
             if (mAreaFlags[15] == 1 && mSelectedIndex != 1) {
                 mPressedIndex = 1;
                 sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = MAP_ID_TILT_VILLAGE;
-                s32 x = mMenuManager.GetComponentX(0, 1);
-                s32 y = mMenuManager.GetComponentY(0, 1);
-                mMenuManager.SetComponentPosition(0, 14, x + 20, y + 16);
-                mMenuManager.SetButtonVisible(0, 14, TRUE);
+                s32 x = mMenuManager.GetComponentX(0, MAP_MENU_TILT_VILLAGE_BUTTON);
+                s32 y = mMenuManager.GetComponentY(0, MAP_MENU_TILT_VILLAGE_BUTTON);
+                mMenuManager.SetComponentPosition(0, MAP_MENU_AREA_CURSOR, x + 20, y + 16);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_AREA_CURSOR, TRUE);
             } else if (mAreaFlags[15] == 1 && mSelectedIndex == 1) {
                 gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
                 gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
@@ -433,23 +435,23 @@ BOOL CMapScene::UpdateAreaButtons() {
                 mNextSceneId = SCENE_ID_SUB_MAP_002;
             }
             break;
-        case 2:
+        case MAP_MENU_FALDERA_VOLCANO_BUTTON:
             if (mAreaFlags[22] == 1 && mSelectedIndex != 2) {
                 mPressedIndex = 2;
                 sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = MAP_ID_FALDERA_VOLCANO;
-                mMenuManager.SetButtonVisible(0, 14, FALSE);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_AREA_CURSOR, FALSE);
             }
             break;
-        case 3:
+        case MAP_MENU_AQUA_RESORT_BUTTON:
             if (mAreaFlags[23] == 1 && mSelectedIndex != 3) {
                 mPressedIndex = 3;
                 sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = MAP_ID_AQUA_RESORT;
-                s32 x = mMenuManager.GetComponentX(0, 3);
-                s32 y = mMenuManager.GetComponentY(0, 3);
-                mMenuManager.SetComponentPosition(0, 14, x + 24, y + 20);
-                mMenuManager.SetButtonVisible(0, 14, TRUE);
+                s32 x = mMenuManager.GetComponentX(0, MAP_MENU_AQUA_RESORT_BUTTON);
+                s32 y = mMenuManager.GetComponentY(0, MAP_MENU_AQUA_RESORT_BUTTON);
+                mMenuManager.SetComponentPosition(0, MAP_MENU_AREA_CURSOR, x + 24, y + 20);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_AREA_CURSOR, TRUE);
             } else if (mAreaFlags[23] == 1 && mSelectedIndex == 3) {
                 gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
                 gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
@@ -458,52 +460,52 @@ BOOL CMapScene::UpdateAreaButtons() {
                 mNextSceneId = SCENE_ID_SUB_MAP_003;
             }
             break;
-        case 4:
+        case MAP_MENU_TILIKULE_MONUMENT_BUTTON:
             if (mAreaFlags[30] == 1 && mSelectedIndex != 4) {
                 mPressedIndex = 4;
                 sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = MAP_ID_TILIKULE_MONUMENT;
-                mMenuManager.SetButtonVisible(0, 14, FALSE);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_AREA_CURSOR, FALSE);
             }
             break;
-        case 5:
+        case MAP_MENU_UNDERSEA_CAVERN_BUTTON:
             if (mAreaFlags[31] == 1 && mSelectedIndex != 5 && mAreaFiveValue == 1) {
                 mPressedIndex = 5;
                 sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = MAP_ID_UNDERSEA_CAVERN;
-                mMenuManager.SetButtonVisible(0, 14, FALSE);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_AREA_CURSOR, FALSE);
             }
             break;
-        case 6:
+        case MAP_MENU_MOUNT_LAYUDA_BUTTON:
             if (mAreaFlags[32] == 1 && mSelectedIndex != 6) {
                 mPressedIndex = 6;
                 sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = MAP_ID_MOUNT_LAYUDA;
-                mMenuManager.SetButtonVisible(0, 14, FALSE);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_AREA_CURSOR, FALSE);
             }
             break;
-        case 7:
+        case MAP_MENU_RAINBOW_DAIS_BUTTON:
             if (mAreaFlags[33] == 1 && mSelectedIndex != 7 && mAreaSevenValue == 1) {
                 mPressedIndex = 7;
                 sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = MAP_ID_RAINBOW_DAIS;
-                mMenuManager.SetButtonVisible(0, 14, FALSE);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_AREA_CURSOR, FALSE);
             }
             break;
-        case 8:
+        case MAP_MENU_SKY_FORTRESS_BUTTON:
             if (mAreaFlags[34] == 1 && mSelectedIndex != 8 && mAreaEightValue == 1) {
                 mPressedIndex = 8;
                 sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = MAP_ID_SKY_FORTRESS;
-                mMenuManager.SetButtonVisible(0, 14, FALSE);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_AREA_CURSOR, FALSE);
             }
             break;
-        case 9:
+        case MAP_MENU_OLD_MANSION_BUTTON:
             if (mShowsPokemonDetail != FALSE && mSelectedIndex != 9) {
                 sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mPressedIndex = 9;
                 mapId = MAP_ID_OLD_MANSION;
-                mMenuManager.SetButtonVisible(0, 14, FALSE);
+                mMenuManager.SetButtonVisible(0, MAP_MENU_AREA_CURSOR, FALSE);
             }
             break;
     }
@@ -519,19 +521,22 @@ BOOL CMapScene::UpdateAreaButtons() {
     if (mapId >= 0 && mapId != MAP_ID_OLD_MANSION) {
         s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mRegionNumber;
         s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
-        mMenuManager.ClearLabel(0, 12, 0);
-        mMenuManager.ClearLabel(0, 13, 0);
-        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, 7, 1,
-                                    FALSE);
+        mMenuManager.ClearLabel(0, MAP_MENU_REGION_NAME_LABEL, 0);
+        mMenuManager.ClearLabel(0, MAP_MENU_AREA_NAME_LABEL, 0);
+        mMenuManager.PrintLabelText(0, MAP_MENU_REGION_NAME_LABEL,
+                                    messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, 7, 1, FALSE);
         if (mSelectedIndex != 0 && mSelectedIndex != 1 && mSelectedIndex != 3) {
-            mMenuManager.PrintLabelText(0, 13, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 13), 52, 6,
-                                        1, 1, FALSE);
+            mMenuManager.PrintLabelText(0, MAP_MENU_AREA_NAME_LABEL,
+                                        messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 13), 52, 6, 1, 1,
+                                        FALSE);
         }
     } else if (mapId == MAP_ID_OLD_MANSION) {
-        mMenuManager.ClearLabel(0, 12, 0);
-        mMenuManager.ClearLabel(0, 13, 0);
-        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, 75), 52, 6, 7, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 13, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, 76), 52, 6, 1, 1, FALSE);
+        mMenuManager.ClearLabel(0, MAP_MENU_REGION_NAME_LABEL, 0);
+        mMenuManager.ClearLabel(0, MAP_MENU_AREA_NAME_LABEL, 0);
+        mMenuManager.PrintLabelText(0, MAP_MENU_REGION_NAME_LABEL, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, 75),
+                                    52, 6, 7, 1, FALSE);
+        mMenuManager.PrintLabelText(0, MAP_MENU_AREA_NAME_LABEL, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, 76), 52,
+                                    6, 1, 1, FALSE);
     }
     return FALSE;
 }

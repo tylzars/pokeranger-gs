@@ -5,6 +5,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "menu_parts.h"
 
 CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(TRUE) {}
 
@@ -23,18 +24,21 @@ void CMultiPlayModeSelectScene::LoadMenuResource() {
     self->mMessages->FindOrLoad(MESSAGE_FILE_WIRELESS_CHOICES);
     self->mMenuManager.StartLoadMenu(0, FILE_MULTI_PLAY_MODE_SELECT_LOWER_MENU, 0x1500, 0x6000, 0, 1, 0);
     self->mMenuManager.StartLoadMenu(1, FILE_MULTI_PLAY_MODE_SELECT_UPPER_MENU, 0x300, 0x8000, 0, 1, 0);
-    self->mMenuManager.SetButtonPriority(0, 1, 3);
-    self->mMenuManager.SetButtonPriority(0, 2, 3);
-    self->mMenuManager.InitLabelTextBox(0, 4, 0, FONT_FILE_15, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 4, self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 3), 0x30, 0, 3,
-                                      1, FALSE);
-    self->mMenuManager.InitLabelTextBox(0, 5, 1, FONT_FILE_15, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 5, self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 4), 0x30, 0, 3,
-                                      1, FALSE);
-    self->mMenuManager.InitLabelTextBox(0, 6, 2, FONT_FILE_15, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 6, self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 2), 0, 0, 0xb, 0,
+    self->mMenuManager.SetButtonPriority(0, MODE_SELECT_LOWER_MENU_LEADER_BUTTON, 3);
+    self->mMenuManager.SetButtonPriority(0, MODE_SELECT_LOWER_MENU_MEMBER_BUTTON, 3);
+    self->mMenuManager.InitLabelTextBox(0, MODE_SELECT_LOWER_MENU_LEADER_LABEL, 0, FONT_FILE_15, -1, -1);
+    self->mMenuManager.PrintLabelText(0, MODE_SELECT_LOWER_MENU_LEADER_LABEL,
+                                      self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 3), 0x30, 0, 3, 1,
                                       FALSE);
-    self->mMenuManager.SetComponentPosition(0, 7, 0x36, 0x27);
+    self->mMenuManager.InitLabelTextBox(0, MODE_SELECT_LOWER_MENU_MEMBER_LABEL, 1, FONT_FILE_15, -1, -1);
+    self->mMenuManager.PrintLabelText(0, MODE_SELECT_LOWER_MENU_MEMBER_LABEL,
+                                      self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 4), 0x30, 0, 3, 1,
+                                      FALSE);
+    self->mMenuManager.InitLabelTextBox(0, MODE_SELECT_LOWER_MENU_PROMPT_LABEL, 2, FONT_FILE_15, -1, -1);
+    self->mMenuManager.PrintLabelText(0, MODE_SELECT_LOWER_MENU_PROMPT_LABEL,
+                                      self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 2), 0, 0, 0xb, 0,
+                                      FALSE);
+    self->mMenuManager.SetComponentPosition(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, 0x36, 0x27);
 }
 
 void CMultiPlayModeSelectScene::UpdateMenu() {
@@ -51,36 +55,36 @@ BOOL CMultiPlayModeSelectScene::UpdateKeyInput() {
     handled = 1;
     pressed = gKeyInput.GetPadKey()->mPressed;
     if ((u16) (pressed & PAD_KEY_B) != 0) {
-        OnButtonPressed(0);
+        OnButtonPressed(MODE_SELECT_LOWER_MENU_CLOSE_BUTTON);
     } else if ((u16) (pressed & PAD_KEY_A) != 0) {
-        if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
-            if (mMenuManager.GetComponentY(0, 7) == 0x27) {
+        if (this->mMenuManager.IsButtonVisible(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR) != FALSE) {
+            if (mMenuManager.GetComponentY(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR) == 0x27) {
                 OnButtonPressed(handled);
             } else {
-                OnButtonPressed(2);
+                OnButtonPressed(MODE_SELECT_LOWER_MENU_MEMBER_BUTTON);
             }
         }
     } else if ((u16) (pressed & PAD_KEY_DIRECTION_UP) != 0) {
-        if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
-            if (mMenuManager.GetComponentY(0, 7) != 0x27) {
+        if (this->mMenuManager.IsButtonVisible(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR) != FALSE) {
+            if (mMenuManager.GetComponentY(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR) != 0x27) {
                 StartSeqArc(SE_MEN_CURSOR_01);
-                (&mMenuManager)->SetComponentPosition(0, 7, 0x36, 0x27);
+                (&mMenuManager)->SetComponentPosition(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, 0x36, 0x27);
             }
         } else {
             StartSeqArc(SE_MEN_CURSOR_01);
-            mMenuManager.SetButtonVisible(0, 7, handled);
-            mMenuManager.SetComponentPosition(0, 7, 0x36, 0x57);
+            mMenuManager.SetButtonVisible(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, handled);
+            mMenuManager.SetComponentPosition(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, 0x36, 0x57);
         }
     } else if ((u16) (pressed & PAD_KEY_DIRECTION_DOWN) != 0) {
-        if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
-            if (mMenuManager.GetComponentY(0, 7) != 0x57) {
+        if (this->mMenuManager.IsButtonVisible(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR) != FALSE) {
+            if (mMenuManager.GetComponentY(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR) != 0x57) {
                 StartSeqArc(SE_MEN_CURSOR_01);
-                (&mMenuManager)->SetComponentPosition(0, 7, 0x36, 0x57);
+                (&mMenuManager)->SetComponentPosition(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, 0x36, 0x57);
             }
         } else {
             StartSeqArc(SE_MEN_CURSOR_01);
-            mMenuManager.SetButtonVisible(0, 7, handled);
-            mMenuManager.SetComponentPosition(0, 7, 0x36, 0x27);
+            mMenuManager.SetButtonVisible(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, handled);
+            mMenuManager.SetComponentPosition(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, 0x36, 0x27);
         }
     } else {
         handled = 0;
@@ -93,23 +97,23 @@ BOOL CMultiPlayModeSelectScene::OnButtonPressed(s32 buttonId) {
 
     handled = 1;
     switch (buttonId) {
-        case 1:
+        case MODE_SELECT_LOWER_MENU_LEADER_BUTTON:
             StartSeqArc(SE_COM_YES_01);
-            mMenuManager.SetButtonAnimation(0, 1, 1);
-            mMenuManager.SetButtonAnimation(0, 2, 0);
-            mMenuManager.SetComponentPosition(0, 7, 0x36, 0x27);
+            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_LEADER_BUTTON, 1);
+            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_MEMBER_BUTTON, 0);
+            mMenuManager.SetComponentPosition(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, 0x36, 0x27);
             RequestScene(SCENE_ID_MULTI_PLAY_DEOKISIS_CHECK);
             break;
-        case 2:
+        case MODE_SELECT_LOWER_MENU_MEMBER_BUTTON:
             StartSeqArc(SE_COM_YES_01);
             mMenuManager.SetButtonAnimation(0, handled, 0);
-            mMenuManager.SetButtonAnimation(0, 2, handled);
-            mMenuManager.SetComponentPosition(0, 7, 0x36, 0x57);
+            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_MEMBER_BUTTON, handled);
+            mMenuManager.SetComponentPosition(0, MODE_SELECT_LOWER_MENU_CHOICE_CURSOR, 0x36, 0x57);
             RequestScene(SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER);
             break;
-        case 0:
+        case MODE_SELECT_LOWER_MENU_CLOSE_BUTTON:
             StartSeqArc(SE_COM_NO_01);
-            mMenuManager.SetButtonAnimation(0, 0, handled);
+            mMenuManager.SetButtonAnimation(0, MODE_SELECT_LOWER_MENU_CLOSE_BUTTON, handled);
             RequestScene(handled);
             break;
         default:
