@@ -36,6 +36,7 @@ src/ov030/code_020d0a74.cpp:
 
 // provisional: file name and boundaries
 src/ov030/code_020d0a8c.cpp:
+    complete
     .text       start:0x020d0a8c end:0x020d2c44
     .rodata     start:0x020d5738 end:0x020d5798
     .init       start:0x020d58c4 end:0x020d58f0

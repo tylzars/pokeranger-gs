@@ -126,13 +126,13 @@ gSignMemoTouchRects kind:data(any) addr:0x020d5738
 gSignMemoLineColors kind:data(any) addr:0x020d5798 local
 __sinit_code_020d05e0.cpp kind:function(arm,size=0xa0) addr:0x020d57f8 local
 __sinit_code_020d0958.cpp kind:function(arm,size=0x2c) addr:0x020d5898 local
-__sinit_ov030_020d58c4 kind:function(arm,size=0x2c) addr:0x020d58c4
+__sinit_code_020d0a8c.cpp kind:function(arm,size=0x2c) addr:0x020d58c4 local
 __sinit_code_020d398c.cpp kind:function(arm,size=0x2c) addr:0x020d58f0 local
 __sinit_code_020d4054.cpp kind:function(arm,size=0x2c) addr:0x020d591c local
 __sinit_code_020d48c4.cpp kind:function(arm,size=0x2c) addr:0x020d5948 local
 .p__sinit_code_020d05e0.cpp kind:data(word) addr:0x020d5974 local
 .p__sinit_code_020d0958.cpp kind:data(word) addr:0x020d5978 local
-.p__sinit_ov030_020d58c4 kind:data(word) addr:0x020d597c
+.p__sinit_code_020d0a8c.cpp kind:data(word) addr:0x020d597c local
 .p__sinit_code_020d398c.cpp kind:data(word) addr:0x020d5980 local
 .p__sinit_code_020d4054.cpp kind:data(word) addr:0x020d5984 local
 .p__sinit_code_020d48c4.cpp kind:data(word) addr:0x020d5988 local
