@@ -105,19 +105,19 @@ void CFieldTargetObjectFallVertical::SetPlacementData(s32 kind, s32 dropDelay, s
     Vec2 *position;
     CActor *shadow;
 
-    if (dropDelay == 0xffff) {
+    if (dropDelay == TARGET_PLACEMENT_VALUE_UNSET) {
         dropDelay = 0;
     }
-    if (repeatDelay == 0xffff) {
+    if (repeatDelay == TARGET_PLACEMENT_VALUE_UNSET) {
         repeatDelay = 0x100;
     }
-    if (dropHeight == 0xffff) {
+    if (dropHeight == TARGET_PLACEMENT_VALUE_UNSET) {
         dropHeight = 0x180;
     }
-    if (fallSpeed == 0xffff) {
+    if (fallSpeed == TARGET_PLACEMENT_VALUE_UNSET) {
         fallSpeed = 4;
     }
-    if (range == 0xffff) {
+    if (range == TARGET_PLACEMENT_VALUE_UNSET) {
         range = 0x40;
     }
     CFieldTargetObject::SetPlacementData(kind, dropDelay, repeatDelay, dropHeight, fallSpeed, range);

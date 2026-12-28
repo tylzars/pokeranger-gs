@@ -27,6 +27,10 @@ struct Vec2;
 #define TARGET_PARAM_NO_SHADOW 8
 #define TARGET_PARAM_DARK_SPOT 0x10
 #define TARGET_PARAM_SKIP_RESTORE 0x20
+
+// SetPlacementData: the map gives no value, the class takes its own
+#define TARGET_PLACEMENT_VALUE_UNSET 0xffff
+
 class CFieldContext;
 class CFieldTargetObject : public CFieldActor, public IFieldTouchInputListener {
 public:

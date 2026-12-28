@@ -81,7 +81,7 @@ void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CComm
 
 void CFieldTargetObjectClumbleFloor::SetPlacementData(s32 kind, s32 collapseFrames, s32 placementValue2,
                                                       u16 placementValue3, u16 placementValue4, u16 placementValue5) {
-    if (collapseFrames == 0xffff) {
+    if (collapseFrames == TARGET_PLACEMENT_VALUE_UNSET) {
         collapseFrames = 0x78;
     }
     CFieldTargetObject::SetPlacementData(kind, collapseFrames, placementValue2, placementValue3, placementValue4,

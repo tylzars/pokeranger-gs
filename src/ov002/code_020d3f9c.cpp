@@ -218,7 +218,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
     } else {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
-    mMapKind = 0xffff;
+    mMapKind = MAP_KIND_NONE;
     RegisterPokemonSkillSyscalls();
     mForcesPartyReload = 0;
     mEffectManage.mFadeState = FIELD_FADE_NONE;
@@ -263,7 +263,7 @@ void CFieldContext::InitManagers(struct FieldManageCapacities *info) {
     mNextSceneId = -1;
     mActiveFlags = -1;
     mIsGameOver = FALSE;
-    mMapMessageFileId = 0xffff;
+    mMapMessageFileId = FIELD_MAP_FILE_NONE;
     mMapKind = MAP_KIND_OUTDOORS;
     mWeather = WEATHER_NONE;
     mEffectDataManage.Init(0x20);
@@ -331,9 +331,9 @@ void CFieldContext::ReleaseField() {
         mChapterScriptBuffer = NULL;
     }
     messageFileId = mMapMessageFileId;
-    if (messageFileId != 0xffff) {
+    if (messageFileId != FIELD_MAP_FILE_NONE) {
         gMessageFiles.Unload(messageFileId);
-        mMapMessageFileId = 0xffff;
+        mMapMessageFileId = FIELD_MAP_FILE_NONE;
     }
     if (mPartyNpcVramBlocks) {
         for (i = 0; i < 2; i++) {
@@ -820,7 +820,7 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
     gTargetBlockCollisions.mFirst = NULL;
     gNpcCollisions.mFirst = NULL;
     oldMapKind = mMapKind;
-    if (oldMapKind == 0xffff ||
+    if (oldMapKind == MAP_KIND_NONE ||
         !(GetMapKindParty(oldMapKind) == GetMapKindParty(params->mMapKind) && mForcesPartyReload == 0)) {
         if (GetPlayer(-1)->mRideKind < 0) {
             ReleaseParty();
@@ -1137,11 +1137,11 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     } else {
         mTargetObjectScript.Unload();
     }
-    if (mMapMessageFileId != 0xffff) {
+    if (mMapMessageFileId != FIELD_MAP_FILE_NONE) {
         gMessageFiles.Unload(mMapMessageFileId);
     }
     if (params->mMessageFileNumber == FIELD_MAP_FILE_NONE) {
-        mMapMessageFileId = 0xffff;
+        mMapMessageFileId = FIELD_MAP_FILE_NONE;
     } else {
         gMessageFiles.FindOrLoad(params->mMessageFileNumber + MESSAGE_FILE_FIELD_EMPTY);
         mMapMessageFileId = params->mMessageFileNumber + MESSAGE_FILE_FIELD_EMPTY;
@@ -1626,9 +1626,9 @@ void CFieldContext::UnloadMap() {
     mCollisionFile.Unload();
     mMapEventScript.Unload();
     messageFileId = mMapMessageFileId;
-    if (messageFileId != 0xffff) {
+    if (messageFileId != FIELD_MAP_FILE_NONE) {
         gMessageFiles.Unload(messageFileId);
-        mMapMessageFileId = 0xffff;
+        mMapMessageFileId = FIELD_MAP_FILE_NONE;
     }
     mTargetObjectScript.Unload();
     mNpcScript.Unload();

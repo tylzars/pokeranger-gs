@@ -61,6 +61,8 @@ struct MapActorPlacement {
 #define MAP_KIND_HOUSE 6
 #define MAP_KIND_LOBBY 10
 #define MAP_KIND_SLOW_WALK 11
+// CFieldContext.mMapKind before the first map is entered
+#define MAP_KIND_NONE 0xffff
 // Rows of the field map table the code names itself: the places of the region map, and the lobby before and after
 // quest 23.
 #define MAP_ID_COCONA_VILLAGE 12
@@ -136,7 +138,7 @@ struct MapEnterPlayer {
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ struct Vec2 mPosition;
 };
-// The file numbers of MapEnterParams: no such file for the map
+// The file numbers of MapEnterParams and CFieldContext.mMapMessageFileId: no such file for the map
 #define FIELD_MAP_FILE_NONE 0xffff
 
 // Which map to enter and how.

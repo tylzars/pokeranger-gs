@@ -89,18 +89,18 @@ void CFieldTargetObjectFallRock::SetPlacementData(s32 kind, s32 startFrame, s32 
     s32 givenHeight;
     u16 height;
 
-    if (startFrame == 0xffff) {
+    if (startFrame == TARGET_PLACEMENT_VALUE_UNSET) {
         startFrame = 0;
     }
     givenHeight = dropHeight;
-    if (intervalFrames == 0xffff) {
+    if (intervalFrames == TARGET_PLACEMENT_VALUE_UNSET) {
         intervalFrames = 0x100;
     }
-    if (givenHeight == 0xffff) {
+    if (givenHeight == TARGET_PLACEMENT_VALUE_UNSET) {
         dropHeight = 0x180;
     }
     height = dropHeight;
-    if (fallSpeed == 0xffff) {
+    if (fallSpeed == TARGET_PLACEMENT_VALUE_UNSET) {
         fallSpeed = 4;
     }
     CFieldTargetObject::SetPlacementData(kind, startFrame, intervalFrames, height, fallSpeed, placementValue5);

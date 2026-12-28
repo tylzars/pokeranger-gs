@@ -112,19 +112,19 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
 void CFieldTargetObjectFallIcicle::SetPlacementData(s32 kind, s32 startFrame, s32 waitFrames, u16 dropHeight,
                                                     u16 fallSpeed, u16 range) {
 
-    if (startFrame == 0xffff) {
+    if (startFrame == TARGET_PLACEMENT_VALUE_UNSET) {
         startFrame = 0;
     }
-    if (waitFrames == 0xffff) {
+    if (waitFrames == TARGET_PLACEMENT_VALUE_UNSET) {
         waitFrames = 0x100;
     }
-    if (dropHeight == 0xffff) {
+    if (dropHeight == TARGET_PLACEMENT_VALUE_UNSET) {
         dropHeight = 0x180;
     }
-    if (fallSpeed == 0xffff) {
+    if (fallSpeed == TARGET_PLACEMENT_VALUE_UNSET) {
         fallSpeed = 4;
     }
-    if (range == 0xffff) {
+    if (range == TARGET_PLACEMENT_VALUE_UNSET) {
         range = 0x40;
     }
     CFieldTargetObject::SetPlacementData(kind, startFrame, waitFrames, dropHeight, fallSpeed, range);
