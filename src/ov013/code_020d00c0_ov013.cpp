@@ -122,7 +122,13 @@ void CSubMap003Scene::LoadResource() {
     for (s32 j = 0; j < 7; j++) {
         mAreaAnimIds[j] = animIds[j];
     }
-    s32 buttonPairs[7][2] = {{3, -1}, {4, 0}, {5, 1}, {6, -1}, {7, -1}, {8, 2}, {9, -1}};
+    s32 buttonPairs[7][2] = {{SUB_MAP_003_MENU_AREA_1_BUTTON, -1},
+                             {SUB_MAP_003_MENU_AREA_2_BUTTON, SUB_MAP_003_MENU_AREA_2_IMAGE},
+                             {SUB_MAP_003_MENU_AREA_3_BUTTON, SUB_MAP_003_MENU_AREA_3_IMAGE},
+                             {SUB_MAP_003_MENU_AREA_4_BUTTON, -1},
+                             {SUB_MAP_003_MENU_AREA_5_BUTTON, -1},
+                             {SUB_MAP_003_MENU_AREA_6_BUTTON, SUB_MAP_003_MENU_AREA_6_IMAGE},
+                             {SUB_MAP_003_MENU_AREA_7_BUTTON, -1}};
     for (s32 k = 0, flagIndex = 23; k < 7; k++, flagIndex++) {
         if (mAreaFlags[flagIndex] == 0) {
             s32 buttonId = buttonPairs[k][0];
@@ -299,48 +305,48 @@ void CSubMap003Scene::UpdateAreaButtons() {
     s32 buttonId = mMenuManager.GetPressedButtonId(1);
     s32 mapId = -1;
     struct SubMap003Areas areas = {207,
-                                   3,
+                                   SUB_MAP_003_MENU_AREA_1_BUTTON,
                                    -1,
                                    SUB_MAP_003_MENU_ANIM_AREA_HOUSE,
                                    -1,
                                    SUB_MAP_003_MENU_ANIM_AREA_HOUSE_SELECTED,
                                    218,
-                                   4,
-                                   0,
+                                   SUB_MAP_003_MENU_AREA_2_BUTTON,
+                                   SUB_MAP_003_MENU_AREA_2_IMAGE,
                                    SUB_MAP_003_MENU_ANIM_AREA_POINT,
                                    SUB_MAP_003_MENU_ANIM_AREA_2_IMAGE,
                                    SUB_MAP_003_MENU_ANIM_AREA_POINT_SELECTED,
                                    219,
-                                   5,
-                                   1,
+                                   SUB_MAP_003_MENU_AREA_3_BUTTON,
+                                   SUB_MAP_003_MENU_AREA_3_IMAGE,
                                    SUB_MAP_003_MENU_ANIM_AREA_POINT,
                                    SUB_MAP_003_MENU_ANIM_AREA_3_IMAGE,
                                    SUB_MAP_003_MENU_ANIM_AREA_POINT_SELECTED,
                                    237,
-                                   6,
+                                   SUB_MAP_003_MENU_AREA_4_BUTTON,
                                    -1,
                                    SUB_MAP_003_MENU_ANIM_AREA_CAVE,
                                    -1,
                                    SUB_MAP_003_MENU_ANIM_AREA_CAVE_SELECTED,
                                    220,
-                                   7,
+                                   SUB_MAP_003_MENU_AREA_5_BUTTON,
                                    -1,
                                    SUB_MAP_003_MENU_ANIM_AREA_CAVE,
                                    -1,
                                    SUB_MAP_003_MENU_ANIM_AREA_CAVE_SELECTED,
                                    249,
-                                   8,
-                                   2,
+                                   SUB_MAP_003_MENU_AREA_6_BUTTON,
+                                   SUB_MAP_003_MENU_AREA_6_IMAGE,
                                    SUB_MAP_003_MENU_ANIM_AREA_POINT,
                                    SUB_MAP_003_MENU_ANIM_AREA_6_IMAGE,
                                    SUB_MAP_003_MENU_ANIM_AREA_POINT_SELECTED,
                                    251,
-                                   9,
+                                   SUB_MAP_003_MENU_AREA_7_BUTTON,
                                    -1,
                                    SUB_MAP_003_MENU_ANIM_AREA_CAVE,
                                    -1,
                                    SUB_MAP_003_MENU_ANIM_AREA_CAVE_SELECTED};
-    if (buttonId >= 3 && buttonId <= 9) {
+    if (buttonId >= SUB_MAP_003_MENU_AREA_1_BUTTON && buttonId <= SUB_MAP_003_MENU_AREA_7_BUTTON) {
         s32 area = buttonId - 3;
         if (mAreaFlags[area + 0x17] == 1 && mSelectedIndex != area) {
             snd->StartSeqArc(SE_MEN_CURSOR_01);

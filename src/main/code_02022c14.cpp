@@ -915,13 +915,13 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             effect = CreateFilter(effectId);
             break;
         case ENV_EFFECT_TRAVEL_EMITTER_WIDE:
-        case 0x5c:
+        case ENV_EFFECT_TRAVEL_EMITTER_PINK_WIDE:
         case ENV_EFFECT_CHAPTER_34_TRAVEL_EMITTER:
             params->mParamIndex = 0x18;
             AddEmitter(effectId, params);
             return effect;
         case ENV_EFFECT_TRAVEL_EMITTER_TALL:
-        case 0x5b:
+        case ENV_EFFECT_TRAVEL_EMITTER_PINK_TALL:
             params->mParamIndex = 0x19;
             AddEmitter(effectId, params);
             return effect;
@@ -999,14 +999,14 @@ s32 EnvEffectManage::AddPresetParamPrimWrapper(s32 effectId, EnvEffectParams *pa
 
     presetId = effectId;
     switch (presetId) {
-        case 0x34:
+        case ENV_EFFECT_THUNDER_STRIKE:
             gSoundManager.StartSeqArc(SE_FLD_THUNDER_01);
             break;
-        case 0x59:
-        case 0x5a:
-        case 0x5b:
-        case 0x5c:
-        case 0x5d:
+        case ENV_EFFECT_TRAVEL_EMITTER_TALL:
+        case ENV_EFFECT_TRAVEL_EMITTER_WIDE:
+        case ENV_EFFECT_TRAVEL_EMITTER_PINK_TALL:
+        case ENV_EFFECT_TRAVEL_EMITTER_PINK_WIDE:
+        case ENV_EFFECT_CHAPTER_34_TRAVEL_EMITTER:
             presetId = 0;
             break;
     }
@@ -3945,11 +3945,14 @@ void EnvEffectManage::AddEffectAt(s32 effectId, s32 screenX, s32 screenY, CSkyAc
         effectId == ENV_EFFECT_VOLCANO_ALT_DELAYED || effectId == ENV_EFFECT_CHAPTER_38_GROWING_PRIM ||
         effectId == ENV_EFFECT_CHAPTER_38_GROWING_PRIM_ALT || effectId == ENV_EFFECT_CHAPTER_29_COLOR_BURST ||
         effectId == 0x8b || effectId == ENV_EFFECT_CHAPTER_9_LOOP_EMITTER || effectId == 0x95 || effectId == 0x92 ||
-        effectId == 0x93 || effectId == ENV_EFFECT_LANDING_DUST_EMITTER || effectId == 0x52 ||
-        effectId == ENV_EFFECT_CHAPTER_38_SMALL_PRIM || effectId == ENV_EFFECT_CHAPTER_38_WIDE_PRIM ||
-        effectId == 0x5b || effectId == 0x5c || effectId == ENV_EFFECT_CHAPTER_34_TRAVEL_EMITTER || effectId == 0x53 ||
-        effectId == ENV_EFFECT_MASS_EMITTER_PARTICLE || effectId == ENV_EFFECT_DIVE_SPLASH || effectId == 0x9b ||
-        effectId == ENV_EFFECT_ROAR || effectId == 0x96 || effectId == 0x97 || effectId == 0x98 ||
+        effectId == 0x93 || effectId == ENV_EFFECT_LANDING_DUST_EMITTER ||
+        effectId == ENV_EFFECT_ELECTRIC_SPARK_SMALL || effectId == ENV_EFFECT_CHAPTER_38_SMALL_PRIM ||
+        effectId == ENV_EFFECT_CHAPTER_38_WIDE_PRIM || effectId == ENV_EFFECT_TRAVEL_EMITTER_PINK_TALL ||
+        effectId == ENV_EFFECT_TRAVEL_EMITTER_PINK_WIDE || effectId == ENV_EFFECT_CHAPTER_34_TRAVEL_EMITTER ||
+        effectId == ENV_EFFECT_CHAPTER_34_PINK_CLOUD || effectId == ENV_EFFECT_MASS_EMITTER_PARTICLE ||
+        effectId == ENV_EFFECT_DIVE_SPLASH || effectId == ENV_EFFECT_CHAPTER_11_ELECTRICITY ||
+        effectId == ENV_EFFECT_ROAR || effectId == ENV_EFFECT_SKY_EVENT_10_LIGHT_RED ||
+        effectId == ENV_EFFECT_SKY_EVENT_10_LIGHT_BLUE || effectId == ENV_EFFECT_SKY_EVENT_10_LIGHT_YELLOW ||
         effectId == ENV_EFFECT_SKY_EVENT_10_ACTOR_PRIM || effectId == ENV_EFFECT_POKEMON_TELEPORT_ALT ||
         effectId == ENV_EFFECT_POKEMON_TELEPORT_BIG || effectId == ENV_EFFECT_SKY_RAY_GROUP_THIRD ||
         effectId == ENV_EFFECT_POKEMON_TELEPORT) {
