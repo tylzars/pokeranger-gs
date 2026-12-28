@@ -425,7 +425,7 @@ s32 CDemoObject::CDraw::SetupDraw(s32 depth, struct Vec2 *view) {
     return 1;
 }
 
-// non-matching: regs, sched
+// non-matching: sched
 void CDemoObject::CDraw::SubmitDraw(IDrawableListener *listener) {
     struct DemoTextureData *textureData;
     struct TexturePalette *palette;
@@ -434,12 +434,6 @@ void CDemoObject::CDraw::SubmitDraw(IDrawableListener *listener) {
     CTexture *sizeTexture;
     s32 width;
     s32 height;
-    u16 texCoordS;
-    s16 top;
-    s16 left;
-    s16 right;
-    u16 texCoordT;
-    s16 bottom;
 
     textureData = mTextureData;
     if (!textureData) {
@@ -456,21 +450,17 @@ void CDemoObject::CDraw::SubmitDraw(IDrawableListener *listener) {
     sizeTexture = mTextureData->mTexture;
     width = 8 << sizeTexture->mWidthCode;
     height = 8 << sizeTexture->mHeightCode;
+    s32 halfWidth = width >> 1;
+    s32 halfHeight = height >> 1;
     G3_Begin(1);
-    reg_G3_TEXCOORD = 0;
-    left = -(width >> 1);
-    top = -(height >> 1);
-    right = width >> 1;
-    bottom = height >> 1;
-    texCoordS = width << 0x14 >> 0x10;
-    G3_Vtx(left, top, 0);
-    texCoordT = height << 0x14 >> 0x10;
-    reg_G3_TEXCOORD = texCoordS;
-    G3_VtxXY(right, top);
-    reg_G3_TEXCOORD = texCoordS | (texCoordT << 0x10);
-    G3_VtxXY(right, bottom);
-    reg_G3_TEXCOORD = texCoordT << 0x10;
-    G3_VtxXY(left, bottom);
+    G3_TexCoord(0, 0);
+    G3_Vtx(-halfWidth, -halfHeight, 0);
+    G3_TexCoord(width << 12, 0);
+    G3_VtxXY(halfWidth, -halfHeight);
+    G3_TexCoord(width << 12, height << 12);
+    G3_VtxXY(halfWidth, halfHeight);
+    G3_TexCoord(0, height << 12);
+    G3_VtxXY(-halfWidth, halfHeight);
     G3_End();
     if (!listener) {
         return;
