@@ -88,7 +88,8 @@ void DWC_Http_StartThread(struct Http *http, s32 priority) {
     if (http->mThread.mId != 0 && !OS_IsThreadTerminated(&http->mThread)) {
         return;
     }
-    OS_CreateThread(&http->mThread, DWCi_Http_Thread, http, &http->mInitFlag, 0x1000, priority);
+    OS_CreateThread(&http->mThread, DWCi_Http_Thread, http, http->mStack + sizeof(http->mStack), sizeof(http->mStack),
+                    priority);
     OS_WakeupThreadDirect(&http->mThread);
 }
 

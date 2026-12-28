@@ -13,7 +13,8 @@
 
 #pragma thumb on
 
-SOCConfig gEssidSocketConfig = {{0, 0, 0, 1},
+SOCConfig gEssidSocketConfig = {0,
+                                0x100,
                                 (SocketAllocFn) AllocSocketMemory,
                                 FreeSocketMemory,
                                 0,

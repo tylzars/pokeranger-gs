@@ -1,7 +1,6 @@
+#include "main/code_02067d74.h"
 #include "code_020d0c84.h"
 #include "ov027/code_020d00c0_ov027.h"
-
-void _Z16InitRc4ByteStateP12Rc4ByteStatePhj(struct Rc4ByteState *state, u8 *key, u32 keyLength);
 
 void DecryptBeaconData(void *source, void *dest) {
     union {

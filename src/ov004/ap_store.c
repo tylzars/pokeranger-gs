@@ -216,7 +216,8 @@ void WriteApWorkFromSimpleStartResult(const SimpleStartResult *simpleStartResult
     s32 keyLength;
     s32 keyIndex;
 
-    MI_CpuFill8(&store->mWorkCopy.mEntry, 0, 0xef);
+    MI_CpuFill8(&store->mWorkCopy.mEntry, 0,
+                sizeof(store->mWorkCopy.mEntry) - sizeof(store->mWorkCopy.mEntry.mEntrySetBits));
     MI_CpuCopy8(simpleStartResult, store->mWorkCopy.mEntry.mSsids, sizeof(*store->mWorkCopy.mEntry.mSsids));
     switch (simpleStartResult->mKind) {
         case SIMPLE_START_RESULT_KIND_WEP_KEY_5_BYTES:
@@ -250,7 +251,7 @@ void WriteApWorkFromSimpleStartResult(const SimpleStartResult *simpleStartResult
 void WriteApWorkFromAossResult(const u8 *response) {
     ApWorkCopy *work = &gApStore->mWorkCopy;
 
-    MI_CpuFill8(work, 0, 239);
+    MI_CpuFill8(work, 0, sizeof(work->mEntry) - sizeof(work->mEntry.mEntrySetBits));
     MI_CpuCopy8(response, work->mEntry.mWep2Keys[0], sizeof(work->mEntry.mWep2Keys[0]));
     MI_CpuCopy8(response + 6, work->mEntry.mWep2Keys[1], sizeof(work->mEntry.mWep2Keys[1]));
     MI_CpuCopy8(response + 12, work->mEntry.mWep2Keys[2], sizeof(work->mEntry.mWep2Keys[2]));

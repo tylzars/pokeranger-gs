@@ -73,7 +73,7 @@ struct NceOamEntry;
 
 // The six bytes an NCE file holds per OAM entry.
 struct NceOamEntry {
-    /* 0 */ u8 pad_00[0x6];
+    /* 0 */ u16 mAttr[3];
 };
 
 #ifdef __cplusplus

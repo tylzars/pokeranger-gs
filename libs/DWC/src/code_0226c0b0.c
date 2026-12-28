@@ -9,6 +9,7 @@
 #include "ov004/application.h"
 #include "main/alloc_memory.h"
 #include "access_point_manager.h"
+#include "heap_cpp_names.h"
 
 struct AutoConnectMemoryBlocks gAutoConnectMemoryBlocks;
 
@@ -47,15 +48,12 @@ s32 UpdateInetConnect(struct InetConnect *work) {
     return 3;
 }
 
-s32 _ZN5CHeap5AllocEii();
-s32 _ZN5CHeap4FreeEPv(void *heap, void *block);
-
 void *AllocDwcMemory(s32 name, s32 size, s32 align) {
     OSIntrMode intrMode;
     void *block;
 
     intrMode = OS_DisableInterrupts();
-    block = (void *) _ZN5CHeap5AllocEii(&gInetHeap, size, align);
+    block = _ZN5CHeap5AllocEii(&gInetHeap, size, align);
     OS_RestoreInterrupts(intrMode);
     return block;
 }
@@ -82,7 +80,7 @@ s32 DWC_AC_Create(struct DWCACConfig *config) {
     DWCNetcheckParam *netCheckParam;
     s32 result;
 
-    gAutoConnectMemoryBlocks.mHold = config->mAlloc(1, 0x24);
+    gAutoConnectMemoryBlocks.mHold = config->mAlloc(1, sizeof(*gAutoConnectMemoryBlocks.mHold));
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mHold, sizeof(*gAutoConnectMemoryBlocks.mHold));
     hold = gAutoConnectMemoryBlocks.mHold;
     hold->mAlloc = config->mAlloc;

@@ -9,6 +9,7 @@
 #include "code_022a74dc.h"
 #include "tcp_ip_stack.h"
 #include "code_022a7a88.h"
+#include "https_session_upkeep.h"
 
 const u8 gNoCertificateAlert[8] = {SSL_RECORD_ALERT,        SSL_VERSION_MAJOR,        0, 0, 2,
                                    SSL_ALERT_LEVEL_WARNING, SSL_ALERT_NO_CERTIFICATE, 0};
@@ -77,7 +78,7 @@ void SendOfferRecord(CPSSoc *connection) {
     ReuseHttpsEntryByAddress(httpsState, connection->mRemoteIp, connection->mRemotePort);
     if (httpsState->mReusedEntry != 0) {
         cursor[0x22] = 0x20;
-        MI_CpuCopy8(httpsState->mDerivedBytes, cursor + 0x23, 0x20);
+        MI_CpuCopy8(httpsState->mDerivedBytes, cursor + 0x23, sizeof(gHttpsEntries[0].mSessionId));
         cursor += 0x43;
     } else {
         byteCursor = cursor + 0x22;

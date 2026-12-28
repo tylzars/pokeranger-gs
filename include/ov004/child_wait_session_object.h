@@ -13,10 +13,14 @@ typedef struct TransferSharedEntry {
 // The session view of the transfer session: its shared entries, block number, channel, state, handshake and multiboot
 // game registry.
 typedef struct TransferSessionState {
-    /* 000 */ TransferSharedEntry mSendEntryStorage;
-    /* 044 */ u8 pad_44[0xbc];
-    /* 100 */ TransferSharedEntry mSharedEntries[2];
-    /* 188 */ u8 pad_188[0x78];
+    union {
+        /* 000 */ TransferSharedEntry mSendEntryStorage;
+        /* 000 */ u8 mSendArea[0x100];
+    };
+    union {
+        /* 100 */ TransferSharedEntry mSharedEntries[2];
+        /* 100 */ u8 mSharedArea[0x100];
+    };
     /* 200 */ u16 mBlockNumber;
     /* 202 */ u16 mUnused202;
     /* 204 */ u32 mStallCount;

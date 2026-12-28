@@ -384,8 +384,10 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
                         if (IsSameMacAddress(result->mMacAddress, entries[entryNo].mMessage.mMacAddress)) {
                             entries[entryNo].mMessage.mGameInfoLength = result->mGameInfoLength;
                             entries[entryNo].mMessage.mGameInfo = result->mGameInfo;
-                            DC_InvalidateRange(&work->mScanEntries[entryNo], 0xc0);
-                            MI_DmaCopy16(gWirelessDmaNo, work->mScanBuffer, &work->mScanEntries[entryNo], 0xc0);
+                            DC_InvalidateRange(&work->mScanEntries[entryNo].mBssDesc,
+                                               sizeof(work->mScanEntries[entryNo].mBssDesc));
+                            MI_DmaCopy16(gWirelessDmaNo, work->mScanBuffer, &work->mScanEntries[entryNo].mBssDesc,
+                                         sizeof(work->mScanEntries[entryNo].mBssDesc));
                             work->mLastScanEntry = entryNo;
                             goto done;
                         }
@@ -393,8 +395,10 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
                     if (entryNo < 16) {
                         work->mScanEntryCount = entryNo + 1;
                         MIi_CpuCopy16(result, &entries[entryNo].mMessage, 0xb8);
-                        DC_InvalidateRange(&work->mScanEntries[entryNo], 0xc0);
-                        MI_DmaCopy16(gWirelessDmaNo, work->mScanBuffer, &work->mScanEntries[entryNo], 0xc0);
+                        DC_InvalidateRange(&work->mScanEntries[entryNo].mBssDesc,
+                                           sizeof(work->mScanEntries[entryNo].mBssDesc));
+                        MI_DmaCopy16(gWirelessDmaNo, work->mScanBuffer, &work->mScanEntries[entryNo].mBssDesc,
+                                     sizeof(work->mScanEntries[entryNo].mBssDesc));
                         work->mLastScanEntry = entryNo;
                     }
                 done:

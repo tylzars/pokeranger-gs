@@ -32,7 +32,7 @@ BOOL StartDownloadAuth(void) {
 s32 UpdateDownloadAuth(void) {
     s32 state;
     s32 errorCode;
-    s32 response[113];
+    DWCAuthResult response;
 
     if (gDownloadAuthWork == NULL) {
         return DOWNLOAD_AUTH_NONE;
@@ -52,10 +52,10 @@ s32 UpdateDownloadAuth(void) {
             gDownloadAuthWork = NULL;
             return DOWNLOAD_AUTH_ABORTED;
         default:
-            DWC_Auth_GetResult(response);
+            DWC_Auth_GetResult(&response);
             DWC_Auth_Destroy();
             DWC_Free(4, gDownloadAuthWork, 0x1e20);
-            errorCode = response[0];
+            errorCode = response.mReturncode;
             gDownloadAuthWork = NULL;
             DWCi_SetError(2, errorCode);
             return DOWNLOAD_AUTH_FAILED;

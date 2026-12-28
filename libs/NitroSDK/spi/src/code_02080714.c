@@ -69,7 +69,7 @@ void RTC_Init(void) {
     PXI_SetFifoRecvCallback(RTC_PXI_TAG, RtcCommonCallback);
 }
 
-s32 RTC_GetDateAsync(RTCDate *date, s32 (*callback)(...), s32 arg) {
+s32 RTC_GetDateAsync(RTCDate *date, RTCCallback callback, s32 arg) {
     s32 interruptState;
 
     interruptState = OS_DisableInterrupts();
@@ -82,7 +82,7 @@ s32 RTC_GetDateAsync(RTCDate *date, s32 (*callback)(...), s32 arg) {
     gClockRequest.command = RTC_COMMAND_GET_DATE;
     gClockRequest.index = 0;
     gClockRequest.buffer = date;
-    gClockRequest.cb = (RTCCallback) callback;
+    gClockRequest.cb = callback;
     gClockRequest.arg = arg;
     return RTCi_ReadRawDateAsync() != 0 ? RTC_RESULT_SUCCESS : RTC_RESULT_SEND_ERROR;
 }
@@ -90,7 +90,7 @@ s32 RTC_GetDateAsync(RTCDate *date, s32 (*callback)(...), s32 arg) {
 RTCResult RTC_GetDate(RTCDate *date) {
     s32 result;
 
-    result = RTC_GetDateAsync(date, (s32(*)(...)) RtcGetResultCallback, 0);
+    result = RTC_GetDateAsync(date, RtcGetResultCallback, 0);
     gClockRequest.mCommonResult = result;
     if (result == 0) {
         MicWaitBusy();
@@ -98,7 +98,7 @@ RTCResult RTC_GetDate(RTCDate *date) {
     return gClockRequest.mCommonResult;
 }
 
-s32 RTC_GetTimeAsync(RTCTime *time, s32 (*callback)(...), s32 arg) {
+s32 RTC_GetTimeAsync(RTCTime *time, RTCCallback callback, s32 arg) {
     s32 interruptState;
 
     interruptState = OS_DisableInterrupts();
@@ -111,7 +111,7 @@ s32 RTC_GetTimeAsync(RTCTime *time, s32 (*callback)(...), s32 arg) {
     gClockRequest.command = RTC_COMMAND_GET_TIME;
     gClockRequest.index = 0;
     gClockRequest.buffer = time;
-    gClockRequest.cb = (RTCCallback) callback;
+    gClockRequest.cb = callback;
     gClockRequest.arg = arg;
     return RTCi_ReadRawTimeAsync() != 0 ? RTC_RESULT_SUCCESS : RTC_RESULT_SEND_ERROR;
 }
@@ -119,7 +119,7 @@ s32 RTC_GetTimeAsync(RTCTime *time, s32 (*callback)(...), s32 arg) {
 RTCResult RTC_GetTime(RTCTime *time) {
     s32 result;
 
-    result = RTC_GetTimeAsync(time, (s32(*)(...)) RtcGetResultCallback, 0);
+    result = RTC_GetTimeAsync(time, RtcGetResultCallback, 0);
     gClockRequest.mCommonResult = result;
     if (result == 0) {
         MicWaitBusy();

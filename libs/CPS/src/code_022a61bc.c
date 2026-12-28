@@ -14,6 +14,7 @@
 #include "code_022a6084.h"
 #include "code_022a9d08.h"
 #include "code_022a7a88.h"
+#include "https_session_upkeep.h"
 
 void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
     u8 idLength;
@@ -26,7 +27,7 @@ void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
         if (idLength != 0x20) {
             httpsState->mReusedEntry = 0;
         } else {
-            MI_CpuCopy8(message, httpsState->mDerivedBytes, 0x20);
+            MI_CpuCopy8(message, httpsState->mDerivedBytes, sizeof(gHttpsEntries[0].mSessionId));
             ReuseHttpsEntryBySessionId(httpsState);
         }
         message += idLength;

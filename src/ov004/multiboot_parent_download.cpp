@@ -29,7 +29,7 @@ void InitMultiBootParentComm(u32 ggid, u32 tgid) {
     MI_CpuCopy8(ownerInfo.nickName, userInfo.mName, ownerInfo.nickNameLength << 1);
     userInfo.mPlayerNo = 0;
     MultiBootParentHeader clearedHeader = {0};
-    *(MultiBootParentHeader *) gMultiBootParent = clearedHeader;
+    gMultiBootParent->mHeader = clearedHeader;
     gMultiBootParent->mMultiBootWorkPointer = gMultiBootParent->mCommWork;
     if (MB_Init(gMultiBootParent->mMultiBootWorkPointer, &userInfo, ggid, tgid, 2) != 0) {
         OS_Terminate();
@@ -56,12 +56,12 @@ static inline void ClearMultiBootChildMasks(s32 childAid) {
 
     keepMask = ~(1 << childAid);
     interrupts = OS_DisableInterrupts();
-    gMultiBootParent->mConnectedMask &= keepMask;
-    gMultiBootParent->mRequestedMask &= keepMask;
-    gMultiBootParent->mDownloadPendingMask &= keepMask;
-    gMultiBootParent->mDownloadStartedMask &= keepMask;
-    gMultiBootParent->mSendCompleteMask &= keepMask;
-    gMultiBootParent->mBootedMask &= keepMask;
+    gMultiBootParent->mHeader.mConnectedMask &= keepMask;
+    gMultiBootParent->mHeader.mRequestedMask &= keepMask;
+    gMultiBootParent->mHeader.mDownloadPendingMask &= keepMask;
+    gMultiBootParent->mHeader.mDownloadStartedMask &= keepMask;
+    gMultiBootParent->mHeader.mSendCompleteMask &= keepMask;
+    gMultiBootParent->mHeader.mBootedMask &= keepMask;
     OS_RestoreInterrupts(interrupts);
 }
 
@@ -112,8 +112,8 @@ void KickMultiBootChild(s32 aid) {
         MB_DisconnectChild(aid);
     } else {
         savedInterrupts = OS_DisableInterrupts();
-        gMultiBootParent->mRequestedMask &= ~(1 << aid);
-        gMultiBootParent->mConnectedMask &= ~(1 << aid);
+        gMultiBootParent->mHeader.mRequestedMask &= ~(1 << aid);
+        gMultiBootParent->mHeader.mConnectedMask &= ~(1 << aid);
         OS_RestoreInterrupts(savedInterrupts);
     }
 }
@@ -126,8 +126,8 @@ void StartMultiBootChildDownload(s32 aid) {
         MB_DisconnectChild(aid);
     } else {
         savedInterrupts = OS_DisableInterrupts();
-        gMultiBootParent->mDownloadPendingMask &= ~(1 << aid);
-        gMultiBootParent->mDownloadStartedMask |= 1 << aid;
+        gMultiBootParent->mHeader.mDownloadPendingMask &= ~(1 << aid);
+        gMultiBootParent->mHeader.mDownloadStartedMask |= 1 << aid;
         OS_RestoreInterrupts(savedInterrupts);
     }
 }
@@ -137,9 +137,9 @@ void StartMultiBootDownloads(void) {
 
     SetMultiBootParentState(MULTIBOOT_PARENT_STATE_DOWNLOADING);
     for (aid = 1; aid < 0x10; aid++) {
-        if ((gMultiBootParent->mConnectedMask & (1 << aid)) != 0) {
-            if ((gMultiBootParent->mRequestedMask & (1 << aid)) == 0) {
-                if ((gMultiBootParent->mDownloadPendingMask & (1 << aid)) == 0) {
+        if ((gMultiBootParent->mHeader.mConnectedMask & (1 << aid)) != 0) {
+            if ((gMultiBootParent->mHeader.mRequestedMask & (1 << aid)) == 0) {
+                if ((gMultiBootParent->mHeader.mDownloadPendingMask & (1 << aid)) == 0) {
                     ClearMultiBootChildMasks(aid);
                     MB_DisconnectChild(aid);
                 } else {
@@ -153,11 +153,11 @@ void StartMultiBootDownloads(void) {
 BOOL AreMultiBootChildrenBootable(void) {
     u16 aid;
 
-    if (gMultiBootParent->mConnectedMask == 0) {
+    if (gMultiBootParent->mHeader.mConnectedMask == 0) {
         return FALSE;
     }
     for (aid = 1; aid < 0x10; aid++) {
-        if ((gMultiBootParent->mConnectedMask & (1 << aid)) != 0) {
+        if ((gMultiBootParent->mHeader.mConnectedMask & (1 << aid)) != 0) {
             if (MB_CommIsBootable(aid) == 0) {
                 return FALSE;
             }
@@ -174,7 +174,7 @@ void StartMultiBootBootRequests(void) {
     requestedMask = 0;
     baseBit = 1;
     for (aid = 1; aid < 0x10; aid++) {
-        if ((gMultiBootParent->mSendCompleteMask & (baseBit << aid)) != 0) {
+        if ((gMultiBootParent->mHeader.mSendCompleteMask & (baseBit << aid)) != 0) {
             if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_BOOT) == 0) {
                 ClearMultiBootChildMasks(aid);
                 MB_DisconnectChild(aid);
@@ -198,7 +198,8 @@ void StartMultiBootEndToIdle(void) {
 void FinishMultiBootIfAllBooted(void) {
     struct MultiBootParent *parent = gMultiBootParent;
 
-    if (parent->mState == MULTIBOOT_PARENT_STATE_BOOTING && parent->mConnectedMask == parent->mBootedMask) {
+    if (parent->mHeader.mState == MULTIBOOT_PARENT_STATE_BOOTING &&
+        parent->mHeader.mConnectedMask == parent->mHeader.mBootedMask) {
         MB_EndToIdle();
     }
 }
@@ -234,7 +235,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             }
             parent = gMultiBootParent;
             savedInterrupts = OS_DisableInterrupts();
-            parent->mConnectedMask |= 1 << aid;
+            parent->mHeader.mConnectedMask |= 1 << aid;
             OS_RestoreInterrupts(savedInterrupts);
             childMac = gMultiBootParent->mRecords[aid - 1].mMacAddress;
             childMac[0] = event->mMacAddress0;
@@ -257,7 +258,7 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
                 KickMultiBootChild(aid);
                 return;
             }
-            gMultiBootParent->mRequestedMask |= 1 << aid;
+            gMultiBootParent->mHeader.mRequestedMask |= 1 << aid;
             AcceptMultiBootChildRequest(aid);
             childUser = MB_CommGetChildUser(aid);
             if (childUser == NULL) {
@@ -266,20 +267,20 @@ void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent 
             MI_CpuCopy8(childUser, &gMultiBootParent->mRecords[aid - 1].mUserInfo, sizeof(MBUserInfo));
             return;
         case MULTIBOOT_PARENT_CHILD_WAITING:
-            gMultiBootParent->mRequestedMask &= ~(1 << aid);
-            gMultiBootParent->mDownloadPendingMask |= 1 << aid;
+            gMultiBootParent->mHeader.mRequestedMask &= ~(1 << aid);
+            gMultiBootParent->mHeader.mDownloadPendingMask |= 1 << aid;
             if (GetMultiBootParentState() != MULTIBOOT_PARENT_STATE_DOWNLOADING) {
                 return;
             }
             StartMultiBootChildDownload(aid);
             return;
         case MULTIBOOT_PARENT_DOWNLOAD_DONE:
-            gMultiBootParent->mDownloadStartedMask &= ~(1 << aid);
-            gMultiBootParent->mSendCompleteMask |= 1 << aid;
+            gMultiBootParent->mHeader.mDownloadStartedMask &= ~(1 << aid);
+            gMultiBootParent->mHeader.mSendCompleteMask |= 1 << aid;
             return;
         case MULTIBOOT_PARENT_CHILD_BOOTED:
-            gMultiBootParent->mSendCompleteMask &= ~(1 << aid);
-            gMultiBootParent->mBootedMask |= 1 << aid;
+            gMultiBootParent->mHeader.mSendCompleteMask &= ~(1 << aid);
+            gMultiBootParent->mHeader.mBootedMask |= 1 << aid;
             FinishMultiBootIfAllBooted();
             return;
         case MULTIBOOT_PARENT_ENDED:
@@ -331,11 +332,11 @@ void SetMultiBootParentState(u16 state) {
         "DWCi_MOV_MBP_STATE_CANCEL",      "DWCi_MOV_MBP_STATE_ERROR",
     };
 
-    gMultiBootParent->mState = state;
+    gMultiBootParent->mHeader.mState = state;
 }
 
 u16 GetMultiBootParentState(void) {
-    return gMultiBootParent->mState;
+    return gMultiBootParent->mHeader.mState;
 }
 
 u16 GetMultiBootChildMask(u32 maskIndex) {
@@ -343,12 +344,12 @@ u16 GetMultiBootChildMask(u32 maskIndex) {
     struct MultiBootParent *parent;
 
     parent = gMultiBootParent;
-    maskPointers[MULTIBOOT_CHILD_MASK_CONNECTED] = &parent->mConnectedMask;
-    maskPointers[MULTIBOOT_CHILD_MASK_REQUESTED] = &parent->mRequestedMask;
-    maskPointers[MULTIBOOT_CHILD_MASK_DOWNLOAD_PENDING] = &parent->mDownloadPendingMask;
-    maskPointers[MULTIBOOT_CHILD_MASK_DOWNLOAD_STARTED] = &parent->mDownloadStartedMask;
-    maskPointers[MULTIBOOT_CHILD_MASK_SEND_COMPLETE] = &parent->mSendCompleteMask;
-    maskPointers[MULTIBOOT_CHILD_MASK_BOOTED] = &parent->mBootedMask;
+    maskPointers[MULTIBOOT_CHILD_MASK_CONNECTED] = &parent->mHeader.mConnectedMask;
+    maskPointers[MULTIBOOT_CHILD_MASK_REQUESTED] = &parent->mHeader.mRequestedMask;
+    maskPointers[MULTIBOOT_CHILD_MASK_DOWNLOAD_PENDING] = &parent->mHeader.mDownloadPendingMask;
+    maskPointers[MULTIBOOT_CHILD_MASK_DOWNLOAD_STARTED] = &parent->mHeader.mDownloadStartedMask;
+    maskPointers[MULTIBOOT_CHILD_MASK_SEND_COMPLETE] = &parent->mHeader.mSendCompleteMask;
+    maskPointers[MULTIBOOT_CHILD_MASK_BOOTED] = &parent->mHeader.mBootedMask;
     return *maskPointers[maskIndex];
 }
 
@@ -359,30 +360,30 @@ s32 GetMultiBootChildState(s32 aid) {
 
     savedInterrupts = OS_DisableInterrupts();
     shiftedAidBit = 1 << aid << 0x10;
-    if ((gMultiBootParent->mConnectedMask & (shiftedAidBit >> 0x10)) == 0) {
+    if ((gMultiBootParent->mHeader.mConnectedMask & (shiftedAidBit >> 0x10)) == 0) {
         OS_RestoreInterrupts(savedInterrupts);
         return MULTIBOOT_CHILD_STATE_NOT_CONNECTED;
     }
-    MI_CpuCopy8(gMultiBootParent, &headerCopy, 0xe);
+    MI_CpuCopy8(&gMultiBootParent->mHeader, &headerCopy, sizeof(headerCopy));
     OS_RestoreInterrupts(savedInterrupts);
-    if ((headerCopy.mStateAndMasks[2] & (shiftedAidBit >> 0x10)) != 0) {
+    if ((headerCopy.mRequestedMask & (shiftedAidBit >> 0x10)) != 0) {
         return MULTIBOOT_CHILD_STATE_REQUESTED;
     }
-    if ((headerCopy.mStateAndMasks[3] & (shiftedAidBit >> 0x10)) != 0) {
+    if ((headerCopy.mDownloadPendingMask & (shiftedAidBit >> 0x10)) != 0) {
         return MULTIBOOT_CHILD_STATE_DOWNLOAD_PENDING;
     }
-    if ((headerCopy.mStateAndMasks[4] & (shiftedAidBit >> 0x10)) != 0) {
+    if ((headerCopy.mDownloadStartedMask & (shiftedAidBit >> 0x10)) != 0) {
         return MULTIBOOT_CHILD_STATE_DOWNLOAD_STARTED;
     }
-    if ((headerCopy.mStateAndMasks[5] & (shiftedAidBit >> 0x10)) != 0) {
+    if ((headerCopy.mSendCompleteMask & (shiftedAidBit >> 0x10)) != 0) {
         return MULTIBOOT_CHILD_STATE_SEND_COMPLETE;
     }
-    return (headerCopy.mStateAndMasks[6] & (shiftedAidBit >> 0x10)) != 0 ? MULTIBOOT_CHILD_STATE_BOOTED
-                                                                         : MULTIBOOT_CHILD_STATE_CONNECTED;
+    return (headerCopy.mBootedMask & (shiftedAidBit >> 0x10)) != 0 ? MULTIBOOT_CHILD_STATE_BOOTED
+                                                                   : MULTIBOOT_CHILD_STATE_CONNECTED;
 }
 
 void *GetMultiBootChildRecord(u32 aid) {
-    if ((gMultiBootParent->mConnectedMask & (1 << aid)) != 0) {
+    if ((gMultiBootParent->mHeader.mConnectedMask & (1 << aid)) != 0) {
         return &gMultiBootParent->mRecords[aid - 1];
     }
     return NULL;
@@ -393,7 +394,7 @@ u16 GetChildAidByMacAddress(u8 *macAddress) {
     u8 *childMac;
 
     for (aid = 1; aid < 2; aid++) {
-        if (gMultiBootParent->mConnectedMask & (1 << aid)) {
+        if (gMultiBootParent->mHeader.mConnectedMask & (1 << aid)) {
             childMac = gMultiBootParent->mRecords[aid - 1].mMacAddress;
             if (macAddress[0] == childMac[0] && macAddress[1] == childMac[1] && macAddress[2] == childMac[2] &&
                 macAddress[3] == childMac[3] && macAddress[4] == childMac[4] && macAddress[5] == childMac[5]) {

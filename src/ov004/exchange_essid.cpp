@@ -26,7 +26,8 @@
 #include "code_0208e2f0.h"
 #include "string.h"
 
-SOCConfig gSimpleStartSocketConfig = {{0, 0, 0, 1},
+SOCConfig gSimpleStartSocketConfig = {0,
+                                      0x100,
                                       (SocketAllocFn) CallAllocFunctionWithMutex,
                                       (SocketFreeFn) CallFreeFunctionWithMutex,
                                       0,

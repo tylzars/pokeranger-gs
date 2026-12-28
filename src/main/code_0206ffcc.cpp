@@ -97,25 +97,25 @@ void SwitchToNextStrm(NNSSndStrmPlayer *player) {
     if (!info) {
         return;
     }
-    format = player->mSampleFormat;
-    sampleRate = player->mSampleRate;
+    format = player->mHeader.mSampleFormat;
+    sampleRate = player->mHeader.mSampleRate;
     player->mCloseFunc(player);
     SetStrmSourceFuncs(player, info->mFileId);
     if (!player->mOpenFunc(player, info->mFileId)) {
         return;
     }
-    if (sampleRate != player->mSampleRate) {
+    if (sampleRate != player->mHeader.mSampleRate) {
         return;
     }
-    if (!format && player->mSampleFormat) {
+    if (!format && player->mHeader.mSampleFormat) {
         return;
     }
-    if (format && !player->mSampleFormat) {
+    if (format && !player->mHeader.mSampleFormat) {
         return;
     }
     player->mStrmNo = next.mStrmNo;
-    player->mPlayPosition = (u64) player->mSampleRate * next.mOffsetMs / 1000;
-    if (player->mPlayPosition != 0 && player->mSampleFormat == STRM_SAMPLE_4BIT) {
+    player->mPlayPosition = (u64) player->mHeader.mSampleRate * next.mOffsetMs / 1000;
+    if (player->mPlayPosition != 0 && player->mHeader.mSampleFormat == STRM_SAMPLE_4BIT) {
         player->mSkipPending = TRUE;
     } else {
         player->mSkipPending = FALSE;

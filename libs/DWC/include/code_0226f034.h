@@ -72,7 +72,7 @@ struct UsbApRecord {
 #define USB_AP_SEARCH_STEP_END_ON_ERROR 0xa
 #define USB_AP_SEARCH_STEP_FAILED 0xb
 struct UsbApScanWork {
-    /* 0000 */ u8 pad_00[0xf00];
+    /* 0000 */ u8 mWmWork[0xf00];
     /* 0f00 */ u8 mScanBuf[0x400];
     /* 1300 */ ScanExParam mScanExParam;
     /* 1344 */ s32 (*mScanCallback)();

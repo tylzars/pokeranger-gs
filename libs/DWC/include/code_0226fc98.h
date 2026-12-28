@@ -31,16 +31,21 @@
 #define DWC_AUTH_RETURNCODE_WIFI_INFO_RESET 0x4e8c
 #define DWC_AUTH_RETURNCODE_HTTP_BASE 23000
 #define DWC_AUTH_RETURNCODE_END 30000
+// What DWC_Auth_GetResult hands out: the return code and the strings of the server answer.
+typedef struct DWCAuthResult {
+    /* 000 */ s32 mReturncode;
+    /* 004 */ char mRetcode[4];
+    /* 008 */ char mDatetime[0xf];
+    /* 017 */ char mLocator[0x33];
+    /* 04a */ char mToken[0x12d];
+    /* 177 */ char mChallenge[9];
+    /* 180 */ char mCookie[0x44];
+} DWCAuthResult;
+
 struct DWCAuth {
     /* 0000 */ u8 mStack[0x1004];
     /* 1004 */ s32 mError;
-    /* 1008 */ s32 mReturncode;
-    /* 100c */ char mRetcode[4];
-    /* 1010 */ char mDatetime[0xf];
-    /* 101f */ char mLocator[0x33];
-    /* 1052 */ char mToken[0x12d];
-    /* 117f */ char mChallenge[9];
-    /* 1188 */ char mCookie[0x44];
+    /* 1008 */ DWCAuthResult mResult;
     /* 11cc */ struct AuthCreateParams mCreateParams;
     /* 1214 */ u8 mUnk_1214[0x100];
     /* 1314 */ struct Http *mHttp;
@@ -59,7 +64,7 @@ void DWC_Auth_Abort(void);
 void DWC_Auth_Destroy(void);
 void DWC_Auth_Join(void);
 s32 DWC_Auth_GetError(void);
-void DWC_Auth_GetResult(s32 *result);
+void DWC_Auth_GetResult(DWCAuthResult *result);
 
 #ifdef __cplusplus
 }

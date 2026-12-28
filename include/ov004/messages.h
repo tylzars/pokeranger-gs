@@ -3,10 +3,18 @@
 #include "types.h"
 
 typedef struct PointerStack PointerStack;
+typedef struct BmgFile BmgFile;
+
+// A loaded message file: its offset table, text data and the message file itself.
+typedef struct MessageFile {
+    /* 00 */ u32 *mOffsets;
+    /* 04 */ u8 *mData;
+    /* 08 */ struct BmgFile *mFile;
+} MessageFile;
 
 // The pool of message file entries: a stack of the free ones.
 typedef struct MessagesPool {
-    /* 00 */ u8 pad_00[0x60];
+    /* 00 */ MessageFile mFiles[8];
     /* 60 */ PointerStack *mFreeList;
 } MessagesPool;
 
@@ -31,15 +39,6 @@ void InitMessagesPool(void);
 extern MessagesPool *gMessagesPool;
 
 void FreeMessagesPool(void);
-
-typedef struct BmgFile BmgFile;
-
-// A loaded message file: its offset table, text data and the message file itself.
-typedef struct MessageFile {
-    /* 00 */ u32 *mOffsets;
-    /* 04 */ u8 *mData;
-    /* 08 */ struct BmgFile *mFile;
-} MessageFile;
 
 typedef struct BmgEntryOffsetSection {
     /* 00 */ u32 mTag;

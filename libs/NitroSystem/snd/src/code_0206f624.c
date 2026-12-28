@@ -109,7 +109,7 @@ s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **handle) {
     player = *handle;
     position = player->mPlayPosition;
     position *= 1000;
-    return position / (u64) player->mSampleRate;
+    return position / (u64) player->mHeader.mSampleRate;
 }
 
 void NNSi_SndArcStrmMain(void) {
@@ -196,8 +196,8 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 
         FreePlayer(player);
         return FALSE;
     }
-    player->mPlayPosition = (u64) player->mSampleRate * offsetMs / 1000;
-    if (player->mPlayPosition != 0 && player->mSampleFormat == SND_WAVE_FORMAT_ENCODED) {
+    player->mPlayPosition = (u64) player->mHeader.mSampleRate * offsetMs / 1000;
+    if (player->mPlayPosition != 0 && player->mHeader.mSampleFormat == SND_WAVE_FORMAT_ENCODED) {
         player->mSkipPending = 1;
     } else {
         player->mSkipPending = 0;
@@ -219,7 +219,7 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 
     player->mVolume = 0x7f;
     NNSi_SndFaderInit(&player->mFader);
     NNSi_SndFaderSet(&player->mFader, 0x7f00, 1);
-    switch (player->mSampleFormat) {
+    switch (player->mHeader.mSampleFormat) {
         case SND_WAVE_FORMAT_PCM8:
             format = SND_WAVE_FORMAT_PCM8;
             break;
@@ -228,7 +228,7 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 
             format = SND_WAVE_FORMAT_PCM16;
             break;
     }
-    channelCount = player->mChannelCount;
+    channelCount = player->mHeader.mChannelCount;
     if (info->mFlags & 1) {
         channelCount = 2;
     }
@@ -242,7 +242,7 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 
         return FALSE;
     }
     if (!SetupStrm(&player->mStream, format, player->mBuffer,
-                   player->mBufferSize * channelCount / player->mChannelCapacity, player->mChannelTimer, 4,
+                   player->mBufferSize * channelCount / player->mChannelCapacity, player->mHeader.mChannelTimer, 4,
                    QueueLoadCommand, player)) {
         FreeChannel(player);
         player->mCloseFunc(player);

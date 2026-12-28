@@ -3,8 +3,8 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02079d64.h"
 
-void MBi_InitCache(void *table) {
-    MI_CpuFill8(table, 0, 0x70);
+void MBi_InitCache(MBiCacheList *table) {
+    MI_CpuFill8(table, 0, sizeof(*table));
 }
 
 // Stores one block (offset, size, buffer, state) in the first free entry.

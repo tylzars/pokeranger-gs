@@ -41,7 +41,7 @@ typedef struct DWCMemPage {
     /* 00 */ u8 mIspId[0x20];
     /* 20 */ u8 mIspPass[0x20];
     /* 40 */ u8 mSsids[2][0x20];
-    /* 80 */ u8 mWepKeys[0x40];
+    /* 80 */ u8 mWepKeys[4][0x10];
     /* c0 */ u8 mIp[4];
     /* c4 */ u8 mGateway[4];
     /* c8 */ u8 mDns1[4];

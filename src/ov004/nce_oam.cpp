@@ -217,7 +217,7 @@ void CopyNceImageToOamEntries(u32 slot, u32 imageIndex, OamEntry *destination) {
     source = OFFSET_PTR(struct NceOamEntry, file, file[imageIndex].mEntriesOffset);
     MIi_CpuClear32(0, buffer, 8);
     for (i = 0; i < entryCount; i++) {
-        MIi_CpuCopy16(source, buffer, 6);
+        MIi_CpuCopy16(source, buffer, sizeof(*source));
         MIi_CpuCopy32(buffer, &destination[i], 8);
         source++;
     }

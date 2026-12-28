@@ -21,7 +21,7 @@ void ReuseHttpsEntryBySessionId(HttpsState *httpsState) {
     httpsState->mReusedEntry = 0;
     for (; entryIndex < 4; entryIndex++) {
         if (entry->mInUse != 0 && entry->mRemoteIp == 0 && entry->mRemotePort == 0 &&
-            memcmp(entry, httpsState->mDerivedBytes, 0x20) == 0) {
+            memcmp(entry, httpsState->mDerivedBytes, sizeof(entry->mSessionId)) == 0) {
             MI_CpuCopy8(entry->mMasterSecret, httpsState->mMasterSecret, sizeof(httpsState->mMasterSecret));
             httpsState->mReusedEntry = 1;
             break;
@@ -42,7 +42,7 @@ void ReuseHttpsEntryByAddress(HttpsState *httpsState, s32 remoteIp, s32 remotePo
     httpsState->mReusedEntry = 0;
     for (; entryIndex < 4; entryIndex++) {
         if (entry->mInUse != 0 && entry->mRemoteIp == remoteIp && entry->mRemotePort == remotePort) {
-            MI_CpuCopy8(entry, httpsState->mDerivedBytes, 0x20);
+            MI_CpuCopy8(entry, httpsState->mDerivedBytes, sizeof(entry->mSessionId));
             MI_CpuCopy8(entry->mMasterSecret, httpsState->mMasterSecret, sizeof(httpsState->mMasterSecret));
             entry->mLastUseTime = OS_GetTick() >> 16;
             httpsState->mReusedEntry = 1;
@@ -92,7 +92,7 @@ void AddEntryOrReplaceLongestUnused(HttpsState *httpsState, s32 remoteIp, s32 re
         entryIndex++;
         entry++;
     } while (entryIndex < 4);
-    MI_CpuCopy8(httpsState->mDerivedBytes, chosen, 0x20);
+    MI_CpuCopy8(httpsState->mDerivedBytes, chosen, sizeof(chosen->mSessionId));
     MI_CpuCopy8(httpsState->mMasterSecret, chosen->mMasterSecret, sizeof(chosen->mMasterSecret));
     chosen->mLastUseTime = now;
     chosen->mInUse = 1;
@@ -109,7 +109,7 @@ s32 InvalidateHttpsEntry(HttpsState *httpsState) {
     interruptState = OS_DisableInterrupts();
     entry = gHttpsEntries;
     for (entryIndex = 0; entryIndex < 4; entryIndex++, entry++) {
-        if (entry->mInUse != 0 && memcmp(entry, httpsState->mDerivedBytes, 0x20) == 0) {
+        if (entry->mInUse != 0 && memcmp(entry, httpsState->mDerivedBytes, sizeof(entry->mSessionId)) == 0) {
             entry->mInUse = 0;
             break;
         }

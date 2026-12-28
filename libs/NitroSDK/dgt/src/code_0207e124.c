@@ -29,6 +29,6 @@ void DGT_Hash1GetDigest_R(void *digest, DGTHash1Context *ctx) {
     ctx->mBitCountLow = lowBits;
     ctx->mBitCountHigh = highBits;
     ProcessBlock(ctx);
-    MI_CpuCopy8(ctx, digest, 0x10);
+    MI_CpuCopy8(ctx, digest, sizeof(ctx->mState));
     MI_CpuFill8(ctx, 0, sizeof(*ctx));
 }

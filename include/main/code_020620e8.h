@@ -43,9 +43,14 @@ struct BackupSlotBuffer {
     s32 UpdateHeaderCheck(s32 slot);
     s32 LoadEncrypted(void **data);
     void ResetState();
-    /* 0000 */ u32 mBodySize;
-    /* 0004 */ struct BackupSlotBody mBody;
-    /* 0015 */ u8 pad_15[0x3feb];
+    // the slot as it is saved and encrypted
+    union {
+        /* 0000 */ u8 mImage[0x4000];
+        struct {
+            /* 0000 */ u32 mBodySize;
+            /* 0004 */ struct BackupSlotBody mBody;
+        };
+    };
     /* 4000 */ u16 mState;
     /* 4002 */ u8 pad_4002[0x2];
     /* 4004 */ struct BackupManager *mBackupManager;

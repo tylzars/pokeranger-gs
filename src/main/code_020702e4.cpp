@@ -87,17 +87,17 @@ void ExecLoadCommand(LoadCommand *command) {
             }
             break;
         }
-        block = player->mPlayPosition / player->mBlockSamples;
-        if (block < player->mBlockCount - 1) {
-            blockSize = player->mBlockSize;
-            blockLen = player->mBlockSamples;
+        block = player->mPlayPosition / player->mHeader.mBlockSamples;
+        if (block < player->mHeader.mBlockCount - 1) {
+            blockSize = player->mHeader.mBlockSize;
+            blockLen = player->mHeader.mBlockSamples;
         } else {
-            blockSize = player->mLastBlockSize;
-            blockLen = player->mLastBlockSamples;
+            blockSize = player->mHeader.mLastBlockSize;
+            blockLen = player->mHeader.mLastBlockSamples;
         }
-        offset = player->mPlayPosition - block * player->mBlockSamples;
+        offset = player->mPlayPosition - block * player->mHeader.mBlockSamples;
         samples = remaining;
-        if (player->mSampleFormat != STRM_SAMPLE_8BIT) {
+        if (player->mHeader.mSampleFormat != STRM_SAMPLE_8BIT) {
             samples = remaining >> 1;
         }
         if (player->mSkipPending) {
@@ -111,8 +111,8 @@ void ExecLoadCommand(LoadCommand *command) {
         wrapped = 0;
         if (offset + samples >= blockLen) {
             samples = blockLen - offset;
-            if (block >= player->mBlockCount - 1) {
-                if (player->mLoopFlag != 0) {
+            if (block >= player->mHeader.mBlockCount - 1) {
+                if (player->mHeader.mLoopFlag != 0) {
                     wrapped = 1;
                 } else {
                     player->mEndFlag = TRUE;
@@ -121,7 +121,7 @@ void ExecLoadCommand(LoadCommand *command) {
         }
         readOffset = offset;
         bytes = samples;
-        switch (player->mSampleFormat) {
+        switch (player->mHeader.mSampleFormat) {
             case STRM_SAMPLE_8BIT:
                 readSize = samples;
                 break;
@@ -141,17 +141,17 @@ void ExecLoadCommand(LoadCommand *command) {
                 bytes = bytes << 1;
                 break;
         }
-        filePos = player->mChannelCount * (block * player->mBlockSize) + readOffset;
-        filePos += player->mDataOffset;
+        filePos = player->mHeader.mChannelCount * (block * player->mHeader.mBlockSize) + readOffset;
+        filePos += player->mHeader.mDataOffset;
         for (i = 0; i < command->mChannelCount; i++) {
             struct DecoderState *decoder = &player->mDecoderState[i];
             u8 *output = command->mBuffers[i] + done;
             s16 *outSamples = (s16 *) output;
 
-            if (i < player->mChannelCount) {
+            if (i < player->mHeader.mChannelCount) {
                 u32 readCount;
                 u32 end = offset + samples;
-                if (player->mSampleFormat == STRM_SAMPLE_4BIT) {
+                if (player->mHeader.mSampleFormat == STRM_SAMPLE_4BIT) {
                     OS_LockMutex(&sDecodeMutex);
                     output = gStreamWork.mDecodeBuffer;
                 }
@@ -161,12 +161,12 @@ void ExecLoadCommand(LoadCommand *command) {
                     samples = 0;
                     wrapped = 0;
                     player->mEndFlag = TRUE;
-                    if (player->mSampleFormat == STRM_SAMPLE_4BIT) {
+                    if (player->mHeader.mSampleFormat == STRM_SAMPLE_4BIT) {
                         OS_UnlockMutex(&sDecodeMutex);
                     }
                     break;
                 }
-                if (player->mSampleFormat == STRM_SAMPLE_4BIT) {
+                if (player->mHeader.mSampleFormat == STRM_SAMPLE_4BIT) {
                     u8 *decodeBuffer = gStreamWork.mDecodeBuffer;
                     u8 *input = decodeBuffer;
                     u32 sample;
@@ -202,7 +202,7 @@ void ExecLoadCommand(LoadCommand *command) {
             player->mSkipPending = FALSE;
         } else {
             if (wrapped != 0) {
-                player->mPlayPosition = player->mLoopStart;
+                player->mPlayPosition = player->mHeader.mLoopStart;
             } else {
                 player->mPlayPosition = player->mPlayPosition + samples;
             }
@@ -217,7 +217,8 @@ void ExecLoadCommand(LoadCommand *command) {
     }
     if (player->mDataCallback != NULL) {
         player->mDataCallback(command->mStatus, command->mChannelCount, command->mBuffers, command->mLength,
-                              player->mSampleFormat == STRM_SAMPLE_8BIT ? STREAM_FORMAT_8BIT : STREAM_FORMAT_16BIT,
+                              player->mHeader.mSampleFormat == STRM_SAMPLE_8BIT ? STREAM_FORMAT_8BIT
+                                                                                : STREAM_FORMAT_16BIT,
                               player->mDataCallbackArg);
     }
     for (i = 0; i < command->mChannelCount; i++) {

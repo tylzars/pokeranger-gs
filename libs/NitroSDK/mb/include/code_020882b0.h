@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void MBi_ReloadCache(DataRangeLoadJob *job);
+void MBi_ReloadCache(WorkerTask *job);
 
 #ifdef __cplusplus
 }

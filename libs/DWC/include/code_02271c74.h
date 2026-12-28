@@ -89,7 +89,7 @@ struct HttpBuffer {
 #define DWC_HTTP_STATUS_REDIRECT 302
 
 struct Http {
-    /* 0000 */ u8 pad_00[0x1000];
+    /* 0000 */ u8 mStack[0x1000];
     /* 1000 */ u8 mInitFlag;
     /* 1001 */ u8 pad_1001[0x3];
     /* 1004 */ struct DWCHttpParam mHttpParam;

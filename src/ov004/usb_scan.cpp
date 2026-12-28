@@ -22,7 +22,7 @@ struct UsbScan *gUsbScan;
 BOOL InitUsbScan(void (*callback)(u32)) {
     OSOwnerInfo ownerInfo;
 
-    gUsbScan = (struct UsbScan *) AllocZeroedExpHeapBlock(0x1ba0, 0x20);
+    gUsbScan = (struct UsbScan *) AllocZeroedExpHeapBlock(sizeof(struct UsbScan), 0x20);
     gUsbScan->mResultCallback = callback;
     gUsbScan->mStartTick = OS_GetTick();
     if (WM_Initialize(*(struct UsbScan *volatile *) &gUsbScan, (WirelessMessageCallback) UsbScanCallback, 3) ==

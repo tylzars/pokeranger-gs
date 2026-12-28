@@ -1,3 +1,4 @@
+#include "main/code_02067d74.h"
 #include "code_02085c18.h"
 #include "ov004/code_02272790.h"
 #include "code_02077350.h"
@@ -19,8 +20,6 @@
 #include "code_022710d0.h"
 
 typedef s32 (*FN)();
-s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
-
 
 void DWC_Auth_SetCustomNas(char *nasAddress) {
     gAuthHttpParam.mUrl = nasAddress;
@@ -49,8 +48,8 @@ s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http) {
     MI_CpuFill8(auth, 0, sizeof(*auth));
     gAuthGlobals.mAuth->mHttp = http;
     gAuthGlobals.mAuthState = 0;
-    MI_CpuFill8(&gAuthGlobals.mAuth->mReturncode, 0, 0x1c4);
-    gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
+    MI_CpuFill8(&gAuthGlobals.mAuth->mResult, 0, sizeof(gAuthGlobals.mAuth->mResult));
+    gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
     auth = gAuthGlobals.mAuth;
     auth->mCreateParams = *createParams;
     auth->mCreateParams.mIngamesnTerminator = 0;
@@ -119,19 +118,19 @@ s32 DWC_Auth_GetError(void) {
     return error;
 }
 
-void DWC_Auth_GetResult(s32 *result) {
+void DWC_Auth_GetResult(DWCAuthResult *result) {
     s32 returnCode;
 
     if (gAuthGlobals.mAuth == NULL) {
-        MI_CpuFill8(result, 0, 0x1c4);
+        MI_CpuFill8(result, 0, sizeof(*result));
     }
-    MI_CpuCopy8(&gAuthGlobals.mAuth->mReturncode, result, 0x1c4);
-    returnCode = *result;
+    MI_CpuCopy8(&gAuthGlobals.mAuth->mResult, result, sizeof(*result));
+    returnCode = result->mReturncode;
     if (returnCode < DWC_AUTH_RETURNCODE_BASE || returnCode >= DWC_AUTH_RETURNCODE_END) {
-        *result = 0x5206;
+        result->mReturncode = 0x5206;
     }
-    if (*result >= DWC_AUTH_RETURNCODE_FIRST_FAILURE) {
-        *result = -*result;
+    if (result->mReturncode >= DWC_AUTH_RETURNCODE_FIRST_FAILURE) {
+        result->mReturncode = -result->mReturncode;
     }
 }
 
@@ -177,7 +176,7 @@ void DWCi_Auth_Thread(void *authAddress) {
     while (1) {
         JoinHttpThread(gAuthGlobals.mAuth->mHttp);
         if (gAuthGlobals.mAuth->mHttp->mResult != DWC_HTTP_RESULT_SUCCEEDED) {
-            gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
+            gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
             result = gAuthGlobals.mAuth->mHttp->mResult;
             if (result == DWC_HTTP_RESULT_ABORTED) {
                 DWCi_Auth_SetError(DWC_AUTH_ERROR_ABORTED);
@@ -228,7 +227,7 @@ void DWCi_Auth_Thread(void *authAddress) {
         while ((OS_GetTick() - startTick) * 64 / 0x82ea < 5000) {
             OS_LockMutex(&gAuthGlobals.mAuth->mMutex);
             if (gAuthGlobals.mAuth->mAbort == 1) {
-                gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
+                gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
                 OS_UnlockMutex(&gAuthGlobals.mAuth->mMutex);
                 DWCi_Auth_SetError(DWC_AUTH_ERROR_ABORTED);
                 return;
@@ -240,7 +239,7 @@ void DWCi_Auth_Thread(void *authAddress) {
         OS_LockMutex(&gAuthGlobals.mAuth->mMutex);
         gAuthGlobals.mAuth->mError = DWCi_Auth_Start(getWiFiInfoFromFlash);
         if (gAuthGlobals.mAuth->mError != DWC_AUTH_ERROR_NONE) {
-            gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
+            gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
             OS_UnlockMutex(&gAuthGlobals.mAuth->mMutex);
             return;
         }
@@ -254,42 +253,42 @@ s32 ParseAuthHttpResult(void) {
     void *bmworkBlock;
 
     if (DWC_Http_ParseResult(gAuthGlobals.mAuth->mHttp, 0) != 1) {
-        gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
+        gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
         return DWC_AUTH_ERROR_PARSE_FAILED;
     }
     if (DWCi_Auth_FillResult() != DWC_AUTH_ERROR_NONE) {
         return DWC_AUTH_ERROR_PARSE_FAILED;
     }
-    if (gAuthGlobals.mAuth->mReturncode < DWC_AUTH_RETURNCODE_FIRST_FAILURE) {
-        if (gAuthGlobals.mAuth->mReturncode == DWC_AUTH_RETURNCODE_WIFI_ID_UPDATE) {
+    if (gAuthGlobals.mAuth->mResult.mReturncode < DWC_AUTH_RETURNCODE_FIRST_FAILURE) {
+        if (gAuthGlobals.mAuth->mResult.mReturncode == DWC_AUTH_RETURNCODE_WIFI_ID_UPDATE) {
             bmworkBlock = alloc("ALLOC bmwork", 0x71f);
             if (bmworkBlock == NULL) {
-                gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
+                gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
                 return DWC_AUTH_ERROR_ALLOC;
             }
             if (DWCi_AUTH_UpDateWiFiID(&gAuthGlobals.mWiFiInfo, (u8 *) (((u32) bmworkBlock + 31) & ~31)) != 1) {
                 freeFunc("FREE bmwork", bmworkBlock, 0);
-                gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
+                gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
                 return DWC_AUTH_ERROR_WIFI_ID_UPDATE_FAILED;
             }
             freeFunc("FREE bmwork", bmworkBlock, 0);
         }
         return DWC_AUTH_ERROR_SUCCEEDED;
     } else {
-        switch (gAuthGlobals.mAuth->mReturncode) {
+        switch (gAuthGlobals.mAuth->mResult.mReturncode) {
             case DWC_AUTH_RETURNCODE_REMAKE_ID:
                 DWCi_AUTH_RemakeWiFiID(&gAuthGlobals.mWiFiInfo);
-                gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_REMAKE_ID;
+                gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_REMAKE_ID;
                 return DWC_AUTH_ERROR_REMAKE_ID;
             case DWC_AUTH_RETURNCODE_WIFI_INFO_RESET:
                 bmworkBlock = alloc("ALLOC bmwork", 0x700);
                 if (bmworkBlock == NULL) {
-                    gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_WIFI_INFO_RESET;
+                    gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_WIFI_INFO_RESET;
                     return DWC_AUTH_ERROR_WIFI_INFO_RESET;
                 }
                 WriteNewWiFiInfoToNvram((void *) (((u32) bmworkBlock + 31) & ~31));
                 freeFunc("FREE bmwork", bmworkBlock, 0);
-                gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_WIFI_INFO_RESET;
+                gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_WIFI_INFO_RESET;
                 return DWC_AUTH_ERROR_WIFI_INFO_RESET;
         }
     }
@@ -308,35 +307,39 @@ s32 DWCi_Auth_FillResult(void) {
     gLibErrorCode = 0;
     resultCode = StrtolBase10(DWC_Http_GetResult(gAuthGlobals.mAuth->mHttp, "httpresult"));
     if (gLibErrorCode == 0x22) {
-        gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_BAD_ANSWER;
+        gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_BAD_ANSWER;
         return DWC_AUTH_ERROR_BAD_RESPONSE;
     }
     if (resultCode != DWC_HTTP_STATUS_OK) {
-        gAuthGlobals.mAuth->mReturncode = resultCode + DWC_AUTH_RETURNCODE_HTTP_BASE;
+        gAuthGlobals.mAuth->mResult.mReturncode = resultCode + DWC_AUTH_RETURNCODE_HTTP_BASE;
         return DWC_AUTH_ERROR_SERVER_ERROR;
     }
-    if (DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "returncd", gAuthGlobals.mAuth->mRetcode, 4) <= 0) {
-        gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_BAD_ANSWER;
+    if (DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "returncd", gAuthGlobals.mAuth->mResult.mRetcode,
+                                        4) <= 0) {
+        gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_BAD_ANSWER;
         return DWC_AUTH_ERROR_PARSE_FAILED;
     }
-    resultCode = strtol(gAuthGlobals.mAuth->mRetcode, &text, 10);
-    if (text != gAuthGlobals.mAuth->mRetcode + strlen(gAuthGlobals.mAuth->mRetcode)) {
-        gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_BAD_ANSWER;
+    resultCode = strtol(gAuthGlobals.mAuth->mResult.mRetcode, &text, 10);
+    if (text != gAuthGlobals.mAuth->mResult.mRetcode + strlen(gAuthGlobals.mAuth->mResult.mRetcode)) {
+        gAuthGlobals.mAuth->mResult.mReturncode = DWC_AUTH_RETURNCODE_BAD_ANSWER;
         return DWC_AUTH_ERROR_BAD_RESPONSE;
     }
-    gAuthGlobals.mAuth->mReturncode = resultCode + DWC_AUTH_RETURNCODE_BASE;
+    gAuthGlobals.mAuth->mResult.mReturncode = resultCode + DWC_AUTH_RETURNCODE_BASE;
     if (resultCode < 100) {
-        gAuthGlobals.mAuth->mToken[0] = 0;
-        gAuthGlobals.mAuth->mLocator[0] = 0;
-        gAuthGlobals.mAuth->mChallenge[0] = 0;
-        gAuthGlobals.mAuth->mDatetime[0] = 0;
-        gAuthGlobals.mAuth->mCookie[0] = 0;
-        DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "token", gAuthGlobals.mAuth->mToken, 0x12d);
-        DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "locator", gAuthGlobals.mAuth->mLocator, 0x33);
-        DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "challenge", gAuthGlobals.mAuth->mChallenge, 9);
-        DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "datetime", gAuthGlobals.mAuth->mDatetime, 0xf);
-        DWC_Http_GetRawResult(gAuthGlobals.mAuth->mHttp, "Set-Cookie", gAuthGlobals.mAuth->mCookie, 0x41);
-        gAuthGlobals.mAuth->mCookie[0x2b] = 0;
+        gAuthGlobals.mAuth->mResult.mToken[0] = 0;
+        gAuthGlobals.mAuth->mResult.mLocator[0] = 0;
+        gAuthGlobals.mAuth->mResult.mChallenge[0] = 0;
+        gAuthGlobals.mAuth->mResult.mDatetime[0] = 0;
+        gAuthGlobals.mAuth->mResult.mCookie[0] = 0;
+        DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "token", gAuthGlobals.mAuth->mResult.mToken, 0x12d);
+        DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "locator", gAuthGlobals.mAuth->mResult.mLocator,
+                                        0x33);
+        DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "challenge", gAuthGlobals.mAuth->mResult.mChallenge,
+                                        9);
+        DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "datetime", gAuthGlobals.mAuth->mResult.mDatetime,
+                                        0xf);
+        DWC_Http_GetRawResult(gAuthGlobals.mAuth->mHttp, "Set-Cookie", gAuthGlobals.mAuth->mResult.mCookie, 0x41);
+        gAuthGlobals.mAuth->mResult.mCookie[0x2b] = 0;
         if (resultCode != 40) {
             gAuthGlobals.mAuthState = 1;
         } else {

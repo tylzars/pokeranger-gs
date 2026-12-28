@@ -29,7 +29,7 @@ void SetStrmSourceFuncs(NNSSndStrmPlayer *player, s32 fileId) {
 BOOL OpenFileStrm(NNSSndStrmPlayer *player, u32 fileId) {
     FSFileID arcFileId;
 
-    if (NNS_SndArcReadFile(fileId, player->mHeader, 0x40, 0) != 0x40) {
+    if (NNS_SndArcReadFile(fileId, &player->mHeader, sizeof(player->mHeader), 0) != sizeof(player->mHeader)) {
         return FALSE;
     }
     GetArcFileId(&arcFileId);
@@ -55,7 +55,7 @@ void StopFileStrm(NNSSndStrmPlayer *player) {
 
 BOOL OpenMemoryStrm(NNSSndStrmPlayer *player, u32 fileId) {
     player->mFileStart = (u32) NNS_SndArcGetFileAddress(fileId);
-    MI_CpuCopy8((void *) player->mFileStart, player->mHeader, 0x40);
+    MI_CpuCopy8((void *) player->mFileStart, &player->mHeader, sizeof(player->mHeader));
     return TRUE;
 }
 

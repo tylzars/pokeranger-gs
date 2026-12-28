@@ -10,7 +10,10 @@ typedef struct CARDRomRegion {
 } CARDRomRegion;
 
 typedef struct RomHeaderStart {
-    /* 00 */ u8 mUnk_00[0x20];
+    /* 00 */ char mGameName[0xc];
+    /* 0c */ char mGameCode[4];
+    /* 10 */ char mMakerCode[2];
+    /* 12 */ u8 mUnk_12[0xe];
     /* 20 */ u32 mMainRomOffset;
     /* 24 */ u8 mMainEntryAddress[0x4];
     /* 28 */ u32 mMainRamAddress;

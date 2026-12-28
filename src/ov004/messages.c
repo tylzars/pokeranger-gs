@@ -5,7 +5,7 @@
 
 void InitMessagesPool(void) {
     gMessagesPool = AllocZeroedExpHeapBlock(sizeof(MessagesPool), 4);
-    gMessagesPool->mFreeList = CreateFilledPointerStack(8, gMessagesPool, 12);
+    gMessagesPool->mFreeList = CreateFilledPointerStack(8, gMessagesPool->mFiles, sizeof(gMessagesPool->mFiles[0]));
 }
 
 void FreeMessagesPool(void) {

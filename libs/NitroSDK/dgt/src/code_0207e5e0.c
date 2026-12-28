@@ -49,7 +49,7 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
             input += chunkLen;
         } else {
             do {
-                MI_CpuCopy8(input, buf, 0x40);
+                MI_CpuCopy8(input, buf, sizeof(ctx->mMessageBlock));
                 input += 0x40;
                 gHash2TestTable.mHashBlockFunc(ctx, buf, 0x40);
                 chunkLen -= 0x40;

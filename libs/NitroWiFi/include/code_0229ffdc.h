@@ -9,7 +9,8 @@ typedef void (*SocketFreeFn)(u32 name, void *block, u32 size);
 
 // The socket library configuration: allocator and free function, IP settings, buffer sizes and host name.
 typedef struct SOCConfig {
-    /* 00 */ u8 pad_00[4];
+    /* 00 */ u16 mVendor;
+    /* 02 */ u16 mVersion;
     /* 04 */ SocketAllocFn mAlloc;
     /* 08 */ SocketFreeFn mFree;
     /* 0c */ s32 mFlag;

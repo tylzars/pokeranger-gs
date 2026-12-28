@@ -5,6 +5,7 @@
 #include "code_02085794.h"
 #include "code_020858dc.h"
 #include "code_02087454.h"
+#include "code_02085554.h"
 
 // The events the wireless layer of a multiboot session reports to the parent or child above it
 #define MULTIBOOT_EVENT_CHILD_CONNECTED 0
@@ -32,7 +33,7 @@
 #define MULTIBOOT_MODE_PARENT 1
 #define MULTIBOOT_MODE_CHILD 2
 struct ScanEntry {
-    /* 000 */ u8 pad_00[0xc0];
+    /* 000 */ WMBssDesc mBssDesc;
     /* 0c0 */ WirelessMessage mMessage;
     /* 178 */ u8 pad_178[0x8];
 };

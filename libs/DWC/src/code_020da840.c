@@ -17,21 +17,11 @@
 #include "code_02079d64.h"
 #include "code_020da7bc.h"
 #include "main/bios_calls.h"
+#include "ov027/link_buffers.h"
+#include "link_cpp_names.h"
 
-s32 GetSendBufferSize(void);
-s32 GetSendBuffer(void);
-
-s32 GetRecvBufferSize(void);
-s32 GetRecvBuffer(void);
-
-struct LinkBssDesc *GetBeaconBuffer(void);
-s32 GetConnectSsid(void);
-
-s32 GetBeaconGameInfoSize(void);
-
-struct LinkBssDesc;
-
-void _Z13NopLinkPacketP10LinkPacket();
+void _Z12NopLinkErrori(void);
+void _Z13NopLinkPacketP10LinkPacket(struct LinkPacket *packet);
 
 void BuildPacket(struct LinkPacket *packet, void *data, s32 size, s32 status, s32 packetType) {
     struct LinkHeaderPair *tags;
@@ -76,7 +66,7 @@ s32 IsPacketCrcOk(struct LinkPacket *packet) {
     return GetCRC16(0, (u8 *) packet + packet->mHeaderSize, packet->mDataSize) == packet->mCrc;
 }
 
-void _Z12NopLinkErrori() {}
+void _Z12NopLinkErrori(void) {}
 
 void _Z12NopLinkStatei() {}
 
@@ -88,21 +78,11 @@ void NopLinkScanResult(void) {}
 
 void NopLinkParentEvent(void) {}
 
-ParentParameter *_Z22GetLinkParentParameterv();
-s32 _Z27LinkParentParameterCallbackP15WirelessMessage();
-void _Z12NopLinkErrori();
-
-void _Z13NopLinkPacketP10LinkPacket() {}
-
-s32 _Z19LinkSetDataCallbackP15WirelessMessage();
-s32 _Z18EnableLinkCallbackP15WirelessMessage();
-s32 _Z19DisableLinkCallbackP15WirelessMessage();
-s32 _Z26MeasureLinkChannelCallbackP15WirelessMessage();
-s32 _Z11GetDataPortv();
+void _Z13NopLinkPacketP10LinkPacket(struct LinkPacket *packet) {}
 
 s32 _Z18RequestLinkSetDataPvit(void *sendData, s32 sendSize, u16 destBitmap) {
-    if (WM_SetMPDataToPortEx((WirelessMessageCallback) _Z19LinkSetDataCallbackP15WirelessMessage, 0, sendData, sendSize,
-                             destBitmap, _Z11GetDataPortv(), 2) == WIRELESS_CALL_QUEUED) {
+    if (WM_SetMPDataToPortEx(_Z19LinkSetDataCallbackP15WirelessMessage, 0, sendData, sendSize, destBitmap,
+                             _Z11GetDataPortv(), 2) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -110,7 +90,7 @@ s32 _Z18RequestLinkSetDataPvit(void *sendData, s32 sendSize, u16 destBitmap) {
 }
 
 s32 _Z17RequestLinkEnablev(void) {
-    if (WM_Enable((WirelessMessageCallback) _Z18EnableLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
+    if (WM_Enable(_Z18EnableLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -118,7 +98,7 @@ s32 _Z17RequestLinkEnablev(void) {
 }
 
 s32 _Z18RequestLinkDisablev(void) {
-    if (WM_Disable((WirelessMessageCallback) _Z19DisableLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
+    if (WM_Disable(_Z19DisableLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -127,8 +107,8 @@ s32 _Z18RequestLinkDisablev(void) {
 }
 
 s32 _Z25RequestLinkMeasureChanneli(s32 channel) {
-    if (WM_MeasureChannel((WirelessMessageCallback) _Z26MeasureLinkChannelCallbackP15WirelessMessage, 3, 0x11,
-                          (u16) channel, 0x1e) == WIRELESS_CALL_QUEUED) {
+    if (WM_MeasureChannel(_Z26MeasureLinkChannelCallbackP15WirelessMessage, 3, 0x11, (u16) channel, 0x1e) ==
+        WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -144,33 +124,23 @@ s32 RequestLinkSetParentParameter(void) {
     parameter->mChannel = GetChildTable()->mBestChannel;
     parameter->mUserGameInfo = gameInfo;
     parameter->mUserGameInfoLength = GetBeaconGameInfoSize();
-    if (WM_SetParentParameter((WirelessMessageCallback) _Z27LinkParentParameterCallbackP15WirelessMessage, parameter) ==
-        2) {
+    if (WM_SetParentParameter(_Z27LinkParentParameterCallbackP15WirelessMessage, parameter) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();
     return 0;
 }
-
-s32 _Z23StartLinkParentCallbackP15WirelessMessage();
 
 s32 RequestLinkStartParent(void) {
-    if (WM_StartParent((WirelessMessageCallback) _Z23StartLinkParentCallbackP15WirelessMessage) ==
-        WIRELESS_CALL_QUEUED) {
+    if (WM_StartParent(_Z23StartLinkParentCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
     return 0;
 }
 
-s32 _Z19EndLinkScanCallbackP15WirelessMessage();
-
-s32 _Z21StartLinkScanCallbackP15WirelessMessage();
-void *_Z16GetScanParameterv();
-
 s32 _Z20RequestLinkStartScanv(void) {
-    if (WM_StartScan((WirelessMessageCallback) _Z21StartLinkScanCallbackP15WirelessMessage, _Z16GetScanParameterv()) ==
-        2) {
+    if (WM_StartScan(_Z21StartLinkScanCallbackP15WirelessMessage, _Z16GetScanParameterv()) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -178,40 +148,33 @@ s32 _Z20RequestLinkStartScanv(void) {
 }
 
 s32 RequestLinkEndScan(void) {
-    if (WM_EndScan((WirelessMessageCallback) _Z19EndLinkScanCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
+    if (WM_EndScan(_Z19EndLinkScanCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
     return 0;
 }
-
-s32 _Z19ConnectLinkCallbackP15WirelessMessage();
 
 s32 RequestLinkConnect(void) {
     s32 ssid;
 
     ssid = GetConnectSsid();
-    if (WM_StartConnectEx((WirelessMessageCallback) _Z19ConnectLinkCallbackP15WirelessMessage,
-                          (u16 *) GetBeaconBuffer(), (void *) ssid, (BOOL) 1, 0) == WIRELESS_CALL_QUEUED) {
+    if (WM_StartConnectEx(_Z19ConnectLinkCallbackP15WirelessMessage, (u16 *) GetBeaconBuffer(), (void *) ssid, (BOOL) 1,
+                          0) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
     return 0;
 }
-
-s32 _Z30DisconnectLinkChildrenCallbackP15WirelessMessage();
 
 s32 RequestLinkDisconnectChildren(s32 aidBitmap) {
-    if (WM_DisconnectChildren((WirelessMessageCallback) _Z30DisconnectLinkChildrenCallbackP15WirelessMessage,
-                              aidBitmap) == WIRELESS_CALL_QUEUED) {
+    if (WM_DisconnectChildren(_Z30DisconnectLinkChildrenCallbackP15WirelessMessage, aidBitmap) ==
+        WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
     return 0;
 }
-
-s32 _Z16LinkPortCallbackP15WirelessMessage();
-s32 _Z19StartLinkMPCallbackP15WirelessMessage();
 
 s32 RequestLinkStartMP(void) {
     s32 mpFreq;
@@ -219,7 +182,7 @@ s32 RequestLinkStartMP(void) {
     s32 recvSize;
     s32 sendBuffer;
 
-    if (WM_SetPortCallback(4, (WirelessMessageCallback) _Z16LinkPortCallbackP15WirelessMessage, 0) != 0) {
+    if (WM_SetPortCallback(4, _Z16LinkPortCallbackP15WirelessMessage, 0) != 0) {
         _Z12NopLinkErrori();
         return 0;
     }
@@ -227,30 +190,24 @@ s32 RequestLinkStartMP(void) {
     recvBuffer = GetRecvBuffer();
     recvSize = GetRecvBufferSize();
     sendBuffer = GetSendBuffer();
-    if (WM_StartMP((WirelessMessageCallback) _Z19StartLinkMPCallbackP15WirelessMessage, recvBuffer, (u16) recvSize,
-                   sendBuffer, GetSendBufferSize(), mpFreq) == WIRELESS_CALL_QUEUED) {
+    if (WM_StartMP(_Z19StartLinkMPCallbackP15WirelessMessage, recvBuffer, (u16) recvSize, sendBuffer,
+                   GetSendBufferSize(), mpFreq) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
     return 0;
 }
-
-s32 _Z19PowerOnLinkCallbackP15WirelessMessage();
 
 s32 RequestLinkPowerOn(void) {
-    if (WM_PowerOn((WirelessMessageCallback) _Z19PowerOnLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
+    if (WM_PowerOn(_Z19PowerOnLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
     return 0;
 }
 
-s32 _Z20PowerOffLinkCallbackP15WirelessMessage();
-s32 _Z17ResetLinkCallbackP15WirelessMessage();
-s32 _Z15EndLinkCallbackP15WirelessMessage();
-
 s32 _Z19RequestLinkPowerOffv(void) {
-    if (WM_PowerOff((WirelessMessageCallback) _Z20PowerOffLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
+    if (WM_PowerOff(_Z20PowerOffLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -259,7 +216,7 @@ s32 _Z19RequestLinkPowerOffv(void) {
 }
 
 s32 _Z16RequestLinkResetv(void) {
-    if (WM_Reset((WirelessMessageCallback) _Z17ResetLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
+    if (WM_Reset(_Z17ResetLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -268,7 +225,7 @@ s32 _Z16RequestLinkResetv(void) {
 }
 
 s32 _Z14RequestLinkEndv(void) {
-    if (WM_End((WirelessMessageCallback) _Z15EndLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
+    if (WM_End(_Z15EndLinkCallbackP15WirelessMessage) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();

@@ -410,8 +410,8 @@ u32 AcceptMatchingWhChild(WirelessMessage *event) {
 }
 
 void ClearTransferSharedEntries(void) {
-    MI_CpuFill8(gTransferSessionState->mSharedEntries, 0, 0x100);
-    MI_CpuFill8(gTransferSessionState, 0, 0x100);
+    MI_CpuFill8(gTransferSessionState->mSharedArea, 0, sizeof(gTransferSessionState->mSharedArea));
+    MI_CpuFill8(gTransferSessionState->mSendArea, 0, sizeof(gTransferSessionState->mSendArea));
     gTransferSessionState->mSendEntry = &gTransferSessionState->mSendEntryStorage;
 }
 

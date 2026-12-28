@@ -17,7 +17,8 @@ s32 ConnectTestRetry(void) {
     return result == 0 || result == -0x27 ? 9 : 0xb;
 }
 
-const SOCConfig gDefaultSocConfig = {{0, 0, 0, 1},
+const SOCConfig gDefaultSocConfig = {0,
+                                     0x100,
                                      NULL,
                                      NULL,
                                      1,

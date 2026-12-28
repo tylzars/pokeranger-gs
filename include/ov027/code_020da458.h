@@ -3,6 +3,7 @@
 #include "types.h"
 #include "multiboot_communication.h"
 #include "ov027/code_020d8a60.h"
+#include "ov027/link_buffers.h"
 
 struct LinkChildWork;
 struct LinkParentWork;
@@ -18,14 +19,7 @@ u32 GetWirelessState(void);
 WirelessLink *SetWirelessState(s32 state);
 WirelessLink *SetRequestedState(s32 state);
 ScanParam *GetScanParameter(void);
-extern "C" LinkBssDesc *GetBeaconBuffer(void);
 u8 *GetRoleTableArea(void);
-extern "C" s32 GetBeaconGameInfoSize(void);
-extern "C" s32 GetConnectSsid(void);
-extern "C" s32 GetRecvBuffer(void);
-extern "C" s32 GetRecvBufferSize(void);
-extern "C" s32 GetSendBuffer(void);
-extern "C" s32 GetSendBufferSize(void);
 extern "C" void SplitPeerId(u32 peerId, s32 *lowPart, s32 *highPart);
 extern "C" void InvalidateLinkScanBuffer(void *scanBuffer);
 extern "C" void NopLinkScanResult(void);

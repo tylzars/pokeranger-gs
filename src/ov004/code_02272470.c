@@ -147,7 +147,7 @@ void DWCi_Netcheck_Thread(void *unused) {
     s32 urlSize;
     s32 dataSize;
     s32 waitMillis;
-    s32 authResult[0x71];
+    DWCAuthResult authResult;
     struct AuthPostData postData;
     DWCWiFiInfo wifiInfo;
     char returnCodeText[4];
@@ -279,15 +279,15 @@ void DWCi_Netcheck_Thread(void *unused) {
                 if (DWC_Auth_GetError() == DWC_AUTH_ERROR_RESOLVE_FAILED) {
                     gNetcheckGlobals.mNetcheck->mReturnCode = -1;
                 } else {
-                    DWC_Auth_GetResult(authResult);
+                    DWC_Auth_GetResult(&authResult);
                     if (gNetcheckGlobals.mIgnoresServerErrors == 1 &&
-                        (authResult[0] == -23302 || DWC_Auth_GetError() == DWC_AUTH_ERROR_CONNECT_FAILED)) {
+                        (authResult.mReturncode == -23302 || DWC_Auth_GetError() == DWC_AUTH_ERROR_CONNECT_FAILED)) {
                         gNetcheckGlobals.mNetcheck->mReturnCode = 0;
                         DWC_Auth_Destroy();
                         DWCi_Netcheck_SetError(11);
                         break;
                     }
-                    gNetcheckGlobals.mNetcheck->mReturnCode = authResult[0];
+                    gNetcheckGlobals.mNetcheck->mReturnCode = authResult.mReturncode;
                 }
                 DWC_Auth_Destroy();
                 DWCi_Netcheck_SetError(6);

@@ -36,7 +36,7 @@ u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArch
     if (FS_OpenFileDirect(&file, archive, (u32) (base + offset), (u32) (base + size), -1) == 0) {
         return 0;
     }
-    if (FS_ReadFile(&file, info, 0x20) != 0x20) {
+    if (FS_ReadFile(&file, info, sizeof(info->mTableEntry)) != sizeof(info->mTableEntry)) {
         FS_CloseFile(&file);
         return 0;
     }
@@ -68,7 +68,7 @@ u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
         if (index << 5 >= cachedTable->mLength) {
             return 0;
         }
-        MI_CpuCopy8((u8 *) (cachedTable->mOffset + (index << 5)), info, 0x20);
+        MI_CpuCopy8((u8 *) (cachedTable->mOffset + (index << 5)), info, sizeof(info->mTableEntry));
         info->mTarget = selector;
         FS_InitFile(&file);
         FS_GetOverlayFileID(&fileID, info);

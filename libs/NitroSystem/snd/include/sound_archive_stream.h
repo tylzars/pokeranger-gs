@@ -22,26 +22,31 @@ typedef struct LoadCommand {
     /* 2c */ u32 mLength;
 } LoadCommand;
 
+// The start of a STRM file, as read into the player: its headers and the data they describe.
+typedef struct NNSSndStrmHeader {
+    /* 00 */ u8 mUnk_00[0x18];
+    /* 18 */ u8 mSampleFormat;
+    /* 19 */ u8 mLoopFlag;
+    /* 1a */ u8 mChannelCount;
+    /* 1b */ u8 mUnk_1b;
+    /* 1c */ u16 mSampleRate;
+    /* 1e */ u16 mChannelTimer;
+    /* 20 */ u32 mLoopStart;
+    /* 24 */ u8 mUnk_24[0x4];
+    /* 28 */ u32 mDataOffset;
+    /* 2c */ u32 mBlockCount;
+    /* 30 */ u32 mBlockSize;
+    /* 34 */ u32 mBlockSamples;
+    /* 38 */ u32 mLastBlockSize;
+    /* 3c */ u32 mLastBlockSamples;
+} NNSSndStrmHeader;
+
 // A stream player: its stream, file, fader and the active, play, start and fade out flags.
 typedef struct NNSSndStrmPlayer {
     /* 00 */ NNSSndStrm mStream;
     /* 5c */ FSFile mFile;
     /* a4 */ u32 mFileStart;
-    /* a8 */ u8 mHeader[0x18];
-    /* c0 */ u8 mSampleFormat;
-    /* c1 */ u8 mLoopFlag;
-    /* c2 */ u8 mChannelCount;
-    /* c3 */ u8 mUnk_c3;
-    /* c4 */ u16 mSampleRate;
-    /* c6 */ u16 mChannelTimer;
-    /* c8 */ u32 mLoopStart;
-    /* cc */ u8 pad_cc[0x4];
-    /* d0 */ u32 mDataOffset;
-    /* d4 */ u32 mBlockCount;
-    /* d8 */ u32 mBlockSize;
-    /* dc */ u32 mBlockSamples;
-    /* e0 */ u32 mLastBlockSize;
-    /* e4 */ u32 mLastBlockSamples;
+    /* a8 */ NNSSndStrmHeader mHeader;
     /* e8 */ NNSSndFader mFader;
     /* f8 */ struct DecoderState mDecoderState[6];
     /* 110 */ s32 mActiveFlag : 1;

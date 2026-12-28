@@ -37,7 +37,7 @@ struct UsbScanEntry {
     /* 6 */ u8 mGranted;
 };
 struct UsbScan {
-    /* 0000 */ u8 pad_00[0xf00];
+    /* 0000 */ u8 mWmWork[0xf00];
     /* 0f00 */ u8 mScanBuf[0x400];
     /* 1300 */ struct UsbScanEntry mEntries[16];
     /* 1370 */ void (*mResultCallback)(u32);
@@ -50,7 +50,7 @@ struct UsbScan {
     /* 1b95 */ u8 mPendingResult;
     /* 1b96 */ u8 mScanTimeUp;
     /* 1b97 */ u8 pad_1b97[0x1];
-};
+} __attribute__((aligned(32)));
 extern const u8 gUsbScanEmptyBssid[];
 extern const char gUsbSsidPrefix[];
 extern const struct ScanExParamWords gUsbScanParamTemplate;

@@ -7,7 +7,7 @@
 #include "mic.h"
 #include "code_02085554.h"
 
-s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*callback)(...), s32 callbackArg) {
+s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, RTCCallback callback, s32 callbackArg) {
     s32 interruptState;
 
     interruptState = OS_DisableInterrupts();
@@ -21,7 +21,7 @@ s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*callback)(...), s32 
     gClockRequest.index = 0;
     gClockRequest.buffer = date;
     gClockRequest.secondBuffer = time;
-    gClockRequest.cb = (RTCCallback) callback;
+    gClockRequest.cb = callback;
     gClockRequest.arg = callbackArg;
     return SendReadDateTimeCommand() != 0 ? RTC_RESULT_SUCCESS : RTC_RESULT_SEND_ERROR;
 }
@@ -29,7 +29,7 @@ s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*callback)(...), s32 
 s32 GetDateAndTime(RTCDate *date, RTCTime *time) {
     s32 result;
 
-    result = GetDateAndTimeAsync(date, time, (s32(*)(...)) RtcGetResultCallback, 0);
+    result = GetDateAndTimeAsync(date, time, RtcGetResultCallback, 0);
     gClockRequest.mCommonResult = result;
     if (result == 0) {
         MicWaitBusy();

@@ -21,7 +21,7 @@ u32 FillApWepKey(struct ACWORK *work, u32 type, WCMWepDesc *wepKey) {
             userInfo++;
         case AUTO_CONNECT_AP_TYPE_USER_FIRST_SSID:
             wepKey->mMode = userInfo->mWepMode;
-            MI_CpuCopy8(userInfo->mWepKeys, wepKey->mKey, 0x10);
+            MI_CpuCopy8(userInfo->mWepKeys, wepKey->mKey, sizeof(userInfo->mWepKeys[0]));
             break;
         case AUTO_CONNECT_AP_TYPE_USER_SECOND_SSID + 2:
             userInfo++;

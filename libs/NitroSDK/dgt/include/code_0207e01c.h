@@ -7,9 +7,15 @@
 typedef struct DGTHash1Context {
     /* 00 */ u32 mState[4];
     /* 10 */ u64 mLength;
-    /* 18 */ u8 mBuffer8[0x38];
-    /* 50 */ u32 mBitCountLow;
-    /* 54 */ u32 mBitCountHigh;
+    // one 64-byte block; the bit count goes in its last two words
+    union {
+        /* 18 */ u8 mBuffer8[0x40];
+        struct {
+            /* 18 */ u8 mBlockStart[0x38];
+            /* 50 */ u32 mBitCountLow;
+            /* 54 */ u32 mBitCountHigh;
+        };
+    };
 } DGTHash1Context;
 
 #ifdef __cplusplus

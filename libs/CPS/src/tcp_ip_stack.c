@@ -687,7 +687,9 @@ void send_ip(void *header, s32 headerLength, void *body, u32 bodyLength, u32 add
 }
 
 struct PingFrame {
-    /* 00 */ u8 pad_00[0x22];
+    /* 00 */ u8 mMacAddresses[0xc];
+    /* 0c */ u16 mEtherType;
+    /* 0e */ IpHeader mIp;
     /* 22 */ u16 mTypeAndCode;
     /* 24 */ u16 mChecksum;
     /* 26 */ u16 mIdentifier;
@@ -715,12 +717,6 @@ void send_ping(void *pattern, u32 length, CPSSoc *socket) {
 
 u16 gMyMss;
 u16 gIpId;
-// A send buffer up to the UDP header.
-struct UdpFrame {
-    /* 00 */ u8 pad_00[0x22];
-    /* 22 */ UdpHeader mUdp;
-};
-
 // The addresses, length and protocol a UDP checksum also covers.
 struct IpPseudoHeader {
     /* 0 */ u16 mSourceIpHigh;
@@ -729,6 +725,14 @@ struct IpPseudoHeader {
     /* 6 */ u16 mDestIpLow;
     /* 8 */ u16 mProtocol;
     /* a */ u16 mLength;
+};
+
+// A send buffer up to the UDP header.
+struct UdpFrame {
+    // the Ethernet header and the start of the IP header
+    /* 00 */ u8 mLinkHeaders[0x16];
+    /* 16 */ struct IpPseudoHeader mPseudoHeader;
+    /* 22 */ UdpHeader mUdp;
 };
 
 void send_udp(void *data, s32 length, struct CPSSoc *socket) {
@@ -762,8 +766,10 @@ void send_udp(void *data, s32 length, struct CPSSoc *socket) {
     sourcePort = socket->mLocalPort;
     sendBuffer->mUdp.mSourcePort = (sourcePort >> 8) | (sourcePort << 8);
     udpHeader->mChecksum = 0;
-    invertedChecksum = invert_checksum(
-        calc_checksum_do(data, length, calc_checksum_do((struct IpPseudoHeader *) udpHeader - 1, 0x14, 0)));
+    invertedChecksum =
+        invert_checksum(calc_checksum_do(data, length,
+                                         calc_checksum_do((struct IpPseudoHeader *) udpHeader - 1,
+                                                          sizeof(struct IpPseudoHeader) + sizeof(*udpHeader), 0)));
     udpHeader->mChecksum = (invertedChecksum >> 8) | (invertedChecksum << 8);
     send_ip(udpHeader, 8, data, length, socket->mRemoteIp, IP_PROTOCOL_UDP);
 }
@@ -2269,7 +2275,8 @@ void scavenger(void) {
     CPS_SocUnRegister();
 }
 
-struct DhcpRequestMessage {
+// The fixed BOOTP part of a DHCP message; the magic number and the options follow it.
+struct BootpHeader {
     /* 000 */ u16 mOpAndHardwareType;
     /* 002 */ u8 mHardwareAddressLength;
     /* 003 */ u8 pad_03[0x1];
@@ -2280,6 +2287,10 @@ struct DhcpRequestMessage {
     /* 00e */ u16 mMyAddressLow;
     /* 010 */ u8 pad_10[0xc];
     /* 01c */ u8 mMyMac[0xd0];
+};
+
+struct DhcpRequestMessage {
+    /* 000 */ struct BootpHeader mBootp;
     /* 0ec */ u16 mMagicHigh;
     /* 0ee */ u16 mMagicLow;
     /* 0f0 */ u16 mMessageTypeCodeAndLength;
@@ -2302,18 +2313,18 @@ struct DhcpRequestMessage {
 u8 *dhcp_setcommon(struct DhcpRequestMessage *buffer, s32 type, s32 *transactionIdOut) {
     u32 transactionId;
 
-    MI_CpuFill8(buffer, 0, 0xec);
-    buffer->mOpAndHardwareType = DHCP_OP_REQUEST_ETHERNET_SWAPPED;
-    buffer->mHardwareAddressLength = 6;
+    MI_CpuFill8(buffer, 0, sizeof(buffer->mBootp));
+    buffer->mBootp.mOpAndHardwareType = DHCP_OP_REQUEST_ETHERNET_SWAPPED;
+    buffer->mBootp.mHardwareAddressLength = 6;
     transactionId = MATH_Rand32(&CPSiRand32ctx, 0);
     if (transactionIdOut != NULL) {
         *transactionIdOut = transactionId;
     }
-    buffer->mTransactionIdHigh = (u16) (transactionId >> 16) >> 8 | (u16) (transactionId >> 16) << 8;
-    buffer->mTransactionIdLow = (u16) transactionId >> 8 | (u16) transactionId << 8;
-    buffer->mMyAddressHigh = (u16) (CPSMyIp >> 16) >> 8 | (u16) (CPSMyIp >> 16) << 8;
-    buffer->mMyAddressLow = (u16) CPSMyIp >> 8 | (u16) CPSMyIp << 8;
-    MI_CpuCopy8(CPSMyMac, buffer->mMyMac, sizeof(CPSMyMac));
+    buffer->mBootp.mTransactionIdHigh = (u16) (transactionId >> 16) >> 8 | (u16) (transactionId >> 16) << 8;
+    buffer->mBootp.mTransactionIdLow = (u16) transactionId >> 8 | (u16) transactionId << 8;
+    buffer->mBootp.mMyAddressHigh = (u16) (CPSMyIp >> 16) >> 8 | (u16) (CPSMyIp >> 16) << 8;
+    buffer->mBootp.mMyAddressLow = (u16) CPSMyIp >> 8 | (u16) CPSMyIp << 8;
+    MI_CpuCopy8(CPSMyMac, buffer->mBootp.mMyMac, sizeof(CPSMyMac));
     buffer->mMagicHigh = DHCP_MAGIC_HIGH_SWAPPED;
     buffer->mMagicLow = DHCP_MAGIC_LOW_SWAPPED;
     buffer->mMessageTypeCodeAndLength = DHCP_MESSAGE_TYPE_HEADER_SWAPPED;

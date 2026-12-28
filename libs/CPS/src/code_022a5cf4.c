@@ -8,6 +8,7 @@
 #include "code_022a5324.h"
 #include "code_022a5cf4.h"
 #include "code_022a7a88.h"
+#include "https_session_upkeep.h"
 
 s32 CompareTextWithWildcard(s8 *text, s8 *pattern) {
     s32 textPartLength;
@@ -123,7 +124,7 @@ void ParseAnswerMessage(HttpsState *httpsState, u8 *cursor) {
         if (idLength == 0) {
             httpsState->mReusedEntry = 0;
         } else {
-            MI_CpuCopy8(cursor, httpsState->mDerivedBytes, 0x20);
+            MI_CpuCopy8(cursor, httpsState->mDerivedBytes, sizeof(gHttpsEntries[0].mSessionId));
             httpsState->mReusedEntry = 1;
         }
         httpsState->mAnswerMatchedEntry = 0;

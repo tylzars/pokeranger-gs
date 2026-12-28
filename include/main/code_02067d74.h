@@ -31,4 +31,7 @@ void CryptRc4Bytes(void *state, void *source, u32 length, void *dest);
 }
 
 void InitRc4ByteState(struct Rc4ByteState *state, u8 *key, u32 keyLength);
+#else
+// InitRc4ByteState under its linker name
+void _Z16InitRc4ByteStateP12Rc4ByteStatePhj(struct Rc4ByteState *state, u8 *key, u32 keyLength);
 #endif

@@ -37,11 +37,11 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
         MBiCacheList *rangeTable = NULL;
         u32 *offsetTable = NULL;
 
-        writePos += 0x160;
-        remaining -= 0x160;
+        writePos += sizeof(CARDRomHeader);
+        remaining -= sizeof(CARDRomHeader);
         if (file != NULL) {
             basePosition = file->mPosition - file->mProp.file.mStart;
-            if (FS_ReadFile(file, buffer, 0x160) < 0x160) {
+            if (FS_ReadFile(file, buffer, sizeof(CARDRomHeader)) < (s32) sizeof(CARDRomHeader)) {
                 remaining = 0;
             }
             romSize = buffer->mRomSize;
@@ -60,7 +60,7 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
             FS_OpenFileDirect(&openedFile, FS_FindArchive(gSegmentRomArchiveName, 3), 0, romSize + 0x88, -1);
             file = &openedFile;
             basePosition = openedFile.mPosition - openedFile.mProp.file.mStart;
-            MI_CpuCopy8(systemHeader, buffer, 0x160);
+            MI_CpuCopy8(systemHeader, buffer, sizeof(CARDRomHeader));
             buffer->mRomCtrl |= 0x406000;
         }
         if (remaining < 0x88) {
@@ -76,7 +76,7 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
             MBi_InitCache(rangeTable);
             writePos += sizeof(MBiCacheList);
             remaining -= sizeof(MBiCacheList);
-            MBi_AttachCacheBuffer(rangeTable, 0, 0x160, (u8 *) buffer, MULTIBOOT_CACHE_FIXED);
+            MBi_AttachCacheBuffer(rangeTable, 0, sizeof(CARDRomHeader), (u8 *) buffer, MULTIBOOT_CACHE_FIXED);
             {
                 s32 i;
                 const char *arcName;

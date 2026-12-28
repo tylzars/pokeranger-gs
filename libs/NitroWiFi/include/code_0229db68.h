@@ -16,8 +16,14 @@ struct SOCLiCommandPacket {
     /* 0c */ s8 mFlagMode;
     /* 0d */ s8 mFlagBlock;
     /* 0e */ u8 mUnk_0e[2];
-    /* 10 */ u16 mLocalPort;
-    /* 12 */ u16 mRemotePort;
+    union {
+        struct {
+            /* 10 */ u16 mLocalPort;
+            /* 12 */ u16 mRemotePort;
+        };
+        // SSL command: the connection's HTTPS state, 0 to turn SSL off
+        /* 10 */ struct HttpsState *mHttpsState;
+    };
     // Bind command: the remote IP address; listen-accept command: pointer to the caller's remote port output.
     /* 14 */ union {
         u32 mRemoteIp;

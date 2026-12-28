@@ -66,7 +66,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     return MBi_BlockHeaderEnd(0xea, childMask, mbc);
 }
 
-void MBi_ReloadCache(DataRangeLoadJob *job) {
+void MBi_ReloadCache(WorkerTask *job) {
     MBiCacheList *table;
     MBiCacheInfo *range;
     FSArchive *archive;
@@ -102,7 +102,7 @@ s32 MBi_CommParentSendBlock(void) {
     void *sendBlock;
     u32 addr;
     MBiCacheList *rangeTable;
-    DataRangeLoadJob *loadJob;
+    WorkerTask *loadJob;
     MBiCacheInfo *best;
     MBiCacheInfo *ranges;
     s32 k;
@@ -139,7 +139,7 @@ s32 MBi_CommParentSendBlock(void) {
         ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct RegisteredFile)))->mFiles[0].mCacheList;
     if (MBi_ReadFromCache(rangeTable, addr, sendBlock, blockInfo.mSize) == 0) {
         loadJob = &mbc->mCurTask;
-        if (MBi_IsTaskBusy(&loadJob->mTask) == 0) {
+        if (MBi_IsTaskBusy(loadJob) == 0) {
             if (rangeTable->mLifetime != 0) {
                 rangeTable->mLifetime = rangeTable->mLifetime - 1;
             } else {
@@ -160,7 +160,7 @@ s32 MBi_CommParentSendBlock(void) {
                 best->mSrc = addr & ~31;
                 loadJob->mDataRange = best;
                 loadJob->mDataRangeTable = rangeTable;
-                MBi_SetTask(&loadJob->mTask, MBi_ReloadCache, 0, 4);
+                MBi_SetTask(loadJob, MBi_ReloadCache, 0, 4);
             }
         }
         return 21;

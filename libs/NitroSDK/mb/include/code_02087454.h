@@ -123,14 +123,15 @@ typedef struct WorkerTask {
     /* 04 */ u32 mPriority : 31;
     /* 08 */ void (*mRun)(struct WorkerTask *task);
     /* 0c */ void (*mDone)(struct WorkerTask *task);
+    union {
+        /* 10 */ u32 mParams[4];
+        // a task that reloads a data range: the range and its table
+        struct {
+            /* 10 */ MBiCacheInfo *mDataRange;
+            /* 14 */ MBiCacheList *mDataRangeTable;
+        };
+    };
 } WorkerTask;
-
-// A worker task that reloads a data range: mTask, the range (mDataRange) and the range table.
-typedef struct DataRangeLoadJob {
-    /* 00 */ WorkerTask mTask;
-    /* 10 */ MBiCacheInfo *mDataRange;
-    /* 14 */ MBiCacheList *mDataRangeTable;
-} DataRangeLoadJob;
 
 // The piece buffer of a multiboot request: mDataBuf and the bitmap (mDataBmp) of the pieces received.
 typedef struct MbRequestPieceBuf {
@@ -143,7 +144,6 @@ typedef struct WorkerQueue {
     /* 00 */ OSThread mThread;
     /* c0 */ WorkerTask *volatile mFirstTask;
     /* c4 */ WorkerTask mStopTask;
-    /* d4 */ u8 mStackArea[0x10];
 } WorkerQueue;
 
 typedef struct MbSegmentInfo {
@@ -238,8 +238,7 @@ typedef struct MB_CommPWork {
     /* 74cc */ u8 mPadding2[0x74e0 - 0x74cc];
     /* 74e0 */ WorkerQueue mTaskWork;
     /* ---- */ u8 mTaskWorkRest[0x800 - sizeof(WorkerQueue)];
-    /* 7ce0 */ DataRangeLoadJob mCurTask;
-    /* 7cf8 */ u8 mUnk_7cf8[8];
+    /* 7ce0 */ WorkerTask mCurTask;
 } MB_CommPWork;
 
 #ifdef __cplusplus

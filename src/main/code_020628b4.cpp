@@ -24,7 +24,7 @@ void BackupSlotBuffer::Init() {
     struct BackupManager *oldManager;
     struct BackupManager *newManager;
 
-    MI_CpuFill8(&gBackupSlotBuffer, 0, 0x4000);
+    MI_CpuFill8(&gBackupSlotBuffer, 0, sizeof(gBackupSlotBuffer.mImage));
     oldManager = mBackupManager;
     if (oldManager) {
         delete oldManager;
@@ -206,7 +206,7 @@ s32 BackupSlotBuffer::LoadEncrypted(void **data) {
     if (data) {
         *data = NULL;
     }
-    MI_CpuFill8((&gBackupSlotBuffer), 0, 0x4000);
+    MI_CpuFill8((&gBackupSlotBuffer), 0, sizeof(gBackupSlotBuffer.mImage));
     ResetState();
     s32 result;
     do {
@@ -222,7 +222,7 @@ s32 BackupSlotBuffer::LoadEncrypted(void **data) {
                          0xa2, 0x9b, 0x6d, 0x3f, 0x43, 0x87, 0x54, 0x20};
     u8 cipherState[1032];
     ((Rc4State *) cipherState)->Init((const u8 *) &key, 0x10);
-    ((Rc4State *) cipherState)->Crypt((u8 *) this, 0x4000, (u8 *) this);
+    ((Rc4State *) cipherState)->Crypt(mImage, sizeof(mImage), mImage);
     s32 bodySize = mBodySize;
     if (bodySize <= 0 || (u32) bodySize >= 0x3ffc || bodySize % 4 != 0) {
         return BACKUP_LOAD_BAD_SIZE;

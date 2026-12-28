@@ -4,7 +4,7 @@
 extern "C" {
 #endif
 
-void MBi_InitTaskInfo(void *task);
+void MBi_InitTaskInfo(WorkerTask *task);
 
 #ifdef __cplusplus
 }

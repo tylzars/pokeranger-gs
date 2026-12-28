@@ -73,61 +73,29 @@ s32 SetSocketSsl(s32 socketHandle, struct HttpsState *httpsState) {
     return ExecSetSocketSslCommand(sockObj, httpsState);
 }
 
-struct SslCommandArgs {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mHttpsState;
-};
-
-s32 RunSetSocketSslCommand();
+s32 RunSetSocketSslCommand(SOCLiCommandPacket *packet);
 
 s32 ExecSetSocketSslCommand(s32 socket, s32 httpsState) {
-    struct SslCommandArgs *command;
+    SOCLiCommandPacket *command;
 
-    command = (struct SslCommandArgs *) SOCLi_CreateCommandPacket(RunSetSocketSslCommand, (SOCLSocket *) socket,
-                                                                  SOCKET_COMMAND_WAIT_REPLY);
+    command = SOCLi_CreateCommandPacket(RunSetSocketSslCommand, (SOCLSocket *) socket, SOCKET_COMMAND_WAIT_REPLY);
     if (!command) {
         return -0x21;
     }
-    command->mHttpsState = httpsState;
-    return SOCLi_ExecCommandPacketInRecvPipe((SOCLSocket *) socket, (SOCLiCommandPacket *) command);
+    command->mHttpsState = (struct HttpsState *) httpsState;
+    return SOCLi_ExecCommandPacketInRecvPipe((SOCLSocket *) socket, command);
 }
 
-struct SslCommandPacket {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct SslCommandSocket *mSocket;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 mHttpsState;
-};
-
-struct SslCommandSocket {
-    /* 00 */ u8 pad_00[0x64];
-    /* 64 */ struct SslCommandReceiveBlock *mReceiveBlock;
-    /* 68 */ u8 pad_68[0xb];
-    /* 73 */ u8 mFlagMode;
-};
-
-struct SslCommandReceiveBlock {
-    /* 00 */ u8 pad_00[0xc4];
-    /* c4 */ struct SslCommandConnection *mConnection;
-    /* c8 */ u8 pad_c8[0x18];
-    /* e0 */ OSMutex mMutex;
-};
-
-struct SslCommandConnection {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mHttpsState;
-};
-
-s32 RunSetSocketSslCommand(struct SslCommandPacket *packet) {
-    struct SslCommandSocket *sockObj;
-    struct SslCommandReceiveBlock *inPipe;
-    struct SslCommandConnection *soc;
-    s32 httpsState;
+s32 RunSetSocketSslCommand(SOCLiCommandPacket *packet) {
+    SOCLSocket *sockObj;
+    SOCLiSocketRecvCommandPipe *inPipe;
+    CPSSoc *soc;
+    struct HttpsState *httpsState;
 
     sockObj = packet->mSocket;
     inPipe = sockObj->mReceiveBlock;
-    soc = inPipe->mConnection;
-    OS_LockMutex(&inPipe->mMutex);
+    soc = inPipe->mCommandPipe.mThread.mSpecific[0];
+    OS_LockMutex(&inPipe->mCommandPipe.mInUse);
     httpsState = packet->mHttpsState;
     if (httpsState != 0) {
         soc->mHttpsState = httpsState;
@@ -138,6 +106,6 @@ s32 RunSetSocketSslCommand(struct SslCommandPacket *packet) {
         CPS_SetSsl(0);
         soc->mHttpsState = 0;
     }
-    OS_UnlockMutex(&inPipe->mMutex);
+    OS_UnlockMutex(&inPipe->mCommandPipe.mInUse);
     return 0;
 }

@@ -34,7 +34,7 @@ void DGT_Hash1SetSource(DGTHash1Context *ctx, const void *input, u32 length) {
     src = input;
     src += room;
     for (; blocks > 0; blocks--) {
-        MI_CpuCopy8(src, ctx->mBuffer8, 0x40);
+        MI_CpuCopy8(src, ctx->mBuffer8, sizeof(ctx->mBuffer8));
         src += 0x40;
         ProcessBlock(ctx);
     }

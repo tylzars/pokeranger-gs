@@ -134,7 +134,7 @@ s32 StartSvcLocRequest(const char *service, void *result) {
     struct SvcLocWork *work;
 
     gSvcLocWork->mResult = result;
-    MI_CpuFill8(result, 0, 0x174);
+    MI_CpuFill8(result, 0, sizeof(struct SvcLocResult));
     if (gSvcLocWork->mHttp.mThread.mId != 0 && OS_IsThreadTerminated(&gSvcLocWork->mHttp.mThread) == 0) {
         OS_Terminate();
     }

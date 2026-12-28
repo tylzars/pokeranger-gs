@@ -63,8 +63,21 @@ u16 GetChildAidByMacAddress(u8 *macAddress);
 #define MULTIBOOT_CHILD_STATE_BOOTED 6
 struct MultiBootChildEvent;
 struct MultiBootParent;
+// The parent state and one mask of children per step of the download.
 typedef struct MultiBootParentHeader {
-    /* 0 */ u16 mStateAndMasks[7];
+    union {
+        // cleared as one array
+        u16 mWords[7];
+        struct {
+            /* 0 */ u16 mState;
+            /* 2 */ u16 mConnectedMask;
+            /* 4 */ u16 mRequestedMask;
+            /* 6 */ u16 mDownloadPendingMask;
+            /* 8 */ u16 mDownloadStartedMask;
+            /* a */ u16 mSendCompleteMask;
+            /* c */ u16 mBootedMask;
+        };
+    };
 } MultiBootParentHeader;
 struct MultiBootChildRecord {
     /* 00 */ MBUserInfo mUserInfo;
@@ -72,13 +85,7 @@ struct MultiBootChildRecord {
     /* 1c */ u16 mAid;
 };
 struct MultiBootParent {
-    /* 00000 */ u16 mState;
-    /* 00002 */ u16 mConnectedMask;
-    /* 00004 */ u16 mRequestedMask;
-    /* 00006 */ u16 mDownloadPendingMask;
-    /* 00008 */ u16 mDownloadStartedMask;
-    /* 0000a */ u16 mSendCompleteMask;
-    /* 0000c */ u16 mBootedMask;
+    /* 00000 */ MultiBootParentHeader mHeader;
     /* 0000e */ struct MultiBootChildRecord mRecords[1];
     /* 0002c */ SegmentBuffer mSegmentBuffer;
     /* 00288 */ u8 pad_288[0xfdb8];

@@ -1,3 +1,4 @@
+#include "main/code_02067d74.h"
 #include "code_0226f034.h"
 #include "code_0226efc4.h"
 #include "code_020858dc.h"
@@ -75,8 +76,6 @@ s32 CalcUsbApLinkLevel(s32 rssi) {
 }
 
 typedef s32 (*FN)();
-s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
-
 static inline BOOL IsTgidRecorded(WMBssDesc *entry) {
     volatile struct UsbApScanWork *work = *(struct UsbApScanWork *volatile *) gUsbApScanWork;
     u16 id;
@@ -240,7 +239,7 @@ s32 GetAllUsbApEntries(struct UsbApEntry *entries) {
     if (WORK->mState != USB_AP_SCAN_STATE_STOPPED) {
         return -1;
     }
-    MI_CpuFill8(entries, 0, 0x780);
+    MI_CpuFill8(entries, 0, 0x10 * sizeof(*entries));
     for (i = 0; i < 0x10; i++) {
         entries[i].mIsValid = 0;
     }
