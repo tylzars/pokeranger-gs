@@ -131,17 +131,17 @@ int WMi_SendCommand(u32 id, u16 paramNum, ...) {
     int i;
     int result;
     struct {
-        u16 mUnk_00;
+        u16 mCommandId;
         u16 pad_02;
-        u32 mUnk_04[1];
+        u32 mParams[1];
     } *msg = WmGetCommandBuffer4Arm7();
     if (msg == NULL) {
         return 8;
     }
-    msg->mUnk_00 = id;
+    msg->mCommandId = id;
     va_start(ap, paramNum);
     for (i = 0; i < paramNum; i++) {
-        msg->mUnk_04[i] = *(u32 *) ((ap += 4) - 4);
+        msg->mParams[i] = *(u32 *) ((ap += 4) - 4);
     }
     DC_StoreRange(msg, 0x100);
     result = PXI_SendWordByFifo(0xa, (u32) msg, 0);

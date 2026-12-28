@@ -34,7 +34,8 @@ struct CartridgeHeaderCopy {
     /* 80 */ u8 mUnk_80[0x2c];
     /* ac */ u32 mGameCode;
     /* b0 */ u16 mMakerCode;
-    /* b2 */ u8 pad_b2[0x3];
+    /* b2 */ u8 mIdSelector; // tells which halfword identifies the cartridge
+    /* b3 */ u8 pad_b3[0x2];
     /* b5 */ u8 mExLsiId[0x3];
     /* b8 */ u8 pad_b8[0x6];
     /* be */ u16 mModuleId;

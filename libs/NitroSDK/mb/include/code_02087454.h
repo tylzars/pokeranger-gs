@@ -119,13 +119,8 @@ typedef enum MBCommPState {
 // in order of mPriority, except mStopTask, which goes last.
 typedef struct WorkerTask {
     /* 00 */ struct WorkerTask *mNext;
-    /* 04 */ union {
-        u32 mUnk_04;
-        struct {
-            u32 mInUse : 1;
-            u32 mPriority : 31;
-        };
-    };
+    /* 04 */ u32 mInUse : 1;
+    /* 04 */ u32 mPriority : 31;
     /* 08 */ void (*mRun)(struct WorkerTask *task);
     /* 0c */ void (*mDone)(struct WorkerTask *task);
 } WorkerTask;

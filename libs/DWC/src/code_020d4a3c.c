@@ -6,7 +6,7 @@
 #include "code_020d4d18.h"
 #include "code_020d5344.h"
 
-s32 QueueCommand(s32 command, u8 *data, s32 size) {
+s32 QueueCommand(s32 command, void *data, s32 size) {
     if (IsAidConnected(GetOwnAid()) == 0 && IsAlone() == 0) {
         return 0;
     }
@@ -19,7 +19,7 @@ s32 QueueCommand(s32 command, u8 *data, s32 size) {
     return 0;
 }
 
-s32 QueueCommandCopy(s32 command, u8 *data, s32 size) {
+s32 QueueCommandCopy(s32 command, void *data, s32 size) {
     if (IsAidConnected(GetOwnAid()) == 0 && IsAlone() == 0) {
         return 0;
     }
@@ -32,7 +32,7 @@ s32 QueueCommandCopy(s32 command, u8 *data, s32 size) {
     return 0;
 }
 
-s32 QueueParentCommand(s32 command, u8 *data, s32 size) {
+s32 QueueParentCommand(s32 command, void *data, s32 size) {
     if (GetOwnAid() != 0) {
         return 0;
     }

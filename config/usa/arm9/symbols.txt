@@ -5731,9 +5731,9 @@ mbi_life_frame kind:data(byte[2]) addr:0x020a9b64 local
 mbi_life_cam kind:data(byte[2]) addr:0x020a9b66 local
 mbi_life_mp kind:data(byte[2]) addr:0x020a9b68 local
 mbi_life_table_no kind:data(byte[2]) addr:0x020a9b6a local
-gameNameCursor$595 kind:data(any) addr:0x020a9b6c local
+gameNameCursor$593 kind:data(any) addr:0x020a9b6c local
 mbi_power_save_mode kind:data(any) addr:0x020a9b70 local
-@596 kind:data(any) addr:0x020a9b74 local
+@594 kind:data(any) addr:0x020a9b74 local
 gStdioFiles kind:data(any) addr:0x020a9b88
 @17 kind:data(byte[1]) addr:0x020a9c6c local
 sTimeFormat kind:data(byte[3]) addr:0x020a9c70

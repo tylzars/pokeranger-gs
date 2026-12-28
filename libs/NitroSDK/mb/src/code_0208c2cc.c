@@ -55,11 +55,11 @@ int CTRDG_IsExisting(void) {
     CTRDGi_LockByProcessor(gCartridgeWork.id, &lock);
     CTRDGi_ChangeLatestAccessCycle(&savedCycle);
     cartridge = (struct CartridgeHeaderCopy *) 0x08000000;
-    if (cartridge->pad_b2[0] == CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD &&
+    if (cartridge->mIdSelector == CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD &&
         moduleInfo->mIdHalfword != cartridge->mModuleId) {
         goto bad;
     }
-    if (cartridge->pad_b2[0] != CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD &&
+    if (cartridge->mIdSelector != CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD &&
         moduleInfo->mIdHalfword != *(u16 *) 0x0801fffe) {
         goto bad;
     }

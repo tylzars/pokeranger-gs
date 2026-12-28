@@ -50,7 +50,7 @@ void MBi_TaskThread(WorkerQueue *argument) {
         }
         task = argument->mFirstTask;
         argument->mFirstTask = argument->mFirstTask->mNext;
-        OS_SetThreadPriority(&argument->mThread, task->mUnk_04 >> 1);
+        OS_SetThreadPriority(&argument->mThread, task->mPriority);
         OS_RestoreInterrupts(enabled);
         if (task->mRun != 0) {
             task->mRun(task);
@@ -60,8 +60,8 @@ void MBi_TaskThread(WorkerQueue *argument) {
         currentPriority = OS_GetThreadPriority(&argument->mThread);
         if (argument->mFirstTask == 0) {
             nextPriority = 0;
-        } else if (currentPriority < (argument->mFirstTask->mUnk_04 >> 1)) {
-            nextPriority = argument->mFirstTask->mUnk_04 >> 1;
+        } else if (currentPriority < argument->mFirstTask->mPriority) {
+            nextPriority = argument->mFirstTask->mPriority;
         } else {
             nextPriority = currentPriority;
         }
@@ -69,7 +69,7 @@ void MBi_TaskThread(WorkerQueue *argument) {
             OS_SetThreadPriority(&argument->mThread, nextPriority);
         }
         task->mNext = 0;
-        task->mUnk_04 = task->mUnk_04 & ~1;
+        task->mInUse = 0;
         if (cb != 0) {
             cb(task);
         }

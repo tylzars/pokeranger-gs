@@ -29,7 +29,7 @@ void SendOwnPlayerRecord(void) {
 
     aid = GetOwnAid();
     OS_GetMacAddress(gPlayerTable->mPlayers[aid].mMacAddress);
-    QueueCommandCopy(SESSION_COMMAND_PLAYER_RECORD, gPlayerTable->mPlayers[aid].pad_00, sizeof(struct PlayerEntry));
+    QueueCommandCopy(SESSION_COMMAND_PLAYER_RECORD, &gPlayerTable->mPlayers[aid], sizeof(struct PlayerEntry));
 }
 
 s32 GetPlayerRecordSize(void) {

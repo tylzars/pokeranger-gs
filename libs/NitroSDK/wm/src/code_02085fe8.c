@@ -9,9 +9,9 @@ int WMi_StartMP(WirelessMessageCallback cb, u32 recvBuf, int recvBufSize, u32 se
     WMArm9Buf *work = GetSystemWork();
     WMStatus *st = work->st;
     struct {
-        u16 mUnk_00;
+        u16 mCommandId;
         u16 pad_02;
-        u32 mUnk_04[15];
+        u32 mParams[15];
     } buf;
     int result = WMi_CheckStateEx(2, WIRELESS_UNIT_STATE_PARENT_STARTED, WIRELESS_UNIT_STATE_CHILD_CONNECTED);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
@@ -43,13 +43,13 @@ int WMi_StartMP(WirelessMessageCallback cb, u32 recvBuf, int recvBufSize, u32 se
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_BEGIN_EXCHANGE, cb);
     MIi_CpuClear32(0, &buf, 0x40);
-    buf.mUnk_00 = 0xe;
-    buf.mUnk_04[0] = recvBuf;
-    buf.mUnk_04[1] = (u32) recvBufSize >> 1;
-    buf.mUnk_04[2] = sendBuf;
-    buf.mUnk_04[3] = sendBufSize;
-    MIi_CpuClear32(0, &buf.mUnk_04[4], 0x1c);
-    MIi_CpuCopy32(param, &buf.mUnk_04[11], 0x10);
+    buf.mCommandId = WIRELESS_REQUEST_BEGIN_EXCHANGE;
+    buf.mParams[0] = recvBuf;
+    buf.mParams[1] = (u32) recvBufSize >> 1;
+    buf.mParams[2] = sendBuf;
+    buf.mParams[3] = sendBufSize;
+    MIi_CpuClear32(0, &buf.mParams[4], 0x1c);
+    MIi_CpuCopy32(param, &buf.mParams[11], 0x10);
     result = WMi_SendCommandDirect(&buf, 0x40);
     if (result == WIRELESS_RESULT_SUCCEEDED) {
         result = WIRELESS_CALL_QUEUED;
