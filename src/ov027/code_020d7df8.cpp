@@ -311,10 +311,10 @@ s32 SendBinSender::Update() {
         case SEND_BIN_STATE_END_LINK:
             switch (mEndStep) {
                 case SEND_BIN_END_STEP_RESET:
-                    if (WM_Reset((WirelessMessageCallback) RangerNetResetCallback) == 2) {
+                    if (WM_Reset((WirelessMessageCallback) RangerNetResetCallback) == WIRELESS_CALL_QUEUED) {
                         mEndStep = SEND_BIN_END_STEP_WAIT_RESET;
                     } else {
-                        if (WM_End((WirelessMessageCallback) RangerNetEndCallback) != 2) {
+                        if (WM_End((WirelessMessageCallback) RangerNetEndCallback) != WIRELESS_CALL_QUEUED) {
                             gRangerNetWirelessDone = 1;
                         }
                         mEndStep = SEND_BIN_END_STEP_WAIT_END;
@@ -323,7 +323,7 @@ s32 SendBinSender::Update() {
                 case SEND_BIN_END_STEP_WAIT_RESET:
                     if (gRangerNetWirelessDone != 0) {
                         gRangerNetWirelessDone = 0;
-                        if (WM_End((WirelessMessageCallback) RangerNetEndCallback) != 2) {
+                        if (WM_End((WirelessMessageCallback) RangerNetEndCallback) != WIRELESS_CALL_QUEUED) {
                             gRangerNetWirelessDone = 1;
                         }
                         mEndStep = SEND_BIN_END_STEP_WAIT_END;

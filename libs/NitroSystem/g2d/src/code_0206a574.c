@@ -32,8 +32,8 @@ void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *cellAnim) {
     cellAnim->mPCurrentCell = NNS_G2dGetCellDataByIdx(cellBank, animResult->mSrt.mIndex);
     animType = cellAnim->mAnimCtrl.mPAnimSequence->mAnimType & CELL_ANIM_TYPE_MASK;
     NNSi_G2dSrtcInitControl(&cellAnim->mSrtCtrl, 1);
-    if (animType != 0) {
-        if (animType == 2) {
+    if (animType != CELL_ANIM_TYPE_INDEX_ONLY) {
+        if (animType == CELL_ANIM_TYPE_TRANSLATE) {
             NNSi_G2dSrtcSetTrans(&cellAnim->mSrtCtrl, animResult->mTrans.mPx, animResult->mTrans.mPy);
         } else {
             NNSi_G2dSrtcSetSRTScale(&cellAnim->mSrtCtrl, animResult->mSrt.mSx, animResult->mSrt.mSy);

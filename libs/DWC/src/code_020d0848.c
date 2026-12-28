@@ -26,7 +26,7 @@ s32 StartBeaconDownload(u8 *dataBuffer, void (*eventCallback)(s32), u32 workMemo
     gBeaconDownloadControl.mBeaconDownload->mChunkCount = 0;
     gBeaconDownloadControl.mBeaconDownload->mReceivedChunkCount = 0;
     gBeaconDownloadControl.mBeaconDownload->mEventCallback = eventCallback;
-    gBeaconDownloadControl.mBeaconDownload->mChannelCursor = 0x10;
+    gBeaconDownloadControl.mBeaconDownload->mChannelCursor = BEACON_CHANNEL_ROTATING_BASE;
     gBeaconDownloadControl.mBeaconDownload->mHasInfoChunk = 0;
     gBeaconDownloadControl.mBeaconDownload->mLinkLevel = -1;
     return StartBeaconRadio();

@@ -2318,7 +2318,7 @@ u8 *dhcp_setcommon(struct DhcpRequestMessage *buffer, s32 type, s32 *transaction
     MI_CpuCopy8(CPSMyMac, buffer->mMyMac, sizeof(CPSMyMac));
     buffer->mMagicHigh = DHCP_MAGIC_HIGH_SWAPPED;
     buffer->mMagicLow = DHCP_MAGIC_LOW_SWAPPED;
-    buffer->mMessageTypeCodeAndLength = 0x135;
+    buffer->mMessageTypeCodeAndLength = DHCP_MESSAGE_TYPE_HEADER_SWAPPED;
     buffer->mMessageType = type;
     buffer->mMacOptionCode = DHCP_OPTION_CLIENT_ID;
     buffer->mMacOptionLength = 7;

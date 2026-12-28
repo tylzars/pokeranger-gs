@@ -120,7 +120,7 @@ void LinkIndicationCallback(WirelessMessage *message) {
 
     NopLinkState(message->mState);
     resultCode = message->mResultCode;
-    if (resultCode != 8) {
+    if (resultCode != WIRELESS_RESULT_PIPE_ERROR) {
         return;
     }
     NopLinkError(resultCode);

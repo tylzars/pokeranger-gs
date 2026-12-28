@@ -7,6 +7,10 @@
 #define CELL_ANIM_PLAY_BOUNCE_REPEAT 4
 // Bits of NNSG2dAnimSequenceData.mAnimType that give the kind of element
 #define CELL_ANIM_TYPE_MASK 0xff
+// Kinds of element in those bits: cell index only; scale, rotation and translation; translation
+#define CELL_ANIM_TYPE_INDEX_ONLY 0
+#define CELL_ANIM_TYPE_SRT 1
+#define CELL_ANIM_TYPE_TRANSLATE 2
 // Tag of a font file
 #define FONT_FILE_MAGIC 0x4e465452
 #include "types.h"

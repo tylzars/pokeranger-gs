@@ -44,13 +44,13 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
             case CELL_SOURCE_ANIM:
                 cellIndex = **mAnimFrame;
                 switch (mAnimSequence->mAnimType & CELL_ANIM_TYPE_MASK) {
-                    case 0:
+                    case CELL_ANIM_TYPE_INDEX_ONLY:
                         break;
-                    case 1:
+                    case CELL_ANIM_TYPE_SRT:
                         scaleX = MUL_FIXED12_ROUNDED(scaleX, mAnimScaleX);
                         scaleY = MUL_FIXED12_ROUNDED(scaleY, mAnimScaleY);
                         angle += mAnimRotZ;
-                    case 2:
+                    case CELL_ANIM_TYPE_TRANSLATE:
                         pos.mX += mAnimTransX << 12;
                         pos.mY += mAnimTransY << 12;
                         break;

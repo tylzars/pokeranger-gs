@@ -1238,17 +1238,17 @@ BOOL CCommuDataManager::IsDisconnected() {
     }
     if (gCommuData.mUseWireless != 0 && IsIdle() == 0) {
         switch (WhGetErrorTwin()) {
-            case 1:
-            case 3:
-            case 8:
-            case 11:
-            case 12:
+            case WIRELESS_RESULT_REFUSED:
+            case WIRELESS_RESULT_BAD_PHASE:
+            case WIRELESS_RESULT_PIPE_ERROR:
+            case WIRELESS_RESULT_NOT_LISTED:
+            case WIRELESS_RESULT_LIST_FULL:
                 isLost = TRUE;
                 break;
-            case 6:
+            case WIRELESS_RESULT_BAD_INPUT:
                 isLost = TRUE;
                 break;
-            case 15:
+            case WIRELESS_RESULT_TRANSMIT_ERROR:
                 break;
         }
         switch (WhGetSysStateTwin()) {

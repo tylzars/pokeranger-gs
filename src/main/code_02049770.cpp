@@ -146,7 +146,7 @@ BOOL WhSetParentParamTwin(void) {
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     result = WM_SetParentParameter(WhSetParentParamCallbackTwin, &gWhParentParam);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -181,7 +181,7 @@ BOOL WhSetParentWepKey(void) {
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     result = WM_SetWEPKey(WhSetParentWepKeyCallback, gWhParentWepKeyFunc(gWhWepKey, &gWhParentParam), gWhWepKey);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -211,7 +211,7 @@ BOOL WhStartParentTwin(void) {
         return TRUE;
     }
     result = WM_StartParent((WirelessMessageCallback) WhStartParentCallback);
-    if (result != 2) {
+    if (result != WIRELESS_CALL_QUEUED) {
         WhSetErrorTwin(result);
         return FALSE;
     }
@@ -243,9 +243,9 @@ void WhStartParentCallback(struct WhStartParentMessage *message) {
     }
     stateCode = message->mStateCode;
     switch (stateCode) {
-        case 2:
+        case WIRELESS_STATE_FORWARD_UNLESS_RESETTING:
             break;
-        case 7:
+        case WIRELESS_STATE_LINKED:
             printConnect = gWhPrintFunc;
             if (printConnect != NULL) {
                 printConnect("StartParent - new child (aid 0x%x) connected\n", childAid);
@@ -253,7 +253,7 @@ void WhStartParentCallback(struct WhStartParentMessage *message) {
             connectCallback = gWhConnectCallback;
             if (connectCallback != NULL && connectCallback(message) == 0) {
                 result = WM_Disconnect(NULL, message->mAid);
-                if (result == 2) {
+                if (result == WIRELESS_CALL_QUEUED) {
                     return;
                 }
                 WhSetErrorTwin(result);
@@ -267,21 +267,21 @@ void WhStartParentCallback(struct WhStartParentMessage *message) {
                 i++;
             }
             break;
-        case 9:
+        case WIRELESS_STATE_UNLINKED:
             printDisconnect = gWhPrintFunc;
             if (printDisconnect != NULL) {
                 printDisconnect("StartParent - child (aid 0x%x) disconnected\n", childAid);
             }
             gWhConnectedMask = gWhConnectedMask & ~aidBit;
             break;
-        case 0x1a:
+        case WIRELESS_STATE_SELF_DISCONNECTED:
             printFromMyself = gWhPrintFunc;
             if (printFromMyself == NULL) {
                 return;
             }
             printFromMyself("StartParent - child (aid 0x%x) disconnected from myself\n", childAid);
             break;
-        case 0:
+        case WIRELESS_STATE_SESSION_START:
             if (WhStartParentMpTwin() != FALSE) {
                 return;
             }
@@ -309,7 +309,7 @@ BOOL WhStartParentMpTwin(void) {
     WhSetSysStateTwin(WH_SYSSTATE_CONNECTED);
     result = WM_StartMP(WhStartParentMpCallbackTwin, (u32) gWhRecvBuffer, (u16) gWhRecvBufferSize, (u32) gWhSendBuffer,
                         gWhSendBufferSize, 1);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -337,7 +337,7 @@ void WhStartParentMpCallbackTwin(WirelessMessage *message) {
         return;
     }
     switch (message->mState) {
-        case 0xa:
+        case WIRELESS_STATE_EXCHANGE_BEGUN:
             connectMode = gWhConnectMode;
             switch (connectMode) {
                 case WH_CONNECT_MODE_PARENT:
@@ -371,15 +371,15 @@ void WhStartParentMpCallbackTwin(WirelessMessage *message) {
             }
             WhSetSysStateTwin(WH_SYSSTATE_CONNECTED);
             return;
-        case 0xc:
-        case 0xd:
+        case WIRELESS_STATE_EXCHANGE_IGNORED_FIRST:
+        case WIRELESS_STATE_EXCHANGE_IGNORED_SECOND:
         default:
             printUnknown = gWhPrintFunc;
             if (printUnknown != NULL) {
                 printUnknown("unknown indicate, state = %d\n", message->mState);
             }
             break;
-        case 0xb:
+        case WIRELESS_STATE_EXCHANGE_PASS_RECV_BUFFER:
             return;
     }
 }
@@ -421,7 +421,7 @@ BOOL WhEndParentMpTwin(void) {
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     result = WM_EndMP(WhEndParentMpCallbackTwin);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -452,7 +452,7 @@ BOOL WhEndParentTwin(void) {
     s32 result;
 
     result = WM_EndParent(WhEndParentCallbackTwin);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -505,7 +505,7 @@ BOOL WhStartScan(void) {
     gWhSysState == WH_SYSSTATE_SCANNING || (OS_Terminate(), 0);
     allowedChannels = WM_GetAllowedChannel();
     if (allowedChannels == 0x8000) {
-        WhSetErrorTwin(3);
+        WhSetErrorTwin(WIRELESS_RESULT_BAD_PHASE);
         return FALSE;
     }
     if (allowedChannels == 0) {
@@ -529,7 +529,7 @@ BOOL WhStartScan(void) {
     gWhScanParam.mMaxChannelTime = RandGlobal16(0x1e) + 0xf;
     gWhScanParam.mScanBuf = &gWhBssDesc;
     result = WM_StartScan(WhStartScanCallback, &gWhScanParam);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -561,10 +561,10 @@ void WhStartScanCallback(WirelessMessage *message) {
         return;
     }
     stateCode = message->mReplyHalves[0];
-    if (stateCode == 3) {
+    if (stateCode == WIRELESS_STATE_SEARCH_NO_ACTION) {
         return;
     }
-    if (stateCode != 4 && stateCode == 5) {
+    if (stateCode != WIRELESS_STATE_SEARCH_EMPTY && stateCode == WIRELESS_STATE_HOST_SIGHTED) {
         if (gWhPrintFunc != NULL) {
             gWhPrintFunc("WH_StateOutStartScan : MAC=%02x%02x%02x%02x%02x%02x ", message->mMacAddress[0],
                          message->mMacAddress[1], message->mMacAddress[2], message->mMacAddress[3],
@@ -628,7 +628,7 @@ BOOL WhEndScanTwin(void) {
     s32 result;
 
     result = WM_EndScan(WhEndScanCallback);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -670,7 +670,7 @@ BOOL WhSetChildWepKey(void) {
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     result = WM_SetWEPKey(WhSetChildWepKeyCallback, gWhChildWepKeyFunc(gWhWepKey, &gWhBssDesc), gWhWepKey);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -716,7 +716,7 @@ BOOL WhStartChild(void) {
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     isUsingKey = gWhChildWepKeyFunc != NULL;
     result = WM_StartConnectEx(WhStartChildCallback, (u16 *) &gWhBssDesc, gWhSsid, 1, isUsingKey);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -736,15 +736,15 @@ void WhStartChildCallback(WirelessMessage *message) {
         WhSetErrorTwin(resultCode);
         WhSetErrorTwin(message->mResultCode);
         errorCode = message->mResultCode;
-        if (errorCode == 0xc) {
+        if (errorCode == WIRELESS_RESULT_LIST_FULL) {
             WhSetSysStateTwin(WH_SYSSTATE_ERROR);
             return;
         }
-        if (errorCode == 0xb) {
+        if (errorCode == WIRELESS_RESULT_NOT_LISTED) {
             WhSetSysStateTwin(WH_SYSSTATE_ERROR);
             return;
         }
-        if (errorCode == 1) {
+        if (errorCode == WIRELESS_RESULT_REFUSED) {
             WhSetSysStateTwin(WH_SYSSTATE_CONNECT_FAIL);
             return;
         }
@@ -752,10 +752,10 @@ void WhStartChildCallback(WirelessMessage *message) {
         return;
     }
     stateCode = message->mReplyHalves[0];
-    if (stateCode == 8) {
+    if (stateCode == WIRELESS_STATE_CHILD_NO_ACTION) {
         return;
     }
-    if (stateCode == 7) {
+    if (stateCode == WIRELESS_STATE_LINKED) {
         printConnect = gWhPrintFunc;
         if (printConnect != NULL) {
             printConnect("Connect to Parent\n");
@@ -772,14 +772,15 @@ void WhStartChildCallback(WirelessMessage *message) {
         gWhAid = message->mOwnAid;
         return;
     }
-    if (stateCode == 6) {
-        if (resultCode != 1 && resultCode != 0xb && resultCode != 0xc) {
+    if (stateCode == WIRELESS_STATE_CHILD_SESSION_START) {
+        if (resultCode != WIRELESS_RESULT_REFUSED && resultCode != WIRELESS_RESULT_NOT_LISTED &&
+            resultCode != WIRELESS_RESULT_LIST_FULL) {
             return;
         }
         WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    if (stateCode == 9) {
+    if (stateCode == WIRELESS_STATE_UNLINKED) {
         printDisconnect = gWhPrintFunc;
         if (printDisconnect != NULL) {
             printDisconnect("Disconnected from Parent\n");
@@ -787,7 +788,7 @@ void WhStartChildCallback(WirelessMessage *message) {
         WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    if (stateCode == 0x1a) {
+    if (stateCode == WIRELESS_STATE_SELF_DISCONNECTED) {
         return;
     }
     if (gWhPrintFunc != NULL) {
@@ -801,7 +802,7 @@ BOOL WhStartChildMp(void) {
 
     result = WM_StartMP(WhStartChildMpCallback, (u32) gWhRecvBuffer, (u16) gWhRecvBufferSize, (u32) gWhSendBuffer,
                         gWhSendBufferSize, 1);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -814,7 +815,8 @@ void WhStartChildMpCallback(WirelessMessage *message) {
 
     resultCode = message->mResultCode;
     if (resultCode != 0) {
-        if (resultCode == 0xf || resultCode == 9 || resultCode == 0xd) {
+        if (resultCode == WIRELESS_RESULT_TRANSMIT_ERROR || resultCode == WIRELESS_RESULT_NO_ANSWER ||
+            resultCode == WIRELESS_RESULT_EMPTY_STATION_MASK) {
             return;
         }
         WhSetErrorTwin(resultCode);
@@ -822,7 +824,7 @@ void WhStartChildMpCallback(WirelessMessage *message) {
         return;
     }
     switch (message->mState) {
-        case 0xa:
+        case WIRELESS_STATE_EXCHANGE_BEGUN:
             if (gWhConnectMode == WH_CONNECT_MODE_CHILD_KEYSHARING) {
                 if (gWhSysState == WH_SYSSTATE_KEYSHARING) {
                     return;
@@ -852,14 +854,14 @@ void WhStartChildMpCallback(WirelessMessage *message) {
             }
             WhSetSysStateTwin(WH_SYSSTATE_CONNECTED);
             return;
-        case 0xb:
+        case WIRELESS_STATE_EXCHANGE_PASS_RECV_BUFFER:
         default:
             if (gWhPrintFunc != NULL) {
                 gWhPrintFunc("unknown indicate, state = %d\n", message->mState);
             }
             break;
-        case 0xc:
-        case 0xd:
+        case WIRELESS_STATE_EXCHANGE_IGNORED_FIRST:
+        case WIRELESS_STATE_EXCHANGE_IGNORED_SECOND:
             return;
     }
 }
@@ -904,7 +906,7 @@ BOOL WhEndChildMpTwin(void) {
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     result = WM_EndMP(WhEndChildMpCallbackTwin);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -931,7 +933,7 @@ BOOL WhEndChildTwin(void) {
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     result = WM_Disconnect(WhEndChildCallbackTwin, 0);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -955,7 +957,7 @@ BOOL WhStartShutDownTwin(void) {
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     result = WM_Reset(WhShutDownCallbackTwin);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -1018,7 +1020,7 @@ BOOL WhStartChannelSearch(void) {
         WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return FALSE;
     }
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -1033,9 +1035,9 @@ s32 WhMeasureNextChannel(s32 channel) {
     nextChannel = channel;
     allowedChannels = WM_GetAllowedChannel();
     if (allowedChannels == 0x8000) {
-        WhSetErrorTwin(3);
+        WhSetErrorTwin(WIRELESS_RESULT_BAD_PHASE);
         WhSetSysStateTwin(WH_SYSSTATE_ERROR);
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     if (allowedChannels == 0) {
         WhSetErrorTwin(WH_ERRCODE_NO_RADIO);
@@ -1083,7 +1085,7 @@ void WhMeasureChannelCallback(WirelessMessage *message) {
         WhSetSysStateTwin(WH_SYSSTATE_MEASURECHANNEL);
         return;
     }
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return;
     }
     WhSetSysStateTwin(WH_SYSSTATE_ERROR);
@@ -1173,7 +1175,7 @@ void WhClearSettings(void) {
 }
 
 void WhIndicationCallbackTwin(WirelessMessage *message) {
-    if (message->mResultCode != 8) {
+    if (message->mResultCode != WIRELESS_RESULT_PIPE_ERROR) {
         return;
     }
     WhSetSysStateTwin(WH_SYSSTATE_ERROR);
@@ -1200,7 +1202,7 @@ BOOL WhEnable(void) {
     s32 result;
 
     result = WM_Enable(WhEnableCallback);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -1227,7 +1229,7 @@ BOOL WhPowerOn(void) {
     s32 result;
 
     result = WM_PowerOn(WhPowerOnCallback);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     WhSetErrorTwin(result);
@@ -1345,7 +1347,7 @@ BOOL WhUpdateDataSharing(void *sendData) {
     s32 result;
 
     result = WM_StepDataSharing(&gWhDataSharing, sendData, &gWhDataSharingRecv);
-    if (result == 7) {
+    if (result == WIRELESS_RESULT_NO_REMOTE) {
         return TRUE;
     }
     if (result == 5) {
@@ -1452,7 +1454,7 @@ BOOL WhEndTwin(void) {
         OS_Terminate();
     }
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
-    if (WM_End(WhEndCallbackTwin) != 2) {
+    if (WM_End(WhEndCallbackTwin) != WIRELESS_CALL_QUEUED) {
         WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return FALSE;
     }

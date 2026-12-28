@@ -384,6 +384,8 @@ void dispatch_udp(IpHeader *ipHeader, UdpHeader *udpHeader, u32 length);
 #define DHCP_OP_REPLY 2
 #define DHCP_MAGIC_HIGH_SWAPPED 0x8263
 #define DHCP_MAGIC_LOW_SWAPPED 0x6353
+// DhcpRequestMessage.mMessageTypeCodeAndLength: DHCP_OPTION_MESSAGE_TYPE with length 1, byte swapped
+#define DHCP_MESSAGE_TYPE_HEADER_SWAPPED 0x135
 // The DHCP message types
 #define DHCP_MESSAGE_DISCOVER 1
 #define DHCP_MESSAGE_OFFER 2

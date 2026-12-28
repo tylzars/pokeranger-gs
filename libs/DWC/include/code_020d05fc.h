@@ -17,6 +17,9 @@
 #define BEACON_RECEIVE_SEARCHING 2
 #define BEACON_RECEIVE_COLLECTING 3
 #define BEACON_RECEIVE_COMPLETE 4
+// BeaconDownload.mChannelCursor: this value plus the last channel index while the search goes round the allowed
+// channels, below it the one channel that is scanned
+#define BEACON_CHANNEL_ROTATING_BASE 0x10
 // The download of the data that a parent sends in its beacons, in chunks of 0x68 bytes.
 struct BeaconDownload {
     /* 0000 */ u8 pad_0000[0xf00];

@@ -100,6 +100,8 @@ static inline BOOL IsTgidRecorded(WMBssDesc *entry) {
     return found;
 }
 
+// WMGameInfo.mGgid of the parents whose beacons the access point scan reads
+#define USB_AP_BEACON_GGID 0x857
 #define WORK (*(struct UsbApScanWork **) gUsbApScanWork)
 
 void UsbApScanCallback(WMStartScanExCallback *scanResult) {
@@ -110,7 +112,8 @@ void UsbApScanCallback(WMStartScanExCallback *scanResult) {
         for (i = 0; i < scanResult->mBssDescCount; i++) {
             WMBssDesc *entry = scanResult->mBssDesc[i];
 
-            if (entry->mGameInfo.mMagicNumber == 1 && entry->mGameInfo.mGgid == 0x857 && IsTgidRecorded(entry) != 1) {
+            if (entry->mGameInfo.mMagicNumber == 1 && entry->mGameInfo.mGgid == USB_AP_BEACON_GGID &&
+                IsTgidRecorded(entry) != 1) {
                 u8 mac[4];
                 u8 key[4];
                 u16 *data;

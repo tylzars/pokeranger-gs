@@ -16,7 +16,7 @@ void *GetDwcAllocHeader(struct AllocHeader *block) {
 }
 
 void *WriteDwcAllocHeader(struct AllocHeader *header, u32 size) {
-    header->mMagic = 0x4457434d;
+    header->mMagic = DWC_ALLOC_MAGIC;
     header->mSize = size;
     return header + 1;
 }

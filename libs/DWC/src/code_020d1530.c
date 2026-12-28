@@ -13,7 +13,7 @@ void CreateLinkWork(struct SessionOpenData *openData) {
     MI_CpuFill8(gLinkState.mWork, 0, sizeof(struct ConnectionWork));
     gLinkState.mWork->mWhWork = AllocMemory(WhGetWorkSize(), 0x20);
     MI_CpuFill8(gLinkState.mWork->mWhWork, 0, WhGetWorkSize());
-    gLinkState.mWork->mGgid = 0x333;
+    gLinkState.mWork->mGgid = LINK_WIRELESS_GGID;
     gLinkState.mWork->mOpenData = openData;
     InitLinkWireless();
 }

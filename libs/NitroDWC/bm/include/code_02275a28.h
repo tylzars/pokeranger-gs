@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+// AllocHeader.mMagic
+#define DWC_ALLOC_MAGIC 0x4457434d
 struct AllocHeader {
     /* 00 */ u32 mMagic;
     /* 04 */ u32 mSize;

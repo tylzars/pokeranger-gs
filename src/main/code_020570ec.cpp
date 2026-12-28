@@ -53,72 +53,72 @@ s32 RunSkillCommandSyscall(struct SkillCommand *args) {
     command = args->mCommand;
     skill = args->mSkill;
     switch (command) {
-        case 1:
+        case SKILL_COMMAND_LAUNCH:
             skill->LaunchEffect(args->mArg1);
             break;
-        case 2:
+        case SKILL_COMMAND_LAUNCH_AT_ANGLE:
             skill->LaunchEffectAtAngle(args->mArg1);
             break;
-        case 3:
+        case SKILL_COMMAND_LAUNCH_FROM_FACING:
             skill->LaunchEffectFromFacing(args->mArg1);
             break;
-        case 4:
+        case SKILL_COMMAND_LAUNCH_JUMPING:
             skill->LaunchJumpingEffect(args->mArg1);
             break;
-        case 0x14:
+        case SKILL_COMMAND_LAUNCH_JUMPING_EX:
             skill->LaunchJumpingEffectEx(args->mArg1, args->mArg2, args->mArg3, args->mArg4);
             break;
-        case 5:
+        case SKILL_COMMAND_LAUNCH_AT_POINT:
             point.mX = args->mArg1;
             point.mY = args->mArg2;
             skill->LaunchEffectAt(&point);
             break;
-        case 0xc:
+        case SKILL_COMMAND_LAUNCH_AT_TARGET:
             skill->LaunchEffectAtTarget(args->mArg1);
             break;
-        case 0xd:
+        case SKILL_COMMAND_LAUNCH_RAY:
             (void) skill->LaunchRayEffect(args->mArg1);
             break;
-        case 0x28:
+        case SKILL_COMMAND_LAUNCH_RAY_EX:
             (void) skill->LaunchRayEffectEx(args->mArg1, args->mArg2, args->mArg3, args->mArg4);
             break;
-        case 0x29:
+        case SKILL_COMMAND_LAUNCH_RAY_AT:
             (void) skill->LaunchRayEffectAt(args->mArg1, args->mArg2, args->mArg3, args->mArg4, args->mArg5,
                                             args->mArg6);
             break;
-        case 0xf:
+        case SKILL_COMMAND_LAUNCH_CURVING:
             skill->LaunchCurvingEffect(args->mArg1, args->mArg2);
             break;
-        case 0xe:
+        case SKILL_COMMAND_LAUNCH_FALLING:
             fallPoint.mX = args->mArg1;
             fallPoint.mY = args->mArg2;
             skill->LaunchFallingEffect(&fallPoint, args->mArg3, args->mArg4);
             break;
-        case 0x16:
+        case SKILL_COMMAND_LAUNCH_DROPPING:
             dropPoint.mX = args->mArg1;
             dropPoint.mY = args->mArg2;
             skill->LaunchDroppingEffect(&dropPoint, args->mArg3, args->mArg4, args->mArg5);
             break;
-        case 0x10:
+        case SKILL_COMMAND_LAUNCH_ORBIT:
             skill->LaunchOrbitEffect(args->mArg1, args->mArg2, args->mArg3, args->mArg4, args->mArg5, args->mArg6);
             break;
-        case 0x27:
+        case SKILL_COMMAND_LAUNCH_WAVING:
             skill->LaunchWavingEffect(args->mArg1, args->mArg2, args->mArg3, args->mArg4);
             break;
-        case 0x21:
+        case SKILL_COMMAND_SET_SPEED_CHANGE_AND_LIMIT:
             speedChange = args->mArg1;
             speedLimit = args->mArg2;
             skill->mUseSpeedChange = TRUE;
             skill->mSpeedChangePerCall = speedChange;
             skill->mSpeedLimit = speedLimit;
             break;
-        case 0x22:
+        case SKILL_COMMAND_SET_SPEED_CHANGE:
             onlySpeedChange = args->mArg1;
             skill->mUseSpeedChange = TRUE;
             skill->mSpeedChangePerCall = onlySpeedChange;
             skill->mSpeedLimit = 0;
             break;
-        case 0x24:
+        case SKILL_COMMAND_SET_SCALE_PING_PONG:
             endScale = args->mArg2;
             scaleChange = args->mArg3;
             skill->mStartScale = args->mArg1;
@@ -126,7 +126,7 @@ s32 RunSkillCommandSyscall(struct SkillCommand *args) {
             skill->mScaleChangePerCall = scaleChange;
             skill->mScaleAnimKind = EFFECT_SCALE_ANIM_PING_PONG;
             break;
-        case 0x25:
+        case SKILL_COMMAND_SET_SCALE_ONCE:
             secondEndScale = args->mArg2;
             secondScaleChange = args->mArg3;
             skill->mStartScale = args->mArg1;
@@ -134,30 +134,30 @@ s32 RunSkillCommandSyscall(struct SkillCommand *args) {
             skill->mScaleChangePerCall = secondScaleChange;
             skill->mScaleAnimKind = EFFECT_SCALE_ANIM_ONCE;
             break;
-        case 0x23:
+        case SKILL_COMMAND_SET_ANGLE_PER_CALL:
             skill->mAnglePerCall = args->mArg1;
             break;
-        case 0x26:
+        case SKILL_COMMAND_SET_FOLLOW_POINT_KIND:
             skill->mFollowPointKind = args->mArg1;
             break;
-        case 0x1a:
+        case SKILL_COMMAND_SET_SHAKE_NO_HIT:
             skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_SHAKE_NO_HIT;
             break;
-        case 0x1b:
+        case SKILL_COMMAND_SET_LAUNCH_OFFSET:
             offsetX = args->mArg1;
             offsetY = args->mArg2;
             skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_OFFSET;
             skill->mLaunchX = offsetX;
             skill->mLaunchY = offsetY;
             break;
-        case 0x1c:
+        case SKILL_COMMAND_SET_LAUNCH_POSITION:
             positionX = args->mArg1;
             positionY = args->mArg2;
             skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_AT_POSITION;
             skill->mLaunchX = positionX;
             skill->mLaunchY = positionY;
             break;
-        case 0x1d:
+        case SKILL_COMMAND_SET_LAUNCH_FLIP:
             flipsY = args->mArg2;
             if (args->mArg1 != 0) {
                 skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_FLIP_X;
@@ -166,17 +166,17 @@ s32 RunSkillCommandSyscall(struct SkillCommand *args) {
                 skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_FLIP_Y;
             }
             break;
-        case 0x1e:
+        case SKILL_COMMAND_SET_SECOND_ANIM_POINT:
             if (args->mArg1 == 2) {
                 skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_SECOND_ANIM_POINT;
             }
             break;
-        case 0x1f:
+        case SKILL_COMMAND_SET_SPRITE_ANGLE:
             spriteAngle = args->mArg1;
             skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_SPRITE_ANGLE;
             skill->mLaunchSpriteAngle = spriteAngle;
             break;
-        case 0x20:
+        case SKILL_COMMAND_SET_SHAKE_PARAMS:
             shakeHeight = args->mArg1;
             shakeFrames = args->mArg2;
             skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_SHAKE_NO_HIT;
@@ -185,47 +185,47 @@ s32 RunSkillCommandSyscall(struct SkillCommand *args) {
             break;
         case 6:
             return skill->mSkillData->mUnk_04;
-        case 7:
+        case SKILL_COMMAND_GET_EFFECT:
             effectIndex = args->mArg1;
             if (effectIndex < skill->mEffectCount) {
                 return (s32) &skill->mEffects[effectIndex];
             }
             return 0;
-        case 8:
+        case SKILL_COMMAND_GET_OWNER_X:
             xOwner = skill->mOwner;
             if (!xOwner) {
                 return 0;
             }
             return xOwner->GetPosition()->mX;
-        case 9:
+        case SKILL_COMMAND_GET_OWNER_Y:
             yOwner = skill->mOwner;
             if (!yOwner) {
                 return 0;
             }
             return yOwner->GetPosition()->mY;
-        case 0xa:
+        case SKILL_COMMAND_GET_OWNER_FACING_ANGLE:
             return skill->mOwner->mFacingAngle;
-        case 0xb:
+        case SKILL_COMMAND_GET_OWNER_HEIGHT:
             heightOwner = skill->mOwner;
             return heightOwner->mHeightMotion.mBaseHeight + heightOwner->mHeightMotion.mOffset;
-        case 0x11:
+        case SKILL_COMMAND_GET_SCRIPT_PARAM:
             return skill->mSkillData->mScriptParams[args->mArg1];
-        case 0x15:
+        case SKILL_COMMAND_GET_SPEED:
             return skill->mSkillData->mSpeed;
-        case 0x12:
+        case SKILL_COMMAND_GET_SCRIPT_ARG:
             return skill->mScriptArg;
-        case 0x17:
+        case SKILL_COMMAND_GET_SECOND_SCRIPT_ARG:
             return (&skill->mSecondScriptArg)[args->mArg1];
-        case 0x18:
+        case SKILL_COMMAND_SET_SCRIPT_VALUE:
             skill->mScriptValue = args->mArg1;
             break;
-        case 0x19:
+        case SKILL_COMMAND_GET_SCRIPT_VALUE:
             return skill->mScriptValue;
-        case 0x13:
+        case SKILL_COMMAND_GET_SHUFFLED_BYTE:
             return LookupShuffledByte((u8) args->mIndex);
-        case 0x2a:
+        case SKILL_COMMAND_GET_TARGET_X:
             return skill->mTargetPos.mX;
-        case 0x2b:
+        case SKILL_COMMAND_GET_TARGET_Y:
             return skill->mTargetPos.mY;
     }
     return 0;

@@ -369,7 +369,7 @@ s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLi
                 break;
             case CELL_SOURCE_ANIM:
                 cellIndex = *(*mAnimFrame);
-                if ((mAnimSequence->mAnimType & CELL_ANIM_TYPE_MASK) != 0) {
+                if ((mAnimSequence->mAnimType & CELL_ANIM_TYPE_MASK) != CELL_ANIM_TYPE_INDEX_ONLY) {
                     drawPos.mX = drawPos.mX + (mAnimTransX << 0xc);
                     drawPos.mY = drawPos.mY + (mAnimTransY << 0xc);
                 }

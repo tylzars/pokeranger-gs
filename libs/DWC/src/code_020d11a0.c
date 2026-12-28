@@ -46,7 +46,7 @@ void ReceivePlayerRecordForAid(s32 aid, s32 size, struct PlayerEntry *player) {
     if (gPlayerTable == 0) {
         return;
     }
-    if (player->mData.mProtocolVersion != 2) {
+    if (player->mData.mProtocolVersion != PLAYER_PROTOCOL_VERSION) {
         WM_Disconnect(0, (u16) aid);
         return;
     }
@@ -64,7 +64,7 @@ void ReceivePlayerRecord(s32 aid, s32 size, struct PlayerEntry *player) {
     if (gPlayerTable == 0) {
         return;
     }
-    if (player->mData.mProtocolVersion != 2) {
+    if (player->mData.mProtocolVersion != PLAYER_PROTOCOL_VERSION) {
         WM_Disconnect(0, (u16) aid);
         return;
     }

@@ -41,15 +41,15 @@ s32 StartBeaconScan(void) {
         SetBeaconError(WH_ERRCODE_NO_RADIO);
         return 0;
     }
-    if (gBeaconDownloadControl.mBeaconDownload->mChannelCursor >= 0x10) {
-        channelOrResult = gBeaconDownloadControl.mBeaconDownload->mChannelCursor - 0x10;
+    if (gBeaconDownloadControl.mBeaconDownload->mChannelCursor >= BEACON_CHANNEL_ROTATING_BASE) {
+        channelOrResult = gBeaconDownloadControl.mBeaconDownload->mChannelCursor - BEACON_CHANNEL_ROTATING_BASE;
         for (i = 0; i < 13; i++) {
             channelOrResult = (channelOrResult + 1) % 13;
             if (allowed & (1 << channelOrResult)) {
                 break;
             }
         }
-        gBeaconDownloadControl.mBeaconDownload->mChannelCursor = channelOrResult + 0x10;
+        gBeaconDownloadControl.mBeaconDownload->mChannelCursor = channelOrResult + BEACON_CHANNEL_ROTATING_BASE;
         gBeaconDownloadControl.mBeaconDownload->mScanParam.mChannel = channelOrResult + 1;
     } else {
         gBeaconDownloadControl.mBeaconDownload->mScanParam.mChannel =
@@ -117,7 +117,7 @@ void ReceiveBeaconScanReply(struct WirelessMessage *message) {
                 for (i = 0; i < 6; i++) {
                     gBeaconDownloadControl.mBeaconDownload->mParentMacAddress[i] = message->mMacAddress[i];
                 }
-                gBeaconDownloadControl.mBeaconDownload->mChannelCursor -= 0xf;
+                gBeaconDownloadControl.mBeaconDownload->mChannelCursor -= BEACON_CHANNEL_ROTATING_BASE - 1;
                 if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != 0) {
                     gBeaconDownloadControl.mBeaconDownload->mEventCallback(BEACON_DOWNLOAD_EVENT_FOUND);
                 }

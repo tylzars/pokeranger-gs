@@ -290,7 +290,7 @@ void ReceiveParentData(s32 aid, u8 *data, s32 size) {
     if (data == 0) {
         return;
     }
-    if (*data == 0xb) {
+    if (*data == PARENT_PACKET_KIND) {
         if (GetRelayState() == 1) {
             return;
         }

@@ -57,7 +57,7 @@ void BuildParentPacket(struct ParentPacket *packet) {
     s32 aidBits;
     struct SendQueue *queue;
 
-    packet->mKind = 0xb;
+    packet->mKind = PARENT_PACKET_KIND;
     if (gTransferState.mWork->mParentSendSplit == 0) {
         packet->mIsSplit = 0;
     } else {

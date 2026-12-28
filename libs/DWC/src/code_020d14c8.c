@@ -3,5 +3,5 @@
 
 void InitPlayerData(struct PlayerProfile *playerData) {
     memset(playerData, 0, sizeof(struct PlayerProfile));
-    playerData->mProtocolVersion = 2;
+    playerData->mProtocolVersion = PLAYER_PROTOCOL_VERSION;
 }

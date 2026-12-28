@@ -6,6 +6,7 @@
 #include "main/code_02274d3c_types.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "model_texture_bind.h"
+#include "graphics_hardware_startup.h"
 
 // the command in the upper half of a message to and from the other processor
 #define WIRELESS_COMMAND_START_UP 0x10000
@@ -52,33 +53,33 @@ s32 WVR_StartUpAsync(s32 vram, s32 (*callback)(), s32 arg) {
         OS_RestoreInterrupts(enabled);
         return 5;
     }
-    if (gWvrState.mVRam != 0) {
+    if (gWvrState.mVRam != VRAM_BANK_NONE) {
         OS_RestoreInterrupts(enabled);
         return 5;
     }
     switch (vram) {
-        case 4:
-            if (OSi_TryLockVram(4, gWvrState.mLockId) == FALSE) {
+        case VRAM_BANK_C:
+            if (OSi_TryLockVram(VRAM_BANK_C, gWvrState.mLockId) == FALSE) {
                 OS_RestoreInterrupts(enabled);
                 return 6;
             }
-            gWvrState.mVRam = 4;
+            gWvrState.mVRam = VRAM_BANK_C;
             reg_GX_VRAMCNT_C = 0x82;
             break;
-        case 8:
-            if (OSi_TryLockVram(8, gWvrState.mLockId) == FALSE) {
+        case VRAM_BANK_D:
+            if (OSi_TryLockVram(VRAM_BANK_D, gWvrState.mLockId) == FALSE) {
                 OS_RestoreInterrupts(enabled);
                 return 6;
             }
-            gWvrState.mVRam = 8;
+            gWvrState.mVRam = VRAM_BANK_D;
             reg_GX_VRAMCNT_D = 0x82;
             break;
-        case 0xc:
-            if (OSi_TryLockVram(0xc, gWvrState.mLockId) == FALSE) {
+        case VRAM_BANK_C | VRAM_BANK_D:
+            if (OSi_TryLockVram(VRAM_BANK_C | VRAM_BANK_D, gWvrState.mLockId) == FALSE) {
                 OS_RestoreInterrupts(enabled);
                 return 6;
             }
-            gWvrState.mVRam = 0xc;
+            gWvrState.mVRam = VRAM_BANK_C | VRAM_BANK_D;
             reg_GX_VRAMCNT_C = 0x82;
             reg_GX_VRAMCNT_D = 0x8a;
             break;
@@ -97,7 +98,7 @@ s32 WVR_StartUpAsync(s32 vram, s32 (*callback)(), s32 arg) {
     gWvrState.mArg = arg;
     if (PXI_SendWordByFifo(0xf, WIRELESS_COMMAND_START_UP, 0) < 0) {
         OSi_UnlockVram(gWvrState.mVRam, gWvrState.mLockId);
-        gWvrState.mVRam = 0;
+        gWvrState.mVRam = VRAM_BANK_NONE;
         gWvrState.mCallback = NULL;
         OS_RestoreInterrupts(enabled);
         return 4;
@@ -149,17 +150,17 @@ void WvrReceiveCallback(s32 tag, s32 data) {
     switch (command) {
         case WIRELESS_COMMAND_START_UP:
             if (result == 7) {
-                if (gWvrState.mVRam != 0 && gWvrState.mLockId != 0) {
+                if (gWvrState.mVRam != VRAM_BANK_NONE && gWvrState.mLockId != 0) {
                     OSi_UnlockVram(gWvrState.mVRam, gWvrState.mLockId);
-                    gWvrState.mVRam = 0;
+                    gWvrState.mVRam = VRAM_BANK_NONE;
                 }
             }
             break;
         case WIRELESS_COMMAND_TERMINATE:
             if (result == 0) {
-                if (gWvrState.mVRam != 0 && gWvrState.mLockId != 0) {
+                if (gWvrState.mVRam != VRAM_BANK_NONE && gWvrState.mLockId != 0) {
                     OSi_UnlockVram(gWvrState.mVRam, gWvrState.mLockId);
-                    gWvrState.mVRam = 0;
+                    gWvrState.mVRam = VRAM_BANK_NONE;
                 }
             }
             PXI_SetFifoRecvCallback(0xf, NULL);

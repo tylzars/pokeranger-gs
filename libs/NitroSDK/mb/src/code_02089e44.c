@@ -276,7 +276,7 @@ void MBi_ParentCallback(struct WirelessMessage *message) {
             leaveWork->mConnectedAids = leaveWork->mConnectedAids & ~message->mReplyHalves[1];
             return;
         case WIRELESS_REQUEST_EVENT_REPORT:
-            indication = message->mState - 0x10;
+            indication = message->mState - WIRELESS_STATE_EVENT_FORWARD_FIRST;
             switch (indication) {
                 case 0:
                     gWirelessWork->mCallback(0x1d, message);

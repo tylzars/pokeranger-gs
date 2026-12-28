@@ -5,6 +5,7 @@
 #include "main/code_0204ac88.h"
 #include "main/code_02067948.h"
 #include "main/code_02048510.h"
+#include "graphics_hardware_startup.h"
 
 s32 gWirelessState;
 
@@ -38,7 +39,7 @@ void CCommuConnectBase::StartUp() {
     OSOwnerInfo ownerInfo;
 
     OS_GetOwnerInfo(&ownerInfo);
-    WVR_StartUpAsync(4, (s32(*)()) OnWvrStartUp, 0);
+    WVR_StartUpAsync(VRAM_BANK_C, (s32(*)()) OnWvrStartUp, 0);
     WhSetIndicationCallback(NopCommuIndication);
 }
 

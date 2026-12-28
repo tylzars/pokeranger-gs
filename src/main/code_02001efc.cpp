@@ -99,7 +99,7 @@ CBinaryFileLoadManage::~CBinaryFileLoadManage() {
 
 void CBinaryFileLoadManage::Init() {
     MIi_CpuClearFast(0, &mLoadThread, 0xc0);
-    mLoadThread.mState = 2;
+    mLoadThread.mState = THREAD_STATE_FINISHED;
     MIi_CpuClearFast(0, &mArchives[0], 0x3c0);
 }
 

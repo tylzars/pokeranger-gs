@@ -24,6 +24,8 @@ struct SessionOpenData {
 #define LINK_WVR_STOPPED 0
 #define LINK_WVR_STARTING 1
 #define LINK_WVR_STARTED 2
+// ConnectionWork.mGgid
+#define LINK_WIRELESS_GGID 0x333
 // The work block of the wireless connection.
 struct ConnectionWork {
     /* 000 */ s32 mUnk_00;

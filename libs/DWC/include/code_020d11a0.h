@@ -4,6 +4,8 @@
 
 struct PlayerProfile;
 
+// PlayerProfile.mProtocolVersion
+#define PLAYER_PROTOCOL_VERSION 2
 // The name and number that a player sends to the others.
 struct PlayerProfile {
     /* 00 */ u16 mName[0x8];

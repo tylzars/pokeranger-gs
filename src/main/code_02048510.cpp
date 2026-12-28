@@ -65,7 +65,7 @@ void CCommuWireless::Reset() {
     this->CCommuDataManager::Reset();
     WhSetConnectCallback(NULL);
     gIsAcceptingEntry = FALSE;
-    WhSetErrorTwin(0);
+    WhSetErrorTwin(WIRELESS_RESULT_SUCCEEDED);
     gSharingFailedFrames = 0;
 }
 
@@ -238,9 +238,9 @@ void UpdateJoining(void) {
             return;
     }
     switch (WhGetErrorTwin()) {
-        case 1:
-        case 11:
-        case 12:
+        case WIRELESS_RESULT_REFUSED:
+        case WIRELESS_RESULT_NOT_LISTED:
+        case WIRELESS_RESULT_LIST_FULL:
             gCommuData.mExitKind = COMMU_EXIT_KIND_RETRY;
             break;
     }
@@ -486,7 +486,8 @@ void CCommuWireless::UpdateState() {
                     return;
                 case WH_SYSSTATE_IDLE:
                     WhSetGgidTwin(GetCommuGgid());
-                    if (WM_SetLifeTime((WirelessMessageCallback) SetLifeTimeCallback, 0xffff, 0x14, 5, 0x14) == 2) {
+                    if (WM_SetLifeTime((WirelessMessageCallback) SetLifeTimeCallback, 0xffff, 0x14, 5, 0x14) ==
+                        WIRELESS_CALL_QUEUED) {
                         gWirelessState = COMMU_LINK_STATE_SETTING_LIFE_TIME;
                         return;
                     }
