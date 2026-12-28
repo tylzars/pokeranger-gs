@@ -255,7 +255,7 @@ BOOL CWaterPlayer::TakeDamage(s32 knockback, s32 damage) {
             mHitTimer = 0x46;
             StartHitEffect();
             if (damage != 0) {
-                ShowIcon(damage + 0x64);
+                ShowIcon(damage + ACTOR_ICON_DAMAGE_NUMBER);
             }
             context = &gWaterContextObject;
             if (gWaterContextObject.mIsUpward != FALSE) {

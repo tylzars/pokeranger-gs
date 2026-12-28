@@ -302,7 +302,7 @@ s32 StopPokemonWithAnimSyscall(struct WildPokemonValueSyscallArgs *args) {
     CFieldWildPokemon *pokemon;
 
     pokemon = args->mPokemon;
-    pokemon->mMover.mMoveKind = 6;
+    pokemon->mMover.mMoveKind = MOVER_KIND_HOLD;
     pokemon->mMover.mMoveFrames = 0;
     pokemon->mMover.mMoveFrameCount = 0;
     pokemon->StartAction(POKEMON_ACTION_NONE);
@@ -384,32 +384,32 @@ CActor *FindTargetClearScriptActor(u32 objectId) {
         default:
             kind = (objectId >> 0x1c) & 0xf;
             switch (kind) {
-                case 1:
+                case ACTOR_GROUP_WILD_POKEMON:
                     wildPokemonManage = context->mWildPokemonManage;
                     if (wildPokemonManage != NULL) {
                         actor = wildPokemonManage->FindActor(objectId);
                     }
                     break;
-                case 2:
+                case ACTOR_GROUP_TARGET_OBJECT:
                     targetObjectManage = context->mTargetObjectManage;
                     if (targetObjectManage != NULL) {
                         actor = targetObjectManage->FindActor(objectId);
                     }
                     break;
-                case 3:
+                case ACTOR_GROUP_NPC:
                     npcManage = context->mNpcManage;
                     if (npcManage != NULL) {
                         actor = npcManage->FindActor(objectId);
                     }
                     break;
-                case 6:
+                case ACTOR_GROUP_PARTY_NPC:
                     actor = gFieldPartyNpcManage.FindActor(objectId);
                     break;
                 case 0:
-                case 4:
-                case 5:
+                case ACTOR_GROUP_EVENT_ACTOR:
+                case ACTOR_GROUP_PARTY_POKEMON:
                 default:
-                    actor = gFieldEventActorManage.FindActor((u16) objectId | 0x40000000);
+                    actor = gFieldEventActorManage.FindActor((u16) objectId | (ACTOR_GROUP_EVENT_ACTOR << 28));
                     break;
             }
             break;

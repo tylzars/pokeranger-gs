@@ -12,6 +12,13 @@ struct TargetObjectParam;
 struct BrowserNameOrderRow;
 // PokeParam.mAssistKind of the assist that recovers the gauge
 #define POKE_ASSIST_RECOVER 0x11
+// PokeParam.mFieldActorKind: an attached skill, or how the shown position follows the mover
+#define FIELD_ACTOR_KIND_NORMAL 0
+#define FIELD_ACTOR_KIND_ATTACHED_SKILL 1
+#define FIELD_ACTOR_KIND_HOP 2
+#define FIELD_ACTOR_KIND_FADE 3
+#define FIELD_ACTOR_KIND_STRETCH 4
+#define FIELD_ACTOR_KIND_ANIM_MOVE 5
 struct PokeParam {
     /* 00 */ s32 mActorNumber;
     /* 04 */ s32 mMoveSpeed;

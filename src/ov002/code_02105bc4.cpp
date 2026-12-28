@@ -49,8 +49,8 @@ void CFieldActorManage::HideQuestIcons() {
         npc = (CFieldNpc *) mActors[i];
         if (npc && npc->mEnabled != FALSE) {
             switch (npc->mIcon.mKind) {
-                case 7:
-                case 8:
+                case ACTOR_ICON_OFFERED_QUEST:
+                case ACTOR_ICON_ONGOING_QUEST:
                     npc->mIcon.Hide();
                     break;
             }
@@ -76,16 +76,16 @@ void CFieldActorManage::ShowQuestIcons() {
             questValue = gSaveData.GetQuestValue(questNo, 0);
             iconKind = -1;
             switch (questValue) {
-                case 1:
-                    iconKind = 7;
+                case QUEST_VALUE_OFFERED:
+                    iconKind = ACTOR_ICON_OFFERED_QUEST;
                     break;
-                case 2:
+                case QUEST_VALUE_FIRST_ONGOING:
                 case 3:
                 case 4:
                 case 5:
-                    iconKind = 8;
+                    iconKind = ACTOR_ICON_ONGOING_QUEST;
                     break;
-                case 6:
+                case QUEST_VALUE_DONE:
                     break;
             }
             if (iconKind > 0 && (client = (CFieldNpc *) FindActor(quest->mClientActorId))) {

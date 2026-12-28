@@ -253,8 +253,8 @@ void CFieldScene::LoadResource() {
     params->mIsSet = TRUE;
     params->mPosition = gSaveData.GetBlock()->mFieldPosition;
     params->mFacingAngle = gSaveData.GetBlock()->mFacingAngle << 8;
-    params->mFirstObjectId = (params->mMapId << 16) | 0x20000000;
-    params->mFirstNpcId = (params->mMapId << 16) | 0x30000000;
+    params->mFirstObjectId = (params->mMapId << 16) | (ACTOR_GROUP_TARGET_OBJECT << 28);
+    params->mFirstNpcId = (params->mMapId << 16) | (ACTOR_GROUP_NPC << 28);
     InitData(params, TRUE);
 
     CFieldWildPokemonManage *wildPokemons;

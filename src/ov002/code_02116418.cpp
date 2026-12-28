@@ -92,7 +92,7 @@ void CReleaseScene::LoadResource() {
     gCaptureBG.Load(0x1a04, 0x1a05);
     gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
     gCaptureBG.mColor = 0x4a52;
-    if (gCaptureBG.mLoadState == 3) {
+    if (gCaptureBG.mLoadState == CAPTURE_BG_STATE_READY) {
         gCaptureBG.BuildCommandLists();
     }
     mPartyCount = 0;
@@ -807,7 +807,7 @@ CFieldActor *FindFieldActor(u32 objectId, s32 includesParty) {
             break;
         default:
             switch ((objectId >> 0x1c) & 0xf) {
-                case 1:
+                case ACTOR_GROUP_WILD_POKEMON:
                     if (includesParty != 0) {
                         actor = gFieldPartyManage.FindActor(objectId);
                     }
@@ -815,27 +815,27 @@ CFieldActor *FindFieldActor(u32 objectId, s32 includesParty) {
                         actor = context->mWildPokemonManage->FindActor(objectId);
                     }
                     break;
-                case 2:
+                case ACTOR_GROUP_TARGET_OBJECT:
                     if (context->mTargetObjectManage != NULL) {
                         actor = context->mTargetObjectManage->FindActor(objectId);
                     }
                     break;
-                case 3:
+                case ACTOR_GROUP_NPC:
                     if (context->mNpcManage != NULL) {
                         actor = context->mNpcManage->FindActor(objectId);
                     }
                     break;
-                case 6:
+                case ACTOR_GROUP_PARTY_NPC:
                     actor = gFieldPartyNpcManage.FindActor(objectId);
                     break;
-                case 5:
+                case ACTOR_GROUP_PARTY_POKEMON:
                     actor = gFieldPartyManage.FindActor(objectId);
                     if (!actor) {
                         actor = gFieldPartyManage.FindActor(objectId);
                     }
                     break;
                 default:
-                    actor = gFieldEventActorManage.FindActor((u16) objectId | 0x40000000);
+                    actor = gFieldEventActorManage.FindActor((u16) objectId | (ACTOR_GROUP_EVENT_ACTOR << 28));
                     break;
             }
             break;

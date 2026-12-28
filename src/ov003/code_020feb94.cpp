@@ -503,7 +503,7 @@ BOOL CCommuCaptureContext::IsTimeUp() {
 
     isUp = TRUE;
     GetCommuDataManagerOtherTwin(this);
-    hasSignal = (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
+    hasSignal = (gCommuData.mSharedMasks.mSignalBits & (1 << COMMU_SIGNAL_FAILED)) != 0;
     if (hasSignal == FALSE) {
         if ((GetCommuDataManagerOtherTwin(this))->GetTimeLeft() > 0) {
             isUp = FALSE;

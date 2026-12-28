@@ -45,7 +45,7 @@ void CDemoObject::Update(s32 frames) {
         case DEMO_OBJECT_STATE_MOVING:
             isMoving = FALSE;
             moveKind = mMover.mMoveKind;
-            if (moveKind != MOVER_KIND_NONE && moveKind != 6) {
+            if (moveKind != MOVER_KIND_NONE && moveKind != MOVER_KIND_HOLD) {
                 isMoving = TRUE;
             }
             if (isMoving == FALSE) {

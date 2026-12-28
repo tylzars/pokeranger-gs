@@ -380,7 +380,7 @@ void CCommuWireless::UpdateDataSharing() {
                     MIi_CpuCopyFast(shared, dest, sizeof(struct CommuPacket));
                     SetReceived(i, TRUE);
                 } else {
-                    dest->mField.mPlayerState.mState &= 0x80;
+                    dest->mField.mPlayerState.mState &= COMMU_PLAYER_IN_EVENT;
                     SetReceived(i, FALSE);
                 }
             }

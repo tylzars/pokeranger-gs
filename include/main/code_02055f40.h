@@ -88,6 +88,14 @@ struct SkillEffectRecord {
 #define POKEMON_SEND_FACE 0x13
 #define POKEMON_SEND_MASK 0x7f
 #define POKEMON_SEND_NEW 0x80
+// CFieldWildPokemon.mActionStep, the step of the running action
+#define POKEMON_STEP_INIT 0
+#define POKEMON_STEP_START 1
+#define POKEMON_STEP_MAIN 2
+#define POKEMON_STEP_END 3
+#define POKEMON_STEP_AFTER 4
+#define POKEMON_STEP_BLOCKED 6
+#define POKEMON_STEP_DONE 7
 class CFieldWildPokemon : public CFieldPokemon {
 public:
     void UpdateAnimSequence(s32 elapsedFrames);

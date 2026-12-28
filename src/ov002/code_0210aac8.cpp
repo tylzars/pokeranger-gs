@@ -131,7 +131,7 @@ void CCommuField::LoadResource() {
     initData.mMessageFileNumber = 0xffff;
     initData.mMapKind = 0;
     initData.mWeather = 0;
-    initData.mFirstNpcId = 0x30000000;
+    initData.mFirstNpcId = (ACTOR_GROUP_NPC << 28);
     playerState = &gCommuData.mPlayers[mCommuDataManager->GetAid()].mPlayerState;
     initData.mFacingAngle = playerState->mAngle;
     initData.mAid = mCommuDataManager->GetAid();
@@ -150,7 +150,7 @@ void CCommuField::LoadResource() {
         ((CCommuContext *) gFieldContext)
             ->FillPokemonPlacements(initData.mMapId, gCommuFieldPokemonPlacements, mCommuDataManager);
     initData.mPokemonPlacements = gCommuFieldPokemonPlacements;
-    initData.mFirstObjectId = area->mFirstActorIndex + 0x20000000;
+    initData.mFirstObjectId = area->mFirstActorIndex + (ACTOR_GROUP_TARGET_OBJECT << 28);
     InitData(&initData, 1);
 
     struct CommuQuest *quest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);

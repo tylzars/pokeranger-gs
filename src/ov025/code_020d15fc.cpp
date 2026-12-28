@@ -39,7 +39,7 @@ void CDoubleScreenObject::Update(s32 frames) {
         case DOUBLE_SCREEN_STATE_MOVE:
             isMoving = FALSE;
             moveKind = mMover.mMoveKind;
-            if (moveKind != MOVER_KIND_NONE && moveKind != 6) {
+            if (moveKind != MOVER_KIND_NONE && moveKind != MOVER_KIND_HOLD) {
                 isMoving = TRUE;
             }
             if (isMoving == FALSE) {
@@ -300,7 +300,7 @@ void CDoubleScreenObject::StopWithAnim(s32 animId) {
     angle = mFacingAngle;
     SetAnim(animId, 0);
     SetFacingAngle(angle);
-    mMover.mMoveKind = 6;
+    mMover.mMoveKind = MOVER_KIND_HOLD;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
     mState = DOUBLE_SCREEN_STATE_IDLE;

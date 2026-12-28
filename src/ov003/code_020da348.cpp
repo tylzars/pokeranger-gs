@@ -47,11 +47,11 @@ void CapturePichuSupportControl::Init() {
     setup = &gCaptureData.mSetup;
     mRollWeight = settings->mRollSettings->mRollWeight;
     mBaseRollRange = settings->mRollSettings->mBaseRollRange;
-    if ((setup->mFlags & 1) != 0) {
+    if ((setup->mFlags & CAPTURE_SETUP_BOSS) != 0) {
         mBaseRollRange = mBaseRollRange - 3;
     }
     mRollRange = mBaseRollRange;
-    if ((setup->mFlags & 4) != 0) {
+    if ((setup->mFlags & CAPTURE_SETUP_SMALL_ROLL_RANGE) != 0) {
         mRollRange = 1;
     }
     mRollTimer = 0;

@@ -64,11 +64,11 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
                 gCaptureData.AddPokemon((u16) pokemonId, 0, 0, 0);
                 struct CaptureSetup *setup = &gCaptureData.mSetup;
                 if (((CCommuContext *) context)->mIsFinalCapture != FALSE) {
-                    setup->mFlags |= 1;
+                    setup->mFlags |= CAPTURE_SETUP_BOSS;
                 }
-                s32 seqKind = 0;
+                s32 seqKind = CAPTURE_SEQ_KIND_NORMAL;
                 if (pokemonId == 3) {
-                    seqKind = 1;
+                    seqKind = CAPTURE_SEQ_KIND_NAPPERS;
                 }
                 captureData->mSetup.mSeqKind = seqKind;
                 captureData->mPlayerCount = dataManager->CountConnected();

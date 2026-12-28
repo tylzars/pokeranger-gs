@@ -16,6 +16,15 @@
 
 struct BackupSlotBuffer;
 struct SaveBlock;
+// SaveData::GetQuestValue, field 0: how far the quest is
+#define QUEST_VALUE_OFFERED 1
+#define QUEST_VALUE_FIRST_ONGOING 2
+#define QUEST_VALUE_DONE 6
+// SaveData.mFlags
+#define SAVE_DATA_FLAG_CAPTURE_FAILED 1
+#define SAVE_DATA_FLAG_UPPER_PLAYER_ICON 2
+#define SAVE_DATA_FLAG_PLAY_TIME_RUNNING 4
+#define SAVE_DATA_FLAG_GAME_OVER_SKIPPED 8
 
 class SaveData {
 public:

@@ -547,7 +547,7 @@ void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, s32 o
     mapOriginX = *(u16 *) &originX / scale;
     mapOriginY = *(u16 *) &originY / scale;
     if (aid >= 0) {
-        UpdatePlayerMapIcon(slot, gCommuData.mPlayers[aid].mPlayerState.mState & 0x7f, aid,
+        UpdatePlayerMapIcon(slot, gCommuData.mPlayers[aid].mPlayerState.mState & COMMU_PLAYER_MOVE_MASK, aid,
                             GetPlayerState(aid)->mPosition[0] / scale, GetPlayerState(aid)->mPosition[1] / scale,
                             mapOriginX, mapOriginY, area, manager);
         if (slot > 0) {
@@ -1131,7 +1131,7 @@ void CCommuFieldUpperNormal::UpdateSharedCaptureMarks(CCommuDataManager *manager
         mMenuManager->SetButtonVisible(1, i + 0x2b, FALSE);
     }
     ownAid = manager->GetAid();
-    if ((gCommuData.mPlayers[ownAid].mPlayerState.mState & 0x7f) != PLAYER_MOVE_CAPTURE) {
+    if ((gCommuData.mPlayers[ownAid].mPlayerState.mState & COMMU_PLAYER_MOVE_MASK) != PLAYER_MOVE_CAPTURE) {
         return;
     }
     target = manager->GetCaptureTarget(ownAid);

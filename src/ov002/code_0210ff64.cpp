@@ -37,7 +37,7 @@ s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL is
     if (isInvincible != FALSE) {
         return isInvincible;
     }
-    isSignaled = (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
+    isSignaled = (gCommuData.mSharedMasks.mSignalBits & (1 << COMMU_SIGNAL_FAILED)) != 0;
     if (isSignaled != FALSE) {
         return isSignaled;
     }
@@ -47,7 +47,7 @@ s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL is
     mNextStateId = 3;
     mNextStateArg = 0;
     bgIndex = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mCaptureBgIndex;
-    seqKind = 0;
+    seqKind = CAPTURE_SEQ_KIND_NORMAL;
     if (isFinal != 0) {
         switch (bgIndex) {
             case 3:
@@ -76,14 +76,14 @@ s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL is
         switch (questValue) {
             default:
                 if (questValue == 2) {
-                    seqKind = 0xa;
+                    seqKind = CAPTURE_SEQ_KIND_NET_BOSS_03;
                 }
                 break;
             case 0:
-                seqKind = 8;
+                seqKind = CAPTURE_SEQ_KIND_NET_BOSS_01;
                 break;
             case 1:
-                seqKind = 9;
+                seqKind = CAPTURE_SEQ_KIND_NET_BOSS_02;
                 break;
         }
     }
@@ -258,7 +258,7 @@ static inline BOOL IsQuestStateSet() {
 }
 
 static inline BOOL IsTimeUpSignaled() {
-    return (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
+    return (gCommuData.mSharedMasks.mSignalBits & (1 << COMMU_SIGNAL_FAILED)) != 0;
 }
 
 static inline BOOL IsPlayerTextShown() {
@@ -284,7 +284,7 @@ static inline const CommuPlayerState *GetConstPlayerState(int aid) {
 }
 
 static inline s32 GetStateKindOf(const CommuPlayerState *state) {
-    return state->mState & 0x7f;
+    return state->mState & COMMU_PLAYER_MOVE_MASK;
 }
 
 void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData) {
@@ -379,7 +379,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->SetPosition(&clearingPosition);
                             player->SetFacingMode(1, NULL);
                             player->StopMoving();
-                            (player)->SetClearingObject(GetPlayerStateAngle(i) + 0x20000000);
+                            (player)->SetClearingObject(GetPlayerStateAngle(i) + (ACTOR_GROUP_TARGET_OBJECT << 28));
                             break;
                         }
                     }

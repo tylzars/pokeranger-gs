@@ -352,7 +352,7 @@ void Mover::AdvanceMove(s32 elapsed) {
             mPosition.mY = mCenterY + FX_Mul(FX_SinIdx(mOrbitAngle), mRadiusY);
             break;
         case 5:
-        case 6:
+        case MOVER_KIND_HOLD:
             break;
     }
     if (mMoveFrameCount > 0 && mMoveFrames >= mMoveFrameCount) {

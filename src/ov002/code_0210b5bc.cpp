@@ -53,10 +53,10 @@ void CCommuPlayer::Draw() {
 
 void CCommuPlayer::SetCapturingAndShowIcon() {
     SetCapturing();
-    if (mIcon.mKind == 4) {
+    if (mIcon.mKind == ACTOR_ICON_POP_UP) {
         return;
     }
-    mIcon.Show(4);
+    mIcon.Show(ACTOR_ICON_POP_UP);
     gSoundManager.StartSeqArc(SE_COM_TGTCLEAR_01);
 }
 
@@ -70,7 +70,7 @@ void CCommuPlayer::SetClearingObject(s32 objectId) {
 }
 
 static inline BOOL HasExtraDamageIcon() {
-    return (gCommuData.mIconBits & 2) != 0;
+    return (gCommuData.mIconBits & COMMU_ICON_BIT_DAMAGE_CUT) != 0;
 }
 
 s32 CCommuPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, s32 invincibleFrames, s32 animId) {

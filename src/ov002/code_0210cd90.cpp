@@ -230,7 +230,7 @@ static inline BOOL IsBitInMask(u32 mask, u16 bit) {
 }
 
 static inline BOOL HasSpeedIcon() {
-    return (gCommuData.mIconBits & 1) != 0;
+    return (gCommuData.mIconBits & COMMU_ICON_BIT_SPEED_UP) != 0;
 }
 
 static inline void UpdateCommuPokemonWrapper(CCommuPokemonManage *manage, s32 frames, CCommuDataManager *commuData) {
@@ -283,12 +283,12 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
             }
             if (commuData->IsConnected(i)) {
                 if (commuData->GetPlayerMode(i) == COMMU_MODE_CAPTURE) {
-                    playerState->mState = (playerState->mState & 0x80) | PLAYER_MOVE_CAPTURE;
+                    playerState->mState = (playerState->mState & COMMU_PLAYER_IN_EVENT) | PLAYER_MOVE_CAPTURE;
                 }
                 if ((playerState->mAreaAndIcons & 0xf) == mMapId) {
                     BOOL wasEnabled = commuPlayer->mEnabled;
                     commuPlayer->Enable();
-                    if ((playerState->mState & 0x7f) == PLAYER_MOVE_CAPTURE) {
+                    if ((playerState->mState & COMMU_PLAYER_MOVE_MASK) == PLAYER_MOVE_CAPTURE) {
                         if (mFieldFrames > 60) {
                             commuPlayer->SetCapturing();
                             commuPlayer->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
@@ -297,7 +297,8 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                             commuPlayer->SetCapturingAndShowIcon();
                         }
                     } else if (commuPlayer->mMoveState != PLAYER_MOVE_KNOCKBACK &&
-                               commuPlayer->mMoveState != PLAYER_MOVE_GAME_OVER && commuPlayer->mIcon.mKind == 4) {
+                               commuPlayer->mMoveState != PLAYER_MOVE_GAME_OVER &&
+                               commuPlayer->mIcon.mKind == ACTOR_ICON_POP_UP) {
                         commuPlayer->HideCapturingIcon();
                     }
                     if (!wasEnabled || HasShownAreaChanged(i, playerState)) {
@@ -491,10 +492,10 @@ void CCommuContext::WritePlayerState(CCommuDataManager *commuData, s32 aid) {
 
     player = GetPlayer(-1);
     playerState = GetPlayerState(aid);
-    state = playerState->mState & 0x80;
+    state = playerState->mState & COMMU_PLAYER_IN_EVENT;
     state |= player->mMoveState & 0xff;
     playerState->mState = state;
-    moveState = playerState->mState & 0x7f;
+    moveState = playerState->mState & COMMU_PLAYER_MOVE_MASK;
     switch (moveState) {
         case PLAYER_MOVE_CLEAR_OBJECT:
             playerState->mPosition[0] = player->GetPosition()->mX >> 0xc;
@@ -574,7 +575,7 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     mapParams.mWeather = 0;
     mapParams.mStartX = 0;
     mapParams.mStartY = 0;
-    mapParams.mFirstNpcId = 0x30000000;
+    mapParams.mFirstNpcId = (ACTOR_GROUP_NPC << 28);
     mapParams.mNpcScriptNumber = 0xffff;
     mapParams.mTargetObjectScriptNumber = 0xffff;
     mapParams.mMessageFileNumber = 0xffff;
@@ -583,7 +584,7 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     }
     mapParams.mPokemonPlacementCount = FillPokemonPlacements(mapParams.mMapId, gCommuJumpPokemonPlacements, commuData);
     mapParams.mPokemonPlacements = gCommuJumpPokemonPlacements;
-    mapParams.mFirstObjectId = area->mFirstActorIndex + 0x20000000;
+    mapParams.mFirstObjectId = area->mFirstActorIndex + (ACTOR_GROUP_TARGET_OBJECT << 28);
     SetupMap((FieldMapParams *) &mapParams);
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (commuData->IsConnected(playerIndex) != 0) {
@@ -1163,10 +1164,10 @@ void CCommuContext::CheckStateChange() {
         return;
     }
     if (commuData->CheckGameOver()) {
-        if (!HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 4)) {
+        if (!HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 1 << COMMU_SIGNAL_FAILED)) {
             return;
         }
-        if (HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 2)) {
+        if (HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 1 << COMMU_SIGNAL_ALL_GAME_OVER)) {
             return;
         }
         if (GetPlayer(-1)->mMoveState != PLAYER_MOVE_GAME_OVER) {
@@ -1180,7 +1181,7 @@ void CCommuContext::CheckStateChange() {
         mNextStateArg = 0;
         return;
     }
-    isFinalSignaled = HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 1);
+    isFinalSignaled = HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 1 << COMMU_SIGNAL_FINAL);
     if (isFinalSignaled) {
         player = &gCommuData.mPlayers[aid];
         if (!(player->mFlags & COMMU_PLAYER_FLAG_FINAL_REQUESTED)) {
@@ -1189,8 +1190,8 @@ void CCommuContext::CheckStateChange() {
             mIsFinalRequested = TRUE;
             return;
         }
-        if (!HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 4) && mIsFinalRequested == FALSE &&
-            !HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 8)) {
+        if (!HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 1 << COMMU_SIGNAL_FAILED) &&
+            mIsFinalRequested == FALSE && !HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 8)) {
             SetScriptFunction("endquest", TRUE, 0);
             mNextStateId = 0x19;
             mNextStateArg = 0;

@@ -138,7 +138,7 @@ void SkyCaptureGroupTable::Reset() {
     mUnused00 = 0;
     mGroupCount = 0;
     mMessageIndex = 1;
-    mSeqKind = 0;
+    mSeqKind = CAPTURE_SEQ_KIND_NORMAL;
     mActorDataId = 0x255e;
     MI_CpuFill8(mGroups, 0, sizeof(mGroups));
     for (i = 0; i < 10; i++) {

@@ -169,7 +169,7 @@ public:
 #define FIELD_SHAPE_HIT 4
 // A rectangle or capsule that actors collide with, linked into one of the field's lists.
 struct FieldCollisionShape {
-    FieldCollisionShape() : mNext(0), mListener(0), mFlags(0), mIsCapsule(0) {}
+    FieldCollisionShape() : mNext(0), mListener(0), mFlags(0), mIsCapsule(FALSE) {}
 
     /* 00 */ struct FieldCollisionShape *mNext;
     /* 04 */ IFieldCollisionListener *mListener;

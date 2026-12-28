@@ -93,14 +93,14 @@ void CCommuPokemonManage::UpdateFromCommuStates(s32 elapsedFrames, CCommuDataMan
 }
 
 void CCommuPokemonManage::StopPokemon(CFieldWildPokemon *pokemon) {
-    if (pokemon == NULL || pokemon->mIcon.mKind == 4) {
+    if (pokemon == NULL || pokemon->mIcon.mKind == ACTOR_ICON_POP_UP) {
         return;
     }
     pokemon->StartWait(0);
     pokemon->StartMoveByFrames(pokemon->GetPosition(), 1);
     pokemon->StartAction(POKEMON_ACTION_STOP);
     pokemon->mMoveCommand = POKEMON_ACTION_STOP;
-    pokemon->mIcon.Show(4);
+    pokemon->mIcon.Show(ACTOR_ICON_POP_UP);
 }
 
 CActor *CCommuPokemonManage::CreateActor() {
@@ -234,8 +234,8 @@ void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CField
         case POKEMON_SEND_STOP:
             pokemon->StartWait(0);
             pokemon->MoveToPoint(pokemon->GetPosition());
-            if (pokemon->mIcon.mKind != 4) {
-                pokemon->mIcon.Show(4);
+            if (pokemon->mIcon.mKind != ACTOR_ICON_POP_UP) {
+                pokemon->mIcon.Show(ACTOR_ICON_POP_UP);
             }
             break;
         case POKEMON_SEND_MOVE_TO_POINT: {

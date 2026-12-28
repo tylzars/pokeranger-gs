@@ -57,6 +57,13 @@ public:
     /* 28 */ s32 mSpeed;
     /* 2c */ s32 mAcceleration;
 };
+// bits 28 to 31 of CActor.mObjectId: which actors the id belongs to
+#define ACTOR_GROUP_WILD_POKEMON 1
+#define ACTOR_GROUP_TARGET_OBJECT 2
+#define ACTOR_GROUP_NPC 3
+#define ACTOR_GROUP_EVENT_ACTOR 4
+#define ACTOR_GROUP_PARTY_POKEMON 5
+#define ACTOR_GROUP_PARTY_NPC 6
 
 class CActor {
 public:

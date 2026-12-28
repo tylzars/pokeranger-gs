@@ -813,7 +813,7 @@ BOOL CSkyPlayer::TakeDamage(s32 unused1, s32 unused2, s32 unused3, s32 damage) {
         }
         StartHitEffect();
         if (damage > 0) {
-            ShowIcon(damage + 0x64);
+            ShowIcon(damage + ACTOR_ICON_DAMAGE_NUMBER);
         }
         oldGauge = mGaugeValue;
         newGauge = oldGauge - damage;

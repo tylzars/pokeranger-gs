@@ -49,7 +49,8 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
         case COMMU_GAME_OVER_STEP_WAIT_PLAYERS:
             isHost = dataManager->GetAid() == 0;
             for (i = 0; i < 4; i++) {
-                if (dataManager->IsConnected(i) != 0 && (GetPlayerState(i)->mState & 0x7f) != PLAYER_MOVE_GAME_OVER) {
+                if (dataManager->IsConnected(i) != 0 &&
+                    (GetPlayerState(i)->mState & COMMU_PLAYER_MOVE_MASK) != PLAYER_MOVE_GAME_OVER) {
                     break;
                 }
             }

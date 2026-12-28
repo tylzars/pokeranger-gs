@@ -19,4 +19,8 @@
 #define DICTIONARY_BUTTON_NEXT_PAGE 8
 #define DICTIONARY_BUTTON_PREV_PAGE 9
 #define DICTIONARY_STEP_NEXT_PAGE_END 5
+// SaveBlock.mDictionaryReadStates, one byte for each entry
+#define DICTIONARY_ENTRY_LOCKED 0
+#define DICTIONARY_ENTRY_NEW 1
+#define DICTIONARY_ENTRY_READ 2
 class CDictionaryScene;

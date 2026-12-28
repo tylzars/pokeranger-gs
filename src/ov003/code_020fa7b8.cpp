@@ -116,7 +116,7 @@ BOOL CCaptureNormalState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
             context->RequestState(CAPTURE_STATE_LOSE);
             return TRUE;
         } else if (context->IsSinglePlay() == FALSE && context->mChangedMembers != 0 &&
-                   (gCaptureData.mSetup.mFlags & 1) == 0) {
+                   (gCaptureData.mSetup.mFlags & CAPTURE_SETUP_BOSS) == 0) {
             context->RequestState(CAPTURE_STATE_INTRUSION);
             return TRUE;
         } else if (context->IsSinglePlay() != FALSE && pokemonManage->IsDataChangePending() != FALSE) {

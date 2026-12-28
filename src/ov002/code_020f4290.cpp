@@ -431,7 +431,7 @@ static inline void SubFromVec2(Vec2 &vector, const Vec2 &offset) {
 }
 
 static inline BOOL IsTimeUpSignaled() {
-    return (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
+    return (gCommuData.mSharedMasks.mSignalBits & (1 << COMMU_SIGNAL_FAILED)) != 0;
 }
 
 static inline void MarkOwnOpenedBox(u8 boxIndex) {
@@ -594,7 +594,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
         case TREASURE_CONTENTS_TIME_30:
         case TREASURE_CONTENTS_TIME_60:
         case TREASURE_CONTENTS_TIME_90:
-            player->mIcon.Show(contents * 30 + 300);
+            player->mIcon.Show(contents * 30 + ACTOR_ICON_TIME_NUMBER);
             if (context->mCommuUpper != NULL) {
                 context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(15);
             }
@@ -604,7 +604,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
         case TREASURE_CONTENTS_GAUGE_40:
         case TREASURE_CONTENTS_GAUGE_60: {
             s32 amount = (contents - 3) * 20;
-            player->mIcon.Show(amount + 200);
+            player->mIcon.Show(amount + ACTOR_ICON_GAUGE_NUMBER);
             s32 aid = commuData->GetAid();
             if (GetCommuGauge(aid) < GetCommuGaugeMax(aid)) {
                 if (amount + GetCommuGauge(aid) > GetCommuGaugeMax(aid)) {

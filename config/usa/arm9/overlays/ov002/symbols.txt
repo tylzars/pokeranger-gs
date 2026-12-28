@@ -2269,9 +2269,9 @@ _ZTV24CFieldGetoffPokemonState kind:data(any) addr:0x02121120
 _ZTI25CFieldAuthoringEventState kind:data(any) addr:0x02121140 weak
 _ZTS25CFieldAuthoringEventState kind:data(any) addr:0x0212114c weak
 _ZTV25CFieldAuthoringEventState kind:data(any) addr:0x02121168
-@6140 kind:data(byte[23]) addr:0x02121188 local
-@6141 kind:data(byte[1]) addr:0x021211a0 local
-@6146 kind:data(byte[11]) addr:0x021211a4 local
+@6132 kind:data(byte[23]) addr:0x02121188 local
+@6133 kind:data(byte[1]) addr:0x021211a0 local
+@6138 kind:data(byte[11]) addr:0x021211a4 local
 _ZTI17CFieldToSignState kind:data(any) addr:0x021211b0 weak
 _ZTS17CFieldToSignState kind:data(any) addr:0x021211bc weak
 _ZTV17CFieldToSignState kind:data(any) addr:0x021211d0

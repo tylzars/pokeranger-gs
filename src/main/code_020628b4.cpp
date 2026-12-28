@@ -219,10 +219,10 @@ s32 BackupSlotBuffer::LoadEncrypted(void **data) {
     do {
         result = UpdateLoad(6);
         if (result == BACKUP_SLOT_RESULT_NO_DATA) {
-            return 1;
+            return BACKUP_LOAD_NO_DATA;
         }
         if (result == BACKUP_SLOT_RESULT_ERROR) {
-            return 2;
+            return BACKUP_LOAD_READ_ERROR;
         }
     } while (result != BACKUP_SLOT_RESULT_DONE);
     struct Rc4Key key = {0xa0, 0x24, 0x13, 0x96, 0xb1, 0xc9, 0x56, 0x74,
@@ -232,7 +232,7 @@ s32 BackupSlotBuffer::LoadEncrypted(void **data) {
     ((Rc4State *) cipherState)->Crypt((u8 *) this, 0x4000, (u8 *) this);
     s32 bodySize = mBodySize;
     if (bodySize <= 0 || (u32) bodySize >= 0x3ffc || bodySize % 4 != 0) {
-        return 3;
+        return BACKUP_LOAD_BAD_SIZE;
     }
     u8 *body = (u8 *) &mBody;
     s8 checksum[4];
@@ -245,11 +245,11 @@ s32 BackupSlotBuffer::LoadEncrypted(void **data) {
     }
     for (s32 k = 0; k < 4; k++) {
         if (checksum[k] != 0) {
-            return 4;
+            return BACKUP_LOAD_BAD_CHECKSUM;
         }
     }
     if (data) {
         *data = &((struct BackupSlotBody *) body)->mData;
     }
-    return 0;
+    return BACKUP_LOAD_OK;
 }

@@ -113,39 +113,39 @@ void CActorIcon::Show(s32 kind) {
     baseHeight = heightActor->mHeightMotion.mBaseHeight;
     mHeight = mOffsetHeight + (baseHeight + heightActor->mHeightMotion.mOffset);
     switch (kind) {
-        case 0:
+        case ACTOR_ICON_RISING_SWAY:
             SetupRisingSway(baseHeight);
             break;
-        case 1:
+        case ACTOR_ICON_WIDE_SWAY:
             SetupWideSway(baseHeight);
             break;
-        case 2:
+        case ACTOR_ICON_PULSING_PAIR:
             SetupPulsingPair(baseHeight);
             break;
-        case 3:
+        case ACTOR_ICON_DRIFTING_PAIR:
             SetupDriftingPair(baseHeight);
             break;
-        case 4:
+        case ACTOR_ICON_POP_UP:
             SetupPopUp(baseHeight);
             break;
         case 5:
             SetupPopUpTwin(baseHeight);
             break;
-        case 7:
+        case ACTOR_ICON_OFFERED_QUEST:
             SetupOfferedQuest(baseHeight);
             break;
-        case 8:
+        case ACTOR_ICON_ONGOING_QUEST:
             SetupOngoingQuest(baseHeight);
             break;
-        case 6:
+        case ACTOR_ICON_GATHERED_POKEMON:
             SetupGatheredPokemon(baseHeight);
             break;
         default:
-            if (kind >= 0x64 && kind < 0xc8) {
+            if (kind >= ACTOR_ICON_DAMAGE_NUMBER && kind < ACTOR_ICON_GAUGE_NUMBER) {
                 SetupDamageNumber(baseHeight);
-            } else if (kind >= 0xc8 && kind < 0x12c) {
+            } else if (kind >= ACTOR_ICON_GAUGE_NUMBER && kind < ACTOR_ICON_TIME_NUMBER) {
                 SetupGaugeNumber(baseHeight);
-            } else if (kind >= 0x12c) {
+            } else if (kind >= ACTOR_ICON_TIME_NUMBER) {
                 SetupTimeNumber(baseHeight);
             }
             break;
@@ -188,39 +188,39 @@ void CActorIcon::Update(s32 elapsedFrames) {
     mHeight = mOffsetHeight + (heightActor->mHeightMotion.mBaseHeight + heightActor->mHeightMotion.mOffset);
     kind = mKind;
     switch (kind) {
-        case 0:
+        case ACTOR_ICON_RISING_SWAY:
             UpdateRisingSway(elapsedFrames);
             break;
-        case 1:
+        case ACTOR_ICON_WIDE_SWAY:
             UpdateWideSway(elapsedFrames);
             break;
-        case 2:
+        case ACTOR_ICON_PULSING_PAIR:
             UpdatePulsingPair(elapsedFrames);
             break;
-        case 3:
+        case ACTOR_ICON_DRIFTING_PAIR:
             UpdateDriftingPair(elapsedFrames);
             break;
-        case 4:
+        case ACTOR_ICON_POP_UP:
             UpdatePopUp(elapsedFrames);
             break;
         case 5:
             UpdatePopUpTwin(elapsedFrames);
             break;
-        case 7:
+        case ACTOR_ICON_OFFERED_QUEST:
             UpdateOfferedQuest(elapsedFrames);
             break;
-        case 8:
+        case ACTOR_ICON_ONGOING_QUEST:
             UpdateOngoingQuest(elapsedFrames);
             break;
-        case 6:
+        case ACTOR_ICON_GATHERED_POKEMON:
             UpdateGatheredPokemon(elapsedFrames);
             break;
         default:
-            if (kind >= 0x64 && kind < 0xc8) {
+            if (kind >= ACTOR_ICON_DAMAGE_NUMBER && kind < ACTOR_ICON_GAUGE_NUMBER) {
                 UpdateDamageNumber(elapsedFrames);
-            } else if (kind >= 0xc8 && kind < 0x12c) {
+            } else if (kind >= ACTOR_ICON_GAUGE_NUMBER && kind < ACTOR_ICON_TIME_NUMBER) {
                 UpdateGaugeNumber(elapsedFrames);
-            } else if (kind >= 0x12c) {
+            } else if (kind >= ACTOR_ICON_TIME_NUMBER) {
                 UpdateTimeNumber(elapsedFrames);
             }
             break;
@@ -582,7 +582,7 @@ void CActorIcon::SetupDamageNumber(s32 unused) {
         return;
     }
     data = mActorDataManage->FindData(0x2349, -1, 5);
-    number = mKind - 0x64;
+    number = mKind - ACTOR_ICON_DAMAGE_NUMBER;
     ones = number % 0xa;
     tens = number / 0xa;
     mIcons[0].SetData(data, NULL);
@@ -620,7 +620,7 @@ void CActorIcon::UpdateDamageNumber(s32 unused) {
         tensHeight = tensHeights.mHeights[mShownFrames];
         onesHeight = onesHeights.mHeights[mShownFrames];
     }
-    if (mKind - 0x64 < 0xa) {
+    if (mKind - ACTOR_ICON_DAMAGE_NUMBER < 0xa) {
         mIcons[0].SetPositionAndHeight(mX, mY, mHeight + (onesHeight << 0xc));
     } else {
         mIcons[0].SetPositionAndHeight(mX + 0x8000, mY, mHeight + (onesHeight << 0xc));
@@ -641,7 +641,7 @@ void CActorIcon::SetupGaugeNumber(s32 unused) {
         return;
     }
     data = mActorDataManage->FindData(0x234a, -1, 5);
-    number = mKind - 0xc8;
+    number = mKind - ACTOR_ICON_GAUGE_NUMBER;
     ones = number % 0xa;
     tens = number / 0xa;
     mIcons[0].SetData(data, NULL);
@@ -679,7 +679,7 @@ void CActorIcon::UpdateGaugeNumber(s32 unused) {
         tensHeight = tensHeights.mHeights[mShownFrames];
         onesHeight = onesHeights.mHeights[mShownFrames];
     }
-    if (mKind - 0xc8 < 0xa) {
+    if (mKind - ACTOR_ICON_GAUGE_NUMBER < 0xa) {
         mIcons[0].SetPositionAndHeight(mX, mY, mHeight + (onesHeight << 0xc));
     } else {
         mIcons[0].SetPositionAndHeight(mX + 0x8000, mY, mHeight + (onesHeight << 0xc));
@@ -700,7 +700,7 @@ void CActorIcon::SetupTimeNumber(s32 unused) {
         return;
     }
     data = mActorDataManage->FindData(0x234b, -1, 5);
-    number = mKind - 0x12c;
+    number = mKind - ACTOR_ICON_TIME_NUMBER;
     ones = number % 0xa;
     tens = number / 0xa;
     mIcons[0].SetData(data, NULL);
@@ -738,7 +738,7 @@ void CActorIcon::UpdateTimeNumber(s32 unused) {
         tensHeight = tensHeights.mHeights[mShownFrames];
         onesHeight = onesHeights.mHeights[mShownFrames];
     }
-    if (mKind - 0x12c < 0xa) {
+    if (mKind - ACTOR_ICON_TIME_NUMBER < 0xa) {
         mIcons[0].SetPositionAndHeight(mX, mY, mHeight + (onesHeight << 0xc));
     } else {
         mIcons[0].SetPositionAndHeight(mX + 0x8000, mY, mHeight + (onesHeight << 0xc));

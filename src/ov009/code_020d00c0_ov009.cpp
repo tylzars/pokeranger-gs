@@ -266,7 +266,7 @@ void CDictionaryScene::DrawRowFrame(s32 row, s32 listIndex) {
 
     entry = mListedEntries[listIndex];
     if (mListedCount > row) {
-        if (gSaveData.GetBlock()->mDictionaryReadStates[entry - 1] == 1) {
+        if (gSaveData.GetBlock()->mDictionaryReadStates[entry - 1] == DICTIONARY_ENTRY_NEW) {
             mMenuManager.QueueScreenCopy(0, row + 0x10);
             return;
         }
@@ -303,7 +303,7 @@ void CDictionaryScene::BuildList(s32 listKind) {
     switch (listKind) {
         case 0:
             for (i = 0; i < 0x50; i++) {
-                if (i + 1 <= 0x19 && gSaveData.GetBlock()->GetDictionaryReadStates()[i] != 0) {
+                if (i + 1 <= 0x19 && gSaveData.GetBlock()->GetDictionaryReadStates()[i] != DICTIONARY_ENTRY_LOCKED) {
                     mListedEntries[mListedCount] = i + 1;
                     mListedCount++;
                 }
@@ -311,7 +311,8 @@ void CDictionaryScene::BuildList(s32 listKind) {
             break;
         case 1:
             for (i = 0; i < 0x50; i++) {
-                if (i + 0x1a <= 0x2d && gSaveData.GetBlock()->GetDictionaryReadStates()[i + 0x19] != 0) {
+                if (i + 0x1a <= 0x2d &&
+                    gSaveData.GetBlock()->GetDictionaryReadStates()[i + 0x19] != DICTIONARY_ENTRY_LOCKED) {
                     mListedEntries[mListedCount] = i + 0x1a;
                     mListedCount++;
                 }
@@ -319,7 +320,8 @@ void CDictionaryScene::BuildList(s32 listKind) {
             break;
         case 2:
             for (i = 0; i < 0x50; i++) {
-                if (i + 0x2e <= 0x3d && gSaveData.GetBlock()->GetDictionaryReadStates()[i + 0x2d] != 0) {
+                if (i + 0x2e <= 0x3d &&
+                    gSaveData.GetBlock()->GetDictionaryReadStates()[i + 0x2d] != DICTIONARY_ENTRY_LOCKED) {
                     mListedEntries[mListedCount] = i + 0x2e;
                     mListedCount++;
                 }
@@ -855,7 +857,7 @@ void CDictionaryScene::OpenEntry() {
     mMenuManager.SetScrollListEnabled(FALSE);
     entry = mListedEntries[mMenuManager.GetScrollSelectedIndex()];
     mSelectedEntry = entry;
-    gSaveData.GetBlock()->mDictionaryReadStates[mSelectedEntry - 1] = 2;
+    gSaveData.GetBlock()->mDictionaryReadStates[mSelectedEntry - 1] = DICTIONARY_ENTRY_READ;
     mPageId = gOpenPageRanges[mSelectedEntry << 1];
     mMenuManager.SetButtonVisible(0, 1, FALSE);
     mMenuManager.SetButtonVisible(0, 2, FALSE);

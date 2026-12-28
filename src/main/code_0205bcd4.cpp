@@ -91,7 +91,7 @@ void SaveData::ResetSaveData() {
         GetSaveBlock()->mPlayerName[i] = 0x30;
     }
     GetSaveBlock()->mPlayerName[4] = 0;
-    mFlags |= 2;
+    mFlags |= SAVE_DATA_FLAG_UPPER_PLAYER_ICON;
     for (i = 0; i < 7; i++) {
         GetSaveBlock()->mPokePortIds[i] = 0xff;
     }
@@ -114,10 +114,10 @@ void SaveData::ResetSaveData() {
     }
     mLastDay = 0;
     mLastMonth = 0;
-    mFlags &= ~1;
+    mFlags &= ~SAVE_DATA_FLAG_CAPTURE_FAILED;
     mUndamaged = 0;
-    mFlags &= ~4;
-    mFlags &= ~8;
+    mFlags &= ~SAVE_DATA_FLAG_PLAY_TIME_RUNNING;
+    mFlags &= ~SAVE_DATA_FLAG_GAME_OVER_SKIPPED;
     GetSaveBlock()->mHasWildPokemonStates = FALSE;
     GetSaveBlock()->mWildPokemonStateMapId = -1;
 }
@@ -1197,7 +1197,7 @@ void SaveData::StartPlayTime() {
     RTC_GetTime(&time);
     RTC_GetDate(&date);
     if (mFlags << 0x1d >> 0x1f == 0) {
-        mFlags |= 4;
+        mFlags |= SAVE_DATA_FLAG_PLAY_TIME_RUNNING;
         mLastHour = time.mHour;
         mLastMinute = time.mMinute;
         mLastSecond = time.mSecond;
@@ -1215,7 +1215,7 @@ void SaveData::StopPlayTime() {
         return;
     }
     AddElapsedPlayTime(NULL, NULL);
-    mFlags = mFlags & ~4;
+    mFlags = mFlags & ~SAVE_DATA_FLAG_PLAY_TIME_RUNNING;
 }
 
 s32 SaveData::FindMarkedPartyObject() {

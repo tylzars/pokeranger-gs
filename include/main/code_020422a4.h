@@ -65,6 +65,16 @@
 #define COMMU_STATUS_CAPTURE_TARGET 7
 #define COMMU_STATUS_SIGNAL 9
 #define COMMU_STATUS_CLEAR_SIGNAL 10
+// CCommuDataManager::SendFieldSignal; CommuSharedMasks.mSignalBits has bit (1 << signal)
+#define COMMU_SIGNAL_FINAL 0
+#define COMMU_SIGNAL_ALL_GAME_OVER 1
+#define COMMU_SIGNAL_FAILED 2
+#define COMMU_SIGNAL_QUEST_CLEAR 4
+// CommuData.mIconBits: the boosts of the treasure boxes found
+#define COMMU_ICON_BIT_SPEED_UP 1
+#define COMMU_ICON_BIT_DAMAGE_CUT 2
+#define COMMU_ICON_BIT_POWER_UP 4
+#define COMMU_ICON_BIT_BOOST 8
 // CommuData.mQuestState
 #define COMMU_QUEST_STATE_PLAYING 0
 #define COMMU_QUEST_STATE_FINAL 1
@@ -103,6 +113,9 @@ struct CommuPacketHeader {
 #define COMMU_WAITING_READY 0x80
 // mAidAndCaptureOngoing, above the aid
 #define COMMU_CAPTURE_ONGOING 0x10
+// CommuPlayerState.mState: the PLAYER_MOVE_ value of the player, with a bit set while the player is in an event
+#define COMMU_PLAYER_MOVE_MASK 0x7f
+#define COMMU_PLAYER_IN_EVENT 0x80
 
 struct CommuPlayerState {
     /* 0 */ u8 mState;

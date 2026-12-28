@@ -16,7 +16,7 @@ void CDemoActor::StopWithAnim(s32 animId) {
     facingAngle = mFacingAngle;
     SetAnim(animId, 0);
     SetFacingAngle(facingAngle);
-    mMover.mMoveKind = 6;
+    mMover.mMoveKind = MOVER_KIND_HOLD;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
     mState = DEMO_OBJECT_STATE_IDLE;

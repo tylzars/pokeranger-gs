@@ -131,7 +131,7 @@ void CFieldWildPokemon::StartAction(s32 actionState) {
     mActionState = actionState;
     switch (actionState) {
         default:
-            mActionStep = 0;
+            mActionStep = POKEMON_STEP_INIT;
             break;
         case POKEMON_ACTION_WANDER:
             mRunawayState = POKEMON_RUNAWAY_WANDER;
@@ -160,8 +160,8 @@ BOOL CFieldWildPokemon::CanContactPlayer() {
         case POKEMON_ACTION_JUMP_ATTACK:
         case POKEMON_ACTION_FLY_BY:
             switch (mActionStep) {
-                case 2:
-                case 6:
+                case POKEMON_STEP_MAIN:
+                case POKEMON_STEP_BLOCKED:
                     return FALSE;
             }
     }
@@ -204,7 +204,7 @@ void CFieldWildPokemon::SaveState(struct ActorSaveState *actorState) {
     pokemonState->mFleeFrames = mFleeFrames;
     pokemonState->mScriptValues = mScriptValues;
     pokemonState->mIsContactEnabled = mIsContactEnabled;
-    if (mPokeParam->mFieldActorKind == 1) {
+    if (mPokeParam->mFieldActorKind == FIELD_ACTOR_KIND_ATTACHED_SKILL) {
         skill = mAttachedSkill;
         if (skill == NULL) {
             return;
@@ -285,7 +285,7 @@ void CFieldWildPokemon::RestoreState(struct ActorSaveState *actorState) {
                 break;
         }
     }
-    if (mPokeParam->mFieldActorKind == 1) {
+    if (mPokeParam->mFieldActorKind == FIELD_ACTOR_KIND_ATTACHED_SKILL) {
         skill = mAttachedSkill;
         if (skill == NULL) {
             return;
@@ -318,7 +318,7 @@ BOOL CFieldWildPokemon::IsActionDone() {
         case POKEMON_ACTION_AIM:
         case POKEMON_ACTION_ANGLE_ANIM:
         case POKEMON_ACTION_JUMP:
-            return mActionStep >= 7;
+            return mActionStep >= POKEMON_STEP_DONE;
         case POKEMON_ACTION_RUNAWAY:
         case POKEMON_ACTION_FLEE_WATCH:
         case POKEMON_ACTION_WANDER:
@@ -659,7 +659,7 @@ void CFieldWildPokemon::StartWait(s32 frameCount) {
     if (isAnimLocked == FALSE) {
         SetAnim(1, 0);
     }
-    mMover.mMoveKind = 6;
+    mMover.mMoveKind = MOVER_KIND_HOLD;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = frameCount;
     mMoveCommand = POKEMON_ACTION_WAIT;
@@ -674,7 +674,7 @@ void CFieldWildPokemon::StartWaitFacing(s32 angle) {
         SetAnim(1, 0);
     }
     SetFacingAngle(angle);
-    mMover.mMoveKind = 6;
+    mMover.mMoveKind = MOVER_KIND_HOLD;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
     mMoveCommand = POKEMON_ACTION_WAIT;

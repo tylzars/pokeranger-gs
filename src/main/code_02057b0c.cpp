@@ -1245,7 +1245,7 @@ void NumberActors::Update(s32 frames) {
         mMover.AdvanceMove(frames);
     }
     isMoving = FALSE;
-    if (mMover.mMoveKind != MOVER_KIND_NONE && mMover.mMoveKind != 6) {
+    if (mMover.mMoveKind != MOVER_KIND_NONE && mMover.mMoveKind != MOVER_KIND_HOLD) {
         isMoving = TRUE;
     }
     if (isMoving == FALSE) {

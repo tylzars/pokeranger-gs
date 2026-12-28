@@ -569,10 +569,10 @@ void CFieldUpperNormal::UpdateQuestMarkers() {
         if (npc != NULL && npc->mEnabled != FALSE) {
             iconKind = npc->mIcon.mKind;
             switch (iconKind) {
-                case 7:
+                case ACTOR_ICON_OFFERED_QUEST:
                     markerAnim = 1;
                     break;
-                case 8:
+                case ACTOR_ICON_ONGOING_QUEST:
                     markerAnim = 2;
                     break;
                 default:

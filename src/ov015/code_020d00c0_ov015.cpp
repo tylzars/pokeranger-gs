@@ -357,7 +357,7 @@ void CQuestScene::DrawRow(s32 row, s32 listIndex) {
     mMenuManager.ClearLabelArea(0, 0xe, 0, 0, row << 4, 0xb0, 0x10);
     mMenuManager.QueueScreenCopy(0, row);
     if (mListedCount > row) {
-        if (gSaveData.GetQuestValue(quest, 0) == 6) {
+        if (gSaveData.GetQuestValue(quest, 0) == QUEST_VALUE_DONE) {
             mMenuManager.QueueScreenCopy(0, row + 0x10);
         } else {
             mMenuManager.QueueScreenCopy(0, row);
@@ -403,16 +403,16 @@ void CQuestScene::BuildList(s32 listKind) {
     mMenuManager.ResetPressedId();
     for (i = 0; i < 0x3c; i++) {
         value = gSaveData.GetQuestValue(i, 0);
-        if (value > 1 && value < 6) {
+        if (value > QUEST_VALUE_OFFERED && value < QUEST_VALUE_DONE) {
             mOngoingCount++;
-        } else if (value == 6) {
+        } else if (value == QUEST_VALUE_DONE) {
             mDoneCount++;
         }
     }
     switch (listKind) {
         case QUEST_LIST_ALL:
             for (i = 0; i < 0x3c; i++) {
-                if (gSaveData.GetQuestValue(i, 0) > 1) {
+                if (gSaveData.GetQuestValue(i, 0) > QUEST_VALUE_OFFERED) {
                     mListedQuests[mListedCount] = i;
                     mListedCount++;
                 }
@@ -421,7 +421,7 @@ void CQuestScene::BuildList(s32 listKind) {
         case QUEST_LIST_ONGOING:
             for (i = 0; i < 0x3c; i++) {
                 value = gSaveData.GetQuestValue(i, 0);
-                if (value > 1 && value < 6) {
+                if (value > QUEST_VALUE_OFFERED && value < QUEST_VALUE_DONE) {
                     mListedQuests[mListedCount] = i;
                     mListedCount++;
                 }
@@ -429,7 +429,7 @@ void CQuestScene::BuildList(s32 listKind) {
             break;
         case QUEST_LIST_DONE:
             for (i = 0; i < 0x3c; i++) {
-                if (gSaveData.GetQuestValue(i, 0) == 6) {
+                if (gSaveData.GetQuestValue(i, 0) == QUEST_VALUE_DONE) {
                     mListedQuests[mListedCount] = i;
                     mListedCount++;
                 }
@@ -577,7 +577,7 @@ void CQuestScene::PrintQuestDetails() {
     }
     messages = &gMessageFiles;
     quest = GetQuestEntry(mSelectedQuest);
-    progress = gSaveData.GetQuestValue(mSelectedQuest, 0) - 2;
+    progress = gSaveData.GetQuestValue(mSelectedQuest, 0) - QUEST_VALUE_FIRST_ONGOING;
     if (progress < 0) {
         return;
     }

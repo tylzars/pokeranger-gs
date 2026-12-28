@@ -139,7 +139,7 @@ void CCommuWaitingRoom::LoadResource() {
     }
     sceneData.mPokemonPlacements = NULL;
     sceneData.mPokemonPlacementCount = 0;
-    sceneData.mFirstObjectId = 0x20000000;
+    sceneData.mFirstObjectId = (ACTOR_GROUP_TARGET_OBJECT << 28);
     InitData(&sceneData, TRUE);
     gSoundManager.LoadSeqGroupTwin(GRP_BGM_FLD_NET_TAIKI);
     gSoundManager.StartSeq(SEQ_BGM_FLD_NET_TAIKI, 0);

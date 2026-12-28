@@ -67,7 +67,7 @@ BOOL FieldCollisionList::CollideCircle(struct Segment *segment, s32 radius, s32 
                 circle.mY = segment->mEnd.mY;
                 circle.mRadius = circleRadius;
                 circlePtr = &circle;
-                if (shape->mIsCapsule == 0) {
+                if (shape->mIsCapsule == FALSE) {
                     if (outPosition || outFraction) {
                         hit = CollideCircleRect(circlePtr, &shape->mRect, &rectPosition, outNormal);
                     } else {
@@ -166,7 +166,7 @@ BOOL FieldCollisionList::PushCircleOut(struct Vec2 *position, s32 radius, struct
         for (struct FieldCollisionShape *shape = mFirst; shape; shape = shape->mNext) {
             BOOL isEnabled = (shape->mFlags & FIELD_SHAPE_ENABLED) != 0;
             if (isEnabled != 0) {
-                BOOL overlaps = shape->mIsCapsule == 0
+                BOOL overlaps = shape->mIsCapsule == FALSE
                                     ? CollideCircleRect(&circle, &shape->mRect, &contactPosition, &normal)
                                     : CollideCircleCapsule(&circle, &shape->mRect, &contactPosition, &normal);
                 if (overlaps != 0) {

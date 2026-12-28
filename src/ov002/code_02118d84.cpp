@@ -584,7 +584,7 @@ s32 StopActorSyscall(s32 *args) {
 
     actor = FindFieldActor(*args, 1);
     if (actor) {
-        actor->mMover.mMoveKind = 6;
+        actor->mMover.mMoveKind = MOVER_KIND_HOLD;
         actor->mMover.mMoveFrames = 0;
         actor->mMover.mMoveFrameCount = 0;
     }
@@ -1259,7 +1259,8 @@ s32 StartPokemonStreamSyscall(s32 *args) {
 
     objectId = *args;
     idClass = -2;
-    if ((objectId == idClass || (idClass = (objectId >> 0x1c) & 0xf) == 1 || idClass == 5) &&
+    if ((objectId == idClass || (idClass = (objectId >> 0x1c) & 0xf) == ACTOR_GROUP_WILD_POKEMON ||
+         idClass == ACTOR_GROUP_PARTY_POKEMON) &&
         (actor = FindFieldActor(objectId, 1))) {
         ((CFieldPokemon *) actor)->StartPokemonStream();
     }
@@ -1273,7 +1274,7 @@ s32 EnableWildPokemonSyscall(s32 *args) {
 
     objectId = *args;
     bitIndex = objectId;
-    if (((objectId >> 0x1c) & 0xf) == 1 && (actor = FindFieldActor(objectId, 0)) != NULL) {
+    if (((objectId >> 0x1c) & 0xf) == ACTOR_GROUP_WILD_POKEMON && (actor = FindFieldActor(objectId, 0)) != NULL) {
         gSaveData.GetBlock()->mDisabledWildPokemonBits &= ~(1 << bitIndex);
         if (actor->mEnabled == 0) {
             actor->Enable();
@@ -1610,7 +1611,7 @@ s32 SetCaptureSeqKindSyscall(s32 *args) {
 }
 
 s32 DisableCaptureLeftButtonSyscall(void) {
-    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 2;
+    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | CAPTURE_SETUP_NO_LEFT_BUTTON;
     return 0;
 }
 
@@ -1625,7 +1626,7 @@ s32 SetCaptureMessageIndexSyscall(s32 *args) {
 }
 
 s32 SetBossCaptureSyscall(void) {
-    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 1;
+    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | CAPTURE_SETUP_BOSS;
     return 0;
 }
 
@@ -1642,7 +1643,7 @@ s32 RequestCaptureSyscall(void) {
         gSaveData.SetSceneArg(0, -1);
         gSaveData.SetSceneArg(1, -1);
         gFieldAuthoringEventState.RequestToCapture();
-        context->mUpdateFlags = context->mUpdateFlags & ~3;
+        context->mUpdateFlags = context->mUpdateFlags & ~(FIELD_UPDATE_TOUCH | FIELD_UPDATE_WORLD);
         context->mEffectManage.mCaptureSceneArg = -1;
     }
     return 0;
@@ -1653,13 +1654,13 @@ s32 RequestCaptureWithArgSyscall(s32 *args) {
     SaveData *saveData;
 
     context = gFieldContext;
-    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 1;
+    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | CAPTURE_SETUP_BOSS;
     saveData = ((&gSaveData));
     if (context) {
         saveData->SetSceneArg(0, -1);
         saveData->SetSceneArg(1, (s16) *args);
         gFieldAuthoringEventState.RequestToCapture();
-        context->mUpdateFlags = context->mUpdateFlags & ~3;
+        context->mUpdateFlags = context->mUpdateFlags & ~(FIELD_UPDATE_TOUCH | FIELD_UPDATE_WORLD);
         context->mEffectManage.mCaptureSceneArg = *args;
     }
     return 0;
@@ -1680,12 +1681,12 @@ s32 SetCaptureWeatherSyscall(s32 *args) {
 }
 
 s32 SetSureFirstPichuSupportSyscall(void) {
-    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 4;
+    gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | CAPTURE_SETUP_SMALL_ROLL_RANGE;
     return 0;
 }
 
 s32 SetGameOverSkippedSyscall(void) {
-    gSaveData.mFlags = gSaveData.mFlags | 8;
+    gSaveData.mFlags = gSaveData.mFlags | SAVE_DATA_FLAG_GAME_OVER_SKIPPED;
     return 0;
 }
 
@@ -1968,7 +1969,7 @@ s32 RequestTitleSyscall(void) {
     if (context != NULL) {
         context->mNextStateId = 9;
         context->mNextStateArg = 0;
-        context->mUpdateFlags &= ~3;
+        context->mUpdateFlags &= ~(FIELD_UPDATE_TOUCH | FIELD_UPDATE_WORLD);
     }
     return 0;
 }
@@ -2079,7 +2080,7 @@ s32 ShowPlayerIconSyscall(void) {
     CUpperScreenBase *screen;
     CFieldUpper *upper;
 
-    gSaveData.mFlags |= 2;
+    gSaveData.mFlags |= SAVE_DATA_FLAG_UPPER_PLAYER_ICON;
     upper = &gFieldUpper;
     if (upper->mScreenKind == FIELD_UPPER_SCREEN_NORMAL && (screen = upper->mScreen)) {
         ((CFieldUpperNormal *) screen)->SetPlayerIconVisible(TRUE);
@@ -2091,7 +2092,7 @@ s32 HidePlayerIconSyscall(void) {
     CUpperScreenBase *screen;
     CFieldUpper *upper;
 
-    gSaveData.mFlags &= ~2;
+    gSaveData.mFlags &= ~SAVE_DATA_FLAG_UPPER_PLAYER_ICON;
     upper = &gFieldUpper;
     if (upper->mScreenKind == FIELD_UPPER_SCREEN_NORMAL && (screen = upper->mScreen)) {
         ((CFieldUpperNormal *) screen)->SetPlayerIconVisible(FALSE);
@@ -2166,7 +2167,7 @@ s32 CheckQuestValueTotalSyscall(void) {
 
     total = 0;
     for (s32 quest = 0; quest < 0x3c; quest++) {
-        if (gSaveData.GetQuestValue(quest, 0) == 6) {
+        if (gSaveData.GetQuestValue(quest, 0) == QUEST_VALUE_DONE) {
             total++;
         }
     }
@@ -2423,12 +2424,13 @@ BOOL HasPartyObjectSyscall(s32 *args) {
     idLow = value << 0x10;
     if (gSaveData.GetPartyCount(index - 1) > 0) {
         idMiddle = middleBits << 0x10;
-        otherClassId = idMiddle | 0x50000000 | (idLow >> 0x10);
+        otherClassId = idMiddle | (ACTOR_GROUP_PARTY_POKEMON << 28) | (idLow >> 0x10);
         do {
             if (otherClassId == gSaveData.GetPartyObjectId(index, -1)) {
                 return TRUE;
             }
-            if ((idMiddle | 0x10000000 | (idLow >> 0x10)) == gSaveData.GetPartyObjectId(index, -1)) {
+            if ((idMiddle | (ACTOR_GROUP_WILD_POKEMON << 28) | (idLow >> 0x10)) ==
+                gSaveData.GetPartyObjectId(index, -1)) {
                 return TRUE;
             }
             index++;
@@ -2507,7 +2509,8 @@ s32 SuspendPokemonStateSyscall(s32 *args) {
             isPartner = TRUE;
             break;
     }
-    if ((isPartner != FALSE || ((objectId >> 0x1c) & 0xf) == 5) && (actor = FindFieldActor(objectId, 1))) {
+    if ((isPartner != FALSE || ((objectId >> 0x1c) & 0xf) == ACTOR_GROUP_PARTY_POKEMON) &&
+        (actor = FindFieldActor(objectId, 1))) {
         ((CFieldPokemon *) actor)->mIsStateSuspended = TRUE;
     }
     return 0;
@@ -2531,7 +2534,8 @@ s32 ResumePokemonStateSyscall(s32 *args) {
             isPartner = TRUE;
             break;
     }
-    if ((isPartner != FALSE || ((objectId >> 0x1c) & 0xf) == 5) && (actor = FindFieldActor(objectId, 1))) {
+    if ((isPartner != FALSE || ((objectId >> 0x1c) & 0xf) == ACTOR_GROUP_PARTY_POKEMON) &&
+        (actor = FindFieldActor(objectId, 1))) {
         ((CFieldPokemon *) actor)->mIsStateSuspended = FALSE;
     }
     return 0;

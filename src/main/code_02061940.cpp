@@ -74,7 +74,7 @@ s32 CCaptureToFieldScene::Update() {
             saveData->SetLevelPoints(recordUpdate->mLevelPoints);
             saveData->SetUndamaged(recordUpdate->mIsUndamaged);
         } else {
-            saveData->mFlags = (saveData->mFlags & ~1) | 1;
+            saveData->mFlags = (saveData->mFlags & ~SAVE_DATA_FLAG_CAPTURE_FAILED) | SAVE_DATA_FLAG_CAPTURE_FAILED;
             saveData->SetUndamaged(0);
             for (u32 pokemonIndex = 0; pokemonIndex < captureData->mPokemonCount; pokemonIndex++) {
                 saveData->SetBrowserState(

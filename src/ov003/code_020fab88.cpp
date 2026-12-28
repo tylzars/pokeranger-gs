@@ -67,7 +67,7 @@ BOOL CCaptureWinState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCo
             context->RequestState(CAPTURE_STATE_REWARD);
         }
         if (mWinFrames == 0xa && (bonusDisplay = context->mBonusPointsDisplay) != NULL &&
-            (gCaptureData.mSetup.mFlags & 1) == 0) {
+            (gCaptureData.mSetup.mFlags & CAPTURE_SETUP_BOSS) == 0) {
             bonusDisplay->Start(gCapturePokemonManage->mLastEarnedPoints);
         }
         if (mWinFrames == 0x78) {

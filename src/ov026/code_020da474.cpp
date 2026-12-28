@@ -95,17 +95,17 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
             break;
         case DEOKISIS_STATE_LOAD:
             switch (gBackupSlotBuffer.LoadEncrypted(&data)) {
-                case 0:
+                case BACKUP_LOAD_OK:
                     gCommuData.mHasCustomAreas = TRUE;
                     MI_CpuCopy8(data, gCommuData.mCustomAreas, sizeof(gCommuData.mCustomAreas));
                     SetState(DEOKISIS_STATE_NEXT_SCENE);
                     break;
-                case 1:
+                case BACKUP_LOAD_NO_DATA:
                     SetState(DEOKISIS_STATE_NO_DATA);
                     break;
-                case 2:
-                case 3:
-                case 4:
+                case BACKUP_LOAD_READ_ERROR:
+                case BACKUP_LOAD_BAD_SIZE:
+                case BACKUP_LOAD_BAD_CHECKSUM:
                 default:
                     SetState(DEOKISIS_STATE_BAD_DATA);
                     break;

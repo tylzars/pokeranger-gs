@@ -341,7 +341,8 @@ void CCommuWirelessScene::BuildSendPacket() {
                     packet->mWaiting.mMultiPlayLevel = gCommuData.mPlayerPartners[aid].mMultiPlayLevel;
                     CopyString(packet->mWaiting.mName, gCommuDataManager->GetPlayerName(aid));
                     if (mWaitingRoom == NULL) {
-                        packet->mWaiting.mPlayerState.mState = (packet->mWaiting.mPlayerState.mState & 0x80) | 2;
+                        packet->mWaiting.mPlayerState.mState =
+                            (packet->mWaiting.mPlayerState.mState & COMMU_PLAYER_IN_EVENT) | 2;
                     } else {
                         struct CommuPlayerState *playerState = &gCommuData.mPlayers[aid].mPlayerState;
                         packet->mWaiting.mPlayerState = *playerState;

@@ -581,8 +581,8 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         mEffectManage.mCaptureSceneArg = -1;
         gSaveData.SetSceneArg(0, -1);
         gSaveData.SetSceneArg(1, -1);
-        mUpdateFlags &= ~3;
-        mUpdateFlags &= ~3;
+        mUpdateFlags &= ~(FIELD_UPDATE_TOUCH | FIELD_UPDATE_WORLD);
+        mUpdateFlags &= ~(FIELD_UPDATE_TOUCH | FIELD_UPDATE_WORLD);
     }
     if (!GetGauge(-1) && mIsGameOver == FALSE && mStateId == 1) {
         SetNextState(0x16, 0);
@@ -1293,7 +1293,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 wildPokemon->mThirdPlacementValue = enemyEntry->mSecondLinkId;
                 wildPokemon->mFourthPlacementValue = enemyEntry->mThirdLinkId;
                 wildPokemon->mFifthPlacementValue = enemyEntry->mFourthLinkId;
-                if (pokeParam->mFieldActorKind == 5) {
+                if (pokeParam->mFieldActorKind == FIELD_ACTOR_KIND_ANIM_MOVE) {
                     loadFlags |= 0x7000000;
                 }
                 if (behaviorOrHasRects == 1) {
@@ -1381,7 +1381,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                     x = enemyEntry->mX << 12;
                     y = enemyEntry->mY << 12;
                     angle = 0;
-                    objectId = 0x10000000 | params->mMapId << 16 | i;
+                    objectId = (ACTOR_GROUP_WILD_POKEMON << 28) | params->mMapId << 16 | i;
                 }
                 wildPokemon->SetupAtPosition(x, y, angle, enemyEntry->mX << 12, enemyEntry->mY << 12, pokemonData,
                                              animId);
@@ -1709,8 +1709,8 @@ void CFieldContext::JumpToStartPoint(s32 mapId, s32 startPoint, CCommuDataManage
     CFieldMapDataManage *mapDataManage = &gFieldMapDataManage;
     mapDataManage->ReadMapData(mapId, startPoint, params);
     objectIdBase = mapId << 0x10;
-    params->mFirstObjectId = objectIdBase | 0x20000000;
-    params->mFirstNpcId = objectIdBase | 0x30000000;
+    params->mFirstObjectId = objectIdBase | (ACTOR_GROUP_TARGET_OBJECT << 28);
+    params->mFirstNpcId = objectIdBase | (ACTOR_GROUP_NPC << 28);
     SetupMap(params);
     FinishMapChange();
 }
@@ -1728,8 +1728,8 @@ void CFieldContext::JumpToPosition(s32 mapId, s32 x, s32 y, u16 angle, s32 commu
     params->mStartY = y;
     objectIdBase = mapId << 0x10;
     params->mFacingAngle = angle;
-    params->mFirstObjectId = objectIdBase | 0x20000000;
-    params->mFirstNpcId = objectIdBase | 0x30000000;
+    params->mFirstObjectId = objectIdBase | (ACTOR_GROUP_TARGET_OBJECT << 28);
+    params->mFirstNpcId = objectIdBase | (ACTOR_GROUP_NPC << 28);
     fieldContext->SetupMap(params);
     fieldContext->FinishMapChange();
 }
@@ -1748,8 +1748,8 @@ void CFieldContext::JumpToChapterStart(s32 chapter) {
     params->mStartX = chapterRow->mX;
     params->mStartY = chapterRow->mY;
     params->mFacingAngle = 0x4000;
-    params->mFirstObjectId = (chapterRow->mMapId << 0x10) | 0x20000000;
-    params->mFirstNpcId = (chapterRow->mMapId << 0x10) | 0x30000000;
+    params->mFirstObjectId = (chapterRow->mMapId << 0x10) | (ACTOR_GROUP_TARGET_OBJECT << 28);
+    params->mFirstNpcId = (chapterRow->mMapId << 0x10) | (ACTOR_GROUP_NPC << 28);
     SetupMap(params);
     FinishMapChange();
 }

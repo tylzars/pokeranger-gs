@@ -57,7 +57,7 @@ void CFieldActor::AddCollisionShape() {
     npc->mCollisionShape.mRect.mY = -0x8000;
     npc->mCollisionShape.mRect.mWidth = 0x10000;
     npc->mCollisionShape.mRect.mHeight = 0x10000;
-    npc->mCollisionShape.mIsCapsule = 1;
+    npc->mCollisionShape.mIsCapsule = TRUE;
     gNpcCollisions.AddShape(&npc->mCollisionShape);
 }
 
@@ -71,7 +71,7 @@ void CFieldNpc::Update(s32 elapsedFrames) {
     mCollisionShape.mRect.mY = positionY - 0x8000;
     mCollisionShape.mRect.mWidth = 0x10000;
     mCollisionShape.mRect.mHeight = 0x10000;
-    mCollisionShape.mIsCapsule = 0x1;
+    mCollisionShape.mIsCapsule = TRUE;
     context = gFieldContext;
     if (context->mStateId != 1) {
         return;

@@ -422,7 +422,7 @@ void CCapturePlayer::CopyEntryValues() {
     if (entry->mPartyCount != 0) {
         mStats.mAssistBonusState = CAPTURE_ASSIST_BONUS_POSSIBLE;
     }
-    if ((gCaptureData.mSetup.mFlags & 1) != 0) {
+    if ((gCaptureData.mSetup.mFlags & CAPTURE_SETUP_BOSS) != 0) {
         mStats.mHasFullTimeBonus = 1;
     }
     mLevelRow = gLevelTable.GetEntry(mLevel);
@@ -465,7 +465,7 @@ s32 CCapturePlayer::InitMultiPlayValues() {
     if (kind != CAPTURE_PLAYER_KIND_OWN) {
         return kind;
     }
-    boost = (gCommuData.mIconBits & 8) != 0;
+    boost = (gCommuData.mIconBits & COMMU_ICON_BIT_BOOST) != 0;
     if (boost != 0) {
         boost = CAPTURE_PLAYER_BOOST_ASSIST;
         mBoostBits = boost;
@@ -585,7 +585,7 @@ void CCapturePlayer::UpdateGaugeButtons() {
     if (player->mContext->IsSinglePlay() == 0) {
         return;
     }
-    if ((gCaptureData.mSetup.mFlags & 2) != 0) {
+    if ((gCaptureData.mSetup.mFlags & CAPTURE_SETUP_NO_LEFT_BUTTON) != 0) {
         return;
     }
     if (gCaptureData.mPokemon[0].mPokemonId == 0xb5) {
@@ -702,11 +702,11 @@ s32 CCapturePlayer::UpdateBoostBits() {
     GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
     bits = 0;
     iconBits = gCommuData.mIconBits;
-    hasCut = (iconBits & 2) != 0;
+    hasCut = (iconBits & COMMU_ICON_BIT_DAMAGE_CUT) != 0;
     if (hasCut != FALSE) {
         bits = (bits | CAPTURE_PLAYER_BOOST_DAMAGE_CUT) & 0xff;
     }
-    hasPower = (iconBits & 4) != 0;
+    hasPower = (iconBits & COMMU_ICON_BIT_POWER_UP) != 0;
     if (hasPower != FALSE) {
         bits = (bits | CAPTURE_PLAYER_BOOST_POWER) & 0xff;
     }

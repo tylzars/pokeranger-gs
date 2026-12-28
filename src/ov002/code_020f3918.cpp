@@ -90,7 +90,7 @@ void CFieldTargetObjectMagmaFloor::SetPlacementData(s32 kind, s32 width, s32 hei
     mBlockShape.mRect.mY = centerY - newHeight / 2;
     mBlockShape.mRect.mWidth = newWidth;
     mBlockShape.mRect.mHeight = newHeight;
-    mBlockShape.mIsCapsule = 0;
+    mBlockShape.mIsCapsule = FALSE;
     if (mEnabled != 0) {
         mBlockShape.mFlags = mBlockShape.mFlags | FIELD_SHAPE_ENABLED;
     }

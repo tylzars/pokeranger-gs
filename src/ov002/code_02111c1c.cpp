@@ -340,7 +340,7 @@ void CCommuFieldTargetClearState::CreateLineActors() {
     for (i = 0; i < 0x11; i++) {
         actor = effects->mCache.TakeActor();
         actor->SetData(data, NULL);
-        actor->mObjectId = i | 0x40000000;
+        actor->mObjectId = i | (ACTOR_GROUP_EVENT_ACTOR << 28);
         if (i == 0) {
             actor->SetAnim(1, 0);
             sortKey += 0x60;

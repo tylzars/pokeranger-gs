@@ -26,6 +26,12 @@ struct BackupSlotBody {
 #define BACKUP_SLOT_RESULT_ERROR -1
 #define BACKUP_SLOT_RESULT_NO_DATA -2
 #define BACKUP_SLOT_RESULT_BAD_CHECKSUM -3
+// Results of BackupSlotBuffer::LoadEncrypted
+#define BACKUP_LOAD_OK 0
+#define BACKUP_LOAD_NO_DATA 1
+#define BACKUP_LOAD_READ_ERROR 2
+#define BACKUP_LOAD_BAD_SIZE 3
+#define BACKUP_LOAD_BAD_CHECKSUM 4
 struct BackupSlotBuffer {
     BackupSlotBuffer();
     ~BackupSlotBuffer();

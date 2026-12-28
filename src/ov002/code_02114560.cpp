@@ -235,8 +235,8 @@ void CCommuWaitingRoomContext::WritePlayerState(CCommuDataManager *dataManager, 
     u8 moveState;
 
     u8 playerMoveState = player->mMoveState;
-    state->mState = (state->mState & 0x80) | playerMoveState;
-    moveState = state->mState & 0x7f;
+    state->mState = (state->mState & COMMU_PLAYER_IN_EVENT) | playerMoveState;
+    moveState = state->mState & COMMU_PLAYER_MOVE_MASK;
     switch (moveState) {
         case PLAYER_MOVE_WALK:
             state->mAngle = player->mFacingAngle;

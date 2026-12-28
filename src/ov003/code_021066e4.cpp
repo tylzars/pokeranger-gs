@@ -65,7 +65,7 @@ static inline u8 GetSavedCustomUpgradeLevel(SaveData *saveData, s32 upgradeIndex
 }
 
 static inline void ResetCaptureSetup(struct CaptureSetup *setup) {
-    setup->mSeqKind = 0;
+    setup->mSeqKind = CAPTURE_SEQ_KIND_NORMAL;
     setup->mCaptureBgIndex = 0xffff;
     setup->mWeather = 0;
     setup->mFlags = 0;
@@ -140,13 +140,13 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     struct CaptureSetup *setup = &gCaptureData.mSetup;
     ResetCaptureSetup(setup);
     if (captureParam->mBarKind == 3) {
-        setup->mFlags |= 1;
+        setup->mFlags |= CAPTURE_SETUP_BOSS;
         skyContext->mFlags |= SKY_CONTEXT_BOSS;
         mHasLongIntro = TRUE;
         skyContext->mCaptureContext->AddToActorDataList(table->mActorDataId, 5);
         if (skyContext->mMode == SKY_MODE_SKY) {
             table->mMessageIndex = 10;
-            table->mSeqKind = 6;
+            table->mSeqKind = CAPTURE_SEQ_KIND_LEGENDPOKE;
         }
     }
     LoadCapturePokemon(skyContext->mCaptureContext);

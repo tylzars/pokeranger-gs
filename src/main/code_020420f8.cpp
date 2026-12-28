@@ -985,7 +985,7 @@ static inline struct CommuPlayerState *GetPlayerStateTwin(s32 aid) {
 }
 
 static inline s32 GetPlayerStateKind(s32 aid) {
-    return GetPlayerStateTwin(aid)->mState & 0x7f;
+    return GetPlayerStateTwin(aid)->mState & COMMU_PLAYER_MOVE_MASK;
 }
 
 void CCommuDataManager::SavePlayerPosition(s32 aid) {
@@ -1152,7 +1152,7 @@ s32 HasQuestMark(void *manager, s32 mark) {
 }
 
 static inline s32 GetPlayerStateKindTwin(u8 aid) {
-    return GetPlayerState(aid)->mState & 0x7f;
+    return GetPlayerState(aid)->mState & COMMU_PLAYER_MOVE_MASK;
 }
 
 static inline BOOL HasSignalBit(s32 signalBit) {
@@ -1182,8 +1182,8 @@ s32 CCommuDataManager::CheckGameOver() {
     } else {
         return 0;
     }
-    if (!HasSignalBit(2)) {
-        SendFieldSignal(2);
+    if (!HasSignalBit(COMMU_SIGNAL_FAILED)) {
+        SendFieldSignal(COMMU_SIGNAL_FAILED);
     }
     return 1;
 }

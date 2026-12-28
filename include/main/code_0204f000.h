@@ -2,6 +2,18 @@
 
 #include "main/code_02010000.h"
 
+// CActorIcon.mKind: the pictures, then the first kind of each of the three looks of a number
+#define ACTOR_ICON_RISING_SWAY 0
+#define ACTOR_ICON_WIDE_SWAY 1
+#define ACTOR_ICON_PULSING_PAIR 2
+#define ACTOR_ICON_DRIFTING_PAIR 3
+#define ACTOR_ICON_POP_UP 4
+#define ACTOR_ICON_GATHERED_POKEMON 6
+#define ACTOR_ICON_OFFERED_QUEST 7
+#define ACTOR_ICON_ONGOING_QUEST 8
+#define ACTOR_ICON_DAMAGE_NUMBER 0x64
+#define ACTOR_ICON_GAUGE_NUMBER 0xc8
+#define ACTOR_ICON_TIME_NUMBER 0x12c
 class CActor;
 // The icon shown over an actor. Kinds 0 to 8 are pictures; from 100, 200 and 300 the kind shows a number in three
 // looks.

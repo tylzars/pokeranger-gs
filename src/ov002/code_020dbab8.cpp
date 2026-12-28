@@ -274,7 +274,7 @@ void CFieldTargetClearState::Leave(CFieldContext *context) {
     mUsesSingleScreenFade = FALSE;
     mUsesShadow = TRUE;
     ClearSelection();
-    context->mUpdateFlags |= 3;
+    context->mUpdateFlags |= FIELD_UPDATE_TOUCH | FIELD_UPDATE_WORLD;
     *&context->mEventListener = NULL;
     mNoDragFrames = 0;
     mTargetObject = NULL;
@@ -642,7 +642,7 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
             data = mActorDataLoader.mData;
             actor = (CFieldPokemon *) gFieldEventActorManage.AddActor((CActor *) isDone, TRUE);
             actor->SetData(data, NULL);
-            actor->mObjectId = index | 0x40000000;
+            actor->mObjectId = index | (ACTOR_GROUP_EVENT_ACTOR << 28);
             actor->SetFacingMode(0, NULL);
             actor->Enable();
             actor->mFieldFlags = actor->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
@@ -711,7 +711,7 @@ void CFieldTargetClearState::OnFieldEvent(s32 event, void *source) {
             mIsTargetInfoRequested = TRUE;
             isGathered = FALSE;
             if (mTargetObject->mParam->mPokemonCount > 1) {
-                mSelectedPokemon->mIcon.Show(6);
+                mSelectedPokemon->mIcon.Show(ACTOR_ICON_GATHERED_POKEMON);
                 mSelectedPokemon->StartOutlineFlash(0x21f, -1);
                 mTargetObject->StartOutlineFlash(0x7fca, -1);
                 mPokemon[mPokemonCount] = mSelectedPokemon;
@@ -1413,7 +1413,7 @@ void CFieldTargetClearState::CreateLineActors() {
     for (i = 0; i < 0x11; i++) {
         actor = manager->mCache.TakeActor();
         actor->SetData(data, NULL);
-        actor->mObjectId = i | 0x40000000;
+        actor->mObjectId = i | (ACTOR_GROUP_EVENT_ACTOR << 28);
         if (i == 0) {
             actor->SetAnim(1, 0);
             sortKey += 0x100;

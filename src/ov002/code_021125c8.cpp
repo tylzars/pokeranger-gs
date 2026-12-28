@@ -39,16 +39,16 @@ void CCommuFieldAuthoringEventState::Enter(CFieldContext *contextArg) {
     context->GetPlayer(-1)->SetFacingMode(1, NULL);
     mUnused54 = 0;
     state = &gCommuData.mPlayers[(u8) gCommuDataManager->GetAid()].mPlayerState;
-    state->mState &= 0x7f;
-    state->mState |= 0x80;
+    state->mState &= COMMU_PLAYER_MOVE_MASK;
+    state->mState |= COMMU_PLAYER_IN_EVENT;
 }
 
 static inline BOOL IsPlayerInEvent(u8 aid) {
-    return (GetPlayerState(aid)->mState & 0x80) ? TRUE : FALSE;
+    return (GetPlayerState(aid)->mState & COMMU_PLAYER_IN_EVENT) ? TRUE : FALSE;
 }
 
 static inline void ClearPlayerInEvent(u8 aid) {
-    GetPlayerState(aid)->mState &= 0x7f;
+    GetPlayerState(aid)->mState &= COMMU_PLAYER_MOVE_MASK;
 }
 
 void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {

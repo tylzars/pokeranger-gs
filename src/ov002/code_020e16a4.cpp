@@ -296,7 +296,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         partyPokemon->mPokeParam = pokeParam;
                         partyPokemon->mPokemonId = mPartyPokemonIds[i];
                         mPartyPokemonIds[i] = -1;
-                        mLoadingRequest = partySlot << 4 | 0x2000 | i;
+                        mLoadingRequest = partySlot << 4 | (EVENT_LOAD_PARTY_POKEMON << 12) | i;
                         if (((u32) mPartyObjectIds[i] >> 16 & 0xfff) == 0x803) {
                             SetHasFullSignScore(&gSaveData, gSignSceneData.GetSignScore() == 1000);
                         }
@@ -326,7 +326,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         CActor *eventActor = gFieldEventActorManage.AddActor(NULL, TRUE);
                         eventActor->SetPosition(&playerPosition);
                         eventActor->SetData(actorData, NULL);
-                        eventActor->mObjectId = i | 0x40000000;
+                        eventActor->mObjectId = i | (ACTOR_GROUP_EVENT_ACTOR << 28);
                         eventActor->SetAnim(1, 0);
                         eventActor->SetFacingAngle(0);
                         eventActor->SetFacingMode(1, NULL);
@@ -351,7 +351,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         gSaveData.SetPartyNpc(i, mPartyNpcIds[i], mPartyNpcObjectIds[i], mPartyNpcNames[i]);
                         mPartyNpcIds[i] = -1;
                         mState = AUTHORING_STATE_WAIT_LOAD;
-                        mLoadingRequest = i | 0x1000;
+                        mLoadingRequest = i | (EVENT_LOAD_PARTY_NPC << 12);
                         isLoadStarted = 1;
                         mHasAddedPartyMember = TRUE;
                         break;
@@ -377,7 +377,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                             mPartyPokemonIds[i] = -1;
                             mState = AUTHORING_STATE_WAIT_LOAD;
                             isLoadStarted = 1;
-                            mLoadingRequest = partySlot << 4 | 0x2000 | i;
+                            mLoadingRequest = partySlot << 4 | (EVENT_LOAD_PARTY_POKEMON << 12) | i;
                             if (((u32) mPartyObjectIds[i] >> 16 & 0xfff) == 0x803) {
                                 SetHasFullSignScore(&gSaveData, gSignSceneData.GetSignScore() == 1000);
                             }
@@ -422,7 +422,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
             s32 request = mLoadingRequest;
             struct ActorData *actorData = mActorDataLoader.mData;
             switch (request >> 12 & 0xf) {
-                case 2: {
+                case EVENT_LOAD_PARTY_POKEMON: {
                     CFieldPokemon *partyPokemon =
                         (CFieldPokemon *) (&gFieldPartyManage)->CActorManage::FindActor(mPartyObjectIds[request & 0xf]);
                     PokeParam *pokeParam = partyPokemon->mPokeParam;
@@ -445,8 +445,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     mState = AUTHORING_STATE_LOAD_ACTORS;
                     return;
                 }
-                case 1: {
-                    s32 i = request & ~0x1000;
+                case EVENT_LOAD_PARTY_NPC: {
+                    s32 i = request & ~(EVENT_LOAD_PARTY_NPC << 12);
                     CFieldActor *partyNpc = context->GetPartyNpc(i);
                     partyNpc->Reset();
                     partyNpc = (CFieldActor *) gFieldPartyNpcManage.AddActor(partyNpc, FALSE);
@@ -471,7 +471,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     CActor *eventActor = gFieldEventActorManage.AddActor(NULL, TRUE);
                     eventActor->SetPosition(&playerPosition);
                     eventActor->SetData(actorData, NULL);
-                    eventActor->mObjectId = mLoadingRequest | 0x40000000;
+                    eventActor->mObjectId = mLoadingRequest | (ACTOR_GROUP_EVENT_ACTOR << 28);
                     eventActor->SetAnim(1, 0);
                     eventActor->SetFacingAngle(0);
                     eventActor->SetFacingMode(1, NULL);
@@ -578,7 +578,7 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     if (gSaveData.mFlags << 0x1e >> 0x1f != 0) {
         return;
     }
-    gSaveData.mFlags |= 2;
+    gSaveData.mFlags |= SAVE_DATA_FLAG_UPPER_PLAYER_ICON;
     if (!upper) {
         return;
     }

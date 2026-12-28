@@ -41,14 +41,14 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDa
     state = mState;
     frames = fieldContext->mFramesPerUpdate;
     switch (state) {
-        case 0:
+        case TARGET_STATE_IDLE:
             if ((u32) gSaveData.GetBlock()->mMapFrames <= mPlacementValue1) {
                 return;
             }
             mCrumbleFrames = 0;
             TurnOn(-1);
             break;
-        case 2:
+        case TARGET_STATE_ON:
             crumbleFrames = mCrumbleFrames + frames;
             mCrumbleFrames = crumbleFrames;
             if (crumbleFrames <= 0x3c) {
@@ -71,7 +71,7 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDa
             fieldContext->mNextStateId = 7;
             fieldContext->mNextStateArg = 0;
             break;
-        case 4:
+        case TARGET_STATE_OFF:
             if (mEnabled != 0) {
                 mBlockShape.mFlags = mBlockShape.mFlags | FIELD_SHAPE_ENABLED;
             }

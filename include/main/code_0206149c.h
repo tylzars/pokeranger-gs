@@ -16,6 +16,22 @@ struct CapturePokemonEntry {
 };
 
 void InitCaptureData(struct CaptureData *data);
+// CaptureSetup.mSeqKind, the battle music (CCaptureContext::StartCaptureSeq)
+#define CAPTURE_SEQ_KIND_NORMAL 0
+#define CAPTURE_SEQ_KIND_NAPPERS 1
+#define CAPTURE_SEQ_KIND_NAPPERS_LEADER 2
+#define CAPTURE_SEQ_KIND_EDWARD 3
+#define CAPTURE_SEQ_KIND_TEAPARTY 4
+#define CAPTURE_SEQ_KIND_EDWARD02 5
+#define CAPTURE_SEQ_KIND_LEGENDPOKE 6
+#define CAPTURE_SEQ_KIND_YOROI 7
+#define CAPTURE_SEQ_KIND_NET_BOSS_01 8
+#define CAPTURE_SEQ_KIND_NET_BOSS_02 9
+#define CAPTURE_SEQ_KIND_NET_BOSS_03 0xa
+// CaptureSetup.mFlags
+#define CAPTURE_SETUP_BOSS 1
+#define CAPTURE_SETUP_NO_LEFT_BUTTON 2
+#define CAPTURE_SETUP_SMALL_ROLL_RANGE 4
 
 struct CaptureSetup {
     /* 00 */ u16 mSeqKind;

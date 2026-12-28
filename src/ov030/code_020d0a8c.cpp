@@ -744,7 +744,7 @@ void CSignMemoListState::MoveSelection(s32 kind, s32 value, s32 cursorFrames, s3
 
     moveKind = mScrollMover.mMoveKind;
     isMoving = FALSE;
-    if (moveKind != 0 && moveKind != 6) {
+    if (moveKind != MOVER_KIND_NONE && moveKind != MOVER_KIND_HOLD) {
         isMoving = TRUE;
     }
     if (isMoving == TRUE) {

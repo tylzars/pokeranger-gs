@@ -49,7 +49,7 @@ void CWaterEnemyObject::Update(s32 frames) {
         case WATER_ENEMY_STATE_MOVE:
             isMoving = FALSE;
             moveKind = mMover.mMoveKind;
-            if (moveKind != MOVER_KIND_NONE && moveKind != 6) {
+            if (moveKind != MOVER_KIND_NONE && moveKind != MOVER_KIND_HOLD) {
                 isMoving = TRUE;
             }
             if (isMoving == FALSE) {
@@ -250,7 +250,7 @@ void CWaterEnemyObject::ShowIcon() {
         mIcon.SetOffset(point->mX << 4, 0, point->mZ - point->mY << 4);
     }
     mFlags = mFlags | WATER_ENEMY_ICON_SHOWN;
-    mIcon.Show(3);
+    mIcon.Show(ACTOR_ICON_DRIFTING_PAIR);
 }
 
 void CWaterEnemyObject::HideIcon() {

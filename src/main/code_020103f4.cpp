@@ -730,7 +730,7 @@ s32 CActor::IsMoving() {
     s32 moving;
 
     moving = 0;
-    if (actor->mMover.mMoveKind != MOVER_KIND_NONE && actor->mMover.mMoveKind != 6) {
+    if (actor->mMover.mMoveKind != MOVER_KIND_NONE && actor->mMover.mMoveKind != MOVER_KIND_HOLD) {
         moving = 1;
     }
     return moving;

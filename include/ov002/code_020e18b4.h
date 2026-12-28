@@ -9,6 +9,9 @@ class CFieldUpperNormal;
 
 struct Vec2;
 class CFieldUpper;
+// mLoadingRequest >> 12: whose actor data the authoring event is loading
+#define EVENT_LOAD_PARTY_NPC 1
+#define EVENT_LOAD_PARTY_POKEMON 2
 // CFieldAuthoringEventState::mState
 #define AUTHORING_STATE_RESET_CAMERA 0
 #define AUTHORING_STATE_WAIT_CAMERA 1

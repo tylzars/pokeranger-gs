@@ -10,6 +10,7 @@ struct CapturePokemonParam;
 #define MOVER_KIND_LINEAR 2
 #define MOVER_KIND_ANGLE 3
 #define MOVER_KIND_ELLIPSE 4
+#define MOVER_KIND_HOLD 6
 struct Vec2WithConstructors : public Vec2 {
     Vec2WithConstructors(const Vec2 &other) : Vec2(other) {}
     Vec2WithConstructors(const Vec2 *other) {
@@ -34,7 +35,7 @@ public:
     void StartEllipseMove(Vec2 *center, s32 radiusX, s32 radiusY, u16 angle, s16 anglePerCall);
 
     void HoldPosition() {
-        mMoveKind = 6;
+        mMoveKind = MOVER_KIND_HOLD;
         mMoveFrames = 0;
         mMoveFrameCount = 0;
     }

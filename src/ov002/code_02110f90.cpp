@@ -29,7 +29,7 @@ void CCommuFieldClearState::Enter(CFieldContext *context) {
     } else {
         mClearStep = COMMU_CLEAR_STEP_SYNC;
     }
-    gCommuDataManager->SendFieldSignal(4);
+    gCommuDataManager->SendFieldSignal(COMMU_SIGNAL_QUEST_CLEAR);
     mUnused14 = 0;
 }
 

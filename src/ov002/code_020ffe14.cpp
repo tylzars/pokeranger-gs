@@ -345,7 +345,7 @@ s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
             gSoundManager.StartSeqArc(SE_COM_ALEART_01);
         }
         if (damage > 0) {
-            mIcon.Show(damage + 100);
+            mIcon.Show(damage + ACTOR_ICON_DAMAGE_NUMBER);
         }
         mHeightMotion.mBaseHeight = 0;
         CMapPlacementDataLayerFloorAttribute *floorLayer =

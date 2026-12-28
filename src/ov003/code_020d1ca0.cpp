@@ -258,7 +258,7 @@ void CCaptureContext::LoadGraphics() {
 
     gPlayerGauge->StartLoad();
     gPlayerGauge->SetPosition(0, 0);
-    if (setup->mFlags & 2) {
+    if (setup->mFlags & CAPTURE_SETUP_NO_LEFT_BUTTON) {
         gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     {
@@ -852,43 +852,43 @@ void CCaptureContext::StartCaptureSeq(s32 seqKind) {
 
     soundManager = (&gSoundManager);
     switch (seqKind) {
-        case 1:
+        case CAPTURE_SEQ_KIND_NAPPERS:
             soundManager->LoadSeqGroup(GRP_BGM_CAP_NAPPERS);
             soundManager->StartSeq(SEQ_BGM_CAP_NAPPERS, 0);
             return;
-        case 2:
+        case CAPTURE_SEQ_KIND_NAPPERS_LEADER:
             soundManager->LoadSeqGroup(GRP_BGM_CAP_NAPPERS_LEADER);
             soundManager->StartSeq(SEQ_BGM_CAP_NAPPERS_LEADER, 0);
             return;
-        case 3:
+        case CAPTURE_SEQ_KIND_EDWARD:
             soundManager->LoadSeqGroup(GRP_BGM_CAP_EDWARD01);
             soundManager->StartSeq(SEQ_BGM_CAP_EDWARD, 0);
             return;
-        case 4:
+        case CAPTURE_SEQ_KIND_TEAPARTY:
             soundManager->LoadSeqGroup(GRP_BGM_CAP_TEAPARTY);
             soundManager->StartSeq(SEQ_BGM_CAP_TEAPARTY, 0);
             return;
-        case 5:
+        case CAPTURE_SEQ_KIND_EDWARD02:
             soundManager->LoadSeqGroup(GRP_BGM_CAP_EDWARD02);
             soundManager->StartSeq(SEQ_BGM_CAP_EDWARD02, 0);
             return;
-        case 6:
+        case CAPTURE_SEQ_KIND_LEGENDPOKE:
             soundManager->LoadSeqGroup(GRP_BGM_CAP_LEGENDPOKE);
             soundManager->StartSeq(SEQ_BGM_CAP_LEGENDPOKE, 0);
             return;
-        case 7:
+        case CAPTURE_SEQ_KIND_YOROI:
             soundManager->LoadSeqGroup(GRP_BGM_CAP_YOROI);
             soundManager->StartSeq(SEQ_BGM_CAP_YOROI, 0);
             return;
-        case 8:
+        case CAPTURE_SEQ_KIND_NET_BOSS_01:
             soundManager->LoadSeqGroup(GRP_BGM_CAP_NET_BOSS_01);
             soundManager->StartSeq(SEQ_BGM_CAP_NET_BOSS_01, 0);
             return;
-        case 9:
+        case CAPTURE_SEQ_KIND_NET_BOSS_02:
             soundManager->LoadSeqGroup(GRP_BGM_CAP_NET_BOSS_02);
             soundManager->StartSeq(SEQ_BGM_CAP_NET_BOSS_02, 0);
             return;
-        case 0xa:
+        case CAPTURE_SEQ_KIND_NET_BOSS_03:
             soundManager->LoadSeqGroup(GRP_BGM_CAP_NET_BOSS_03);
             soundManager->StartSeq(SEQ_BGM_CAP_NET_BOSS_03, 0);
             return;
@@ -1117,7 +1117,7 @@ BOOL CCaptureContext::NeedsPartyRelease() {
         return FALSE;
     }
     captureData = &gCaptureData;
-    if ((gCaptureData.mSetup.mFlags & 3) != 0) {
+    if ((gCaptureData.mSetup.mFlags & (CAPTURE_SETUP_BOSS | CAPTURE_SETUP_NO_LEFT_BUTTON)) != 0) {
         return FALSE;
     }
     playerIndex = 0;
@@ -1302,7 +1302,7 @@ BOOL IsCaptureOnMapKind1(CCaptureContext *context) {
 }
 
 BOOL CCaptureContext::IsBossCapture() {
-    return gCaptureData.mSetup.mFlags & 1;
+    return gCaptureData.mSetup.mFlags & CAPTURE_SETUP_BOSS;
 }
 
 BOOL CCaptureContext::IsAdvanceInputPressed() {

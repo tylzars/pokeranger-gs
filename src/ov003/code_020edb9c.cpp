@@ -181,7 +181,7 @@ void CCapturePokemon::ResetAction() {
     SetAnim(1, 0);
     SetFacingAngle(0x6000);
     SetFacingMode(1, NULL);
-    mMover.mMoveKind = 6;
+    mMover.mMoveKind = MOVER_KIND_HOLD;
     mMover.mMoveFrameCount = mMover.mMoveFrames = 0;
     ClearRecord();
 }
@@ -1270,11 +1270,11 @@ void CCapturePokemon::StartCapture() {
     mSoundManager->StartSeqArc(SE_CAP_LINE_03);
     setup = &gCaptureData.mSetup;
     capturedCount = gCapturePokemonManage->mFrameCaptureCount;
-    displayFrames = (setup->mFlags & 1) != 0 ? 0xf0 : capturedCount * 6 + 0x3c;
+    displayFrames = (setup->mFlags & CAPTURE_SETUP_BOSS) != 0 ? 0xf0 : capturedCount * 6 + 0x3c;
     mCapturedEffect.Start(this, displayFrames);
     manage = gCapturePokemonManage;
     manage->mFrameCaptureCount = manage->mFrameCaptureCount + 1;
-    if ((setup->mFlags & 1) != 0) {
+    if ((setup->mFlags & CAPTURE_SETUP_BOSS) != 0) {
         y = GetPosition()->mY;
         position.mX = GetPosition()->mX;
         position.mY = y;

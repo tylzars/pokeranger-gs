@@ -202,31 +202,31 @@ void CFieldPokemon::Update(s32 elapsedFrames) {
         actorKind = pokeParam->mFieldActorKind;
         if (mIsPartyMember != FALSE || mIsPartner != FALSE) {
             switch (actorKind) {
-                case 1:
-                case 3:
-                case 4:
-                case 5:
-                    actorKind = 0;
+                case FIELD_ACTOR_KIND_ATTACHED_SKILL:
+                case FIELD_ACTOR_KIND_FADE:
+                case FIELD_ACTOR_KIND_STRETCH:
+                case FIELD_ACTOR_KIND_ANIM_MOVE:
+                    actorKind = FIELD_ACTOR_KIND_NORMAL;
                     break;
             }
         }
         switch (actorKind) {
-            case 3:
+            case FIELD_ACTOR_KIND_FADE:
                 UpdateFadeMove(elapsedFrames);
                 break;
-            case 5:
+            case FIELD_ACTOR_KIND_ANIM_MOVE:
                 UpdateAnimMove(elapsedFrames);
                 break;
-            case 4:
+            case FIELD_ACTOR_KIND_STRETCH:
                 UpdateStretchMove(elapsedFrames);
                 break;
-            case 2:
+            case FIELD_ACTOR_KIND_HOP:
                 UpdateHopMove(elapsedFrames);
                 break;
-            case 1:
+            case FIELD_ACTOR_KIND_ATTACHED_SKILL:
                 CFieldPokemon::UpdateShownPositionTwin(elapsedFrames);
                 break;
-            case 0:
+            case FIELD_ACTOR_KIND_NORMAL:
             case 6:
             default:
                 CFieldPokemon::UpdateShownPosition(elapsedFrames);
@@ -380,22 +380,22 @@ BOOL CFieldPokemon::ShowIconForCode(s32 code) {
             mIcon.Hide();
             break;
         case 3:
-            ShowIcon(1);
+            ShowIcon(ACTOR_ICON_WIDE_SWAY);
             break;
         case 2:
-            ShowIcon(3);
+            ShowIcon(ACTOR_ICON_DRIFTING_PAIR);
             break;
         case 1:
-            ShowIcon(2);
+            ShowIcon(ACTOR_ICON_PULSING_PAIR);
             break;
         case 4:
-            ShowIcon(2);
+            ShowIcon(ACTOR_ICON_PULSING_PAIR);
             break;
         case 5:
-            ShowIcon(0);
+            ShowIcon(ACTOR_ICON_RISING_SWAY);
             break;
         case 6:
-            ShowIcon(0);
+            ShowIcon(ACTOR_ICON_RISING_SWAY);
             break;
     }
     return TRUE;
@@ -678,7 +678,7 @@ s32 CFieldPokemon::IsMoving() {
 
     isMoving = TRUE;
     isMoverActive = FALSE;
-    if (mMover.mMoveKind != MOVER_KIND_NONE && mMover.mMoveKind != 6) {
+    if (mMover.mMoveKind != MOVER_KIND_NONE && mMover.mMoveKind != MOVER_KIND_HOLD) {
         isMoverActive = TRUE;
     }
     if (isMoverActive == 0) {
@@ -821,8 +821,9 @@ void CFieldPokemon::SpawnFloorEffect() {
 
 void CFieldPokemon::SetAnim(s32 animId, s32 restart) {
     if (restart == 0 && !mIsPartner && !mIsPartyMember && mPokeParam &&
-        (mPokeParam->mFieldActorKind == 5 || mPokeParam->mFieldActorKind == 2) && mShownMoveState != SHOWN_MOVE_IDLE &&
-        (u32) (animId - 1) <= 1 && mAnimId != 0) {
+        (mPokeParam->mFieldActorKind == FIELD_ACTOR_KIND_ANIM_MOVE ||
+         mPokeParam->mFieldActorKind == FIELD_ACTOR_KIND_HOP) &&
+        mShownMoveState != SHOWN_MOVE_IDLE && (u32) (animId - 1) <= 1 && mAnimId != 0) {
         return;
     }
     CActor::SetAnim(animId, restart);
@@ -833,11 +834,13 @@ void CFieldPokemon::SetPositionAndHeight(s32 x, s32 y, s32 height) {
 
     CFieldActor::SetPositionAndHeight(x, y, height);
     pokeParam = mPokeParam;
-    if (pokeParam && pokeParam->mFieldActorKind == 2 && mShownMoveState != SHOWN_MOVE_IDLE) {
+    if (pokeParam && pokeParam->mFieldActorKind == FIELD_ACTOR_KIND_HOP && mShownMoveState != SHOWN_MOVE_IDLE) {
         return;
     }
     if (!(pokeParam &&
-          !(pokeParam->mFieldActorKind != 5 && pokeParam->mFieldActorKind != 4 && pokeParam->mFieldActorKind != 3) &&
+          !(pokeParam->mFieldActorKind != FIELD_ACTOR_KIND_ANIM_MOVE &&
+            pokeParam->mFieldActorKind != FIELD_ACTOR_KIND_STRETCH &&
+            pokeParam->mFieldActorKind != FIELD_ACTOR_KIND_FADE) &&
           mShownMoveState != SHOWN_MOVE_IDLE) ||
         mIsPartner || mIsPartyMember) {
         mShownPosition.mX = mMover.mPosition.mX;
@@ -855,11 +858,13 @@ void CFieldPokemon::SetPositionXY(s32 x, s32 y) {
 
     CFieldActor::SetPositionXY(x, y);
     pokeParam = mPokeParam;
-    if (pokeParam && pokeParam->mFieldActorKind == 2 && mShownMoveState != SHOWN_MOVE_IDLE) {
+    if (pokeParam && pokeParam->mFieldActorKind == FIELD_ACTOR_KIND_HOP && mShownMoveState != SHOWN_MOVE_IDLE) {
         return;
     }
     if (!(pokeParam &&
-          !(pokeParam->mFieldActorKind != 5 && pokeParam->mFieldActorKind != 4 && pokeParam->mFieldActorKind != 3) &&
+          !(pokeParam->mFieldActorKind != FIELD_ACTOR_KIND_ANIM_MOVE &&
+            pokeParam->mFieldActorKind != FIELD_ACTOR_KIND_STRETCH &&
+            pokeParam->mFieldActorKind != FIELD_ACTOR_KIND_FADE) &&
           mShownMoveState != SHOWN_MOVE_IDLE) ||
         mIsPartner || mIsPartyMember) {
         mShownPosition.mX = mMover.mPosition.mX;
@@ -877,11 +882,13 @@ void CFieldPokemon::SetPosition(struct Vec2 *position) {
 
     CFieldActor::SetPosition(position);
     pokeParam = mPokeParam;
-    if (pokeParam && pokeParam->mFieldActorKind == 2 && mShownMoveState != SHOWN_MOVE_IDLE) {
+    if (pokeParam && pokeParam->mFieldActorKind == FIELD_ACTOR_KIND_HOP && mShownMoveState != SHOWN_MOVE_IDLE) {
         return;
     }
     if (!(pokeParam &&
-          !(pokeParam->mFieldActorKind != 5 && pokeParam->mFieldActorKind != 4 && pokeParam->mFieldActorKind != 3) &&
+          !(pokeParam->mFieldActorKind != FIELD_ACTOR_KIND_ANIM_MOVE &&
+            pokeParam->mFieldActorKind != FIELD_ACTOR_KIND_STRETCH &&
+            pokeParam->mFieldActorKind != FIELD_ACTOR_KIND_FADE) &&
           mShownMoveState != SHOWN_MOVE_IDLE) ||
         mIsPartner || mIsPartyMember) {
         mShownPosition.mX = mMover.mPosition.mX;

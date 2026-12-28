@@ -963,7 +963,7 @@ _ZN19CCaptureBeforeState19PrintCaptureMessageEP15CCaptureContext kind:function(a
 _ZN19CCaptureBeforeState11SetupActorsEP15CCaptureContext kind:function(arm,size=0x5fc) addr:0x020f9fd4
 _ZN19CCaptureBeforeState9SetupDrawEiP4Vec2 kind:function(arm,size=0x28) addr:0x020fa5d0
 _ZN19CCaptureBeforeState10SubmitDrawEP17IDrawableListener kind:function(arm,size=0x100) addr:0x020fa5f8
-_ZN13CCaptureState14OnDrawFinishedEv kind:function(arm,size=0x8) addr:0x020fa6f8 weak
+_ZN13CCaptureState22ReturnTrueCaptureStateEv kind:function(arm,size=0x8) addr:0x020fa6f8 weak
 _ZN19CCaptureBeforeStateD0Ev kind:function(arm,size=0x28) addr:0x020fa700 weak
 _ZN19CCaptureBeforeStateD1Ev kind:function(arm,size=0x20) addr:0x020fa728 weak
 _ZThn8_N19CCaptureBeforeStateD0Ev kind:function(arm,size=0x10) addr:0x020fa748 weak

@@ -147,7 +147,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                     gCommuData.mIconAreas[i][j] = -1;
                 }
                 gCommuData.mListChangeCounts[i] = 0;
-                GetPlayerState((u8) i)->mState &= 0x7f;
+                GetPlayerState((u8) i)->mState &= COMMU_PLAYER_MOVE_MASK;
             }
             for (s32 i = 0; i < 48; i++) {
                 gCommuData.mUnusedC88[i] = 0;
