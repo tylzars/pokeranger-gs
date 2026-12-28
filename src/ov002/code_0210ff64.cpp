@@ -70,21 +70,28 @@ s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL is
     SetCaptureSeqKind(seqKind);
 }
 
-static inline BOOL IsPointInRect(const RectS32 &rect, const Vec2 &point) {
-    if (point.mX >= rect.mX && point.mX < rect.mX + rect.mWidth && point.mY >= rect.mY &&
-        point.mY < rect.mY + rect.mHeight) {
-        return TRUE;
+struct RectWithConstructors : public RectS32 {
+    RectWithConstructors() {}
+    RectWithConstructors(const RectWithConstructors &other) {
+        mX = other.mX;
+        mY = other.mY;
+        mWidth = other.mWidth;
+        mHeight = other.mHeight;
     }
-    return FALSE;
+};
+
+static inline RectWithConstructors MakeCenteredRect(s32 x, s32 y, s32 width, s32 height) {
+    RectWithConstructors rect;
+    rect.mX = x - width / 2;
+    rect.mY = y - height / 2;
+    rect.mWidth = width;
+    rect.mHeight = height;
+    return rect;
 }
 
 static inline BOOL IsActorInBox(CActor *actor, s32 x, s32 y, s32 width, s32 height) {
-    RectS32 bounds;
-    bounds.mX = x - width / 2;
-    bounds.mY = y - height / 2;
-    bounds.mWidth = width;
-    bounds.mHeight = height;
-    return IsPointInRect(bounds, *actor->GetPosition());
+    RectWithConstructors bounds = MakeCenteredRect(x, y, width, height);
+    return bounds.ContainsPoint(actor->GetPosition());
 }
 
 static inline BOOL HealPlayerGauge(s32 aid) {
@@ -120,7 +127,6 @@ static inline BOOL IsExitOpen(s32 isExitBlocked) {
 
 void CCommuContext::ShowNormalUpperScreen(BOOL isImmediate) {}
 
-// non-matching: regs, order
 void CCommuContext::UpdateWarpPoints(s32 frameStep) {
     CCommuWarpPoint *warpPoint;
     CCommuDataManager *commuDataManager = gCommuDataManager;

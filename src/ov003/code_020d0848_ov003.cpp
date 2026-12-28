@@ -192,7 +192,25 @@ static inline void LinkOrClearLines(CCaptureCommandManage *commandManage, s32 pl
     }
 }
 
-// non-matching: regs, sched
+// The line serials of the two players of a pair, three bits each in the command byte.
+struct LinePairSerials {
+    LinePairSerials() {}
+    LinePairSerials(const LinePairSerials &other) {
+        mFirst = other.mFirst;
+        mSecond = other.mSecond;
+    }
+
+    s32 mFirst;
+    s32 mSecond;
+};
+
+static inline LinePairSerials UnpackLinePairSerials(u8 packedSerials) {
+    LinePairSerials serials;
+    serials.mFirst = packedSerials & 7;
+    serials.mSecond = (packedSerials >> 3) & 7;
+    return serials;
+}
+
 void CCaptureCommandManage::HandleLinePairs() {
     u8 indices[2];
     if (mContext->mState != CAPTURE_STATE_NORMAL) {
@@ -227,9 +245,8 @@ void CCaptureCommandManage::HandleLinePairs() {
     if (secondPairFirstPlayer == NULL || secondPairSecondPlayer == NULL) {
         return;
     }
-    s32 secondPairFirstSerial = mSecondPairSerials & 7;
-    s32 secondPairSecondSerial = (mSecondPairSerials >> 3) & 7;
-    LinkOrClearLines(this, ownIndex, secondPairFirstSerial, secondPairSecondSerial, secondPairFirstIndex,
+    LinePairSerials secondPairSerials = UnpackLinePairSerials(mSecondPairSerials);
+    LinkOrClearLines(this, ownIndex, secondPairSerials.mFirst, secondPairSerials.mSecond, secondPairFirstIndex,
                      secondPairSecondIndex, secondPairFirstPlayer, secondPairSecondPlayer);
 }
 

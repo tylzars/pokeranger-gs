@@ -242,26 +242,29 @@ void CapturedEffect::Draw() {
     }
 }
 
-static inline CaptureHitCircle GetHitCircle(CCapturePokemon *pokemon) {
-    return pokemon->mHitCircle;
-}
-static inline struct Vec2 GetCircleCenter(CaptureHitCircle circle) {
+static inline CaptureHitCircle MakeHitCircle(Vec2 center, s32 radius) {
+    CaptureHitCircle circle;
+    circle.mX = center.mX;
+    circle.mY = center.mY;
+    circle.mRadius = radius;
     return circle;
 }
-static inline void SetActorPosition(CActor *actor, struct Vec2 position) {
-    actor->SetPositionXY(position.mX, position.mY);
+static inline CaptureHitCircle GetHitCircle(CCapturePokemon *pokemon) {
+    return MakeHitCircle(pokemon->mHitCircle, pokemon->mHitCircle.mRadius);
 }
-// non-matching: frame, sched
+static inline void SetPositionToCircle(CActor *actor, CaptureHitCircle circle) {
+    actor->SetPositionXY(circle.mX, circle.mY);
+}
+
 void CapturedEffect::Start(CCapturePokemon *pokemon, u16 duration) {
     mState = CAPTURED_EFFECT_STATE_GROWING;
     mTimer = duration;
     mDuration = duration;
     Vec2 *position = pokemon->GetPosition();
     mActors[0].SetPositionXY(position->mX, pokemon->GetPosition()->mY);
-    CaptureHitCircle circle = GetHitCircle(pokemon);
+    CaptureHitCircle circle = pokemon->mHitCircle;
     mFullRadius = circle.mRadius + 0x8000;
-    CaptureHitCircle secondCircle = GetHitCircle(pokemon);
-    SetActorPosition(&mActors[1], GetCircleCenter(secondCircle));
+    SetPositionToCircle(&mActors[1], CaptureHitCircle(GetHitCircle(pokemon)));
     mActors[1].SetPositionXY(pokemon->GetPosition()->mX, pokemon->GetPosition()->mY + 0x199);
     mActors[1].mSortOffsetY = 0x10;
     mActors[1].mHeightMotion.mBaseHeight = pokemon->mHeightMotion.mBaseHeight + pokemon->mHeightMotion.mOffset + 0x8000;

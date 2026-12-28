@@ -115,6 +115,11 @@ struct CaptureAssistHitArgs {
 };
 
 struct BrowserAddList {
+#ifdef __cplusplus
+    BrowserAddList() {}
+    ~BrowserAddList() {}
+#endif
+
     /* 00 */ u16 mPokemonIds[8];
     /* 10 */ u16 mBrowserNumbers[8];
     /* 20 */ u8 mCount;

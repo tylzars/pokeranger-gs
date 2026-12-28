@@ -1133,7 +1133,26 @@ static inline s32 GetVectorLengthOtherTwin(struct Vec2 vector) {
     return ComputeApproxLength(vector.mX, vector.mY);
 }
 
-// non-matching: regs, sched
+static inline Vec2WithConstructors ScaleVector(const Vec2 &vector, s32 scale) {
+    s32 x = FX_Mul(vector.mX, scale);
+    s32 y = FX_Mul(vector.mY, scale);
+    return Vec2WithConstructors(x, y);
+}
+
+static inline Vec2WithConstructors DivideVector(const Vec2 &vector, s32 divisor) {
+    s32 x = ((s64) vector.mX << 12) / divisor;
+    s32 y = ((s64) vector.mY << 12) / divisor;
+    return Vec2WithConstructors(x, y);
+}
+
+static inline void SubtractVectorInto(Vec2 &result, const Vec2 &left, const Vec2 &right) {
+    s32 x = left.mX;
+    x -= right.mX;
+    s32 y = left.mY - right.mY;
+    result.mX = x;
+    result.mY = y;
+}
+
 void CFieldPlayerControl::MoveByInertia(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 maxSpeed, s32 accel,
                                         s32 friction, s32 animId, s32 blendsVelocity, s32 setsFacing) {
     CFieldContext *fieldContext = context;
@@ -1149,21 +1168,14 @@ void CFieldPlayerControl::MoveByInertia(BOOL isMoving, CFieldContext *context, V
             s32 x = MUL_FIXED12_ROUNDED(mVelocity.mX, speed);
             s32 y = MUL_FIXED12_ROUNDED(mVelocity.mY, speed);
             s32 inputLength = GetVectorLengthOtherTwin(*input);
-            s32 inputX = input->mX;
-            s32 inputY = input->mY;
-            s32 accelStep = accel * frames;
-            inputX = MUL_FIXED12_ROUNDED(inputX, accelStep);
-            inputY = MUL_FIXED12_ROUNDED(inputY, accelStep);
-
-            velocity.mX = ((s64) inputX << 12) / inputLength;
-            velocity.mY = ((s64) inputY << 12) / inputLength;
+            velocity = DivideVector(ScaleVector(*input, accel * frames), inputLength);
             velocity.mX += (s32) (((s64) x << 12) / velocityLength);
             velocity.mY += (s32) (((s64) y << 12) / velocityLength);
             speed = GetVectorLengthOtherTwin(velocity);
-            mVelocity = velocity;
             if (speed > maxSpeed) {
                 speed = maxSpeed;
             }
+            mVelocity = velocity;
             mPlayer->mSpeed = speed;
 
             struct Vec2 *position = mPlayer->GetPosition();
@@ -1188,13 +1200,7 @@ void CFieldPlayerControl::MoveByInertia(BOOL isMoving, CFieldContext *context, V
             target.mY = input->mY + position->mY;
             mPlayer->MoveTowardPoint(fieldContext->mMapCollision, &target, animId, frames, setsFacing);
             position = mPlayer->GetPosition();
-
-            CFieldPlayer *player = mPlayer;
-            s32 y = player->mMover.mGoal.mY;
-            s32 positionY = position->mY;
-
-            mLastMove.mX = player->mMover.mGoal.mX - position->mX;
-            mLastMove.mY = y - positionY;
+            SubtractVectorInto(mLastMove, mPlayer->mMover.mGoal, *position);
         }
     } else if (mPlayer->mMoveState != PLAYER_MOVE_STOPPED) {
         if (mReleasedFrames > 5) {
@@ -1217,11 +1223,12 @@ void CFieldPlayerControl::MoveByInertia(BOOL isMoving, CFieldContext *context, V
             mPlayer->MoveTowardPoint(mPlayer->mHasJumpPoint != FALSE ? NULL : fieldContext->mMapCollision,
                                      &nextPosition, animId, frames, setsFacing);
 
-            CFieldPlayer *player = mPlayer;
-            s32 goalY = player->mMover.mGoal.mY;
-
-            mLastMove.mX = player->mMover.mGoal.mX - x;
-            mLastMove.mY = goalY - y;
+            const Vec2 &goal = mPlayer->mMover.mGoal;
+            s32 moveX = goal.mX;
+            moveX -= x;
+            s32 moveY = goal.mY - y;
+            mLastMove.mX = moveX;
+            mLastMove.mY = moveY;
         } else {
             mPlayer->mSpeed = 0;
             mPlayer->StopMoving();

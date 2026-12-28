@@ -204,17 +204,20 @@ void CCapturePokemon::UpdatePokemon(u32 frames) {
     UpdateParts(frames);
 }
 
-static inline struct Vec2 GetCircleCenter(CaptureHitCircle circle) {
+static inline CaptureHitCircle MakeHitCircle(Vec2 center, s32 radius) {
+    CaptureHitCircle circle;
+    circle.mX = center.mX;
+    circle.mY = center.mY;
+    circle.mRadius = radius;
     return circle;
 }
-static inline void SetActorPosition(CActor *actor, struct Vec2 position) {
-    actor->SetPositionXY(position.mX, position.mY);
-}
 static inline CaptureHitCircle GetHitCircle(CCapturePokemon *pokemon) {
-    return pokemon->mHitCircle;
+    return MakeHitCircle(pokemon->mHitCircle, pokemon->mHitCircle.mRadius);
+}
+static inline void SetPositionToCircle(CActor *actor, CaptureHitCircle circle) {
+    actor->SetPositionXY(circle.mX, circle.mY);
 }
 
-// non-matching: frame, order
 void CCapturePokemon::UpdateParts(s32 frames) {
     CCapturePokemon *obj = this;
 
@@ -227,8 +230,7 @@ void CCapturePokemon::UpdateParts(s32 frames) {
         obj->mUnusedActor.SetPosition(obj->GetPosition());
         obj->mUnusedActor.Update(frames);
     }
-    CaptureHitCircle hitCircle = GetHitCircle(obj);
-    SetActorPosition(&obj->mGuardEffectActor, GetCircleCenter(hitCircle));
+    SetPositionToCircle(&obj->mGuardEffectActor, CaptureHitCircle(GetHitCircle(obj)));
     AnimPointPosition *animPoint = obj->mAnimPlayer.GetPoint(0);
     if (animPoint != NULL) {
         fx32 scale = obj->mSizeScale;
@@ -238,7 +240,7 @@ void CCapturePokemon::UpdateParts(s32 frames) {
         x = FX_Mul(x, scale);
         y = FX_Mul(y, scale);
         z = FX_Mul(z, scale);
-        obj->mGuardIcon.SetOffset(x, 0, y - z);
+        obj->mGuardIcon.SetOffset(x, 0, z - y);
     }
     obj->mGuardIcon.Update(frames);
     obj->mSkillMarkActor.Update(frames);

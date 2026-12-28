@@ -736,20 +736,30 @@ void CSkyPlayer::StartArcMove(Vec2 *goal, s32 arcHeight, s32 frameCount) {
     position = GetPosition();
     offsetX = goal->mX - position->mX;
     offsetY = goal->mY - position->mY;
-    mArcCenterX = GetPosition()->mX + (offsetX >> 1);
-    mArcCenterY = GetPosition()->mY + (offsetY >> 1);
+    mArcCenter.mX = GetPosition()->mX + (offsetX >> 1);
+    mArcCenter.mY = GetPosition()->mY + (offsetY >> 1);
     mArcHalfLength = ComputeApproxLength(offsetX, offsetY) >> 1;
     mArcHeight = arcHeight;
-    mArcGoalX = goal->mX;
-    mArcGoalY = goal->mY;
+    mArcGoal.mX = goal->mX;
+    mArcGoal.mY = goal->mY;
     mMoveFrameCount = frameCount;
     mMoveFrames = 0;
     mMoveState = SKY_PLAYER_MOVE_ARC;
 }
 
-// non-matching: regs, sched
+static inline Vec2WithConstructors RotateVector(const struct MtxFx22 &matrix, s32 x, s32 y) {
+    return Vec2WithConstructors(FX_Mul(matrix._[0], x) + FX_Mul(matrix._[2], y),
+                                FX_Mul(matrix._[1], x) + FX_Mul(matrix._[3], y));
+}
+
+static inline Vec2WithConstructors AddVectors(const Vec2 &left, const Vec2 &right) {
+    Vec2WithConstructors sum(left);
+    sum.mX += right.mX;
+    sum.mY += right.mY;
+    return sum;
+}
+
 void CSkyPlayer::UpdateArcMove() {
-    struct Vec2 pos;
     struct MtxFx22 mtx;
 
     mMoveFrames++;
@@ -760,16 +770,10 @@ void CSkyPlayer::UpdateArcMove() {
     s32 phase = (u16) ((mMoveFrames << 0xf) / mMoveFrameCount) >> 4 << 1;
     fx32 x = -FX_Mul(FX_SinCosTable_[phase + 1], mArcHalfLength);
     fx32 y = FX_Mul(FX_SinCosTable_[phase], mArcHeight);
-    s32 angle = FX_Atan2Idx(mArcGoalY - mArcCenterY, mArcGoalX - mArcCenterX) >> 4 << 1;
+    s32 angle = FX_Atan2Idx(mArcGoal.mY - mArcCenter.mY, mArcGoal.mX - mArcCenter.mX) >> 4 << 1;
     MTX_Rot22_(&mtx, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
-    s32 dx = FX_Mul(mtx._[0], x);
-    dx += FX_Mul(mtx._[2], y);
-    s32 centreX = mArcCenterX;
-    s32 centreY = mArcCenterY;
-    centreX += dx;
-    pos.mX = centreX;
-    s32 dy = FX_Mul(mtx._[1], x) + FX_Mul(mtx._[3], y);
-    pos.mY = centreY + dy;
+    Vec2WithConstructors offset = RotateVector(mtx, x, y);
+    Vec2WithConstructors pos = AddVectors(mArcCenter, offset);
     SetPosition(&pos);
 }
 

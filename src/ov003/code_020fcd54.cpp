@@ -150,12 +150,12 @@ void InitCaptureIntrusionIcon(CaptureIntrusionIcon *icon, CaptureCommuNotice *no
     icon->mCommuNotice = notice;
     icon->mTextBoxIndex = index;
     icon->mCell = cell;
-    icon->mStartX = start.mX;
-    icon->mStartY = start.mY;
-    icon->mTargetX = target.mX;
-    icon->mTargetY = target.mY;
-    icon->mX = icon->mStartX;
-    icon->mY = icon->mStartY;
+    icon->mStart.mX = start.mX;
+    icon->mStart.mY = start.mY;
+    icon->mTarget.mX = target.mX;
+    icon->mTarget.mY = target.mY;
+    icon->mPosition.mX = icon->mStart.mX;
+    icon->mPosition.mY = icon->mStart.mY;
     icon->mSlideFrames = 0;
     icon->mAid = -1;
     SetCaptureIntrusionIconState(icon, CAPTURE_INTRUSION_ICON_HIDDEN);
@@ -206,33 +206,30 @@ void StartCaptureIntrusionIcon(CaptureIntrusionIcon *icon, s32 aid) {
     SetCaptureIntrusionIconState(icon, CAPTURE_INTRUSION_ICON_SLIDING);
 }
 
-// non-matching: regs
-void UpdateCaptureIntrusionIcon(CaptureIntrusionIcon *icon) {
-    s32 slideFrames __attribute__((aligned(4)));
-    s32 startY;
-    s32 distanceX;
-    s32 scaledX;
-    s32 distanceY;
-    s32 scaledY;
+static inline Vec2WithConstructors ScaleVector(const Vec2 &vector, s32 scale) {
+    s32 x = FX_Mul(vector.mX, scale);
+    s32 y = FX_Mul(vector.mY, scale);
+    return Vec2WithConstructors(x, y);
+}
 
+void UpdateCaptureIntrusionIcon(CaptureIntrusionIcon *icon) {
     if (icon->mState != CAPTURE_INTRUSION_ICON_SLIDING) {
         return;
     }
-    slideFrames = icon->mSlideFrames;
+    s32 slideFrames = icon->mSlideFrames;
     if (slideFrames >= 0xa) {
-        icon->mX = icon->mTargetX;
-        icon->mY = icon->mTargetY;
+        icon->mPosition.mX = icon->mTarget.mX;
+        icon->mPosition.mY = icon->mTarget.mY;
         icon->mCommuNotice->PrintPlayerMessage(icon->mTextBoxIndex, icon->mAid);
         SetCaptureIntrusionIconState(icon, CAPTURE_INTRUSION_ICON_SHOWN);
         return;
     }
-    startY = icon->mStartY;
-    distanceX = icon->mTargetX - icon->mStartX;
-    scaledX = FX_Mul(distanceX, slideFrames);
-    distanceY = icon->mTargetY - startY;
-    scaledY = FX_Mul(distanceY, slideFrames);
-    icon->mX = icon->mStartX + (s32) ((((s64) scaledX << 0xc) / 0xa));
-    icon->mY = startY + (s32) ((((s64) scaledY << 0xc) / 0xa));
+    Vec2 &start = icon->mStart;
+    s32 startY = start.mY;
+    Vec2WithConstructors distance(icon->mTarget.mX - start.mX, icon->mTarget.mY - startY);
+    Vec2WithConstructors scaled = ScaleVector(distance, slideFrames);
+    icon->mPosition.mX = icon->mStart.mX + (s32) (((s64) scaled.mX << 12) / 10);
+    icon->mPosition.mY = startY + (s32) (((s64) scaled.mY << 12) / 10);
     icon->mSlideFrames = icon->mSlideFrames + 1;
 }
 
@@ -240,7 +237,7 @@ void CaptureIntrusionIcon::Draw() {
     if (mState == CAPTURE_INTRUSION_ICON_HIDDEN) {
         return;
     }
-    mCell->DrawToOamBuffer(reg_GX_DISPCNT & 0x300010, gScreenOamBuffers, &mX);
+    mCell->DrawToOamBuffer(reg_GX_DISPCNT & 0x300010, gScreenOamBuffers, &mPosition);
 }
 
 void SetCaptureIntrusionIconState(CaptureIntrusionIcon *icon, s32 state) {

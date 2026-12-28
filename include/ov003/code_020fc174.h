@@ -102,12 +102,9 @@ struct CaptureIntrusionIcon {
     /* 04 */ struct CaptureCommuNotice *mCommuNotice;
     /* 08 */ s32 mTextBoxIndex;
     /* 0c */ struct CG2DCell *mCell;
-    /* 10 */ s32 mStartX;
-    /* 14 */ s32 mStartY;
-    /* 18 */ s32 mTargetX;
-    /* 1c */ s32 mTargetY;
-    /* 20 */ s32 mX;
-    /* 24 */ s32 mY;
+    /* 10 */ Vec2 mStart;
+    /* 18 */ Vec2 mTarget;
+    /* 20 */ Vec2 mPosition;
     /* 28 */ s32 mSlideFrames;
     /* 2c */ s32 mAid;
 };

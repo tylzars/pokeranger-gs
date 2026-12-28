@@ -26,7 +26,6 @@ CCaptureContext *gCurrentCaptureContext;
 class CCapturePokemonManage *gCapturePokemonManage;
 class CCaptureCommandManage *gCaptureCommandManage;
 struct CapturePlayerManage *gCapturePlayerManage;
-// non-matching: sched
 CCaptureContext gCaptureContextObject;
 
 ActorDataRow gSinglePlayActorDataList[4] = {

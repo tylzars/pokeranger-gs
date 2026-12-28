@@ -233,10 +233,8 @@ public:
     /* b18 */ s32 mGoalViewDepth;
     /* b1c */ s32 mArcHalfLength;
     /* b20 */ s32 mArcHeight;
-    /* b24 */ s32 mArcCenterX;
-    /* b28 */ s32 mArcCenterY;
-    /* b2c */ s32 mArcGoalX;
-    /* b30 */ s32 mArcGoalY;
+    /* b24 */ Vec2 mArcCenter;
+    /* b2c */ Vec2 mArcGoal;
     /* b34 */ s32 mBobAmplitude;
     /* b38 */ u16 mBobAngle;
     /* b3a */ u16 mBobAnglePerCall;
