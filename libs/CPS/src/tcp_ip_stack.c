@@ -2279,13 +2279,13 @@ void scavenger(void) {
 struct BootpHeader {
     /* 000 */ u16 mOpAndHardwareType;
     /* 002 */ u8 mHardwareAddressLength;
-    /* 003 */ u8 pad_03[0x1];
+    /* 003 */ u8 mHops;
     /* 004 */ u16 mTransactionIdHigh;
     /* 006 */ u16 mTransactionIdLow;
-    /* 008 */ u8 pad_08[0x4];
+    /* 008 */ u8 mSecondsAndFlags[0x4];
     /* 00c */ u16 mMyAddressHigh;
     /* 00e */ u16 mMyAddressLow;
-    /* 010 */ u8 pad_10[0xc];
+    /* 010 */ u8 mOtherAddresses[0xc];
     /* 01c */ u8 mMyMac[0xd0];
 };
 

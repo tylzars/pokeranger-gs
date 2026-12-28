@@ -112,7 +112,7 @@ void CDictionaryScene::LoadResource() {
     gMessageFiles.FindOrLoad(MESSAGE_FILE_GLOSSARY_TITLES);
     gMessageFiles.FindOrLoad(MESSAGE_FILE_GLOSSARY_CAPTIONS);
     mState = DICTIONARY_SCENE_STATE_FADE_IN;
-    mListKind = 0;
+    mListKind = DICTIONARY_LIST_TERMS;
     mIsEntryOpen = FALSE;
     mUnused1C = 0;
     mSelectedEntry = 0;
@@ -155,9 +155,9 @@ void CDictionaryScene::LoadResource() {
     ShowListKind(mListKind);
     mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_PREV_PAGE, 3);
     mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_NEXT_PAGE, 3);
-    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_LIST_FIRST, 1);
-    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_LIST_SECOND, 1);
-    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_LIST_THIRD, 1);
+    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_TERMS, 1);
+    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_FIELD, 1);
+    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_CAPTURE, 1);
     mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE, FALSE);
     mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_PREV_PAGE, FALSE);
     mMenuManager.SetButtonSize(0, DICTIONARY_BUTTON_ENTRY, 0xe0, 0x12);
@@ -296,7 +296,7 @@ void CDictionaryScene::BuildList(s32 listKind) {
     }
     mMenuManager.ResetPressedId();
     switch (listKind) {
-        case 0:
+        case DICTIONARY_LIST_TERMS:
             for (i = 0; i < 0x50; i++) {
                 if (i + 1 <= 0x19 && gSaveData.GetBlock()->GetDictionaryReadStates()[i] != DICTIONARY_ENTRY_LOCKED) {
                     mListedEntries[mListedCount] = i + 1;
@@ -304,7 +304,7 @@ void CDictionaryScene::BuildList(s32 listKind) {
                 }
             }
             break;
-        case 1:
+        case DICTIONARY_LIST_FIELD:
             for (i = 0; i < 0x50; i++) {
                 if (i + 0x1a <= 0x2d &&
                     gSaveData.GetBlock()->GetDictionaryReadStates()[i + 0x19] != DICTIONARY_ENTRY_LOCKED) {
@@ -313,7 +313,7 @@ void CDictionaryScene::BuildList(s32 listKind) {
                 }
             }
             break;
-        case 2:
+        case DICTIONARY_LIST_CAPTURE:
             for (i = 0; i < 0x50; i++) {
                 if (i + 0x2e <= 0x3d &&
                     gSaveData.GetBlock()->GetDictionaryReadStates()[i + 0x2d] != DICTIONARY_ENTRY_LOCKED) {
@@ -333,10 +333,10 @@ void CDictionaryScene::ShowListKind(s32 listKind) {
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_FIELD_LIST_LABEL, 0);
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_CAPTURE_LIST_LABEL, 0);
     switch (listKind) {
-        case 0:
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, DICTIONARY_MENU_ANIM_LIST_TAB_SELECTED);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
+        case DICTIONARY_LIST_TERMS:
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_TERMS, DICTIONARY_MENU_ANIM_LIST_TAB_SELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_FIELD, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CAPTURE, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
                                         messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
                                         3, TEXT_COLOR_ORANGE, 1, FALSE);
@@ -347,10 +347,10 @@ void CDictionaryScene::ShowListKind(s32 listKind) {
                                         messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_CAPTURE),
                                         0x20, 3, TEXT_COLOR_TAN, 1, FALSE);
             break;
-        case 1:
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, DICTIONARY_MENU_ANIM_LIST_TAB_SELECTED);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
+        case DICTIONARY_LIST_FIELD:
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_TERMS, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_FIELD, DICTIONARY_MENU_ANIM_LIST_TAB_SELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CAPTURE, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
                                         messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
                                         3, TEXT_COLOR_TAN, 1, FALSE);
@@ -361,10 +361,10 @@ void CDictionaryScene::ShowListKind(s32 listKind) {
                                         messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_CAPTURE),
                                         0x20, 3, TEXT_COLOR_TAN, 1, FALSE);
             break;
-        case 2:
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
-            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, DICTIONARY_MENU_ANIM_LIST_TAB_SELECTED);
+        case DICTIONARY_LIST_CAPTURE:
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_TERMS, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_FIELD, DICTIONARY_MENU_ANIM_LIST_TAB_UNSELECTED);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CAPTURE, DICTIONARY_MENU_ANIM_LIST_TAB_SELECTED);
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
                                         messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
                                         3, TEXT_COLOR_TAN, 1, FALSE);
@@ -396,27 +396,27 @@ s32 CDictionaryScene::UpdateListInput() {
     }
     SoundManager *sound = &gSoundManager;
     switch (mMenuManager.GetPressedButtonId(1)) {
-        case DICTIONARY_BUTTON_LIST_FIRST:
-            if (mListKind != 0) {
-                mListKind = 0;
+        case DICTIONARY_BUTTON_TERMS:
+            if (mListKind != DICTIONARY_LIST_TERMS) {
+                mListKind = DICTIONARY_LIST_TERMS;
                 RefreshList(this);
                 sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 ShowListKind(mListKind);
                 return SCENE_ID_NONE;
             }
             break;
-        case DICTIONARY_BUTTON_LIST_SECOND:
-            if (mListKind != 1) {
-                mListKind = 1;
+        case DICTIONARY_BUTTON_FIELD:
+            if (mListKind != DICTIONARY_LIST_FIELD) {
+                mListKind = DICTIONARY_LIST_FIELD;
                 RefreshList(this);
                 sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 ShowListKind(mListKind);
                 return SCENE_ID_NONE;
             }
             break;
-        case DICTIONARY_BUTTON_LIST_THIRD:
-            if (mListKind != 2) {
-                mListKind = 2;
+        case DICTIONARY_BUTTON_CAPTURE:
+            if (mListKind != DICTIONARY_LIST_CAPTURE) {
+                mListKind = DICTIONARY_LIST_CAPTURE;
                 RefreshList(this);
                 sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 ShowListKind(mListKind);
@@ -443,8 +443,8 @@ s32 CDictionaryScene::UpdateListInput() {
         return SCENE_ID_NONE;
     }
     if (keys->GetPressedKeys(PAD_KEY_L)) {
-        if (mListKind == 0) {
-            mListKind = 2;
+        if (mListKind == DICTIONARY_LIST_TERMS) {
+            mListKind = DICTIONARY_LIST_CAPTURE;
         } else {
             mListKind--;
         }
@@ -454,8 +454,8 @@ s32 CDictionaryScene::UpdateListInput() {
         return SCENE_ID_NONE;
     }
     if (keys->GetPressedKeys(PAD_KEY_R)) {
-        if (mListKind == 2) {
-            mListKind = 0;
+        if (mListKind == DICTIONARY_LIST_CAPTURE) {
+            mListKind = DICTIONARY_LIST_TERMS;
         } else {
             mListKind++;
         }
@@ -796,9 +796,9 @@ void CDictionaryScene::CloseEntry() {
         mMenuManager.SetButtonVisible(0, DICTIONARY_MENU_SCROLL_BAR_BUTTON, TRUE);
     }
     mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_ENTRY, TRUE);
-    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_FIRST, TRUE);
-    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_SECOND, TRUE);
-    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_THIRD, TRUE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_TERMS, TRUE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_FIELD, TRUE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_CAPTURE, TRUE);
     for (i = 0; i < 0x10; i++) {
         DrawRowFrame(i, mRowListIndices[i]);
     }
@@ -908,9 +908,9 @@ void CDictionaryScene::OpenEntry() {
     mMenuManager.SetButtonVisible(0, DICTIONARY_MENU_SCROLL_DOWN_BUTTON, FALSE);
     mMenuManager.SetButtonVisible(0, DICTIONARY_MENU_SCROLL_BAR_BUTTON, FALSE);
     mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_ENTRY, FALSE);
-    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_FIRST, FALSE);
-    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_SECOND, FALSE);
-    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_THIRD, FALSE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_TERMS, FALSE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_FIELD, FALSE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_CAPTURE, FALSE);
     if (gOpenPageRanges[(mSelectedEntry << 1) + 1] != 0) {
         mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE, TRUE);
     }

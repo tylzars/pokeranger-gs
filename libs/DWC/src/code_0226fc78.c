@@ -127,7 +127,7 @@ void DWC_Auth_GetResult(DWCAuthResult *result) {
     MI_CpuCopy8(&gAuthGlobals.mAuth->mResult, result, sizeof(*result));
     returnCode = result->mReturncode;
     if (returnCode < DWC_AUTH_RETURNCODE_BASE || returnCode >= DWC_AUTH_RETURNCODE_END) {
-        result->mReturncode = 0x5206;
+        result->mReturncode = DWC_AUTH_RETURNCODE_OUT_OF_RANGE;
     }
     if (result->mReturncode >= DWC_AUTH_RETURNCODE_FIRST_FAILURE) {
         result->mReturncode = -result->mReturncode;

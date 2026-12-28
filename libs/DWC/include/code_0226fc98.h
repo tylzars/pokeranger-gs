@@ -29,6 +29,8 @@
 #define DWC_AUTH_RETURNCODE_BAD_ANSWER 0x4e85
 #define DWC_AUTH_RETURNCODE_REMAKE_ID 0x4e88
 #define DWC_AUTH_RETURNCODE_WIFI_INFO_RESET 0x4e8c
+// the server gave a code outside this range
+#define DWC_AUTH_RETURNCODE_OUT_OF_RANGE 0x5206
 #define DWC_AUTH_RETURNCODE_HTTP_BASE 23000
 #define DWC_AUTH_RETURNCODE_END 30000
 // What DWC_Auth_GetResult hands out: the return code and the strings of the server answer.
