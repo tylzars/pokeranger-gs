@@ -119,7 +119,7 @@ void CSignMemoInputState::UpdateInputSteps(CSignMemoContext *context) {
             return;
         case SIGN_MEMO_STEP_ACCEPTED:
             mAcceptedFrames = mAcceptedFrames + 1;
-            UpdateLineColor(2);
+            UpdateLineColor(SIGN_LINE_COLOR_FAST_PULSE);
             if (mAcceptedFrames == 0x64) {
                 sound->StartSeqArc(SE_MEN_SIGN_MARK_01);
             }
@@ -191,7 +191,7 @@ s32 CSignMemoInputState::UpdateSignInput(CSignMemoContext *context) {
     s32 signIndex;
 
     sound = (&gSoundManager);
-    UpdateLineColor(0);
+    UpdateLineColor(SIGN_LINE_COLOR_PULSE);
     result = UpdateBackButton();
     if (result == 0) {
         mSignRecognizer->Update();
@@ -360,7 +360,7 @@ void CSignMemoInputState::UpdateLineColor(s32 mode) {
     s32 fastLevel;
 
     switch (mode) {
-        case 0:
+        case SIGN_LINE_COLOR_PULSE:
             whiteCount = mColorCycle + 1;
             whiteStep = whiteCount % 0x10;
             mColorCycle = whiteStep;
@@ -370,7 +370,7 @@ void CSignMemoInputState::UpdateLineColor(s32 mode) {
             whiteLevel = whiteStep + 0x18;
             gFieldCaptureLine.mColor = whiteLevel | (whiteLevel << 5) | (whiteLevel << 0xa);
             break;
-        case 1:
+        case SIGN_LINE_COLOR_RAINBOW:
             cycleCount = mColorCycle + 1;
             colorIndex = cycleCount % 7;
             mColorCycle = colorIndex;
@@ -378,7 +378,7 @@ void CSignMemoInputState::UpdateLineColor(s32 mode) {
                                        (((const s32(*)[3]) & gSignMemoLineColors[0][1])[colorIndex][0] << 5) |
                                        (((const s32(*)[3]) & gSignMemoLineColors[0][2])[colorIndex][0] << 0xa);
             break;
-        case 2:
+        case SIGN_LINE_COLOR_FAST_PULSE:
             fastCount = mColorCycle + 2;
             fastStep = fastCount % 0x10;
             mColorCycle = fastStep;

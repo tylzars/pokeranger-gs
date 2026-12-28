@@ -24,6 +24,12 @@ struct KeyAnimTable {
 #define NAME_ENTRY_STEP_CLOSE 2
 // CNameEntryScene.mChoiceIndex
 #define NAME_ENTRY_CHOICE_ACCEPT 0
+// The button ids of CNameEntryScene after the character keys
+#define NAME_ENTRY_BUTTON_VOICED_MARK 72
+#define NAME_ENTRY_BUTTON_SEMI_VOICED_MARK 73
+#define NAME_ENTRY_BUTTON_ERASE 74
+#define NAME_ENTRY_BUTTON_SPACE 75
+#define NAME_ENTRY_BUTTON_FINISH 76
 #define NAME_ENTRY_CHOICE_BACK 1
 class CNameEntryScene : public CScene {
 public:

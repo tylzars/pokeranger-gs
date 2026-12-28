@@ -13,6 +13,14 @@
 // CBrowserScene.mState
 #define BROWSER_SCENE_STATE_FADE_IN -1
 #define BROWSER_SCENE_STATE_INPUT 0
+// The buttons of menu 0 of CBrowserScene; the first four have the values of the views
+#define BROWSER_BUTTON_VIEW_LIST 0
+#define BROWSER_BUTTON_VIEW_GROUP 1
+#define BROWSER_BUTTON_VIEW_ASSIST 2
+#define BROWSER_BUTTON_VIEW_FIELD_MOVE 3
+#define BROWSER_BUTTON_VIEW_ICON 4
+#define BROWSER_BUTTON_CLOSE 5
+#define BROWSER_BUTTON_CONFIRM 0xa
 #define BROWSER_SCENE_STATE_FADE_OUT 5
 class CBrowserScene : public CScene {
 public:

@@ -87,7 +87,7 @@ s32 FillAuthPostData(struct AuthPostData *postData, DWCWiFiInfo *wifiInfo) {
         bssidText++;
     } while (j < 6);
     apType = GetApType();
-    if (apType == 0xff || apType > 0x63) {
+    if (apType == INET_AP_TYPE_UNKNOWN || apType > 0x63) {
         apType = 0x63;
     }
     OS_SNPrintf(postData->mApinfo, 0xe, (u8 *) "%02d:0000000-00", apType);

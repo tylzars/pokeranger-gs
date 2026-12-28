@@ -24,6 +24,7 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02079c48.h"
 #include "code_02079d64.h"
+#include "code_0226ccd0.h"
 
 u8 gConnectSucceeded;
 s32 gConnectCreated;
@@ -76,9 +77,9 @@ void StartConnectRequest(void) {
     MIi_CpuCopy32(&gConnectParamsTemplate, &connectParams, 0xc);
     GetSecondaryMenuPair(NULL, &secondaryPairSecond);
     if (secondaryPairSecond == 2) {
-        connectParams.mConnectType = 4;
+        connectParams.mConnectType = AUTO_CONNECT_TYPE_NWCUSBAP_SSID;
     } else {
-        connectParams.mConnectType = workCopy->mEntryIndex + 1;
+        connectParams.mConnectType = workCopy->mEntryIndex + AUTO_CONNECT_TYPE_USER_FIRST;
     }
     gConnectCreated = DWC_AC_Create(&connectParams);
     if (gConnectCreated != FALSE && secondaryPairSecond == 0) {

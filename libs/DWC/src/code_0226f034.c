@@ -13,6 +13,7 @@
 #include "ov004/code_02275b70.h"
 #include "code_022a9fb4.h"
 #include "code_02275a28.h"
+#include "code_0226d5b8.h"
 
 s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity) {
     s32 remainder;
@@ -277,10 +278,10 @@ s32 UpdateUsbApSearch(void) {
 
     scanWork = gUsbApSearchGlobals.mScanWork;
     if (scanWork == NULL || (work = gUsbApSearchGlobals.mWork) == NULL) {
-        return 3;
+        return USB_AP_SEARCH_STATE_FAILED;
     }
     state = gUsbApSearchGlobals.mState;
-    status = 1;
+    status = USB_AP_SEARCH_STATE_SEARCHING;
     switch (state) {
         case 0:
             gUsbApSearchGlobals.mState = status;
@@ -323,7 +324,7 @@ s32 UpdateUsbApSearch(void) {
             for (; i < 0x10; i++) {
                 if (gUsbApSearchGlobals.mWork->mEntries[i].mIsValid != 0 &&
                     (gUsbApSearchGlobals.mWork->mEntries[i].mRecord.mFlags & 2) != 0 &&
-                    gUsbApSearchGlobals.mWork->mEntries[i].mRecord.mWepMode <= 3 &&
+                    gUsbApSearchGlobals.mWork->mEntries[i].mRecord.mWepMode <= AP_WEP_MODE_KEY_16_BYTES &&
                     IsPrintablePostalCode(gUsbApSearchGlobals.mWork->mEntries[i].mRecord.mPostalCode) != 0) {
                     if (gUsbApSearchGlobals.mWork->mEntries[i].mLinkLevel >= bestLevel) {
                         gUsbApSearchGlobals.mWork->mBestIndex = i;
@@ -352,7 +353,7 @@ s32 UpdateUsbApSearch(void) {
                     gUsbApSearchGlobals.mWork->mEntries[gUsbApSearchGlobals.mWork->mBestIndex].mRecord.mPostalCode,
                     gUsbApSearchGlobals.mWork->mResult->mPostalCode,
                     sizeof(gUsbApSearchGlobals.mWork->mResult->mPostalCode));
-                status = 2;
+                status = USB_AP_SEARCH_STATE_FOUND;
             }
             break;
         case 0xa:
@@ -362,7 +363,7 @@ s32 UpdateUsbApSearch(void) {
             }
             break;
         case 0xb:
-            status = 3;
+            status = USB_AP_SEARCH_STATE_FAILED;
             break;
     }
     return status;

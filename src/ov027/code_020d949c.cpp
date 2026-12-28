@@ -596,7 +596,7 @@ s32 CountFoundParents(void) {
     }
     if (role == LINK_ROLE_CHILD) {
         work = GetParentTable();
-        if (work->mStatus == 1 && work->mParents[0].mMacAddressTail != 0) {
+        if (work->mStatus == LINK_CHILD_STATUS_SCANNING && work->mParents[0].mMacAddressTail != 0) {
             count++;
         }
     }

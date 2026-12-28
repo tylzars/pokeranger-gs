@@ -9,6 +9,23 @@ typedef struct UsbApResult {
     /* 40 */ s32 mWepMode;
     /* 44 */ u8 mPostalCode[0xa];
 } UsbApResult;
+// DWCInetControl.mState and DWC_GetInetStatus
+#define INET_STATE_NONE 0
+#define INET_STATE_IDLE 1
+#define INET_STATE_CONNECTING 2
+#define INET_STATE_AC_DONE 3
+#define INET_STATE_CONNECTED 4
+#define INET_STATE_CLOSING 5
+#define INET_STATE_LINK_LOST 6
+#define INET_STATE_ERROR 7
+#define INET_STATE_FATAL_ERROR 8
+// DWCInetControl.mUsbApSearchState and UpdateUsbApSearch
+#define USB_AP_SEARCH_STATE_NONE 0
+#define USB_AP_SEARCH_STATE_SEARCHING 1
+#define USB_AP_SEARCH_STATE_FOUND 2
+#define USB_AP_SEARCH_STATE_FAILED 3
+#define USB_AP_SEARCH_STATE_ENDED 4
+#define USB_AP_SEARCH_STATE_CANCELING 5
 
 typedef struct DWCInetControl {
     /* 00 */ s32 mAcState;

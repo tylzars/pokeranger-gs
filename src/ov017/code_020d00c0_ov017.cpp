@@ -399,7 +399,7 @@ s32 CPlayerStatusScene::Update() {
     } else if (state == PLAYER_STATUS_SCENE_STATE_NEXT_CHAPTER) {
         ShowNextChapter();
     } else if (state == PLAYER_STATUS_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
-        gSaveData.SetSceneArg(0, 0);
+        gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_PLAYER_STATUS);
         return SCENE_ID_FIELD_MENU;
     }
     return -2;

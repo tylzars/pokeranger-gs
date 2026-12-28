@@ -310,7 +310,7 @@ s32 CQuestScene::Update() {
         }
     }
     if (mState == QUEST_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
-        gSaveData.SetSceneArg(0, 4);
+        gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_QUEST);
         return SCENE_ID_FIELD_MENU;
     }
     return -2;

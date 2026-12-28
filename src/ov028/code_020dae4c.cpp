@@ -83,7 +83,7 @@ void CDemoCloud::SubmitDraw(IDrawableListener *listener) {
     struct DemoTextureData *textureData = mTextureData;
     if (textureData) {
         struct TexturePalette *palette = textureData->mTexturePalette;
-        reg_G3_TEXPLTT_BASE = (u32) ((u16) palette->mVramKey << 3) >> (4 - (palette->mFormat == 2));
+        reg_G3_TEXPLTT_BASE = (u32) ((u16) palette->mVramKey << 3) >> (4 - (palette->mFormat == G3_TEX_FORMAT_PLTT4));
         CTexture *texture = mTextureData->mTexture;
         reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & ~0xe0000000 | (texture->mFormat << 0x1a) | 0x40000000 |
                                 (texture->mWidthCode << 0x14) | (texture->mHeightCode << 0x17) | 0x30000 | 0x20000000;

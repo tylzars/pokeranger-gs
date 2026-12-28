@@ -103,7 +103,7 @@ s32 CDownloadMissionRestartScene::Update() {
                             break;
                         case BACKUP_ERROR_HEADER_READ:
                         case BACKUP_ERROR_DATA_READ:
-                        case 0xb:
+                        case BACKUP_ERROR_DATA_CHECKSUM:
                             mState = DOWNLOAD_RESTART_STATE_ERASE;
                             break;
                     }

@@ -82,13 +82,13 @@ s32 EncryptCode(struct CipherState *state, u8 *source, u8 *dest, u32 size) {
     FillInvertedBytes((u32 *) inverted);
     for (offset = 0; offset < size; offset += 4) {
         switch (GetInstructionKind(*(u32 *) &source[offset])) {
-            case 1:
-            case 2: {
+            case INSTRUCTION_KIND_BLX:
+            case INSTRUCTION_KIND_BL: {
                 u32 word = *(u32 *) &dest[offset] = *(u32 *) &source[offset];
                 state->mFeedback += ((word & 0xff000000) ^ 0x1000000) >> 0x18;
                 *(u32 *) &dest[offset] = (word & 0xff000000) ^ 0x1000000 | (word & -0xff000001) + 0x582 & -0xff000001;
             } break;
-            case 3:
+            case INSTRUCTION_KIND_B:
                 *(u32 *) &source[offset] ^= 0x1000000;
             default:
                 state->mFeedback = source[offset] ^ GetNextCipherByte(state);
@@ -129,13 +129,13 @@ s32 DecryptCode(struct CipherState *state, u8 *source, u8 *dest, u32 size) {
     for (offset = 0; offset < size; offset += 4) {
         u32 word = *(u32 *) &source[offset];
         switch (GetInstructionKind(word)) {
-            case 1:
-            case 3:
+            case INSTRUCTION_KIND_BLX:
+            case INSTRUCTION_KIND_B:
                 state->mFeedback += word >> 0x18;
                 *(u32 *) (&dest[offset]) =
                     (word & 0xff000000) ^ 0x1000000 | (word & -0xff000001) + 0xfffffa7e & -0xff000001;
                 break;
-            case 2:
+            case INSTRUCTION_KIND_BL:
                 DecryptWord(state, &source[offset], &dest[offset], inverted);
                 *(u32 *) &source[offset] ^= 0x1000000;
                 break;

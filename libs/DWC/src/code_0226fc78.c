@@ -44,12 +44,12 @@ s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http) {
 
     alloc = createParams->mAlloc;
     if (gAuthGlobals.mAuth != 0) {
-        return 2;
+        return DWC_AUTH_ERROR_ALLOC;
     }
     auth = alloc("ALLOC DWCauth", 0x13f4);
     gAuthGlobals.mAuth = auth;
     if (auth == 0) {
-        return 2;
+        return DWC_AUTH_ERROR_ALLOC;
     }
     MI_CpuFill8(auth, 0, sizeof(*auth));
     gAuthGlobals.mAuth->mHttp = http;
@@ -62,12 +62,12 @@ s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http) {
     gAuthGlobals.mAuth->mCreateParams.mGsbrcdRest[0xa] = 0;
     gAuthGlobals.mAuth->mError = DWCi_Auth_Start(1);
     error = gAuthGlobals.mAuth->mError;
-    if (error != 0) {
+    if (error != DWC_AUTH_ERROR_NONE) {
         return error;
     }
     gAuthGlobals.mIsWfc = 0;
     DWCi_Auth_StartThread();
-    return 0;
+    return DWC_AUTH_ERROR_NONE;
 }
 
 void DWCi_Auth_StartThread(void) {
@@ -116,7 +116,7 @@ s32 DWC_Auth_GetError(void) {
     s32 error;
 
     if (gAuthGlobals.mAuth == NULL) {
-        return 0x16;
+        return DWC_AUTH_ERROR_NOT_CREATED;
     }
     OS_LockMutex(&gAuthGlobals.mAuth->mMutex);
     error = gAuthGlobals.mAuth->mError;
@@ -153,8 +153,8 @@ s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash) {
     auth = gAuthGlobals.mAuth;
     gAuthHttpParam.mAlloc = (void *(*) (char *, s32)) auth->mCreateParams.mAlloc;
     gAuthHttpParam.mFree = (void (*)(char *, void *, s32)) auth->mCreateParams.mFree;
-    if (DWC_Http_Create(auth->mHttp, &gAuthHttpParam) != 0) {
-        return 4;
+    if (DWC_Http_Create(auth->mHttp, &gAuthHttpParam) != DWC_HTTP_RESULT_READY) {
+        return DWC_AUTH_ERROR_START_FAILED;
     }
     if (getWiFiInfoFromFlash == 1) {
         DWCi_BM_GetWiFiInfo(&gAuthGlobals.mWiFiInfo);
@@ -163,14 +163,14 @@ s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash) {
     gAuthGlobals.mAuth->mError = DWCi_Auth_Prepare_FirstPost(postAuth->mHttp, &postAuth->mCreateParams.mGsbrcd,
                                                              &postAuth->mCreateParams.mIngamesn);
     errorAuth = gAuthGlobals.mAuth;
-    if (errorAuth->mError != 0) {
-        return 4;
+    if (errorAuth->mError != DWC_AUTH_ERROR_NONE) {
+        return DWC_AUTH_ERROR_START_FAILED;
     }
     if (DWC_Http_FinishHeader(errorAuth->mHttp) != 0) {
-        return 4;
+        return DWC_AUTH_ERROR_START_FAILED;
     }
     DWC_Http_StartThread(gAuthGlobals.mAuth->mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-    return 0;
+    return DWC_AUTH_ERROR_NONE;
 }
 
 void DWCi_Auth_Thread(void *authAddress) {
@@ -181,23 +181,23 @@ void DWCi_Auth_Thread(void *authAddress) {
 
     while (1) {
         JoinHttpThread(gAuthGlobals.mAuth->mHttp);
-        if (gAuthGlobals.mAuth->mHttp->mResult != 8) {
+        if (gAuthGlobals.mAuth->mHttp->mResult != DWC_HTTP_RESULT_SUCCEEDED) {
             gAuthGlobals.mAuth->mReturncode = 0x4e84;
             r = gAuthGlobals.mAuth->mHttp->mResult;
-            if (r == 7) {
-                DWCi_Auth_SetError(20);
+            if (r == DWC_HTTP_RESULT_ABORTED) {
+                DWCi_Auth_SetError(DWC_AUTH_ERROR_ABORTED);
                 return;
             }
             if (n > 2) {
-                if (r == 2) {
-                    DWCi_Auth_SetError(9);
+                if (r == DWC_HTTP_RESULT_RESOLVE_FAILED) {
+                    DWCi_Auth_SetError(DWC_AUTH_ERROR_RESOLVE_FAILED);
                     return;
                 }
-                if (r == 3) {
-                    DWCi_Auth_SetError(11);
+                if (r == DWC_HTTP_RESULT_CONNECT_FAILED) {
+                    DWCi_Auth_SetError(DWC_AUTH_ERROR_CONNECT_FAILED);
                     return;
                 }
-                DWCi_Auth_SetError(13);
+                DWCi_Auth_SetError(DWC_AUTH_ERROR_HTTP_FAILED);
                 return;
             }
             x = 1;
@@ -205,18 +205,18 @@ void DWCi_Auth_Thread(void *authAddress) {
         } else {
             r = ParseAuthHttpResult();
             switch (r) {
-                case 21:
-                    DWCi_Auth_SetError(21);
+                case DWC_AUTH_ERROR_SUCCEEDED:
+                    DWCi_Auth_SetError(DWC_AUTH_ERROR_SUCCEEDED);
                     return;
-                case 16:
+                case DWC_AUTH_ERROR_REMAKE_ID:
                     if (n > 2) {
-                        DWCi_Auth_SetError(16);
+                        DWCi_Auth_SetError(DWC_AUTH_ERROR_REMAKE_ID);
                         return;
                     }
                     x = 0;
                     n++;
                     break;
-                case 17:
+                case DWC_AUTH_ERROR_WIFI_INFO_RESET:
                     DWCi_Auth_SetError(r);
                     return;
                 default:
@@ -235,7 +235,7 @@ void DWCi_Auth_Thread(void *authAddress) {
             if (gAuthGlobals.mAuth->mAbort == 1) {
                 gAuthGlobals.mAuth->mReturncode = 0x4e84;
                 OS_UnlockMutex(&gAuthGlobals.mAuth->mMutex);
-                DWCi_Auth_SetError(20);
+                DWCi_Auth_SetError(DWC_AUTH_ERROR_ABORTED);
                 return;
             }
             OS_UnlockMutex(&gAuthGlobals.mAuth->mMutex);
@@ -244,7 +244,7 @@ void DWCi_Auth_Thread(void *authAddress) {
         ReleaseHttp(gAuthGlobals.mAuth->mHttp);
         OS_LockMutex(&gAuthGlobals.mAuth->mMutex);
         gAuthGlobals.mAuth->mError = DWCi_Auth_Start(x);
-        if (gAuthGlobals.mAuth->mError != 0) {
+        if (gAuthGlobals.mAuth->mError != DWC_AUTH_ERROR_NONE) {
             gAuthGlobals.mAuth->mReturncode = 0x4e84;
             OS_UnlockMutex(&gAuthGlobals.mAuth->mMutex);
             return;
@@ -260,45 +260,45 @@ s32 ParseAuthHttpResult(void) {
 
     if (DWC_Http_ParseResult(gAuthGlobals.mAuth->mHttp, 0) != 1) {
         gAuthGlobals.mAuth->mReturncode = 0x4e84;
-        return 14;
+        return DWC_AUTH_ERROR_PARSE_FAILED;
     }
-    if (DWCi_Auth_FillResult() != 0) {
-        return 14;
+    if (DWCi_Auth_FillResult() != DWC_AUTH_ERROR_NONE) {
+        return DWC_AUTH_ERROR_PARSE_FAILED;
     }
     if (gAuthGlobals.mAuth->mReturncode < 0x4e84) {
         if (gAuthGlobals.mAuth->mReturncode == 0x4e22) {
             p = f("ALLOC bmwork", 0x71f);
             if (p == NULL) {
                 gAuthGlobals.mAuth->mReturncode = 0x4e84;
-                return 2;
+                return DWC_AUTH_ERROR_ALLOC;
             }
             if (DWCi_AUTH_UpDateWiFiID(&gAuthGlobals.mWiFiInfo, (u8 *) (((u32) p + 31) & ~31)) != 1) {
                 g("FREE bmwork", p, 0);
                 gAuthGlobals.mAuth->mReturncode = 0x4e84;
-                return 15;
+                return DWC_AUTH_ERROR_WIFI_ID_UPDATE_FAILED;
             }
             g("FREE bmwork", p, 0);
         }
-        return 21;
+        return DWC_AUTH_ERROR_SUCCEEDED;
     } else {
         switch (gAuthGlobals.mAuth->mReturncode) {
             case 0x4e88:
                 DWCi_AUTH_RemakeWiFiID(&gAuthGlobals.mWiFiInfo);
                 gAuthGlobals.mAuth->mReturncode = 0x4e88;
-                return 16;
+                return DWC_AUTH_ERROR_REMAKE_ID;
             case 0x4e8c:
                 p = f("ALLOC bmwork", 0x700);
                 if (p == NULL) {
                     gAuthGlobals.mAuth->mReturncode = 0x4e8c;
-                    return 17;
+                    return DWC_AUTH_ERROR_WIFI_INFO_RESET;
                 }
                 WriteNewWiFiInfoToNvram((void *) (((u32) p + 31) & ~31));
                 g("FREE bmwork", p, 0);
                 gAuthGlobals.mAuth->mReturncode = 0x4e8c;
-                return 17;
+                return DWC_AUTH_ERROR_WIFI_INFO_RESET;
         }
     }
-    return 18;
+    return DWC_AUTH_ERROR_SERVER_ERROR;
 }
 
 extern s32 gNetcheckRedirected;
@@ -316,20 +316,20 @@ s32 DWCi_Auth_FillResult(void) {
     v = StrtolBase10(DWC_Http_GetResult(gAuthGlobals.mAuth->mHttp, "httpresult"));
     if (gLibErrorCode == 0x22) {
         gAuthGlobals.mAuth->mReturncode = 0x4e85;
-        return 12;
+        return DWC_AUTH_ERROR_BAD_RESPONSE;
     }
-    if (v != 200) {
+    if (v != DWC_HTTP_STATUS_OK) {
         gAuthGlobals.mAuth->mReturncode = v + 23000;
-        return 18;
+        return DWC_AUTH_ERROR_SERVER_ERROR;
     }
     if (DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "returncd", gAuthGlobals.mAuth->mRetcode, 4) <= 0) {
         gAuthGlobals.mAuth->mReturncode = 0x4e85;
-        return 14;
+        return DWC_AUTH_ERROR_PARSE_FAILED;
     }
     v = strtol(gAuthGlobals.mAuth->mRetcode, &s, 10);
     if (s != gAuthGlobals.mAuth->mRetcode + strlen(gAuthGlobals.mAuth->mRetcode)) {
         gAuthGlobals.mAuth->mReturncode = 0x4e85;
-        return 12;
+        return DWC_AUTH_ERROR_BAD_RESPONSE;
     }
     gAuthGlobals.mAuth->mReturncode = v + 20000;
     if (v < 100) {
@@ -350,7 +350,7 @@ s32 DWCi_Auth_FillResult(void) {
             gAuthGlobals.mAuthState = 2;
         }
     }
-    return 0;
+    return DWC_AUTH_ERROR_NONE;
 }
 
 s32 DWCi_Auth_Prepare_FirstPost(struct Http *http, char *gsbrcd, u16 *ingamesn) {
@@ -358,33 +358,33 @@ s32 DWCi_Auth_Prepare_FirstPost(struct Http *http, char *gsbrcd, u16 *ingamesn) 
 
     if (gAuthGlobals.mWiFiInfo.mAttestedUserId == 0) {
         if (DWC_Http_Add_PostBase64Item(http, "action", "acctcreate", strlen("acctcreate")) != 0) {
-            return 8;
+            return DWC_AUTH_ERROR_POST_ITEMS;
         }
     } else {
         if (DWC_Http_Add_PostBase64Item(http, "action", "login", strlen("login")) != 0) {
-            return 8;
+            return DWC_AUTH_ERROR_POST_ITEMS;
         }
         if (DWC_Http_Add_PostBase64Item(http, "gsbrcd", gsbrcd, strlen(gsbrcd)) != 0) {
-            return 8;
+            return DWC_AUTH_ERROR_POST_ITEMS;
         }
     }
     if (FillAuthPostData(&postData, &gAuthGlobals.mWiFiInfo) == 0) {
-        return 5;
+        return DWC_AUTH_ERROR_WIFI_INFO;
     }
     if (AddAuthPostItems(http, &postData, gNetcheckRedirected) == 0) {
-        return 8;
+        return DWC_AUTH_ERROR_POST_ITEMS;
     }
     if (gAuthGlobals.mIsWfc == 1) {
         if (DWC_Http_Add_PostBase64Item(http, "iswfc", "Y", strlen("Y")) != 0) {
-            return 8;
+            return DWC_AUTH_ERROR_POST_ITEMS;
         }
     }
     if (wcslen(ingamesn) != 0) {
         if (DWC_Http_Add_PostBase64Item(http, "ingamesn", ingamesn, wcslen(ingamesn) * 2) != 0) {
-            return 8;
+            return DWC_AUTH_ERROR_POST_ITEMS;
         }
     }
-    return 0;
+    return DWC_AUTH_ERROR_NONE;
 }
 
 void DWCi_Auth_SetError(s32 error) {

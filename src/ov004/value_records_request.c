@@ -19,7 +19,7 @@ void InitValueRecordsRequest(void) {
     gValueRecordsRequest = AllocZeroedExpHeapBlock(sizeof(ValueRecordsRequest), 4);
     gValueRecordsRequestSucceeded = 0;
     MIi_CpuClear16(0, &item, sizeof(item));
-    item.mItemType = 0x50;
+    item.mItemType = ESSID_ITEM_TYPE_DEVICE_NAME;
     item.mItemLength = sizeof(gNintendoDsItemBytes);
     MI_CpuCopy8(gNintendoDsItemBytes, item.mItemBytes, sizeof(gNintendoDsItemBytes));
     gValueRecordsRequest->mWantedRecordMask = VALUE_RECORD_MASK_KEY_SET_FIRST | VALUE_RECORD_MASK_KEY_SET_SECOND;

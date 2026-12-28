@@ -14,6 +14,12 @@
 #define NAME_ENTRY_US_STEP_CLOSE 2
 // CNameEntryUsScene.mChoiceIndex
 #define NAME_ENTRY_US_CHOICE_ACCEPT 0
+// The button ids of CNameEntryUsScene after the character keys
+#define NAME_ENTRY_US_BUTTON_VOICED_MARK 72
+#define NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK 73
+#define NAME_ENTRY_US_BUTTON_ERASE 74
+#define NAME_ENTRY_US_BUTTON_SPACE 75
+#define NAME_ENTRY_US_BUTTON_FINISH 76
 #define NAME_ENTRY_US_CHOICE_BACK 1
 class CNameEntryUsScene : public CScene {
 public:

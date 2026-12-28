@@ -6,6 +6,8 @@
 #include "access_point_state.h"
 #include "code_0226d6a4.h"
 #include "access_point_manager.h"
+#include "code_0226d5b8.h"
+#include "code_0226ccd0.h"
 
 BOOL DWC_AC_Destroy(void) {
     u8 phase;
@@ -39,7 +41,7 @@ void SetSpecifiedAp(const u8 *ssid, const u8 *wepKey, s32 wepMode) {
     s32 keyLength;
 
     work = DWCi_AC_GetMemPtr(AC_MEM_WORK);
-    work->mConnectType = 1;
+    work->mConnectType = AUTO_CONNECT_TYPE_USER_FIRST;
     MI_CpuFill8(work, 0, 0xf0);
     for (i = 0; i < 0x20; i++) {
         if (ssid[i] == 0) {
@@ -47,13 +49,13 @@ void SetSpecifiedAp(const u8 *ssid, const u8 *wepKey, s32 wepMode) {
         }
         work->mUserInfo[0].mSsids[0][i] = ssid[i];
     }
-    if (wepKey == 0 || wepMode == 0) {
-        work->mUserInfo[0].mWepMode = 0;
+    if (wepKey == 0 || wepMode == AP_WEP_MODE_NONE) {
+        work->mUserInfo[0].mWepMode = AP_WEP_MODE_NONE;
         return;
     }
-    if (wepMode == 1) {
+    if (wepMode == AP_WEP_MODE_KEY_5_BYTES) {
         keyLength = 5;
-    } else if (wepMode == 2) {
+    } else if (wepMode == AP_WEP_MODE_KEY_13_BYTES) {
         keyLength = 0xd;
     } else {
         keyLength = 0x10;

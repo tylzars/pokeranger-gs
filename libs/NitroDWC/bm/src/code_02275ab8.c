@@ -24,10 +24,10 @@ void DWC_InitInetEx(DWCInetControl *inetCntl, s32 dmaNo, s32 powerMode, s32 sslT
     MI_CpuFill8(inetCntl, 0, sizeof(DWCInetControl));
     inetCntl->mDmaNo = dmaNo;
     inetCntl->mPowerMode = 1;
-    inetCntl->mState = 1;
+    inetCntl->mState = INET_STATE_IDLE;
     inetCntl->mOnline = 0;
     inetCntl->mSkipsUsbApSearch = 0;
-    inetCntl->mUsbApSearchState = 0;
+    inetCntl->mUsbApSearchState = USB_AP_SEARCH_STATE_NONE;
     gInetGlobals.mInetControl = inetCntl;
     SetSslLowThreadPriority(sslThreadPriority);
 }

@@ -742,13 +742,13 @@ s32 AdvanceStepByKind(s32 mode, PacketBuffer *buffer, s32 *attempts, PacketTag *
     }
     kind = SwapBytes16(header->mKind);
     switch (kind) {
-        case 0x1010:
+        case ESSID_PACKET_KIND_ITEM_CHAIN_REPLY:
             mode = AdvanceStepForItemChainReply(mode, buffer, attempts, list);
             break;
-        case 0x2010:
+        case ESSID_PACKET_KIND_RECORDS_REPLY:
             mode = AdvanceStepForRecordsReply(mode, buffer, attempts, list);
             break;
-        case 0x3010:
+        case ESSID_PACKET_KIND_FINISH_REPLY:
             mode = AdvanceStepForFinishReply(mode, buffer, attempts, list);
             break;
     }
@@ -902,7 +902,7 @@ s32 CheckPacketAndXorPayload(Packet *packet) {
     if (result != 0) {
         return result;
     }
-    if (SwapBytes16(packet->mKind) == 0x1000) {
+    if (SwapBytes16(packet->mKind) == ESSID_PACKET_KIND_ITEM_CHAIN) {
         CopyBytes(gSavedTagBytes, tag, 8);
     }
     if ((SwapBytes16(packet->mFlags) & 0xf) == 0) {
@@ -947,7 +947,7 @@ s32 CheckTagAgainstSavedBytesOrFirstRequest(s32 kind, const u8 *tag) {
         if (CompareBytes(gSavedTagBytes, tag, 6) != 0) {
             result = 1;
         }
-    } else if (kind != 0x1000) {
+    } else if (kind != ESSID_PACKET_KIND_ITEM_CHAIN) {
         result = 2;
     }
     return result;
@@ -1094,27 +1094,27 @@ s32 ParseSingleValueItems(PacketItem *container, SingleValueRecord *record) {
     while (1) {
         length = SwapBytes16(item->mLength);
         switch (item->mType) {
-            case 0x30:
-            case 0x40:
+            case RECORD_ITEM_SINGLE_VALUE_FIRST:
+            case RECORD_ITEM_SINGLE_VALUE_SECOND:
                 if (length > 0x40) {
                     return -1;
                 }
                 break;
-            case 0x35:
-            case 0x45:
+            case RECORD_ITEM_SINGLE_STRING_FIRST:
+            case RECORD_ITEM_SINGLE_STRING_SECOND:
                 if (length > 0x21) {
                     return -1;
                 }
                 break;
         }
         switch (item->mType) {
-            case 0x30:
-            case 0x40:
+            case RECORD_ITEM_SINGLE_VALUE_FIRST:
+            case RECORD_ITEM_SINGLE_VALUE_SECOND:
                 CopyBytes(record->mValue, item->mValue, length);
                 record->mValueLength = length;
                 break;
-            case 0x35:
-            case 0x45:
+            case RECORD_ITEM_SINGLE_STRING_FIRST:
+            case RECORD_ITEM_SINGLE_STRING_SECOND:
                 if (length != 0 && item->mValue[length - 1] != 0) {
                     return -1;
                 }
@@ -1214,7 +1214,7 @@ s32 FindItemAndParseSubItems(s32 index, PacketItem *item, s32 remaining, ParsedI
 
 s32 IsKeyStreamAcceptedBitSet(u32 flags) {
     BOOL result = FALSE;
-    if (flags & 0x10) {
+    if (flags & ESSID_PACKET_FLAG_ACCEPTS_KEY_STREAM) {
         result = TRUE;
     }
     return result;
@@ -1268,7 +1268,7 @@ s32 SendItemChainPacket(SendPacketScratch *buf, PacketTag *list, s32 descriptor)
     container->mLength = PacketSwapBytes16(fields.mPayloadLength);
     fields.mPayloadLength += 4;
     FillPayloadRecord(0, payloadRecord, container, &fields.mPayloadLength, &fields.mFlags, &fields.mPayloadCrc);
-    fields.mFlags |= 0x10;
+    fields.mFlags |= ESSID_PACKET_FLAG_ACCEPTS_KEY_STREAM;
     if (XorAndSwapBytesWithKey(tag, 8, "MELCO", 6) != 0) {
         SetErrorCode(ESSID_ERROR_ALLOC_FAILED);
         if (container != NULL) {
@@ -1276,8 +1276,8 @@ s32 SendItemChainPacket(SendPacketScratch *buf, PacketTag *list, s32 descriptor)
         }
         return -1;
     }
-    FillPacketHeader(packetBuffer, 0x1000, fields.mPayloadLength, fields.mFlags, fields.mPayloadCrc,
-                     ESSID_PACKET_MAGIC_BYTE, tag);
+    FillPacketHeader(packetBuffer, ESSID_PACKET_KIND_ITEM_CHAIN, fields.mPayloadLength, fields.mFlags,
+                     fields.mPayloadCrc, ESSID_PACKET_MAGIC_BYTE, tag);
     fields.mPayloadLength += 0x18;
     SendPacket(packetBuffer, fields.mPayloadLength, 0xff, descriptor);
     if (container != NULL) {
@@ -1311,8 +1311,8 @@ s32 SendWantedMaskPacket(SendPacketScratch *buf, PacketTag *list, s32 descriptor
         SetErrorCode(ESSID_ERROR_ALLOC_FAILED);
         return -1;
     }
-    FillPacketHeader(packetBuffer, 0x2000, fields.mPayloadLength, fields.mFlags, fields.mPayloadCrc,
-                     ESSID_PACKET_MAGIC_BYTE, tag);
+    FillPacketHeader(packetBuffer, ESSID_PACKET_KIND_WANTED_MASK, fields.mPayloadLength, fields.mFlags,
+                     fields.mPayloadCrc, ESSID_PACKET_MAGIC_BYTE, tag);
     fields.mPayloadLength += 0x18;
     SendPacket(packetBuffer, fields.mPayloadLength, 0, descriptor);
     return 0;
@@ -1325,7 +1325,7 @@ s32 SendFinishPacket(SendPacketScratch *buf, PacketTag *list, s32 descriptor) {
     FillBytes2(packetBuffer, 0, 0x5dc);
     CopyBytes(tagBytes, &list[2], 8);
     XorAndSwapBytesWithKey(tagBytes, 8, "MELCO", GetStringLength2("MELCO"));
-    FillPacketHeader(packetBuffer, 0x3000, 0, 0, 0, ESSID_PACKET_MAGIC_BYTE, tagBytes);
+    FillPacketHeader(packetBuffer, ESSID_PACKET_KIND_FINISH, 0, 0, 0, ESSID_PACKET_MAGIC_BYTE, tagBytes);
     SendPacket(packetBuffer, 0x18, 0, descriptor);
     return 0;
 }
@@ -1361,7 +1361,7 @@ s16 BuildTwoItemChain(void *buffer) {
 void FillPayloadRecord(s32 useKeyStream, void *destination, const void *source, s16 *length, s16 *flags, s8 *crc) {
     PayloadRecord *record = destination;
     if (useKeyStream == 1) {
-        *flags = 1;
+        *flags = ESSID_PACKET_FLAG_ENCRYPTED;
         XorBytesWithRandomKeyStreamAndComputeCrc(source, record->mBytes, *length, crc, record->mKeyPrefix,
                                                  gSavedTagBytes, 8);
         record->mLength = PacketSwapBytes16(*length);

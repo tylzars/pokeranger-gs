@@ -59,3 +59,15 @@
 #define SCENE_ID_DOWNLOAD_MISSION_END 0x37
 #define SCENE_ID_COMMU_ERROR_MESSAGE 0x38
 #define SCENE_ID_RETRY 0x39
+// The items of the field menu: CFieldMenuScene.mChosenItem and mCursorIndex, and scene argument 0 when the menu opens
+#define FIELD_MENU_ITEM_NONE -1
+#define FIELD_MENU_ITEM_PLAYER_STATUS 0
+#define FIELD_MENU_ITEM_RELEASE 1
+#define FIELD_MENU_ITEM_STYLER_CUSTOM 2
+#define FIELD_MENU_ITEM_SIGN_MEMO 3
+#define FIELD_MENU_ITEM_QUEST 4
+#define FIELD_MENU_ITEM_BROWSER 5
+#define FIELD_MENU_ITEM_MAP 6
+#define FIELD_MENU_ITEM_DICTIONARY 7
+#define FIELD_MENU_ITEM_SUSPEND 8
+#define FIELD_MENU_ITEM_BACK 9

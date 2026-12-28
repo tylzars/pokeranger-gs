@@ -104,7 +104,7 @@ s32 CFieldMenuSuspendScene::Update() {
             return -2;
         }
         if (state == FIELD_MENU_SUSPEND_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
-            gSaveData.SetSceneArg(0, 8);
+            gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_SUSPEND);
             return SCENE_ID_FIELD_MENU;
         }
     }

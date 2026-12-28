@@ -151,7 +151,7 @@ s32 StartSvcLocRequest(const char *service, void *result) {
         httpParam.mIgnoreCa = 0;
     }
     httpParam.mTimeoutMillis = 20000;
-    if (DWC_Http_Create(&work->mHttp, &httpParam) != 0) {
+    if (DWC_Http_Create(&work->mHttp, &httpParam) != DWC_HTTP_RESULT_READY) {
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }

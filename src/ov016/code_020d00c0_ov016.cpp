@@ -106,7 +106,7 @@ void CFieldMenuScene::LoadResource() {
     self->mCanSuspend = openBits & 0x20;
     messages->FindOrLoad(0x10000e5);
     self->mState = FIELD_MENU_SCENE_STATE_INPUT;
-    self->mChosenItem = -1;
+    self->mChosenItem = FIELD_MENU_ITEM_NONE;
     self->mMenuManager.Init(1, 0);
     self->mMenuManager.StartLoadMenu(0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
     self->mMenuManager.SetButtonAnimation(0, 1, gSaveData.GetPlayerSex());
@@ -201,7 +201,7 @@ s32 CFieldMenuScene::Update() {
     mPartyList.NopPartyList();
     if (mState == FIELD_MENU_SCENE_STATE_INPUT) {
         s32 nextIndex = -1;
-        mChosenItem = -1;
+        mChosenItem = FIELD_MENU_ITEM_NONE;
         mNextSceneId = -2;
         s32 upItems[9] = {-1, -1, 0, 1, 2, 3, 4, 5, 6};
         s32 downItems[9] = {2, 3, 4, 5, 6, 7, 8, 8, -1};
@@ -210,12 +210,13 @@ s32 CFieldMenuScene::Update() {
         CPadKey *keys = &gKeyInput.mPad;
         if (keys->GetPressedKeys(0x40) || keys->GetRepeatedKeys(0x40)) {
             nextIndex = upItems[mCursorIndex];
-            if (nextIndex == 6 && (mPrevCursorIndex == 6 || mPrevCursorIndex == 7)) {
+            if (nextIndex == FIELD_MENU_ITEM_MAP &&
+                (mPrevCursorIndex == FIELD_MENU_ITEM_MAP || mPrevCursorIndex == FIELD_MENU_ITEM_DICTIONARY)) {
                 nextIndex = mPrevCursorIndex;
             }
         } else if (keys->GetPressedKeys(0x80) || keys->GetRepeatedKeys(0x80)) {
             nextIndex = downItems[mCursorIndex];
-            if (nextIndex == 8 && mCanSuspend == 0) {
+            if (nextIndex == FIELD_MENU_ITEM_SUSPEND && mCanSuspend == 0) {
                 nextIndex = -1;
             }
         } else if (keys->GetPressedKeys(0x20) || keys->GetRepeatedKeys(0x20)) {
@@ -250,17 +251,15 @@ s32 CFieldMenuScene::Update() {
             }
         }
         if (!mMenuManager.GetPressedButtonId(1)) {
-            mChosenItem = 9;
+            mChosenItem = FIELD_MENU_ITEM_BACK;
         }
         if (gKeyInput.mPad.GetPressedKeys(2)) {
-            mChosenItem = 9;
+            mChosenItem = FIELD_MENU_ITEM_BACK;
         } else if (gKeyInput.mPad.GetPressedKeys(1)) {
             mChosenItem = mCursorIndex;
         }
-// items: 0 player status, 1 release, 2 styler custom, 3 sign memo, 4 quest, 5 browser, 6 map, 7 dictionary, 8
-// suspend, 9 back to the field
         switch (mChosenItem) {
-            case 0:
+            case FIELD_MENU_ITEM_PLAYER_STATUS:
                 mMenuManager.QueueScreenCopy(0, 1);
                 mMenuManager.ClearLabel(0, 11, 0);
                 mMenuManager.PrintLabelText(0, 11, messages->GetMessage(0x010000e5, 1), 43, 2, 1, 1, FALSE);
@@ -270,7 +269,7 @@ s32 CFieldMenuScene::Update() {
                 sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_PLAYER_STATUS;
                 break;
-            case 1:
+            case FIELD_MENU_ITEM_RELEASE:
                 mMenuManager.QueueScreenCopy(0, 3);
                 mMenuManager.ClearLabel(0, 12, 0);
                 mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x010000e5, 3), 41, 2, 1, 1, FALSE);
@@ -279,7 +278,7 @@ s32 CFieldMenuScene::Update() {
                 sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_RELEASE;
                 break;
-            case 2:
+            case FIELD_MENU_ITEM_STYLER_CUSTOM:
                 if (mCanOpenStylerCustom) {
                     mMenuManager.QueueScreenCopy(0, 5);
                     mMenuManager.ClearLabel(0, 13, 0);
@@ -293,7 +292,7 @@ s32 CFieldMenuScene::Update() {
                     sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
-            case 3:
+            case FIELD_MENU_ITEM_SIGN_MEMO:
                 if (mCanOpenSignMemo) {
                     mMenuManager.QueueScreenCopy(0, 7);
                     mMenuManager.ClearLabel(0, 14, 0);
@@ -306,7 +305,7 @@ s32 CFieldMenuScene::Update() {
                     sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
-            case 4:
+            case FIELD_MENU_ITEM_QUEST:
                 if (mCanOpenQuest) {
                     mMenuManager.QueueScreenCopy(0, 9);
                     mMenuManager.ClearLabel(0, 15, 0);
@@ -319,7 +318,7 @@ s32 CFieldMenuScene::Update() {
                     sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
-            case 5:
+            case FIELD_MENU_ITEM_BROWSER:
                 if (mCanOpenBrowser) {
                     mMenuManager.QueueScreenCopy(0, 11);
                     mMenuManager.ClearLabel(0, 16, 0);
@@ -333,7 +332,7 @@ s32 CFieldMenuScene::Update() {
                     sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
-            case 6:
+            case FIELD_MENU_ITEM_MAP:
                 if (mCanOpenMap) {
                     mMenuManager.QueueScreenCopy(0, 13);
                     mMenuManager.ClearLabel(0, 17, 0);
@@ -347,7 +346,7 @@ s32 CFieldMenuScene::Update() {
                     sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
-            case 7:
+            case FIELD_MENU_ITEM_DICTIONARY:
                 if (mCanOpenDictionary) {
                     mMenuManager.QueueScreenCopy(0, 15);
                     mMenuManager.ClearLabel(0, 18, 0);
@@ -360,7 +359,7 @@ s32 CFieldMenuScene::Update() {
                     sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
-            case 8:
+            case FIELD_MENU_ITEM_SUSPEND:
                 if (mCanSuspend) {
                     mMenuManager.QueueScreenCopy(0, 17);
                     mMenuManager.ClearLabel(0, 19, 0);
@@ -370,7 +369,7 @@ s32 CFieldMenuScene::Update() {
                     mNextSceneId = SCENE_ID_FIELD_MENU_SUSPEND;
                 }
                 break;
-            case 9:
+            case FIELD_MENU_ITEM_BACK:
                 sound->StartSeqArc(SE_MEN_CLOSE_01);
                 mMenuManager.SetButtonAnimation(0, 0, 1);
                 mNextSceneId = SCENE_ID_FIELD;

@@ -2,12 +2,13 @@
 #include "ov004/code_0226c000.h"
 #include "code_02079d64.h"
 #include "code_0226c980.h"
+#include "ov004/code_02288a84_types.h"
 
 s32 GetApType(void) {
     s32 apType;
     u32 phase;
 
-    apType = 0xff;
+    apType = INET_AP_TYPE_UNKNOWN;
     phase = DWCi_AC_GetPhase();
     if (phase >= 0xa && phase <= 0x10) {
         apType = gAutoConnectMemoryBlocks.mHold->mApType;
@@ -26,7 +27,7 @@ s32 CopyApPostalCode(u8 *postalCode) {
     if (phase >= 0xa && phase <= 0x10) {
         hold = gAutoConnectMemoryBlocks.mHold;
         apType = hold->mApType;
-        if (apType == 4 || apType == 8) {
+        if (apType == INET_AP_TYPE_NDWCSHAP || apType == INET_AP_TYPE_SEARCHED) {
             MI_CpuCopy8(hold->mPostalCode, postalCode, 0xa);
             isCopied = 1;
         }

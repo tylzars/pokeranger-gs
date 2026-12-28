@@ -4,6 +4,12 @@
 #include "code_02271c74.h"
 #include "ov004/code_02285ce0_types.h"
 
+// UpdateDownloadAuth
+#define DOWNLOAD_AUTH_NONE 0
+#define DOWNLOAD_AUTH_RUNNING 2
+#define DOWNLOAD_AUTH_DONE 3
+#define DOWNLOAD_AUTH_FAILED 4
+#define DOWNLOAD_AUTH_ABORTED 5
 typedef void (*DownloadCallback)(s32 requestType, s32 error, s32 returnCode);
 typedef void (*DownloadEndCallback)(void);
 

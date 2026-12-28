@@ -35,22 +35,22 @@ s32 UpdateDownloadAuth(void) {
     s32 response[113];
 
     if (gDownloadAuthWork == NULL) {
-        return 0;
+        return DOWNLOAD_AUTH_NONE;
     }
     state = DWC_Auth_GetError();
     switch (state) {
-        case 0:
-            return 2;
-        case 0x15:
+        case DWC_AUTH_ERROR_NONE:
+            return DOWNLOAD_AUTH_RUNNING;
+        case DWC_AUTH_ERROR_SUCCEEDED:
             DWC_Auth_Destroy();
             DWC_Free(4, gDownloadAuthWork, 0x1e20);
             gDownloadAuthWork = NULL;
-            return 3;
-        case 0x14:
+            return DOWNLOAD_AUTH_DONE;
+        case DWC_AUTH_ERROR_ABORTED:
             DWC_Auth_Destroy();
             DWC_Free(4, gDownloadAuthWork, 0x1e20);
             gDownloadAuthWork = NULL;
-            return 5;
+            return DOWNLOAD_AUTH_ABORTED;
         default:
             DWC_Auth_GetResult(response);
             DWC_Auth_Destroy();
@@ -58,6 +58,6 @@ s32 UpdateDownloadAuth(void) {
             errorCode = response[0];
             gDownloadAuthWork = NULL;
             DWCi_SetError(2, errorCode);
-            return 4;
+            return DOWNLOAD_AUTH_FAILED;
     }
 }

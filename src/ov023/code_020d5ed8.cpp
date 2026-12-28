@@ -137,7 +137,7 @@ void WaterBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
             reg_G2_BG3CNT =
                 (reg_G2_BG3CNT & 0x43) | (screenSize << 0xe) | (firstFileId << 7) | 0x600 | (mNextCharBase << 2);
             break;
-        case 0x13:
+        case WATER_BG3_SQUARE:
             reg_G2_BG3CNT =
                 (reg_G2_BG3CNT & 0x43) |
                 (FindScreenSize(gWaterBackgroundSquareSizes, screenData->mWidth, screenData->mHeight) << 0xe) | 0x600 |

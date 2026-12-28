@@ -298,7 +298,7 @@ s32 CReleaseScene::Update() {
         if (mSlotCount == 8) {
             return SCENE_ID_FIELD;
         }
-        gSaveData.SetSceneArg(0, 1);
+        gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_RELEASE);
         return SCENE_ID_FIELD_MENU;
     }
     return -2;

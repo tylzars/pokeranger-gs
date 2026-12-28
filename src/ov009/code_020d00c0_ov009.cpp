@@ -160,14 +160,14 @@ void CDictionaryScene::LoadResource() {
         DrawRowFrame(i, i);
     }
     ShowListKind(mListKind);
-    mMenuManager.SetButtonPriority(0, 9, 3);
-    mMenuManager.SetButtonPriority(0, 8, 3);
-    mMenuManager.SetButtonPriority(0, 5, 1);
-    mMenuManager.SetButtonPriority(0, 6, 1);
-    mMenuManager.SetButtonPriority(0, 7, 1);
-    mMenuManager.SetButtonVisible(0, 8, FALSE);
-    mMenuManager.SetButtonVisible(0, 9, FALSE);
-    mMenuManager.SetButtonSize(0, 4, 0xe0, 0x12);
+    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_PREV_PAGE, 3);
+    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_NEXT_PAGE, 3);
+    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_LIST_FIRST, 1);
+    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_LIST_SECOND, 1);
+    mMenuManager.SetButtonPriority(0, DICTIONARY_BUTTON_LIST_THIRD, 1);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE, FALSE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_PREV_PAGE, FALSE);
+    mMenuManager.SetButtonSize(0, DICTIONARY_BUTTON_ENTRY, 0xe0, 0x12);
     mObjText = new COBJText();
     mObjText->InitBoxes(0xa);
     LoadPicture(0x13b3);
@@ -229,7 +229,7 @@ s32 CDictionaryScene::Update() {
         return UpdateEntryView();
     }
     if (state == DICTIONARY_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
-        gSaveData.SetSceneArg(0, 7);
+        gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_DICTIONARY);
         return SCENE_ID_FIELD_MENU;
     }
     return -2;
@@ -337,25 +337,25 @@ void CDictionaryScene::ShowListKind(s32 listKind) {
     mMenuManager.ClearLabel(0, 0xd, 0);
     switch (listKind) {
         case 0:
-            mMenuManager.SetButtonAnimation(0, 5, 5);
-            mMenuManager.SetButtonAnimation(0, 6, 4);
-            mMenuManager.SetButtonAnimation(0, 7, 4);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, 5);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, 4);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, 4);
             mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000df, 1), 0x20, 3, 3, 1, FALSE);
             mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, FALSE);
             mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, FALSE);
             break;
         case 1:
-            mMenuManager.SetButtonAnimation(0, 5, 4);
-            mMenuManager.SetButtonAnimation(0, 6, 5);
-            mMenuManager.SetButtonAnimation(0, 7, 4);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, 4);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, 5);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, 4);
             mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, FALSE);
             mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000df, 2), 0x20, 3, 3, 1, FALSE);
             mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, FALSE);
             break;
         case 2:
-            mMenuManager.SetButtonAnimation(0, 5, 4);
-            mMenuManager.SetButtonAnimation(0, 6, 4);
-            mMenuManager.SetButtonAnimation(0, 7, 5);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, 4);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, 4);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, 5);
             mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, FALSE);
             mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, FALSE);
             mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000df, 3), 0x20, 3, 3, 1, FALSE);
@@ -381,7 +381,7 @@ s32 CDictionaryScene::UpdateListInput() {
     }
     SoundManager *sound = &gSoundManager;
     switch (mMenuManager.GetPressedButtonId(1)) {
-        case 5:
+        case DICTIONARY_BUTTON_LIST_FIRST:
             if (mListKind != 0) {
                 mListKind = 0;
                 RefreshList(this);
@@ -390,7 +390,7 @@ s32 CDictionaryScene::UpdateListInput() {
                 return -2;
             }
             break;
-        case 6:
+        case DICTIONARY_BUTTON_LIST_SECOND:
             if (mListKind != 1) {
                 mListKind = 1;
                 RefreshList(this);
@@ -399,7 +399,7 @@ s32 CDictionaryScene::UpdateListInput() {
                 return -2;
             }
             break;
-        case 7:
+        case DICTIONARY_BUTTON_LIST_THIRD:
             if (mListKind != 2) {
                 mListKind = 2;
                 RefreshList(this);
@@ -408,9 +408,9 @@ s32 CDictionaryScene::UpdateListInput() {
                 return -2;
             }
             break;
-        case 0:
+        case DICTIONARY_BUTTON_CLOSE:
             sound->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, 0, 1);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mState = DICTIONARY_SCENE_STATE_FADE_OUT;
@@ -420,7 +420,7 @@ s32 CDictionaryScene::UpdateListInput() {
     CPadKey *keys = gKeyInput.GetPadKey();
     if (keys->GetPressedKeys(2)) {
         sound->StartSeqArc(SE_MEN_CLOSE_01);
-        mMenuManager.SetButtonAnimation(0, 0, 1);
+        mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 1);
         gScreenFaders.StartFadeOut(0, 0x1e, 1);
         gScreenFaders.StartFadeOut(1, 0x1e, 1);
         mState = DICTIONARY_SCENE_STATE_FADE_OUT;
@@ -459,7 +459,7 @@ void CDictionaryScene::UpdateRowSelect() {
         return;
     }
     sound = &gSoundManager;
-    if (mMenuManager.GetPressedButtonId(1) == 4 && mMenuManager.IsScreenMoving(0) == FALSE) {
+    if (mMenuManager.GetPressedButtonId(1) == DICTIONARY_BUTTON_ENTRY && mMenuManager.IsScreenMoving(0) == FALSE) {
         sound->StartSeqArc(SE_MEN_OPEN_01);
         OpenEntry();
         mStep = DICTIONARY_STEP_SWITCH_VIEW;
@@ -492,17 +492,17 @@ s32 CDictionaryScene::UpdateEntryView() {
         case DICTIONARY_STEP_INPUT:
             buttonId = mMenuManager.GetPressedButtonId(1);
             switch (buttonId) {
-                case 0:
+                case DICTIONARY_BUTTON_CLOSE:
                     sound->StartSeqArc(SE_MEN_CLOSE_01);
-                    mMenuManager.SetButtonAnimation(0, 0, 1);
+                    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 1);
                     CloseEntry();
                     mStep = DICTIONARY_STEP_SWITCH_VIEW;
                     return -2;
-                case 9:
+                case DICTIONARY_BUTTON_PREV_PAGE:
                     PressPrevPageButton();
                     mStep = DICTIONARY_STEP_PREV_PAGE;
                     return -2;
-                case 8:
+                case DICTIONARY_BUTTON_NEXT_PAGE:
                     PressNextPageButton();
                     mStep = DICTIONARY_STEP_NEXT_PAGE;
                     return -2;
@@ -511,18 +511,19 @@ s32 CDictionaryScene::UpdateEntryView() {
                     pressed = keys->mPressed;
                     if ((u16) (pressed & PAD_KEY_B) != 0) {
                         sound->StartSeqArc(SE_MEN_CLOSE_01);
-                        mMenuManager.SetButtonAnimation(0, 0, 1);
+                        mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 1);
                         CloseEntry();
                         mStep = DICTIONARY_STEP_SWITCH_VIEW;
                         return -2;
                     }
-                    if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0 && mMenuManager.IsButtonVisible(0, 9) != FALSE) {
+                    if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0 &&
+                        mMenuManager.IsButtonVisible(0, DICTIONARY_BUTTON_PREV_PAGE) != FALSE) {
                         PressPrevPageButton();
                         mStep = DICTIONARY_STEP_PREV_PAGE;
                         return -2;
                     }
                     if ((u16) (keys->mPressed & PAD_KEY_DIRECTION_RIGHT) != 0 &&
-                        mMenuManager.IsButtonVisible(0, 8) != FALSE) {
+                        mMenuManager.IsButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE) != FALSE) {
                         PressNextPageButton();
                         mStep = DICTIONARY_STEP_NEXT_PAGE;
                         return -2;
@@ -531,7 +532,7 @@ s32 CDictionaryScene::UpdateEntryView() {
             }
             break;
         case DICTIONARY_STEP_SWITCH_VIEW:
-            mMenuManager.SetButtonAnimation(0, 0, 0);
+            mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 0);
             mIsEntryOpen = FALSE;
             SetupListView();
             mStep = DICTIONARY_STEP_INPUT;
@@ -561,10 +562,10 @@ void CDictionaryScene::PressNextPageButton() {
 
     gSoundManager.StartSeqArc(SE_MEN_CATEGORY_CHANGE);
     mPageId++;
-    mMenuManager.SetButtonAnimation(0, 8, 1);
+    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_NEXT_PAGE, 1);
     x = mMenuManager.GetComponentX(0, 0x10);
     mMenuManager.SetComponentPosition(0, 0x10, x, mMenuManager.GetComponentY(0, 0x10) + 1);
-    mMenuManager.SetButtonVisible(0, 9, TRUE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_PREV_PAGE, TRUE);
 }
 
 s32 gNextPagePictureIds[153] = {
@@ -605,11 +606,11 @@ void CDictionaryScene::ShowNextPage() {
     char text[4];
 
     messages = &gMessageFiles;
-    mMenuManager.SetButtonAnimation(0, 8, 0);
+    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_NEXT_PAGE, 0);
     x = mMenuManager.GetComponentX(0, 0x10);
     mMenuManager.SetComponentPosition(0, 0x10, x, mMenuManager.GetComponentY(0, 0x10) - 1);
     if (mPageId == gNextPageRanges[(mSelectedEntry << 1) + 1]) {
-        mMenuManager.SetButtonVisible(0, 8, FALSE);
+        mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE, FALSE);
     }
     mMenuManager.PrintLabelText(0, 0xf, messages->GetMessage(0x10000df, 4), 0x28, 1, 1, 1, FALSE);
     mMenuManager.ClearLabel(0, 0x11, 0);
@@ -662,13 +663,13 @@ void CDictionaryScene::PressPrevPageButton() {
 
     gSoundManager.StartSeqArc(SE_MEN_CATEGORY_CHANGE);
     mPageId--;
-    mMenuManager.SetButtonAnimation(0, 9, 3);
+    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_PREV_PAGE, 3);
     x = mMenuManager.GetComponentX(0, 0xf);
     mMenuManager.SetComponentPosition(0, 0xf, x, mMenuManager.GetComponentY(0, 0xf) + 1);
     if (gPrevButtonPageRanges[(mSelectedEntry << 1) + 1] == 0) {
         return;
     }
-    mMenuManager.SetButtonVisible(0, 8, TRUE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE, TRUE);
 }
 
 s32 gPrevPagePictureIds[153] = {
@@ -709,11 +710,11 @@ void CDictionaryScene::ShowPrevPage() {
     char text[4];
 
     messages = &gMessageFiles;
-    mMenuManager.SetButtonAnimation(0, 9, 2);
+    mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_PREV_PAGE, 2);
     x = mMenuManager.GetComponentX(0, 0xf);
     mMenuManager.SetComponentPosition(0, 0xf, x, mMenuManager.GetComponentY(0, 0xf) - 1);
     if (mPageId == gPrevPageRanges[mSelectedEntry << 1]) {
-        mMenuManager.SetButtonVisible(0, 9, FALSE);
+        mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_PREV_PAGE, FALSE);
     }
     if (gPrevPageRanges[(mSelectedEntry << 1) + 1] != 0) {
         mMenuManager.PrintLabelText(0, 0x10, messages->GetMessage(0x10000df, 5), 0x28, 1, 1, 1, FALSE);
@@ -758,17 +759,17 @@ void CDictionaryScene::HidePrevPageLabel() {
 void CDictionaryScene::CloseEntry() {
     s32 i;
 
-    mMenuManager.SetButtonVisible(0, 8, FALSE);
-    mMenuManager.SetButtonVisible(0, 9, FALSE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE, FALSE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_PREV_PAGE, FALSE);
     mMenuManager.SetButtonVisible(0, 1, TRUE);
     mMenuManager.SetButtonVisible(0, 2, TRUE);
     if (mListedCount > 8) {
         mMenuManager.SetButtonVisible(0, 3, TRUE);
     }
-    mMenuManager.SetButtonVisible(0, 4, TRUE);
-    mMenuManager.SetButtonVisible(0, 5, TRUE);
-    mMenuManager.SetButtonVisible(0, 6, TRUE);
-    mMenuManager.SetButtonVisible(0, 7, TRUE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_ENTRY, TRUE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_FIRST, TRUE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_SECOND, TRUE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_THIRD, TRUE);
     for (i = 0; i < 0x10; i++) {
         DrawRowFrame(i, mRowListIndices[i]);
     }
@@ -859,12 +860,12 @@ void CDictionaryScene::OpenEntry() {
     mMenuManager.SetButtonVisible(0, 1, FALSE);
     mMenuManager.SetButtonVisible(0, 2, FALSE);
     mMenuManager.SetButtonVisible(0, 3, FALSE);
-    mMenuManager.SetButtonVisible(0, 4, FALSE);
-    mMenuManager.SetButtonVisible(0, 5, FALSE);
-    mMenuManager.SetButtonVisible(0, 6, FALSE);
-    mMenuManager.SetButtonVisible(0, 7, FALSE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_ENTRY, FALSE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_FIRST, FALSE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_SECOND, FALSE);
+    mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_LIST_THIRD, FALSE);
     if (gOpenPageRanges[(mSelectedEntry << 1) + 1] != 0) {
-        mMenuManager.SetButtonVisible(0, 8, TRUE);
+        mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE, TRUE);
     }
     LoadPicture(gOpenPagePictureIds[mPageId]);
 }

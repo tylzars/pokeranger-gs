@@ -171,7 +171,7 @@ void CSignScene::LoadResource() {
             break;
     }
     gCaptureBG.mColor = 0x4a52;
-    if (gCaptureBG.mLoadState == 3) {
+    if (gCaptureBG.mLoadState == CAPTURE_BG_STATE_READY) {
         gCaptureBG.BuildCommandLists();
     }
     CreateActors(0);

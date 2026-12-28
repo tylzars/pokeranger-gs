@@ -26,6 +26,17 @@
 // Port field of the addresses the exchange packets are sent to and received on.
 #define EXCHANGE_SOCKET_PORT 0x1e6
 // A one-byte SSID of this character is never matched.
+// The types of the items of an exchange packet body
+#define EXCHANGE_ITEM_MAC_ADDRESS 4
+#define EXCHANGE_ITEM_ASKS_MAC 5
+#define EXCHANGE_ITEM_SECOND_KEY 0x101
+#define EXCHANGE_ITEM_HASHED_KEY_PART 0x102
+#define EXCHANGE_ITEM_RECORD_TEXT 0x201
+#define EXCHANGE_ITEM_CONTENTS_KIND 0x202
+#define EXCHANGE_ITEM_STORE_AS_HEX 0x203
+#define EXCHANGE_ITEM_VALUE_TEXT_FIRST 0x206
+#define EXCHANGE_ITEM_WORDS 0x20a
+#define EXCHANGE_ITEM_TEXT_RECEIVED 0x301
 #define EXCHANGE_SSID_SPACE_CHAR 0x20
 
 typedef void (*ExchangeEventCallback)(s32 event, s32 arg);

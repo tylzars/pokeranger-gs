@@ -116,7 +116,7 @@ void StartLinkReceive(void *buffer) {
     transfer->mUnused14 = 0;
     transfer->mTimer = 0x78;
     transfer->mRepliesRemaining = 0;
-    transfer->mPacketType = 0xfe;
+    transfer->mPacketType = LINK_PACKET_DATA;
 }
 
 BOOL IsLinkSendDone(void) {

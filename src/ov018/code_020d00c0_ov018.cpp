@@ -34,7 +34,7 @@ CStylerCustomScene::CStylerCustomScene() {
     mSoundManager->ResetToMenuGroup();
     if (gSaveData.GetSaveValue(0x21) == 0) {
         mIsTutorial = FALSE;
-        mTutorialState = 0;
+        mTutorialState = STYLER_CUSTOM_TUTORIAL_START_WAIT;
         mTutorialStep = 0;
         mHasDemoPress = FALSE;
         mDemoPressX = 0;
@@ -43,7 +43,7 @@ CStylerCustomScene::CStylerCustomScene() {
         mSoundManager->LoadSeqGroupTwin(GRP_BGM_MENU);
         mSoundManager->StartSeq(SEQ_BGM_MENU, 0x1e);
         mIsTutorial = TRUE;
-        mTutorialState = 0;
+        mTutorialState = STYLER_CUSTOM_TUTORIAL_START_WAIT;
         mTutorialStep = 0;
         mTutorialFrames = 0;
         mHasDemoPress = FALSE;
@@ -249,7 +249,7 @@ s32 CStylerCustomScene::Update() {
                     gSaveData.SetCustomPoints(mSavedPoints);
                     return SCENE_ID_FIELD;
                 }
-                gSaveData.SetSceneArg(0, 2);
+                gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_STYLER_CUSTOM);
                 return SCENE_ID_FIELD_MENU;
             }
             break;
@@ -1258,16 +1258,16 @@ void CStylerCustomScene::UpdateTutorial() {
     gMessageWindow.Update();
     mHasDemoPress = FALSE;
     switch (mTutorialState) {
-        case 0:
+        case STYLER_CUSTOM_TUTORIAL_START_WAIT:
             if (mTutorialFrames < 90) {
                 mTutorialFrames++;
                 return;
             }
             mTutorialFrames = 0;
-            mTutorialState = 1;
+            mTutorialState = STYLER_CUSTOM_TUTORIAL_MESSAGE_FIRST;
             mTutorialStep = 0;
             return;
-        case 1:
+        case STYLER_CUSTOM_TUTORIAL_MESSAGE_FIRST:
             if (mTutorialFrames == 0) {
                 gMessageWindow.StartMessage(0x100003e, 1, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
@@ -1281,19 +1281,19 @@ void CStylerCustomScene::UpdateTutorial() {
             }
             gMessageWindow.CloseMessageWindow();
             mTutorialFrames = 0;
-            mTutorialState = 2;
+            mTutorialState = STYLER_CUSTOM_TUTORIAL_MESSAGE_PAUSE;
             mTutorialStep = 0;
             return;
-        case 2:
+        case STYLER_CUSTOM_TUTORIAL_MESSAGE_PAUSE:
             if (mTutorialFrames < 60) {
                 mTutorialFrames++;
                 return;
             }
             mTutorialFrames = 0;
-            mTutorialState = 3;
+            mTutorialState = STYLER_CUSTOM_TUTORIAL_MESSAGE_SECOND;
             mTutorialStep = 0;
             return;
-        case 3:
+        case STYLER_CUSTOM_TUTORIAL_MESSAGE_SECOND:
             if (mTutorialFrames == 0) {
                 gMessageWindow.StartMessage(0x100003e, 2, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
@@ -1306,10 +1306,10 @@ void CStylerCustomScene::UpdateTutorial() {
             }
             gMessageWindow.CloseMessageWindow();
             mTutorialFrames = 0;
-            mTutorialState = 4;
+            mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_FIRST;
             mTutorialStep = 0;
             return;
-        case 4:
+        case STYLER_CUSTOM_TUTORIAL_DEMO_FIRST:
             switch (mTutorialStep) {
                 case 0:
                     mMenuManager.SetButtonVisible(0, 0x46, TRUE);
@@ -1377,13 +1377,13 @@ void CStylerCustomScene::UpdateTutorial() {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialState = 5;
+                    mTutorialState = STYLER_CUSTOM_TUTORIAL_MESSAGE_THIRD;
                     mTutorialStep = 0;
                     mMenuManager.SetButtonVisible(0, 0x45, FALSE);
                     return;
             }
             break;
-        case 5:
+        case STYLER_CUSTOM_TUTORIAL_MESSAGE_THIRD:
             if (mTutorialFrames == 0) {
                 gMessageWindow.StartMessage(0x100003e, 3, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
@@ -1397,10 +1397,10 @@ void CStylerCustomScene::UpdateTutorial() {
             }
             gMessageWindow.CloseMessageWindow();
             mTutorialFrames = 0;
-            mTutorialState = 6;
+            mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_SECOND;
             mTutorialStep = 0;
             return;
-        case 6:
+        case STYLER_CUSTOM_TUTORIAL_DEMO_SECOND:
             switch (mTutorialStep) {
                 case 0:
                     mMenuManager.StartComponentMove(0, 0x46, 238, 40, 40);
@@ -1466,13 +1466,13 @@ void CStylerCustomScene::UpdateTutorial() {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialState = 7;
+                    mTutorialState = STYLER_CUSTOM_TUTORIAL_MESSAGE_FOURTH;
                     mTutorialStep = 0;
                     mMenuManager.SetButtonVisible(0, 0x45, FALSE);
                     return;
             }
             break;
-        case 7:
+        case STYLER_CUSTOM_TUTORIAL_MESSAGE_FOURTH:
             if (mTutorialFrames == 0) {
                 gMessageWindow.StartMessage(0x100003e, 4, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
@@ -1483,10 +1483,10 @@ void CStylerCustomScene::UpdateTutorial() {
             }
             gMessageWindow.CloseMessageWindow();
             mTutorialFrames = 0;
-            mTutorialState = 8;
+            mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_THIRD;
             mTutorialStep = 0;
             return;
-        case 8:
+        case STYLER_CUSTOM_TUTORIAL_DEMO_THIRD:
             switch (mTutorialStep) {
                 case 0:
                     mMenuManager.StartComponentMove(0, 0x46, 208, 40, 40);
@@ -1569,12 +1569,12 @@ void CStylerCustomScene::UpdateTutorial() {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialState = 9;
+                    mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_FOURTH;
                     mTutorialStep = 0;
                     return;
             }
             break;
-        case 9:
+        case STYLER_CUSTOM_TUTORIAL_DEMO_FOURTH:
             switch (mTutorialStep) {
                 case 0:
                     mMenuManager.StartComponentMove(0, 0x46, 184, 152, 120);
@@ -1616,13 +1616,13 @@ void CStylerCustomScene::UpdateTutorial() {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialState = 10;
+                    mTutorialState = STYLER_CUSTOM_TUTORIAL_DEMO_FIFTH;
                     mTutorialStep = 0;
                     mMenuManager.SetButtonVisible(0, 0x45, FALSE);
                     return;
             }
             break;
-        case 10:
+        case STYLER_CUSTOM_TUTORIAL_DEMO_FIFTH:
             switch (mTutorialStep) {
                 case 0:
                     mMenuManager.StartComponentMove(0, 0x46, 48, 88, 120);
@@ -1664,13 +1664,13 @@ void CStylerCustomScene::UpdateTutorial() {
                         return;
                     }
                     mTutorialFrames = 0;
-                    mTutorialState = 11;
+                    mTutorialState = STYLER_CUSTOM_TUTORIAL_MESSAGE_LAST;
                     mTutorialStep = 0;
                     mMenuManager.SetButtonVisible(0, 0x46, FALSE);
                     return;
             }
             break;
-        case 11:
+        case STYLER_CUSTOM_TUTORIAL_MESSAGE_LAST:
             if (mTutorialFrames == 0) {
                 gMessageWindow.StartMessage(0x100003e, 5, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
@@ -1681,10 +1681,10 @@ void CStylerCustomScene::UpdateTutorial() {
             }
             gMessageWindow.CloseMessageWindow();
             mTutorialFrames = 0;
-            mTutorialState = 12;
+            mTutorialState = STYLER_CUSTOM_TUTORIAL_END_WAIT;
             mTutorialStep = 0;
             return;
-        case 12:
+        case STYLER_CUSTOM_TUTORIAL_END_WAIT:
             if (mTutorialFrames < 60) {
                 mTutorialFrames++;
                 return;
@@ -1695,10 +1695,10 @@ void CStylerCustomScene::UpdateTutorial() {
             gScreenFaders.StartFadeOut(1, 30, 1);
             mState = STYLER_CUSTOM_STATE_FADE_OUT;
             mTutorialFrames = 0;
-            mTutorialState = 13;
+            mTutorialState = STYLER_CUSTOM_TUTORIAL_DONE;
             mTutorialStep = 0;
             break;
-        case 13:
+        case STYLER_CUSTOM_TUTORIAL_DONE:
             break;
     }
 }

@@ -165,20 +165,20 @@ void CDemoLargeBmpMap::InitMap(void *header) {
     planeFormat = mHeader->mLayerFormats[0];
     switch (planeFormat) {
         default:
-            if (planeFormat == 4) {
+            if (planeFormat == G3_TEX_FORMAT_PLTT256) {
                 mTexSize += 0x28000;
             }
             break;
-        case 3:
+        case G3_TEX_FORMAT_PLTT16:
             mTexSize += 0x14000;
             break;
-        case 2:
+        case G3_TEX_FORMAT_PLTT4:
             mTexSize += 0xa000;
             break;
     }
     hasObjects = FALSE;
     for (checkLayer = 1; checkLayer < 5; checkLayer++) {
-        if (mHeader->mLayerFormats[checkLayer] != 0) {
+        if (mHeader->mLayerFormats[checkLayer] != G3_TEX_FORMAT_NONE) {
             hasObjects = TRUE;
             break;
         }
@@ -190,14 +190,14 @@ void CDemoLargeBmpMap::InitMap(void *header) {
         format = mHeader->mLayerFormats[layer];
         switch (format) {
             default:
-                if (format == 4) {
+                if (format == G3_TEX_FORMAT_PLTT256) {
                     mPlttSize += 0x200;
                 }
                 break;
-            case 3:
+            case G3_TEX_FORMAT_PLTT16:
                 mPlttSize += mHeader->mLayerPlttCounts[layer] << 5;
                 break;
-            case 2:
+            case G3_TEX_FORMAT_PLTT4:
                 mPlttSize += 0x20;
                 break;
         }
@@ -215,7 +215,7 @@ void CDemoLargeBmpMap::InitMap(void *header) {
     mHeightInTiles = (mHeader->mHeight + 0xf) / 0x10;
     mWidthInBlocks = (mHeader->mWidth + 0x1f) / 0x20;
     mHeightInBlocks = (mHeader->mHeight + 0x1f) / 0x20;
-    if (mHeader->mLayerFormats[0] == 3) {
+    if (mHeader->mLayerFormats[0] == G3_TEX_FORMAT_PLTT16) {
         mTileRowSize = 8;
         mMapRowSize = (u32) mHeader->mWidth >> 1;
         mViewRowSize = 0xa0;
@@ -316,11 +316,11 @@ void CDemoLargeBmpMap::ReleaseDataWrapper() {
 
 void CDemoLargeBmpMap::SetupLayers(s32 polygonId, s32 alpha) {
     mPlane.BuildCommandLists(mTexAddress, mPlttAddress, mHeader->mLayerFormats[0], polygonId, alpha,
-                             mHeader->mLayerFormats[4] != 0);
+                             mHeader->mLayerFormats[4] != G3_TEX_FORMAT_NONE);
 
     s32 plttOffset = 0;
     for (s32 i = 0; i < 4; i++) {
-        if (mHeader->mLayerFormats[i] == 4) {
+        if (mHeader->mLayerFormats[i] == G3_TEX_FORMAT_PLTT256) {
             plttOffset += 0x200;
         } else {
             plttOffset += mHeader->mLayerPlttCounts[i] << 5;
@@ -505,7 +505,7 @@ void CDemoLargeBmpMap::LoadBlock(s32 column, s32 row, struct DemoLargeBmpMapBuff
     block = buffer->mBlock;
     u32 flags = block->mFlags;
     u8 *data = block->mPixels;
-    s32 tileBytes = mHeader->mLayerFormats[0] == 3 ? 0x80 : 0x100;
+    s32 tileBytes = mHeader->mLayerFormats[0] == G3_TEX_FORMAT_PLTT16 ? 0x80 : 0x100;
 
     for (s32 i = 0; i < 4; i++) {
         if (flags & (1 << i)) {
@@ -708,7 +708,7 @@ void CDemoLargeBmpMapLayerPlane::BuildCommandLists(s32 texAddress, s32 plttAddre
     DC_StoreRange(mSetupList, mSetupListSize);
     InitCommandList(&writer, mTileList, 0xc684);
     paletteWord = mTilePaletteWords[0];
-    tileBytes = texFormat == 3 ? 0x80 : 0x100;
+    tileBytes = texFormat == G3_TEX_FORMAT_PLTT16 ? 0x80 : 0x100;
     for (s32 column = 0; column < 0x14; column++) {
         for (s32 row = 0; row < 0x20; row++) {
             *paletteWord = writer.mNextWord;

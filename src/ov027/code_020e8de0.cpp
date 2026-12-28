@@ -329,9 +329,9 @@ s32 MissionDownload::UpdateDownload() {
             break;
         case MISSION_DOWNLOAD_STEP_WAIT_AUTH:
             switch (UpdateDownloadAuth()) {
-                case 2:
+                case DOWNLOAD_AUTH_RUNNING:
                     return MISSION_DOWNLOAD_RUNNING;
-                case 3:
+                case DOWNLOAD_AUTH_DONE:
                     mStep = MISSION_DOWNLOAD_STEP_START;
                     break;
                 default:

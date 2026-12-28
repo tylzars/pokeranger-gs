@@ -127,7 +127,7 @@ static inline u32 GetPlttVramAddress(struct TexturePalette *palette) {
 }
 
 static inline void SetTexPlttBase(u32 address, s32 format) {
-    reg_G3_TEXPLTT_BASE = address >> (4 - (format == 2));
+    reg_G3_TEXPLTT_BASE = address >> (4 - (format == G3_TEX_FORMAT_PLTT4));
 }
 
 static inline void SetTexCoord(s16 texCoordS, s16 texCoordT) {

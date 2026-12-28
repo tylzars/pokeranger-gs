@@ -381,7 +381,7 @@ s32 CMapScene::Update() {
     }
     if (mState == MAP_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
         if (mNextSceneId == SCENE_ID_FIELD_MENU) {
-            gSaveData.SetSceneArg(0, 6);
+            gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_MAP);
         }
         return mNextSceneId;
     }

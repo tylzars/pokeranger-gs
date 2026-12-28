@@ -95,7 +95,7 @@ s32 CRetryScene::Update() {
                             break;
                         case BACKUP_ERROR_HEADER_READ:
                         case BACKUP_ERROR_DATA_READ:
-                        case 0xb:
+                        case BACKUP_ERROR_DATA_CHECKSUM:
                             mState = RETRY_STATE_ERASE;
                             break;
                     }

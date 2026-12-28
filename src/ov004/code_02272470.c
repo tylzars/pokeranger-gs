@@ -157,7 +157,7 @@ void DWCi_Netcheck_Thread(void *unused) {
     for (;;) {
         SetNetcheckHttpParam(gConnectionTestUrl, 1, 0x1000, allocFunc, freeFunc, timeoutMillis / 2);
         gNetcheckGlobals.mNetcheck->mReturnCode = -2;
-        if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != 0) {
+        if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != DWC_HTTP_RESULT_READY) {
             ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
@@ -170,13 +170,13 @@ void DWCi_Netcheck_Thread(void *unused) {
         DWC_Http_StartThread(gNetcheckGlobals.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
         JoinHttpThread(gNetcheckGlobals.mHttp);
         switch (gNetcheckGlobals.mHttp->mResult) {
-            case 2:
+            case DWC_HTTP_RESULT_RESOLVE_FAILED:
                 gNetcheckGlobals.mNetcheck->mReturnCode = -1;
             default:
                 ReleaseHttp(gNetcheckGlobals.mHttp);
                 DWCi_Netcheck_SetError(3);
                 goto end;
-            case 8:
+            case DWC_HTTP_RESULT_SUCCEEDED:
                 break;
         }
         if (DWC_Http_ParseResult(gNetcheckGlobals.mHttp, 0) != 1) {
@@ -190,10 +190,10 @@ void DWCi_Netcheck_Thread(void *unused) {
             break;
         }
         switch (httpStatus) {
-            case 200:
+            case DWC_HTTP_STATUS_OK:
                 gNetcheckGlobals.mIpAddress = gNetcheckGlobals.mHttp->mIpAddress;
                 break;
-            case 302:
+            case DWC_HTTP_STATUS_REDIRECT:
                 gNetcheckGlobals.mRedirected = 1;
                 if (gNetcheckGlobals.mNetcheck->mBodyWayport != NULL) {
                     gNetcheckGlobals.mNetcheck->mReturnCode = -6;
@@ -202,7 +202,8 @@ void DWCi_Netcheck_Thread(void *unused) {
                     if (strcmp(gNetcheckGlobals.mHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
                         gNetcheckGlobals.mHttpParam.mIgnoreCa = 1;
                     }
-                    if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != 0) {
+                    if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) !=
+                        DWC_HTTP_RESULT_READY) {
                         ReleaseHttp(gNetcheckGlobals.mHttp);
                         DWCi_Netcheck_SetError(1);
                         goto end;
@@ -230,13 +231,13 @@ void DWCi_Netcheck_Thread(void *unused) {
                                          OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
                     JoinHttpThread(gNetcheckGlobals.mHttp);
                     switch (gNetcheckGlobals.mHttp->mResult) {
-                        case 2:
+                        case DWC_HTTP_RESULT_RESOLVE_FAILED:
                             gNetcheckGlobals.mNetcheck->mReturnCode = -1;
                         default:
                             ReleaseHttp(gNetcheckGlobals.mHttp);
                             DWCi_Netcheck_SetError(3);
                             goto end;
-                        case 8:
+                        case DWC_HTTP_RESULT_SUCCEEDED:
                             ReleaseHttp(gNetcheckGlobals.mHttp);
                             DWCi_Netcheck_SetError(7);
                             goto end;
@@ -275,13 +276,13 @@ void DWCi_Netcheck_Thread(void *unused) {
                 break;
             }
             DWC_Auth_Join();
-            if (DWC_Auth_GetError() != 21) {
-                if (DWC_Auth_GetError() == 9) {
+            if (DWC_Auth_GetError() != DWC_AUTH_ERROR_SUCCEEDED) {
+                if (DWC_Auth_GetError() == DWC_AUTH_ERROR_RESOLVE_FAILED) {
                     gNetcheckGlobals.mNetcheck->mReturnCode = -1;
                 } else {
                     DWC_Auth_GetResult(authResult);
                     if (gNetcheckGlobals.mIgnoresServerErrors == 1 &&
-                        (authResult[0] == -23302 || DWC_Auth_GetError() == 11)) {
+                        (authResult[0] == -23302 || DWC_Auth_GetError() == DWC_AUTH_ERROR_CONNECT_FAILED)) {
                         gNetcheckGlobals.mNetcheck->mReturnCode = 0;
                         DWC_Auth_Destroy();
                         DWCi_Netcheck_SetError(11);
@@ -295,7 +296,7 @@ void DWCi_Netcheck_Thread(void *unused) {
             }
             DWC_Auth_Destroy();
         }
-        if (httpStatus == 200) {
+        if (httpStatus == DWC_HTTP_STATUS_OK) {
             gNetcheckGlobals.mNetcheck->mReturnCode = 0;
             DWCi_Netcheck_SetError(11);
             break;
@@ -305,7 +306,7 @@ void DWCi_Netcheck_Thread(void *unused) {
         if (strcmp(gNetcheckGlobals.mHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
             gNetcheckGlobals.mHttpParam.mIgnoreCa = 1;
         }
-        if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != 0) {
+        if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != DWC_HTTP_RESULT_READY) {
             ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
@@ -333,7 +334,7 @@ void DWCi_Netcheck_Thread(void *unused) {
         DWC_Http_StartThread(gNetcheckGlobals.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
         JoinHttpThread(gNetcheckGlobals.mHttp);
         switch (gNetcheckGlobals.mHttp->mResult) {
-            case 3:
+            case DWC_HTTP_RESULT_CONNECT_FAILED:
                 ReleaseHttp(gNetcheckGlobals.mHttp);
                 if (gNetcheckGlobals.mIgnoresServerErrors == 1) {
                     gNetcheckGlobals.mNetcheck->mReturnCode = 0;
@@ -342,13 +343,13 @@ void DWCi_Netcheck_Thread(void *unused) {
                 }
                 DWCi_Netcheck_SetError(3);
                 goto end;
-            case 2:
+            case DWC_HTTP_RESULT_RESOLVE_FAILED:
                 gNetcheckGlobals.mNetcheck->mReturnCode = -1;
             default:
                 ReleaseHttp(gNetcheckGlobals.mHttp);
                 DWCi_Netcheck_SetError(3);
                 goto end;
-            case 8:
+            case DWC_HTTP_RESULT_SUCCEEDED:
                 break;
         }
         if (DWC_Http_ParseResult(gNetcheckGlobals.mHttp, 0) != 1) {
@@ -362,9 +363,9 @@ void DWCi_Netcheck_Thread(void *unused) {
             DWCi_Netcheck_SetError(2);
             break;
         }
-        if (httpStatus != 200) {
+        if (httpStatus != DWC_HTTP_STATUS_OK) {
             ReleaseHttp(gNetcheckGlobals.mHttp);
-            if (gNetcheckGlobals.mIgnoresServerErrors == 1 && httpStatus == 302) {
+            if (gNetcheckGlobals.mIgnoresServerErrors == 1 && httpStatus == DWC_HTTP_STATUS_REDIRECT) {
                 gNetcheckGlobals.mNetcheck->mReturnCode = 0;
                 DWCi_Netcheck_SetError(11);
                 break;
@@ -463,7 +464,7 @@ void DWCi_Netcheck_Thread(void *unused) {
         ReleaseHttp(gNetcheckGlobals.mHttp);
         gNetcheckGlobals.mNetcheck->mReturnCode = -5;
         SetNetcheckHttpParam(urlText, 0, 0x1000, allocFunc, freeFunc, 120000);
-        if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != 0) {
+        if (DWC_Http_Create(gNetcheckGlobals.mHttp, &gNetcheckGlobals.mHttpParam) != DWC_HTTP_RESULT_READY) {
             ReleaseHttp(gNetcheckGlobals.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
@@ -481,13 +482,13 @@ void DWCi_Netcheck_Thread(void *unused) {
         DWC_Http_StartThread(gNetcheckGlobals.mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
         JoinHttpThread(gNetcheckGlobals.mHttp);
         switch (gNetcheckGlobals.mHttp->mResult) {
-            case 2:
+            case DWC_HTTP_RESULT_RESOLVE_FAILED:
                 gNetcheckGlobals.mNetcheck->mReturnCode = -1;
             default:
                 ReleaseHttp(gNetcheckGlobals.mHttp);
                 DWCi_Netcheck_SetError(3);
                 goto end;
-            case 8:
+            case DWC_HTTP_RESULT_SUCCEEDED:
                 break;
         }
         if (DWC_Http_ParseResult(gNetcheckGlobals.mHttp, 1) != 1) {

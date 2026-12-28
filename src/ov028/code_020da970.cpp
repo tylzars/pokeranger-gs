@@ -70,7 +70,7 @@ void CDemoWave::SubmitDraw(IDrawableListener *listener) {
         return;
     }
     struct TexturePalette *palette = textureData->mTexturePalette;
-    reg_G3_TEXPLTT_BASE = ((u32) (palette->mVramKey << 0x10) >> 0xd) >> 4 - (palette->mFormat == 2);
+    reg_G3_TEXPLTT_BASE = ((u32) (palette->mVramKey << 0x10) >> 0xd) >> 4 - (palette->mFormat == G3_TEX_FORMAT_PLTT4);
     CTexture *texture = mTextureData->mTexture;
     reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x40000000 |
                             (texture->mWidthCode << 0x14) | (texture->mHeightCode << 0x17) | 0x30000;

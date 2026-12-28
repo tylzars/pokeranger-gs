@@ -37,11 +37,11 @@ s32 UpdateInetConnect(struct InetConnect *work) {
             work->mState = 2;
         case 2:
             switch (DWC_GetInetStatus()) {
-                case 7:
+                case INET_STATE_ERROR:
                     return 2;
-                case 8:
+                case INET_STATE_FATAL_ERROR:
                     return 2;
-                case 4:
+                case INET_STATE_CONNECTED:
                     ReadApInfo(&apInfo);
                     return 0;
             }

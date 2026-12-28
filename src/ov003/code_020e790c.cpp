@@ -37,7 +37,7 @@ s32 CCaptureDeltaLine::SetupDraw(s32 depth, Vec2 *view) {
 }
 
 static inline void SetTexPlttBase(u32 address, int format) {
-    u32 shift = 4 - (format == 2);
+    u32 shift = 4 - (format == G3_TEX_FORMAT_PLTT4);
     reg_G3_TEXPLTT_BASE = address >> shift;
 }
 

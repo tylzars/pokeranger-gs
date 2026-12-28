@@ -38,6 +38,9 @@ struct FoundParent {
     /* 34 */ u16 mMacAddressHead;
     /* 36 */ u8 mAid;
 };
+// LinkChildWork::mStatus
+#define LINK_CHILD_STATUS_SCANNING 1
+#define LINK_CHILD_STATUS_CONNECT 2
 
 struct LinkChildWork {
     /* 00 */ struct FoundParent mParents[1];

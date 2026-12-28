@@ -18,7 +18,7 @@ CWaterEventState::CWaterEventState() {}
 void CWaterEventState::Enter(CWaterContext *context) {
     struct WaterBackground *background;
 
-    context->mEnableFlags = 0x7fff;
+    context->mEnableFlags = WATER_ENABLE_ALL;
     if (context->mProgress == WATER_PROGRESS_START) {
         background = &context->mBackground;
         if (background) {

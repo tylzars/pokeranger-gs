@@ -70,6 +70,18 @@ struct HttpBuffer {
     /* 08 */ char *mEnd;
     /* 0c */ s32 mSize;
 };
+// Http.mResult
+#define DWC_HTTP_RESULT_READY 0
+#define DWC_HTTP_RESULT_SETUP_FAILED 1
+#define DWC_HTTP_RESULT_RESOLVE_FAILED 2
+#define DWC_HTTP_RESULT_CONNECT_FAILED 3
+#define DWC_HTTP_RESULT_TRANSFER_FAILED 5
+#define DWC_HTTP_RESULT_TIMEOUT 6
+#define DWC_HTTP_RESULT_ABORTED 7
+#define DWC_HTTP_RESULT_SUCCEEDED 8
+// the httpresult field of a server reply
+#define DWC_HTTP_STATUS_OK 200
+#define DWC_HTTP_STATUS_REDIRECT 302
 
 struct Http {
     /* 0000 */ u8 pad_00[0x1000];

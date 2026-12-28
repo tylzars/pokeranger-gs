@@ -21,14 +21,14 @@ s32 UpdateSvcLoc(void) {
     if (OS_IsThreadTerminated(&work->mHttp.mThread) == 1) {
         work = gSvcLocWork;
         switch (work->mHttp.mResult) {
-            case 8:
+            case DWC_HTTP_RESULT_SUCCEEDED:
                 if (ParseSvcLocResponse() == 0) {
                     ReleaseHttp(&gSvcLocWork->mHttp);
                     return 4;
                 }
                 ReleaseHttp(&gSvcLocWork->mHttp);
                 return 3;
-            case 7:
+            case DWC_HTTP_RESULT_ABORTED:
                 ReleaseHttp(&work->mHttp);
                 return 5;
             default:
@@ -67,7 +67,7 @@ s32 ParseSvcLocResponse(void) {
         DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
-    if (resultCode != 0xc8) {
+    if (resultCode != DWC_HTTP_STATUS_OK) {
         DWCi_SetError(0x10, 0xffff9e58 - resultCode);
         return 0;
     }

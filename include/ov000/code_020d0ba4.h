@@ -2,6 +2,11 @@
 
 #include "types.h"
 
+// GetInstructionKind: whether an instruction is a branch, and which
+#define INSTRUCTION_KIND_OTHER 0
+#define INSTRUCTION_KIND_BLX 1
+#define INSTRUCTION_KIND_BL 2
+#define INSTRUCTION_KIND_B 3
 extern "C" s32 FlushCodeRange(s32 start, s32 size);
 s32 GetInstructionKind(u32 instruction);
 struct EncryptedFunctionEntry {

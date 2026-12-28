@@ -439,7 +439,7 @@ void StartLinkScanCallback(WirelessMessage *callbackArg) {
             return;
         }
         if (GetWirelessRole() == LINK_ROLE_CHILD) {
-            GetParentTable()->mStatus = 1;
+            GetParentTable()->mStatus = LINK_CHILD_STATUS_SCANNING;
         }
         switch (message->mReplyState) {
             case RANGER_NET_LINK_EVENT_PARENT_FOUND:
@@ -471,7 +471,7 @@ void EndLinkScanCallback(WirelessMessage *message) {
         if (GetWirelessRole() != LINK_ROLE_CHILD) {
             return;
         }
-        if (GetParentTable()->mStatus != 2) {
+        if (GetParentTable()->mStatus != LINK_CHILD_STATUS_CONNECT) {
             return;
         }
         if (RequestLinkConnect() == 0) {

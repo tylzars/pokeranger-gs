@@ -21,7 +21,7 @@ void DWC_ConnectInetAsync(void) {
 
     control = gInetGlobals.mInetControl;
     if (control) {
-        if (control->mState != 1) {
+        if (control->mState != INET_STATE_IDLE) {
             return;
         }
         MI_CpuFill8(&config, 0, sizeof(config));
@@ -30,7 +30,7 @@ void DWC_ConnectInetAsync(void) {
         config.mPowerMode = configControl->mPowerMode;
         config.mAlloc = (SocketAllocFn) DWC_Alloc;
         config.mFree = (SocketFreeFn) DWC_Free;
-        configControl->mState = 2;
+        configControl->mState = INET_STATE_CONNECTING;
         if (DWC_AC_Create(&config) != 0) {
             return;
         }
@@ -48,7 +48,7 @@ void ConnectSpecifiedApAsync(const u8 *ssid, const u8 *wepKey, s32 wepMode, cons
     if (control) {
         control->mSkipsUsbApSearch = 1;
     }
-    if (DWC_GetInetStatus() != 2) {
+    if (DWC_GetInetStatus() != INET_STATE_CONNECTING) {
         return;
     }
     SetSpecifiedApWithPostalCode(ssid, wepKey, wepMode, postalCode, apType);
@@ -62,7 +62,7 @@ s32 DWC_CheckInet(void) {
         return 0;
     }
     if (control->mAcState != 0) {
-        control->mState = 3;
+        control->mState = INET_STATE_AC_DONE;
         DWC_GetInetStatus();
         return gInetGlobals.mInetControl->mSkipsUsbApSearch != 0;
     }
@@ -83,32 +83,32 @@ void DWC_ProcessInet(void) {
     }
     usbSearchState = control->mUsbApSearchState;
     switch (usbSearchState) {
-        case 1:
+        case USB_AP_SEARCH_STATE_SEARCHING:
             control->mAcState = 0;
             gInetGlobals.mInetControl->mUsbApSearchState = UpdateUsbApSearch();
             return;
-        case 2:
+        case USB_AP_SEARCH_STATE_FOUND:
             ReleaseUsbApSearch();
             usbControl = gInetGlobals.mInetControl;
             ConnectSpecifiedApAsync(usbControl->mUsbAp.mSsid, usbControl->mUsbAp.mWepKey, usbControl->mUsbAp.mWepMode,
-                                    usbControl->mUsbAp.mPostalCode, 8);
-            gInetGlobals.mInetControl->mUsbApSearchState = 0;
+                                    usbControl->mUsbAp.mPostalCode, INET_AP_TYPE_SEARCHED);
+            gInetGlobals.mInetControl->mUsbApSearchState = USB_AP_SEARCH_STATE_NONE;
             return;
-        case 3:
+        case USB_AP_SEARCH_STATE_FAILED:
             ReleaseUsbApSearch();
             gInetGlobals.mInetControl->mAcState = -1;
             gInetGlobals.mInetControl->mSkipsUsbApSearch = 1;
             return;
-        case 4:
-        case 5:
+        case USB_AP_SEARCH_STATE_ENDED:
+        case USB_AP_SEARCH_STATE_CANCELING:
             return;
     }
     state = control->mState;
-    if (state == 2) {
+    if (state == INET_STATE_CONNECTING) {
         gInetGlobals.mInetControl->mAcState = DWC_AC_Process();
         return;
     }
-    if (state != 4) {
+    if (state != INET_STATE_CONNECTED) {
         return;
     }
     isOnline = control->mOnline;
@@ -120,7 +120,7 @@ void DWC_ProcessInet(void) {
         return;
     }
     gInetGlobals.mInetControl->mOnline = 0;
-    gInetGlobals.mInetControl->mState = 6;
+    gInetGlobals.mInetControl->mState = INET_STATE_LINK_LOST;
 }
 
 // non-matching: regs, sched
@@ -136,42 +136,42 @@ s32 DWC_GetInetStatus(void) {
 
     control = gInetGlobals.mInetControl;
     if (!control) {
-        return 0;
+        return INET_STATE_NONE;
     }
     usbSearchState = control->mUsbApSearchState;
     switch (usbSearchState) {
-        case 1:
-            return 2;
-        case 2:
-            return 2;
-        case 3:
+        case USB_AP_SEARCH_STATE_SEARCHING:
+            return INET_STATE_CONNECTING;
+        case USB_AP_SEARCH_STATE_FOUND:
+            return INET_STATE_CONNECTING;
+        case USB_AP_SEARCH_STATE_FAILED:
             DWC_ProcessInet();
             DWCi_SetError(5, gInetGlobals.mErrorCode);
-            gInetGlobals.mInetControl->mState = 7;
-            gInetGlobals.mInetControl->mUsbApSearchState = 4;
-            return 7;
-        case 4:
-            return 7;
-        case 5:
-            return 5;
+            gInetGlobals.mInetControl->mState = INET_STATE_ERROR;
+            gInetGlobals.mInetControl->mUsbApSearchState = USB_AP_SEARCH_STATE_ENDED;
+            return INET_STATE_ERROR;
+        case USB_AP_SEARCH_STATE_ENDED:
+            return INET_STATE_ERROR;
+        case USB_AP_SEARCH_STATE_CANCELING:
+            return INET_STATE_CLOSING;
     }
     state = control->mState;
-    if (state == 1) {
+    if (state == INET_STATE_IDLE) {
         return state;
     }
     acStatus = DWC_AC_GetStatus();
     if (acStatus == 5) {
-        gInetGlobals.mInetControl->mState = 4;
+        gInetGlobals.mInetControl->mState = INET_STATE_CONNECTED;
         gInetGlobals.mInetControl->mOnline = 1;
         gInetGlobals.mInetControl->mSkipsUsbApSearch = 1;
-        return 4;
+        return INET_STATE_CONNECTED;
     }
     if (acStatus < 0) {
         if (acStatus >= -0xa) {
             gInetGlobals.mInetControl->mSkipsUsbApSearch = 1;
             DWCi_SetError(9, 0xffff3be9);
-            gInetGlobals.mInetControl->mState = 8;
-            return 8;
+            gInetGlobals.mInetControl->mState = INET_STATE_FATAL_ERROR;
+            return INET_STATE_FATAL_ERROR;
         }
         failedControl = gInetGlobals.mInetControl;
         if ((gInetGlobals.mInetControl)->mSkipsUsbApSearch == 0) {
@@ -181,19 +181,19 @@ s32 DWC_GetInetStatus(void) {
             DWC_CleanupInet();
             DWC_InitInetEx(failedControl, dmaNo, 1, (u16) threadPriority);
             InitUsbApSearch(&gInetGlobals.mInetControl->mUsbAp, 1);
-            gInetGlobals.mInetControl->mUsbApSearchState = 1;
+            gInetGlobals.mInetControl->mUsbApSearchState = USB_AP_SEARCH_STATE_SEARCHING;
             gInetGlobals.mInetControl->mAcState = 0;
-            return 2;
+            return INET_STATE_CONNECTING;
         }
         previousError = gInetGlobals.mErrorCode;
         if (previousError < acStatus) {
             acStatus = previousError;
         }
         DWCi_SetError(5, acStatus);
-        gInetGlobals.mInetControl->mState = 7;
-        return 7;
+        gInetGlobals.mInetControl->mState = INET_STATE_ERROR;
+        return INET_STATE_ERROR;
     }
-    return 2;
+    return INET_STATE_CONNECTING;
 }
 
 void DWC_CleanupInet(void) {
@@ -204,11 +204,11 @@ void DWC_CleanupInet(void) {
     if (!control) {
         return;
     }
-    if (control->mState == 1) {
-        if (control->mUsbApSearchState == 1) {
+    if (control->mState == INET_STATE_IDLE) {
+        if (control->mUsbApSearchState == USB_AP_SEARCH_STATE_SEARCHING) {
             FinishUsbApScanWait();
             do {
-                searchResult = UpdateUsbApSearch() - 2;
+                searchResult = UpdateUsbApSearch() - USB_AP_SEARCH_STATE_FOUND;
             } while (searchResult > 2);
             ReleaseUsbApSearch();
         }
@@ -232,29 +232,29 @@ s32 DWC_CleanupInetAsync(void) {
         return 1;
     }
     state = control->mState;
-    if (state == 8) {
+    if (state == INET_STATE_FATAL_ERROR) {
         return 1;
     }
-    if (state == 1) {
+    if (state == INET_STATE_IDLE) {
         usbSearchState = control->mUsbApSearchState;
-        if (usbSearchState == 1) {
+        if (usbSearchState == USB_AP_SEARCH_STATE_SEARCHING) {
             FinishUsbApScanWait();
-            gInetGlobals.mInetControl->mUsbApSearchState = 5;
+            gInetGlobals.mInetControl->mUsbApSearchState = USB_AP_SEARCH_STATE_CANCELING;
             return 0;
         }
-        if (usbSearchState == 5) {
+        if (usbSearchState == USB_AP_SEARCH_STATE_CANCELING) {
             searchResult = UpdateUsbApSearch();
-            if (searchResult == 1) {
+            if (searchResult == USB_AP_SEARCH_STATE_SEARCHING) {
                 return 0;
             }
-            if ((u32) (searchResult - 2) <= 2) {
+            if ((u32) (searchResult - USB_AP_SEARCH_STATE_FOUND) <= 2) {
                 ReleaseUsbApSearch();
             }
         }
         gInetGlobals.mInetControl = 0;
         return 1;
     }
-    control->mState = 5;
+    control->mState = INET_STATE_CLOSING;
     if (DWC_AC_Destroy() == 0) {
         return 0;
     }
@@ -266,7 +266,7 @@ s32 IsInetLinkLost(void) {
     DWCInetControl *control;
 
     control = gInetGlobals.mInetControl;
-    if (control && control->mState == 6) {
+    if (control && control->mState == INET_STATE_LINK_LOST) {
         return 1;
     }
     return 0;
@@ -289,12 +289,12 @@ BOOL ReadApInfo(struct ApInfo *apInfo) {
     u8 postalCode[10];
 
     MI_CpuFill8(apInfo, 0, sizeof(*apInfo));
-    apInfo->mPostalCodeDigit = 0xff;
-    if (DWC_GetInetStatus() != 4) {
+    apInfo->mPostalCodeDigit = INET_POSTAL_DIGIT_NONE;
+    if (DWC_GetInetStatus() != INET_STATE_CONNECTED) {
         return FALSE;
     }
     apInfo->mApType = GetApType();
-    if (apInfo->mApType == 0xff || apInfo->mApType > 99) {
+    if (apInfo->mApType == INET_AP_TYPE_UNKNOWN || apInfo->mApType > 99) {
         apInfo->mApType = 99;
         return FALSE;
     }
@@ -318,10 +318,10 @@ BOOL ReadApInfo(struct ApInfo *apInfo) {
     }
     OS_RestoreInterrupts(interrupts);
     if (CopyApPostalCode(postalCode) != 0) {
-        apInfo->mPostalCodeDigit = IsDigit(postalCode[0]) ? postalCode[0] - '0' : 0xff;
+        apInfo->mPostalCodeDigit = IsDigit(postalCode[0]) ? postalCode[0] - '0' : INET_POSTAL_DIGIT_NONE;
         MI_CpuCopy8(&postalCode[1], apInfo->mPostalCodeRest, 9);
     } else {
-        apInfo->mPostalCodeDigit = 0xff;
+        apInfo->mPostalCodeDigit = INET_POSTAL_DIGIT_NONE;
     }
     return TRUE;
 }
@@ -332,7 +332,7 @@ BOOL ReportIfDisconnected(void) {
     DWC_ProcessInet();
     if (IsInetLinkLost() != 0) {
         apType = GetApType();
-        if (apType == 0xff || apType > 0x63) {
+        if (apType == INET_AP_TYPE_UNKNOWN || apType > 0x63) {
             apType = 0x63;
         }
         if (WCM_GetPhase() == 0xb) {

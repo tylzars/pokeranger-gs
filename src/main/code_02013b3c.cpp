@@ -370,22 +370,22 @@ void CLargeBmpMapBase::InitMap(struct LargeBmpMapHeader *header, s32 isTall) {
     planeFormat = mHeader->mLayerFormats[0];
     switch (planeFormat) {
         default:
-            if (planeFormat == 4) {
+            if (planeFormat == G3_TEX_FORMAT_PLTT256) {
                 mTexSize = mViewWidth * mViewHeight + mTexSize;
             }
             break;
-        case 3:
+        case G3_TEX_FORMAT_PLTT16:
             planeArea16 = mViewWidth * mViewHeight;
             mTexSize += planeArea16 / 2;
             break;
-        case 2:
+        case G3_TEX_FORMAT_PLTT4:
             planeArea4 = mViewWidth * mViewHeight;
             mTexSize += planeArea4 / 4;
             break;
     }
     hasObjects = FALSE;
     for (s32 checkLayer = 1; checkLayer < 5; checkLayer++) {
-        if (mHeader->mLayerFormats[checkLayer] != 0) {
+        if (mHeader->mLayerFormats[checkLayer] != G3_TEX_FORMAT_NONE) {
             hasObjects = TRUE;
             break;
         }
@@ -397,14 +397,14 @@ void CLargeBmpMapBase::InitMap(struct LargeBmpMapHeader *header, s32 isTall) {
         format = mHeader->mLayerFormats[layer];
         switch (format) {
             default:
-                if (format == 4) {
+                if (format == G3_TEX_FORMAT_PLTT256) {
                     mPlttSize += 0x200;
                 }
                 break;
-            case 3:
+            case G3_TEX_FORMAT_PLTT16:
                 mPlttSize += mHeader->mLayerPlttCounts[layer] << 5;
                 break;
-            case 2:
+            case G3_TEX_FORMAT_PLTT4:
                 mPlttSize += 0x20;
                 break;
         }
@@ -426,7 +426,7 @@ void CLargeBmpMapBase::InitMap(struct LargeBmpMapHeader *header, s32 isTall) {
     mWidthInBlocks = blockWidth / 0x20;
     blockHeight = mHeader->mHeight + 0x1f;
     mHeightInBlocks = blockHeight / 0x20;
-    if (mHeader->mLayerFormats[0] == 3) {
+    if (mHeader->mLayerFormats[0] == G3_TEX_FORMAT_PLTT16) {
         mTileRowSize = 8;
         mMapRowSize = (u32) mHeader->mWidth >> 1;
         mViewRowSize = (u32) mViewWidth >> 1;
@@ -541,12 +541,12 @@ void CLargeBmpMapBase::SetupLayers(s32 polygonId, s32 alpha) {
     s32 i;
 
     mPlane.BuildCommandLists(mTexAddress, mPlttAddress, mHeader->mLayerFormats[0], polygonId, alpha,
-                             mHeader->mLayerFormats[4] != 0);
+                             mHeader->mLayerFormats[4] != G3_TEX_FORMAT_NONE);
     plttOffset = 0;
     for (i = 0; i < 4; i++) {
         struct LargeBmpMapHeader *header = mHeader;
 
-        if (header->mLayerFormats[i] == 4) {
+        if (header->mLayerFormats[i] == G3_TEX_FORMAT_PLTT256) {
             plttOffset += 0x200;
         } else {
             plttOffset += header->mLayerPlttCounts[i] << 5;
@@ -768,7 +768,7 @@ void CLargeBmpMapBase::LoadBlock(s32 column, s32 rowIndex, u8 **buffer, BOOL isD
     u32 flags = (*chunk)->mFlags;
     u8 *data = (*chunk)->mPixels;
     struct LargeBmpMapBlock *head = *chunk;
-    s32 size = mHeader->mLayerFormats[0] == 3 ? 0x80 : 0x100;
+    s32 size = mHeader->mLayerFormats[0] == G3_TEX_FORMAT_PLTT16 ? 0x80 : 0x100;
     for (s32 i = 0; i < 4; i++) {
         if (flags & (1 << i)) {
             data += size;
@@ -1049,7 +1049,7 @@ void CLargeBmpMapLayerPlane::BuildCommandLists(s32 texAddress, s32 plttAddress, 
     mSetupListSize = FinishCommandList(&writer);
     DC_StoreRange(mSetupList, mSetupListSize);
     InitCommandList(&writer, mTileList, mTileListCapacity);
-    tileBytes = texFormat == 3 ? 0x80 : 0x100;
+    tileBytes = texFormat == G3_TEX_FORMAT_PLTT16 ? 0x80 : 0x100;
     paletteWord = mTilePaletteWords;
     for (column = 0; column < mTileColumns; column++) {
         for (row = 0; row < mTileRows; row++) {
@@ -1164,7 +1164,8 @@ void CLargeBmpMapLayerObjects::SubmitDraw(IDrawableListener *listener) {
             while (object != NULL) {
                 x = object->mDrawX;
                 y = object->mDrawY;
-                reg_G3_TEXPLTT_BASE = (u32) (mPlttAddress + (object->mPlttIndex << 5)) >> 4 - (mTexFormat == 2);
+                reg_G3_TEXPLTT_BASE =
+                    (u32) (mPlttAddress + (object->mPlttIndex << 5)) >> 4 - (mTexFormat == G3_TEX_FORMAT_PLTT4);
                 bottom = (s16) (y + 0x20);
                 G3_TexImageParam((enum G3TexFormat) mTexFormat, G3_TEX_GEN_TEXCOORD, G3_TEX_SIZE_S_32, G3_TEX_SIZE_T_32,
                                  G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, object->mTexAddress);
@@ -1202,7 +1203,7 @@ void CLargeBmpMapLayerPlane::SetTilePalette(s32 tileIndex, s32 plttAddress, s32 
     if (!word) {
         return;
     }
-    isFourColor = texFormat == 2;
+    isFourColor = texFormat == G3_TEX_FORMAT_PLTT4;
     *word = plttAddress >> 4 - isFourColor;
 }
 

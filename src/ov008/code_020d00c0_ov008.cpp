@@ -200,7 +200,7 @@ void CBrowserScene::LoadResource() {
     }
     OS_SPrintf(countText, "%03d", mShownCount);
     mMenuManager.PrintLabelText(0, 15, countText, 16, 2, 5, 1, FALSE);
-    mMenuManager.SetButtonPriority(0, 10, 1);
+    mMenuManager.SetButtonPriority(0, BROWSER_BUTTON_CONFIRM, 1);
     SetupView();
     DrawViewText();
     gSaveData.SetSceneArg(1, -1);
@@ -286,7 +286,7 @@ s32 CBrowserScene::Update() {
             return -2;
         }
         switch (mMenuManager.GetPressedButtonId(1)) {
-            case 0:
+            case BROWSER_BUTTON_VIEW_LIST:
                 if (mViewKind != BROWSER_VIEW_LIST || mListedViewKind != BROWSER_VIEW_LIST) {
                     mListedViewKind = BROWSER_VIEW_LIST;
                     mFilterValue = 0;
@@ -301,7 +301,7 @@ s32 CBrowserScene::Update() {
                     return -2;
                 }
                 break;
-            case 1:
+            case BROWSER_BUTTON_VIEW_GROUP:
                 if (mViewKind != BROWSER_VIEW_GROUP) {
                     mListedViewKind = BROWSER_VIEW_GROUP;
                     soundManager->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
@@ -312,7 +312,7 @@ s32 CBrowserScene::Update() {
                     return -2;
                 }
                 break;
-            case 2:
+            case BROWSER_BUTTON_VIEW_ASSIST:
                 if (mViewKind != BROWSER_VIEW_ASSIST) {
                     mListedViewKind = BROWSER_VIEW_ASSIST;
                     soundManager->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
@@ -323,7 +323,7 @@ s32 CBrowserScene::Update() {
                     return -2;
                 }
                 break;
-            case 3:
+            case BROWSER_BUTTON_VIEW_FIELD_MOVE:
                 if (mViewKind != BROWSER_VIEW_FIELD_MOVE) {
                     mListedViewKind = BROWSER_VIEW_FIELD_MOVE;
                     soundManager->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
@@ -334,9 +334,9 @@ s32 CBrowserScene::Update() {
                     return -2;
                 }
                 break;
-            case 5:
+            case BROWSER_BUTTON_CLOSE:
                 soundManager->StartSeqArc(SE_MEN_CLOSE_01);
-                mMenuManager.SetButtonAnimation(0, 5, 1);
+                mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CLOSE, 1);
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mState = BROWSER_SCENE_STATE_FADE_OUT;
@@ -347,7 +347,7 @@ s32 CBrowserScene::Update() {
         pressed = gKeyInput.GetPadKey()->mPressed;
         if ((u16) (pressed & PAD_KEY_B)) {
             soundManager->StartSeqArc(SE_MEN_CLOSE_01);
-            mMenuManager.SetButtonAnimation(0, 5, 1);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CLOSE, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mState = BROWSER_SCENE_STATE_FADE_OUT;
@@ -402,7 +402,7 @@ s32 CBrowserScene::Update() {
     }
     if (mState == BROWSER_SCENE_STATE_FADE_OUT && gScreenFaders.IsFading(0) == FALSE) {
         if (mNextSceneId == SCENE_ID_FIELD_MENU) {
-            gSaveData.SetSceneArg(0, 5);
+            gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_BROWSER);
         } else {
             gSaveData.SetSceneArg(0, (s16) (mCompleteCount + 1));
             gSaveData.SetSceneArg(1, (s16) mListedViewKind);
@@ -449,9 +449,9 @@ BOOL CBrowserScene::UpdateGroupView() {
     if (mMenuManager.IsScreenMoving(0) == TRUE) {
         return TRUE;
     }
-    if (mMenuManager.GetPressedButtonId(1) == 0xa) {
+    if (mMenuManager.GetPressedButtonId(1) == BROWSER_BUTTON_CONFIRM) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
-        mMenuManager.SetButtonAnimation(0, 0xa, 1);
+        mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
         buttonX = mMenuManager.GetComponentX(0, 0x11);
         mMenuManager.SetComponentPosition(0, 0x11, buttonX, mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
@@ -459,7 +459,7 @@ BOOL CBrowserScene::UpdateGroupView() {
     }
     if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_A) != 0) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
-        mMenuManager.SetButtonAnimation(0, 0xa, 1);
+        mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
         keyButtonX = mMenuManager.GetComponentX(0, 0x11);
         mMenuManager.SetComponentPosition(0, 0x11, keyButtonX, mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
@@ -497,9 +497,9 @@ BOOL CBrowserScene::UpdateAssistView() {
     if (mMenuManager.IsScreenMoving(0) == TRUE) {
         return TRUE;
     }
-    if (mMenuManager.GetPressedButtonId(1) == 0xa) {
+    if (mMenuManager.GetPressedButtonId(1) == BROWSER_BUTTON_CONFIRM) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
-        mMenuManager.SetButtonAnimation(0, 0xa, 1);
+        mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
         buttonX = mMenuManager.GetComponentX(0, 0x11);
         mMenuManager.SetComponentPosition(0, 0x11, buttonX, mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
@@ -507,7 +507,7 @@ BOOL CBrowserScene::UpdateAssistView() {
     }
     if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_A) != 0) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
-        mMenuManager.SetButtonAnimation(0, 0xa, 1);
+        mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
         keyButtonX = mMenuManager.GetComponentX(0, 0x11);
         mMenuManager.SetComponentPosition(0, 0x11, keyButtonX, mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
@@ -561,9 +561,9 @@ BOOL CBrowserScene::UpdateFieldMoveView() {
     if (mMenuManager.IsScreenMoving(0) == TRUE) {
         return TRUE;
     }
-    if (mMenuManager.GetPressedButtonId(1) == 0xa) {
+    if (mMenuManager.GetPressedButtonId(1) == BROWSER_BUTTON_CONFIRM) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
-        mMenuManager.SetButtonAnimation(0, 0xa, 1);
+        mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
         buttonX = mMenuManager.GetComponentX(0, 0x11);
         mMenuManager.SetComponentPosition(0, 0x11, buttonX, mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
@@ -571,7 +571,7 @@ BOOL CBrowserScene::UpdateFieldMoveView() {
     }
     if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_A) != 0) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
-        mMenuManager.SetButtonAnimation(0, 0xa, 1);
+        mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 1);
         keyButtonX = mMenuManager.GetComponentX(0, 0x11);
         mMenuManager.SetComponentPosition(0, 0x11, keyButtonX, mMenuManager.GetComponentY(0, 0x11) + 1);
         mChosenTimer = 0xa;
@@ -1029,37 +1029,37 @@ void CBrowserScene::SetupListView() {
     listedViewKind = mListedViewKind;
     switch (listedViewKind) {
         case BROWSER_VIEW_LIST:
-            mMenuManager.SetButtonAnimation(0, 4, 0xc);
-            mMenuManager.SetButtonAnimation(0, 0, 0);
-            mMenuManager.SetButtonAnimation(0, 1, 4);
-            mMenuManager.SetButtonAnimation(0, 2, 7);
-            mMenuManager.SetButtonAnimation(0, 3, 0xa);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ICON, 0xc);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_LIST, 0);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_GROUP, 4);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ASSIST, 7);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 0xa);
             break;
         case BROWSER_VIEW_GROUP:
-            mMenuManager.SetButtonAnimation(0, 4, 0xd);
-            mMenuManager.SetButtonAnimation(0, 0, 1);
-            mMenuManager.SetButtonAnimation(0, 1, 3);
-            mMenuManager.SetButtonAnimation(0, 2, 7);
-            mMenuManager.SetButtonAnimation(0, 3, 0xa);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ICON, 0xd);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_LIST, 1);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_GROUP, 3);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ASSIST, 7);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 0xa);
             break;
         case BROWSER_VIEW_ASSIST:
-            mMenuManager.SetButtonAnimation(0, 4, 0xf);
-            mMenuManager.SetButtonAnimation(0, 0, 1);
-            mMenuManager.SetButtonAnimation(0, 1, 4);
-            mMenuManager.SetButtonAnimation(0, 2, 6);
-            mMenuManager.SetButtonAnimation(0, 3, 0xa);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ICON, 0xf);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_LIST, 1);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_GROUP, 4);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ASSIST, 6);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 0xa);
             break;
         case BROWSER_VIEW_FIELD_MOVE:
-            mMenuManager.SetButtonAnimation(0, 4, 0xe);
-            mMenuManager.SetButtonAnimation(0, 0, 1);
-            mMenuManager.SetButtonAnimation(0, 1, 4);
-            mMenuManager.SetButtonAnimation(0, 2, 7);
-            mMenuManager.SetButtonAnimation(0, 3, 9);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ICON, 0xe);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_LIST, 1);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_GROUP, 4);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ASSIST, 7);
+            mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 9);
             break;
     }
     mMenuManager.SetButtonVisible(0, 6, TRUE);
     mMenuManager.SetButtonVisible(0, 7, TRUE);
-    mMenuManager.SetButtonVisible(0, 0xa, FALSE);
+    mMenuManager.SetButtonVisible(0, BROWSER_BUTTON_CONFIRM, FALSE);
     mMenuManager.SetButtonVisible(0, 0xb, FALSE);
     mMenuManager.SetButtonVisible(0, 0xc, FALSE);
     mMenuManager.QueueScreenCopy(0, 0x9a);
@@ -1096,17 +1096,17 @@ void CBrowserScene::SetupGroupView() {
     s32 buttonX;
 
     mMenuManager.SetScrollListEnabled(FALSE);
-    mMenuManager.SetButtonAnimation(0, 4, 0xd);
-    mMenuManager.SetButtonAnimation(0, 0, 1);
-    mMenuManager.SetButtonAnimation(0, 1, 3);
-    mMenuManager.SetButtonAnimation(0, 2, 7);
-    mMenuManager.SetButtonAnimation(0, 3, 0xa);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ICON, 0xd);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_LIST, 1);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_GROUP, 3);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ASSIST, 7);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 0xa);
     mMenuManager.SetButtonVisible(0, 6, FALSE);
     mMenuManager.SetButtonVisible(0, 7, FALSE);
     mMenuManager.SetButtonVisible(0, 8, FALSE);
     mMenuManager.SetButtonVisible(0, 9, FALSE);
-    mMenuManager.SetButtonAnimation(0, 0xa, 0);
-    mMenuManager.SetButtonVisible(0, 0xa, TRUE);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 0);
+    mMenuManager.SetButtonVisible(0, BROWSER_BUTTON_CONFIRM, TRUE);
     mMenuManager.SetButtonVisible(0, 0xb, TRUE);
     mMenuManager.SetButtonVisible(0, 0xc, FALSE);
     mMenuManager.QueueScreenCopy(0, 0x9c);
@@ -1144,17 +1144,17 @@ void CBrowserScene::SetupAssistView() {
     s32 buttonX;
 
     mMenuManager.SetScrollListEnabled(FALSE);
-    mMenuManager.SetButtonAnimation(0, 4, 0xf);
-    mMenuManager.SetButtonAnimation(0, 0, 1);
-    mMenuManager.SetButtonAnimation(0, 1, 4);
-    mMenuManager.SetButtonAnimation(0, 2, 6);
-    mMenuManager.SetButtonAnimation(0, 3, 0xa);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ICON, 0xf);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_LIST, 1);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_GROUP, 4);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ASSIST, 6);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 0xa);
     mMenuManager.SetButtonVisible(0, 6, FALSE);
     mMenuManager.SetButtonVisible(0, 7, FALSE);
     mMenuManager.SetButtonVisible(0, 8, FALSE);
     mMenuManager.SetButtonVisible(0, 9, FALSE);
-    mMenuManager.SetButtonAnimation(0, 0xa, 0);
-    mMenuManager.SetButtonVisible(0, 0xa, TRUE);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 0);
+    mMenuManager.SetButtonVisible(0, BROWSER_BUTTON_CONFIRM, TRUE);
     mMenuManager.SetButtonVisible(0, 0xb, FALSE);
     mMenuManager.SetButtonVisible(0, 0xc, TRUE);
     mMenuManager.QueueScreenCopy(0, 0x9c);
@@ -1189,17 +1189,17 @@ void CBrowserScene::SetupFieldMoveView() {
     s32 buttonX;
 
     mMenuManager.SetScrollListEnabled(FALSE);
-    mMenuManager.SetButtonAnimation(0, 4, 0xe);
-    mMenuManager.SetButtonAnimation(0, 0, 1);
-    mMenuManager.SetButtonAnimation(0, 1, 4);
-    mMenuManager.SetButtonAnimation(0, 2, 7);
-    mMenuManager.SetButtonAnimation(0, 3, 9);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ICON, 0xe);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_LIST, 1);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_GROUP, 4);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_ASSIST, 7);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_VIEW_FIELD_MOVE, 9);
     mMenuManager.SetButtonVisible(0, 6, FALSE);
     mMenuManager.SetButtonVisible(0, 7, FALSE);
     mMenuManager.SetButtonVisible(0, 8, FALSE);
     mMenuManager.SetButtonVisible(0, 9, FALSE);
-    mMenuManager.SetButtonAnimation(0, 0xa, 0);
-    mMenuManager.SetButtonVisible(0, 0xa, TRUE);
+    mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CONFIRM, 0);
+    mMenuManager.SetButtonVisible(0, BROWSER_BUTTON_CONFIRM, TRUE);
     mMenuManager.SetButtonVisible(0, 0xb, FALSE);
     mMenuManager.SetButtonVisible(0, 0xc, TRUE);
     mMenuManager.QueueScreenCopy(0, 0x9c);

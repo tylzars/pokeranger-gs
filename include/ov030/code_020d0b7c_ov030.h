@@ -76,6 +76,10 @@ public:
     virtual void UpdateAfterVBlank() = 0;
     virtual void Leave(CSignMemoContext *context) = 0;
 };
+// CSignMemoInputState::UpdateLineColor: how the color of the drawn line changes
+#define SIGN_LINE_COLOR_PULSE 0
+#define SIGN_LINE_COLOR_RAINBOW 1
+#define SIGN_LINE_COLOR_FAST_PULSE 2
 
 class CSignMemoInputState : public CSignMemoState {
 public:

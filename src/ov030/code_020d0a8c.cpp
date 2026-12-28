@@ -194,7 +194,7 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
             if (fader->IsFading(0) == 0) {
                 s32 leavingCanEdit = (context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
                 if (leavingCanEdit == 1) {
-                    gSaveData.SetSceneArg(0, 3);
+                    gSaveData.SetSceneArg(0, FIELD_MENU_ITEM_SIGN_MEMO);
                     if (context->mNextSceneId < 0) {
                         context->mNextSceneId = SCENE_ID_FIELD_MENU;
                     }

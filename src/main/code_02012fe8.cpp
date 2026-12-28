@@ -15,6 +15,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "fx_sincos.h"
 #include "code_0206a700.h"
+#include "g3_inlines.h"
 
 void CActorManage::Setup() {}
 
@@ -166,7 +167,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
                     u32 size = width * height;
 
                     addr = offset + ((u16) base << 3);
-                    if (texture->mFormat == 3) {
+                    if (texture->mFormat == G3_TEX_FORMAT_PLTT16) {
                         size >>= 1;
                     }
                     offset += size;

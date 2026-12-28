@@ -48,8 +48,8 @@ struct LinkTransfer {
     /* 1c */ u8 mPacketType;
 };
 
-// packet type whose data is not read
-enum LinkPacketType { LINK_PACKET_NOTICE = 0xfd };
+// packet types: the data of a notice is not read; a data receive waits for LINK_PACKET_DATA
+enum LinkPacketType { LINK_PACKET_NOTICE = 0xfd, LINK_PACKET_DATA = 0xfe };
 // LinkPacket::mStatus of a reply
 #define LINK_PACKET_STATUS_OK 0
 #define LINK_PACKET_STATUS_RESEND 1

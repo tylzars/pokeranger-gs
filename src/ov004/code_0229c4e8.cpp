@@ -28,7 +28,7 @@ BOOL EncodeDownloadApInfo(u8 *out) {
         } else if (gDownloadApInfo.mApType >= 10 && gDownloadApInfo.mApType < 100) {
             WriteDownloadDecimal(info, gDownloadApInfo.mApType);
         }
-        if (gDownloadApInfo.mApType == 4 || gDownloadApInfo.mApType == 8) {
+        if (gDownloadApInfo.mApType == INET_AP_TYPE_NDWCSHAP || gDownloadApInfo.mApType == INET_AP_TYPE_SEARCHED) {
             if (gDownloadApInfo.mPostalCodeDigit >= 0 && gDownloadApInfo.mPostalCodeDigit < 10) {
                 info[3] = gDownloadApInfo.mPostalCodeDigit + 0x30;
             }

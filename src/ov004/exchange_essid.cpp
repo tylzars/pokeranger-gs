@@ -1446,7 +1446,7 @@ BOOL ParseAndCheckFirstExchangePacket(u8 *packet, s32 *replyIncludesMacAddress) 
             case 2:
                 item2Value = SwapHalfwordBytes(*(u16 *) item);
                 break;
-            case 5:
+            case EXCHANGE_ITEM_ASKS_MAC:
                 item5Value = SwapHalfwordBytes(*(u16 *) item);
                 break;
         }
@@ -1491,11 +1491,11 @@ s32 BuildFirstReplyPacket(u8 *packet) {
     cursor = AppendItem(gFirstReplyItemBuffer, 1, &itemValue, 2);
     cursor = AppendItem(cursor, 2, &itemValue, 2);
     if (gReplyIncludesMacAddress != 0) {
-        cursor = AppendItem(cursor, 5, &itemValue, 2);
+        cursor = AppendItem(cursor, EXCHANGE_ITEM_ASKS_MAC, &itemValue, 2);
     }
     cursor = AppendItem(cursor, 3, sevenBytes, 7);
     if (gReplyIncludesMacAddress != 0) {
-        cursor = AppendItem(cursor, 4, gMacAddress, 6);
+        cursor = AppendItem(cursor, EXCHANGE_ITEM_MAC_ADDRESS, gMacAddress, 6);
     }
     return BuildExchangePacket(packet, 2, gBodyBuffer, cursor - gFirstReplyItemBuffer + 8, NULL);
 }
@@ -1549,15 +1549,15 @@ s32 ParseExchangeResultPacketItems(u8 *body) {
     bodyLength = SwapHalfwordBytes(((struct BlockHeader *) body)->mType);
     while ((value = ReadNextItem(&cursor, items + bodyLength, &type, &length)) != NULL) {
         switch (type) {
-            case 0x201:
+            case EXCHANGE_ITEM_RECORD_TEXT:
                 __builtin__clear(gExchangeResultItems.mRecord.mText, 0x20);
                 memcpy(gExchangeResultItems.mRecord.mText, value, length);
                 found = 1;
                 break;
-            case 0x202:
+            case EXCHANGE_ITEM_CONTENTS_KIND:
                 gExchangeResultItems.mRecord.mItem202Value = SwapHalfwordBytes(*(u16 *) value);
                 break;
-            case 0x203: {
+            case EXCHANGE_ITEM_STORE_AS_HEX: {
                 u16 rawValue = *(u16 *) value;
 
                 for (index = 0; index < 4; index++) {
@@ -1576,21 +1576,21 @@ s32 ParseExchangeResultPacketItems(u8 *body) {
             case 0x205:
                 gExchangeResultItems.mRecord.mItem205Value = SwapHalfwordBytes(*(u16 *) value);
                 break;
-            case 0x206:
-            case 0x207:
-            case 0x208:
-            case 0x209:
-                memset(gExchangeResultItems.mValues[type - 0x206].mText, 0, 0x20);
+            case EXCHANGE_ITEM_VALUE_TEXT_FIRST:
+            case EXCHANGE_ITEM_VALUE_TEXT_FIRST + 1:
+            case EXCHANGE_ITEM_VALUE_TEXT_FIRST + 2:
+            case EXCHANGE_ITEM_VALUE_TEXT_FIRST + 3:
+                memset(gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText, 0, 0x20);
                 if (gExchangeResultItems.mValues[0].mStoreAsHex == 1) {
-                    hexCursor = gExchangeResultItems.mValues[type - 0x206].mText;
+                    hexCursor = gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText;
                     for (index = 0; index < length; index++) {
                         hexCursor += FormatByteAsHex(hexCursor, *(s8 *) value++);
                     }
                 } else {
-                    memcpy(gExchangeResultItems.mValues[type - 0x206].mText, value, length);
+                    memcpy(gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText, value, length);
                 }
                 break;
-            case 0x20a:
+            case EXCHANGE_ITEM_WORDS:
                 __builtin__clear(&gExchangeResultItems.mItem20a, 0x48);
                 memcpy(&gExchangeResultItems.mItem20a, value, length);
                 break;
@@ -1815,7 +1815,7 @@ s32 RunExchange(void) {
                 if (SOC_RecvFrom(descriptor, gPacketBuffer, 0x800, 4, &peerAddress) > 0 &&
                     ReadExchangePacketPayloadOfKind(gPacketBuffer, 3, gBodyBuffer, gFirstKey)) {
                     u8 *value = ReadFirstItem(gBodyBuffer, &itemType, &itemLength);
-                    if (itemType == 0x101) {
+                    if (itemType == EXCHANGE_ITEM_SECOND_KEY) {
                         now = GetTickMilliseconds();
                         __memcpy(gSecondKeyReceivedPart, value, 8);
                         ComputeHash(&gSecondKeyReceivedPart[8], (u8 *) &now, 4);
@@ -1825,7 +1825,7 @@ s32 RunExchange(void) {
                         gTimeoutAtMs = -1;
                         CallStatusCallback();
                     }
-                    if (itemType != 0x101) {
+                    if (itemType != EXCHANGE_ITEM_SECOND_KEY) {
                         break;
                     }
                 } else if (GetTickMilliseconds() >= stamp + 1000) {
@@ -1833,7 +1833,8 @@ s32 RunExchange(void) {
                 }
                 break;
             case EXCHANGE_STEP_SEND_HASHED_KEY_PART:
-                gBodyLength = BuildSingleItemBody(gBodyBuffer, 0x102, &gSecondKeyReceivedPart[8], 8);
+                gBodyLength =
+                    BuildSingleItemBody(gBodyBuffer, EXCHANGE_ITEM_HASHED_KEY_PART, &gSecondKeyReceivedPart[8], 8);
                 gPacketLength = BuildExchangePacket(gPacketBuffer, 4, gBodyBuffer, gBodyLength, gFirstKey);
                 SendBytesToAllOnesAddressWrapper(descriptor, &peerAddress, gPacketBuffer, gPacketLength);
                 stamp = GetTickMilliseconds();
@@ -1866,7 +1867,7 @@ s32 RunExchange(void) {
                 }
                 break;
             case EXCHANGE_STEP_SEND_RESULT_REPLY:
-                gBodyLength = BuildSingleItemBody(gBodyBuffer, 0x301, &gReceivedTextNonEmpty, 1);
+                gBodyLength = BuildSingleItemBody(gBodyBuffer, EXCHANGE_ITEM_TEXT_RECEIVED, &gReceivedTextNonEmpty, 1);
                 gPacketLength = BuildExchangePacket(gPacketBuffer, 6, gBodyBuffer, gBodyLength, gSecondKeyReceivedPart);
                 if (GetExchangeWcmState() != EXCHANGE_WCM_STATE_CONNECTED) {
                     stamp = GetTickMilliseconds() + 1000;

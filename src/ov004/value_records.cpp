@@ -81,9 +81,9 @@ void UpdateValueRecords(void) {
     UpdateValueRecordsNop();
     UpdateValueRecordsResult();
     switch (RunValueRecordsRequestForStatus()) {
-        case 0:
+        case VALUE_RECORDS_STATUS_RETRY:
             return;
-        case 1:
+        case VALUE_RECORDS_STATUS_SUCCEEDED:
             if (gValueRecordsRequestTask == NULL) {
                 return;
             }
@@ -92,7 +92,7 @@ void UpdateValueRecords(void) {
             gValueRecordsRequestTask = NULL;
             SetUpdateFunction(UpdateValueRecordsFrames);
             break;
-        case 2:
+        case VALUE_RECORDS_STATUS_FAILED:
             if (gValueRecordsRequestTask == NULL) {
                 return;
             }

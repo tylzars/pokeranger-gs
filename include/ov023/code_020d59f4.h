@@ -22,6 +22,8 @@ struct WaterBackgroundLayer {
 };
 
 // WaterBackground.mFlags: the line scroll tables are transferred
+// bgPlane of WaterBackground::LoadBg: background 3 with a square screen
+#define WATER_BG3_SQUARE 0x13
 #define WATER_BACKGROUND_WAVE_ON 1
 struct WaterBackground {
     WaterBackground();

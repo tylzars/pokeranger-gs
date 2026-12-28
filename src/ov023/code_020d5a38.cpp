@@ -163,7 +163,7 @@ static inline u32 GetPlttVramAddress(struct TexturePalette *palette) {
 }
 
 static inline BOOL IsFormatTwoPalette(struct TexturePalette *palette) {
-    return palette->mFormat == 2;
+    return palette->mFormat == G3_TEX_FORMAT_PLTT4;
 }
 
 static inline void SetPaletteBase(struct TexturePalette *palette) {

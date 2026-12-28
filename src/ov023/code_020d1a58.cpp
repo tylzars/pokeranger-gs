@@ -550,7 +550,7 @@ s32 StopWaterStreamSyscall(s32 *args) {
 CWaterNormalState::CWaterNormalState() {}
 
 void CWaterNormalState::Enter(CWaterContext *context) {
-    context->mEnableFlags = 0x7fff;
+    context->mEnableFlags = WATER_ENABLE_ALL;
     mPlayerControl.Init(&context->mPlayer);
     mFlags = 0;
     mTempoRatio = 0x100;

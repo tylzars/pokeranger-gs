@@ -411,7 +411,7 @@ BOOL ReadDownloadFileList(struct HttpResponse *response, struct DownloadRequest 
                 complete = TRUE;
                 break;
             }
-            column = 0;
+            column = DOWNLOAD_COLUMN_NAME;
             start = pos;
             sawReturn = FALSE;
             complete = FALSE;
@@ -424,7 +424,7 @@ BOOL ReadDownloadFileList(struct HttpResponse *response, struct DownloadRequest 
                 }
                 if (sawReturn) {
                     if (chr == '\n') {
-                        if (column == 5) {
+                        if (column == DOWNLOAD_COLUMN_SIZE) {
                             number = pos - 1 - start;
                             if (number > 8) {
                                 goto done;
@@ -436,18 +436,18 @@ BOOL ReadDownloadFileList(struct HttpResponse *response, struct DownloadRequest 
                             file->mSize = number;
                         }
                         pos++;
-                        complete = column >= 5 ? TRUE : FALSE;
+                        complete = column >= DOWNLOAD_COLUMN_SIZE ? TRUE : FALSE;
                         break;
                     }
                 } else if (chr == '\t') {
                     switch (column) {
-                        case 0:
+                        case DOWNLOAD_COLUMN_NAME:
                             if ((u32) (pos - start) > 0x20) {
                                 goto done;
                             }
                             CopyDownloadData(file->mName, body + start, pos - start);
                             break;
-                        case 1:
+                        case DOWNLOAD_COLUMN_EXPLAIN:
                             number = pos - start;
                             if ((u32) GetBase64DecodedSize(number) > 0x66) {
                                 goto done;
@@ -455,25 +455,25 @@ BOOL ReadDownloadFileList(struct HttpResponse *response, struct DownloadRequest 
                             DecodeDownloadBase64(file->mExplain, body + start, number);
                             file->mExplainTerminator = 0;
                             break;
-                        case 2:
+                        case DOWNLOAD_COLUMN_PARAM1:
                             if ((u32) (pos - start) > 10) {
                                 goto done;
                             }
                             CopyDownloadData(file->mParam1, body + start, pos - start);
                             break;
-                        case 3:
+                        case DOWNLOAD_COLUMN_PARAM2:
                             if ((u32) (pos - start) > 10) {
                                 goto done;
                             }
                             CopyDownloadData(file->mParam2, body + start, pos - start);
                             break;
-                        case 4:
+                        case DOWNLOAD_COLUMN_PARAM3:
                             if ((u32) (pos - start) > 10) {
                                 goto done;
                             }
                             CopyDownloadData(file->mParam3, body + start, pos - start);
                             break;
-                        case 5:
+                        case DOWNLOAD_COLUMN_SIZE:
                             number = pos - start;
                             if (number > 8) {
                                 goto done;

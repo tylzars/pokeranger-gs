@@ -37,24 +37,24 @@ s32 DWC_Http_Create(struct Http *http, struct DWCHttpParam *param) {
     http->mHttpParam = *param;
     http->mLowReceiveBuffer = alloc("ALLOC http->lowrecvbuf", 0xb68);
     if (!http->mLowReceiveBuffer) {
-        http->mResult = 1;
+        http->mResult = DWC_HTTP_RESULT_SETUP_FAILED;
         return 1;
     }
     http->mLowSendBuffer = alloc("ALLOC http->lowsendbuf", 0x5ea);
     if (!http->mLowSendBuffer) {
-        http->mResult = 1;
+        http->mResult = DWC_HTTP_RESULT_SETUP_FAILED;
         return 1;
     }
     if (!InitHttpBuffer(http, &http->mReceiveBuffer, http->mHttpParam.mReceiveBufferSize)) {
-        http->mResult = 1;
+        http->mResult = DWC_HTTP_RESULT_SETUP_FAILED;
         return 1;
     }
     if (!DWCi_Http_SetHostinfo(http, param->mUrl)) {
-        http->mResult = 1;
+        http->mResult = DWC_HTTP_RESULT_SETUP_FAILED;
         return 1;
     }
     http->mResult = DWCi_Http_WriteBasicHeader(http);
-    if (http->mResult == 0) {
+    if (http->mResult == DWC_HTTP_RESULT_READY) {
         http->mInitFlag = 0xff;
     }
     return http->mResult;
@@ -183,7 +183,7 @@ void DWCi_Http_Thread(void *argument) {
     RegisterHttpSocket(http);
     ipAddress = ResolveHttpHostAddress(http);
     if (ipAddress == 0) {
-        http->mResult = 2;
+        http->mResult = DWC_HTTP_RESULT_RESOLVE_FAILED;
         return;
     }
     http->mIpAddress = ipAddress;
@@ -198,7 +198,7 @@ void DWCi_Http_Thread(void *argument) {
     }
     CPS_SocBind(0, http->mPort, ipAddress);
     if (CPS_TcpConnect() != 0) {
-        http->mResult = 3;
+        http->mResult = DWC_HTTP_RESULT_CONNECT_FAILED;
         CPS_SocRelease();
         CPS_SocUnRegister();
         return;
@@ -206,12 +206,12 @@ void DWCi_Http_Thread(void *argument) {
     sendText = http->mSendBuffer.mStart;
     byteCount = CPS_SocWrite(sendText, strlen(sendText));
     if (byteCount <= 0) {
-        http->mResult = 5;
+        http->mResult = DWC_HTTP_RESULT_TRANSFER_FAILED;
         goto end;
     }
     CPS_SocFlush();
     if (!SleepUnlessHttpAborted(http)) {
-        http->mResult = 7;
+        http->mResult = DWC_HTTP_RESULT_ABORTED;
         goto end;
     }
     receiveBuffer->mCursor = receiveBuffer->mStart;
@@ -219,7 +219,7 @@ void DWCi_Http_Thread(void *argument) {
     startTick = OS_GetTick();
     for (;;) {
         if (CPSMyIp == 0) {
-            http->mResult = 5;
+            http->mResult = DWC_HTTP_RESULT_TRANSFER_FAILED;
             goto end;
         }
         byteCount = CPS_SocGetLength();
@@ -256,11 +256,11 @@ void DWCi_Http_Thread(void *argument) {
             break;
         }
         if ((OS_GetTick() - startTick) * 64 / 0x82ea > timeoutMillis) {
-            http->mResult = 6;
+            http->mResult = DWC_HTTP_RESULT_TIMEOUT;
             goto end;
         }
         if (!SleepUnlessHttpAborted(http)) {
-            http->mResult = 7;
+            http->mResult = DWC_HTTP_RESULT_ABORTED;
             goto end;
         }
     }
@@ -268,7 +268,7 @@ void DWCi_Http_Thread(void *argument) {
     CPS_TcpClose();
     CPS_SocRelease();
     CPS_SocUnRegister();
-    http->mResult = 8;
+    http->mResult = DWC_HTTP_RESULT_SUCCEEDED;
     return;
 end:
     CPS_TcpShutdown();
@@ -313,10 +313,10 @@ s32 DWCi_Http_WriteBasicHeader(struct Http *http) {
     formatLength = strlen(format);
     totalLength = hostLength + (formatLength - 4 + strlen(http->mPath));
     if (InitHttpBuffer(http, &http->mSendBuffer, totalLength + 0x400) != 1) {
-        return 1;
+        return DWC_HTTP_RESULT_SETUP_FAILED;
     }
     sendBuffer->mCursor += OS_SNPrintf(sendBuffer->mCursor, sendBuffer->mSize, format, http->mPath, http->mHost);
-    return 0;
+    return DWC_HTTP_RESULT_READY;
 }
 
 s32 DWC_Http_Add_HeaderItem(struct Http *http, const char *name, const char *value) {

@@ -28,11 +28,11 @@ s32 GetInstructionKind(u32 instruction) {
     topByte = (instruction >> 0x18) & 0xff;
     if ((topByte & 0xe) == 0xa) {
         if ((topByte & 0xf0) == 0xf0) {
-            return 1;
+            return INSTRUCTION_KIND_BLX;
         }
-        return (topByte & 1) != 0 ? 2 : 3;
+        return (topByte & 1) != 0 ? INSTRUCTION_KIND_BL : INSTRUCTION_KIND_B;
     }
-    return 0;
+    return INSTRUCTION_KIND_OTHER;
 }
 
 void DecryptFunctions(struct EncryptedFunctionEntry *entry) {
@@ -51,14 +51,14 @@ void DecryptFunctions(struct EncryptedFunctionEntry *entry) {
         key = 0xf0618c46;
         for (word = (u32 *) (entry->mEncodedStart - 0x1600); word < end; word++) {
             switch (GetInstructionKind(*word)) {
-                case 1:
-                case 3: {
+                case INSTRUCTION_KIND_BLX:
+                case INSTRUCTION_KIND_B: {
                     u32 decoded = (*word & 0xff000000) ^ 0x1000000 | (*word & -0xff000001) + 0xfffffa7e & -0xff000001;
                     *word = decoded;
                     key = (key ^ (decoded >> 0x18)) & -0xff000001;
                     break;
                 }
-                case 2:
+                case INSTRUCTION_KIND_BL:
                     *word ^= 0x1000000;
                 default: {
                     u32 plain = *word ^ key;

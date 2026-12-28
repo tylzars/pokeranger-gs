@@ -562,7 +562,7 @@ void RangerNetWireless::UpdateLinkParentSend() {
         case 7:
         case 8:
         case 9:
-        case 0xa:
+        case RANGER_NET_STEP_NEXT_STATE:
         case 0xe:
         case 0xf:
         case 0x13:
@@ -802,7 +802,7 @@ void RangerNetWireless::UpdateBroadcastReceiveState() {
             }
             break;
         }
-        case 0xc:
+        case RANGER_NET_STEP_FINISH:
             break;
         case RANGER_NET_STEP_FAILED:
             SetState(WIRELESS_STATE_FINISHED);

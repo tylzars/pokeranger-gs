@@ -40,4 +40,11 @@ void EndDownloadClient(void (*callback)(void));
 #define DOWNLOAD_REQUEST_CONTENTS 3
 // The HTTP status of a normal reply, and of one that carries a return code instead.
 #define DOWNLOAD_STATUS_OK 200
+// The tab separated columns of a line of the download file list
+#define DOWNLOAD_COLUMN_NAME 0
+#define DOWNLOAD_COLUMN_EXPLAIN 1
+#define DOWNLOAD_COLUMN_PARAM1 2
+#define DOWNLOAD_COLUMN_PARAM2 3
+#define DOWNLOAD_COLUMN_PARAM3 4
+#define DOWNLOAD_COLUMN_SIZE 5
 #define DOWNLOAD_STATUS_RETURN_CODE 0x12e

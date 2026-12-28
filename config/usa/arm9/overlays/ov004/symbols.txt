@@ -1950,16 +1950,16 @@ gEditAddrCharX kind:data(any) addr:0x022afa78
 gJb4ErrorFontIndices kind:data(any) addr:0x022afa84
 gJb4ErrorCodePositions kind:data(any) addr:0x022afa94
 gJb3ListPaletteRows kind:data(any) addr:0x022afab0
-@1324 kind:data(any) addr:0x022afab4 local
+@1328 kind:data(any) addr:0x022afab4 local
 gJb3ListCellRect kind:data(any) addr:0x022afab8 local
 gJb3ListLeftButtonRect kind:data(any) addr:0x022afac0 local
 gJb3ListRightButtonRect kind:data(any) addr:0x022afac8 local
-@1197 kind:data(byte[14]) addr:0x022afad0 local
+@1201 kind:data(byte[14]) addr:0x022afad0 local
 gJb3ListCellImageIds kind:data(byte[15]) addr:0x022afade
 gJb3ListBackNscOffsets kind:data(byte[18]) addr:0x022afaee
-@686 kind:data(byte[21]) addr:0x022afb00 local
-@688 kind:data(byte[22]) addr:0x022afb15 local
-@684 kind:data(byte[23]) addr:0x022afb2b local
+@690 kind:data(byte[21]) addr:0x022afb00 local
+@692 kind:data(byte[22]) addr:0x022afb15 local
+@688 kind:data(byte[23]) addr:0x022afb2b local
 gJb3ListFixedRects kind:data(any) addr:0x022afb42
 gJb3ListSelectionRects kind:data(byte[48]) addr:0x022afb5a
 gJb3ListDigitColumns kind:data(any) addr:0x022afb8c
@@ -2341,12 +2341,12 @@ gEditAddrZeroGroupText kind:data(any) addr:0x022b21c8
 @1159 kind:data(byte[21]) addr:0x022b2228 local
 @448 kind:data(any) addr:0x022b2240 local
 @713 kind:data(byte[3]) addr:0x022b2254 local
-@1681 kind:data(byte[19]) addr:0x022b2258 local
-@1682 kind:data(byte[21]) addr:0x022b226c local
-@1683 kind:data(byte[22]) addr:0x022b2284 local
-@1684 kind:data(byte[19]) addr:0x022b229c local
-@1844 kind:data(byte[21]) addr:0x022b22b0 local
-@1987 kind:data(any) addr:0x022b22c8 local
+@1685 kind:data(byte[19]) addr:0x022b2258 local
+@1686 kind:data(byte[21]) addr:0x022b226c local
+@1687 kind:data(byte[22]) addr:0x022b2284 local
+@1688 kind:data(byte[19]) addr:0x022b229c local
+@1848 kind:data(byte[21]) addr:0x022b22b0 local
+@1991 kind:data(any) addr:0x022b22c8 local
 @446 kind:data(byte[21]) addr:0x022b22d8 local
 @447 kind:data(byte[21]) addr:0x022b22f0 local
 @448 kind:data(byte[19]) addr:0x022b2308 local
@@ -2367,9 +2367,9 @@ gEditAddrZeroGroupText kind:data(any) addr:0x022b21c8
 @695 kind:data(byte[21]) addr:0x022b2450 local
 @696 kind:data(byte[21]) addr:0x022b2468 local
 @697 kind:data(byte[18]) addr:0x022b2480 local
-@803 kind:data(byte[21]) addr:0x022b2494 local
-@804 kind:data(byte[21]) addr:0x022b24ac local
-@805 kind:data(any) addr:0x022b24c4 local
+@809 kind:data(byte[21]) addr:0x022b2494 local
+@810 kind:data(byte[21]) addr:0x022b24ac local
+@811 kind:data(any) addr:0x022b24c4 local
 gConnectDoneXb4MultiNscName kind:data(any) addr:0x022b24d8
 gConnectMessageXb4NoneNscName kind:data(any) addr:0x022b24ec
 gUsbNextXb4MultiNscName kind:data(any) addr:0x022b2500

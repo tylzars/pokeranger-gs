@@ -37,6 +37,7 @@
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02079d64.h"
+#include "code_0226d5b8.h"
 
 const s8 gJb3ListDigitColumns[8] = {-1, 0x23, 0x27, -1, 0x23, 0x2f, -1, 0};
 
@@ -563,15 +564,15 @@ void PrintJb3ListEntryText(s32 entryIndex, s32 row) {
         case JB3_ENTRY_WEP_KEY:
             wepMode = record->mEntry.mWepMode;
             switch (wepMode) {
-                case 0:
+                case AP_WEP_MODE_NONE:
                     return;
-                case 1:
+                case AP_WEP_MODE_KEY_5_BYTES:
                     starCount = 0xa;
                     break;
-                case 2:
+                case AP_WEP_MODE_KEY_13_BYTES:
                     starCount = 0x1a;
                     break;
-                case 3:
+                case AP_WEP_MODE_KEY_16_BYTES:
                     starCount = 0x20;
                     break;
             }

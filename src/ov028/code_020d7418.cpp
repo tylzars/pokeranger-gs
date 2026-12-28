@@ -101,7 +101,7 @@ void CDemoLargeBmpMapLayerPlane::SetTilePalette(s32 tileIndex, s32 plttAddress, 
     if (!word) {
         return;
     }
-    isFourColor = texFormat == 2;
+    isFourColor = texFormat == G3_TEX_FORMAT_PLTT4;
     *word = plttAddress >> 4 - isFourColor;
 }
 

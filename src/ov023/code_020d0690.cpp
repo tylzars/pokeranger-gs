@@ -148,27 +148,27 @@ void CWaterContext::Update(s32 frames, s32 unused) {
         return;
     }
     if (mFlags & WATER_FLAG_UPDATE) {
-        if (mEnableFlags & 1) {
+        if (mEnableFlags & WATER_ENABLE_PLAYER_UPDATE) {
             CActor *player = &mPlayer;
             player->Update(frames);
         }
-        if ((mEnableFlags & 0x100) && (mFlags & WATER_FLAG_GAUGE_SHOWN)) {
+        if ((mEnableFlags & WATER_ENABLE_GAUGE_UPDATE) && (mFlags & WATER_FLAG_GAUGE_SHOWN)) {
             mPlayerGauge->UpdateGauge(frames);
         }
-        if (mEnableFlags & 0x10) {
+        if (mEnableFlags & WATER_ENABLE_ENEMIES_UPDATE) {
             mEnemyObjectManage->UpdateActors(frames);
         }
-        if (mEnableFlags & 4) {
+        if (mEnableFlags & WATER_ENABLE_SHOTS_UPDATE) {
             mShotObjectManage->UpdateActors(frames);
         }
-        if (mEnableFlags & 0x40) {
+        if (mEnableFlags & WATER_ENABLE_EFFECTS_UPDATE) {
             mEnvEffectManage->UpdateActors(frames);
         }
-        if (mEnableFlags & 0x2000) {
+        if (mEnableFlags & WATER_ENABLE_TITLE_UPDATE) {
             CActor *title = &mTitle;
             title->Update(frames);
         }
-        if (mEnableFlags & 0x800) {
+        if (mEnableFlags & WATER_ENABLE_BG_UPDATE) {
             mBackground.Update();
         }
     }
@@ -184,26 +184,26 @@ void CWaterContext::Draw() {
     CActorManage *effects;
     CActor *title;
 
-    if ((mEnableFlags & 2) != 0) {
+    if ((mEnableFlags & WATER_ENABLE_PLAYER_DRAW) != 0) {
         player = &mPlayer;
         player->Draw();
     }
-    if ((mEnableFlags & 0x200) != 0 && (mFlags & WATER_FLAG_GAUGE_SHOWN) != 0) {
+    if ((mEnableFlags & WATER_ENABLE_GAUGE_DRAW) != 0 && (mFlags & WATER_FLAG_GAUGE_SHOWN) != 0) {
         mPlayerGauge->Draw();
     }
-    if ((mEnableFlags & 0x20) != 0) {
+    if ((mEnableFlags & WATER_ENABLE_ENEMIES_DRAW) != 0) {
         enemies = mEnemyObjectManage;
         enemies->Draw();
     }
-    if ((mEnableFlags & 8) != 0) {
+    if ((mEnableFlags & WATER_ENABLE_SHOTS_DRAW) != 0) {
         shots = mShotObjectManage;
         shots->Draw();
     }
-    if ((mEnableFlags & 0x80) != 0) {
+    if ((mEnableFlags & WATER_ENABLE_EFFECTS_DRAW) != 0) {
         effects = mEnvEffectManage;
         effects->Draw();
     }
-    if ((mEnableFlags & 0x4000) != 0) {
+    if ((mEnableFlags & WATER_ENABLE_TITLE_DRAW) != 0) {
         title = &mTitle;
         title->Draw();
     }
@@ -217,7 +217,7 @@ CWaterContext gWaterContextObject;
 
 void CWaterContext::UpdateAfterVBlank() {
     CWaterContext *self = this;
-    if ((self->mEnableFlags & 0x1000) == 0) {
+    if ((self->mEnableFlags & WATER_ENABLE_BG_VBLANK) == 0) {
         return;
     }
     self->mBackground.UpdateAfterVBlank();
