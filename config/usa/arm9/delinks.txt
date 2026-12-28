@@ -596,6 +596,7 @@ src/main/code_0202e7b0.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0202ee94.cpp:
+    complete
     .text       start:0x0202ee94 end:0x0202f104
     .data       start:0x020a3778 end:0x020a37ec
 
@@ -2791,6 +2792,7 @@ libs/NitroSDK/rtc/src/code_02081170.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/code_02081290.c:
+    complete
     .text       start:0x02081290 end:0x02081844
     .bss        start:0x020c8608 end:0x020c8620
 

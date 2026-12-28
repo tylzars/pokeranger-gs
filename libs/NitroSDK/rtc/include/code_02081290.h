@@ -70,7 +70,8 @@ s32 InitInputPattern(struct InputPattern *pattern, void *buffer, struct StrokePo
                      s32 maxStrokeCount, struct InputPatternParam *param);
 void GetInputPatternStrokes(struct StrokePointList *strokes, struct InputPattern *pattern);
 void CountPrototypeListSizes(s32 *pointCount, s32 *strokeCount, s32 *patternCount, s32 *maxPointCount,
-                             s32 *maxStrokeCount, struct PrototypeList *prototypes, s32 kindMask, s32 onlyEnabled);
+                             s32 *maxStrokeCount, const struct PrototypeList *prototypes, s32 kindMask,
+                             s32 onlyEnabled);
 s32 CalcPrototypeSetBufferSize(s32 pointCount, s32 strokeCount, s32 patternCount);
 s32 CalcInputPatternBufferSize(s32 maxPointCount, s32 maxStrokeCount);
 s32 SetInputPatternArrays(struct InputPatternArrays *arrays, void *buffer, s32 maxPointCount, s32 maxStrokeCount);

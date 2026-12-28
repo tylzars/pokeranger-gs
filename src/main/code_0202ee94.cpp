@@ -17,7 +17,6 @@ CEnvEffectEmitterBase::~CEnvEffectEmitterBase() {
     Release();
 }
 
-// non-matching: sched
 void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *setup) {
     s32 color __attribute__((aligned(4)));
     s32 recordIndex;
@@ -28,17 +27,18 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *setup) {
     Release();
     mEffectId = setup->mEffectId;
     mInstanceIndex = 0;
-    mHasDuration = TRUE;
     mTimer = 0x3c;
+    mHasDuration = TRUE;
     mIsActive = TRUE;
     mIsDone = FALSE;
     mUnusedB8 = 0;
     mElapsedFrames = 0;
     color = setup->mColor;
     if (color == 0) {
-        color = 0x7fff;
+        mColor = 0x7fff;
+    } else {
+        mColor = color;
     }
-    mColor = color;
     mPositionX = setup->mPositionX;
     mPositionY = setup->mPositionY;
     mEndPosition.mX = 0xffff;

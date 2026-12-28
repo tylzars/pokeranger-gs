@@ -113,9 +113,9 @@ void GetInputPatternStrokes(struct StrokePointList *strokes, struct InputPattern
     SetStrokeListFromPattern(strokes, pattern);
 }
 
-// non-matching: size
 void CountPrototypeListSizes(s32 *pointCount, s32 *strokeCount, s32 *patternCount, s32 *maxPointCount,
-                             s32 *maxStrokeCount, struct PrototypeList *prototypes, s32 kindMask, s32 onlyEnabled) {
+                             s32 *maxStrokeCount, const struct PrototypeList *prototypes, s32 kindMask,
+                             s32 onlyEnabled) {
     s32 i;
     s32 pointTotal;
     s32 strokeTotal;
