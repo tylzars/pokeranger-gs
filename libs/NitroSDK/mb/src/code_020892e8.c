@@ -7,13 +7,13 @@ static inline s32 GetBlockSizeMax(MB_CommPWork *work) {
 }
 
 BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MBDownloadFileInfo *info) {
-    u16 *h;
+    u16 *chunkStarts;
     u8 j;
     u32 sum;
     u8 i;
-    MbSegmentInfo *s;
-    u16 v;
-    h = table->mChunkStarts;
+    MbSegmentInfo *segment;
+    u16 chunkEnd;
+    chunkStarts = table->mChunkStarts;
     sum = 0;
     if (info == 0) {
         return FALSE;
@@ -22,18 +22,19 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MBDownloadFileInfo *info) 
         table->mRangeOffsets[j] = sum;
         sum += info->mSeg[j].mSize;
     }
-    h[0] = 0;
+    chunkStarts[0] = 0;
     i = 0;
     do {
-        s = &info->mSeg[i];
-        v = h[i] + (u16) _u32_div_f((sum = s->mSize) + GetBlockSizeMax(mbc) - 1, mbc->mBlockSizeMax);
-        if (IsAbleToLoad(i, s->mLoadAddr, sum) == 0) {
+        segment = &info->mSeg[i];
+        chunkEnd =
+            chunkStarts[i] + (u16) _u32_div_f((sum = segment->mSize) + GetBlockSizeMax(mbc) - 1, mbc->mBlockSizeMax);
+        if (IsAbleToLoad(i, segment->mLoadAddr, sum) == 0) {
             return FALSE;
         }
         if (i < 2) {
-            h[i + 1] = v;
+            chunkStarts[i + 1] = chunkEnd;
         } else {
-            table->mChunkStarts[3] = v;
+            table->mChunkStarts[3] = chunkEnd;
         }
         i = i + 1;
         i = (u8) i;

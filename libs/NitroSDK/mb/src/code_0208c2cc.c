@@ -111,11 +111,11 @@ void CTRDGi_SendtoPxi(u32 data) {
     }
 }
 
-void CTRDG_Enable(u32 v) {
-    u32 e = OS_DisableInterrupts();
-    gCtrdgEnabled = v;
+void CTRDG_Enable(u32 enable) {
+    u32 savedInterrupts = OS_DisableInterrupts();
+    gCtrdgEnabled = enable;
     if (CTRDG_IsOptionCartridge() == 0) {
-        OS_SetDPermissionsForProtectionRegion(0xf000, v ? 0x1000 : 0x5000);
+        OS_SetDPermissionsForProtectionRegion(0xf000, enable ? 0x1000 : 0x5000);
     }
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(savedInterrupts);
 }

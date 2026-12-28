@@ -53,7 +53,7 @@ void WaitPowerLockWithIrqOffOrIrqMode(void);
 extern "C" {
 #endif
 
-void PMi_DummyCallback(u32 result, u32 *p);
+void PMi_DummyCallback(u32 result, u32 *arg);
 void PMi_CallCallbackAndUnlock(u32 result);
 void PM_Init(void);
 void PMi_CommonCallback(int tag, u32 data, BOOL err);
@@ -131,7 +131,7 @@ s32 ForceToPowerOffAndWait(void);
 extern "C" {
 #endif
 
-int PMi_WriteRegister(u32 v);
+int PMi_WriteRegister(u32 value);
 int PM_GetBackLight(u32 *top, u32 *bottom);
 
 #ifdef __cplusplus

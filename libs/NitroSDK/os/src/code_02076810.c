@@ -38,21 +38,21 @@ void OS_InitIrqTable(void) {
 // Sets the handler for each interrupt bit in intrBit. DMA and timer bits register a callback with no argument.
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(void)) {
     int irqNo;
-    OSIrqCallbackInfo *s;
+    OSIrqCallbackInfo *info;
     for (irqNo = 0; irqNo < 22; irqNo++, intrBit >>= 1) {
         if (intrBit & 1) {
-            s = 0;
+            info = 0;
             if (irqNo >= 8 && irqNo <= 11) {
-                s = &OSi_IrqCallbackInfo[irqNo - 8];
+                info = &OSi_IrqCallbackInfo[irqNo - 8];
             } else if (irqNo >= 3 && irqNo <= 6) {
-                s = &OSi_IrqCallbackInfo[irqNo + 1];
+                info = &OSi_IrqCallbackInfo[irqNo + 1];
             } else {
                 SDK_AUTOLOAD_DTCM_START[irqNo] = function;
             }
-            if (s != 0) {
-                s->mFunc = function;
-                s->mArg = 0;
-                s->mEnable = 1;
+            if (info != 0) {
+                info->mFunc = function;
+                info->mArg = 0;
+                info->mEnable = 1;
             }
         }
     }

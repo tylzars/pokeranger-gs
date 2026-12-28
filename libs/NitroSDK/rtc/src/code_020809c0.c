@@ -66,68 +66,68 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
         res = 0;
         switch (gClockRequest.command) {
             case 0: {
-                RTCDate *d = gClockRequest.buffer;
-                d->year = RtcBCD2HEX(RAW_DATE->mYear);
-                d->month = RtcBCD2HEX(RAW_DATE->mMonth);
-                d->day = RtcBCD2HEX(RAW_DATE->mDay);
-                d->week = RTC_GetDayOfWeek(d);
+                RTCDate *date = gClockRequest.buffer;
+                date->year = RtcBCD2HEX(RAW_DATE->mYear);
+                date->month = RtcBCD2HEX(RAW_DATE->mMonth);
+                date->day = RtcBCD2HEX(RAW_DATE->mDay);
+                date->week = RTC_GetDayOfWeek(date);
                 break;
             }
             case 1: {
-                RTCTime *t = gClockRequest.buffer;
-                t->mHour = RtcBCD2HEX(RAW_TIME->mHour);
-                t->mMinute = RtcBCD2HEX(RAW_TIME->mMinute);
-                t->mSecond = RtcBCD2HEX(RAW_TIME->mSecond);
+                RTCTime *time = gClockRequest.buffer;
+                time->mHour = RtcBCD2HEX(RAW_TIME->mHour);
+                time->mMinute = RtcBCD2HEX(RAW_TIME->mMinute);
+                time->mSecond = RtcBCD2HEX(RAW_TIME->mSecond);
                 break;
             }
             case 2: {
-                RTCDate *d = gClockRequest.buffer;
-                RTCTime *t;
-                d->year = RtcBCD2HEX((u8) * (vu32 *) 0x027ffde8);
-                d->month = RtcBCD2HEX(RAW_DATE->mMonth);
-                d->day = RtcBCD2HEX(RAW_DATE->mDay);
-                d->week = RTC_GetDayOfWeek(d);
-                t = gClockRequest.secondBuffer;
-                t->mHour = RtcBCD2HEX(RAW_TIME->mHour);
-                t->mMinute = RtcBCD2HEX(RAW_TIME->mMinute);
-                t->mSecond = RtcBCD2HEX(RAW_TIME->mSecond);
+                RTCDate *date = gClockRequest.buffer;
+                RTCTime *time;
+                date->year = RtcBCD2HEX((u8) * (vu32 *) 0x027ffde8);
+                date->month = RtcBCD2HEX(RAW_DATE->mMonth);
+                date->day = RtcBCD2HEX(RAW_DATE->mDay);
+                date->week = RTC_GetDayOfWeek(date);
+                time = gClockRequest.secondBuffer;
+                time->mHour = RtcBCD2HEX(RAW_TIME->mHour);
+                time->mMinute = RtcBCD2HEX(RAW_TIME->mMinute);
+                time->mSecond = RtcBCD2HEX(RAW_TIME->mSecond);
                 break;
             }
             case 6: {
-                s32 *p = gClockRequest.buffer;
+                s32 *alarmStatus = gClockRequest.buffer;
                 switch (((RTCRawStatus2 *) 0x027ffdea)->mIntrMode) {
                     case 4:
-                        *p = 1;
+                        *alarmStatus = 1;
                         break;
                     default:
-                        *p = res;
+                        *alarmStatus = res;
                         break;
                 }
                 break;
             }
             case 7: {
-                s32 *p = gClockRequest.buffer;
+                s32 *alarmStatus = gClockRequest.buffer;
                 if (((RTCRawStatus2 *) 0x027ffdea)->mIntr2Mode) {
-                    *p = 1;
+                    *alarmStatus = 1;
                 } else {
-                    *p = res;
+                    *alarmStatus = res;
                 }
                 break;
             }
             case 8: {
-                s32 *p = gClockRequest.buffer;
-                p[0] = RAW_ALARM->mWeek;
-                p[1] = RtcBCD2HEX(RAW_ALARM->mHour);
-                p[2] = RtcBCD2HEX(RAW_ALARM->mMinute);
-                p[3] = res;
+                s32 *alarm = gClockRequest.buffer;
+                alarm[0] = RAW_ALARM->mWeek;
+                alarm[1] = RtcBCD2HEX(RAW_ALARM->mHour);
+                alarm[2] = RtcBCD2HEX(RAW_ALARM->mMinute);
+                alarm[3] = res;
                 if (RAW_ALARM->mWe) {
-                    p[3] += 1;
+                    alarm[3] += 1;
                 }
                 if (RAW_ALARM->mHe) {
-                    p[3] += 2;
+                    alarm[3] += 2;
                 }
                 if (RAW_ALARM->mMe) {
-                    p[3] += 4;
+                    alarm[3] += 4;
                 }
                 break;
             }

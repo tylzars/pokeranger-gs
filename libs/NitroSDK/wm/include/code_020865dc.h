@@ -31,8 +31,8 @@ typedef struct {
 extern "C" {
 #endif
 
-void WmDataSharingReceiveCallback_Parent(WMInd *m);
-void WmDataSharingReceiveCallback_Child(WMInd *m);
+void WmDataSharingReceiveCallback_Parent(WMInd *indication);
+void WmDataSharingReceiveCallback_Child(WMInd *indication);
 void WmDataSharingReceiveData(WMDataSharing *dsInfo, u32 aid, const void *data);
 
 #ifdef __cplusplus

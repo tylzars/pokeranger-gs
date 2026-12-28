@@ -2,18 +2,18 @@
 #include "code_02079d64.h"
 #include "cache_flush_and_invalidate.h"
 
-s32 IsScanGameInfoMatch(WMBssDesc *a) {
-    volatile u16 t[4];
-    if (a == 0) {
+s32 IsScanGameInfoMatch(WMBssDesc *bssDesc) {
+    volatile u16 userData[4];
+    if (bssDesc == 0) {
         return 0;
     }
-    if (a->mGameInfoLength == 0) {
+    if (bssDesc->mGameInfoLength == 0) {
         return 0;
     }
-    MI_CpuCopy8(&a->mGameInfo.mUserGameInfo, t, 8);
-    DC_StoreRange(t, 8);
-    if (a->mGameInfo.mGgid == 0 && (t[0] == 0x2348 || t[0] == 0xbd8a)) {
-        if (t[3] == 4) {
+    MI_CpuCopy8(&bssDesc->mGameInfo.mUserGameInfo, userData, 8);
+    DC_StoreRange(userData, 8);
+    if (bssDesc->mGameInfo.mGgid == 0 && (userData[0] == 0x2348 || userData[0] == 0xbd8a)) {
+        if (userData[3] == 4) {
             return 1;
         }
     }

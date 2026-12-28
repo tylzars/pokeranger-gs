@@ -21,42 +21,42 @@ s32 WM_EndScan(WirelessMessageCallback callback) {
 
 // Connects to the parent described by pInfo (command 12). Needs state 2.
 int WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, BOOL powerSave, u16 authMode) {
-    WMConnectMsg m;
-    int r = WMi_CheckStateEx(1, 2);
-    WMArm9Buf *w;
-    if (r != 0) {
-        return r;
+    WMConnectMsg request;
+    int result = WMi_CheckStateEx(1, 2);
+    WMArm9Buf *work;
+    if (result != 0) {
+        return result;
     }
     if (pInfo == 0) {
         return 6;
     }
     DC_StoreRange(pInfo, pInfo[0] * 2);
-    w = GetSystemWork();
-    w->mMyAid = 0;
-    w->bitmap = 0;
+    work = GetSystemWork();
+    work->mMyAid = 0;
+    work->bitmap = 0;
     WMi_SetCallbackTable(12, callback);
-    m.mApiid = 12;
-    m.mPInfo = pInfo;
+    request.mApiid = 12;
+    request.mPInfo = pInfo;
     if (ssid != 0) {
-        MI_CpuCopy8(ssid, m.mSsid, sizeof(m.mSsid));
+        MI_CpuCopy8(ssid, request.mSsid, sizeof(request.mSsid));
     } else {
-        MI_CpuFill8(m.mSsid, 0, sizeof(m.mSsid));
+        MI_CpuFill8(request.mSsid, 0, sizeof(request.mSsid));
     }
-    m.mPowerSave = powerSave;
-    m.mAuthMode = authMode;
-    r = WMi_SendCommandDirect(&m, 0x28);
-    if (r == 0) {
-        r = 2;
+    request.mPowerSave = powerSave;
+    request.mAuthMode = authMode;
+    result = WMi_SendCommandDirect(&request, 0x28);
+    if (result == 0) {
+        result = 2;
     }
-    return r;
+    return result;
 }
 
 // Disconnects the station aid (command 13): a child from a parent, or the parent itself when aid is 0 on a child.
 int WM_Disconnect(WirelessMessageCallback callback, u32 aid) {
     WMArm9Buf *work = GetSystemWork();
-    int r = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
-    if (r != 0) {
-        return r;
+    int result = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
+    if (result != 0) {
+        return result;
     }
     if (work->st->mState == 7 || work->st->mState == 9) {
         if (aid < 1 || aid > 15) {
@@ -70,9 +70,9 @@ int WM_Disconnect(WirelessMessageCallback callback, u32 aid) {
         return 6;
     }
     WMi_SetCallbackTable(13, callback);
-    r = WMi_SendCommand(13, 1, 1 << aid);
-    if (r == 0) {
-        r = 2;
+    result = WMi_SendCommand(13, 1, 1 << aid);
+    if (result == 0) {
+        result = 2;
     }
-    return r;
+    return result;
 }

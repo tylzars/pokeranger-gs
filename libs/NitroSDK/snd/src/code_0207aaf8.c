@@ -130,13 +130,13 @@ SNDCommand *SND_AllocCommand(u32 flags) {
 // Appends the record to the list of commands that wait to be sent.
 void SND_PushCommand(SNDCommand *command) {
     u32 enabled = OS_DisableInterrupts();
-    SNDCommand *t;
-    t = sReserveListEnd;
-    if (t == NULL) {
+    SNDCommand *tail;
+    tail = sReserveListEnd;
+    if (tail == NULL) {
         sReserveList = command;
         sReserveListEnd = command;
     } else {
-        t->mNext = command;
+        tail->mNext = command;
         sReserveListEnd = command;
     }
     command->mNext = NULL;
@@ -260,8 +260,8 @@ s32 SND_CountFreeCommand(void) {
 u32 SND_CountReservedCommand(void) {
     u32 enabled = OS_DisableInterrupts();
     u32 count = 0;
-    SNDCommand *c = sReserveList;
-    for (; c != NULL; c = c->mNext) {
+    SNDCommand *command = sReserveList;
+    for (; command != NULL; command = command->mNext) {
         count++;
     }
     OS_RestoreInterrupts(enabled);
@@ -324,14 +324,14 @@ SNDCommand *AllocCommand(void) {
 }
 
 BOOL IsCommandAvailable(void) {
-    u32 v;
-    OSIntrMode e;
+    u32 value;
+    OSIntrMode enabled;
     if (OS_IsRunOnEmulator() == 0) {
         return TRUE;
     }
-    e = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     *(vu32 *) 0x4fff200 = 0x10;
-    v = *(vu32 *) 0x4fff200;
-    OS_RestoreInterrupts(e);
-    return v != 0;
+    value = *(vu32 *) 0x4fff200;
+    OS_RestoreInterrupts(enabled);
+    return value != 0;
 }

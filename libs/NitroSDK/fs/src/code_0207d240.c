@@ -38,11 +38,11 @@ BOOL FSi_FindPath(FSFile *p_dir, const u8 *path, FSFileID *fileID, FileCommandDa
     } else {
         pos = current_dir_pos;
         for (i = 0; i <= 3; i++) {
-            u32 c = path[i];
-            if (c == 0 || c == '/' || c == '\\') {
+            u32 pathChar = path[i];
+            if (pathChar == 0 || pathChar == '/' || pathChar == '\\') {
                 break;
             }
-            if (c == ':') {
+            if (pathChar == ':') {
                 FSArchive *arc = FS_FindArchive(path, i);
                 if (arc == NULL) {
                     return FALSE;

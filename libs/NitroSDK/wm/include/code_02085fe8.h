@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-int WMi_StartMP(WirelessMessageCallback cb, u32 a, int b, u32 c, u16 e, void *f);
+int WMi_StartMP(WirelessMessageCallback cb, u32 recvBuf, int recvBufSize, u32 sendBuf, u16 sendBufSize, void *param);
 
 #ifdef __cplusplus
 }

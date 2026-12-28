@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-u32 IsChildAidValid(u32 a);
+u32 IsChildAidValid(u32 aid);
 
 #ifdef __cplusplus
 }

@@ -3,13 +3,13 @@
 #include "code_0207233c.h"
 #include "code_020724c8.h"
 
-void MTX_PerspectiveW(fx32 sinFov, fx32 cosFov, fx32 aspect, fx32 n, fx32 f, fx32 scale, MtxFx44 *mtx) {
+void MTX_PerspectiveW(fx32 sinFov, fx32 cosFov, fx32 aspect, fx32 nearPlane, fx32 farPlane, fx32 scale, MtxFx44 *mtx) {
     fx32 cot;
     fx64 val;
     fx32 doubledNearFar;
     cot = FX_Div(cosFov, sinFov);
     REG_DIV_NUMER = (u64) 0x1000 << 32;
-    REG_DIV_DENOM = (u32) (n - f);
+    REG_DIV_DENOM = (u32) (nearPlane - farPlane);
     if (scale != 0x1000) {
         cot = (cot * scale) / 0x1000;
     }
@@ -32,18 +32,18 @@ void MTX_PerspectiveW(fx32 sinFov, fx32 cosFov, fx32 aspect, fx32 n, fx32 f, fx3
     if (scale != 0x1000) {
         val = (val * scale) / 0x1000;
     }
-    mtx->_[10] = FX_Mul32x64c(f + n, val);
-    doubledNearFar = FX_Mul(n * 2, f);
+    mtx->_[10] = FX_Mul32x64c(farPlane + nearPlane, val);
+    doubledNearFar = FX_Mul(nearPlane * 2, farPlane);
     mtx->_[14] = FX_Mul32x64c(doubledNearFar, val);
     mtx->_[0] = FX_GetDivResult();
 }
 
 // Orthographic projection from the six clip planes; scale is the w scale (0x1000 = 1.0).
-void MTX_OrthoW(fx32 t, fx32 b, fx32 l, fx32 r, fx32 n, fx32 f, fx32 scale, MtxFx44 *mtx) {
+void MTX_OrthoW(fx32 top, fx32 bottom, fx32 left, fx32 right, fx32 nearPlane, fx32 farPlane, fx32 scale, MtxFx44 *mtx) {
     fx64 widthInv;
     fx64 heightInv;
     fx64 depthInv;
-    FX_InvAsync(r - l);
+    FX_InvAsync(right - left);
     mtx->_[1] = 0;
     mtx->_[2] = 0;
     mtx->_[3] = 0;
@@ -56,14 +56,14 @@ void MTX_OrthoW(fx32 t, fx32 b, fx32 l, fx32 r, fx32 n, fx32 f, fx32 scale, MtxF
     mtx->_[15] = scale;
     widthInv = FX_GetDivResultFx64c();
     REG_DIV_NUMER = (u64) 0x1000 << 32;
-    REG_DIV_DENOM = (u32) (t - b);
+    REG_DIV_DENOM = (u32) (top - bottom);
     if (scale != 0x1000) {
         widthInv = (widthInv * scale) / 0x1000;
     }
     mtx->_[0] = FX_Mul32x64c(0x2000, widthInv);
     heightInv = FX_GetDivResultFx64c();
     REG_DIV_NUMER = (u64) 0x1000 << 32;
-    REG_DIV_DENOM = (u32) (n - f);
+    REG_DIV_DENOM = (u32) (nearPlane - farPlane);
     if (scale != 0x1000) {
         heightInv = (heightInv * scale) / 0x1000;
     }
@@ -73,9 +73,9 @@ void MTX_OrthoW(fx32 t, fx32 b, fx32 l, fx32 r, fx32 n, fx32 f, fx32 scale, MtxF
         depthInv = (depthInv * scale) / 0x1000;
     }
     mtx->_[10] = FX_Mul32x64c(0x2000, depthInv);
-    mtx->_[12] = FX_Mul32x64c(-(r + l), widthInv);
-    mtx->_[13] = FX_Mul32x64c(-(t + b), heightInv);
-    mtx->_[14] = FX_Mul32x64c(f + n, depthInv);
+    mtx->_[12] = FX_Mul32x64c(-(right + left), widthInv);
+    mtx->_[13] = FX_Mul32x64c(-(top + bottom), heightInv);
+    mtx->_[14] = FX_Mul32x64c(farPlane + nearPlane, depthInv);
 }
 
 s32 FX_Div(s32 numer, s32 denom) {

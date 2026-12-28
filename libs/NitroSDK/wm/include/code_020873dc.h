@@ -16,7 +16,7 @@ typedef struct MeasureChannelRequest {
 extern "C" {
 #endif
 
-s32 WM_MeasureChannel(WirelessMessageCallback a, s32 b, s32 c, s32 d, u16 e);
+s32 WM_MeasureChannel(WirelessMessageCallback callback, s32 ccaMode, s32 edThreshold, s32 channel, u16 measureTime);
 
 #ifdef __cplusplus
 }

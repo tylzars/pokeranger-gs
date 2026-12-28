@@ -97,15 +97,15 @@ void CTRDGi_CallbackForInitModuleInfo(int tag, u32 data, BOOL err) {
 
 void CTRDGi_PulledOutCallback(int tag, u32 data, BOOL err) {
     if ((data & 0x3f) == 0x11) {
-        u32 r;
+        u32 terminate;
         if (sCtrdgWork.mPulledOut != 0) {
             return;
         }
-        r = 0;
+        terminate = 0;
         if (sCtrdgWork.cb) {
-            r = sCtrdgWork.cb();
+            terminate = sCtrdgWork.cb();
         }
-        if (r) {
+        if (terminate) {
             CTRDG_TerminateForPulledOut();
         }
         sCtrdgWork.mPulledOut = 1;

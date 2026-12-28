@@ -3,8 +3,8 @@
 
 int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2) {
-    u32 e;
-    s32 r, dy, ty;
+    u32 enabled;
+    s32 quotient, dy, ty;
     u16 secondRawX, secondDotX, secondDotY, firstDotY, secondRawY;
     if (!(rawX1 < 0x1000 && rawY1 < 0x1000 && rawX2 < 0x1000 && rawY2 < 0x1000)) {
         return 1;
@@ -15,7 +15,7 @@ int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
     if (dx1 == dx2 || dy1 == dy2 || rawX1 == rawX2 || rawY1 == rawY2) {
         return 1;
     }
-    e = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     secondRawX = rawX2;
     secondDotX = dx2;
     secondDotY = dy2;
@@ -28,32 +28,32 @@ int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
     dy = firstDotY - secondDotY;
     while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
     }
-    r = reg_CP_DIV_RESULT_L;
+    quotient = reg_CP_DIV_RESULT_L;
     reg_CP_DIVCNT = 0;
     reg_CP_DIV_NUMER_L = ty << 8;
     *(u64 *) 0x04000298 = (u32) dy;
-    if (r >= 0x8000 || r < -0x8000) {
-        OS_RestoreInterrupts(e);
+    if (quotient >= 0x8000 || quotient < -0x8000) {
+        OS_RestoreInterrupts(enabled);
         return 1;
     }
-    calibrate->xDotSize = r;
+    calibrate->xDotSize = quotient;
     // Offsets are narrowed to 16 bits and range-checked.
     {
         s32 value = (s16) ((((rawX1 + secondRawX) << 8) - calibrate->xDotSize * (dx1 + secondDotX)) >> 7);
         if (value >= 0x8000 || value < -0x8000) {
-            OS_RestoreInterrupts(e);
+            OS_RestoreInterrupts(enabled);
             return 1;
         }
         calibrate->x0 = value;
     }
     while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
     }
-    r = reg_CP_DIV_RESULT_L;
-    OS_RestoreInterrupts(e);
-    if (r >= 0x8000 || r < -0x8000) {
+    quotient = reg_CP_DIV_RESULT_L;
+    OS_RestoreInterrupts(enabled);
+    if (quotient >= 0x8000 || quotient < -0x8000) {
         return 1;
     }
-    calibrate->yDotSize = r;
+    calibrate->yDotSize = quotient;
     {
         s32 value = (s16) ((((rawY1 + secondRawY) << 8) - calibrate->yDotSize * (firstDotY + secondDotY)) >> 7);
         if (value >= 0x8000 || value < -0x8000) {
@@ -67,7 +67,7 @@ int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
 // Converts the raw sample to screen coordinates, clamped to the screen; copies it unchanged when not calibrated.
 void TP_GetCalibratedPoint(TPData *disp, const TPData *raw) {
     s32 *calibration;
-    s32 v;
+    s32 coord;
     if (!gTouchPanelState.calibrate) {
         *disp = *raw;
         return;
@@ -81,17 +81,17 @@ void TP_GetCalibratedPoint(TPData *disp, const TPData *raw) {
         return;
     }
     disp->x = ((s64) calibration[2] * ((s64) (raw->x << 2) - calibration[0])) >> 22;
-    v = (s16) disp->x;
-    if (v < 0) {
+    coord = (s16) disp->x;
+    if (coord < 0) {
         disp->x = 0;
-    } else if (v > 0xff) {
+    } else if (coord > 0xff) {
         disp->x = 0xff;
     }
     disp->y = ((s64) calibration[5] * ((s64) (raw->y << 2) - calibration[3])) >> 22;
-    v = (s16) disp->y;
-    if (v < 0) {
+    coord = (s16) disp->y;
+    if (coord < 0) {
         disp->y = 0;
-    } else if (v > 0xbf) {
+    } else if (coord > 0xbf) {
         disp->y = 0xbf;
     }
 }

@@ -9,11 +9,11 @@ fx64 FX_GetDivResultFx64c(void) {
 
 // Waits for the divider and returns the quotient rounded to 20.12.
 fx32 FX_GetDivResult(void) {
-    s64 r;
+    s64 quotient;
     while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
     }
-    r = REG_DIV_RESULT;
-    return (fx32) ((r + 0x80000) >> 20);
+    quotient = REG_DIV_RESULT;
+    return (fx32) ((quotient + 0x80000) >> 20);
 }
 
 // Starts 1.0 / denom on the divider without waiting.

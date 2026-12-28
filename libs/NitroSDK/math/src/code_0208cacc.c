@@ -28,12 +28,12 @@ void MATHi_CRC16InitTableRev(u16 *table, u16 poly) {
 }
 
 void MATHi_CRC16UpdateRev(const u16 *table, u16 *context, const void *input, u32 length) {
-    const u8 *p = input;
+    const u8 *bytes = input;
     u32 crc = *context;
     u32 i;
 
     for (i = 0; i < length; i++) {
-        crc = table[(crc ^ *p++) & 0xff] ^ (crc >> 8);
+        crc = table[(crc ^ *bytes++) & 0xff] ^ (crc >> 8);
     }
     *context = crc;
 }

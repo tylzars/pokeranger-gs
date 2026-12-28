@@ -19,8 +19,8 @@ extern "C" {
 void MTX_Identity44_(void *matrix);
 s32 SetScaleMatrix2x2(void *matrix, s32 scaleX, s32 scaleY);
 s32 MTX_RotZ44_(void *matrix, s32 sine, s32 cosine);
-void MTX_PerspectiveW(fx32 sinFov, fx32 cosFov, fx32 aspect, fx32 n, fx32 f, fx32 scale, MtxFx44 *mtx);
-void MTX_OrthoW(fx32 t, fx32 b, fx32 l, fx32 r, fx32 n, fx32 f, fx32 scale, MtxFx44 *mtx);
+void MTX_PerspectiveW(fx32 sinFov, fx32 cosFov, fx32 aspect, fx32 nearPlane, fx32 farPlane, fx32 scale, MtxFx44 *mtx);
+void MTX_OrthoW(fx32 top, fx32 bottom, fx32 left, fx32 right, fx32 nearPlane, fx32 farPlane, fx32 scale, MtxFx44 *mtx);
 
 #ifdef __cplusplus
 }

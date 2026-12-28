@@ -28,11 +28,11 @@ void CARDi_OnFifoRecv(int tag, u32 data, BOOL err) {
 void CARDi_TaskThread(void *arg) {
     CARDiCommon *common = &gAccessState;
     for (;;) {
-        u32 e = OS_DisableInterrupts();
+        u32 enabled = OS_DisableInterrupts();
         while (!(common->mFlag & ACCESS_FLAG_TASK_PENDING)) {
             OS_SleepThread(NULL);
         }
-        OS_RestoreInterrupts(e);
+        OS_RestoreInterrupts(enabled);
         common->mTaskFunc(common);
     }
 }
@@ -56,8 +56,8 @@ int CARDi_Request(CARDiCommon *common, u32 reqType, int tries) {
         while (PXI_SendWordByFifo(CARD_PXI_TAG, reqType, 1) < 0) {
         }
         if (reqType == 0) {
-            CardCommandArg *a = common->mCmd;
-            while (PXI_SendWordByFifo(CARD_PXI_TAG, (u32) a, 1) < 0) {
+            CardCommandArg *commandArg = common->mCmd;
+            while (PXI_SendWordByFifo(CARD_PXI_TAG, (u32) commandArg, 1) < 0) {
             }
         }
         enabled = OS_DisableInterrupts();

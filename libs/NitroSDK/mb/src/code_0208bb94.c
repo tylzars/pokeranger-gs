@@ -32,50 +32,50 @@ s32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 by
 }
 
 void MBi_TaskThread(WorkerQueue *argument) {
-    WorkerTask *q;
-    u32 e;
-    u32 f;
-    u32 g;
-    u32 h;
+    WorkerTask *task;
+    u32 enabled;
+    u32 savedInterrupts;
+    u32 currentPriority;
+    u32 nextPriority;
     void (*cb)(WorkerTask *argument);
 
     while (1) {
-        e = OS_DisableInterrupts();
+        enabled = OS_DisableInterrupts();
         if (argument->mFirstTask == 0) {
             do {
                 OS_SetThreadPriority(&argument->mThread, 0);
                 OS_SleepThread(NULL);
             } while (argument->mFirstTask == 0);
         }
-        q = argument->mFirstTask;
+        task = argument->mFirstTask;
         argument->mFirstTask = argument->mFirstTask->mNext;
-        OS_SetThreadPriority(&argument->mThread, q->mUnk_04 >> 1);
-        OS_RestoreInterrupts(e);
-        if (q->mRun != 0) {
-            q->mRun(q);
+        OS_SetThreadPriority(&argument->mThread, task->mUnk_04 >> 1);
+        OS_RestoreInterrupts(enabled);
+        if (task->mRun != 0) {
+            task->mRun(task);
         }
-        f = OS_DisableInterrupts();
-        cb = q->mDone;
-        g = OS_GetThreadPriority(&argument->mThread);
+        savedInterrupts = OS_DisableInterrupts();
+        cb = task->mDone;
+        currentPriority = OS_GetThreadPriority(&argument->mThread);
         if (argument->mFirstTask == 0) {
-            h = 0;
-        } else if (g < (argument->mFirstTask->mUnk_04 >> 1)) {
-            h = argument->mFirstTask->mUnk_04 >> 1;
+            nextPriority = 0;
+        } else if (currentPriority < (argument->mFirstTask->mUnk_04 >> 1)) {
+            nextPriority = argument->mFirstTask->mUnk_04 >> 1;
         } else {
-            h = g;
+            nextPriority = currentPriority;
         }
-        if (h != g) {
-            OS_SetThreadPriority(&argument->mThread, h);
+        if (nextPriority != currentPriority) {
+            OS_SetThreadPriority(&argument->mThread, nextPriority);
         }
-        q->mNext = 0;
-        q->mUnk_04 = q->mUnk_04 & ~1;
+        task->mNext = 0;
+        task->mUnk_04 = task->mUnk_04 & ~1;
         if (cb != 0) {
-            cb(q);
+            cb(task);
         }
-        if (q == &argument->mStopTask) {
+        if (task == &argument->mStopTask) {
             break;
         }
-        OS_RestoreInterrupts(f);
+        OS_RestoreInterrupts(savedInterrupts);
     }
     OS_ExitThread();
 }

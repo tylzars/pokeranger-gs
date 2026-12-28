@@ -17,19 +17,19 @@ void TPi_TpCallback(int tag, u32 data, BOOL err) {
         return;
     }
     if (tpCommand == TP_REQUEST_COMMAND_AUTO_SAMPLING) {
-        TPRawUnion u;
-        TPData *e;
+        TPRawUnion packed;
+        TPData *sample;
         gTouchPanelState.index++;
         if (gTouchPanelState.index >= gTouchPanelState.bufSize) {
             gTouchPanelState.index = 0;
         }
-        u.h[0] = TP_SHARED[0];
-        u.h[1] = TP_SHARED[1];
-        e = &gTouchPanelState.buf[gTouchPanelState.index];
-        e->x = u.b.x;
-        e->y = u.b.y;
-        e->touch = (u8) u.b.touch;
-        e->validity = (u8) u.b.validity;
+        packed.h[0] = TP_SHARED[0];
+        packed.h[1] = TP_SHARED[1];
+        sample = &gTouchPanelState.buf[gTouchPanelState.index];
+        sample->x = packed.b.x;
+        sample->y = packed.b.y;
+        sample->touch = (u8) packed.b.touch;
+        sample->validity = (u8) packed.b.validity;
         if (gTouchPanelState.callback) {
             gTouchPanelState.callback(tpCommand, 0, gTouchPanelState.index & 0xff);
         }
@@ -45,13 +45,13 @@ void TPi_TpCallback(int tag, u32 data, BOOL err) {
             case 0:
                 switch (tpCommand) {
                     case 0: {
-                        TPRawUnion u;
-                        u.h[0] = TP_SHARED[0];
-                        u.h[1] = TP_SHARED[1];
-                        gTouchPanelState.raw.x = u.b.x;
-                        gTouchPanelState.raw.y = u.b.y;
-                        gTouchPanelState.raw.touch = (u8) u.b.touch;
-                        gTouchPanelState.raw.validity = (u8) u.b.validity;
+                        TPRawUnion packed;
+                        packed.h[0] = TP_SHARED[0];
+                        packed.h[1] = TP_SHARED[1];
+                        gTouchPanelState.raw.x = packed.b.x;
+                        gTouchPanelState.raw.y = packed.b.y;
+                        gTouchPanelState.raw.touch = (u8) packed.b.touch;
+                        gTouchPanelState.raw.validity = (u8) packed.b.validity;
                         gTouchPanelState.state = 0;
                         break;
                     }

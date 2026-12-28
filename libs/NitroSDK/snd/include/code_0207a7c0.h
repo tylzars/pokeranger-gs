@@ -16,7 +16,7 @@ void SND_SetupAlarm(u32 alarmNo, u32 tick, u32 period, void (*callback)(void *),
 void SND_LockChannel(u32 chBitMask, u32 flags);
 void SND_UnlockChannel(u32 chBitMask, u32 flags);
 void SND_SetChannelVolume(u32 chBitMask, u32 volume, u32 shift);
-void SND_SetChannelPan(u32 a, u32 b);
+void SND_SetChannelPan(u32 chBitMask, u32 pan);
 void SND_SetupChannelPcm(u32 chNo, u32 format, const void *dataaddr, u32 loop, u32 loopStart, u32 loopLen, u32 volume,
                          u32 shift, u32 timer, u32 pan);
 void SND_InvalidateSeqData(const void *start, const void *end);

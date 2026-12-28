@@ -8,7 +8,7 @@ extern "C" {
 
 s32 MBi_CommParentSendBlock(void);
 s32 MBi_CommParentSendData(void);
-void MBi_calc_sendblock(u32 a);
+void MBi_calc_sendblock(u32 entryIndex);
 
 #ifdef __cplusplus
 }

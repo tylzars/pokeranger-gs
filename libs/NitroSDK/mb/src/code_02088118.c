@@ -99,12 +99,12 @@ void MBi_ReloadCache(DataRangeLoadJob *job) {
 }
 
 s32 MBi_CommParentSendBlock(void) {
-    ParentMessage m;
-    MB_BlockInfo o;
-    void *p;
+    ParentMessage message;
+    MB_BlockInfo blockInfo;
+    void *sendBlock;
     u32 addr;
-    MBiCacheList *q;
-    DataRangeLoadJob *t;
+    MBiCacheList *rangeTable;
+    DataRangeLoadJob *loadJob;
     MBiCacheInfo *best;
     MBiCacheInfo *ranges;
     s32 k;
@@ -123,28 +123,29 @@ s32 MBi_CommParentSendBlock(void) {
         return 21;
     }
     MBi_calc_sendblock(mbc->mCurFileid);
-    if (MBi_get_blockinfo(&o, &mbc->mFiles[mbc->mCurFileid].mBlockInfoTable, mbc->mFiles[mbc->mCurFileid].mCurrentb,
-                          &mbc->mFiles[mbc->mCurFileid].mDownloadInfo) == 0) {
+    if (MBi_get_blockinfo(&blockInfo, &mbc->mFiles[mbc->mCurFileid].mBlockInfoTable,
+                          mbc->mFiles[mbc->mCurFileid].mCurrentb, &mbc->mFiles[mbc->mCurFileid].mDownloadInfo) == 0) {
         return 21;
     }
-    m.mKind = PARENT_MESSAGE_BEGIN_SEND;
-    m.mFid = mbc->mCurFileid;
-    m.mSeqno = mbc->mFiles[mbc->mCurFileid].mCurrentb;
-    p = MBi_MakeParentSendBuffer(&m, mbc->mSendBuffer);
-    addr = (o.mOffset - ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct RegisteredFile)))
-                            ->mFiles[0]
-                            .mBlockInfoTable.mRangeOffsets[o.mSegmentNo]) +
+    message.mKind = PARENT_MESSAGE_BEGIN_SEND;
+    message.mFid = mbc->mCurFileid;
+    message.mSeqno = mbc->mFiles[mbc->mCurFileid].mCurrentb;
+    sendBlock = MBi_MakeParentSendBuffer(&message, mbc->mSendBuffer);
+    addr = (blockInfo.mOffset - ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct RegisteredFile)))
+                                    ->mFiles[0]
+                                    .mBlockInfoTable.mRangeOffsets[blockInfo.mSegmentNo]) +
            ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct RegisteredFile)))
                ->mFiles[0]
-               .mCardMapping[o.mSegmentNo];
-    q = ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct RegisteredFile)))->mFiles[0].mCacheList;
-    if (MBi_ReadFromCache(q, addr, p, o.mSize) == 0) {
-        t = &mbc->mCurTask;
-        if (MBi_IsTaskBusy(&t->mTask) == 0) {
-            if (q->mLifetime != 0) {
-                q->mLifetime = q->mLifetime - 1;
+               .mCardMapping[blockInfo.mSegmentNo];
+    rangeTable =
+        ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct RegisteredFile)))->mFiles[0].mCacheList;
+    if (MBi_ReadFromCache(rangeTable, addr, sendBlock, blockInfo.mSize) == 0) {
+        loadJob = &mbc->mCurTask;
+        if (MBi_IsTaskBusy(&loadJob->mTask) == 0) {
+            if (rangeTable->mLifetime != 0) {
+                rangeTable->mLifetime = rangeTable->mLifetime - 1;
             } else {
-                ranges = q->mList;
+                ranges = rangeTable->mList;
                 best = 0;
                 for (k = 0; k < 4; k++) {
                     if (ranges[k].mState == 2) {
@@ -156,17 +157,17 @@ s32 MBi_CommParentSendBlock(void) {
                 if (best == 0) {
                     OS_Terminate();
                 }
-                q->mLifetime = 2;
+                rangeTable->mLifetime = 2;
                 best->mState = 1;
                 best->mSrc = addr & ~31;
-                t->mDataRange = best;
-                t->mDataRangeTable = q;
-                MBi_SetTask(&t->mTask, MBi_ReloadCache, 0, 4);
+                loadJob->mDataRange = best;
+                loadJob->mDataRangeTable = rangeTable;
+                MBi_SetTask(&loadJob->mTask, MBi_ReloadCache, 0, 4);
             }
         }
         return 21;
     }
-    return MBi_BlockHeaderEnd(o.mSize + 6, mbc->mFiles[mbc->mCurFileid].mPollbmp, mbc);
+    return MBi_BlockHeaderEnd(blockInfo.mSize + 6, mbc->mFiles[mbc->mCurFileid].mPollbmp, mbc);
 }
 
 s32 MBi_CommParentSendData(void) {
@@ -215,28 +216,28 @@ s32 MBi_CommParentSendData(void) {
     return MBi_CommParentSendMsg(0, 0xffff);
 }
 
-void MBi_calc_sendblock(u32 a) {
-    u16 t;
-    u16 s;
-    MB_CommPWork *e;
+void MBi_calc_sendblock(u32 entryIndex) {
+    u16 nextBlock;
+    u16 currentBlock;
+    MB_CommPWork *entry;
 
-    if (!(gNextSendBlockSetMask & (1 << a))) {
+    if (!(gNextSendBlockSetMask & (1 << entryIndex))) {
         return;
     }
-    e = (MB_CommPWork *) ((u8 *) mbc + a * 0x5d4);
-    if (e->mFiles[0].mEntryUsed == 0) {
+    entry = (MB_CommPWork *) ((u8 *) mbc + entryIndex * 0x5d4);
+    if (entry->mFiles[0].mEntryUsed == 0) {
         return;
     }
-    if (e->mFiles[0].mPollbmp == 0) {
+    if (entry->mFiles[0].mPollbmp == 0) {
         return;
     }
-    s = e->mFiles[0].mCurrentb;
-    t = e->mFiles[0].mNextb;
-    if (t <= s) {
-        if (s <= t + 2) {
-            e->mFiles[0].mCurrentb = s + 1;
+    currentBlock = entry->mFiles[0].mCurrentb;
+    nextBlock = entry->mFiles[0].mNextb;
+    if (nextBlock <= currentBlock) {
+        if (currentBlock <= nextBlock + 2) {
+            entry->mFiles[0].mCurrentb = currentBlock + 1;
             return;
         }
     }
-    e->mFiles[0].mCurrentb = t;
+    entry->mFiles[0].mCurrentb = nextBlock;
 }

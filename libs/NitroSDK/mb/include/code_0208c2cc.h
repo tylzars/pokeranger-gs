@@ -72,7 +72,7 @@ void CTRDGi_SendtoPxi(u32 data);
 extern "C" {
 #endif
 
-void CTRDG_Enable(u32 v);
+void CTRDG_Enable(u32 enable);
 
 #ifdef __cplusplus
 }

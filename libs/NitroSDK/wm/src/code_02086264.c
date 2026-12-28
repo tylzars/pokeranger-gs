@@ -7,9 +7,9 @@ int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *send
                          u16 port, u16 prio) {
     u16 ok = 1;
     WMStatus *st = GetSystemWork()->st;
-    int r = WMi_CheckStateEx(2, 9, 10);
-    if (r != 0) {
-        return r;
+    int result = WMi_CheckStateEx(2, 9, 10);
+    if (result != 0) {
+        return result;
     }
     DC_InvalidateRange(&st->mOwnMemberIndex, 2);
     if (st->mOwnMemberIndex == 0) {
@@ -34,9 +34,9 @@ int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *send
         return 6;
     }
     DC_StoreRange(sendData, size);
-    r = WMi_SendCommand(0xf, 7, sendData, size, destBitmap, port, prio, callback, arg);
-    if (r == 0) {
-        r = 2;
+    result = WMi_SendCommand(0xf, 7, sendData, size, destBitmap, port, prio, callback, arg);
+    if (result == 0) {
+        result = 2;
     }
-    return r;
+    return result;
 }

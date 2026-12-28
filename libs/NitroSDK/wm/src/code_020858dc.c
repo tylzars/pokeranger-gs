@@ -79,13 +79,13 @@ u32 WmCheckParentParameter(const ParentParameter *param) {
 // Starts the parent (command 8). Needs state 2.
 int WMi_StartParentEx(WirelessMessageCallback callback, BOOL powerSave) {
     int result = WMi_CheckStateEx(1, 2);
-    WMArm9Buf *w;
+    WMArm9Buf *work;
     if (result != 0) {
         return result;
     }
-    w = GetSystemWork();
-    w->mMyAid = 0;
-    w->bitmap = 0;
+    work = GetSystemWork();
+    work->mMyAid = 0;
+    work->bitmap = 0;
     WMi_SetCallbackTable(8, callback);
     result = WMi_SendCommand(8, 1, powerSave);
     if (result == 0) {

@@ -33,15 +33,15 @@ u32 OSi_GetUnusedThreadId(void) {
 // Inserts thread into queue behind the threads of equal or lower OSThread.mPriority value, and does nothing when it is
 // already in it.
 void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread) {
-    OSThread *t = queue->mHead;
+    OSThread *cursor = queue->mHead;
     OSThread *prev;
-    while (t != NULL && t->mPriority <= thread->mPriority) {
-        if (t == thread) {
+    while (cursor != NULL && cursor->mPriority <= thread->mPriority) {
+        if (cursor == thread) {
             return;
         }
-        t = t->mLink.mNext;
+        cursor = cursor->mLink.mNext;
     }
-    if (t == NULL) {
+    if (cursor == NULL) {
         prev = queue->mTail;
         if (prev == NULL) {
             queue->mHead = thread;
@@ -52,15 +52,15 @@ void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread) {
         thread->mLink.mNext = NULL;
         queue->mTail = thread;
     } else {
-        prev = t->mLink.mPrev;
+        prev = cursor->mLink.mPrev;
         if (prev == NULL) {
             queue->mHead = thread;
         } else {
             prev->mLink.mNext = thread;
         }
         thread->mLink.mPrev = prev;
-        thread->mLink.mNext = t;
-        t->mLink.mPrev = thread;
+        thread->mLink.mNext = cursor;
+        cursor->mLink.mPrev = thread;
     }
 }
 
@@ -81,31 +81,31 @@ OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue) {
 }
 
 OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread) {
-    OSThread *t;
+    OSThread *cursor;
     OSThread *next;
     OSThread *prev;
     prev = queue->mHead;
-    t = prev;
-    while (t != NULL) {
-        next = t->mLink.mNext;
-        if (t == thread) {
-            if (prev == t) {
-                prev = t->mLink.mPrev;
+    cursor = prev;
+    while (cursor != NULL) {
+        next = cursor->mLink.mNext;
+        if (cursor == thread) {
+            if (prev == cursor) {
+                prev = cursor->mLink.mPrev;
                 queue->mHead = next;
             } else {
-                prev = t->mLink.mPrev;
+                prev = cursor->mLink.mPrev;
                 prev->mLink.mNext = next;
             }
-            if (queue->mTail == t) {
+            if (queue->mTail == cursor) {
                 queue->mTail = prev;
             } else {
                 next->mLink.mPrev = prev;
             }
             break;
         }
-        t = next;
+        cursor = next;
     }
-    return t;
+    return cursor;
 }
 
 // Takes the first mutex out of queue and returns it, or returns 0 when the queue is empty.
@@ -431,9 +431,9 @@ OSThread *OS_SelectThread(void) {
 }
 
 void OS_RescheduleThread(void) {
-    OSIntrMode e = OS_DisableInterrupts();
+    OSIntrMode enabled = OS_DisableInterrupts();
     OSi_RescheduleThread();
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
 }
 
 void OS_YieldThread(void) {

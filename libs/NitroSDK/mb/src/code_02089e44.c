@@ -321,36 +321,37 @@ void ProcessMultiBootChildPortMessage(struct WirelessMessage *message) {
     }
 }
 
-static inline BOOL IsSameMacAddress(u8 *a, u8 *b) {
-    return a[0] == b[0] && a[1] == b[1] && a[2] == b[2] && a[3] == b[3] && a[4] == b[4] && a[5] == b[5];
+static inline BOOL IsSameMacAddress(u8 *macA, u8 *macB) {
+    return macA[0] == macB[0] && macA[1] == macB[1] && macA[2] == macB[2] && macA[3] == macB[3] && macA[4] == macB[4] &&
+           macA[5] == macB[5];
 }
 
-static inline int StartConnect(WirelessMessageCallback a, u16 *b, void *c) {
-    return WM_StartConnectEx(a, b, c, 1, 0);
+static inline int StartConnect(WirelessMessageCallback callback, u16 *pInfo, void *ssid) {
+    return WM_StartConnectEx(callback, pInfo, ssid, 1, 0);
 }
 
 void MBi_ChildCallback(struct WirelessMessage *result) {
-    struct MBiParam *b;
-    struct ScanEntry *f;
-    s32 e;
+    struct MBiParam *work;
+    struct ScanEntry *entries;
+    s32 entryNo;
 
-    b = gWirelessWork;
+    work = gWirelessWork;
     switch (result->mCommand) {
         case 0:
             if (result->mResultCode != 0) {
-                b->mCallback(0x100, result);
+                work->mCallback(0x100, result);
                 return;
             }
-            b->mCallback(21, result);
+            work->mCallback(21, result);
             MBi_CheckWmErrcode(
                 29, WM_SetLifeTime(MBi_ChildCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
             return;
         case 29:
             if (result->mResultCode != 0) {
-                b->mCallback(0x100, result);
+                work->mCallback(0x100, result);
                 return;
             }
-            gScanParams.mScanBuf = b->mScanBuffer;
+            gScanParams.mScanBuf = work->mScanBuffer;
             if (gScanParams.mChannel == 0) {
                 gScanParams.mChannel = 1;
             }
@@ -363,43 +364,43 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
             gScanParams.mBssid[3] = 0xff;
             gScanParams.mBssid[4] = 0xff;
             gScanParams.mBssid[5] = 0xff;
-            b->mRepeatScan = 1;
-            b->mScanChannelFlag = 1;
+            work->mRepeatScan = 1;
+            work->mScanChannelFlag = 1;
             MBi_CheckWmErrcode(10, WM_StartScan(MBi_ChildCallback, &gScanParams));
             return;
         case 10:
             if (result->mResultCode != 0) {
-                b->mCallback(0x100, result);
+                work->mCallback(0x100, result);
                 return;
             }
             switch (result->mReplyState) {
                 case 3:
                     return;
                 case 5:
-                    f = b->mScanEntries;
-                    for (e = 0; e < b->mScanEntryCount; e++) {
-                        if (IsSameMacAddress(result->mMacAddress, f[e].mMessage.mMacAddress)) {
-                            f[e].mMessage.mGameInfoLength = result->mGameInfoLength;
-                            f[e].mMessage.mGameInfo = result->mGameInfo;
-                            DC_InvalidateRange(&b->mScanEntries[e], 0xc0);
-                            MI_DmaCopy16(gWirelessDmaNo, b->mScanBuffer, &b->mScanEntries[e], 0xc0);
-                            b->mLastScanEntry = e;
+                    entries = work->mScanEntries;
+                    for (entryNo = 0; entryNo < work->mScanEntryCount; entryNo++) {
+                        if (IsSameMacAddress(result->mMacAddress, entries[entryNo].mMessage.mMacAddress)) {
+                            entries[entryNo].mMessage.mGameInfoLength = result->mGameInfoLength;
+                            entries[entryNo].mMessage.mGameInfo = result->mGameInfo;
+                            DC_InvalidateRange(&work->mScanEntries[entryNo], 0xc0);
+                            MI_DmaCopy16(gWirelessDmaNo, work->mScanBuffer, &work->mScanEntries[entryNo], 0xc0);
+                            work->mLastScanEntry = entryNo;
                             goto done;
                         }
                     }
-                    if (e < 16) {
-                        b->mScanEntryCount = e + 1;
-                        MIi_CpuCopy16(result, &f[e].mMessage, 0xb8);
-                        DC_InvalidateRange(&b->mScanEntries[e], 0xc0);
-                        MI_DmaCopy16(gWirelessDmaNo, b->mScanBuffer, &b->mScanEntries[e], 0xc0);
-                        b->mLastScanEntry = e;
+                    if (entryNo < 16) {
+                        work->mScanEntryCount = entryNo + 1;
+                        MIi_CpuCopy16(result, &entries[entryNo].mMessage, 0xb8);
+                        DC_InvalidateRange(&work->mScanEntries[entryNo], 0xc0);
+                        MI_DmaCopy16(gWirelessDmaNo, work->mScanBuffer, &work->mScanEntries[entryNo], 0xc0);
+                        work->mLastScanEntry = entryNo;
                     }
                 done:
-                    b->mCallback(4, result);
-                    if (b->mRepeatScan == 0) {
+                    work->mCallback(4, result);
+                    if (work->mRepeatScan == 0) {
                         return;
                     }
-                    if (b->mScanChannelFlag != 0) {
+                    if (work->mScanChannelFlag != 0) {
                         if (changeScanChannel(&gScanParams) == 0) {
                             MBi_CommEnd();
                         }
@@ -407,11 +408,11 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
                     MBi_CheckWmErrcode(10, WM_StartScan(MBi_ChildCallback, &gScanParams));
                     return;
                 case 4:
-                    b->mCallback(5, result);
-                    if (b->mRepeatScan == 0) {
+                    work->mCallback(5, result);
+                    if (work->mRepeatScan == 0) {
                         return;
                     }
-                    if (b->mScanChannelFlag != 0) {
+                    if (work->mScanChannelFlag != 0) {
                         if (changeScanChannel(&gScanParams) == 0) {
                             MBi_CommEnd();
                         }
@@ -419,94 +420,95 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
                     MBi_CheckWmErrcode(10, WM_StartScan(MBi_ChildCallback, &gScanParams));
                     return;
                 default:
-                    b->mCallback(0x100, result);
+                    work->mCallback(0x100, result);
                     return;
             }
         case 11:
             if (result->mResultCode != 0) {
-                b->mCallback(0x100, result);
+                work->mCallback(0x100, result);
                 return;
             }
-            MBi_CheckWmErrcode(12, StartConnect(MBi_ChildCallback, b->mPInfo, 0));
+            MBi_CheckWmErrcode(12, StartConnect(MBi_ChildCallback, work->mPInfo, 0));
             return;
         case 12:
             if (result->mResultCode != 0) {
-                b->mScanEntryCount = 0;
-                b->mCallback(11, result);
+                work->mScanEntryCount = 0;
+                work->mCallback(11, result);
                 return;
             }
             switch (result->mReplyState) {
                 case 6:
-                    b->mConnectedAids = 0;
-                    b->mMPStarted = 1;
+                    work->mConnectedAids = 0;
+                    work->mMPStarted = 1;
                     return;
                 case 7:
-                    b->mMyAid = result->mOwnAid;
-                    b->mCallback(6, result);
-                    b->mConnectedAids = 1;
+                    work->mMyAid = result->mOwnAid;
+                    work->mCallback(6, result);
+                    work->mConnectedAids = 1;
                     if (WM_SetPortCallback(1, (WMCallback) ProcessMultiBootChildPortMessage, 0) != 0) {
                         return;
                     }
-                    MBi_CheckWmErrcode(14, WM_StartMPEx(MBi_ChildCallback, b->mReceiveBuffer, b->mReceiveBufferSize,
-                                                        b->mSendBuffer, b->mSendBufferSize, b->mContSend != 0 ? 0 : 1,
-                                                        0, 0, 0, 1, 1));
+                    MBi_CheckWmErrcode(14,
+                                       WM_StartMPEx(MBi_ChildCallback, work->mReceiveBuffer, work->mReceiveBufferSize,
+                                                    work->mSendBuffer, work->mSendBufferSize,
+                                                    work->mContSend != 0 ? 0 : 1, 0, 0, 0, 1, 1));
                     return;
                 case 9:
-                    b->mCallback(10, result);
-                    b->mConnectedAids = 0;
-                    b->mMPStarted = 0;
+                    work->mCallback(10, result);
+                    work->mConnectedAids = 0;
+                    work->mMPStarted = 0;
                     return;
                 case 26:
                     return;
                 default:
-                    b->mCallback(0x100, result);
+                    work->mCallback(0x100, result);
                     return;
             }
         case 14:
             switch (result->mState) {
                 case 10:
-                    b->mMPStarted = 1;
+                    work->mMPStarted = 1;
                     if (MBi_IsSendEnabled() == 0) {
                         return;
                     }
-                    b->mCallback(25, 0);
+                    work->mCallback(25, 0);
                     return;
                 case 12:
                     return;
                 case 13:
                     return;
                 default:
-                    b->mCallback(0x100, result);
+                    work->mCallback(0x100, result);
                     return;
             }
         case 15:
-            b->mDataQueued = 0;
+            work->mDataQueued = 0;
             if (result->mResultCode == 0) {
-                b->mCallback(8, result);
+                work->mCallback(8, result);
             } else if (result->mResultCode == 9) {
-                b->mCallback(41, result);
+                work->mCallback(41, result);
             } else {
-                b->mCallback(18, result);
+                work->mCallback(18, result);
             }
             if (gWirelessWork->mEndStarted != 0) {
                 return;
             }
-            b->mCallback(25, 0);
+            work->mCallback(25, 0);
             return;
         case 1:
             if (result->mResultCode != 0) {
-                b->mEndStarted = 0;
-                b->mCallback(0x100, result);
+                work->mEndStarted = 0;
+                work->mCallback(0x100, result);
                 return;
             }
-            b->mConnectedAids = 0;
+            work->mConnectedAids = 0;
             gWirelessWork->mMPStarted = 0;
             MBi_CheckWmErrcode(2, WM_End(MBi_ChildCallback));
             return;
         case 2:
             if (result->mResultCode != 0) {
-                b->mEndStarted = 0;
-                b->mCallback(0x100, result);
+                work->mEndStarted = 0;
+                work->mCallback(0x100, result);
                 return;
             }
             ReportMbEnded(result);
@@ -515,7 +517,7 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
             if (MBi_IsSendEnabled() == 0) {
                 return;
             }
-            b->mCallback(25, 0);
+            work->mCallback(25, 0);
             return;
         case 0x80:
             switch (result->mState) {
@@ -527,7 +529,7 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
             }
             return;
         default:
-            b->mCallback(0x100, result);
+            work->mCallback(0x100, result);
             return;
     }
 }

@@ -5,17 +5,17 @@
 #include "mi_memory.h"
 #include "code_02079c48.h"
 
-int WMi_StartMP(WirelessMessageCallback cb, u32 a, int b, u32 c, u16 e, void *f) {
-    WMArm9Buf *w = GetSystemWork();
-    WMStatus *st = w->st;
+int WMi_StartMP(WirelessMessageCallback cb, u32 recvBuf, int recvBufSize, u32 sendBuf, u16 sendBufSize, void *param) {
+    WMArm9Buf *work = GetSystemWork();
+    WMStatus *st = work->st;
     struct {
         u16 mUnk_00;
         u16 pad_02;
         u32 mUnk_04[15];
     } buf;
-    int r = WMi_CheckStateEx(2, 7, 8);
-    if (r != 0) {
-        return r;
+    int result = WMi_CheckStateEx(2, 7, 8);
+    if (result != 0) {
+        return result;
     }
     DC_InvalidateRange(&st->mOwnMemberIndex, 2);
     DC_InvalidateRange(&st->mPwrMgtMode, 2);
@@ -26,33 +26,33 @@ int WMi_StartMP(WirelessMessageCallback cb, u32 a, int b, u32 c, u16 e, void *f)
     if (st->mMpFlag == 1) {
         return 3;
     }
-    if (b & 0x3f) {
+    if (recvBufSize & 0x3f) {
         return 6;
     }
-    if (e & 0x1f) {
+    if (sendBufSize & 0x1f) {
         return 6;
     }
     DC_InvalidateRange(&st->mSkipSizeCheck, 2);
     if (st->mSkipSizeCheck == 0) {
-        if (b < WM_GetMPReceiveBufferSize()) {
+        if (recvBufSize < WM_GetMPReceiveBufferSize()) {
             return 6;
         }
-        if (e < WM_GetMPSendBufferSize()) {
+        if (sendBufSize < WM_GetMPSendBufferSize()) {
             return 6;
         }
     }
     WMi_SetCallbackTable(0xe, cb);
     MIi_CpuClear32(0, &buf, 0x40);
     buf.mUnk_00 = 0xe;
-    buf.mUnk_04[0] = a;
-    buf.mUnk_04[1] = (u32) b >> 1;
-    buf.mUnk_04[2] = c;
-    buf.mUnk_04[3] = e;
+    buf.mUnk_04[0] = recvBuf;
+    buf.mUnk_04[1] = (u32) recvBufSize >> 1;
+    buf.mUnk_04[2] = sendBuf;
+    buf.mUnk_04[3] = sendBufSize;
     MIi_CpuClear32(0, &buf.mUnk_04[4], 0x1c);
-    MIi_CpuCopy32(f, &buf.mUnk_04[11], 0x10);
-    r = WMi_SendCommandDirect(&buf, 0x40);
-    if (r == 0) {
-        r = 2;
+    MIi_CpuCopy32(param, &buf.mUnk_04[11], 0x10);
+    result = WMi_SendCommandDirect(&buf, 0x40);
+    if (result == 0) {
+        result = 2;
     }
-    return r;
+    return result;
 }

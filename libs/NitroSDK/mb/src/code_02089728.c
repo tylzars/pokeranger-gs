@@ -18,11 +18,11 @@ void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 reco
 }
 
 s32 mystrlen(const u16 *string) {
-    s32 b;
+    s32 length;
 
-    b = 0;
+    length = 0;
     while (*string++ != 0) {
-        b++;
+        length++;
     }
-    return b;
+    return length;
 }

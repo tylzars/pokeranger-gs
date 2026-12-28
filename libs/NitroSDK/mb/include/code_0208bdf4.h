@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 MBi_IsTaskBusy(WorkerTask *a);
+u32 MBi_IsTaskBusy(WorkerTask *task);
 
 #ifdef __cplusplus
 }

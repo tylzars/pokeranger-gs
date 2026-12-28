@@ -13,14 +13,14 @@ void CARD_TerminateForPulledOut(void) {
     MI_StopDma(2);
     MI_StopDma(3);
     if ((*(vu16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15) {
-        int r = PM_ForceToPowerOff();
-        if (r == 4) {
+        int result = PM_ForceToPowerOff();
+        if (result == 4) {
             do {
                 OS_SpinWait(0xa3a47);
-                r = PM_ForceToPowerOff();
-            } while (r == 4);
+                result = PM_ForceToPowerOff();
+            } while (result == 4);
         }
-        if (r == 0) {
+        if (result == 0) {
             doit = 0;
         }
     }
@@ -32,20 +32,20 @@ void CARD_TerminateForPulledOut(void) {
 
 void CARDi_CheckPulledOutCore(u32 id) {
     vu32 cur;
-    u32 e;
-    u32 *p;
+    u32 enabled;
+    u32 *idAddr;
     if (SYSTEM_WORK_PTR->mUnk_010 == 0) {
-        p = (u32 *) 0x27ff800;
+        idAddr = (u32 *) 0x27ff800;
     } else {
-        p = (u32 *) 0x27ffc00;
+        idAddr = (u32 *) 0x27ffc00;
     }
-    cur = *p;
+    cur = *idAddr;
     if (id == cur) {
         return;
     }
-    e = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     CARDi_PulledOutCallback(CARD_PULLOUT_PXI_TAG, CARD_PULLOUT_MESSAGE, 0);
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
 }
 
 // Sends the word on tag 14, waiting and trying again until it is accepted.

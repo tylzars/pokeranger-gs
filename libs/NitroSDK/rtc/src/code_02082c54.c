@@ -7,7 +7,7 @@ s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s
     s32 read;
     s32 write;
     s32 strokes;
-    s32 n;
+    s32 resultCount;
     s32 size;
     u16 *starts;
     u16 *ends;
@@ -23,13 +23,13 @@ s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s
     starts = workBuffer;
     size = strokeList->mCount;
     strokes = 0;
-    n = 0;
+    resultCount = 0;
     ends = starts + maxPointCount;
     while (TRUE) {
         u16 first;
         u16 last;
 
-        if (n + 3 > maxPointCount || strokes > maxStrokeCount) {
+        if (resultCount + 3 > maxPointCount || strokes > maxStrokeCount) {
             break;
         }
         while (cur < size && points[cur].mX == -1) {
@@ -43,18 +43,18 @@ s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s
             cur++;
         }
         if (cur < size) {
-            indices[n] = cur;
-            n++;
+            indices[resultCount] = cur;
+            resultCount++;
         } else {
-            indices[n] = 0xffff;
-            n++;
+            indices[resultCount] = 0xffff;
+            resultCount++;
         }
         last = cur - 1;
-        indices[n] = first;
-        indices[n + 1] = last;
-        n += 2;
+        indices[resultCount] = first;
+        indices[resultCount + 1] = last;
+        resultCount += 2;
         strokes++;
-        if (n >= maxPointCount) {
+        if (resultCount >= maxPointCount) {
             break;
         }
         if (cur - first > 2) {
@@ -75,11 +75,11 @@ s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s
                 s32 y1;
                 s32 dx;
                 s32 dy;
-                s32 c;
+                s32 lineOffset;
                 u16 found;
                 s32 x;
                 s32 y;
-                s32 d;
+                s32 distance;
                 s32 end;
 
                 start = starts[read];
@@ -97,7 +97,7 @@ s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s
                     y1 = points[end].mY;
                     dx = x1 - x0;
                     dy = y1 - y0;
-                    c = -(x0 * y1 - x1 * y0);
+                    lineOffset = -(x0 * y1 - x1 * y0);
                     max = -1;
                     found = -1;
                     px = -1;
@@ -109,19 +109,19 @@ s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s
                         if (px != x || py != y) {
                             px = x;
                             py = y;
-                            d = c + (x * dy - y * dx);
-                            if (d < 0) {
-                                d = -d;
+                            distance = lineOffset + (x * dy - y * dx);
+                            if (distance < 0) {
+                                distance = -distance;
                             }
-                            if (max < d) {
-                                max = d;
+                            if (max < distance) {
+                                max = distance;
                                 found = k;
                             }
                         }
                     }
                     if (max * max >= limit * (dx * dx + dy * dy)) {
-                        indices[n] = found;
-                        n++;
+                        indices[resultCount] = found;
+                        resultCount++;
                         starts[write] = found;
                         ends[write] = end;
                         write++;
@@ -135,7 +135,7 @@ s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s
                             write = 0;
                         }
                         count += 2;
-                        if (n >= maxPointCount) {
+                        if (resultCount >= maxPointCount) {
                             break;
                         }
                     }
@@ -143,13 +143,13 @@ s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s
             } while (count > 0);
         }
     }
-    *countPtr = n;
-    for (i = 0; i < n - 1; i++) {
-        for (j = i + 1; j < n; j++) {
+    *countPtr = resultCount;
+    for (i = 0; i < resultCount - 1; i++) {
+        for (j = i + 1; j < resultCount; j++) {
             if (indices[i] > indices[j]) {
-                u16 t = indices[i];
+                u16 swapped = indices[i];
                 indices[i] = indices[j];
-                indices[j] = t;
+                indices[j] = swapped;
             }
         }
     }

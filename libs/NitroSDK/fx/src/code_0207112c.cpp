@@ -75,50 +75,50 @@ s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
 }
 
 void MTX_Concat43(const MtxFx43 *lhs, const MtxFx43 *rhs, MtxFx43 *dst) {
-    MtxFx43 b;
-    MtxFx43 *p;
+    MtxFx43 resultBuffer;
+    MtxFx43 *output;
     s32 x0, x1, x2;
     s32 y0, y1, y2;
 
     if (dst == rhs) {
-        p = &b;
+        output = &resultBuffer;
     } else {
-        p = dst;
+        output = dst;
     }
     x0 = lhs->mRows[0].x;
     x1 = lhs->mRows[0].y;
     x2 = lhs->mRows[0].z;
-    p->mRows[0].x = DOT3_FIXED12(x0, rhs->mRows[0].x, x1, rhs->mRows[1].x, x2, rhs->mRows[2].x);
-    p->mRows[0].y = DOT3_FIXED12(x0, rhs->mRows[0].y, x1, rhs->mRows[1].y, x2, rhs->mRows[2].y);
+    output->mRows[0].x = DOT3_FIXED12(x0, rhs->mRows[0].x, x1, rhs->mRows[1].x, x2, rhs->mRows[2].x);
+    output->mRows[0].y = DOT3_FIXED12(x0, rhs->mRows[0].y, x1, rhs->mRows[1].y, x2, rhs->mRows[2].y);
     y0 = rhs->mRows[0].z;
     y1 = rhs->mRows[1].z;
     y2 = rhs->mRows[2].z;
-    p->mRows[0].z = DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    output->mRows[0].z = DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
     x0 = lhs->mRows[1].x;
     x1 = lhs->mRows[1].y;
     x2 = lhs->mRows[1].z;
-    p->mRows[1].z = DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
-    p->mRows[1].y = DOT3_FIXED12(x0, rhs->mRows[0].y, x1, rhs->mRows[1].y, x2, rhs->mRows[2].y);
+    output->mRows[1].z = DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    output->mRows[1].y = DOT3_FIXED12(x0, rhs->mRows[0].y, x1, rhs->mRows[1].y, x2, rhs->mRows[2].y);
     y0 = rhs->mRows[0].x;
     y1 = rhs->mRows[1].x;
     y2 = rhs->mRows[2].x;
-    p->mRows[1].x = DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    output->mRows[1].x = DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
     x0 = lhs->mRows[2].x;
     x1 = lhs->mRows[2].y;
     x2 = lhs->mRows[2].z;
-    p->mRows[2].x = DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
-    p->mRows[2].y = DOT3_FIXED12(x0, rhs->mRows[0].y, x1, rhs->mRows[1].y, x2, rhs->mRows[2].y);
+    output->mRows[2].x = DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    output->mRows[2].y = DOT3_FIXED12(x0, rhs->mRows[0].y, x1, rhs->mRows[1].y, x2, rhs->mRows[2].y);
     y0 = rhs->mRows[0].z;
     y1 = rhs->mRows[1].z;
     y2 = rhs->mRows[2].z;
-    p->mRows[2].z = DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    output->mRows[2].z = DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
     x0 = lhs->mRows[3].x;
     x1 = lhs->mRows[3].y;
     x2 = lhs->mRows[3].z;
-    p->mRows[3].z = rhs->mRows[3].z + DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
-    p->mRows[3].y = rhs->mRows[3].y + DOT3_FIXED12(x0, rhs->mRows[0].y, x1, rhs->mRows[1].y, x2, rhs->mRows[2].y);
-    p->mRows[3].x = rhs->mRows[3].x + DOT3_FIXED12(x0, rhs->mRows[0].x, x1, rhs->mRows[1].x, x2, rhs->mRows[2].x);
-    if (p == &b) {
-        *dst = b;
+    output->mRows[3].z = rhs->mRows[3].z + DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    output->mRows[3].y = rhs->mRows[3].y + DOT3_FIXED12(x0, rhs->mRows[0].y, x1, rhs->mRows[1].y, x2, rhs->mRows[2].y);
+    output->mRows[3].x = rhs->mRows[3].x + DOT3_FIXED12(x0, rhs->mRows[0].x, x1, rhs->mRows[1].x, x2, rhs->mRows[2].x);
+    if (output == &resultBuffer) {
+        *dst = resultBuffer;
     }
 }

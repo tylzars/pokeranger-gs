@@ -53,36 +53,37 @@ u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArch
 }
 
 u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
-    FSFile d;
-    FSFileID e;
-    CARDRomRegion *f;
-    CARDRomRegion *h;
-    CARDRomRegion *i;
+    FSFile file;
+    FSFileID fileID;
+    CARDRomRegion *cachedTable;
+    CARDRomRegion *overlayTable0;
+    CARDRomRegion *overlayTable1;
 
     if (selector == 0) {
-        f = &gFsRomWork.mFat;
+        cachedTable = &gFsRomWork.mFat;
     } else {
-        f = &gFsRomWork.mFnt;
+        cachedTable = &gFsRomWork.mFnt;
     }
-    if (f->mOffset != 0) {
-        if (index << 5 >= f->mLength) {
+    if (cachedTable->mOffset != 0) {
+        if (index << 5 >= cachedTable->mLength) {
             return 0;
         }
-        MI_CpuCopy8((u8 *) (f->mOffset + (index << 5)), info, 0x20);
+        MI_CpuCopy8((u8 *) (cachedTable->mOffset + (index << 5)), info, 0x20);
         info->mTarget = selector;
-        FS_InitFile(&d);
-        FS_GetOverlayFileID(&e, info);
-        if (FS_OpenFileFast(&d, e) == 0) {
+        FS_InitFile(&file);
+        FS_GetOverlayFileID(&fileID, info);
+        if (FS_OpenFileFast(&file, fileID) == 0) {
             return 0;
         }
-        info->mFileOffset = d.mProp.p.mUnk_04;
-        info->mFileLength = d.mProp.p.mUnk_08 - d.mProp.p.mUnk_04;
-        FS_CloseFile(&d);
+        info->mFileOffset = file.mProp.p.mUnk_04;
+        info->mFileLength = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
+        FS_CloseFile(&file);
         return 1;
     }
-    h = &SYSTEM_WORK_PTR->mRomHeader.mHead.mOverlayTable0;
-    i = &SYSTEM_WORK_PTR->mRomHeader.mHead.mOverlayTable1;
-    return FSi_LoadOverlayInfoCore(info, selector, index, &fsi_arc_rom, h->mOffset, h->mLength, i->mOffset, i->mLength);
+    overlayTable0 = &SYSTEM_WORK_PTR->mRomHeader.mHead.mOverlayTable0;
+    overlayTable1 = &SYSTEM_WORK_PTR->mRomHeader.mHead.mOverlayTable1;
+    return FSi_LoadOverlayInfoCore(info, selector, index, &fsi_arc_rom, overlayTable0->mOffset, overlayTable0->mLength,
+                                   overlayTable1->mOffset, overlayTable1->mLength);
 }
 
 u32 FS_LoadOverlayImage(FSOverlayInfo *info) {
@@ -116,55 +117,55 @@ const u8 fsi_def_digest_key[0x40] = {
 DigestKey gDigestKey = {fsi_def_digest_key, sizeof(fsi_def_digest_key)};
 
 u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size) {
-    u8 d[0x14];
-    u8 e[0x40];
-    u32 f;
-    u32 *g;
+    u8 digest[0x14];
+    u8 key[0x40];
+    u32 offset;
+    u32 *digestWord;
 
-    MI_CpuFill8(d, 0, sizeof(d));
-    MI_CpuCopy8(gDigestKey.mBytes, e, gDigestKey.mLength);
-    DGT_Hash2CalcHmac((s32) d, (s32) data, (s32) size, (s32) e, (s32) gDigestKey.mLength);
-    f = 0;
-    g = d;
+    MI_CpuFill8(digest, 0, sizeof(digest));
+    MI_CpuCopy8(gDigestKey.mBytes, key, gDigestKey.mLength);
+    DGT_Hash2CalcHmac((s32) digest, (s32) data, (s32) size, (s32) key, (s32) gDigestKey.mLength);
+    offset = 0;
+    digestWord = digest;
     do {
-        if (*g != *((u32 *) ((u8 *) expected + f))) {
+        if (*digestWord != *((u32 *) ((u8 *) expected + offset))) {
             break;
         }
-        f = (u32) (f + 4);
-        g++;
-    } while (f < 0x14);
-    return f == 0x14;
+        offset = (u32) (offset + 4);
+        digestWord++;
+    } while (offset < 0x14);
+    return offset == 0x14;
 }
 
 void FS_StartOverlay(FSOverlayInfo *info) {
-    s32 b;
-    u32 c;
-    void (**d)(void);
-    void (**e)(void);
+    s32 binarySize;
+    u32 isValid;
+    void (**initFunc)(void);
+    void (**initEnd)(void);
 
-    b = FSi_GetOverlayBinarySize(info);
+    binarySize = FSi_GetOverlayBinarySize(info);
     if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
-        c = 0;
+        isValid = 0;
         if (info->mCompressedSizeAndFlags.f.mFlag & 2) {
             if (info->mId < (gOverlayDigestsEnd - gOverlayDigests)) {
-                c = FSi_CompareDigest(&gOverlayDigests[info->mId], info->mRamAddress, b);
+                isValid = FSi_CompareDigest(&gOverlayDigests[info->mId], info->mRamAddress, binarySize);
             }
         }
-        if (c == 0) {
-            MI_CpuFill8(info->mRamAddress, 0, b);
+        if (isValid == 0) {
+            MI_CpuFill8(info->mRamAddress, 0, binarySize);
             OS_Terminate();
             return;
         }
     }
     if (info->mCompressedSizeAndFlags.f.mFlag & 1) {
-        MIi_UncompressBackward(info->mRamAddress + b);
+        MIi_UncompressBackward(info->mRamAddress + binarySize);
     }
     DC_FlushRange(info->mRamAddress, info->mRamSize);
-    d = info->mSinitInit;
-    e = info->mSinitInitEnd;
-    for (; d < e; d++) {
-        if (*d != 0) {
-            (*d)();
+    initFunc = info->mSinitInit;
+    initEnd = info->mSinitInitEnd;
+    for (; initFunc < initEnd; initFunc++) {
+        if (*initFunc != 0) {
+            (*initFunc)();
         }
     }
 }

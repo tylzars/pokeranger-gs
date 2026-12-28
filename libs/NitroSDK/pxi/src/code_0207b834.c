@@ -10,15 +10,15 @@ PXIFifoCallback pxiCallback[PXI_TAG_COUNT];
 vu16 pxiInitialized;
 
 void PxiFifoSetup(void) {
-    OSIntrMode e = OS_DisableInterrupts();
+    OSIntrMode enabled = OS_DisableInterrupts();
     int timeout;
     u32 remote;
     int count;
-    OSSystemWork *w = SYSTEM_WORK_PTR;
+    OSSystemWork *systemWork = SYSTEM_WORK_PTR;
     if (pxiInitialized == 0) {
         int i;
         pxiInitialized = 1;
-        w->mPxiHandleChecker[0] = 0;
+        systemWork->mPxiHandleChecker[0] = 0;
         for (i = 0; i < PXI_TAG_COUNT; i++) {
             pxiCallback[i] = NULL;
         }
@@ -51,27 +51,27 @@ void PxiFifoSetup(void) {
             count++;
         }
     }
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
 }
 
 // Stores callback for fifotag and sets or clears its bit in the ARM9 handle checker word.
 void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback) {
     OSIntrMode enabled = OS_DisableInterrupts();
-    OSSystemWork *w = SYSTEM_WORK_PTR;
+    OSSystemWork *systemWork = SYSTEM_WORK_PTR;
     pxiCallback[fifotag] = callback;
     if (callback != NULL) {
-        w->mPxiHandleChecker[0] |= 1 << fifotag;
+        systemWork->mPxiHandleChecker[0] |= 1 << fifotag;
     } else {
-        w->mPxiHandleChecker[0] &= ~(1 << fifotag);
+        systemWork->mPxiHandleChecker[0] &= ~(1 << fifotag);
     }
     OS_RestoreInterrupts(enabled);
 }
 
 // Returns whether the handle checker word of processor proc has the bit of fifotag set.
 BOOL PXI_IsCallbackReady(int fifotag, int proc) {
-    OSSystemWork *w = SYSTEM_WORK_PTR;
+    OSSystemWork *systemWork = SYSTEM_WORK_PTR;
     BOOL ready = TRUE;
-    if (!(w->mPxiHandleChecker[proc] & (1 << fifotag))) {
+    if (!(systemWork->mPxiHandleChecker[proc] & (1 << fifotag))) {
         ready = FALSE;
     }
     return ready;
@@ -81,7 +81,7 @@ BOOL PXI_IsCallbackReady(int fifotag, int proc) {
 // Returns -1 when the FIFO error flag is set (cleared here), -2 when the send FIFO is full, 0 on success.
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err) {
     PxiWord message;
-    OSIntrMode e;
+    OSIntrMode enabled;
     message.bits.tag = fifotag;
     message.bits.err = err;
     message.bits.data = data;
@@ -89,13 +89,13 @@ int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err) {
         reg_PXI_SUBP_FIFO_CNT |= IPCFIFOCNT_ENABLE | IPCFIFOCNT_ERROR;
         return -1;
     }
-    e = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     if (reg_PXI_SUBP_FIFO_CNT & IPCFIFOCNT_SEND_FULL) {
-        OS_RestoreInterrupts(e);
+        OS_RestoreInterrupts(enabled);
         return -2;
     }
     reg_PXI_SEND_FIFO = message.raw;
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
     return 0;
 }
 

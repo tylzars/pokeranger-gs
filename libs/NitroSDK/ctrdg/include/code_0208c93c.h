@@ -29,8 +29,8 @@ struct CTRDGTaskWork {
 extern "C" {
 #endif
 
-void CTRDGi_InitTaskThread(CTRDGTaskWork *p);
-void CTRDGi_InitTaskInfo(void *p);
+void CTRDGi_InitTaskThread(CTRDGTaskWork *work);
+void CTRDGi_InitTaskInfo(void *task);
 void CTRDGi_TaskThread(void *arg);
 
 #ifdef __cplusplus

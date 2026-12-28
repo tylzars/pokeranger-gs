@@ -162,8 +162,8 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u8 attr) {
     } else {
         gGameInfoBlock.mSize = dataEnd - mbss.mSrcp;
         {
-            u8 n = gGameInfoBlock.mSize;
-            MIi_CpuClear16(0, gGameInfoBlock.mData + n, 0x62 - n);
+            u8 copiedSize = gGameInfoBlock.mSize;
+            MIi_CpuClear16(0, gGameInfoBlock.mData + copiedSize, 0x62 - copiedSize);
         }
     }
     MIi_CpuCopy16(mbss.mSrcp, gGameInfoBlock.mData, gGameInfoBlock.mSize);

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void WaitAndStartDmaTransfer(u32 a, const void *b, void *c, u32 d);
+void WaitAndStartDmaTransfer(u32 dmaNo, const void *src, void *dest, u32 size);
 
 #ifdef __cplusplus
 }

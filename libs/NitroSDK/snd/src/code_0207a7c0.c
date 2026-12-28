@@ -58,8 +58,8 @@ void SND_SetChannelVolume(u32 chBitMask, u32 volume, u32 shift) {
     PushCommand_impl(0x14, chBitMask, volume, shift, 0);
 }
 
-void SND_SetChannelPan(u32 a, u32 b) {
-    PushCommand_impl(0x15, a, b, 0, 0);
+void SND_SetChannelPan(u32 chBitMask, u32 pan) {
+    PushCommand_impl(0x15, chBitMask, pan, 0, 0);
 }
 
 // Sets up channel chNo to play PCM wave data; the settings are packed into the last three words.

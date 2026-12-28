@@ -211,7 +211,7 @@ static inline s32 AbsInt(s32 value) {
 
 s32 ResampleStrokesByDistance(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
                               struct StrokePointList *strokes, s32 threshold, struct StrokePoint *destPoints) {
-    s32 n;
+    s32 resultCount;
     s32 penUps;
     s32 i;
     struct StrokePoint *point;
@@ -220,17 +220,17 @@ s32 ResampleStrokesByDistance(u16 *indices, s32 *countPtr, s32 maxPointCount, s3
     s32 count;
     struct StrokePoint prev;
 
-    n = 0;
+    resultCount = 0;
     penUps = 0;
     point = strokes->mPoints;
     count = strokes->mCount;
     i = 0;
     isNew = 1;
-    while (i < count && n < maxPointCount) {
+    while (i < count && resultCount < maxPointCount) {
         if (!IsStrokeEndMarker(point)) {
             if (isNew) {
-                indices[n] = i;
-                n++;
+                indices[resultCount] = i;
+                resultCount++;
                 length = 0;
                 isNew = 0;
             } else {
@@ -239,22 +239,22 @@ s32 ResampleStrokesByDistance(u16 *indices, s32 *countPtr, s32 maxPointCount, s3
 
                 length += dx + dy;
                 if (length >= threshold) {
-                    indices[n] = i;
-                    n++;
+                    indices[resultCount] = i;
+                    resultCount++;
                     length = 0;
                 }
             }
             prev = *point;
         } else if (!isNew) {
-            if (i - 1 != indices[n - 1]) {
-                indices[n] = i - 1;
-                n++;
-                if (n >= maxPointCount) {
+            if (i - 1 != indices[resultCount - 1]) {
+                indices[resultCount] = i - 1;
+                resultCount++;
+                if (resultCount >= maxPointCount) {
                     break;
                 }
             }
-            indices[n] = i;
-            n++;
+            indices[resultCount] = i;
+            resultCount++;
             isNew = 1;
             penUps++;
             if (penUps >= maxStrokeCount) {
@@ -265,9 +265,9 @@ s32 ResampleStrokesByDistance(u16 *indices, s32 *countPtr, s32 maxPointCount, s3
         i++;
         point++;
     }
-    *countPtr = n;
+    *countPtr = resultCount;
     if (!isNew) {
-        if (n > 0 && i - 1 != indices[n - 1] && n < maxPointCount) {
+        if (resultCount > 0 && i - 1 != indices[resultCount - 1] && resultCount < maxPointCount) {
             indices[*countPtr] = i - 1;
             (*countPtr)++;
         }
@@ -283,7 +283,7 @@ static inline s32 CalcAxisDistanceSum(struct StrokePoint *point, s32 x, s32 y) {
 
 s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,
                            struct StrokePointList *strokes, s32 threshold, struct StrokePoint *destPoints) {
-    s32 n;
+    s32 resultCount;
     s32 i;
     s32 count;
     struct StrokePoint *point;
@@ -293,17 +293,17 @@ s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 m
     BOOL isFirst;
     struct StrokePoint prev;
 
-    n = 0;
+    resultCount = 0;
     count = strokes->mCount;
     point = strokes->mPoints;
     penUps = 0;
     i = 0;
     isNew = 1;
-    while (i < count && n < maxPointCount) {
+    while (i < count && resultCount < maxPointCount) {
         if (!IsStrokeEndMarker(point)) {
             if (isNew) {
-                indices[n] = i;
-                n++;
+                indices[resultCount] = i;
+                resultCount++;
                 prev = *point;
                 isNew = 0;
                 isFirst = 1;
@@ -321,8 +321,8 @@ s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 m
                                 angle - FX_Atan2Idx(point[1].mY - point->mY << 0xc, point[1].mX - point->mX << 0xc);
                             if (AbsInt(turn) >= threshold) {
                                 angle = FX_Atan2Idx(point->mY - y0 << 0xc, point->mX - x0 << 0xc);
-                                indices[n] = i;
-                                n++;
+                                indices[resultCount] = i;
+                                resultCount++;
                             }
                         }
                         isFirst = 0;
@@ -331,23 +331,23 @@ s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 m
                         s16 turn = angle - next;
                         if (AbsInt(turn) >= threshold) {
                             angle = next;
-                            indices[n] = i;
-                            n++;
+                            indices[resultCount] = i;
+                            resultCount++;
                         }
                     }
                     prev = *point;
                 }
             }
         } else if (!isNew) {
-            if (i - 1 != indices[n - 1]) {
-                indices[n] = i - 1;
-                n++;
-                if (n >= maxPointCount) {
+            if (i - 1 != indices[resultCount - 1]) {
+                indices[resultCount] = i - 1;
+                resultCount++;
+                if (resultCount >= maxPointCount) {
                     break;
                 }
             }
-            indices[n] = i;
-            n++;
+            indices[resultCount] = i;
+            resultCount++;
             isNew = 1;
             penUps++;
             if (penUps >= maxStrokeCount) {
@@ -358,9 +358,9 @@ s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 m
         i++;
         point++;
     }
-    *countPtr = n;
+    *countPtr = resultCount;
     if (!isNew) {
-        if (n > 0 && i - 1 != indices[n - 1] && n < maxPointCount) {
+        if (resultCount > 0 && i - 1 != indices[resultCount - 1] && resultCount < maxPointCount) {
             indices[*countPtr] = i - 1;
             (*countPtr)++;
         }

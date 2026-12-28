@@ -11,7 +11,7 @@
 
 void CARDi_LockResource(u32 id, u32 target) {
     CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;
-    u32 e = OS_DisableInterrupts();
+    u32 enabled = OS_DisableInterrupts();
     if (common->mLockOwner == id) {
         if (common->mLockTarget != target) {
             OS_Terminate();
@@ -25,7 +25,7 @@ void CARDi_LockResource(u32 id, u32 target) {
     }
     common->mLockRef++;
     common->mCmd->mResult = 0;
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
 }
 
 CARDiCommon gAccessState __attribute__((aligned(32)));
@@ -35,24 +35,24 @@ CardCommandArg gRequestBlock __attribute__((aligned(32)));
 
 void CARDi_UnlockResource(u32 id, u32 target) {
     CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;
-    u32 e = OS_DisableInterrupts();
-    u32 n;
+    u32 enabled = OS_DisableInterrupts();
+    u32 refCount;
     if (common->mLockOwner != id || common->mLockRef == 0) {
         OS_Terminate();
     } else {
         if (common->mLockTarget != target) {
             OS_Terminate();
         }
-        n = common->mLockRef - 1;
-        common->mLockRef = n;
-        if (n == 0) {
+        refCount = common->mLockRef - 1;
+        common->mLockRef = refCount;
+        if (refCount == 0) {
             common->mLockOwner = CARD_OWNER_NONE;
             common->mLockTarget = 0;
             OS_WakeupThread(&common->mLockQueue);
         }
     }
     common->mCmd->mResult = 0;
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
 }
 
 void CARDi_InitCommon(void) {
@@ -101,11 +101,11 @@ void CARD_Enable(u32 enable) {
 }
 
 int CARDi_WaitAsync(void) {
-    CARDiCommon *c = &gAccessState;
-    u32 e = OS_DisableInterrupts();
-    while (c->mFlag & ACCESS_FLAG_BUSY) {
-        OS_SleepThread(&c->mBusyQ);
+    CARDiCommon *common = &gAccessState;
+    u32 enabled = OS_DisableInterrupts();
+    while (common->mFlag & ACCESS_FLAG_BUSY) {
+        OS_SleepThread(&common->mBusyQ);
     }
-    OS_RestoreInterrupts(e);
-    return c->mCmd->mResult == 0;
+    OS_RestoreInterrupts(enabled);
+    return common->mCmd->mResult == 0;
 }

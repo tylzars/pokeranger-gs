@@ -15,7 +15,7 @@ enum {
 extern "C" {
 #endif
 
-void MBi_InitCache(void *a);
+void MBi_InitCache(void *table);
 void MBi_AttachCacheBuffer(MBiCacheList *table, u32 offset, u32 size, u8 *data, u32 value);
 
 #ifdef __cplusplus

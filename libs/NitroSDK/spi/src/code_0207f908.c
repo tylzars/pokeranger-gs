@@ -24,7 +24,7 @@ BOOL PMi_Lock(void) {
 }
 
 void WaitPowerLockInIrqMode(void) {
-    vu32 *l = &gPowerCommand.lock;
+    vu32 *lockPtr = &gPowerCommand.lock;
 
     if (gPowerCommand.lock == 0) {
         return;
@@ -33,11 +33,11 @@ void WaitPowerLockInIrqMode(void) {
         if (OS_GetProcMode() == 0x12) {
             PXIi_HandlerRecvFifoNotEmpty();
         }
-    } while (*l != 0);
+    } while (*lockPtr != 0);
 }
 
 void WaitPowerLockWithIrqOff(void) {
-    vu32 *l = &gPowerCommand.lock;
+    vu32 *lockPtr = &gPowerCommand.lock;
 
     if (gPowerCommand.lock == 0) {
         return;
@@ -46,11 +46,11 @@ void WaitPowerLockWithIrqOff(void) {
         if (OS_GetCpsrIrqBits() == 0x80 || reg_OS_IME == 0) {
             PXIi_HandlerRecvFifoNotEmpty();
         }
-    } while (*l != 0);
+    } while (*lockPtr != 0);
 }
 
 void WaitPowerLockWithIrqOffOrIrqMode(void) {
-    vu32 *l = &gPowerCommand.lock;
+    vu32 *lockPtr = &gPowerCommand.lock;
 
     if (gPowerCommand.lock == 0) {
         return;
@@ -59,15 +59,15 @@ void WaitPowerLockWithIrqOffOrIrqMode(void) {
         if (OS_GetCpsrIrqBits() == 0x80 || reg_OS_IME == 0 || OS_GetProcMode() == 0x12) {
             PXIi_HandlerRecvFifoNotEmpty();
         }
-    } while (*l != 0);
+    } while (*lockPtr != 0);
 }
 
 PMWork gPowerCommand;
 
 // Callback of the blocking commands: stores the result through arg.
-void PMi_DummyCallback(u32 result, u32 *p) {
-    if (p != NULL) {
-        *p = result;
+void PMi_DummyCallback(u32 result, u32 *arg) {
+    if (arg != NULL) {
+        *arg = result;
     }
 }
 
@@ -305,17 +305,17 @@ s32 PM_ForceToPowerOffAsync(s32 (*callback)(...), s32 *arg) {
 }
 
 s32 ForceToPowerOffAndWait(void) {
-    s32 r;
-    s32 v;
+    s32 result;
+    s32 asyncResult;
 
-    r = PM_ForceToPowerOffAsync((s32(*)(...)) PMi_DummyCallback, &v);
-    if (r != 0) {
-        return r;
+    result = PM_ForceToPowerOffAsync((s32(*)(...)) PMi_DummyCallback, &asyncResult);
+    if (result != 0) {
+        return result;
     }
     gPowerLockWaitFunc[0] = (s32(*)(...)) WaitPowerLockWithIrqOff;
     gPowerLockWaitFunc[0]();
     gPowerLockWaitFunc[0] = (s32(*)(...)) WaitPowerLockInIrqMode;
-    return v;
+    return asyncResult;
 }
 
 u32 PM_ForceToPowerOff(void) {
@@ -337,11 +337,11 @@ u32 PM_ForceToPowerOff(void) {
 
 s32 (*gPowerLockWaitFunc[1])(...) = {(s32(*)(...)) WaitPowerLockInIrqMode};
 
-int PMi_WriteRegister(u32 v) {
+int PMi_WriteRegister(u32 value) {
     if (!PM_GetLCDPower()) {
         return 0;
     }
-    return SendPmCommand(0x10, (u16) v, 0);
+    return SendPmCommand(0x10, (u16) value, 0);
 }
 
 // Reads register 0 and stores bit 0x8 through top and bit 0x4 through bottom as 0 or 1. Returns the read result.
@@ -374,7 +374,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     int ok = 0;
     u32 dispA;
     u32 topBacklight;
-    u32 e;
+    u32 enabled;
     u32 mask;
     u32 bottomBacklight;
     u32 dispB;
@@ -382,15 +382,15 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     vu32 tick;
     u32 savedIme;
     u16 ime;
-    u32 t;
+    u32 prevIme;
     PMi_ExecuteList(gPowerCommand.preList);
     ime = REG_IME;
     REG_IME = 0;
-    e = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     mask = OS_DisableIrqMask(PM_IRQ_ALL);
     OS_SetIrqMask((OS_IsTickAvailable() ? PM_IRQ_VCOUNT : 0) | PM_IRQ_FIFO_RECV);
-    OS_RestoreInterrupts(e);
-    t = REG_IME;
+    OS_RestoreInterrupts(enabled);
+    prevIme = REG_IME;
     REG_IME = 1;
     if (trigger & 8) {
         if (*PM_SHARED_WORD_C40 == 2) {
@@ -453,8 +453,8 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     OS_SpinWait(0x360000);
     OS_DisableInterrupts();
     OS_SetIrqMask(mask);
-    OS_RestoreInterrupts(e);
-    t = REG_IME;
+    OS_RestoreInterrupts(enabled);
+    prevIme = REG_IME;
     REG_IME = ime;
     if (ok) {
         PM_ForceToPowerOff();

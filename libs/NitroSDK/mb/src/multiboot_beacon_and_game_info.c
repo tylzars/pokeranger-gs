@@ -7,14 +7,14 @@
 #include "mi_memory.h"
 
 void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record) {
-    u32 d;
-    u32 e;
+    u32 charFailed;
+    u32 paletteFailed;
 
     MIi_CpuClear16(0, entry, 0x4c0);
     entry->mDataAttr = 0;
-    d = MBi_ReadIconInfo(params->mIconCharPathp, entry, 1) == 0;
-    e = MBi_ReadIconInfo(params->mIconPalettePathp, entry, 0) == 0;
-    if (d | e) {
+    charFailed = MBi_ReadIconInfo(params->mIconCharPathp, entry, 1) == 0;
+    paletteFailed = MBi_ReadIconInfo(params->mIconPalettePathp, entry, 0) == 0;
+    if (charFailed | paletteFailed) {
         entry->mDataAttr = 1;
         MIi_CpuClearFast(0, entry, 0x220);
     }
@@ -31,25 +31,25 @@ void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record
 }
 
 u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge) {
-    FSFile d;
-    u32 e;
+    FSFile file;
+    u32 iconSize;
 
-    e = isLarge != 0 ? 0x200 : 0x20;
+    iconSize = isLarge != 0 ? 0x200 : 0x20;
     if (isLarge != 0) {
         buffer = buffer + 32;
     }
     if (path == 0) {
         return 0;
     }
-    FS_InitFile(&d);
-    if (FS_OpenFile(&d, path) == 0) {
+    FS_InitFile(&file);
+    if (FS_OpenFile(&file, path) == 0) {
         return 0;
     }
-    if (e != d.mProp.w.mUnk_08 - d.mProp.w.mUnk_04) {
-        FS_CloseFile(&d);
+    if (iconSize != file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04) {
+        FS_CloseFile(&file);
         return 0;
     }
-    FS_ReadFile(&d, buffer, e);
-    FS_CloseFile(&d);
+    FS_ReadFile(&file, buffer, iconSize);
+    FS_CloseFile(&file);
     return 1;
 }

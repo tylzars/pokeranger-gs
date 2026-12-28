@@ -16,9 +16,9 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
     u32 bm = 1;
     u32 aid;
     int k;
-    int r = WMi_CheckStateEx(2, 9, 10);
-    if (r != 0) {
-        return r;
+    int result = WMi_CheckStateEx(2, 9, 10);
+    if (result != 0) {
+        return result;
     }
     if (dsInfo == 0) {
         return 6;
@@ -42,9 +42,9 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
     dsInfo->mMemberMask = 0;
     dsInfo->mDoubleMode = doubleMode != 0 ? 1 : 0;
     {
-        u16 t = aidBitmap | (1 << aid);
-        dsInfo->mMemberMask = t;
-        cnt = CountSetBits(t);
+        u16 memberMask = aidBitmap | (1 << aid);
+        dsInfo->mMemberMask = memberMask;
+        cnt = CountSetBits(memberMask);
     }
     dsInfo->mStationNumber = cnt;
     dsInfo->mDataSetLength = dataLength * cnt;
@@ -63,12 +63,12 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
         cur = (u8 *) dsInfo;
         for (k = 0; k < (dsInfo->mDoubleMode == 1 ? 2 : 1); k++) {
             dsInfo->mWriteIndex = (dsInfo->mWriteIndex + 1) & 3;
-            r = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo, cur,
-                                     dsInfo->mDataSetLength, dsInfo->mMemberMask & bm, dsInfo->mPort, 1);
-            if (r == 7) {
+            result = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo, cur,
+                                          dsInfo->mDataSetLength, dsInfo->mMemberMask & bm, dsInfo->mPort, 1);
+            if (result == 7) {
                 dsInfo->mSeqNum[k] = 0xffff;
                 dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;
-            } else if (r != 0 && r != 2) {
+            } else if (result != 0 && result != 2) {
                 dsInfo->mStatus = 5;
                 return 1;
             }
@@ -105,9 +105,9 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
     u32 late;
     u32 res;
     u32 off;
-    int r = WMi_CheckStateEx(2, 9, 10);
-    if (r != 0) {
-        return r;
+    int apiResult = WMi_CheckStateEx(2, 9, 10);
+    if (apiResult != 0) {
+        return apiResult;
     }
     if (dsInfo == 0) {
         return 6;
@@ -135,13 +135,13 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
         if (dsInfo->mStatus == 4) {
             dsInfo->mStatus = 1;
             idx = (dsInfo->mWriteIndex + 3) & 3;
-            r = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo,
-                                     (u8 *) dsInfo + (idx << 9), dsInfo->mDataSetLength, dsInfo->mMemberMask & bm,
-                                     dsInfo->mPort, 1);
-            if (r == 7) {
+            apiResult = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo,
+                                             (u8 *) dsInfo + (idx << 9), dsInfo->mDataSetLength,
+                                             dsInfo->mMemberMask & bm, dsInfo->mPort, 1);
+            if (apiResult == 7) {
                 dsInfo->mSeqNum[idx] = 0xffff;
                 dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;
-            } else if (r != 0 && r != 2) {
+            } else if (apiResult != 0 && apiResult != 2) {
                 dsInfo->mStatus = 5;
                 return 1;
             }
@@ -185,12 +185,13 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
             }
         }
         if (got != 0) {
-            u8 *p = (u8 *) dsInfo + (dsInfo->mSendIndex << 9);
-            MIi_CpuCopy16(sendData, p + 0x20, dsInfo->mMemberDataSize);
-            r = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo, p + 0x20,
+            u8 *sendSlot = (u8 *) dsInfo + (dsInfo->mSendIndex << 9);
+            MIi_CpuCopy16(sendData, sendSlot + 0x20, dsInfo->mMemberDataSize);
+            apiResult =
+                WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo, sendSlot + 0x20,
                                      dsInfo->mMemberDataSize, dsInfo->mMemberMask, dsInfo->mPort, 1);
             dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;
-            if (r != 2 && r != 0) {
+            if (apiResult != 2 && apiResult != 0) {
                 dsInfo->mStatus = 5;
                 res = 1;
             }
@@ -237,20 +238,20 @@ void WmDataSharingSetDataCallback(PortSendCallbackMessage *callback) {
 
 // Port callback of a parent: sends the next data set when a link comes up (7), a child's data arrived (0x15) or a
 // link is lost (9).
-void WmDataSharingReceiveCallback_Parent(WMInd *m) {
-    WMDataSharing *buf = m->mArg;
+void WmDataSharingReceiveCallback_Parent(WMInd *indication) {
+    WMDataSharing *buf = indication->mArg;
     u32 bit;
-    u32 e;
+    u32 enabled;
     u16 j;
     u16 idx;
     u32 mask;
     if (buf == 0) {
         return;
     }
-    if (m->mResultCode == 0) {
-        switch (m->mState) {
+    if (indication->mResultCode == 0) {
+        switch (indication->mState) {
             case 0x15:
-                WmDataSharingReceiveData(buf, m->mAid, m->mData);
+                WmDataSharingReceiveData(buf, indication->mAid, indication->mData);
                 WmDataSharingSendDataSet(buf, 0);
                 return;
             case 7:
@@ -258,8 +259,8 @@ void WmDataSharingReceiveCallback_Parent(WMInd *m) {
                 return;
             case 9:
             case 0x1a:
-                bit = 1 << m->mAid;
-                e = OS_DisableInterrupts();
+                bit = 1 << indication->mAid;
+                enabled = OS_DisableInterrupts();
                 idx = buf->mWriteIndex;
                 mask = ~bit;
                 buf->mDs[idx].mAidBitmap &= mask;
@@ -267,7 +268,7 @@ void WmDataSharingReceiveCallback_Parent(WMInd *m) {
                     j = (idx + 1) & 3;
                     buf->mDs[j].mAidBitmap &= mask;
                 }
-                OS_RestoreInterrupts(e);
+                OS_RestoreInterrupts(enabled);
                 WmDataSharingSendDataSet(buf, 0);
                 if (buf->mDoubleMode == 1) {
                     WmDataSharingSendDataSet(buf, 0);
@@ -284,8 +285,8 @@ void WmDataSharingReceiveCallback_Parent(WMInd *m) {
 }
 
 // Port callback of a child: stores the data set the parent sent (0x15) as the next one to read.
-void WmDataSharingReceiveCallback_Child(WMInd *m) {
-    WMDataSharing *buf = m->mArg;
+void WmDataSharingReceiveCallback_Child(WMInd *indication) {
+    WMDataSharing *buf = indication->mArg;
     u32 size;
     u16 bits;
     u16 *data;
@@ -293,11 +294,11 @@ void WmDataSharingReceiveCallback_Child(WMInd *m) {
     if (buf == 0) {
         return;
     }
-    if (m->mResultCode == 0) {
-        switch (m->mState) {
+    if (indication->mResultCode == 0) {
+        switch (indication->mState) {
             case 0x15:
-                data = m->mData;
-                size = m->mLength;
+                data = indication->mData;
+                size = indication->mLength;
                 bits = data[0];
                 aid = WM_GetAID();
                 if (size != buf->mDataSetLength) {
@@ -312,7 +313,7 @@ void WmDataSharingReceiveCallback_Child(WMInd *m) {
                     return;
                 }
                 MIi_CpuCopy16(data, &buf->mDs[buf->mWriteIndex], size);
-                buf->mSeqNum[buf->mWriteIndex] = m->mSeqNo >> 1;
+                buf->mSeqNum[buf->mWriteIndex] = indication->mSeqNo >> 1;
                 buf->mWriteIndex = (buf->mWriteIndex + 1) & 3;
                 return;
             case 7:
@@ -332,7 +333,7 @@ void WmDataSharingReceiveCallback_Child(WMInd *m) {
 void WmDataSharingReceiveData(WMDataSharing *dsInfo, u32 aid, const void *data) {
     u16 mask = 1 << aid;
     u32 cur;
-    u8 *p;
+    u8 *dest;
     u32 enabled;
     if (!(dsInfo->mMemberMask & mask)) {
         return;
@@ -347,11 +348,11 @@ void WmDataSharingReceiveData(WMDataSharing *dsInfo, u32 aid, const void *data) 
             return;
         }
     }
-    p = WmGetSharedDataAddress(dsInfo, dsInfo->mMemberMask, dsInfo->mDs[cur].mData, aid);
+    dest = WmGetSharedDataAddress(dsInfo, dsInfo->mMemberMask, dsInfo->mDs[cur].mData, aid);
     if (data != 0) {
-        MIi_CpuCopy16(data, p, dsInfo->mMemberDataSize);
+        MIi_CpuCopy16(data, dest, dsInfo->mMemberDataSize);
     } else {
-        MIi_CpuClear16(0, p, dsInfo->mMemberDataSize);
+        MIi_CpuClear16(0, dest, dsInfo->mMemberDataSize);
     }
     enabled = OS_DisableInterrupts();
     dsInfo->mDs[cur].mAidBitmap &= ~mask;
@@ -402,7 +403,7 @@ void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed) {
 
 // Returns the data of station aid in receiveData, or NULL when the station has no data in it.
 u8 *WM_GetSharedDataAddress(WMDataSharing *dsInfo, WMDataSet *receiveData, u32 aid) {
-    u16 a = receiveData->mAidBitmap;
+    u16 aidBitmap = receiveData->mAidBitmap;
     u16 arrived = receiveData->mArrivedMembers;
     u32 mask = 1 << aid;
     if (dsInfo == 0) {
@@ -411,13 +412,13 @@ u8 *WM_GetSharedDataAddress(WMDataSharing *dsInfo, WMDataSet *receiveData, u32 a
     if (receiveData == 0) {
         return 0;
     }
-    if (!(a & mask)) {
+    if (!(aidBitmap & mask)) {
         return 0;
     }
     if (!(arrived & mask)) {
         return 0;
     }
-    return WmGetSharedDataAddress(dsInfo, a, receiveData->mData, aid);
+    return WmGetSharedDataAddress(dsInfo, aidBitmap, receiveData->mData, aid);
 }
 
 // Returns the data of station aid in receiveBuf: the data of the stations in aidBitmap that come before it are skipped.

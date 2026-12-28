@@ -3,27 +3,27 @@
 #include "processor_interrupt_flags_and_halt.h"
 
 u16 WM_GetAID(void) {
-    u32 e = OS_DisableInterrupts();
-    WMArm9Buf *w = wmInitialized.work;
-    u16 r;
-    if (w != 0) {
-        r = w->mMyAid;
+    u32 enabled = OS_DisableInterrupts();
+    WMArm9Buf *work = wmInitialized.work;
+    u16 aid;
+    if (work != 0) {
+        aid = work->mMyAid;
     } else {
-        r = 0;
+        aid = 0;
     }
-    OS_RestoreInterrupts(e);
-    return r;
+    OS_RestoreInterrupts(enabled);
+    return aid;
 }
 
 u16 WM_GetConnectedAIDs(void) {
-    u32 e = OS_DisableInterrupts();
-    WMArm9Buf *w = wmInitialized.work;
-    u32 r;
-    if (w != 0) {
-        r = w->bitmap;
+    u32 enabled = OS_DisableInterrupts();
+    WMArm9Buf *work = wmInitialized.work;
+    u32 aidBitmap;
+    if (work != 0) {
+        aidBitmap = work->bitmap;
     } else {
-        r = 0;
+        aidBitmap = 0;
     }
-    OS_RestoreInterrupts(e);
-    return (u16) r;
+    OS_RestoreInterrupts(enabled);
+    return (u16) aidBitmap;
 }

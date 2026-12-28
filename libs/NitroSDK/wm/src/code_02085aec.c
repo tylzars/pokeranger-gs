@@ -16,12 +16,12 @@ int WM_EndParent(WirelessMessageCallback callback) {
 }
 
 s32 WM_StartScan(WirelessMessageCallback callback, ScanParam *param) {
-    StartScanRequest m;
-    s32 r;
+    StartScanRequest request;
+    s32 result;
 
-    r = WMi_CheckStateEx(3, 2, 3, 5);
-    if (r != 0) {
-        return r;
+    result = WMi_CheckStateEx(3, 2, 3, 5);
+    if (result != 0) {
+        return result;
     }
     if (param == 0) {
         return 6;
@@ -33,19 +33,19 @@ s32 WM_StartScan(WirelessMessageCallback callback, ScanParam *param) {
         return 6;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_BEGIN_SEARCH, callback);
-    m.mApiid = WIRELESS_REQUEST_BEGIN_SEARCH;
-    m.mChannel = param->mChannel;
-    m.mScanBuf = param->mScanBuf;
-    m.mMaxChannelTime = param->mMaxChannelTime;
-    m.mBssid[0] = param->mBssid[0];
-    m.mBssid[1] = param->mBssid[1];
-    m.mBssid[2] = param->mBssid[2];
-    m.mBssid[3] = param->mBssid[3];
-    m.mBssid[4] = param->mBssid[4];
-    m.mBssid[5] = param->mBssid[5];
-    r = WMi_SendCommandDirect(&m, sizeof(m));
-    if (r == 0) {
-        r = 2;
+    request.mApiid = WIRELESS_REQUEST_BEGIN_SEARCH;
+    request.mChannel = param->mChannel;
+    request.mScanBuf = param->mScanBuf;
+    request.mMaxChannelTime = param->mMaxChannelTime;
+    request.mBssid[0] = param->mBssid[0];
+    request.mBssid[1] = param->mBssid[1];
+    request.mBssid[2] = param->mBssid[2];
+    request.mBssid[3] = param->mBssid[3];
+    request.mBssid[4] = param->mBssid[4];
+    request.mBssid[5] = param->mBssid[5];
+    result = WMi_SendCommandDirect(&request, sizeof(request));
+    if (result == 0) {
+        result = 2;
     }
-    return r;
+    return result;
 }

@@ -4,10 +4,10 @@
 #include "code_02087454.h"
 #include "code_0208bdf4.h"
 
-void MBi_InitTaskInfo(void *a) {
-    MI_CpuFill8(a, 0, 0x20);
+void MBi_InitTaskInfo(void *task) {
+    MI_CpuFill8(task, 0, 0x20);
 }
 
-u32 MBi_IsTaskBusy(WorkerTask *a) {
-    return a->mInUse != 0;
+u32 MBi_IsTaskBusy(WorkerTask *task) {
+    return task->mInUse != 0;
 }

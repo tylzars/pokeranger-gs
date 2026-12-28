@@ -6,11 +6,11 @@
 u32 MB_GetSegmentLength(FSFile *file) {
     RomHeaderStart buf;
     RomHeaderStart *hdr;
-    u32 r;
+    u32 length;
     s32 off;
 
     hdr = 0;
-    r = 0;
+    length = 0;
     if (file != 0) {
         off = file->mPosition - file->mProp.w.mUnk_04;
         if ((u32) FS_ReadFile(file, &buf, 96) >= 96) {
@@ -21,10 +21,10 @@ u32 MB_GetSegmentLength(FSFile *file) {
         hdr = (RomHeaderStart *) 0x027ffe00;
     }
     if (hdr != 0) {
-        r = hdr->mMainSize + 616 + hdr->mSubSize;
-        if (r < 65536) {
-            r = 65536;
+        length = hdr->mMainSize + 616 + hdr->mSubSize;
+        if (length < 65536) {
+            length = 65536;
         }
     }
-    return r;
+    return length;
 }

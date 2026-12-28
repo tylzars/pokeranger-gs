@@ -143,7 +143,7 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     u32 cmd;
     u32 len;
     u32 retry;
-    u32 e;
+    u32 enabled;
     void *cbarg;
     void (*fn)(void *);
     cmd = common->mReqType;
@@ -203,13 +203,13 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     } while (common->mLen != 0);
     fn = common->mCallback;
     cbarg = common->mCallbackArg;
-    e = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     common->mFlag &= ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING | ACCESS_FLAG_STOP_REQUESTED);
     OS_WakeupThread(&common->mBusyQ);
     if (common->mFlag & ACCESS_FLAG_WAKE_WORKER) {
         OS_WakeupThreadDirect(&common->mThread);
     }
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
     if (fn) {
         fn(cbarg);
     }

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 IsScanGameInfoMatch(WMBssDesc *a);
+s32 IsScanGameInfoMatch(WMBssDesc *bssDesc);
 
 #ifdef __cplusplus
 }

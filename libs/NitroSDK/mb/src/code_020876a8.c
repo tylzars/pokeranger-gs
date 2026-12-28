@@ -16,7 +16,7 @@ void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
     s32 id;
     s32 childIndex;
     s8 slot;
-    void (*cb)(s32 eventCode, s32 eventData, s32 c);
+    void (*cb)(s32 eventCode, s32 eventData, s32 arg);
 
     switch (eventCode) {
         case 21:

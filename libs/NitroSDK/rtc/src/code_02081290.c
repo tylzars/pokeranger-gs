@@ -26,22 +26,22 @@ void GetPrototypeStrokePoints(struct StrokePointList *strokes, struct PrototypeL
 }
 
 BOOL CopyStrokePointList(struct StrokePointList *source, struct StrokePointList *dest) {
-    s32 n;
+    s32 count;
     s32 i;
-    struct StrokePoint *d;
-    struct StrokePoint *s;
+    struct StrokePoint *destPoint;
+    struct StrokePoint *srcPoint;
 
-    n = source->mCount;
-    if (n > dest->mCapacity) {
+    count = source->mCount;
+    if (count > dest->mCapacity) {
         return FALSE;
     }
-    dest->mCount = n;
-    s = source->mPoints;
-    d = dest->mPoints;
-    for (i = 0; i < n; i++) {
-        *d = *s;
-        d++;
-        s++;
+    dest->mCount = count;
+    srcPoint = source->mPoints;
+    destPoint = dest->mPoints;
+    for (i = 0; i < count; i++) {
+        *destPoint = *srcPoint;
+        destPoint++;
+        srcPoint++;
     }
     return TRUE;
 }
@@ -122,24 +122,24 @@ void CountPrototypeListSizes(s32 *pointCount, s32 *strokeCount, s32 *patternCoun
     s32 patternTotal;
     s32 pointPeak;
     s32 strokePeak;
-    struct PrototypeEntry *p;
+    struct PrototypeEntry *entry;
 
     patternTotal = 0;
     strokeTotal = 0;
     pointTotal = 0;
     strokePeak = 0;
     pointPeak = 0;
-    p = prototypes->mEntries;
-    for (i = 0; prototypes->mEntryCount > i; i++, p++) {
-        if ((p->mEnabled != 0 || onlyEnabled == 0) && (p->mKind & kindMask) != 0) {
+    entry = prototypes->mEntries;
+    for (i = 0; prototypes->mEntryCount > i; i++, entry++) {
+        if ((entry->mEnabled != 0 || onlyEnabled == 0) && (entry->mKind & kindMask) != 0) {
             patternTotal++;
-            pointTotal += p->mPointCount;
-            strokeTotal += p->mStrokeCount;
-            if (pointPeak < p->mPointCount) {
-                pointPeak = p->mPointCount;
+            pointTotal += entry->mPointCount;
+            strokeTotal += entry->mStrokeCount;
+            if (pointPeak < entry->mPointCount) {
+                pointPeak = entry->mPointCount;
             }
-            if (strokePeak < p->mStrokeCount) {
-                strokePeak = p->mStrokeCount;
+            if (strokePeak < entry->mStrokeCount) {
+                strokePeak = entry->mStrokeCount;
             }
         }
     }
@@ -213,53 +213,53 @@ s32 SetupPrototypePatterns(struct PrototypePatternSet *patternSet, u32 kindMask,
     s32 i;
     s32 k;
     s32 j;
-    s32 n;
-    struct PrototypeEntry *p;
-    struct PrototypePattern *d;
+    s32 entryCount;
+    struct PrototypeEntry *entry;
+    struct PrototypePattern *pattern;
 
-    n = patternSet->mPrototypeList->mEntryCount;
-    p = patternSet->mPrototypeList->mEntries;
-    d = patternSet->mPatterns;
+    entryCount = patternSet->mPrototypeList->mEntryCount;
+    entry = patternSet->mPrototypeList->mEntries;
+    pattern = patternSet->mPatterns;
     j = 0;
     k = 0;
-    for (i = 0; i < n; i++, p++) {
-        if ((p->mEnabled != 0 || onlyEnabled == 0) && (p->mKind & kindMask) != 0) {
-            d->mEntry = p;
-            d->mData.mStrokeCount = p->mStrokeCount;
-            d->mData.mPointCount = p->mPointCount;
-            d->mData.mPoints = &patternSet->mPrototypeList->mPoints[p->mPointIndex];
-            d->mData.mStrokes = patternSet->mStrokes + j;
-            d->mData.mStrokeSizes = patternSet->mStrokeSizes + j;
-            d->mData.mStrokeLengths = patternSet->mStrokeLengths + j;
-            d->mData.mStrokeRatios = patternSet->mStrokeRatios + j;
-            d->mData.mStrokeBoxes = patternSet->mStrokeBoxes + j;
-            d->mData.mLineSegmentLengths = patternSet->mLineSegmentLengths + k;
-            d->mData.mLineSegmentRatios = patternSet->mLineSegmentRatios + k;
-            d->mData.mLineSegmentAngles = patternSet->mLineSegmentAngles + k;
-            CalcPatternGeometry(&d->mData);
-            k += p->mPointCount;
-            j += p->mStrokeCount;
-            d++;
+    for (i = 0; i < entryCount; i++, entry++) {
+        if ((entry->mEnabled != 0 || onlyEnabled == 0) && (entry->mKind & kindMask) != 0) {
+            pattern->mEntry = entry;
+            pattern->mData.mStrokeCount = entry->mStrokeCount;
+            pattern->mData.mPointCount = entry->mPointCount;
+            pattern->mData.mPoints = &patternSet->mPrototypeList->mPoints[entry->mPointIndex];
+            pattern->mData.mStrokes = patternSet->mStrokes + j;
+            pattern->mData.mStrokeSizes = patternSet->mStrokeSizes + j;
+            pattern->mData.mStrokeLengths = patternSet->mStrokeLengths + j;
+            pattern->mData.mStrokeRatios = patternSet->mStrokeRatios + j;
+            pattern->mData.mStrokeBoxes = patternSet->mStrokeBoxes + j;
+            pattern->mData.mLineSegmentLengths = patternSet->mLineSegmentLengths + k;
+            pattern->mData.mLineSegmentRatios = patternSet->mLineSegmentRatios + k;
+            pattern->mData.mLineSegmentAngles = patternSet->mLineSegmentAngles + k;
+            CalcPatternGeometry(&pattern->mData);
+            k += entry->mPointCount;
+            j += entry->mStrokeCount;
+            pattern++;
         }
     }
     return 1;
 }
 
 s32 CalcInputPatternBufferSize(s32 maxPointCount, s32 maxStrokeCount) {
-    s32 n = 0;
-    s32 v;
+    s32 size = 0;
+    s32 slotCount;
 
-    n += maxPointCount << 2;
-    n += maxStrokeCount << 2;
-    n += maxStrokeCount << 2;
-    v = maxPointCount + 1;
-    n += v << 2;
-    n += maxStrokeCount << 2;
-    n += maxStrokeCount << 3;
-    n += v << 1;
-    n += v << 1;
-    n += maxStrokeCount << 1;
-    return n;
+    size += maxPointCount << 2;
+    size += maxStrokeCount << 2;
+    size += maxStrokeCount << 2;
+    slotCount = maxPointCount + 1;
+    size += slotCount << 2;
+    size += maxStrokeCount << 2;
+    size += maxStrokeCount << 3;
+    size += slotCount << 1;
+    size += slotCount << 1;
+    size += maxStrokeCount << 1;
+    return size;
 }
 
 s32 SetInputPatternArrays(struct InputPatternArrays *arrays, void *buffer, s32 maxPointCount, s32 maxStrokeCount) {

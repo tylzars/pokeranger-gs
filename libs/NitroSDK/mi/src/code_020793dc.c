@@ -20,11 +20,11 @@ void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size) {
     while (*dmaCntp & MI_DMA_ENABLE) {
     }
     {
-        OSIntrMode e = OS_DisableInterrupts();
+        OSIntrMode enabled = OS_DisableInterrupts();
         MI_DMA_FILL(dmaNo) = data;
         MIi_DmaSetParams_wait_noInt(dmaNo, (u32) &MI_DMA_FILL(dmaNo), (u32) dest,
                                     (size / 4) | (MI_DMA_ENABLE | MI_DMA_32BIT | MI_DMA_SRC_FIXED));
-        OS_RestoreInterrupts(e);
+        OS_RestoreInterrupts(enabled);
     }
     while (*dmaCntp & MI_DMA_ENABLE) {
     }

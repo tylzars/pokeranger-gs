@@ -8,25 +8,25 @@
 #include "code_02079c48.h"
 
 s32 WM_SetIndCallback(WirelessMessageCallback callback) {
-    u32 e;
-    s32 r;
+    u32 enabled;
+    s32 result;
 
-    e = OS_DisableInterrupts();
-    r = WMi_CheckInitialized();
-    if (r != 0) {
-        OS_RestoreInterrupts(e);
-        return r;
+    enabled = OS_DisableInterrupts();
+    result = WMi_CheckInitialized();
+    if (result != 0) {
+        OS_RestoreInterrupts(enabled);
+        return result;
     }
     GetSystemWork()->mIndicationCallback = callback;
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(enabled);
     return 0;
 }
 
 int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg) {
     WMInd enabled;
-    u32 e;
-    int r;
-    WMArm9Buf *w;
+    u32 savedInterrupts;
+    int result;
+    WMArm9Buf *work;
     if (callback != 0) {
         MI_CpuFill8(&enabled, 0, sizeof(enabled));
         enabled.id = 0x82;
@@ -41,30 +41,30 @@ int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg) {
         enabled.mAid = 0;
         OS_GetMacAddress(enabled.mac);
     }
-    e = OS_DisableInterrupts();
-    r = WMi_CheckInitialized();
-    if (r != 0) {
-        OS_RestoreInterrupts(e);
-        return r;
+    savedInterrupts = OS_DisableInterrupts();
+    result = WMi_CheckInitialized();
+    if (result != 0) {
+        OS_RestoreInterrupts(savedInterrupts);
+        return result;
     }
-    w = GetSystemWork();
-    w->indCb[port] = callback;
-    w->indArg[port] = arg;
+    work = GetSystemWork();
+    work->indCb[port] = callback;
+    work->indArg[port] = arg;
     if (callback != 0) {
         enabled.mConnectedBitmap = WM_GetConnectedAIDs();
         enabled.mOwnIndex = WM_GetAID();
         callback((struct WirelessMessage *) &enabled);
     }
-    OS_RestoreInterrupts(e);
+    OS_RestoreInterrupts(savedInterrupts);
     return 0;
 }
 
 // Copies the status area into statusBuf.
 int WM_ReadStatus(void *statusBuf) {
     WMArm9Buf *work = GetSystemWork();
-    int r = WMi_CheckInitialized();
-    if (r != 0) {
-        return r;
+    int result = WMi_CheckInitialized();
+    if (result != 0) {
+        return result;
     }
     if (statusBuf == 0) {
         return 6;
@@ -89,7 +89,7 @@ int WM_GetMPSendBufferSize(void) {
 
 int WM_GetMPReceiveBufferSize(void) {
     WMArm9Buf *work = GetSystemWork();
-    u32 r, t;
+    u32 isParent, recvSize;
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
@@ -98,12 +98,12 @@ int WM_GetMPReceiveBufferSize(void) {
         return 0;
     }
     DC_InvalidateRange(&work->st->mOwnMemberIndex, 2);
-    r = work->st->mOwnMemberIndex == 0 ? 1 : 0;
+    isParent = work->st->mOwnMemberIndex == 0 ? 1 : 0;
     DC_InvalidateRange(&work->st->mMpRecvBufSize, 2);
-    t = work->st->mMpRecvBufSize;
-    if (r == 1) {
+    recvSize = work->st->mMpRecvBufSize;
+    if (isParent == 1) {
         DC_InvalidateRange(&work->st->mMaxEntry, 2);
-        return (((t + 12) * work->st->mMaxEntry + 0x29) & ~0x1f) << 1;
+        return (((recvSize + 12) * work->st->mMaxEntry + 0x29) & ~0x1f) << 1;
     }
-    return ((t + 0x51) & ~0x1f) << 1;
+    return ((recvSize + 0x51) & ~0x1f) << 1;
 }

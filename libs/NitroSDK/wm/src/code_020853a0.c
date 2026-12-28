@@ -28,7 +28,7 @@ u32 WM_GetLinkLevel(void) {
 u16 WM_GetDispersionBeaconPeriod(void) {
     u8 address[8];
     u16 sum;
-    u16 t;
+    u16 seed;
     int i;
     OS_GetMacAddress(address);
     i = 0;
@@ -36,7 +36,7 @@ u16 WM_GetDispersionBeaconPeriod(void) {
     for (; i < 6; i++) {
         sum = sum + address[i];
     }
-    t = sum + SYSTEM_WORK_PTR->mVblankCount;
-    t = t * 7;
-    return 200 + t % 20;
+    seed = sum + SYSTEM_WORK_PTR->mVblankCount;
+    seed = seed * 7;
+    return 200 + seed % 20;
 }
