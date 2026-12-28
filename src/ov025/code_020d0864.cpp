@@ -1,6 +1,4 @@
-#include "unk_plain_types.h"
 #include "ov025/code_020d00c0_ov025.h"
-#include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
 #include "ov025/code_020d0d88.h"
 #include "g3_inlines.h"

@@ -1,5 +1,3 @@
-#include "ov004/edit_keyboard_create.h"
-#include "ov004/ap_scan_screen.h"
 #include "ov004/connect.h"
 #include "code_022752ec_types.h"
 #include "ov004/code_0227d1c8.h"

@@ -1,21 +1,10 @@
-#include "unk_plain_types.h"
 #include "ov028/code_020d7418.h"
 #include "g3_inlines.h"
-#include "main/code_02000b98.h"
-#include "main/code_020023ac.h"
 #include "main/code_02003060.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0200e724.h"
-#include "main/code_02013b3c.h"
-#include "main/code_0203e6e4.h"
-#include "main/code_02053fac.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "fx_mtx44.h"
 #include "ov003/code_020e7934.h"
 #include "main/code_02001000.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "ov028/code_020d2854.h"
 
 CDemoLine::CDemoLine() : mColorFrame(0), mColor(0x7fff) {}
 

@@ -1,10 +1,5 @@
-#include "unk_plain_types.h"
-#include "main/code_0203e6e4.h"
 #include "ov030/code_020d0b7c_ov030.h"
 #include "g3_inlines.h"
-#include "main/code_020023ac.h"
-#include "main/code_02010668.h"
-#include "code_02074a94.h"
 
 CSignMemoObject::CSignMemoObject() {
     mScale = 0x1000;

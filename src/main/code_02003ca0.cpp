@@ -1,7 +1,5 @@
-#include "unk_plain_types.h"
 #include "fx_mtx44.h"
 #include "main/code_02003ca0.h"
-#include "code_02083370.h"
 #include "card_rom_backup_access.h"
 #include "code_02076e84.h"
 #include "code_02083a6c.h"
@@ -9,17 +7,9 @@
 #include "code_02083aa8.h"
 #include "code_02083c0c.h"
 #include "main/code_02003060.h"
-#include "main/code_02004774.h"
 #include "main/code_02005188.h"
 #include "main/code_02274d3c_types.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_0201071c.h"
-#include "main/code_0205b768.h"
 #include "main/code_0205c000.h"
-#include "main/code_0205c3a4.h"
-#include "main/code_020620e8.h"
-#include "screen_data_unpack.h"
 
 BOOL gBackupIdentified;
 s32 gBackupPageSize;

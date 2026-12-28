@@ -1,7 +1,6 @@
 #include "g3_inlines.h"
 #include "background_pointer_getters.h"
 #include "geometry_matrix_commands.h"
-#include "main/code_0206149c.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "fx_mtx44.h"
 #include "code_0207182c.h"
@@ -9,15 +8,7 @@
 #include "fx_vec.h"
 #include "code_0207112c.h"
 #include "main/scene_ids.h"
-#include "main/code_020023ac.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_020218b4.h"
-#include "main/code_02022000.h"
 #include "main/code_02023f64.h"
-#include "ov003/code_020edb9c.h"
-#include "ov028/code_020d2854.h"
-#include "fx_sincos.h"
 
 void DemoCamera::Init(s32 pitch, Vec3 *target) {
     mFlags = mFlags | DEMO_CAMERA_ON;

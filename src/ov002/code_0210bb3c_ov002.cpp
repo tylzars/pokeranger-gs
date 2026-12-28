@@ -1,23 +1,4 @@
 #include "ov002/code_0210bb3c_ov002.h"
-#include "main/code_02053fac.h"
-#include "main/code_0204e55c.h"
-#include "main/code_0201c000.h"
-#include "main/code_0205c000.h"
-#include "ov002/code_0210d3ec.h"
-#include "main/code_020023ac.h"
-#include "main/code_020096fc.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_02010668.h"
-#include "main/code_02011414.h"
-#include "main/code_02022580.h"
-#include "main/code_02051c24.h"
-#include "main/code_02053858.h"
-#include "main/code_02055f40.h"
-#include "main/code_0205f000.h"
-#include "ov002/code_020d8404_ov002.h"
-#include "ov002/code_020ed988.h"
-#include "ov002/code_020f88ac.h"
-#include "code_02074a94.h"
 
 CCommuFieldState::CCommuFieldState() {
     mPlayerControl = &mCommuPlayerControl;

@@ -2,16 +2,7 @@
 #include "ov023/code_020d26bc.h"
 #include "main/code_02056bc8.h"
 #include "main/code_0206149c.h"
-#include "main/code_020023ac.h"
-#include "main/code_02007794.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_020218b4.h"
-#include "main/code_02022000.h"
 #include "main/code_02023f64.h"
-#include "main/code_02051c24.h"
-#include "code_02074a94.h"
 
 CWaterEnemyObject *FindWaterEnemyObject(s32 enemyId) {
     return (CWaterEnemyObject *) gWaterContextObject.mEnemyObjectManage->FindActor(enemyId | 0x10000000);

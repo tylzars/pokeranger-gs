@@ -1,10 +1,7 @@
-#include "unk_plain_types.h"
-#include "main/code_02010000.h"
 #include "main/code_02003060.h"
 #include "main/code_020023ac.h"
 #include "main/code_02023f64.h"
 #include "fx_mtx44.h"
-#include "fixed_arctangent.h"
 
 const s32 gShuffledBytes[256] = {
     0xad, 0x5b, 0x72, 0x43, 0xf2, 0x15, 0x58, 0x5a, 0xda, 0x82, 0xfe, 0x3a, 0x7b, 0xae, 0x7a, 0x2e, 0xce, 4,    0x98,

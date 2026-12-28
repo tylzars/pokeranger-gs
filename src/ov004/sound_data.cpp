@@ -1,5 +1,4 @@
 #include "code_0206ca40.h"
-#include "code_0206ca58.h"
 #include "ov004/ap_store.h"
 #include "ov004/sound_data.h"
 #include "code_0206deb0.h"

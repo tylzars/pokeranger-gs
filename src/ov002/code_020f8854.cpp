@@ -1,12 +1,6 @@
-#include "unk_plain_types.h"
 #include "ov002/code_020f80d0.h"
-#include "main/code_02003060.h"
 #include "ov002/code_020d6408.h"
 #include "fx_mtx44.h"
-#include "main/code_020023ac.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "code_02074a94.h"
 
 FieldMapCollision::~FieldMapCollision() {
     if (mSecondErclArray) {

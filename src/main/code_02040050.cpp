@@ -1,7 +1,4 @@
-#include "unk_plain_types.h"
 #include "main/code_0203f8f4.h"
-#include "main/code_02000b98.h"
-#include "main/code_02013b3c.h"
 #include "main/code_0202b3ec.h"
 #include "fx_mtx44.h"
 #include "code_02070dfc.h"

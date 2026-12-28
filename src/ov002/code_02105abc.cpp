@@ -1,5 +1,4 @@
 #include "ov002/code_02105590.h"
-#include "screen_data_unpack.h"
 
 s32 FieldMapScript::RunEnter() {
     BOOL isLoaded;

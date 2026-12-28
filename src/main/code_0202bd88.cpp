@@ -1,7 +1,5 @@
-#include "unk_plain_types.h"
 #include "fx_mtx44.h"
 #include "main/code_0202b3ec.h"
-#include "main/code_02028e3c.h"
 #include "main/code_0203068c.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
@@ -10,17 +8,7 @@
 #include "code_0207178c.h"
 #include "fixed_vector_operations.h"
 #include "fx_vec.h"
-#include "main/code_02013b3c.h"
-#include "main/code_0202d984.h"
 #include "main/alloc_memory.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_02025fc4.h"
-#include "main/code_0202bfd0.h"
-#include "code_02074a94.h"
 
 CEnvEffectLenzFlare::CEnvEffectLenzFlare() {
     mTextureWidth = 0;

@@ -1,4 +1,3 @@
-#include "registers.h"
 #include "ov004/task_input.h"
 #include "code_0207f908.h"
 

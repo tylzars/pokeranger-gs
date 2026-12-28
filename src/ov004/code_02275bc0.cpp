@@ -1,4 +1,3 @@
-#include "ov004/code_02288a84_types.h"
 #include "ov004/code_02275b70.h"
 #include "code_02079d64.h"
 #include "ov004/code_0226c000.h"
@@ -11,7 +10,6 @@
 #include "string.h"
 #include "code_0226f19c.h"
 #include "access_point_manager.h"
-#include "code_022736a4.h"
 #include "code_02275a28.h"
 
 void DWC_ConnectInetAsync(void) {

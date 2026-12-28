@@ -1,15 +1,9 @@
-#include "unk_plain_types.h"
-#include "code_0206a008.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02003060.h"
 #include "main/code_020096fc.h"
 #include "main/code_0200e724.h"
 #include "code_02069f08.h"
-#include "main/code_02013b3c.h"
 #include "main/alloc_memory.h"
-#include "main/code_020023ac.h"
-#include "main/code_02010668.h"
-#include "code_02074a94.h"
 
 static inline void InitG2dCellBank(struct ActorCellBank *bank, s32 charsIndex, s32 cellCount, s32 cells,
                                    BOOL hasPlainCells) {

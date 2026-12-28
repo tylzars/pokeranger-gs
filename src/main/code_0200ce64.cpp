@@ -1,5 +1,3 @@
-#include "main/code_0200d080.h"
-#include "code_0206a008.h"
 #include "main/code_0200ce30.h"
 #include "g3_util.h"
 #include "geometry_rotation_and_camera_matrices.h"

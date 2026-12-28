@@ -1,8 +1,5 @@
-#include "unk_plain_types.h"
 #include "main/code_0204ac88.h"
 #include "main/code_0204b960.h"
-#include "main/code_0200191c.h"
-#include "main/code_020023ac.h"
 #include "main/code_0205b768.h"
 
 struct CommuExit gCommuExits1[2][9] = {

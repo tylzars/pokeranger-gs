@@ -1,14 +1,7 @@
 #include "main/code_0206149c.h"
-#include "main/code_02022580.h"
 #include "main/code_0205c43c.h"
 #include "main/scene_ids.h"
-#include "main/code_0201071c.h"
-#include "main/code_0205b768.h"
-#include "main/code_0205c000.h"
-#include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
-#include "main/code_020620e8.h"
-#include "ov027/code_020db65c_types.h"
 
 static inline s32 GetMapKindParty(s32 mapKind) {
     switch (mapKind) {

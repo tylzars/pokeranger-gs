@@ -1,5 +1,4 @@
 #include "ov004/code_02298698.h"
-#include "main/code_02000b98.h"
 #include "ov004/code_02274d3c.h"
 #include "ov004/exp_heap.h"
 #include "ov004/nvram_new_wifi_info.h"

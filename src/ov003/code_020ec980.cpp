@@ -1,23 +1,8 @@
-#include "unk_plain_types.h"
 #include "gx_obj_vram_mode.h"
 #include "ov003/code_020dd640.h"
 #include "ov003/code_020ec980.h"
 #include "ov003/code_020f3408.h"
-#include "main/code_02006ae4.h"
-#include "main/code_0205ea50.h"
-#include "main/code_020096fc.h"
 #include "ov003/code_020e9ebc.h"
-#include "main/code_020023ac.h"
-#include "main/code_02008470.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_02011414.h"
-#include "main/oam_entry.h"
-#include "ov002/code_020d2f50.h"
-#include "ov003/code_020d4908_ov003.h"
-#include "ov003/code_020e91e8_ov003.h"
-#include "ov003/code_020edb9c.h"
-#include "code_02074a94.h"
 
 static inline s32 InArea980(const Vec2 &position) {
     return position.mX >= -0x40000 && position.mX < 0x140000 && position.mY >= -0x40000 && position.mY < 0x140000;

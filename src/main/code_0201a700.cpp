@@ -1,6 +1,4 @@
 #include "main/code_02013b3c.h"
-#include "main/code_02005e20.h"
-#include "code_0206c0ec.h"
 
 CMenuComponent::CMenuComponent() {
     mVisible = 0;

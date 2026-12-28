@@ -1,7 +1,5 @@
 #include "ov027/code_020da180_ov027.h"
-#include "ov027/code_020d949c.h"
 #include "ov027/code_020da458.h"
-#include "ov027/code_020d8a60.h"
 #include "code_020da510.h"
 
 void DisconnectOtherLinkMembers(s32 keptMacTail) {

@@ -1,17 +1,8 @@
-#include "main/code_02010000.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_020096fc.h"
 #include "code_02079d64.h"
 #include "main/code_0201071c.h"
 #include "code_020792f0.h"
 #include "fx_mtx44.h"
 #include "main/alloc_memory.h"
-#include "main/code_02000b98.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02010668.h"
-#include "main/code_02051c24.h"
-#include "code_02074a94.h"
 
 // CellAnimPlayer commands, the low byte of a command word
 #define ANIM_COMMAND_NOP 0

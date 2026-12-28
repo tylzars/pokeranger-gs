@@ -1,8 +1,5 @@
-#include "unk_plain_types.h"
 #include "main/code_020524c8.h"
 #include "main/code_02051c24.h"
-#include "main/code_02013b3c.h"
-#include "main/code_020528fc.h"
 #include "main/code_02003060.h"
 
 CLineBase::CLineBase() {

@@ -1,11 +1,6 @@
-#include "unk_plain_types.h"
-#include "code_02070e08.h"
 #include "main/code_0200ab40.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200b4c0.h"
 #include "main/code_020096fc.h"
 #include "code_0206a6e0.h"
-#include "main/code_020023ac.h"
 
 ObjFiles::ObjFiles() {}
 

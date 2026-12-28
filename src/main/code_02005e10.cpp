@@ -1,9 +1,7 @@
-#include "unk_plain_types.h"
 #include "main/code_02005188.h"
 #include "code_0206c82c.h"
 #include "code_0206cb24.h"
 #include "code_0206cb98.h"
-#include "code_0206d9e4.h"
 #include "code_0206e444.h"
 #include "code_0206e4e4.h"
 #include "code_0206e5a0.h"
@@ -23,16 +21,8 @@
 #include "code_0206cc18.h"
 #include "code_0206cd1c.h"
 #include "main/alloc_memory.h"
-#include "main/code_02000b98.h"
-#include "main/code_02005e20.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_0201071c.h"
-#include "main/code_0205b768.h"
 #include "main/code_0205c000.h"
-#include "main/code_0205c3a4.h"
-#include "main/code_020620e8.h"
 #include "sound_ids.h"
-#include "code_0206f624.h"
 
 void CPowerManage::Init() {
     mBlockFlags = 0;

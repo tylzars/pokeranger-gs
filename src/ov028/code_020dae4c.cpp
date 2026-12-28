@@ -1,21 +1,7 @@
-#include "ov028/code_020dab74.h"
 #include "main/code_02025fc4.h"
-#include "ov028/code_020d7cac.h"
-#include "ov028/code_020d7418.h"
-#include "ov028/code_020d2854.h"
 #include "g3_inlines.h"
 #include "geometry_rotation_and_camera_matrices.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0200da64.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_0203e6e4.h"
-#include "ov003/code_020edb9c.h"
 #include "ov028/code_020d1b80_ov028.h"
-#include "ov028/code_020d4e70.h"
-#include "code_02074a94.h"
 
 void CDemoCloud::Init() {
     for (s32 i = 0; i <= 0x10; i++) {

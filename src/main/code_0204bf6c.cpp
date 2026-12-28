@@ -1,10 +1,5 @@
-#include "unk_plain_types.h"
-#include "main/code_0204b960.h"
 #include "main/code_0204d88c.h"
 #include "ov002/code_0210bb3c_ov002.h"
-#include "main/code_02005e20.h"
-#include "main/code_0205f000.h"
-#include "code_0206c0ec.h"
 
 CCommuFieldUpper::CCommuFieldUpper() : mNormalScreen(NULL), mIsLoaded(FALSE) {}
 

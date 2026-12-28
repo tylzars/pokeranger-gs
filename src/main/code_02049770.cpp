@@ -1,4 +1,3 @@
-#include "unk_plain_types.h"
 #include "main/code_02049388.h"
 #include "code_02085adc.h"
 #include "code_02085d68.h"

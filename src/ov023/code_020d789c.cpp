@@ -1,14 +1,5 @@
-#include "unk_plain_types.h"
 #include "ov023/code_020d70bc.h"
-#include "main/code_0200ce30.h"
-#include "main/code_02013b3c.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
 #include "main/code_02023f64.h"
-#include "ov003/code_020edb9c.h"
-#include "code_02074a94.h"
 
 CWaterEnvEffectManage gWaterEnvEffectManage;
 

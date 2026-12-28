@@ -1,6 +1,5 @@
 #include "ov004/code_0229c288.h"
 #include "ov004/code_02298698.h"
-#include "ov004/code_02298b10.h"
 #include "ov004/code_0229b970.h"
 #include "ov004/code_0229d610.h"
 #include "ov004/code_0229c4e8.h"

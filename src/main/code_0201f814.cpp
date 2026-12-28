@@ -1,20 +1,8 @@
 #include "main/code_0201f814.h"
 #include "main/code_0201e2f0.h"
-#include "main/code_02020bd4.h"
-#include "main/code_02022000.h"
-#include "main/code_02028e3c.h"
 #include "main/code_0203e6e4.h"
-#include "main/code_020023ac.h"
-#include "main/code_02005e20.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_02062d28.h"
 #include "sound_ids.h"
-#include "code_02074a94.h"
-#include "code_02081844.h"
 #include "code_020697b0.h"
-#include "code_0206ca58.h"
 
 s32 MessageBanner::UpdateEmptyBanner() {
     if (mIsLoaded != FALSE) {

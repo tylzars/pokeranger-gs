@@ -1,23 +1,8 @@
-#include "unk_plain_types.h"
 #include "ov003/code_0210f6c4.h"
 #include "ov003/code_0210eac0.h"
-#include "main/code_02029ac4.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_02103d64.h"
-#include "main/code_02023108.h"
 #include "fx_mtx44.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200910c.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_02025fc4.h"
-#include "main/code_0202f9c8.h"
-#include "main/code_0205f000.h"
-#include "ov003/code_020edb9c.h"
-#include "ov003/code_020f88bc.h"
-#include "upper_screen_base.h"
-#include "code_02074a94.h"
 
 CActor *CSkyEnemyObjectManage::CreateActor() {
     return new CSkyEnemyObject;

@@ -1,21 +1,9 @@
-#include "unk_plain_types.h"
-#include "main/code_02036460.h"
-#include "main/code_02013b3c.h"
-#include "main/code_02028e3c.h"
 #include "mi_dma_itcm.h"
-#include "main/code_02037c78.h"
 #include "main/code_02039e60.h"
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
-#include "main/code_02023108.h"
 #include "main/code_0203a9c8.h"
 #include "main/alloc_memory.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "code_02074a94.h"
 // CEnvEffectEventSign.mState
 #define EVENT_SIGN_STATE_START 0
 #define EVENT_SIGN_STATE_SHOWN 1

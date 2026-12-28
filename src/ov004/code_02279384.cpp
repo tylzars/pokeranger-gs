@@ -1,5 +1,4 @@
 #include "ov004/code_02279384.h"
-#include "code_0226d0e0.h"
 #include "code_02079c48.h"
 #include "code_02079d64.h"
 #include "processor_interrupt_flags_and_halt.h"

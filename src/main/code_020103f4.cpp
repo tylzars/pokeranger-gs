@@ -1,18 +1,8 @@
-#include "unk_plain_types.h"
 #include "fx_mtx44.h"
-#include "main/code_0200fbcc.h"
 #include "main/code_020096fc.h"
-#include "itcm/code_01ff8000.h"
-#include "main/code_0201071c.h"
-#include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
 #include "g3_inlines.h"
-#include "main/code_02010d78.h"
 #include "geometry_rotation_and_camera_matrices.h"
-#include "main/code_020023ac.h"
-#include "main/code_02010668.h"
-#include "ov003/code_020eb170.h"
-#include "code_02074a94.h"
 
 CActor::~CActor() {
     mDrawImp.ReleaseTexture();

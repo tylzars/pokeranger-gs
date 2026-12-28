@@ -1,11 +1,4 @@
 #include "ov003/code_0210aa8c.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "ov003/code_020edb9c.h"
-#include "fx_sincos.h"
-#include "code_02074a94.h"
 
 CSkyActorIcon::CSkyActorIcon() {
     for (s32 i = 0; i < 2; i++) {

@@ -1,17 +1,11 @@
-#include "unk_plain_types.h"
 #include "fx_mtx44.h"
 #include "main/code_0202b3ec.h"
-#include "main/code_02028e3c.h"
 #include "main/code_02029ac4.h"
 #include "main/code_0203068c.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
-#include "main/code_02013b3c.h"
-#include "main/code_0202d984.h"
 #include "main/alloc_memory.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0202bfd0.h"
 
 const struct AlphaRampPreset gEncounterAlphaRamps[3] = {
     {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};

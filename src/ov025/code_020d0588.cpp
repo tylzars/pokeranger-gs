@@ -1,18 +1,8 @@
-#include "unk_plain_types.h"
-#include "main/code_02023f64.h"
 #include "ov025/code_020d00c0_ov025.h"
 #include "main/code_02096684.h"
-#include "main/code_02013b3c.h"
 #include "main/code_020096fc.h"
 #include "ov025/code_020d0d88.h"
 #include "main/scene_ids.h"
-#include "main/code_020023ac.h"
-#include "main/code_02009000.h"
-#include "main/code_0200910c.h"
-#include "main/code_0200da64.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "code_02074a94.h"
 
 class CDoubleScreenContext *gCurrentDoubleScreenContext;
 

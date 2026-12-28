@@ -1,4 +1,3 @@
-#include "unk_plain_types.h"
 #include "main/code_020096fc.h"
 #include "code_02079c48.h"
 #include "code_02073038.h"
@@ -6,7 +5,6 @@
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "code_02075ff8.h"
-#include "main/code_02000b98.h"
 #include "code_02074f54.h"
 #include "memory_arena_bounds_and_init.h"
 #include "code_02069250.h"

@@ -4,7 +4,6 @@
 #include "code_02076ecc.h"
 #include "code_02076170.h"
 #include "code_020792f0.h"
-#include "code_0207d19c.h"
 #include "code_0207d4d8.h"
 #include "code_0207d6e4.h"
 #include "file_archive_access_7.h"
@@ -21,18 +20,8 @@
 #include "code_02074c1c.h"
 #include "g3_inlines.h"
 #include "main/alloc_memory.h"
-#include "main/code_02000b98.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0203e6e4.h"
-#include "ov003/code_020edb9c.h"
-#include "ov028/code_020d1b80_ov028.h"
-#include "ov028/code_020d4e70.h"
-#include "ov028/code_020d6780.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_0207638c.h"
 #include "code_020697b0.h"
-#include "code_02069b44.h"
 
 void DemoBackground::LoadBg() {
     struct BgFiles bgFiles;

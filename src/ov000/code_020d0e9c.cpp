@@ -3,7 +3,6 @@
 #include "ov000/code_020d0e9c.h"
 #include "code_020790cc.h"
 #include "code_02076e84.h"
-#include "code_02083370.h"
 #include "code_02083c0c.h"
 #include "main/code_02274d3c_types.h"
 #include "registers.h"

@@ -1,9 +1,5 @@
 #include "main/code_02021698.h"
-#include "main/code_02020bd4.h"
-#include "main/code_02005e20.h"
-#include "main/code_0200e724.h"
 #include "main/code_0203e6e4.h"
-#include "main/code_02022000.h"
 
 CScriptData::CScriptData() {}
 

@@ -1,4 +1,3 @@
-#include "ov004/exchange_status_record.h"
 #include "ov004/exchange_essid.h"
 #include "ov004/ap_scan.h"
 #include "ov004/code_02279384.h"

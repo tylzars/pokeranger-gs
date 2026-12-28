@@ -1,16 +1,6 @@
-#include "main/code_0200191c.h"
-#include "main/code_020023ac.h"
-#include "main/code_02003ca0.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0203e6e4.h"
-#include "main/code_0205ea50.h"
 #include "ov030/code_020d00c0_ov030.h"
 #include "ov030/code_020d0b7c_ov030.h"
-#include "main/code_02010668.h"
-#include "main/code_02022000.h"
 #include "sound_ids.h"
-#include "code_02074a94.h"
 
 CSignRegisterScene::CSignRegisterScene() {}
 

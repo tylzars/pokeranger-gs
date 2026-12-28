@@ -1,7 +1,4 @@
-#include "unk_plain_types.h"
 #include "main/code_020646d4.h"
-#include "main/code_0201071c.h"
-#include "main/code_02053fac.h"
 // ScriptInstruction.mOpcode values
 #define SCRIPT_OP_NOP 0
 #define SCRIPT_OP_SYSCALL 1

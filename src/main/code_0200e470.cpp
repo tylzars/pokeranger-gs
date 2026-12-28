@@ -1,18 +1,13 @@
 #include "main/code_0200e470.h"
 #include "main/code_0200ce30.h"
-#include "main/code_02000b98.h"
 #include "main/code_020096fc.h"
-#include "main/code_0200e724.h"
 #include "main/code_02003060.h"
-#include "main/code_020023ac.h"
 #include "code_02079d64.h"
 #include "code_02079fa8.h"
 #include "main/code_0200f3b8.h"
 #include "main/code_0200f4a8.h"
 #include "main/alloc_memory.h"
-#include "main/code_02010668.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_02074a94.h"
 
 CActorDataManage::~CActorDataManage() {
     Release();

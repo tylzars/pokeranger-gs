@@ -1,19 +1,8 @@
-#include "unk_plain_types.h"
 #include "fx_mtx44.h"
-#include "main/code_02056bc8.h"
 #include "main/code_02053fac.h"
 #include "main/code_02055370.h"
 #include "main/code_02055f40.h"
-#include "main/code_02051c24.h"
-#include "main/code_02000b98.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0200c14c.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02010668.h"
 #include "main/code_0201071c.h"
-#include "main/code_02053858.h"
-#include "code_02074a94.h"
 
 void CActorEffectPokemonSkill::SetEffectData(struct PokemonSkillEffectData *effectData) {
     mEffectData = effectData;

@@ -376,7 +376,7 @@ gDemoMenuRects kind:data(any) addr:0x020dc970
 gDemoSaveMenuRects kind:data(any) addr:0x020dc980
 gDemoMenuLines kind:data(any) addr:0x020dc998 local
 gDemoSaveMenuLines kind:data(any) addr:0x020dc9b0 local
-@6341 kind:data(any) addr:0x020dc9e0 local
+@5797 kind:data(any) addr:0x020dc9e0 local
 __sinit_code_020d22f0.cpp kind:function(arm,size=0xf4) addr:0x020dca80 local
 __sinit_code_020d34e4.cpp kind:function(arm,size=0x60) addr:0x020dcb74 local
 __sinit_code_020d83c0.cpp kind:function(arm,size=0x2c) addr:0x020dcbd4 local
@@ -403,10 +403,10 @@ __sinit_code_020da290.cpp kind:function(arm,size=0x2c) addr:0x020dcd60 local
 .p__sinit_code_020da290.cpp kind:data(word) addr:0x020dcdb8 local
 _ZTI10CDemoScene kind:data(any) addr:0x020dcdc0 weak
 _ZTS10CDemoScene kind:data(byte[13]) addr:0x020dcdcc weak
-__FUNCTION__$6936 kind:data(byte[13]) addr:0x020dcddc local
-__FUNCTION__$6947 kind:data(byte[16]) addr:0x020dcdec local
+__FUNCTION__$6403 kind:data(byte[13]) addr:0x020dcddc local
+__FUNCTION__$6414 kind:data(byte[16]) addr:0x020dcdec local
 _ZTV10CDemoScene kind:data(any) addr:0x020dcdfc
-@7119 kind:data(byte[14]) addr:0x020dce40 local
+@6586 kind:data(byte[14]) addr:0x020dce40 local
 _ZTI12CDemoContext kind:data(any) addr:0x020dce50 weak
 _ZTV12CDemoContext kind:data(any) addr:0x020dce58
 _ZTS12CDemoContext kind:data(byte[15]) addr:0x020dce64 weak
@@ -489,36 +489,36 @@ _ZTV10CDemoCloud kind:data(any) addr:0x020dd5a4
 _ZTS8CDemoSky kind:data(byte[10]) addr:0x020dd5c4 weak
 _ZTI8CDemoSky kind:data(any) addr:0x020dd5d0 weak
 _ZTV8CDemoSky kind:data(any) addr:0x020dd5dc
-@6328 kind:data(byte[10]) addr:0x020dd63c local
+@6283 kind:data(byte[10]) addr:0x020dd63c local
 _ZTI15CGameTitleScene kind:data(any) addr:0x020dd648 weak
-__FUNCTION__$6380 kind:data(byte[13]) addr:0x020dd654 local
+__FUNCTION__$5836 kind:data(byte[13]) addr:0x020dd654 local
 _ZTS15CGameTitleScene kind:data(byte[18]) addr:0x020dd664 weak
 _ZTV15CGameTitleScene kind:data(any) addr:0x020dd678
-@6481 kind:data(byte[19]) addr:0x020dd6bc local
-@6482 kind:data(byte[11]) addr:0x020dd6d0 local
-@6483 kind:data(byte[11]) addr:0x020dd6dc local
+@5937 kind:data(byte[19]) addr:0x020dd6bc local
+@5938 kind:data(byte[11]) addr:0x020dd6d0 local
+@5939 kind:data(byte[11]) addr:0x020dd6dc local
 gCurrentDemoContext kind:bss addr:0x020dd700
-@6930 kind:bss addr:0x020dd704 local
+@6094 kind:bss addr:0x020dd704 local
 gDemoContextObject kind:bss(size=0x694) addr:0x020dd710
-@6364 kind:bss addr:0x020ddda4 local
+@6328 kind:bss addr:0x020ddda4 local
 gDemoObjectManage kind:bss(size=0x18) addr:0x020dddb0
-@6283 kind:bss addr:0x020dddc8 local
+@5959 kind:bss addr:0x020dddc8 local
 gDemoLogoState kind:bss(size=0xc) addr:0x020dddd4
-@6260 kind:bss addr:0x020ddde0 local
+@5943 kind:bss addr:0x020ddde0 local
 gDemoSignState kind:bss(size=0xa50) addr:0x020dddec
-@6182 kind:bss addr:0x020de83c local
+@5799 kind:bss addr:0x020de83c local
 gDemoWaterState kind:bss(size=0xe224) addr:0x020de848
 gDemoSkyState kind:bss addr:0x020eca6c
-@6210 kind:bss(size=0xc) addr:0x020eca74 local
-@6193 kind:bss addr:0x020eca80 local
+@5827 kind:bss(size=0xc) addr:0x020eca74 local
+@5810 kind:bss addr:0x020eca80 local
 gDemoTitleState kind:bss(size=0xc) addr:0x020eca8c
-@6453 kind:bss addr:0x020eca98 local
+@6016 kind:bss addr:0x020eca98 local
 gDemoMenuState kind:bss(size=0x2e4) addr:0x020ecaa4
-@6220 kind:bss addr:0x020ecd88 local
+@5837 kind:bss addr:0x020ecd88 local
 gDemoGameTitleState kind:bss(size=0xc) addr:0x020ecd94
-@6477 kind:bss addr:0x020ecda0 local
+@6085 kind:bss addr:0x020ecda0 local
 gDemoContinueState kind:bss(size=0x14) addr:0x020ecdac
-@6454 kind:bss addr:0x020ecdc0 local
+@6062 kind:bss addr:0x020ecdc0 local
 gDemoErrorState kind:bss(size=0x10) addr:0x020ecdcc
-@6280 kind:bss addr:0x020ecddc local
+@6199 kind:bss addr:0x020ecddc local
 gDemoScenery kind:bss(size=0x1c0c) addr:0x020ecde8

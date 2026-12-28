@@ -10,7 +10,6 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020da840.h"
 #include "ov027/code_020da640.h"
-#include "ov027/code_020d8a60.h"
 #include "code_020da510.h"
 
 struct LinkMember *DisconnectLinkMember(s32 aid) {

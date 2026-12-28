@@ -1,22 +1,12 @@
-#include "unk_plain_types.h"
 #include "main/code_02024ca4.h"
 #include "main/code_0203135c.h"
-#include "main/code_02028e3c.h"
 #include "main/code_0203068c.h"
 #include "main/code_02031c6c.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
-#include "main/code_02013b3c.h"
 #include "main/alloc_memory.h"
-#include "main/code_02005e20.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_020218b4.h"
-#include "main/code_02022000.h"
-#include "main/code_0202bfd0.h"
-#include "main/code_0202f9c8.h"
 #include "sound_ids.h"
-#include "code_0206ca58.h"
 
 #pragma explicit_zero_data on
 const ZeroVector gZeroVector;

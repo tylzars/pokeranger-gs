@@ -1,7 +1,6 @@
 #include "code_02076f0c.h"
 #include "ov004/code_022983fc.h"
 #include "ov004/jb4_error.h"
-#include "ov004/code_022969a4.h"
 #include "ov004/ap_screen.h"
 #include "ov004/application.h"
 #include "ov004/blend_brightness_fade.h"

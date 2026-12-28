@@ -1,4 +1,3 @@
-#include "main/code_0204123c.h"
 #include "main/code_0206149c.h"
 #include "main/scene_ids.h"
 

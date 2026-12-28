@@ -1,21 +1,7 @@
-#include "unk_plain_types.h"
-#include "ov028/code_020d7cac.h"
-#include "main/code_02009e6c.h"
-#include "ov028/code_020d34e4.h"
-#include "ov028/code_020d7418.h"
-#include "main/code_02022000.h"
-#include "ov028/code_020d2854.h"
-#include "main/code_02022580.h"
 #include "gx_inlines.h"
 #include "ov028/code_020d9310.h"
 #include "main/scene_ids.h"
-#include "main/code_020023ac.h"
-#include "main/code_02005e20.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "ov003/code_020edb9c.h"
 #include "sound_ids.h"
-#include "code_0206ca58.h"
 
 CDemoGameTitleState::CDemoGameTitleState() {}
 

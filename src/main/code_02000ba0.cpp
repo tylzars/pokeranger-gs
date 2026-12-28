@@ -1,15 +1,10 @@
-#include "unk_plain_types.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200191c.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0203dee0.h"
 #include "main/code_0203d9bc.h"
 #include "main/code_0205ea50.h"
-#include "main/code_0205b768.h"
 #include "main/code_0205c000.h"
 #include "card_rom_backup_access.h"
 #include "main/scene_ids.h"
-#include "main/code_0200fbcc.h"
 
 struct GameSystemSetup gGameSystemSetup;
 

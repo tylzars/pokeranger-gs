@@ -1,4 +1,3 @@
-#include "ov004/code_02298b10.h"
 #include "ov004/code_02299604.h"
 #include "ov004/code_0229a2b4.h"
 #include "ov004/code_0229a670.h"
@@ -6,7 +5,6 @@
 #include "code_02077340.h"
 #include "code_02077350.h"
 #include "code_020776b4.h"
-#include "code_02077c2c.h"
 #include "code_02077c6c.h"
 #include "code_02077ebc.h"
 

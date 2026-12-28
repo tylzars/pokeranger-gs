@@ -4,12 +4,6 @@
 #include "main/code_02007794.h"
 #include "code_0206bbd8.h"
 #include "gx_inlines.h"
-#include "main/code_02000b98.h"
-#include "main/code_02006cf8.h"
-#include "main/code_02008470.h"
-#include "main/oam_entry.h"
-#include "ov002/code_020d6408_types.h"
-#include "screen_data_unpack.h"
 
 void CBGText::ClearBoxArea(s32 index, s32 color, s32 left, s32 top, s32 width, s32 height) {
     struct TextBox *box;

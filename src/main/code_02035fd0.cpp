@@ -1,13 +1,5 @@
-#include "unk_plain_types.h"
-#include "main/code_02023f64.h"
 #include "main/code_0203577c.h"
-#include "main/code_02013b3c.h"
-#include "main/code_02028e3c.h"
-#include "main/code_0203271c.h"
 #include "main/code_0203068c.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0202bfd0.h"
 
 const struct AlphaRampPreset gRuinThunderStartFlashRamp = {3, {0, 0}, 0x100, 0x400, 0xc00};
 const struct AlphaRampPreset gRuinThunderFlashRamp = {3, {0, 0}, 0x100, 0x200, 0x400};

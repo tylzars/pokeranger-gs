@@ -1,4 +1,3 @@
-#include "registers.h"
 #include "ov004/blend_brightness_fade.h"
 #include "ov004/code_0227d1c8.h"
 #include "ov004/slide_buttons.h"
@@ -9,7 +8,6 @@
 #include "ov004/exchange_search.h"
 #include "ov004/exchange_status_record.h"
 #include "ov004/hl_scr.h"
-#include "ov004/task_input.h"
 #include "ov004/menu_pair_loading.h"
 #include "ov004/sound_data.h"
 #include "ov004/sub_screen_message.h"

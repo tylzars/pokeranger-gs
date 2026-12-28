@@ -1,4 +1,3 @@
-#include "ov004/rect.h"
 #include "ov004/exp_heap.h"
 #include "ov004/task_input.h"
 #include "code_020724c8.h"

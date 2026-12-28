@@ -1,4 +1,3 @@
-#include "main/code_02003ca0.h"
 #include "main/code_0200d5ec.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200d554.h"
@@ -25,18 +24,9 @@
 #include "code_020792f0.h"
 #include "main/code_02003060.h"
 #include "code_020785c8.h"
-#include "main/code_02000b98.h"
 #include "main/code_0200148c.h"
-#include "main/code_020023ac.h"
-#include "main/code_02005e20.h"
-#include "main/code_02008470.h"
-#include "main/code_02009000.h"
-#include "main/code_0200910c.h"
 #include "main/code_0200df78.h"
-#include "main/code_020218b4.h"
-#include "main/code_02022000.h"
 #include "main/code_0205b768.h"
-#include "code_0206ca58.h"
 #include "message_files.h"
 
 void *gVramThreadStack;

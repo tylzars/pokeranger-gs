@@ -1,10 +1,4 @@
-#include "main/code_02008470.h"
 #include "main/code_0200910c.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200191c.h"
-#include "main/code_020023ac.h"
-#include "main/code_02009000.h"
-#include "registers.h"
 
 MessageFiles gMessageFiles;
 

@@ -1,11 +1,8 @@
-#include "unk_plain_types.h"
-#include "main/code_020646d4.h"
 #include "code_02090988.h"
 #include "main/code_0202b3ec.h"
 #include "main/code_020667e0.h"
 #include "main/code_020674b8.h"
 #include "main/code_02067948.h"
-#include "main/data_020a96b0.h"
 #include "code_0207233c.h"
 #include "fx_mtx44.h"
 #include "code_020728ac.h"
@@ -13,7 +10,6 @@
 #include "fixed_divide_and_square_root.h"
 #include "fixed_vector_math.h"
 #include "string.h"
-#include "fx_sincos.h"
 
 s32 NopSyscall0(void) {
     return 0;

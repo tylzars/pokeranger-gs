@@ -1,9 +1,5 @@
-#include "code_02074a94.h"
-#include "code_0206a008.h"
 #include "main/code_0204123c.h"
-#include "main/code_0200b4c0.h"
 #include "main/code_020096fc.h"
-#include "main/code_0200fbcc.h"
 #include "main/code_0203e6e4.h"
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
@@ -11,7 +7,6 @@
 #include "code_02074bb4.h"
 #include "code_02074c1c.h"
 #include "g3_inlines.h"
-#include "main/code_020023ac.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0207638c.h"
 

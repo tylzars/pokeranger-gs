@@ -1,10 +1,7 @@
-#include "types.h"
 #include "code_02079d64.h"
 #include "code_020da510.h"
-#include "ov027/code_020da180.h"
 #include "ov027/code_020da640.h"
 #include "ov027/code_020da458.h"
-#include "ov027/code_020d8a60.h"
 
 void ClearChildTable(void) {
     MI_CpuFill8(GetChildTable(), 0, 0x14);

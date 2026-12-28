@@ -1,6 +1,4 @@
-#include "ov004/edit_keyboard_create.h"
 #include "ov004/code_0228f6fc.h"
-#include "ov004/rect.h"
 #include "ov004/exp_heap.h"
 #include "ov004/scroll_bar.h"
 #include "ov004/nce_oam.h"

@@ -1,6 +1,4 @@
 #include "unk_plain_types.h"
-#include "ov003/code_020dca10.h"
-#include "ov003/code_020e6dfc.h"
 #include "fx_mtx44.h"
 
 BOOL IsCrossNotPositive(Segment segment, struct Vec2 point) {

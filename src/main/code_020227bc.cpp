@@ -1,8 +1,4 @@
-#include "main/code_02062d28.h"
-#include "main/code_0202271c.h"
 #include "main/code_02022580.h"
-#include "main/code_02005188.h"
-#include "main/code_020023ac.h"
 
 BackupScript::BackupScript() {}
 

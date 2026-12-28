@@ -1,17 +1,5 @@
-#include "unk_plain_types.h"
 #include "ov002/code_02105590.h"
-#include "main/code_02020bd4.h"
-#include "main/code_0205ea50.h"
-#include "ov003/code_021018e4.h"
-#include "ov002/code_02105db8.h"
 #include "ov002/code_02108724.h"
-#include "main/code_0204e55c.h"
-#include "main/code_020096fc.h"
-#include "main/code_02008470.h"
-#include "main/code_020218b4.h"
-#include "main/code_02022000.h"
-#include "ov002/code_020d6408.h"
-#include "ov003/code_020edb9c.h"
 
 CFieldUpper::CFieldUpper() {
     mScreen = NULL;

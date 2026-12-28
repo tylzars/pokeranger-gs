@@ -1,6 +1,4 @@
-#include "unk_plain_types.h"
 #include "main/code_0204058c.h"
-#include "main/code_02000b98.h"
 #include "code_02079d64.h"
 
 BOOL CMapPlacementDataLayerFloorAttribute::LoadData(u8 *data) {

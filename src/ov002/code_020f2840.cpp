@@ -1,20 +1,6 @@
 #include "ov002/code_020f22d8.h"
-#include "main/code_0204e55c.h"
-#include "main/code_0200ce30.h"
-#include "ov002/code_020d6408.h"
 #include "main/code_02003060.h"
-#include "main/code_020422a4.h"
-#include "main/code_020023ac.h"
-#include "main/code_02009000.h"
-#include "main/code_0200910c.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_02013b3c.h"
-#include "main/code_02051c24.h"
-#include "main/code_0205f000.h"
 #include "sound_ids.h"
-#include "code_02074a94.h"
 
 CFieldTargetObjectFlyingPlate::CFieldTargetObjectFlyingPlate() {}
 

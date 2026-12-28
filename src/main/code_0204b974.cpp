@@ -1,9 +1,6 @@
 #include "main/code_0204b960.h"
 #include "main/code_0205f000.h"
-#include "main/code_0200191c.h"
-#include "main/code_020023ac.h"
 #include "main/code_02023f64.h"
-#include "code_02068e10.h"
 
 void CommuAreaObjectTable::Load(s32 fileId) {
     gBinaryFileLoadManage->Load(&mFile, fileId, 0, 0);

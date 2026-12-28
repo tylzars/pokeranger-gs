@@ -4,7 +4,6 @@
 #include "ov004/menu_pair_loading.h"
 #include "ov004/application.h"
 #include "ov004/ap_scan.h"
-#include "ov004/connect.h"
 #include "ov004/ap_store.h"
 #include "ov004/blend_brightness_fade.h"
 #include "ov004/hl_scr.h"

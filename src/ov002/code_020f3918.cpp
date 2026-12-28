@@ -1,15 +1,5 @@
-#include "unk_plain_types.h"
 #include "ov002/code_020f2f9c.h"
-#include "ov002/code_020d6408.h"
-#include "ov002/code_020f88ac.h"
-#include "main/code_020023ac.h"
-#include "main/code_02009000.h"
-#include "main/code_0200910c.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_0205f000.h"
 #include "sound_ids.h"
-#include "code_02074a94.h"
 
 CFieldTargetObjectMagmaFloor::CFieldTargetObjectMagmaFloor() : mUnused924(0) {}
 

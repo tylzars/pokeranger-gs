@@ -1,11 +1,7 @@
-#include "unk_plain_types.h"
 #include "main/code_02036460.h"
-#include "main/code_02013b3c.h"
-#include "main/code_02028e3c.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
-#include "main/code_0200b4c0.h"
 
 CEnvEffectSnowFilter::CEnvEffectSnowFilter() {}
 

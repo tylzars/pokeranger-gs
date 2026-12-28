@@ -1,9 +1,6 @@
-#include "ov002/code_020d3a54.h"
-#include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
 #include "ov002/code_020da1d0.h"
 #include "g3_inlines.h"
-#include "ov003/code_020edb9c.h"
 
 void ReportFieldEvent(IFieldSystemEventListener **listenerSlot, s32 event, void *source) {
     IFieldSystemEventListener *listener = *listenerSlot;

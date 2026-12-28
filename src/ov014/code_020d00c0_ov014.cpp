@@ -1,6 +1,3 @@
-#include "types.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200da64.h"
 #include "main/code_0203e6e4.h"
 #include "main/scene_ids.h"
 #include "main/code_0200148c.h"

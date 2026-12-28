@@ -1,12 +1,5 @@
-#include "unk_plain_types.h"
-#include "ov003/code_0210eac0.h"
 #include "ov003/code_02102428.h"
 #include "g3_inlines.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0203e6e4.h"
-#include "ov003/code_020edb9c.h"
-#include "ov003/code_020feb94.h"
-#include "ov003/code_021018e4.h"
 
 CSkyColorFilter::CSkyColorFilter() : mFlags(0), mColor(0), mAlpha(0) {
     mDrawSortKey = -0x80000001;

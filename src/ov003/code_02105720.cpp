@@ -1,4 +1,3 @@
-#include "unk_plain_types.h"
 #include "ov003/code_02105720.h"
 
 u8 gSkyInitFunctionName[5] = "init";

@@ -1,8 +1,4 @@
-#include "unk_plain_types.h"
-#include "main/code_0203a9c8.h"
 #include "g3_inlines.h"
-#include "main/code_02013b3c.h"
-#include "main/code_02028e3c.h"
 #include "main/code_0203068c.h"
 #include "mi_dma_itcm.h"
 #include "geometry_rotation_and_camera_matrices.h"
@@ -10,14 +6,6 @@
 #include "main/code_0203b5f8.h"
 #include "main/code_0203c224.h"
 #include "main/alloc_memory.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_02025fc4.h"
-#include "main/code_0202bfd0.h"
-#include "code_02074a94.h"
 
 CEnvEffectRoar::CEnvEffectRoar() {
     mCenterParticles = NULL;

@@ -1,10 +1,7 @@
-#include "unk_plain_types.h"
 #include "main/code_020228ec.h"
 #include "main/code_02005188.h"
 #include "main/data_020a8730.h"
-#include "main/code_02000b98.h"
 #include "main/code_02005e20.h"
-#include "screen_data_unpack.h"
 
 u8 gSaveFunctionName[9] = "savemain";
 u8 gLoadFunctionName[9] = "loadmain";

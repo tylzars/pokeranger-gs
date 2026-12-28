@@ -1,5 +1,3 @@
-#include "main/oam_entry.h"
-#include "ov004/edit_keyboard_create.h"
 #include "ov004/edit.h"
 #include "ov004/oam_buffers.h"
 #include "ov004/code_02298698.h"

@@ -1,4 +1,3 @@
-#include "unk_plain_types.h"
 #include "main/code_02044f34.h"
 #include "main/code_02045bb4.h"
 #include "graphics_hardware_startup.h"
@@ -21,23 +20,8 @@
 #include "main/scene_ids.h"
 #include "code_02073038.h"
 #include "main/code_0200148c.h"
-#include "main/code_020023ac.h"
-#include "main/code_02005e20.h"
-#include "main/code_0200910c.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_020218b4.h"
-#include "main/code_02022000.h"
-#include "main/code_02022580.h"
-#include "main/code_0205b768.h"
-#include "main/code_0205c000.h"
-#include "main/code_0205c3a4.h"
-#include "main/code_020620e8.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_02074a94.h"
 #include "code_02079c48.h"
-#include "code_0206c0ec.h"
-#include "code_0206ca58.h"
 
 CCommuFieldUpper *gCommuFieldUpper;
 CCommuDataManager *gCommuDataManager;

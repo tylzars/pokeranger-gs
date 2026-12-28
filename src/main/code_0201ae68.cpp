@@ -1,16 +1,8 @@
-#include "main/code_02019e94.h"
-#include "main/code_02006ae4.h"
 #include "main/code_020096fc.h"
-#include "main/code_02013b3c.h"
 #include "main/code_020179ac.h"
 #include "gx_obj_vram_mode.h"
 #include "code_02069274.h"
 #include "code_020744a4.h"
-#include "main/code_020023ac.h"
-#include "main/code_02006cf8.h"
-#include "main/code_02008470.h"
-#include "main/code_0201ab68.h"
-#include "main/oam_entry.h"
 #include "cache_flush_and_invalidate.h"
 
 #pragma optimization_level 3

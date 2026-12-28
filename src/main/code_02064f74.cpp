@@ -1,11 +1,8 @@
-#include "unk_plain_types.h"
-#include "main/code_020646d4.h"
 #include "code_02090620.h"
 #include "code_02090988.h"
 #include "main/code_0202b3ec.h"
 #include "stream_write_and_wide_string_conversion.h"
 #include "code_0208dc20.h"
-#include "main/code_02053fac.h"
 
 struct PrintOutputState gPrintOutputState;
 // gPrintSettings.mY bits, where PrintString writes

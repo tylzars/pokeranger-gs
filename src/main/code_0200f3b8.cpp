@@ -1,12 +1,5 @@
 #include "main/code_0200f3b8.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200da64.h"
-#include "main/code_0200e724.h"
 #include "main/code_0200fbcc.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_02010668.h"
-#include "code_02074a94.h"
 
 void ReleaseActorData(struct ActorData *data) {
     u32 i;

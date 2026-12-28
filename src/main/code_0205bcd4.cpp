@@ -1,9 +1,4 @@
-#include "unk_plain_types.h"
-#include "main/code_0205b768.h"
 #include "main/code_02003060.h"
-#include "main/code_02003ca0.h"
-#include "main/code_0205dd9c.h"
-#include "main/code_0200ce30.h"
 #include "main/code_0205c43c.h"
 #include "main/code_02022580.h"
 #include "code_0208cf78.h"
@@ -12,10 +7,7 @@
 #include "ov004/code_020808dc.h"
 #include "code_0208cfc4.h"
 #include "main/alloc_memory.h"
-#include "main/code_0200fbcc.h"
 #include "main/code_0205c000.h"
-#include "main/code_0205c3a4.h"
-#include "main/code_020620e8.h"
 #include "code_02079d64.h"
 
 SaveData gSaveData;

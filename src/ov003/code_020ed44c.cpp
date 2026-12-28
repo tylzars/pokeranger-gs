@@ -1,23 +1,6 @@
-#include "unk_plain_types.h"
 #include "ov003/code_020ed44c.h"
-#include "main/code_0200ce30.h"
-#include "ov003/code_020d18d8.h"
 #include "ov003/code_020da4c8.h"
-#include "ov003/code_020edb9c.h"
-#include "ov003/code_020d0c58.h"
-#include "main/code_02000b98.h"
-#include "main/code_020023ac.h"
-#include "main/code_02005e20.h"
-#include "main/code_02006cf8.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0200c14c.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "ov003/code_020ec980.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_02074a94.h"
-#include "code_0206c0ec.h"
 
 struct EffectivenessRow gEffectivenessTable[18] = {
     {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1}}, {{1, 0, 0, 1, 2, 2, 1, 1, 1, 1, 1, 2, 0, 1, 0, 1, 2, 1}},

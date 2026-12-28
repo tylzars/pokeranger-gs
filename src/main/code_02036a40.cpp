@@ -1,10 +1,5 @@
 #include "main/code_02036460.h"
-#include "main/code_02013b3c.h"
-#include "main/code_02028e3c.h"
 #include "main/code_0203068c.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0202bfd0.h"
 
 // CEnvEffectPrimTriSurfaceWater.mState
 #define SURFACE_WATER_STATE_HIDDEN 0

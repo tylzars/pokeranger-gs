@@ -1,11 +1,4 @@
-#include "unk_plain_types.h"
-#include "ov028/code_020dc33c.h"
-#include "main/code_02000b98.h"
-#include "main/code_020179ac.h"
-#include "main/code_0203e6e4.h"
 #include "ov028/code_020d1b80_ov028.h"
-#include "ov003/code_020edb9c.h"
-#include "ov028/code_020d2854.h"
 
 /* the handlers of the demo system calls, installed as syscall page 0xe */
 ScriptSyscallFunc gDemoSyscalls[66] = {

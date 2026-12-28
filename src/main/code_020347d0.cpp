@@ -1,21 +1,10 @@
-#include "main/code_02033348.h"
 #include "fx_mtx44.h"
-#include "main/code_02013b3c.h"
 #include "main/code_02033ff8.h"
-#include "main/code_02028e3c.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/alloc_memory.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "main/code_02025fc4.h"
-#include "main/code_0202f9c8.h"
-#include "code_02074a94.h"
 
 CEnvEffectSnow::CEnvEffectSnow() {
     mSways = NULL;

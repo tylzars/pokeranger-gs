@@ -1,7 +1,3 @@
-#include "main/code_02013730.h"
-#include "main/code_02036460.h"
-#include "main/code_02013b3c.h"
-#include "main/code_02028e3c.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0203068c.h"
 #include "main/code_02037c78.h"
@@ -12,15 +8,7 @@
 #include "g3_inlines.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "fx_mtx44.h"
-#include "main/code_02023108.h"
 #include "main/alloc_memory.h"
-#include "main/code_020023ac.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02010668.h"
-#include "main/code_0201071c.h"
-#include "fx_sincos.h"
-#include "code_02074a94.h"
 
 // MassEmitterParticle.mState
 #define MASS_PARTICLE_STATE_ORBIT 0

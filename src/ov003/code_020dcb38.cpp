@@ -1,9 +1,4 @@
-#include "unk_plain_types.h"
 #include "ov003/code_020dca10.h"
-#include "ov003/code_020dd640.h"
-#include "ov003/code_020d9970.h"
-#include "main/code_0206149c.h"
-#include "ov003/code_020f37b8.h"
 
 CapturePichuSupportSettings gPichuSupportSettings;
 

@@ -1,18 +1,12 @@
-#include "unk_plain_types.h"
 #include "main/code_02024ca4.h"
 #include "main/code_0202d984.h"
 #include "g3_inlines.h"
-#include "main/code_0202b3ec.h"
 #include "main/code_0203271c.h"
 #include "code_0207178c.h"
-#include "main/code_02013b3c.h"
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
 #include "main/code_0200ce30.h"
 #include "main/alloc_memory.h"
-#include "main/code_0200b4c0.h"
-#include "main/code_02028e3c.h"
-#include "main/code_0202bfd0.h"
 #include "code_0207638c.h"
 
 const struct AlphaRampPreset gStormEdgeRampPresets[2] = {{1, {0, 0}, 0, 0x80, 0x1000}, {2, {0, 0}, 0x1000, -0x40, 0}};

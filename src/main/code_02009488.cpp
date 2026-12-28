@@ -1,5 +1,4 @@
 #include "main/code_02009488.h"
-#include "registers.h"
 #include "main/code_02009450.h"
 #include "main/code_0200910c.h"
 #include "code_020757a8.h"

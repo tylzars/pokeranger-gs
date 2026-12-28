@@ -1,16 +1,6 @@
-#include "unk_plain_types.h"
 #include "main/code_02019218.h"
 #include "cache_flush_and_invalidate.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200191c.h"
-#include "main/code_02008470.h"
-#include "main/code_02013b3c.h"
 #include "main/code_020179ac.h"
-#include "main/code_02006ae4.h"
-#include "main/code_020096fc.h"
-#include "main/code_02006cf8.h"
-#include "main/code_0201ab68.h"
-#include "main/oam_entry.h"
 #include "code_02079c48.h"
 
 s32 gLocalizedObjSourceIds[77] = {

@@ -1,18 +1,9 @@
-#include "unk_plain_types.h"
 #include "main/code_0201b7f8.h"
-#include "main/code_02000b98.h"
 #include "main/code_02001000.h"
-#include "main/code_0200ab40.h"
-#include "main/code_02016094.h"
-#include "main/code_02016d6c.h"
 #include "main/code_020179ac.h"
 #include "main/code_02022000.h"
 #include "main/code_0200148c.h"
-#include "main/code_02005e20.h"
-#include "main/code_0201ab68.h"
 #include "sound_ids.h"
-#include "code_0206c0ec.h"
-#include "code_0206ca58.h"
 
 void ScrollList::Reset(s32 itemCount) {
     s32 visibleCount;

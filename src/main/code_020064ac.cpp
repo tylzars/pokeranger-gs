@@ -1,18 +1,11 @@
 #include "main/code_020064ac.h"
-#include "main/code_02005e20.h"
-#include "registers.h"
 #include "code_0206ac44.h"
 #include "code_0206bab4.h"
 #include "code_0206bc8c.h"
-#include "code_0206f00c.h"
-#include "main/code_02003ca0.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02007794.h"
 #include "gx_inlines.h"
-#include "main/code_02000b98.h"
-#include "main/code_02008470.h"
 #include "code_02079c48.h"
-#include "screen_data_unpack.h"
 
 CBGText::CBGText() : mBg(8) {}
 

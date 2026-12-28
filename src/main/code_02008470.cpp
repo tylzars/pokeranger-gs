@@ -1,13 +1,10 @@
 #include "main/code_02008470.h"
 #include "main/code_02007794.h"
-#include "main/code_0200910c.h"
 #include "main/code_020096fc.h"
 #include "code_02076ecc.h"
 #include "code_0206ab68.h"
 #include "main/code_0200148c.h"
 #include "main/code_02001000.h"
-#include "main/code_020023ac.h"
-#include "main/code_02009000.h"
 #include "message_files.h"
 
 PaletteFiles gPaletteFiles;

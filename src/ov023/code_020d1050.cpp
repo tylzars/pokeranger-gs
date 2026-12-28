@@ -1,10 +1,7 @@
-#include "unk_plain_types.h"
 #include "ov023/code_020d0d98.h"
 #include "g3_inlines.h"
 #include "ov023/code_020d26bc.h"
-#include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
-#include "main/code_02053fac.h"
 
 CWaterColorFilter::CWaterColorFilter() : mFlags(0), mColor(0), mAlpha(0) {
     mDrawSortKey = 0x7fffffff;

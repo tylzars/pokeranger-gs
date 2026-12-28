@@ -2,7 +2,6 @@
 #include "main/code_02000b98.h"
 #include "main/code_020096fc.h"
 #include "main/alloc_memory.h"
-#include "main/code_0200da64.h"
 
 struct SceneCallbacks gSceneCallbacks;
 

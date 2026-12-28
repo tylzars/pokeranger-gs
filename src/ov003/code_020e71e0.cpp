@@ -1,11 +1,8 @@
-#include "unk_plain_types.h"
 #include "ov003/code_020e71e0.h"
 #include "ov003/code_020e6dfc.h"
 #include "g3_inlines.h"
 #include "ov003/code_020da4c8.h"
 #include "fx_mtx44.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200ce30.h"
 #include "main/code_0203e6e4.h"
 
 CCaptureCircle::CCaptureCircle() {
