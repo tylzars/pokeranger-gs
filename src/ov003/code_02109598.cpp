@@ -83,7 +83,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
         case SKY_ADD_BROWSER_STATE_OPEN_MESSAGE:
             if (mMessageFile->TryFinishLoad() != 0) {
                 if (gCurrentCaptureContext->IsSkyCapture() == 0) {
-                    SetBgOffset(1, 0, 0);
+                    SetBgOffset(BG_MAIN_1, 0, 0);
                 }
                 gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x26, 0, 1, 0, FALSE, 1, FALSE);
                 InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, FONT_FILE_15, 0, 0);

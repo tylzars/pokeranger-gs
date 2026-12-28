@@ -470,7 +470,7 @@ CDoubleScreenObject *CDoubleScreenObjectManage::SpawnObject(s32 objectIndex, s32
         object->SetAnim(1, 0);
         object->mState = DOUBLE_SCREEN_STATE_IDLE;
         object->mFlags = 0;
-        object->SetFacingMode(0, NULL);
+        object->SetFacingMode(ACTOR_FACING_FIXED, NULL);
     }
     return object;
 }

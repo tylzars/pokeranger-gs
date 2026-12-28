@@ -64,7 +64,7 @@ void CDemoWave::SubmitDraw(IDrawableListener *listener) {
     for (i = 0; i < 16; i++, z += 16, texT += 0x10000) {
         texS = mTexS;
         x = 0;
-        G3_Begin(2);
+        G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
         for (j = 0; j <= 32; j++) {
             SetDemoWaveTexCoord(texS, texT);
             G3_Vtx(x, mHeights[i][j], z);

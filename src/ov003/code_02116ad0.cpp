@@ -87,5 +87,5 @@ void CSkyCapturePokemon::Update(s32 frames) {
     } else {
         SetPosition(&to);
     }
-    SetFacingMode(0, NULL);
+    SetFacingMode(ACTOR_FACING_FIXED, NULL);
 }

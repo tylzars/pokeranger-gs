@@ -79,8 +79,8 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
             mSignRecognizer->DiscardStroke();
             GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             GXS_SetVisiblePlane(GX_PLANEMASK_OBJ);
-            fader->StartFadeIn(0, 0xf, 2);
-            fader->StartFadeIn(1, 0xf, 2);
+            fader->StartFadeIn(0, 0xf, FADE_COLOR_WHITE);
+            fader->StartFadeIn(1, 0xf, FADE_COLOR_WHITE);
             mState = SIGN_MEMO_STEP_RESULT_FADE_IN;
             return;
         case SIGN_MEMO_STEP_RESULT_FADE_IN:
@@ -108,8 +108,8 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
                 return;
             }
             gMessageWindow.CloseMessageWindow();
-            (fader)->StartFadeOut(0, 0x1e, 1);
-            (fader)->StartFadeOut(1, 0x1e, 1);
+            (fader)->StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            (fader)->StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = SIGN_MEMO_STEP_EXIT;
             return;
         case SIGN_MEMO_STEP_EXIT:

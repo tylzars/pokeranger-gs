@@ -44,8 +44,8 @@ CMultiPlayQuestDictionaryScene::CMultiPlayQuestDictionaryScene()
 CMultiPlayQuestDictionaryScene::~CMultiPlayQuestDictionaryScene() {}
 
 void CMultiPlayQuestDictionaryScene::SetGraphicsModes() {
-    GX_SetGraphicsMode(1, 0, 0);
-    GXS_SetGraphicsMode(3);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
+    GXS_SetGraphicsMode(GX_BGMODE_3);
 }
 
 void CMultiPlayQuestDictionaryScene::SetupVram() {
@@ -68,7 +68,7 @@ void CMultiPlayQuestDictionaryScene::SetSubBgControls() {
     struct BgControlParams bgParams;
 
     struct MtxFx22 affine __attribute__((aligned(4)));
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     bgParams.mColorMode = 0;
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;

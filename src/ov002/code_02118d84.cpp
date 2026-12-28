@@ -650,7 +650,7 @@ s32 KeepActorFacingAngleSyscall(s32 *args) {
 
     actor = FindFieldActor(*args, 1);
     if (actor != NULL) {
-        actor->SetFacingMode(0, NULL);
+        actor->SetFacingMode(ACTOR_FACING_FIXED, NULL);
     }
     return 0;
 }
@@ -660,7 +660,7 @@ s32 StartActorFacingMovementSyscall(s32 *args) {
 
     actor = FindFieldActor(*args, 1);
     if (actor != NULL) {
-        actor->SetFacingMode(1, NULL);
+        actor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
     }
     return 0;
 }
@@ -688,7 +688,7 @@ s32 StartFacingActorSyscall(struct ObjectTargetSyscallArgs *args) {
     actor = FindFieldActor(args->mObjectId, 1);
     targetActor = FindFieldActor(targetId, 1);
     if (actor != NULL && targetActor != NULL) {
-        actor->SetFacingMode(2, targetActor);
+        actor->SetFacingMode(ACTOR_FACING_TARGET, targetActor);
     }
     return 0;
 }
@@ -698,7 +698,7 @@ s32 StopFacingActorSyscall(s32 *args) {
 
     actor = FindFieldActor(*args, 1);
     if (actor != NULL) {
-        actor->SetFacingMode(1, NULL);
+        actor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
     }
     return 0;
 }

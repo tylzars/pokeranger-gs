@@ -14,15 +14,15 @@ void CEnvEffectFilterBase::SubmitDraw(IDrawableListener *listener) {
     s32 y;
 
     MI_SendGXCommand(3, self->mMaterialList, self->mMaterialListSize);
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     y = self->mY;
     G3_Translate(self->mX, y, 0);
     MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     if (!listener) {
         return;
     }

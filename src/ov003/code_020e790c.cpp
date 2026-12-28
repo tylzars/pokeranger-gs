@@ -40,7 +40,7 @@ void CCaptureDeltaLine::SubmitDraw(IDrawableListener *listener) {
     SetTexPlttBase((u16) palette->mVramKey * 8 + (paletteIndex << 5), palette->mFormat);
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Color(0x7fff);
     offsetX = mSin * halfWidth;
     offsetY = mCos * halfWidth;
@@ -247,7 +247,7 @@ void CCaptureDeltaPolygon::DrawTriangle() {
             G3_PushMtx();
             scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
-            G3_Begin(0);
+            G3_Begin(GX_BEGIN_TRIANGLES);
             G3_Color(0x7fff);
             G3_Vtx(mCorners[0].mX >> 0xc, mCorners[0].mY >> 0xc, 1);
             G3_VtxXY(mCorners[1].mX >> 0xc, mCorners[1].mY >> 0xc);
@@ -268,7 +268,7 @@ void CCaptureDeltaPolygon::DrawQuad() {
             G3_PushMtx();
             scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
-            G3_Begin(1);
+            G3_Begin(GX_BEGIN_QUADS);
             G3_Color(0x3ff);
             G3_Vtx(mCorners[0].mX >> 0xc, mCorners[0].mY >> 0xc, 1);
             G3_VtxXY(mCorners[1].mX >> 0xc, mCorners[1].mY >> 0xc);
@@ -295,13 +295,13 @@ void CCaptureDeltaPolygon::DrawConcave() {
             scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
             G3_Color(0x3ff);
-            G3_Begin(0);
+            G3_Begin(GX_BEGIN_TRIANGLES);
             G3_Vtx(mCorners[mInnerCorner].mX >> 0xc, mCorners[mInnerCorner].mY >> 0xc, 1);
             G3_VtxXY(mCorners[first].mX >> 0xc, mCorners[first].mY >> 0xc);
             G3_VtxXY(mCorners[second].mX >> 0xc, mCorners[second].mY >> 0xc);
             G3_End();
             G3_Color(0x3ff);
-            G3_Begin(0);
+            G3_Begin(GX_BEGIN_TRIANGLES);
             G3_Vtx(mCorners[mInnerCorner].mX >> 0xc, mCorners[mInnerCorner].mY >> 0xc, 1);
             G3_VtxXY(mCorners[second].mX >> 0xc, mCorners[second].mY >> 0xc);
             G3_VtxXY(mCorners[third].mX >> 0xc, mCorners[third].mY >> 0xc);
@@ -323,7 +323,7 @@ void CCaptureDeltaPolygon::DrawCrossed() {
             G3_PushMtx();
             scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
-            G3_Begin(0);
+            G3_Begin(GX_BEGIN_TRIANGLES);
             G3_Color(0x3ff);
             G3_Vtx(mCrossPoint.mX >> 0xc, mCrossPoint.mY >> 0xc, 1);
             G3_VtxXY(mCorners[crossTable.mCornerIndices[row][0]].mX >> 0xc,

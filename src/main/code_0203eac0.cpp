@@ -149,7 +149,7 @@ void CFieldCaptureLine::SubmitDraw(IDrawableListener *listener) {
         SetTexPlttBase(GetPlttVramAddress(palette) + (mPaletteNo << 5), palette->mFormat);
         G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
         G3_Color(mColor);
-        G3_Begin(3);
+        G3_Begin(GX_BEGIN_QUAD_STRIP);
         normalX = normals[0].mX;
         normalY = normals[0].mY;
         SetTexCoord(0x20000 >> 8, 0);

@@ -15,7 +15,7 @@ CSkyGameScene::~CSkyGameScene() {}
 void CSkyGameScene::InitGraphics() {
     InitRandom();
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
     gDisplaySystem.InitTexturePool(7);
     gDisplaySystem.InitPalettePool(0x20);
     GX_SetBankForBG(VRAM_BANK_D);
@@ -157,7 +157,7 @@ void CSkyGameScene::DrawSkyGraphics() {
     left = context->mShakeX << 0xc;
     G3i_OrthoW_(top, top + 0xc0000, left, left + 0x100000, -0x1000, 0x1000, 0x18000, TRUE, NULL);
     reg_G3_MTX_STORE = 0;
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     renderer->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }

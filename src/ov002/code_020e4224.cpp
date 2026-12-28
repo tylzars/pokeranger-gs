@@ -194,7 +194,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetData(mActorData, NULL);
             mActor->SetAnim(1, 0);
             mActor->SetFacingAngle(0x6000);
-            mActor->SetFacingMode(1, NULL);
+            mActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetActorShadowOffset(mActor, mPokemon->mShadowOffset);
             SetActorShadowScale(mActor, mPokemon->mShadowScaleX);
             mState = TELEPORT_STATE_MOVE_BESIDE;
@@ -324,7 +324,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
             mActor->SetAnim(0x10, 0);
-            mActor->SetFacingMode(1, NULL);
+            mActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetActorShadowOffset(mActor, mPokemon->mShadowOffset);
             SetActorShadowScale(mActor, mPokemon->mShadowScaleX);
             playerPosition = context->GetPlayer(-1)->GetPosition();
@@ -383,8 +383,8 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
-            screenFaders->StartFadeIn(1, 0x3c, 2);
-            screenFaders->StartFadeIn(0, 0x3c, 2);
+            screenFaders->StartFadeIn(1, 0x3c, FADE_COLOR_WHITE);
+            screenFaders->StartFadeIn(0, 0x3c, FADE_COLOR_WHITE);
             mState = TELEPORT_STATE_WAIT_FADE_IN;
             break;
         case TELEPORT_STATE_WAIT_FADE_IN:

@@ -38,7 +38,7 @@ void CSignScene::InitGraphics() {
     struct BgControlParams bgParams;
 
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 3, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BG0_AS_3D);
     gDisplaySystem.InitTexturePool(7);
     gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForBG(VRAM_BANK_D);
@@ -55,11 +55,11 @@ void CSignScene::InitGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GXS_SetGraphicsMode(0);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
-    bgControl.SetBg(4);
+    bgControl.SetBg(BG_SUB_0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -67,7 +67,7 @@ void CSignScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(5);
+    bgControl.SetBg(BG_SUB_1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -75,7 +75,7 @@ void CSignScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(6);
+    bgControl.SetBg(BG_SUB_2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -83,7 +83,7 @@ void CSignScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -91,10 +91,10 @@ void CSignScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    SetBgPriority(4, 0);
-    SetBgPriority(5, 1);
-    SetBgPriority(6, 2);
-    SetBgPriority(7, 3);
+    SetBgPriority(BG_SUB_0, 0);
+    SetBgPriority(BG_SUB_1, 1);
+    SetBgPriority(BG_SUB_2, 2);
+    SetBgPriority(BG_SUB_3, 3);
     GXS_SetVisiblePlane(GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     gDisplaySystem.EnableDisplays();
 }

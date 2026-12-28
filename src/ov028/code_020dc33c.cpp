@@ -24,7 +24,7 @@ void DemoMenu::PrintTexts() {
     gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xe, TEXT_PALETTE_FILE_WHITE);
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
     text = new CBGText();
-    text->SetupBg(2, 4, 1);
+    text->SetupBg(BG_MAIN_2, 4, 1);
     text->InitBoxes(1);
     struct DemoMenu *self = this;
     if ((self->mFlags & DEMO_MENU_FLAG_HAS_SAVE) != 0) {

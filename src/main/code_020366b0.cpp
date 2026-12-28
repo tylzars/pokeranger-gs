@@ -83,11 +83,11 @@ void CEnvEvRecollection::SubmitDraw(IDrawableListener *listener) {
         mMaterial.mPolygonId = i + 0x32;
         mMaterial.mAlpha = mAlphaRamps[i].mAlpha;
         BuildMaterial(&mMaterial);
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
         scaleY = mScaleY;
         G3_Scale(mScaleX, scaleY, 0);
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         s32 halfWidth __attribute__((aligned(4))) = 0x80000;
         s32 halfHeight = 0x60000;
         scaledHalfWidth = FX_Mul(halfWidth, mScaleAnims[i].mValues.mScaleX);
@@ -102,9 +102,9 @@ void CEnvEvRecollection::SubmitDraw(IDrawableListener *listener) {
         G3_PopMtx(1);
         i++;
     }
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     if (!listener) {
         return;
     }

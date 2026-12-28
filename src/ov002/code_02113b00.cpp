@@ -23,7 +23,7 @@ void CCommuWaitingRoom::InitGraphics() {
 
     InitRandom();
     gDisplaySystem.ResetDisplayPartial(0);
-    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
     gDisplaySystem.InitTexturePool(0xb);
     gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForBG(VRAM_BANK_F);
@@ -34,10 +34,10 @@ void CCommuWaitingRoom::InitGraphics() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    SetBgPriority(0, 3);
-    SetBgPriority(1, 2);
-    SetBgPriority(2, 1);
-    SetBgPriority(3, 0);
+    SetBgPriority(BG_MAIN_0, 3);
+    SetBgPriority(BG_MAIN_1, 2);
+    SetBgPriority(BG_MAIN_2, 1);
+    SetBgPriority(BG_MAIN_3, 0);
     GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
     gDisplaySystem.EnableDisplays();
     gScreenFaders.SetMinBrightness(0);

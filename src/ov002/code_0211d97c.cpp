@@ -207,7 +207,7 @@ s32 MovePokemonSyscall(struct PokemonMoveSyscallArgs *args) {
     goal.mX = args->mX;
     goal.mY = goalY;
     if (pokemon) {
-        pokemon->SetFacingMode(1, NULL);
+        pokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
         pokemon->SetAnim(2, FALSE);
         pokemon->StartMoveByFrames(&goal, frameCount);
     }
@@ -253,7 +253,7 @@ s32 MovePokemonToPointSyscall(struct PokemonPointSyscallArgs *args) {
     goal.mX = args->mX;
     goal.mY = goalY;
     if (pokemon) {
-        pokemon->SetFacingMode(1, NULL);
+        pokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
         pokemon->SetAnim(2, FALSE);
         pokemon->MoveToPoint(&goal);
     }
@@ -271,7 +271,7 @@ s32 MovePokemonBySpeedSyscall(struct PokemonMoveSyscallArgs *args) {
     goal.mX = args->mX;
     goal.mY = goalY;
     if (pokemon) {
-        pokemon->SetFacingMode(1, NULL);
+        pokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
         pokemon->StartMoveToPointAtSpeed(&goal, speed);
     }
     return 0;

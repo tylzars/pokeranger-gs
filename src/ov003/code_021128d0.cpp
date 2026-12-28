@@ -140,7 +140,7 @@ void CSkyUpper::ForceChangeScreen(s32 screenKind) {
     if (faders->IsFadedOut(1) != FALSE) {
         return;
     }
-    faders->StartFadeOut(1, 0xf, 1);
+    faders->StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
 }
 
 void CSkyUpper::StartScreenWithoutFade(s32 screenKind) {
@@ -187,7 +187,7 @@ void CSkyUpper::UpdateScreenSwitch() {
             }
             mScreen->OnLoaded();
             mSwitchState = SKY_UPPER_SWITCH_FADE_IN;
-            faders->StartFadeIn(1, 0xf, 1);
+            faders->StartFadeIn(1, 0xf, FADE_COLOR_BLACK);
             break;
         case SKY_UPPER_SWITCH_FADE_IN:
             if (faders->IsFading(1) == FALSE) {

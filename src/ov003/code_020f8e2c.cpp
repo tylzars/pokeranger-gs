@@ -216,14 +216,14 @@ void CCaptureBeforeState::Leave(CCaptureContext *context) {
     GX_ResetBankForOBJ();
     GX_SetBankForBG(mSavedBgBanks);
     GX_SetBankForOBJ(mSavedObjBanks);
-    SetBgPriority(0, 3);
-    SetBgPriority(1, 2);
+    SetBgPriority(BG_MAIN_0, 3);
+    SetBgPriority(BG_MAIN_1, 2);
     GX_SetVisiblePlane(mSavedVisiblePlanes);
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, FALSE);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    bgControl.SetBg(1);
+    bgControl.SetBg(BG_MAIN_1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -385,7 +385,7 @@ void CCaptureBeforeState::PrintCaptureMessage(CCaptureContext *context) {
     gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_WHITE);
     bgText = new CBGText;
-    bgText->SetupBg(2, 1, 3);
+    bgText->SetupBg(BG_MAIN_2, 1, 3);
     bgText->InitBoxes(1);
     bgText->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, FONT_FILE_15, 0);
     pokemonManage = gCapturePokemonManage;
@@ -561,13 +561,13 @@ void CCaptureBeforeState::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
     G3_Color(0);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Vtx(0, 0, 0);
     reg_G3_VTX_XY = (u16) (s16) mBandHeight << 0x10;
     reg_G3_VTX_XY = (u16) (s16) mBandHeight << 0x10 | 0x100;
     G3_VtxXY(0x100, 0);
     G3_End();
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     reg_G3_VTX_16 = (u16) (s16) (0xc0 - mBandHeight) << 0x10;
     reg_G3_VTX_16 = 0;
     G3_VtxXY(0, 0xc0);

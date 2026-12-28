@@ -17,11 +17,11 @@ void CFieldUpperSingle::InitDisplay() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    GXS_SetGraphicsMode(0);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     bgParams.mScreenBase = 0xc;
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
@@ -31,10 +31,10 @@ void CFieldUpperSingle::InitDisplay() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    SetBgPriority(4, 0);
-    SetBgPriority(5, 1);
-    SetBgPriority(6, 2);
-    SetBgPriority(7, 3);
+    SetBgPriority(BG_SUB_0, 0);
+    SetBgPriority(BG_SUB_1, 1);
+    SetBgPriority(BG_SUB_2, 2);
+    SetBgPriority(BG_SUB_3, 3);
     GXS_SetVisiblePlane(GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
 }
 

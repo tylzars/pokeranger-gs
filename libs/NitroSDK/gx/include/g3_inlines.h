@@ -17,6 +17,11 @@ enum G3TexRepeat { G3_TEX_REPEAT_NONE, G3_TEX_REPEAT_ST = 3 };
 enum G3TexFlip { G3_TEX_FLIP_NONE, G3_TEX_FLIP_ST = 3 };
 enum G3TexColor0 { G3_TEX_COLOR0_USE, G3_TEX_COLOR0_TRANSPARENT };
 
+#define GX_MTXMODE_PROJECTION 0
+#define GX_MTXMODE_POSITION 1
+#define GX_MTXMODE_POSITION_VECTOR 2
+#define GX_MTXMODE_TEXTURE 3
+
 static inline void G3_MtxMode(s32 mode) {
     reg_G3_MTX_MODE = mode;
 }
@@ -80,6 +85,11 @@ static inline void G3_TexImageParam(enum G3TexFormat format, enum G3TexGen gen, 
 static inline void G3_TexPlttBase(u32 address, s32 format) {
     reg_G3_TEXPLTT_BASE = address >> (4 - (format == 2));
 }
+
+#define GX_BEGIN_TRIANGLES 0
+#define GX_BEGIN_QUADS 1
+#define GX_BEGIN_TRIANGLE_STRIP 2
+#define GX_BEGIN_QUAD_STRIP 3
 
 static inline void G3_Begin(s32 primitive) {
     reg_G3_BEGIN_VTXS = primitive;

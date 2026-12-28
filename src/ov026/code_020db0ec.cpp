@@ -17,7 +17,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     BgControl bgControl;
     struct BgControlParams params;
 
-    bgControl.SetBg(0);
+    bgControl.SetBg(BG_MAIN_0);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -25,7 +25,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     params.mCharBase = 3;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(1);
+    bgControl.SetBg(BG_MAIN_1);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -33,7 +33,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     params.mCharBase = 1;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(2);
+    bgControl.SetBg(BG_MAIN_2);
     params.mColorMode = 0;
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
@@ -42,7 +42,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     params.mCharBase = 1;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(3);
+    bgControl.SetBg(BG_MAIN_3);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_512X256;

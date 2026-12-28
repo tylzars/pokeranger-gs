@@ -64,7 +64,7 @@ CWaterEnemyObject *CWaterEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFile
         if (enemyId != 0) {
             enemy->mFlags = enemy->mFlags | WATER_ENEMY_HITS_PLAYER;
         }
-        enemy->SetFacingMode(0, NULL);
+        enemy->SetFacingMode(ACTOR_FACING_FIXED, NULL);
     }
     return enemy;
 }

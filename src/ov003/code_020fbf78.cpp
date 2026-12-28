@@ -115,7 +115,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
         case CAPTURE_RELEASE_STATE_LOAD_MESSAGE:
             if (mMessageFile->TryFinishLoad() != FALSE && mRecoveryMessageFile->TryFinishLoad() != FALSE) {
                 if (gCurrentCaptureContext->IsSkyCapture() == FALSE) {
-                    SetBgOffset(1, 0, 0);
+                    SetBgOffset(BG_MAIN_1, 0, 0);
                 }
                 gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x24, 0, 1, 0, FALSE, 1, FALSE);
                 mPokemonActor->Enable();

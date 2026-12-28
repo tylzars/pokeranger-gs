@@ -113,8 +113,8 @@ void DisplaySystem::Init() {
     G3X_Init();
     GXx_SetMasterBrightness_((vu16 *) 0x400006c, 0x10);
     GXx_SetMasterBrightness_((vu16 *) 0x400106c, 0x10);
-    GX_SetGraphicsMode(1, 0, 0);
-    GXS_SetGraphicsMode(0);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
     reg_GX_DISPCNT = reg_GX_DISPCNT | 0x800000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x800000;
     mVramTransferTasks = OS_AllocFromArenaLo(ARENA_SLOT_DTCM, 0xc00, 4);

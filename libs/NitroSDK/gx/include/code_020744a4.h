@@ -3,11 +3,10 @@
 // Geometry FIFO commands that load a matrix
 #define G3_CMD_LOAD_MTX44 0x16
 #define G3_CMD_LOAD_MTX43 0x17
+#include "gx_display_modes.h"
 #include "registers.h"
 
 #define TO_FIXED12(x) ((x) << 12)
-
-typedef enum { GX_BGMODE_0, GX_BGMODE_1, GX_BGMODE_2, GX_BGMODE_3, GX_BGMODE_4, GX_BGMODE_5, GX_BGMODE_6 } GXBGMode;
 
 #ifdef __cplusplus
 extern "C" {

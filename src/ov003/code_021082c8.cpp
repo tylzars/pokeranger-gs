@@ -45,7 +45,7 @@ void CSkyMenuState::StartLoad() {
     CSkyMenuState *menu = this;
     CBGText *text;
 
-    menu->mText.SetupBg(3, 5, 1);
+    menu->mText.SetupBg(BG_MAIN_3, 5, 1);
     text = &menu->mText;
     text->InitBoxes(1);
     menu->mText.InitBox(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, FONT_FILE_15, 0);

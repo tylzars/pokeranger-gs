@@ -21,7 +21,7 @@ CWaterScene::~CWaterScene() {}
 void CWaterScene::InitGraphics() {
     InitRandom();
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
     gDisplaySystem.InitTexturePool(3);
     gDisplaySystem.InitPalettePool(0x20);
     GX_SetBankForBG(VRAM_BANK_C | VRAM_BANK_D);
@@ -33,7 +33,7 @@ void CWaterScene::InitGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     GX_SetVisiblePlane(0);
-    GXS_SetGraphicsMode(0);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
@@ -156,10 +156,10 @@ void CWaterScene::DrawWaterGraphics() {
     MTX_RotZ44_(offsetMtx, -0x1000, 0);
     projection = projectionMtx;
     MTX_Concat44((const MtxFx44 *) projection, (const MtxFx44 *) offsetMtx, (MtxFx44 *) projection);
-    G3_MtxMode(0);
+    G3_MtxMode(GX_MTXMODE_PROJECTION);
     G3_LoadMtx44(projectionMtx);
     reg_G3_MTX_STORE = 0;
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     MultCameraViewMatrix(&context->mCamera);
     reg_G3_MTX_STORE = 0;

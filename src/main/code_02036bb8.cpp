@@ -228,14 +228,14 @@ static inline void DrawParticleGroup(CEnvEffMassEmitter *emitter, s32 group) {
 // non-matching: size
 void CEnvEffMassEmitter::SubmitDraw(IDrawableListener *listener) {
     if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         s32 group __attribute__((aligned(4))) = 0;
         DrawParticleGroup(this, group);
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
     }
     if (listener != NULL) {
         listener->OnDrawDone();

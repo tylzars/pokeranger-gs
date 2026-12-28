@@ -61,7 +61,7 @@ void CCommuPokemon::StartAction(s32 actionState) {
 void CCommuPokemon::StartMoveBySpeed(struct Vec2 *goal, s32 speed) {
     CFieldWildPokemon::StartMoveBySpeed(goal, speed);
     mLastMoveSpeed = speed;
-    SetFacingMode(1, NULL);
+    SetFacingMode(ACTOR_FACING_MOVE, NULL);
 }
 
 void CCommuPokemon::StartWait(s32 frameCount) {

@@ -627,7 +627,7 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
             actor = (CFieldPokemon *) gFieldEventActorManage.AddActor((CActor *) isDone, TRUE);
             actor->SetData(data, NULL);
             actor->mObjectId = index | (ACTOR_GROUP_EVENT_ACTOR << 28);
-            actor->SetFacingMode(0, NULL);
+            actor->SetFacingMode(ACTOR_FACING_FIXED, NULL);
             actor->Enable();
             actor->mFieldFlags = actor->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
             actor->mSortOffsetY = -0x200;

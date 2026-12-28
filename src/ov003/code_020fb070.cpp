@@ -155,7 +155,7 @@ void CCaptureResultState::SetupBlinkingText() {
     mCell.mFiles = &mObjFiles;
     mCell.SetAnimation(0, 0x1000, 0);
     if (((gCurrentCaptureContext))->IsSkyCapture() == FALSE) {
-        SetBgOffset(1, 0, 0);
+        SetBgOffset(BG_MAIN_1, 0, 0);
     }
     InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, FONT_FILE_15, 0, 0);
     message = gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23);

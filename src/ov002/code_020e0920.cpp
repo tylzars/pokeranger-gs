@@ -129,7 +129,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemonActor->SetUniformShadowScale(mShadowScale);
             mPokemonActor->SetAnim(1, 0);
             mPokemonActor->SetFacingAngle(0);
-            mPokemonActor->SetFacingMode(1, NULL);
+            mPokemonActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             mState = GETOFF_STATE_WAIT_CAMERA;
             break;
         case GETOFF_STATE_WAIT_CAMERA:

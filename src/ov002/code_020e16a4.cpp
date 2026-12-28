@@ -84,7 +84,7 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
         }
     }
     mScriptRunner.Init(mScriptStack, 0x80);
-    context->GetPlayer(-1)->SetFacingMode(1, NULL);
+    context->GetPlayer(-1)->SetFacingMode(ACTOR_FACING_MOVE, NULL);
     context->mNpcManage->HideQuestIcons();
     mHasAddedPartyMember = FALSE;
     mHiddenFlags &= ~1;
@@ -270,7 +270,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         partyNpc->Enable();
                         partyNpc->SetAnim(1, 0);
                         partyNpc->SetFacingAngle(0);
-                        partyNpc->SetFacingMode(1, NULL);
+                        partyNpc->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                         partyNpc->SetTouchFunction((char *) mPartyNpcNames[i]);
                         partyNpc->mDrawImp.mPolygonId = 3;
                         if (context->mMapKind == MAP_KIND_UNDERSEA) {
@@ -308,7 +308,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         partyPokemon->SetPosition(context->GetPlayer(-1)->GetPosition());
                         partyPokemon->mHeightMotion.mBaseHeight = pokeParam->mBaseHeight << 12;
                         partyPokemon->SetAnim(1, 0);
-                        partyPokemon->SetFacingMode(1, NULL);
+                        partyPokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                         partyPokemon->SetTouchRect(pokeParam->mBodyX, pokeParam->mBodyY, pokeParam->mBodyWidth,
                                                    pokeParam->mBodyHeight);
                         partyPokemon->mDrawImp.mPolygonId = 4;
@@ -333,7 +333,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         eventActor->mObjectId = i | (ACTOR_GROUP_EVENT_ACTOR << 28);
                         eventActor->SetAnim(1, 0);
                         eventActor->SetFacingAngle(0);
-                        eventActor->SetFacingMode(1, NULL);
+                        eventActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                         eventActor->mDrawImp.mPolygonId = 8;
                         if (context->mMapKind == MAP_KIND_UNDERSEA) {
                             ((CFieldActor *) eventActor)->mShadow.Disable();
@@ -438,7 +438,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     partyPokemon->SetPosition(context->GetPlayer(-1)->GetPosition());
                     partyPokemon->mHeightMotion.mBaseHeight = pokeParam->mBaseHeight << 12;
                     partyPokemon->SetAnim(1, 0);
-                    partyPokemon->SetFacingMode(1, NULL);
+                    partyPokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                     partyPokemon->SetTouchRect(pokeParam->mBodyX, pokeParam->mBodyY, pokeParam->mBodyWidth,
                                                pokeParam->mBodyHeight);
                     partyPokemon->mDrawImp.mPolygonId = 4;
@@ -463,7 +463,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     partyNpc->Enable();
                     partyNpc->SetAnim(1, 0);
                     partyNpc->SetFacingAngle(0);
-                    partyNpc->SetFacingMode(1, NULL);
+                    partyNpc->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                     partyNpc->SetTouchFunction((char *) mPartyNpcNames[i]);
                     partyNpc->mDrawImp.mPolygonId = 3;
                     mState = AUTHORING_STATE_LOAD_ACTORS;
@@ -481,7 +481,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     eventActor->mObjectId = mLoadingRequest | (ACTOR_GROUP_EVENT_ACTOR << 28);
                     eventActor->SetAnim(1, 0);
                     eventActor->SetFacingAngle(0);
-                    eventActor->SetFacingMode(1, NULL);
+                    eventActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                     eventActor->mDrawImp.mPolygonId = 8;
                     mState = AUTHORING_STATE_LOAD_ACTORS;
                     gUnusedActorLoadCount.mY++;
@@ -563,7 +563,7 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     }
     gFieldEventActorManage.RemoveAllActors();
     context->mStateDataManage.DeleteAllData();
-    (context->GetPlayer(-1))->SetFacingMode(0, NULL);
+    (context->GetPlayer(-1))->SetFacingMode(ACTOR_FACING_FIXED, NULL);
     context->mNpcManage->ShowQuestIcons();
     if ((gSaveData.GetSaveValue(SAVE_VALUE_FIRST_SIGN_MASK) != 0 ||
          gSaveData.GetSaveValue(SAVE_VALUE_THIRD_SIGN_MASK) != 0 ||

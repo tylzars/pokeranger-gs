@@ -160,19 +160,19 @@ void CDemoLine::SubmitDraw(IDrawableListener *listener) {
         SetTexPlttBase((u16) palette->mVramKey << 3, palette->mFormat);
         reg_G3_POLYGON_ATTR = mAlpha << 0x10 | 0xc0;
         G3_Color(mColor);
-        G3_Begin(2);
+        G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
         {
             s32 x = mPoints[0].mX >> 0xc;
             s32 y = mPoints[0].mY >> 0xc;
             DrawCircleVertices(x, y);
         }
-        G3_Begin(2);
+        G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
         {
             s32 x = (&mPoints[mPointCount])[-1].mX >> 0xc;
             s32 y = (&mPoints[mPointCount])[-1].mY >> 0xc;
             DrawCircleVertices(x, y);
         }
-        G3_Begin(3);
+        G3_Begin(GX_BEGIN_QUAD_STRIP);
 
         s32 previousLeftX;
         s32 previousLeftY;

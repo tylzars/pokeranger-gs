@@ -320,7 +320,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mState = POKE_PORT_STATE_WAIT_POKEMON_MOVE;
             mSpeakerActor->mDrawImp.ClearOutline();
             mSelectedActor->StartMoveBySpeed(&Vec2WithConstructors(0x10e000, 0x96000), 0x2000);
-            mSelectedActor->SetFacingMode(1, NULL);
+            mSelectedActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             mSelectedActor->SetAnim(2, 0);
             gSoundManager.StartStreamTwin(mPokemons[mSelectedIndex].mBrowserNumber, 0x40);
             return;
@@ -425,7 +425,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                                 pokemon->SetPosition(context->GetPlayer(-1)->GetPosition());
                                 pokemon->mHeightMotion.mBaseHeight = joinParam->mBaseHeight << 12;
                                 pokemon->SetAnim(1, 0);
-                                pokemon->SetFacingMode(1, NULL);
+                                pokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                                 pokemon->SetTouchRect(joinParam->mBodyX, joinParam->mBodyY, joinParam->mBodyWidth,
                                                       joinParam->mBodyHeight);
                                 pokemon->mPokemonId = joinPokemonId;

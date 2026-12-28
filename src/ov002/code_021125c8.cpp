@@ -19,7 +19,7 @@ void CCommuFieldAuthoringEventState::Enter(CFieldContext *contextArg) {
     context->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
                             ~(FIELD_ACTIVE_PARTY_UPDATE | FIELD_ACTIVE_PARTY_DRAW | FIELD_ACTIVE_WILD_DRAW);
     mScriptRunner.Init(mScriptStack, 0x80);
-    context->GetPlayer(-1)->SetFacingMode(1, NULL);
+    context->GetPlayer(-1)->SetFacingMode(ACTOR_FACING_MOVE, NULL);
     mUnused54 = 0;
     state = &gCommuData.mPlayers[(u8) gCommuDataManager->GetAid()].mPlayerState;
     state->mState &= COMMU_PLAYER_MOVE_MASK;
@@ -163,5 +163,5 @@ void CCommuFieldAuthoringEventState::DrawState() {}
 void CCommuFieldAuthoringEventState::Leave(CFieldContext *context) {
     gFieldEventActorManage.RemoveAllActors();
     context->mStateDataManage.DeleteAllData();
-    (context->GetPlayer(-1))->SetFacingMode(0, NULL);
+    (context->GetPlayer(-1))->SetFacingMode(ACTOR_FACING_FIXED, NULL);
 }

@@ -40,7 +40,7 @@ void CFieldUpperNormal::InitDisplay() {
 struct Vec2 gPlayerIconPosition = {0x42, 0xad};
 
 void CFieldUpperNormal::InitSubScreen() {
-    GXS_SetGraphicsMode(0);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     u32 dispcnt = reg_GXS_DB_DISPCNT & 0xffcfffef;
@@ -48,7 +48,7 @@ void CFieldUpperNormal::InitSubScreen() {
     BgControl bgControl;
     struct BgControlParams params;
 
-    bgControl.SetBg(4);
+    bgControl.SetBg(BG_SUB_0);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -56,7 +56,7 @@ void CFieldUpperNormal::InitSubScreen() {
     params.mCharBase = 0;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(5);
+    bgControl.SetBg(BG_SUB_1);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -64,7 +64,7 @@ void CFieldUpperNormal::InitSubScreen() {
     params.mCharBase = 0;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(6);
+    bgControl.SetBg(BG_SUB_2);
     params.mKind = 0;
     params.mScreenBase = 0;
     params.mSizeCode = BG_SIZE_256X256;
@@ -76,7 +76,7 @@ void CFieldUpperNormal::InitSubScreen() {
     params.mCharBase = 1;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     params.mExtPlttSlot = 0;
     params.mAreaOver = 0;
     params.mKind = BG_KIND_TEXT;
@@ -85,10 +85,10 @@ void CFieldUpperNormal::InitSubScreen() {
     params.mCharBase = 0;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    SetBgPriority(4, 0);
-    SetBgPriority(5, 1);
-    SetBgPriority(6, 2);
-    SetBgPriority(7, 3);
+    SetBgPriority(BG_SUB_0, 0);
+    SetBgPriority(BG_SUB_1, 1);
+    SetBgPriority(BG_SUB_2, 2);
+    SetBgPriority(BG_SUB_3, 3);
     GXS_SetVisiblePlane(GX_PLANEMASK_ALL);
     SetupWindows();
     OS_WaitVBlankIntr();

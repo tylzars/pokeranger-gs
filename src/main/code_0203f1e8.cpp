@@ -20,7 +20,7 @@ void CFieldTargetLine::SubmitDraw(IDrawableListener *listener) {
     s32 dy = cos * 3;
     s32 dx = sin * 3;
     G3_Color(mColor);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Vtx((mStartX - dx) >> 12, (mStartY + dy) >> 12, 0);
     G3_VtxXY((mEndX - dx) >> 12, (mEndY + dy) >> 12);
     G3_VtxXY((mEndX + dx) >> 12, (mEndY - dy) >> 12);

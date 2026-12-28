@@ -50,7 +50,7 @@ void CWaterEnemyObject::Update(s32 frames) {
             break;
     }
     if (mFlags & WATER_ENEMY_FACES_MOVEMENT) {
-        SetFacingMode(1, NULL);
+        SetFacingMode(ACTOR_FACING_MOVE, NULL);
     } else if ((mFlags & WATER_ENEMY_NO_AUTO_FACING) == 0) {
         UpdateFacing();
     }

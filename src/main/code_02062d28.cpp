@@ -177,7 +177,7 @@ void CTutorialManage::PlaceActorObject(s32 objectId, s32 fileId, s32 x, s32 y, s
     object->SetPositionXY(x, y);
     object->mUsesFixedSortKey = TRUE;
     object->mFixedSortKey = sortKey;
-    object->SetFacingMode(0, NULL);
+    object->SetFacingMode(ACTOR_FACING_FIXED, NULL);
     object->Enable();
     RestoreHeap();
 }

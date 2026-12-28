@@ -579,7 +579,7 @@ static inline void StartHop(CFieldPokemon *pokemon, const struct Vec2 &start, co
     pokemon->mShownMoveFrames = 0x20;
     pokemon->mHeightMotion.StartJump(0x14000, 0x20, 0);
     pokemon->SetFacingAngle(FX_Atan2Idx(pokemon->mHopYPerFrame, pokemon->mHopXPerFrame));
-    pokemon->SetFacingMode(0, NULL);
+    pokemon->SetFacingMode(ACTOR_FACING_FIXED, NULL);
     pokemon->mFieldFlags = pokemon->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
     pokemon->CActor::SetAnim(2, 1);
 }
@@ -625,7 +625,7 @@ void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
                     mShownMoveFrames = 0xa;
                 }
             }
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             break;
         case SHOWN_MOVE_SWITCH:
             if (mShownMoveFrames <= 0) {

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "bg_numbers.h"
 #include "unk_plain_types.h"
 #include "code_0206a008.h"
 #include "main/code_0200c14c.h"

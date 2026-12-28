@@ -27,7 +27,7 @@ CNameEntryUsScene::~CNameEntryUsScene() {}
 void CNameEntryUsScene::InitGraphics() {
     gBinaryFileLoadManage->SetAsync(0, "NameEntryUsScene.cpp", 0x3d, __FUNCTION__);
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 0, 0);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
     GX_SetBankForTex(VRAM_BANK_NONE);
     GX_SetBankForTexPltt(VRAM_BANK_NONE);
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
@@ -37,7 +37,7 @@ void CNameEntryUsScene::InitGraphics() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    bgControl.SetBg(0);
+    bgControl.SetBg(BG_MAIN_0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -45,7 +45,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(1);
+    bgControl.SetBg(BG_MAIN_1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -53,7 +53,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(2);
+    bgControl.SetBg(BG_MAIN_2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -61,7 +61,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(3);
+    bgControl.SetBg(BG_MAIN_3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -69,17 +69,17 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    SetBgPriority(1, 0);
-    SetBgPriority(2, 1);
-    SetBgPriority(0, 2);
-    SetBgPriority(3, 3);
+    SetBgPriority(BG_MAIN_1, 0);
+    SetBgPriority(BG_MAIN_2, 1);
+    SetBgPriority(BG_MAIN_0, 2);
+    SetBgPriority(BG_MAIN_3, 3);
     GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GXS_SetGraphicsMode(0);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
-    bgControl.SetBg(4);
+    bgControl.SetBg(BG_SUB_0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -87,7 +87,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(5);
+    bgControl.SetBg(BG_SUB_1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -95,7 +95,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(6);
+    bgControl.SetBg(BG_SUB_2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -103,7 +103,7 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -111,10 +111,10 @@ void CNameEntryUsScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    SetBgPriority(4, 0);
-    SetBgPriority(5, 1);
-    SetBgPriority(6, 2);
-    SetBgPriority(7, 3);
+    SetBgPriority(BG_SUB_0, 0);
+    SetBgPriority(BG_SUB_1, 1);
+    SetBgPriority(BG_SUB_2, 2);
+    SetBgPriority(BG_SUB_3, 3);
     GXS_SetVisiblePlane(GX_PLANEMASK_BG3);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();

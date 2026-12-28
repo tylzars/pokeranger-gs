@@ -1,5 +1,6 @@
 #pragma once
 
+#include "bg_numbers.h"
 #include "types.h"
 
 // loads a block to its place in video memory

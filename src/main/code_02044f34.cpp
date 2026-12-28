@@ -49,7 +49,7 @@ CCommuScene::~CCommuScene() {
 
 void CCommuScene::InitGraphics() {
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 3, 0);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BG0_AS_2D);
     GX_SetBankForTex(VRAM_BANK_NONE);
     GX_SetBankForTexPltt(VRAM_BANK_NONE);
     GX_SetBankForBG(VRAM_BANK_C);
@@ -62,7 +62,7 @@ void CCommuScene::InitGraphics() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    bgControl.SetBg(2);
+    bgControl.SetBg(BG_MAIN_2);
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
     bgParams.mCharBase = 0;
@@ -71,16 +71,16 @@ void CCommuScene::InitGraphics() {
     bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 7;
     bgControl.SetControl(&bgParams);
-    SetBgPriority(0, 3);
-    SetBgPriority(1, 2);
-    SetBgPriority(2, 1);
-    SetBgPriority(3, 0);
-    SetBgPriority(4, 3);
-    SetBgPriority(5, 2);
-    SetBgPriority(6, 1);
-    SetBgPriority(7, 0);
+    SetBgPriority(BG_MAIN_0, 3);
+    SetBgPriority(BG_MAIN_1, 2);
+    SetBgPriority(BG_MAIN_2, 1);
+    SetBgPriority(BG_MAIN_3, 0);
+    SetBgPriority(BG_SUB_0, 3);
+    SetBgPriority(BG_SUB_1, 2);
+    SetBgPriority(BG_SUB_2, 1);
+    SetBgPriority(BG_SUB_3, 0);
     GX_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
     bgParams.mKind = BG_KIND_TEXT;

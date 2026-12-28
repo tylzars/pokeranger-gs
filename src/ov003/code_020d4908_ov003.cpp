@@ -153,7 +153,7 @@ void CCaptureParticle::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x1f, 0x1f, 0);
     G3_Color(mColor);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Vtx(-2, -2, 0);
     reg_G3_VTX_XY = 0x10002fffe;
     reg_G3_VTX_XY = -0xfffdfffe;

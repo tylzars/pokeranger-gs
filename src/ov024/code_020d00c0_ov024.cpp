@@ -27,7 +27,7 @@ CPlayerSelectScene::~CPlayerSelectScene() {}
 void CPlayerSelectScene::InitGraphics() {
     InitRandom();
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
     gDisplaySystem.InitTexturePool(3);
     gDisplaySystem.InitPalettePool(0x20);
     GX_SetBankForBG(VRAM_BANK_D);

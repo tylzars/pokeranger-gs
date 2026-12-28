@@ -35,7 +35,7 @@ void CSubMap001Scene::InitGraphics() {
     isAsync = GetLoadManage()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "SubMap001Scene.cpp", 0x4a, __FUNCTION__);
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 0, 0);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
     GX_SetBankForTex(VRAM_BANK_NONE);
     GX_SetBankForTexPltt(VRAM_BANK_NONE);
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
@@ -45,7 +45,7 @@ void CSubMap001Scene::InitGraphics() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    bgControl.SetBg(0);
+    bgControl.SetBg(BG_MAIN_0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -53,7 +53,7 @@ void CSubMap001Scene::InitGraphics() {
     bgParams.mCharBase = 3;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(1);
+    bgControl.SetBg(BG_MAIN_1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -61,7 +61,7 @@ void CSubMap001Scene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(2);
+    bgControl.SetBg(BG_MAIN_2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -69,7 +69,7 @@ void CSubMap001Scene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(3);
+    bgControl.SetBg(BG_MAIN_3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -77,10 +77,10 @@ void CSubMap001Scene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    SetBgPriority(0, 0);
-    SetBgPriority(1, 1);
-    SetBgPriority(2, 2);
-    SetBgPriority(3, 3);
+    SetBgPriority(BG_MAIN_0, 0);
+    SetBgPriority(BG_MAIN_1, 1);
+    SetBgPriority(BG_MAIN_2, 2);
+    SetBgPriority(BG_MAIN_3, 3);
     GX_SetVisiblePlane(GX_PLANEMASK_ALL);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     if (mShowsPokemonDetail == 0) {

@@ -83,17 +83,17 @@ void CEnvEffectWaterGameFilter::SubmitDraw(IDrawableListener *listener) {
 
     if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
         MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
         scaleY = mScaleY;
         G3_Scale(mScaleX, scaleY, 0);
         scrollY = mScrollY;
         G3_Translate(0, scrollY, 0);
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         MI_SendGXCommand(3, mQuadLists[0], mQuadListSizes[0]);
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
     }
     if (listener != NULL) {
         listener->OnDrawDone();

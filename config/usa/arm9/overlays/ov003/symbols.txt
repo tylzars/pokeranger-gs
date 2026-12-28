@@ -1952,7 +1952,7 @@ _ZN13StaffrollText4InitEP17LoadedMessageFile kind:function(arm,size=0x140) addr:
 _ZN13StaffrollText7ReleaseEv kind:function(arm,size=0x18) addr:0x021193dc
 _ZN13StaffrollText6UpdateEi kind:function(arm,size=0x194) addr:0x021193f4
 _ZN13StaffrollText17UpdateAfterVBlankEv kind:function(arm,size=0x30) addr:0x02119588
-@5231 kind:data(any) addr:0x021195b8 local
+@5232 kind:data(any) addr:0x021195b8 local
 @7176 kind:data(any) addr:0x021195d0 local
 gPichuSupportRollSettings kind:data(any) addr:0x021195e0
 gPichuSupportSkillSettings kind:data(any) addr:0x021195e8
@@ -2082,10 +2082,10 @@ __sinit_code_0211a6a8.cpp kind:function(arm,size=0x4) addr:0x0211a6a8 local
 .p__sinit_code_0211a6a8.cpp kind:data(word) addr:0x0211a754 local
 _ZTI13CCaptureScene kind:data(any) addr:0x0211a760 weak
 _ZTS13CCaptureScene kind:data(any) addr:0x0211a76c weak
-__FUNCTION__$5278 kind:data(any) addr:0x0211a77c local
-__FUNCTION__$5259 kind:data(byte[17]) addr:0x0211a78c local
+__FUNCTION__$5279 kind:data(any) addr:0x0211a77c local
+__FUNCTION__$5260 kind:data(byte[17]) addr:0x0211a78c local
 _ZTV13CCaptureScene kind:data(any) addr:0x0211a7a0
-@5479 kind:data(byte[17]) addr:0x0211a7e4 local
+@5480 kind:data(byte[17]) addr:0x0211a7e4 local
 _ZTI25CCaptureCommandManageData kind:data(any) addr:0x0211a7f8 weak
 _ZTI21CCaptureCommandManage kind:data(any) addr:0x0211a800 weak
 _ZTV25CCaptureCommandManageData kind:data(any) addr:0x0211a80c weak
@@ -2438,7 +2438,7 @@ _ZTS17CStaffrollContext kind:data(any) addr:0x0211dd84 weak
 _ZTV17CStaffrollContext kind:data(any) addr:0x0211dd98
 @6705 kind:data(byte[21]) addr:0x0211ddc4 local
 gCaptureContext kind:bss addr:0x0211dde0
-@5226 kind:bss addr:0x0211dde4 local
+@5227 kind:bss addr:0x0211dde4 local
 gCaptureCamera kind:bss addr:0x0211ddf0
 gCaptureParentInfo kind:bss(size=0x2c) addr:0x0211de04
 gCaptureParentSnapshot kind:bss(size=0x100) addr:0x0211de30

@@ -280,9 +280,9 @@ void CEnvEffectStormSmoke::SubmitDraw(IDrawableListener *listener) {
             if (entry) {
                 struct SmokePuff *puff = entry->mPuff;
                 if (puff->mAlpha != 0) {
-                    G3_MtxMode(3);
+                    G3_MtxMode(GX_MTXMODE_TEXTURE);
                     G3_Identity();
-                    G3_MtxMode(1);
+                    G3_MtxMode(GX_MTXMODE_POSITION);
                     mMaterial.mPolygonId = 0x20;
                     mMaterial.mAlpha = puff->mAlpha;
                     BuildMaterial(&mMaterial);

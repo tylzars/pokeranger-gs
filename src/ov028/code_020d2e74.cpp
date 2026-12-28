@@ -95,13 +95,13 @@ void DemoCamera::UpdateMatrices() {
 }
 
 void LoadCameraMatrices(DemoCamera *camera) {
-    G3_MtxMode(0);
+    G3_MtxMode(GX_MTXMODE_PROJECTION);
     G3_LoadMtx44(&camera->mProjectionMtx);
     reg_G3_MTX_STORE = 0;
-    G3_MtxMode(2);
+    G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     G3_LoadMtx43(&camera->mViewMtx);
     reg_G3_MTX_STORE = 0;
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     G3_Scale(0x1000000, 0x1000000, 0x1000000);
     G3_Translate(0, 0, 0);
     reg_G3_MTX_STORE = 0;

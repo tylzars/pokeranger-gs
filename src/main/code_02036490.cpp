@@ -50,7 +50,7 @@ void CEnvEffectSnowFilter::SubmitDraw(IDrawableListener *listener) {
         }
         self->BuildMaterial(&self->mMaterial);
         MI_SendGXCommand(3, self->mMaterialList, self->mMaterialListSize);
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
         scaleY = self->mScaleY;
         G3_Scale(self->mScaleX, scaleY, 0);
@@ -59,11 +59,11 @@ void CEnvEffectSnowFilter::SubmitDraw(IDrawableListener *listener) {
         offsetY = -(scroll % 0x800) * 0x1000;
         offsetX = (scroll % 0x800) * 0x1000;
         G3_Translate(offsetX, offsetY, 0);
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
     }
     if (!listener) {
         return;

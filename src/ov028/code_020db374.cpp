@@ -23,10 +23,10 @@ void LoadDemoBlinkingMessage(DemoBlinkingMessage *message) {
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, TEXT_PALETTE_FILE_WHITE);
     gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xe, TEXT_PALETTE_FILE_WHITE);
     mainText = new CBGText();
-    mainText->SetupBg(2, 2, 1);
+    mainText->SetupBg(BG_MAIN_2, 2, 1);
     mainText->InitBoxes(1);
     subText = new CBGText();
-    subText->SetupBg(4, 0xf, 1);
+    subText->SetupBg(BG_SUB_0, 0xf, 1);
     subText->InitBoxes(1);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e04;

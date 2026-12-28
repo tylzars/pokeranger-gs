@@ -140,9 +140,9 @@ s32 CFieldPartyManage::UpdatePartyActors(s32 frameStep) {
             setsFacing = (state->mFollowFlags & COMPANION_FLAG_SETS_FACING) != 0;
             if (setsFacing != 0) {
                 state->mFollowFlags = state->mFollowFlags & ~COMPANION_FLAG_SETS_FACING;
-                pokemon->SetFacingMode(0, NULL);
+                pokemon->SetFacingMode(ACTOR_FACING_FIXED, NULL);
                 pokemon->Update(frameStep);
-                pokemon->SetFacingMode(1, NULL);
+                pokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             } else {
                 pokemon->Update(frameStep);
             }

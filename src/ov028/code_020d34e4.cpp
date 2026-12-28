@@ -611,7 +611,7 @@ CDemoObject *CDemoObjectManage::SpawnObject(s32 index, s32 fileId, s32 kindMask,
         object->Enable();
         object->SetAnim(1, 0);
         object->mState = DEMO_OBJECT_STATE_IDLE;
-        object->SetFacingMode(0, NULL);
+        object->SetFacingMode(ACTOR_FACING_FIXED, NULL);
     }
     return object;
 }
@@ -685,7 +685,7 @@ CDemoObject *CDemoObjectManage::SpawnTextureObject(s32 index, s32 textureFileId)
         object->mTextureDraw.mTextureData = textureData;
         object->Enable();
         object->mState = DEMO_OBJECT_STATE_IDLE;
-        object->SetFacingMode(0, NULL);
+        object->SetFacingMode(ACTOR_FACING_FIXED, NULL);
         object->mFlags = object->mFlags | DEMO_OBJECT_TEXTURE_DRAW;
         polygonId = (index & 0xf) + 3;
         object->mTextureDraw.mPolygonId = polygonId;

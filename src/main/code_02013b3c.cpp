@@ -1103,7 +1103,7 @@ s32 CLargeBmpMapLayerObjects::SetupDraw(s32 depth, struct Vec2 *position) {
     offset.mY -= 0x60000;
     mScreenX = offset.mX >> 12;
     mScreenY = offset.mY >> 12;
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     G3_PushMtx();
     G3_Identity();
     G3_Translate(0x80000, 0x60000, mDepth);
@@ -1139,10 +1139,10 @@ void CLargeBmpMapLayerObjects::SubmitDraw(IDrawableListener *listener) {
     u8 projection[64];
 
     MTX_Identity44_(projection);
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
     G3_Translate(0, 0, 0);
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mAlpha, 0);
     object = mFirstObject;
     switch ((s32) object) {
@@ -1157,7 +1157,7 @@ void CLargeBmpMapLayerObjects::SubmitDraw(IDrawableListener *listener) {
                 bottom = (s16) (y + 0x20);
                 G3_TexImageParam((enum G3TexFormat) mTexFormat, G3_TEX_GEN_TEXCOORD, G3_TEX_SIZE_S_32, G3_TEX_SIZE_T_32,
                                  G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, object->mTexAddress);
-                G3_Begin(1);
+                G3_Begin(GX_BEGIN_QUADS);
                 leftCoord = (s16) x;
                 topCoord = (s16) y;
                 reg_G3_TEXCOORD = 0;

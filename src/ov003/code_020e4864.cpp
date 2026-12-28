@@ -1081,7 +1081,7 @@ void CCaptureStylerLine::DrawNormal() {
         width = 4;
     }
     G3_Color(mColor);
-    G3_Begin(3);
+    G3_Begin(GX_BEGIN_QUAD_STRIP);
     u32 start = mStartIndex;
     if (start >= mCapacity) {
         start -= mCapacity;
@@ -1133,7 +1133,7 @@ void CCaptureStylerLine::DrawCharged() {
     if (mPointCount < 2) {
         return;
     }
-    G3_Begin(3);
+    G3_Begin(GX_BEGIN_QUAD_STRIP);
     u32 start = mStartIndex;
     if (start >= mCapacity) {
         start -= mCapacity;
@@ -1178,7 +1178,7 @@ void CCaptureStylerLine::DrawHighCharged() {
     if (mPointCount < 2) {
         return;
     }
-    G3_Begin(3);
+    G3_Begin(GX_BEGIN_QUAD_STRIP);
     u32 start = mStartIndex;
     if (start >= mCapacity) {
         start -= mCapacity;

@@ -60,8 +60,8 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
             gCommuData.mSyncSteps[dataManager->GetAid()] = COMMU_SYNC_STEP_SEND_LIST;
             SetRequest(COMMU_REQUEST_SYNC, 0);
             mGameOverStep = COMMU_GAME_OVER_STEP_WAIT_FADE_OUT;
-            faders->StartFadeOut(1, 0x3c, 1);
-            faders->StartFadeOut(0, 0x3c, 1);
+            faders->StartFadeOut(1, 0x3c, FADE_COLOR_BLACK);
+            faders->StartFadeOut(0, 0x3c, FADE_COLOR_BLACK);
             break;
         case COMMU_GAME_OVER_STEP_WAIT_FADE_OUT:
             if (faders->IsFading(0) != FALSE) {

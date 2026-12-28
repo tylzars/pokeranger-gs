@@ -149,11 +149,11 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    GXS_SetGraphicsMode(0);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
-    bgControl.SetBg(4);
+    bgControl.SetBg(BG_SUB_0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -161,7 +161,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(5);
+    bgControl.SetBg(BG_SUB_1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -169,7 +169,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(6);
+    bgControl.SetBg(BG_SUB_2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_512X256;
@@ -177,7 +177,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -185,10 +185,10 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    SetBgPriority(4, 0);
-    SetBgPriority(5, 1);
-    SetBgPriority(6, 2);
-    SetBgPriority(7, 3);
+    SetBgPriority(BG_SUB_0, 0);
+    SetBgPriority(BG_SUB_1, 1);
+    SetBgPriority(BG_SUB_2, 2);
+    SetBgPriority(BG_SUB_3, 3);
     GXS_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
 }
 

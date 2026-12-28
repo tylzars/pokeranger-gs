@@ -169,7 +169,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mActors[1]->mHeightMotion.mBaseHeight = mSecondActorHeight << 0xc;
             mActors[1]->SetData(mActorData[1], NULL);
             mActors[1]->SetFacingAngle(0);
-            mActors[1]->SetFacingMode(1, NULL);
+            mActors[1]->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             mState = RIDE_POKEMON_STATE_SHOW_SECOND;
             break;
         case RIDE_POKEMON_STATE_SHOW_SECOND:

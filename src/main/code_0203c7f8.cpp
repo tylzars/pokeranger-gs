@@ -194,13 +194,13 @@ void CEnvEffectMorpthPrimTri::SubmitDraw(IDrawableListener *listener) {
     mMaterial.mPolygonId = polygonId;
     BuildMaterial(&mMaterial);
     MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
     scaleY = mTexScaleY;
     G3_Scale(mTexScaleX, scaleY, 0);
     translateY = mScrollY;
     G3_Translate(mScrollX, translateY, 0);
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     width = mMorph.mWidth;
     height = mMorph.mHeight;
     centerX = width / 2;

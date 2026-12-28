@@ -443,7 +443,7 @@ void CDemoObject::CDraw::SubmitDraw(IDrawableListener *listener) {
     height = 8 << sizeTexture->mHeightCode;
     s32 halfWidth = width >> 1;
     s32 halfHeight = height >> 1;
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_TexCoord(0, 0);
     G3_Vtx(-halfWidth, -halfHeight, 0);
     G3_TexCoord(width << 12, 0);

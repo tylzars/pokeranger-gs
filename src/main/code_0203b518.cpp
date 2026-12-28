@@ -256,9 +256,9 @@ void CEnvEffectEmitPrim::SubmitDraw(IDrawableListener *listener) {
     if (self->mQuadListSizes[0] != 0 && self->mVisible == TRUE) {
         MI_SendGXCommand(3, self->mMaterialList, self->mMaterialListSize);
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         pivotX = FX_Mul(self->mPivotX * 0x1000, self->mScaleAnim.mValues.mScaleX) >> 12;
         pivotY = FX_Mul(self->mPivotY * 0x1000, self->mScaleAnim.mValues.mScaleY) >> 12;
         G3_Translate(self->mX, self->mY, 0);
@@ -273,9 +273,9 @@ void CEnvEffectEmitPrim::SubmitDraw(IDrawableListener *listener) {
         G3_Translate(-pivotX, -pivotY, 0);
         G3_Scale(self->mScaleAnim.mValues.mScaleX, self->mScaleAnim.mValues.mScaleY, 0x1000);
         MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfef;
     }
     if (!listener) {

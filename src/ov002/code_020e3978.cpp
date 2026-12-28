@@ -137,7 +137,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetData(mActorData, NULL);
             mActor->SetAnim(1, 0);
             mActor->SetFacingAngle(0x6000);
-            mActor->SetFacingMode(1, NULL);
+            mActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             if (context->mMapKind == MAP_KIND_UNDERSEA) {
                 mActor->mShadow.Disable();
             } else {

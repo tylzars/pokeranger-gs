@@ -223,15 +223,15 @@ void CEnvEffectPrimTri::SubmitDraw(IDrawableListener *listener) {
     if (self->mVisible != TRUE) {
         return;
     }
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     MI_SendGXCommand(3, self->mMaterialList, self->mMaterialListSize);
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
     scaleY = self->mTexScaleY;
     G3_Scale(self->mTexScaleX, scaleY, 0);
     translateY = self->mScrollY;
     G3_Translate(self->mScrollX, translateY, 0);
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     MI_SendGXCommand(3, self->mQuadLists[0], self->mQuadListSizes[0]);
     if (!listener) {
         return;

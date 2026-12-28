@@ -19,7 +19,7 @@ SkyMapMarker::~SkyMapMarker() {}
 CSkyUpperFreeFlight::~CSkyUpperFreeFlight() {}
 
 void CSkyUpperFreeFlight::InitDisplay() {
-    GXS_SetGraphicsMode(0);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);

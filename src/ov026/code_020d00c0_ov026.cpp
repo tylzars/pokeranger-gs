@@ -10,20 +10,20 @@ CMultiPlayScrollMenuScene::~CMultiPlayScrollMenuScene() {}
 
 void CMultiPlayScrollMenuScene::SetBgPriorities() {
     if (mPriorityLayout == 1) {
-        SetBgPriority(1, 0);
-        SetBgPriority(2, 1);
-        SetBgPriority(0, 2);
-        SetBgPriority(3, 3);
+        SetBgPriority(BG_MAIN_1, 0);
+        SetBgPriority(BG_MAIN_2, 1);
+        SetBgPriority(BG_MAIN_0, 2);
+        SetBgPriority(BG_MAIN_3, 3);
     } else {
-        SetBgPriority(1, 1);
-        SetBgPriority(0, 2);
-        SetBgPriority(2, 2);
-        SetBgPriority(3, 3);
+        SetBgPriority(BG_MAIN_1, 1);
+        SetBgPriority(BG_MAIN_0, 2);
+        SetBgPriority(BG_MAIN_2, 2);
+        SetBgPriority(BG_MAIN_3, 3);
     }
-    SetBgPriority(4, 0);
-    SetBgPriority(5, 1);
-    SetBgPriority(6, 2);
-    SetBgPriority(7, 3);
+    SetBgPriority(BG_SUB_0, 0);
+    SetBgPriority(BG_SUB_1, 1);
+    SetBgPriority(BG_SUB_2, 2);
+    SetBgPriority(BG_SUB_3, 3);
 }
 
 void CMultiPlayScrollMenuScene::RequestScene(s32 nextSceneId) {

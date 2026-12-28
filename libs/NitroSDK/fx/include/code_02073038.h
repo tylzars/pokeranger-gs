@@ -1,5 +1,6 @@
 #pragma once
 
+#include "gx_display_modes.h"
 #include "registers.h"
 
 #ifdef __cplusplus

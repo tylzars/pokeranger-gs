@@ -285,9 +285,9 @@ void CEnvEffectEncounter::SubmitDraw(IDrawableListener *listener) {
                             particle->mAlpha = effectAlpha;
                         }
                         if (particle->mAlpha != 0) {
-                            G3_MtxMode(3);
+                            G3_MtxMode(GX_MTXMODE_TEXTURE);
                             G3_Identity();
-                            G3_MtxMode(1);
+                            G3_MtxMode(GX_MTXMODE_POSITION);
                             mMaterial.mPolygonId = (0x20 - groupIndex);
                             mMaterial.mAlpha = particle->mAlpha;
                             BuildMaterial(&mMaterial);
@@ -314,9 +314,9 @@ void CEnvEffectEncounter::SubmitDraw(IDrawableListener *listener) {
             }
         }
     }
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     doneListener = savedListener;
     if (!doneListener) {
         return;

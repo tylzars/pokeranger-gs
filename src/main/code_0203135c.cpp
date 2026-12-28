@@ -234,9 +234,9 @@ void CEnvEffectAvalanche::DrawParticles(s32 first, s32 end) {
         i++;
         G3_PopMtx(1);
     }
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
 }
 
 void CEnvEffectAvalanche::DrawTrails() {
@@ -263,9 +263,9 @@ void CEnvEffectAvalanche::DrawTrails() {
         G3_PopMtx(1);
         sprite++;
     }
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
 }
 
 void CEnvEffectAvalanche::SubmitDraw(IDrawableListener *listener) {

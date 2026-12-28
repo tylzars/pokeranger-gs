@@ -109,7 +109,7 @@ void CMultiPlayQuestStartScene::SetTarget(s32 targetKind, s32 pokemonId, s32 tar
 }
 
 void CMultiPlayQuestStartScene::SetGraphicsModes() {
-    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
 }
 
 void CMultiPlayQuestStartScene::SetupVram() {

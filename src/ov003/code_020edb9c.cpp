@@ -156,7 +156,7 @@ void CCapturePokemon::ResetAction() {
     mShownPoints = 0;
     SetAnim(1, 0);
     SetFacingAngle(0x6000);
-    SetFacingMode(1, NULL);
+    SetFacingMode(ACTOR_FACING_MOVE, NULL);
     mMover.mMoveKind = MOVER_KIND_HOLD;
     mMover.mMoveFrameCount = mMover.mMoveFrames = 0;
     ClearRecord();
@@ -1254,7 +1254,7 @@ void CCapturePokemon::StartCapture() {
 
     mCaptureTimer = 0x3c;
     SetAnim(1, 0);
-    SetFacingMode(1, NULL);
+    SetFacingMode(ACTOR_FACING_MOVE, NULL);
     mAnimSpeed = 0;
     mMover.HoldPosition();
     SetFacingAngle(mFacingAngle);
@@ -1377,7 +1377,7 @@ void CCapturePokemon::SetSkillStartAnim(s32 slot) {
     if (mSpecialKind != CAPTURE_SPECIAL_KIND_NONE) {
         return;
     }
-    SetFacingMode(1, NULL);
+    SetFacingMode(ACTOR_FACING_MOVE, NULL);
     animKind = mSkillSlots[slot].mAnimKind;
     switch (animKind) {
         case CAPTURE_SKILL_ANIM_START_USE_1:
@@ -1428,19 +1428,19 @@ void CCapturePokemon::SetSkillUseAnim(s32 slot) {
     switch (animKind) {
         case CAPTURE_SKILL_ANIM_START_USE_1:
         case CAPTURE_SKILL_ANIM_START_USE_END_1:
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetAnim(0x10, 1);
             break;
         default:
             break;
         case CAPTURE_SKILL_ANIM_START_USE_2:
         case CAPTURE_SKILL_ANIM_START_USE_END_2:
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetAnim(0x80, 1);
             break;
         case CAPTURE_SKILL_ANIM_START_USE_3:
         case CAPTURE_SKILL_ANIM_START_USE_END_3:
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetAnim(0x400, 1);
             break;
     }
@@ -1456,17 +1456,17 @@ void CCapturePokemon::SetSkillEndAnim(s32 slot) {
     switch (animKind) {
         case CAPTURE_SKILL_ANIM_START_USE_END_1:
         case CAPTURE_SKILL_ANIM_USE_END_1:
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetAnim(0x20, 1);
             return;
         case CAPTURE_SKILL_ANIM_START_USE_END_2:
         case CAPTURE_SKILL_ANIM_USE_END_2:
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetAnim(0x100, 1);
             return;
         case CAPTURE_SKILL_ANIM_START_USE_END_3:
         case CAPTURE_SKILL_ANIM_USE_END_3:
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetAnim(0x800, 1);
             return;
     }
@@ -1703,7 +1703,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
         case CAPTURE_POKEMON_COMMAND_WAIT:
             mAction = CAPTURE_POKEMON_ACTION_WAIT;
             mActionTimer = args->mMove.mFrames;
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetFacingAngle(mFacingAngle);
             if (mSpecialKind == CAPTURE_SPECIAL_KIND_NONE) {
                 SetAnim(1, 0);
@@ -1715,7 +1715,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
         case CAPTURE_POKEMON_COMMAND_FACE:
             mAction = CAPTURE_POKEMON_ACTION_FACE;
             mActionTimer = 3;
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetFacingAngle(args->mHalves[0]);
             SetAnim(1, 0);
             mMover.HoldPosition();
@@ -1724,7 +1724,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
         case CAPTURE_POKEMON_COMMAND_MOVE: {
             mAction = CAPTURE_POKEMON_ACTION_MOVE;
             mActionTimer = args->mMove.mFrames;
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             if (mSpecialKind == CAPTURE_SPECIAL_KIND_NONE) {
                 SetAnim(2, 0);
             }
@@ -1743,7 +1743,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
         case CAPTURE_POKEMON_COMMAND_HEIGHT_MOVE: {
             mAction = CAPTURE_POKEMON_ACTION_MOVE;
             mActionTimer = args->mMove.mFrames;
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             if (mSpecialKind == CAPTURE_SPECIAL_KIND_NONE) {
                 SetAnim(2, 0);
             }
@@ -1763,7 +1763,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
         case CAPTURE_POKEMON_COMMAND_JUMP: {
             mAction = CAPTURE_POKEMON_ACTION_MOVE;
             mActionTimer = args->mMove.mFrames;
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetAnim(2, 0);
             Vec2 jumpGoal;
             jumpGoal.mX = args->mMove.mX << 12;
@@ -1787,7 +1787,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             } else {
                 SetAnim(1, 0);
             }
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetFacingAngle(mFacingAngle);
             mMover.HoldPosition();
             RefreshForNewAction(1);
@@ -1799,7 +1799,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             mTargetX = args->mMove.mX << 12;
             StartHeightChange(args->mMove.mHeight << 12, args->mMove.mFrames);
             SetAnim(1, 0);
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             mMover.HoldPosition();
             RefreshForNewAction(1);
             return TRUE;
@@ -1812,7 +1812,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             s32 moveSpeed = mCaptureParam->mSpeed;
             mActionSpeed = moveSpeed >> ((mStatus & CAPTURE_POKEMON_STATUS_SLOWED) ? 1 : 0);
             mActionStep = CAPTURE_STOP_AND_GO_STEP_MOVING;
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetFacingAngle(args->mHalves[1]);
             SetAnim(2, 0);
             mMover.StartAngleMove(mFacingAngle, mActionSpeed);
@@ -1823,7 +1823,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
         case CAPTURE_POKEMON_COMMAND_SKILL_POSE:
             mAction = CAPTURE_POKEMON_ACTION_SKILL_POSE;
             mActionTimer = args->mMove.mFrames;
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetAnim(8, 1);
             SetFacingAngle(mFacingAngle);
             mMover.HoldPosition();
@@ -1906,7 +1906,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             }
             mActionTimer = args->mMove.mFrames;
             SetAnim(16, 1);
-            SetFacingMode(0, NULL);
+            SetFacingMode(ACTOR_FACING_FIXED, NULL);
             RefreshForNewAction(1);
             UseSkill(mActionArg, mSecondActionArg, mThirdActionArg);
             StartActionScript(this);
@@ -1937,7 +1937,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             mActionTimer = 40;
             mTargetX = args->mMove.mX << 12;
             mTargetY = args->mMove.mY << 12;
-            SetFacingMode(1, NULL);
+            SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetFacingAngle(mFacingAngle);
             mMover.HoldPosition();
             RefreshForNewAction(1);

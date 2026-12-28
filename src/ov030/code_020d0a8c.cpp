@@ -126,8 +126,8 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
 
     switch (mState) {
         case SIGN_MEMO_LIST_STEP_START:
-            fader->StartFadeIn(0, 0x1e, 1);
-            fader->StartFadeIn(1, 0x1e, 1);
+            fader->StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+            fader->StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
             mState = SIGN_MEMO_LIST_STEP_FADE_IN;
             break;
         case SIGN_MEMO_LIST_STEP_FADE_IN:
@@ -143,11 +143,11 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
                 gSoundManager.StartSeqArc(SE_MEN_CLOSE_01);
                 BOOL canEdit = (context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
                 if (canEdit == TRUE) {
-                    fader->StartFadeOut(0, 0x1e, 1);
-                    fader->StartFadeOut(1, 0x1e, 1);
+                    fader->StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                    fader->StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 } else {
-                    fader->StartFadeOut(0, 0x1e, 2);
-                    fader->StartFadeOut(1, 0x1e, 2);
+                    fader->StartFadeOut(0, 0x1e, FADE_COLOR_WHITE);
+                    fader->StartFadeOut(1, 0x1e, FADE_COLOR_WHITE);
                 }
                 mState = SIGN_MEMO_LIST_STEP_LEAVE;
             } else if (input > 0) {
@@ -162,8 +162,8 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
 // the next step (SIGN_MEMO_LIST_STEP_DECIDE) and the row count of the copied rectangle
                 s32 nextStep = 3;
                 QueueScreenRect(0xb, 0xc, 0x18, 0xa, 0x14, 0xc, nextStep);
-                fader->StartFadeOut(0, 0xf, 1);
-                fader->StartFadeOut(1, 0xf, 1);
+                fader->StartFadeOut(0, 0xf, FADE_COLOR_BLACK);
+                fader->StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
                 mState = nextStep;
             }
             break;
@@ -358,11 +358,11 @@ void CSignMemoListState::InitTexts() {
     gCurrentSignMemoContext->LoadMessageFile(MESSAGE_FILE_SIGN_MEMO);
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, TEXT_PALETTE_FILE_WHITE);
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
-    mSignText.SetupBg(2, 4, 3);
+    mSignText.SetupBg(BG_MAIN_2, 4, 3);
     signText = &mSignText;
     signText->InitBoxes(1);
     mSignText.InitBox(0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, FONT_FILE_15, 0);
-    mLabelText.SetupBg(2, 5, 3);
+    mLabelText.SetupBg(BG_MAIN_2, 5, 3);
     labelText = &mLabelText;
     labelText->InitBoxes(3);
     mLabelText.InitBox(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, FONT_FILE_15, 0);

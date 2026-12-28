@@ -365,9 +365,9 @@ void CEnvEffectLenzFlare::SubmitDraw(IDrawableListener *listener) {
                 *(vu16 *) 0x4000340 = 1;
                 flare = mWork->mSprites;
                 while (i < mFlareCount) {
-                    G3_MtxMode(3);
+                    G3_MtxMode(GX_MTXMODE_TEXTURE);
                     G3_Identity();
-                    G3_MtxMode(1);
+                    G3_MtxMode(GX_MTXMODE_POSITION);
                     materialIndex = flare->mMaterialIndex;
                     alphaLimit = mIsSingle == FALSE ? mWork->mAlphaLimit : mAlpha;
                     alpha = flare->mAlpha;

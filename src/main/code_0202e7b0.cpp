@@ -170,13 +170,13 @@ void CEnvEffectStormEdge::Update(u32 elapsed) {
 }
 
 void CEnvEffectStormEdge::SubmitDraw(IDrawableListener *listener) {
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     CEnvEffectBase::SubmitDraw(NULL);
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     if (!listener) {
         return;
     }

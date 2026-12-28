@@ -107,7 +107,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                                    context->GetPlayer(-1)->GetPosition()->mY);
             partner->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
             partner->SetAnim(1, 0);
-            partner->SetFacingMode(1, NULL);
+            partner->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             partner->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
                                   partnerParam->mBodyHeight);
             context->GetCompanions(-1)->AddFollower(partner);
@@ -187,7 +187,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mPartnerActor->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
             mPartnerActor->SetData(mActorData, NULL);
             mPartnerActor->SetAnim(1, 0);
-            mPartnerActor->SetFacingMode(1, NULL);
+            mPartnerActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             mPartnerActor->SetUniformShadowScale(ToShadowScale(partnerParam->mShadowScale));
             mPartnerActor->ShowShadow();
             if (mAddResult == PARTNER_ADD_IN_PARTY) {
@@ -276,7 +276,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->mHeightMotion.mBaseHeight = secondParam->mBaseHeight << 12;
             mSecondActor->SetData(mSecondActorData, NULL);
             mSecondActor->SetAnim(1, 0);
-            mSecondActor->SetFacingMode(1, NULL);
+            mSecondActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             mSecondActor->SetUniformShadowScale(ToShadowScale(secondParam->mShadowScale));
             mSecondActor->ShowShadow();
             if (!gEnvEffectManage.IsEffectTextureLoaded(ENV_EFFECT_POKEMON_TELEPORT)) {

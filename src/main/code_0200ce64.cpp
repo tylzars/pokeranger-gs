@@ -77,7 +77,7 @@ void CRenderer::DrawWrapper() {
 void CRenderer::SetupMatrices() {
     G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, NULL);
     reg_G3_MTX_STORE = 0;
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     MultCameraViewMatrix(mCamera);
     reg_G3_MTX_STORE = 0;

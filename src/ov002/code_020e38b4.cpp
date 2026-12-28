@@ -9,12 +9,12 @@ void CFieldRestartState::Enter(CFieldContext *context) {
     ScreenFaders *screenFaders = &gScreenFaders;
 
     if (screenFaders->IsFadedOut(0) != TRUE) {
-        screenFaders->StartFadeOut(0, 0xf, 1);
+        screenFaders->StartFadeOut(0, 0xf, FADE_COLOR_BLACK);
     }
     if (screenFaders->IsFadedOut(1) == TRUE) {
         return;
     }
-    screenFaders->StartFadeOut(1, 0xf, 1);
+    screenFaders->StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
 }
 
 void CFieldRestartState::Leave(CFieldContext *context) {}

@@ -101,8 +101,8 @@ void CMultiPlayQuestFailureScene::SetGainedPoints(s32 points) {
 }
 
 void CMultiPlayQuestFailureScene::SetGraphicsModes() {
-    GX_SetGraphicsMode(1, 0, 1);
-    GXS_SetGraphicsMode(0);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
 }
 
 void CMultiPlayQuestFailureScene::SetupVram() {

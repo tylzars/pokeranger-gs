@@ -12,9 +12,9 @@ void CFieldToGameOverState::Enter(CFieldContext *context) {
     upper->mReturnFrames = 0;
     context->mUpper->mUsesFade = FALSE;
     if (screenFaders->IsFadedOut(1) != 1 || screenFaders->IsFading(1) != 0) {
-        screenFaders->StartFadeOut(1, 0xb4, 2);
+        screenFaders->StartFadeOut(1, 0xb4, FADE_COLOR_WHITE);
     }
-    screenFaders->StartFadeOut(0, 0xb4, 2);
+    screenFaders->StartFadeOut(0, 0xb4, FADE_COLOR_WHITE);
     context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
     context->mFramesPerUpdate = 2;
 }

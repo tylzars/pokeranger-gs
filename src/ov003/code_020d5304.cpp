@@ -240,7 +240,7 @@ void CCaptureUpper::ChangeScreen(s32 screenKind) {
     if (((faders))->IsFadedOut(1) != 0) {
         return;
     }
-    (faders)->StartFadeOut(1, 0xf, 1);
+    (faders)->StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
 }
 
 void CCaptureUpper::ForceChangeScreen(s32 screenKind) {
@@ -255,7 +255,7 @@ void CCaptureUpper::ForceChangeScreen(s32 screenKind) {
     if (((faders))->IsFadedOut(1) != 0) {
         return;
     }
-    (faders)->StartFadeOut(1, 0xf, 1);
+    (faders)->StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
 }
 
 void CCaptureUpper::UpdateScreenSwitch() {
@@ -322,7 +322,7 @@ void CCaptureUpper::UpdateScreenSwitch() {
             doneScreen = mScreen;
             doneScreen->OnLoaded();
             mSwitchState = CAPTURE_UPPER_SWITCH_FADE_IN;
-            faders->StartFadeIn(1, 0xf, 1);
+            faders->StartFadeIn(1, 0xf, FADE_COLOR_BLACK);
             return;
         case CAPTURE_UPPER_SWITCH_FADE_IN:
             if (faders->IsFading(1) == 0) {

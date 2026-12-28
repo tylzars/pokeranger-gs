@@ -21,7 +21,7 @@ CCommuErrorMessageScene::~CCommuErrorMessageScene() {
 
 void CCommuErrorMessageScene::InitGraphics() {
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
     gDisplaySystem.InitTexturePool(3);
     gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(VRAM_BANK_E);
@@ -34,11 +34,11 @@ void CCommuErrorMessageScene::InitGraphics() {
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gDisplaySystem.EnableDisplays();
-    SetBgPriority(1, 1);
+    SetBgPriority(BG_MAIN_1, 1);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    bgControl.SetBg(4);
+    bgControl.SetBg(BG_SUB_0);
     bgParams.mKind = 0;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -104,8 +104,8 @@ s32 CCommuErrorMessageScene::Update() {
     state = mState;
     switch (state) {
         case COMMU_ERROR_STATE_START:
-            faders->StartFadeIn(0, 0x1e, 1);
-            faders->StartFadeIn(1, 0x1e, 1);
+            faders->StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+            faders->StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
             messageWindow->StartMessage(MESSAGE_FILE_COMMU_FIELD, 0x16, 0, 1, 1, TRUE, 1, FALSE);
             mState = COMMU_ERROR_STATE_MESSAGE;
             break;
@@ -113,8 +113,8 @@ s32 CCommuErrorMessageScene::Update() {
             if (messageWindow->IsMessageActive() == FALSE) {
                 messageWindow->CloseMessageWindow();
                 mState = COMMU_ERROR_STATE_FADE_OUT;
-                (faders)->StartFadeOut(0, 0x1e, 1);
-                (faders)->StartFadeOut(1, 0x1e, 1);
+                (faders)->StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                (faders)->StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             }
             break;
         case COMMU_ERROR_STATE_FADE_OUT:

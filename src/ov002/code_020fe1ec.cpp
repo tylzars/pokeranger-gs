@@ -93,9 +93,9 @@ BOOL CFieldWildPokemon::FindFleeTarget(Vec2 *outTarget) {
         Vec2 *playerPosition = player->GetPosition();
         Vec2 *ownPosition = GetPosition();
         SetFacingAngle(FX_Atan2Idx(ownPosition->mY - playerPosition->mY, ownPosition->mX - playerPosition->mX));
-        SetFacingMode(0, NULL);
+        SetFacingMode(ACTOR_FACING_FIXED, NULL);
     } else {
-        SetFacingMode(1, NULL);
+        SetFacingMode(ACTOR_FACING_MOVE, NULL);
     }
     return TRUE;
 }

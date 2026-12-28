@@ -169,7 +169,7 @@ void CRetryScene::UpdateAfterVBlank() {
 
 void CRetryScene::InitGraphics() {
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
     gDisplaySystem.InitTexturePool(3);
     gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(VRAM_BANK_E);
@@ -182,11 +182,11 @@ void CRetryScene::InitGraphics() {
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gDisplaySystem.EnableDisplays();
-    SetBgPriority(1, 1);
+    SetBgPriority(BG_MAIN_1, 1);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    bgControl.SetBg(4);
+    bgControl.SetBg(BG_SUB_0);
     bgParams.mKind = 0;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;

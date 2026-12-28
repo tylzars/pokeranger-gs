@@ -23,8 +23,8 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
     aid = dataManager->GetAid();
     switch (mJumpStep) {
         case COMMU_JUMP_STEP_START:
-            faders->StartFadeOut(0, 0xf, 1);
-            faders->StartFadeOut(1, 0xf, 1);
+            faders->StartFadeOut(0, 0xf, FADE_COLOR_BLACK);
+            faders->StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
             mJumpStep = COMMU_JUMP_STEP_WAIT_FADE_OUT;
             break;
         case COMMU_JUMP_STEP_WAIT_FADE_OUT:

@@ -146,9 +146,9 @@ void CEnvEffectRoar::SubmitDraw(IDrawableListener *listener) {
 
     keptListener = listener;
     if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         particle = mCenterParticles;
         for (i = 0; i < 3; particle++, i++) {
             G3_PushMtx();
@@ -196,9 +196,9 @@ void CEnvEffectRoar::SubmitDraw(IDrawableListener *listener) {
             }
             G3_PopMtx(1);
         }
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
     }
     if (keptListener) {
         keptListener->OnDrawDone();

@@ -103,7 +103,7 @@ void CCaptureCircle::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mAlpha, 0);
     G3_Color(mColor);
-    G3_Begin(2);
+    G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
     struct LineSegment *segments = mSegments;
     struct Vec2 *segmentSinCos = mSegmentSinCos;
     s32 dy = segmentSinCos[0].mY;

@@ -65,7 +65,7 @@ void CWaterGauge::SubmitDraw(IDrawableListener *listener) {
             barColor = 0x7f75;
         }
         reg_G3_COLOR = barColor;
-        G3_Begin(1);
+        G3_Begin(GX_BEGIN_QUADS);
         G3_Vtx(-8, -5, 2);
         reg_G3_VTX_XY = -0x50000 | (u16) barX;
         reg_G3_VTX_XY = -0x10000 | (u16) barX;
@@ -73,14 +73,14 @@ void CWaterGauge::SubmitDraw(IDrawableListener *listener) {
         G3_End();
     }
     G3_Color(0x1f);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Vtx(-8, -5, 1);
     G3_VtxXY(8, -5);
     G3_VtxXY(8, -1);
     G3_VtxXY(-8, -1);
     G3_End();
     G3_Color(mFrameColor);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Vtx(-9, -6, 0);
     G3_VtxXY(9, -6);
     G3_VtxXY(9, 0);

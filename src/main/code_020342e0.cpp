@@ -132,9 +132,9 @@ void CEnvEffectSpot::SubmitDraw(IDrawableListener *listener) {
     if (mVisible == TRUE) {
         if (mQuadListSizes[0] != 0) {
             for (i = 0; i < 2; i++) {
-                G3_MtxMode(3);
+                G3_MtxMode(GX_MTXMODE_TEXTURE);
                 G3_Identity();
-                G3_MtxMode(1);
+                G3_MtxMode(GX_MTXMODE_POSITION);
                 mMaterial.mTexture = (mTextures[i]);
                 mMaterial.mTexturePalette = (mTexturePalettes[i]);
                 if (i == 0) {
@@ -168,9 +168,9 @@ void CEnvEffectSpot::SubmitDraw(IDrawableListener *listener) {
                 G3_PopMtx(1);
             }
         }
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
     }
     doneListener = keptListener;
     if (!doneListener) {

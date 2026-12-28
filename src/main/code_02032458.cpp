@@ -218,9 +218,9 @@ void CEnvEffectGimickStorm::SubmitDraw(IDrawableListener *listener) {
     keptListener = listener;
     if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
         i = 0;
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         reg_G3_MTX_IDENTITY = i;
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         sprite = mParticleSprites;
         while (i < mParticleCount) {
             G3_PushMtx();
@@ -242,9 +242,9 @@ void CEnvEffectGimickStorm::SubmitDraw(IDrawableListener *listener) {
             sprite++;
             i++;
         }
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
     }
     doneListener = keptListener;
     if (!doneListener) {

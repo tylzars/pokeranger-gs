@@ -204,9 +204,9 @@ void CCommuTextPrimitive::SubmitDraw(IDrawableListener *listener) {
             MI_SendGXCommand(3, commands, self->mMaterialCommandsSize);
         }
         if (self->mQuadCommandsSize != 0) {
-            G3_MtxMode(3);
+            G3_MtxMode(GX_MTXMODE_TEXTURE);
             G3_Identity();
-            G3_MtxMode(1);
+            G3_MtxMode(GX_MTXMODE_POSITION);
             pivotX = FX_Mul(self->mPivotX << 0xc, self->mScaleX) >> 0xc;
             pivotY = FX_Mul(self->mPivotY << 0xc, self->mScaleY) >> 0xc;
             G3_Translate(self->mPositionX, self->mPositionY - 0x26, 0);

@@ -148,7 +148,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     BgControl bgControl;
     struct BgControlParams params;
 
-    bgControl.SetBg(4);
+    bgControl.SetBg(BG_SUB_0);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -156,7 +156,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     params.mCharBase = 3;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(5);
+    bgControl.SetBg(BG_SUB_1);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_512X256;
@@ -164,7 +164,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     params.mCharBase = 1;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(6);
+    bgControl.SetBg(BG_SUB_2);
     params.mColorMode = 0;
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
@@ -173,7 +173,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     params.mCharBase = 1;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -184,8 +184,8 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
 }
 
 void CMultiPlayQuestResultScene::SetGraphicsModes() {
-    GX_SetGraphicsMode(1, 0, 1);
-    GXS_SetGraphicsMode(0);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
 }
 
 void CMultiPlayQuestResultScene::SetupVram() {

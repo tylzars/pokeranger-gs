@@ -429,7 +429,7 @@ BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
     follower->Enable();
     follower->SetPosition(player->GetPosition());
     follower->SetAnim(1, 0);
-    follower->SetFacingMode(1, NULL);
+    follower->SetFacingMode(ACTOR_FACING_MOVE, NULL);
 
     struct PokeParam *param = gPokeParamTable.GetEntry(pokemonId);
 

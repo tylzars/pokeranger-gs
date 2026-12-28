@@ -64,7 +64,7 @@ void CWaterColorFilter::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, mAlpha >> 0xc, 0);
     G3_Color(mColor);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Vtx(0, 0, 0);
     G3_VtxXY(0, 0x100);
     G3_VtxXY(0xc0, 0x100);

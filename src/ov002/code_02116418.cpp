@@ -44,7 +44,7 @@ CReleaseScene::~CReleaseScene() {}
 void CReleaseScene::InitGraphics() {
     gBinaryFileLoadManage->SetAsync(0, "ReleaseScene.cpp", 0x63, __FUNCTION__);
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 3, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BG0_AS_3D);
     gDisplaySystem.InitTexturePool(7);
     gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForBG(VRAM_BANK_D);

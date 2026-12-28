@@ -28,10 +28,10 @@ void CWaterInfoState::Enter(CWaterContext *context) {
     context->mBackground.Reset();
     context->LoadMessageFile(MESSAGE_FILE_SIGN_INPUT);
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
-    mTexts[0].SetupBg(1, 2, 5);
+    mTexts[0].SetupBg(BG_MAIN_1, 2, 5);
     mTexts[0].InitBoxes(1);
     mTexts[0].InitBox(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, FONT_FILE_14, 0);
-    mTexts[1].SetupBg(2, 4, 6);
+    mTexts[1].SetupBg(BG_MAIN_2, 4, 6);
     mTexts[1].InitBoxes(1);
     mTexts[1].InitBox(0, 0xc, 0x18, 6, 0, 1, 0, 0, 0xf, FONT_FILE_14_OTHER, 0);
     gFonts.FindFont(FONT_FILE_14_OTHER);

@@ -176,9 +176,9 @@ void CEnvEffectRain::SubmitDraw(IDrawableListener *listener) {
 
     savedListener = listener;
     if (mQuadListSizes[0] != 0 && mVisible == 1) {
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         drop = mDrops;
         dropAlpha = drop->mAlpha;
         if (dropAlpha > mAlpha) {
@@ -226,9 +226,9 @@ void CEnvEffectRain::SubmitDraw(IDrawableListener *listener) {
             G3_PopMtx(1);
             splash++;
         }
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
     }
     doneListener = savedListener;
     if (!doneListener) {

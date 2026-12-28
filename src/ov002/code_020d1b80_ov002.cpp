@@ -43,7 +43,7 @@ CFieldScene::~CFieldScene() {}
 void CFieldScene::InitGraphics() {
     InitRandom();
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
     gDisplaySystem.InitTexturePool(0xf);
     gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(VRAM_BANK_E);
@@ -56,9 +56,9 @@ void CFieldScene::InitGraphics() {
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gDisplaySystem.EnableDisplays();
-    SetBgPriority(0, 3);
-    SetBgPriority(1, 2);
-    SetBgPriority(3, 0);
+    SetBgPriority(BG_MAIN_0, 3);
+    SetBgPriority(BG_MAIN_1, 2);
+    SetBgPriority(BG_MAIN_3, 0);
 }
 
 static inline BOOL IsValidCheckSum(s32 checkSum) {
@@ -302,11 +302,11 @@ void CFieldScene::LoadResource() {
 
     ScreenFaders *faders = &gScreenFaders;
     if (mContext->mStateId != FIELD_STATE_AUTHORING_EVENT && mContext->mStateId != FIELD_STATE_PARTNER_ADD) {
-        faders->StartFadeIn(0, 30, 0);
-        faders->StartFadeIn(1, 30, 0);
+        faders->StartFadeIn(0, 30, FADE_COLOR_LAST);
+        faders->StartFadeIn(1, 30, FADE_COLOR_LAST);
     } else {
-        faders->StartFadeOut(0, 0, 0);
-        faders->StartFadeOut(1, 0, 0);
+        faders->StartFadeOut(0, 0, FADE_COLOR_LAST);
+        faders->StartFadeOut(1, 0, FADE_COLOR_LAST);
     }
     mContext->mUpdateCount = 0;
 }

@@ -9,10 +9,10 @@ void CFieldToTitleState::Enter(CFieldContext *context) {
     ScreenFaders *screenFaders = &gScreenFaders;
 
     if (screenFaders->IsFadedOut(0) != TRUE && screenFaders->IsFading(0) == 0) {
-        screenFaders->StartFadeOut(0, 0x1e, 1);
+        screenFaders->StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
     }
     if (screenFaders->IsFadedOut(1) != TRUE && screenFaders->IsFading(1) == 0) {
-        screenFaders->StartFadeOut(1, 0x1e, 1);
+        screenFaders->StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
     }
     context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
 }

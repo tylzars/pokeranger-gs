@@ -193,7 +193,7 @@ void CFieldUpper::ChangeScreen(s32 screenKind, s32 isTimed, s32 isForced, s32 is
     if (((faders))->IsFadedOut(1) != 0) {
         return;
     }
-    (faders)->StartFadeOut(1, 0xa, 1);
+    (faders)->StartFadeOut(1, 0xa, FADE_COLOR_BLACK);
 }
 
 BOOL CFieldUpper::LoadNextScreen(BOOL isBlocking) {
@@ -231,7 +231,7 @@ BOOL CFieldUpper::LoadNextScreen(BOOL isBlocking) {
                 if (mUsesFade == FALSE) {
                     mSwitchState = FIELD_UPPER_SWITCH_NONE;
                 } else {
-                    faders.StartFadeIn(1, 0xa, 1);
+                    faders.StartFadeIn(1, 0xa, FADE_COLOR_BLACK);
                     mSwitchState = FIELD_UPPER_SWITCH_FADE_IN;
                 }
             }
@@ -255,7 +255,7 @@ BOOL CFieldUpper::LoadNextScreen(BOOL isBlocking) {
         if (mUsesFade == FALSE) {
             mSwitchState = FIELD_UPPER_SWITCH_NONE;
         } else {
-            faders.StartFadeIn(1, 0xa, 1);
+            faders.StartFadeIn(1, 0xa, FADE_COLOR_BLACK);
             mSwitchState = FIELD_UPPER_SWITCH_FADE_IN;
         }
     }
@@ -310,7 +310,7 @@ void CFieldUpper::UpdateScreenSwitch() {
                 return;
             }
             mSwitchState = FIELD_UPPER_SWITCH_FADE_IN;
-            faders->StartFadeIn(1, 0xa, 1);
+            faders->StartFadeIn(1, 0xa, FADE_COLOR_BLACK);
             return;
         case FIELD_UPPER_SWITCH_FADE_IN:
             if (faders->IsFading(1) == 0) {

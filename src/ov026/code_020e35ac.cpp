@@ -138,7 +138,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     BgControl bgControl;
     struct BgControlParams params;
 
-    bgControl.SetBg(0);
+    bgControl.SetBg(BG_MAIN_0);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -146,7 +146,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     params.mCharBase = 3;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(1);
+    bgControl.SetBg(BG_MAIN_1);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -154,7 +154,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     params.mCharBase = 1;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(2);
+    bgControl.SetBg(BG_MAIN_2);
     params.SetDefaults();
     params.mColorMode = 0;
     params.mKind = BG_KIND_TEXT;
@@ -163,7 +163,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     params.mCharBase = 1;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(3);
+    bgControl.SetBg(BG_MAIN_3);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -177,7 +177,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     BgControl bgControl;
     struct BgControlParams params;
 
-    bgControl.SetBg(4);
+    bgControl.SetBg(BG_SUB_0);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -185,7 +185,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     params.mCharBase = 3;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(5);
+    bgControl.SetBg(BG_SUB_1);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -193,7 +193,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     params.mCharBase = 1;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(6);
+    bgControl.SetBg(BG_SUB_2);
     params.SetDefaults();
     params.mColorMode = 0;
     params.mKind = BG_KIND_TEXT;
@@ -202,7 +202,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     params.mCharBase = 1;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;

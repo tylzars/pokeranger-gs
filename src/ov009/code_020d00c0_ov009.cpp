@@ -25,7 +25,7 @@ CDictionaryScene::~CDictionaryScene() {}
 void CDictionaryScene::InitGraphics() {
     gBinaryFileLoadManage->SetAsync(0, "DictionaryScene.cpp", 0x48, __FUNCTION__);
     gDisplaySystem.ResetDisplay();
-    GX_SetGraphicsMode(1, 0, 0);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
     GX_SetBankForTex(VRAM_BANK_NONE);
     GX_SetBankForTexPltt(VRAM_BANK_NONE);
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
@@ -36,7 +36,7 @@ void CDictionaryScene::InitGraphics() {
 
     struct MtxFx22 affine;
 
-    bgControl.SetBg(0);
+    bgControl.SetBg(BG_MAIN_0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -44,7 +44,7 @@ void CDictionaryScene::InitGraphics() {
     bgParams.mCharBase = 3;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(1);
+    bgControl.SetBg(BG_MAIN_1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -52,7 +52,7 @@ void CDictionaryScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(2);
+    bgControl.SetBg(BG_MAIN_2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -60,7 +60,7 @@ void CDictionaryScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(3);
+    bgControl.SetBg(BG_MAIN_3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -68,17 +68,17 @@ void CDictionaryScene::InitGraphics() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    SetBgPriority(1, 1);
-    SetBgPriority(0, 2);
-    SetBgPriority(2, 3);
-    SetBgPriority(3, 3);
+    SetBgPriority(BG_MAIN_1, 1);
+    SetBgPriority(BG_MAIN_0, 2);
+    SetBgPriority(BG_MAIN_2, 3);
+    SetBgPriority(BG_MAIN_3, 3);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GXS_SetGraphicsMode(3);
+    GXS_SetGraphicsMode(GX_BGMODE_3);
     GX_SetBankForSubBG(VRAM_BANK_C);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     bgParams.mColorMode = 0;
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
@@ -87,10 +87,10 @@ void CDictionaryScene::InitGraphics() {
     bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mKind = BG_KIND_DC_BMP;
     bgControl.SetControl(&bgParams);
-    SetBgPriority(4, 0);
-    SetBgPriority(5, 1);
-    SetBgPriority(6, 2);
-    SetBgPriority(7, 3);
+    SetBgPriority(BG_SUB_0, 0);
+    SetBgPriority(BG_SUB_1, 1);
+    SetBgPriority(BG_SUB_2, 2);
+    SetBgPriority(BG_SUB_3, 3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
     reg_G2S_DB_BG3OFS = 0;
     affine._[0] = 0x1000;

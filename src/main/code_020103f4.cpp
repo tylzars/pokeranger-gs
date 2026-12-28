@@ -33,7 +33,7 @@ void CActor::Update(s32 frames) {
         mMoveDirection.mX = FX_SinCosTable_[(angle >> 4 << 1) + 1];
         sin = FX_SinCosTable_[angle >> 4 << 1];
         mMoveDirection.mY = sin;
-        if (mFacingMode == 1) {
+        if (mFacingMode == ACTOR_FACING_MOVE) {
             facing = mFacingAngle;
             if (angle != facing) {
                 if (mUsesAngleSnap) {
@@ -58,7 +58,7 @@ void CActor::Update(s32 frames) {
     } else {
         mMoveDirection.mX = mMoveDirection.mY = 0;
     }
-    if (mFacingMode == 2 && (target = mFacingTarget)) {
+    if (mFacingMode == ACTOR_FACING_TARGET && (target = mFacingTarget)) {
         SetFacingToPoint(target->GetPosition());
     }
     if ((mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0) {
@@ -254,8 +254,8 @@ BOOL CActor::HasAnim(u32 animId) {
 
 void CActor::SetFacingMode(s32 mode, CActor *target) {
     mFacingMode = mode;
-    if (!(mode == 0 || mode == 1)) {
-        if (mode == 2) {
+    if (!(mode == ACTOR_FACING_FIXED || mode == ACTOR_FACING_MOVE)) {
+        if (mode == ACTOR_FACING_TARGET) {
             mFacingTarget = target;
         }
     }
@@ -666,7 +666,7 @@ void CActor::Reset() {
     actor->mAnimSpeed = 0x1000;
     actor->mTransferredCellIndex = -1;
     actor->mData = NULL;
-    actor->mFacingMode = 0;
+    actor->mFacingMode = ACTOR_FACING_FIXED;
     actor->mFacingAngle = 0;
     actor->mUsesFixedSortKey = FALSE;
     actor->mSortOffsetY = 0;

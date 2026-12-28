@@ -886,7 +886,7 @@ void CCapturePokemon::StartSpecialAction(u8 specialKind) {
     mActionArg = specialKind;
     mActionTimer = 0xa;
     mActionStep = 0;
-    SetFacingMode(1, NULL);
+    SetFacingMode(ACTOR_FACING_MOVE, NULL);
     switch (specialKind) {
         case CAPTURE_SPECIAL_KIND_NONE:
             skillSet = mSkillSet;
@@ -1195,7 +1195,7 @@ void CCapturePokemon::StartDataChange(u16 changeId) {
     mAction = CAPTURE_POKEMON_ACTION_DATA_CHANGE;
     mActionTimer = mChangeAnim->mFrameCount;
     mActionStep = CAPTURE_CHANGE_STEP_FIRST_ANIM;
-    SetFacingMode(1, NULL);
+    SetFacingMode(ACTOR_FACING_MOVE, NULL);
     SetAnim(mChangeAnim->mFirstAnim, 1);
     SetFacingAngle(0x6000);
     mMover.HoldPosition();
@@ -1373,7 +1373,7 @@ void CCapturePokemon::StartBgChange(u16 changeId) {
     self->mAction = CAPTURE_POKEMON_ACTION_BG_CHANGE;
     self->mActionTimer = self->mChangeAnim->mFrameCount;
     self->mActionStep = CAPTURE_CHANGE_STEP_FIRST_ANIM;
-    self->SetFacingMode(1, NULL);
+    self->SetFacingMode(ACTOR_FACING_MOVE, NULL);
     self->SetAnim(self->mChangeAnim->mFirstAnim, 1);
     self->SetFacingAngle(0x6000);
     self->mMover.HoldPosition();

@@ -311,11 +311,11 @@ void CEnvEfParamPrim::SubmitDraw(IDrawableListener *listener) {
 
     if (mQuadListSizes[0] != 0 && mVisible == 1) {
         MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
         texOffsetT = mTexOffsetT;
         G3_Translate(0, texOffsetT, 0);
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         scaledPivotX = FX_Mul(mPivotX << 0xc, mDrawScaleX);
         scaledPivotY = FX_Mul(mPivotY << 0xc, mDrawScaleY);
         screenY = mY;

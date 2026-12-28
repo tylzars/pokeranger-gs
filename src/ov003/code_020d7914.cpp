@@ -23,13 +23,13 @@ void CCaptureUpperResultScreen::InitDisplay() {
     BgControl bgControl;
     struct BgControlParams params;
 
-    GXS_SetGraphicsMode(0);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
-    bgControl.SetBg(5);
+    bgControl.SetBg(BG_SUB_1);
     params.mExtPlttSlot = 0;
     params.mAreaOver = 0;
     params.mKind = BG_KIND_TEXT;
@@ -38,8 +38,8 @@ void CCaptureUpperResultScreen::InitDisplay() {
     params.mCharBase = 0;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    SetBgPriority(4, 0);
-    SetBgPriority(5, 3);
+    SetBgPriority(BG_SUB_0, 0);
+    SetBgPriority(BG_SUB_1, 3);
     GXS_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
 }
 

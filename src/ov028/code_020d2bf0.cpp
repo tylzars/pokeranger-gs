@@ -73,7 +73,7 @@ void CDemoColorFilter::CDraw::SubmitDraw(IDrawableListener *listener) {
     attribute = (mPolygonId << 0x18) | 0xc0;
     reg_G3_POLYGON_ATTR = (mAlpha >> 0xc << 0x10) | attribute;
     G3_Color(mColor);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Vtx(0, 0, 0);
     G3_VtxXY(0, 0xc0);
     G3_VtxXY(0x100, 0xc0);

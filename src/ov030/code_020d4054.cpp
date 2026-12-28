@@ -67,8 +67,8 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             GXS_SetVisiblePlane(GX_PLANEMASK_BG2);
             gFieldCaptureLine.mColor = 0x7fff;
-            fader->StartFadeIn(0, 0xf, 1);
-            fader->StartFadeIn(1, 0xf, 1);
+            fader->StartFadeIn(0, 0xf, FADE_COLOR_BLACK);
+            fader->StartFadeIn(1, 0xf, FADE_COLOR_BLACK);
             mState = SIGN_MEMO_STEP_RESULT_FADE_IN;
             break;
         }
@@ -93,12 +93,12 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             gMessageWindow.CloseMessageWindow();
             if (choice == MESSAGE_CHOICE_LEFT) {
                 gFieldCaptureLine.StorePoints(context->mSignIndex, 1);
-                fader->StartFadeOut(0, 0xf, 1);
-                fader->StartFadeOut(1, 0xf, 1);
+                fader->StartFadeOut(0, 0xf, FADE_COLOR_BLACK);
+                fader->StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
                 mState = SIGN_MEMO_STEP_EXIT;
             } else {
-                fader->StartFadeOut(0, 0xf, 1);
-                fader->StartFadeOut(1, 0xf, 1);
+                fader->StartFadeOut(0, 0xf, FADE_COLOR_BLACK);
+                fader->StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
                 mState = SIGN_MEMO_STEP_RESTART;
             }
             break;
@@ -109,8 +109,8 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             GXS_SetVisiblePlane(GX_PLANEMASK_OBJ);
             mSignRecognizer->DiscardStroke();
             (mActorManage.GetActor(1))->Enable();
-            fader->StartFadeIn(0, 0xf, 1);
-            fader->StartFadeIn(1, 0xf, 1);
+            fader->StartFadeIn(0, 0xf, FADE_COLOR_BLACK);
+            fader->StartFadeIn(1, 0xf, FADE_COLOR_BLACK);
             mState = SIGN_MEMO_STEP_FADE_IN;
             break;
         case SIGN_MEMO_STEP_EXIT:
@@ -178,7 +178,7 @@ void CSignMemoOverwriteState::PrintResultTexts() {
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, TEXT_PALETTE_FILE_WHITE);
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
     text = new CBGText();
-    text->SetupBg(2, 6, 3);
+    text->SetupBg(BG_MAIN_2, 6, 3);
     text->InitBoxes(1);
     text->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, FONT_FILE_15, 0);
     signMessage = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO,

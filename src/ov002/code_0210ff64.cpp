@@ -294,7 +294,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->ResetColorAndTimers();
                             Vec2 walkGoal;
                             GetPlayerStatePosition(walkGoal, i);
-                            player->SetFacingMode(1, NULL);
+                            player->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                             player->mMover.StartMoveByFrames(&walkGoal, (s16) gCommuData.mMoveFrameCount);
                             player->SetAnim(2, 0);
                             break;
@@ -302,7 +302,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                         case PLAYER_MOVE_BY_SPEED: {
                             Vec2 moveGoal;
                             GetPlayerStatePosition(moveGoal, i);
-                            player->SetFacingMode(1, NULL);
+                            player->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                             player->mMover.StartMoveByFrames(&moveGoal, (s16) gCommuData.mMoveFrameCount);
                             player->SetAnim(2, 0);
                             break;
@@ -311,7 +311,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->ResetColorAndTimers();
                             Vec2 position;
                             GetPlayerStatePosition(position, i);
-                            player->SetFacingMode(0, NULL);
+                            player->SetFacingMode(ACTOR_FACING_FIXED, NULL);
                             player->mPlacedPosition = position;
                             player->SetPosition(&position);
                             player->SetFacingAngle(GetPlayerStateAngle(i));
@@ -322,7 +322,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->ResetColorAndTimers();
                             Vec2 capturePosition;
                             GetPlayerStatePosition(capturePosition, i);
-                            player->SetFacingMode(0, NULL);
+                            player->SetFacingMode(ACTOR_FACING_FIXED, NULL);
                             player->mPlacedPosition = capturePosition;
                             player->SetPosition(&capturePosition);
                             player->SetFacingAngle(GetPlayerStateAngle(i));
@@ -338,7 +338,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             }
                             Vec2 knockGoal;
                             GetPlayerStatePosition(knockGoal, i);
-                            player->SetFacingMode(0, NULL);
+                            player->SetFacingMode(ACTOR_FACING_FIXED, NULL);
                             player->mMover.StartMoveByFrames(&knockGoal, (s16) gCommuData.mMoveFrameCount);
                             player->SetFacingAngle(GetPlayerStateAngle(i));
                             player->mMoveStateTimer = 10;
@@ -349,7 +349,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->ResetColorAndTimers();
                             Vec2 gameOverPosition;
                             GetPlayerStatePosition(gameOverPosition, i);
-                            player->SetFacingMode(0, NULL);
+                            player->SetFacingMode(ACTOR_FACING_FIXED, NULL);
                             player->mPlacedPosition = gameOverPosition;
                             player->SetPosition(&gameOverPosition);
                             player->SetAnim(64, 0);
@@ -362,7 +362,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             GetPlayerStatePosition(clearingPosition, i);
                             player->mPlacedPosition = clearingPosition;
                             player->SetPosition(&clearingPosition);
-                            player->SetFacingMode(1, NULL);
+                            player->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                             player->StopMoving();
                             (player)->SetClearingObject(GetPlayerStateAngle(i) + (ACTOR_GROUP_TARGET_OBJECT << 28));
                             break;

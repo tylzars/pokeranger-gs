@@ -5377,11 +5377,11 @@ _ZTV17CCommuConnectBase kind:data(any) addr:0x020a4dc0
 @2483 kind:data(byte[19]) addr:0x020a4e14 local
 gSoloQuestId kind:data(any) addr:0x020a4e28
 _ZTI11CCommuScene kind:data(any) addr:0x020a4e2c weak
-__FUNCTION__$5006 kind:data(byte[13]) addr:0x020a4e38 local
+__FUNCTION__$5007 kind:data(byte[13]) addr:0x020a4e38 local
 _ZTS11CCommuScene kind:data(byte[14]) addr:0x020a4e48 weak
 _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
-@6278 kind:data(byte[15]) addr:0x020a4e9c local
-@6351 kind:data(byte[14]) addr:0x020a4eac local
+@6279 kind:data(byte[15]) addr:0x020a4e9c local
+@6352 kind:data(byte[14]) addr:0x020a4eac local
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
@@ -5663,10 +5663,10 @@ _ZTS21CCaptureToFieldSceneP kind:data(any) addr:0x020a91ac weak
 _ZTV20CCaptureToFieldScene kind:data(any) addr:0x020a91c4
 _ZTV21CCaptureToFieldSceneP kind:data(any) addr:0x020a9204
 _ZTI19CMultiPlayMenuScene kind:data(any) addr:0x020a9244 weak
-__FUNCTION__$4453 kind:data(byte[13]) addr:0x020a9250 local
+__FUNCTION__$4454 kind:data(byte[13]) addr:0x020a9250 local
 _ZTS19CMultiPlayMenuScene kind:data(byte[22]) addr:0x020a9260 weak
 _ZTV19CMultiPlayMenuScene kind:data(any) addr:0x020a9278
-@4771 kind:data(byte[18]) addr:0x020a92f0 local
+@4772 kind:data(byte[18]) addr:0x020a92f0 local
 @2476 kind:data(any) addr:0x020a9304 local
 @2477 kind:data(byte[18]) addr:0x020a9308 local
 @2478 kind:data(byte[7]) addr:0x020a931c local
@@ -5802,7 +5802,7 @@ gTouchPanelDirect kind:bss addr:0x020aa18c
 @2346 kind:bss addr:0x020aa190 local
 gTouchInput kind:bss(size=0x128) addr:0x020aa19c
 gIrqControl kind:bss addr:0x020aa2c4
-@1947 kind:bss(size=0xc) addr:0x020aa2c8 local
+@1948 kind:bss(size=0xc) addr:0x020aa2c8 local
 gBinaryFileLoadManage kind:bss(size=0x4) addr:0x020aa2d4
 gUncompReadBuffer kind:bss(size=0x400) addr:0x020aa2e0
 gBackupIdentified kind:bss addr:0x020aa6e0
@@ -5848,7 +5848,7 @@ gUnusedScriptData kind:bss addr:0x020b6160
 @3791 kind:bss(size=0xc) addr:0x020b6164 local
 @3899 kind:bss addr:0x020b6170 local
 gSoundManager kind:bss(size=0x28) addr:0x020b617c
-@4746 kind:bss addr:0x020b61a4 local
+@4747 kind:bss addr:0x020b61a4 local
 gScreenFaders kind:bss(size=0x4c) addr:0x020b61b0
 @2540 kind:bss addr:0x020b61fc local
 gBackupScript kind:bss(size=0x254) addr:0x020b6208
@@ -5926,7 +5926,7 @@ gCommuAreaChoiceTable kind:bss(size=0x1c) addr:0x020bcf0c
 gCommuQuestTable kind:bss(size=0x1c) addr:0x020bcf34
 @2503 kind:bss addr:0x020bcf50 local
 gCommuAreaObjectTable kind:bss(size=0x1c) addr:0x020bcf5c
-@4382 kind:bss addr:0x020bcf78 local
+@4383 kind:bss addr:0x020bcf78 local
 gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
 @2064 kind:bss addr:0x020bd2a0 local
 gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac

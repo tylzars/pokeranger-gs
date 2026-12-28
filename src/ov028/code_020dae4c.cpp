@@ -62,10 +62,10 @@ static inline void SetDemoCloudTexCoord(s16 texS, s16 texT) {
 }
 
 void CDemoCloud::SubmitDraw(IDrawableListener *listener) {
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
     G3_Translate(mTexS << 4, 0, 0);
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     struct DemoTextureData *textureData = mTextureData;
     if (textureData) {
         struct TexturePalette *palette = textureData->mTexturePalette;
@@ -77,7 +77,7 @@ void CDemoCloud::SubmitDraw(IDrawableListener *listener) {
         G3_Color(0x7fff);
         s32 texT = 0;
         for (s32 i = 0; i < 16; i++) {
-            G3_Begin(3);
+            G3_Begin(GX_BEGIN_QUAD_STRIP);
             for (s32 j = 0; j <= 20; j++) {
                 SetDemoCloudTexCoord(j * 0x100, texT >> 8);
                 G3_Vtx(mVertexX[i][j], mVertexY[i][j], 0);
@@ -88,9 +88,9 @@ void CDemoCloud::SubmitDraw(IDrawableListener *listener) {
             texT += 0x8000;
         }
     }
-    G3_MtxMode(3);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
-    G3_MtxMode(1);
+    G3_MtxMode(GX_MTXMODE_POSITION);
     if (listener) {
         listener->OnDrawDone();
     }

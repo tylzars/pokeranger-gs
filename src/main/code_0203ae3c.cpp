@@ -154,10 +154,10 @@ void CEnvEffectPokemonTeleport::SubmitDraw(IDrawableListener *listener) {
 
     keptListener = listener;
     if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         i = 0;
         reg_G3_MTX_IDENTITY = i;
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
         sprite = mParticleSprites;
         particle = mParticles;
         while (i < 2) {
@@ -192,9 +192,9 @@ void CEnvEffectPokemonTeleport::SubmitDraw(IDrawableListener *listener) {
             particle++;
             i++;
         }
-        G3_MtxMode(3);
+        G3_MtxMode(GX_MTXMODE_TEXTURE);
         G3_Identity();
-        G3_MtxMode(1);
+        G3_MtxMode(GX_MTXMODE_POSITION);
     }
     doneListener = keptListener;
     if (!doneListener) {

@@ -84,7 +84,7 @@ void CCaptureDeltaChargePoint::SubmitDraw(IDrawableListener *listener) {
     sine = SIN_OF_ANGLE(0x5300);
     cosine = COS_OF_ANGLE(0x5300);
     for (s32 index = 0; index < 3; index++) {
-        G3_Begin(0);
+        G3_Begin(GX_BEGIN_TRIANGLES);
         G3_Color(0x7fff);
         G3_Vtx(0, 0, 1);
         G3_Color(0x3ff);

@@ -23,6 +23,13 @@ struct ActorAnim;
 
 #include "fx_sincos.h"
 
+// CActor::SetFacingMode: which way an actor looks
+// only as told
+#define ACTOR_FACING_FIXED 0
+// where it goes
+#define ACTOR_FACING_MOVE 1
+// at the target given with the mode
+#define ACTOR_FACING_TARGET 2
 // CActor::CDrawImp::mDrawFlags
 #define ACTOR_DRAW_OUTLINE 1
 #define ACTOR_DRAW_TINT 2
@@ -150,8 +157,8 @@ public:
 
     CActor()
         : mEnabled(0), mUsesAngleSnap(0), mObjectId(-1), mAnimId(0), mAnim(0), mAnimSpeed(0x1000),
-          mTransferredCellIndex(-1), mData(0), mFacingMode(0), mFacingAngle(0), mUsesFixedSortKey(0), mSortOffsetY(0),
-          mFixedSortKey(0), mAlpha(0x1f), mElapsedFrames(1), mDrawImp(this) {}
+          mTransferredCellIndex(-1), mData(0), mFacingMode(ACTOR_FACING_FIXED), mFacingAngle(0), mUsesFixedSortKey(0),
+          mSortOffsetY(0), mFixedSortKey(0), mAlpha(0x1f), mElapsedFrames(1), mDrawImp(this) {}
     virtual ~CActor();
     virtual void Update(s32 frames);
     virtual void Draw();

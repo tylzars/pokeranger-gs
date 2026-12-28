@@ -500,7 +500,7 @@ void CEnvEffectFlyBoost::SubmitDraw(IDrawableListener *listener) {
             BuildMaterial(&mMaterial);
             DC_FlushRange(mMaterialList, mMaterialListSize);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-            G3_Begin(0);
+            G3_Begin(GX_BEGIN_TRIANGLES);
             reg_G3_VTX_16 = PackVertexXY(triangle->mVertices[0].mX, triangle->mVertices[0].mY);
             reg_G3_VTX_16 = 0;
             reg_G3_VTX_XY = PackVertexXY(triangle->mVertices[1].mX, triangle->mVertices[1].mY);

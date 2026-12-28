@@ -154,13 +154,13 @@ void CSkyObjMessage::CDrawWindow::SubmitDraw(IDrawableListener *listener) {
     G3_Color(0);
     s16 boxWidth = ((CSkyObjMessage *) mActor)->mWidth - 8;
 
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Vtx(0, -8, 0);
     G3_VtxXY(boxWidth, -8);
     G3_VtxXY(boxWidth, 8);
     G3_VtxXY(0, 8);
     G3_End();
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     for (s32 i = 0; i < 4; i++) {
         s16 halfHeight = gSkyMessageEndHalfHeights[i];
 
@@ -168,7 +168,7 @@ void CSkyObjMessage::CDrawWindow::SubmitDraw(IDrawableListener *listener) {
     }
     G3_End();
     G3_Translate(boxWidth, 0, 0);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     for (s32 i = 0; i < 4; i++) {
         s16 halfHeight = gSkyMessageEndHalfHeights[i];
 

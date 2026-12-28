@@ -1515,7 +1515,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 npc->SetPositionAndHeight(npcEntry->mX << 12, npcEntry->mY << 12, baseHeight);
                 npc->SetData(npcData, NULL);
                 npc->Enable();
-                npc->SetFacingMode(1, NULL);
+                npc->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                 npc->SetAnim(1, 0);
                 SetActorShadowScale(npc, shadowScale);
                 npc->SetFacingAngle((u16) ((npcEntry->mFacingQuarter + 1) << 14));
@@ -2085,7 +2085,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             partner->SetPosition(GetPlayer(-1)->GetPosition());
             partner->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
             partner->SetAnim(1, 0);
-            partner->SetFacingMode(1, NULL);
+            partner->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             partner->SetFacingAngle(0x4000);
             partner->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
                                   partnerParam->mBodyHeight);
@@ -2125,7 +2125,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             follower->SetPosition(GetPlayer(-1)->GetPosition());
             follower->mHeightMotion.mBaseHeight = memberParam->mBaseHeight << 12;
             follower->SetAnim(1, 0);
-            follower->SetFacingMode(1, NULL);
+            follower->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             follower->SetFacingAngle(0x4000);
             follower->SetTouchRect(memberParam->mBodyX, memberParam->mBodyY, memberParam->mBodyWidth,
                                    memberParam->mBodyHeight);
@@ -2165,7 +2165,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             follower->Enable();
             follower->SetPosition(GetPlayer(-1)->GetPosition());
             follower->SetAnim(1, 0);
-            follower->SetFacingMode(1, NULL);
+            follower->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             follower->SetFacingAngle(0x4000);
             ((CFieldNpc *) follower)->SetTouchRect(-0x10, -0x20, 0x20, 0x30);
             follower->mDrawImp.mPolygonId = 3;
@@ -2234,7 +2234,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 mPartnerPokemon->SetPosition(GetPlayer(-1)->GetPosition());
                 mPartnerPokemon->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
                 mPartnerPokemon->SetAnim(1, 0);
-                mPartnerPokemon->SetFacingMode(1, NULL);
+                mPartnerPokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                 mPartnerPokemon->SetFacingAngle(0x4000);
                 mPartnerPokemon->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
                                               partnerParam->mBodyHeight);
@@ -2293,7 +2293,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 member->SetPosition(GetPlayer(-1)->GetPosition());
                 member->mHeightMotion.mBaseHeight = pokeParam->mBaseHeight << 12;
                 member->SetAnim(1, 0);
-                member->SetFacingMode(1, NULL);
+                member->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                 member->SetFacingAngle(0x4000);
                 member->SetTouchRect(pokeParam->mBodyX, pokeParam->mBodyY, pokeParam->mBodyWidth,
                                      pokeParam->mBodyHeight);
@@ -2346,7 +2346,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 CFieldPlayer *player = GetPlayer(-1);
                 npcActor->SetPosition(player->GetPosition());
                 npcActor->SetAnim(1, 0);
-                npcActor->SetFacingMode(1, NULL);
+                npcActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                 npcActor->SetFacingAngle(0x4000);
                 ((CFieldNpc *) npcActor)->SetTouchRect(-16, -32, 32, 48);
                 npcActor->mDrawImp.mPolygonId = 3;

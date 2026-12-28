@@ -898,7 +898,7 @@ void CCommuContext::InitPlayerPartner(s32 playerIndex, s32 pokemonId) {
     partner->Enable();
     partner->SetPosition(player->GetPosition());
     partner->SetAnim(1, 0);
-    partner->SetFacingMode(1, NULL);
+    partner->SetFacingMode(ACTOR_FACING_MOVE, NULL);
 
     struct PokeParam *param = paramTable->GetEntry(pokemonId);
 

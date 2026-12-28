@@ -25,8 +25,8 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *context, s32 frameStep) {
 
     switch (mState) {
         case COMMU_AREA_CHANGE_STATE_START_FADE:
-            (faders)->StartFadeOut(0, 0xf, 1);
-            (faders)->StartFadeOut(1, 0xf, 1);
+            (faders)->StartFadeOut(0, 0xf, FADE_COLOR_BLACK);
+            (faders)->StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
             mState = COMMU_AREA_CHANGE_STATE_WAIT_FADE;
             break;
         case COMMU_AREA_CHANGE_STATE_WAIT_FADE:

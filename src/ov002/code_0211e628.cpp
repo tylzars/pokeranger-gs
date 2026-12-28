@@ -184,7 +184,7 @@ s32 MovePokemonToRoamCenterSyscall(struct WildPokemonValueSyscallArgs *args) {
     speed = args->mValue;
     Vec2 *center = &pokemon->mRoamCenter;
     pokemon->SetAnim(2, FALSE);
-    pokemon->SetFacingMode(1, NULL);
+    pokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
     pokemon->StartMoveBySpeed(center, speed);
     pokemon->mTargetPosition.mX = center->mX;
     pokemon->mTargetPosition.mY = center->mY;

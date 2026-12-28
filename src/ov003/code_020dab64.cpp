@@ -25,7 +25,7 @@ void CCapturePichuSupport::Init() {
     pokeParam = gPokeParamTable.GetEntry(POKEMON_ID_PICHU);
     mPokeParam = pokeParam;
     mHitCircle.mRadius = pokeParam->mBodyWidth >> 1 << 0xc;
-    SetFacingMode(1, NULL);
+    SetFacingMode(ACTOR_FACING_MOVE, NULL);
     mIsHittable = FALSE;
     param = mPokeParam;
     UpdateHitCircle(param->mBodyX << 0xc, param->mBodyY << 0xc);

@@ -40,14 +40,14 @@ void CCaptureScene::InitGraphics() {
 }
 
 void CCaptureScene::InitDisplay() {
-    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
     ((s32(*)(...)) GX_SetBankForOBJ)(VRAM_BANK_E);
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_SetBankForBG(VRAM_BANK_F);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    bgControl.SetBg(1);
+    bgControl.SetBg(BG_MAIN_1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -56,10 +56,10 @@ void CCaptureScene::InitDisplay() {
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
     GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
-    SetBgPriority(0, 3);
-    SetBgPriority(1, 2);
-    SetBgPriority(2, 1);
-    SetBgPriority(3, 0);
+    SetBgPriority(BG_MAIN_0, 3);
+    SetBgPriority(BG_MAIN_1, 2);
+    SetBgPriority(BG_MAIN_2, 1);
+    SetBgPriority(BG_MAIN_3, 0);
     reg_G2_BLDCNT = 0;
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;

@@ -23,11 +23,11 @@ void CCaptureUpperNormalScreen::InitDisplay() {
     BgControl bgControl;
     struct BgControlParams params;
 
-    GXS_SetGraphicsMode(1);
+    GXS_SetGraphicsMode(GX_BGMODE_1);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
-    bgControl.SetBg(5);
+    bgControl.SetBg(BG_SUB_1);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
     params.mSizeCode = BG_SIZE_256X256;
@@ -35,16 +35,16 @@ void CCaptureUpperNormalScreen::InitDisplay() {
     params.mCharBase = 0;
     params.mColorMode = 0;
     bgControl.SetControl(&params);
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     params.SetDefaults();
     params.mKind = BG_KIND_AFFINE;
     params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 5;
     params.mCharBase = 1;
     bgControl.SetControl(&params);
-    SetBgPriority(4, 0);
-    SetBgPriority(5, 3);
-    SetBgPriority(7, 1);
+    SetBgPriority(BG_SUB_0, 0);
+    SetBgPriority(BG_SUB_1, 3);
+    SetBgPriority(BG_SUB_3, 1);
     GXS_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
 }
 
@@ -198,7 +198,7 @@ void CCaptureUpperNormalScreen::ReleaseScreen() {
     mMenuManager.Release();
     gMessageFiles.Unload(MESSAGE_FILE_BROWSER_ADD);
     gMessageFiles.Unload(MESSAGE_FILE_POKEMON_NAMES);
-    GXS_SetGraphicsMode(0);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetVisiblePlane(GX_PLANEMASK_BG0);

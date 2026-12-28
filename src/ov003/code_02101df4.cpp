@@ -62,7 +62,7 @@ void CSkyColorFilter::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = (mAlpha >> 0xc << 0x10) | 0xc0;
     G3_Color(mColor);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Vtx(0, 0, 0);
     G3_VtxXY(0, 0xc0);
     G3_VtxXY(0x100, 0xc0);

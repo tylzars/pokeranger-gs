@@ -19,7 +19,7 @@ void CCommuField::InitGraphics() {
 
     InitRandom();
     gDisplaySystem.ResetDisplayPartial(0);
-    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
     GX_SetBankForBG(VRAM_BANK_F);
     gDisplaySystem.InitTexturePool(0xb);
     gDisplaySystem.InitPalettePool(0x40);
@@ -32,7 +32,7 @@ void CCommuField::InitGraphics() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    bgControl.SetBg(1);
+    bgControl.SetBg(BG_MAIN_1);
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
     bgParams.mCharBase = 0;
@@ -41,10 +41,10 @@ void CCommuField::InitGraphics() {
     bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 4;
     bgControl.SetControl(&bgParams);
-    SetBgPriority(0, 3);
-    SetBgPriority(1, 2);
-    SetBgPriority(2, 1);
-    SetBgPriority(3, 0);
+    SetBgPriority(BG_MAIN_0, 3);
+    SetBgPriority(BG_MAIN_1, 2);
+    SetBgPriority(BG_MAIN_2, 1);
+    SetBgPriority(BG_MAIN_3, 0);
     visiblePlanes = (reg_GX_DISPCNT & 0x1f00) >> 8;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (visiblePlanes | 8) << 8;
     gDisplaySystem.EnableDisplays();

@@ -55,8 +55,8 @@ void CMultiPlayMenuScene::ReleaseResource() {
 }
 
 void CMultiPlayMenuScene::SetGraphicsModes() {
-    GX_SetGraphicsMode(1, 0, 0);
-    GXS_SetGraphicsMode(0);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
+    GXS_SetGraphicsMode(GX_BGMODE_0);
 }
 
 void CMultiPlayMenuScene::SetupVram() {
@@ -75,7 +75,7 @@ void CMultiPlayMenuScene::SetMainBgControls() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    bgControl.SetBg(0);
+    bgControl.SetBg(BG_MAIN_0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -84,7 +84,7 @@ void CMultiPlayMenuScene::SetMainBgControls() {
     bgParams.mColorMode = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(1);
+    bgControl.SetBg(BG_MAIN_1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -92,7 +92,7 @@ void CMultiPlayMenuScene::SetMainBgControls() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(2);
+    bgControl.SetBg(BG_MAIN_2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -100,7 +100,7 @@ void CMultiPlayMenuScene::SetMainBgControls() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(3);
+    bgControl.SetBg(BG_MAIN_3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -114,7 +114,7 @@ void CMultiPlayMenuScene::SetSubBgControls() {
     BgControl bgControl;
     struct BgControlParams bgParams;
 
-    bgControl.SetBg(4);
+    bgControl.SetBg(BG_SUB_0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -122,7 +122,7 @@ void CMultiPlayMenuScene::SetSubBgControls() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(5);
+    bgControl.SetBg(BG_SUB_1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -130,7 +130,7 @@ void CMultiPlayMenuScene::SetSubBgControls() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(6);
+    bgControl.SetBg(BG_SUB_2);
     bgParams.SetDefaults();
     bgParams.mColorMode = 0;
     bgParams.mKind = BG_KIND_TEXT;
@@ -139,7 +139,7 @@ void CMultiPlayMenuScene::SetSubBgControls() {
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    bgControl.SetBg(7);
+    bgControl.SetBg(BG_SUB_3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
     bgParams.mSizeCode = BG_SIZE_256X256;
@@ -197,14 +197,14 @@ s32 CMultiPlayMenuScene::Update() {
 void CMultiPlayMenuScene::OnFirstUpdate() {}
 
 void CMultiPlayMenuScene::SetBgPriorities() {
-    SetBgPriority(0, 0);
-    SetBgPriority(1, 1);
-    SetBgPriority(2, 2);
-    SetBgPriority(3, 3);
-    SetBgPriority(4, 0);
-    SetBgPriority(5, 1);
-    SetBgPriority(6, 2);
-    SetBgPriority(7, 3);
+    SetBgPriority(BG_MAIN_0, 0);
+    SetBgPriority(BG_MAIN_1, 1);
+    SetBgPriority(BG_MAIN_2, 2);
+    SetBgPriority(BG_MAIN_3, 3);
+    SetBgPriority(BG_SUB_0, 0);
+    SetBgPriority(BG_SUB_1, 1);
+    SetBgPriority(BG_SUB_2, 2);
+    SetBgPriority(BG_SUB_3, 3);
 }
 
 void CMultiPlayMenuScene::SetVisiblePlanes() {
@@ -315,14 +315,14 @@ void CMultiPlayMenuScene::StartFadeIn() {
     if (mFadeColor == MENU_FADE_BLACK) {
         faders->SetMinBrightness(0);
         faders->SetMinBrightness(1);
-        faders->StartFadeIn(0, 0x1e, 1);
-        faders->StartFadeIn(1, 0x1e, 1);
+        faders->StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+        faders->StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
         return;
     }
     faders->SetMaxBrightness(0);
     faders->SetMaxBrightness(1);
-    faders->StartFadeIn(0, 0x1e, 2);
-    faders->StartFadeIn(1, 0x1e, 2);
+    faders->StartFadeIn(0, 0x1e, FADE_COLOR_WHITE);
+    faders->StartFadeIn(1, 0x1e, FADE_COLOR_WHITE);
 }
 
 void CMultiPlayMenuScene::StartFadeOut() {
@@ -334,12 +334,12 @@ void CMultiPlayMenuScene::StartFadeOut() {
     }
     faders = &gScreenFaders;
     if (mFadeColor == MENU_FADE_BLACK) {
-        faders->StartFadeOut(0, 0x1e, 1);
-        faders->StartFadeOut(1, 0x1e, 1);
+        faders->StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+        faders->StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
         return;
     }
-    faders->StartFadeOut(0, 0x1e, 2);
-    faders->StartFadeOut(1, 0x1e, 2);
+    faders->StartFadeOut(0, 0x1e, FADE_COLOR_WHITE);
+    faders->StartFadeOut(1, 0x1e, FADE_COLOR_WHITE);
 }
 
 BOOL CMultiPlayMenuScene::IsFading() {

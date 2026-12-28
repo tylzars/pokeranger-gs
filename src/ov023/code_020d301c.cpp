@@ -22,7 +22,7 @@ void CWaterGameOverState::Enter(CWaterContext *contextArg) {
     context->LoadMessageFile(MESSAGE_FILE_SIGN_INPUT);
     gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
     *(vu16 *) HW_BG_PLTT = 0;
-    mText.SetupBg(2, 4, 6);
+    mText.SetupBg(BG_MAIN_2, 4, 6);
     mText.InitBoxes(1);
     mText.InitBox(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, FONT_FILE_14_OTHER, 0);
     font = gFonts.FindFont(FONT_FILE_14_OTHER);

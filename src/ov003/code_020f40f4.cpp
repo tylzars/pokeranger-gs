@@ -43,7 +43,7 @@ void CCapturePokemonHPBar::SubmitDraw(IDrawableListener *listener) {
     s16 width = FX_Mul(size->mWidth << 12, self->mRatio) >> 12;
     s16 x = (self->mX >> 12) - size->mLeftOffset;
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x1f, 0x1f, 0);
-    G3_Begin(1);
+    G3_Begin(GX_BEGIN_QUADS);
     G3_Color(self->mColor);
     G3_Vtx(x, y - 1, 0);
     G3_VtxXY(x, y + 2);

@@ -21,10 +21,10 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             mSavedUpperUsesFade = context->mUpper->mUsesFade;
             context->mUpper->mUsesFade = FALSE;
             if (screenFaders->IsFadedOut(0) != TRUE) {
-                screenFaders->StartFadeOut(0, 15, 1);
+                screenFaders->StartFadeOut(0, 15, FADE_COLOR_BLACK);
             }
             if (screenFaders->IsFadedOut(1) != TRUE) {
-                screenFaders->StartFadeOut(1, 15, 1);
+                screenFaders->StartFadeOut(1, 15, FADE_COLOR_BLACK);
             }
 
             s32 seqArcIndex = (gFieldMapDataManage.GetRow(context->mMapId))->mSeqArcNumber;
@@ -74,8 +74,8 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
                 gSaveData.ClearNextScriptFunction();
             } else {
                 context->mUpper->mUsesFade = TRUE;
-                screenFaders->StartFadeIn(0, 16, 1);
-                screenFaders->StartFadeIn(1, 16, 1);
+                screenFaders->StartFadeIn(0, 16, FADE_COLOR_BLACK);
+                screenFaders->StartFadeIn(1, 16, FADE_COLOR_BLACK);
                 context->SetNextState(FIELD_STATE_NORMAL, 0);
             }
             break;
