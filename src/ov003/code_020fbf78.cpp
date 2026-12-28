@@ -143,8 +143,8 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                     mReleaseFrames = 0;
                     mReleaseState = CAPTURE_RELEASE_STATE_ASK_DELAY;
                 } else {
-                    gScreenFaders.StartFadeOut(0, 30, 1);
-                    gScreenFaders.StartFadeOut(1, 30, 1);
+                    gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+                    gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
                     mReleaseFrames = 0;
                     mReleaseState = CAPTURE_RELEASE_STATE_FADE_OUT;
                 }
@@ -174,8 +174,8 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                     mRecoveryStep = CAPTURE_RECOVERY_STEP_EFFECT;
                     mReleaseFrames = 0;
                 } else {
-                    gScreenFaders.StartFadeOut(0, 30, 1);
-                    gScreenFaders.StartFadeOut(1, 30, 1);
+                    gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+                    gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
                     mReleaseFrames = 0;
                     mReleaseState = CAPTURE_RELEASE_STATE_FADE_OUT;
                 }
@@ -287,8 +287,8 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
             break;
         case CAPTURE_RECOVERY_STEP_MOVE_OFF:
             if (UpdatePokemonMoveOff() == FALSE) {
-                gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                gScreenFaders.StartFadeOut(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 mReleaseFrames = 0;
                 mReleaseState = CAPTURE_RELEASE_STATE_FADE_OUT;
                 return TRUE;

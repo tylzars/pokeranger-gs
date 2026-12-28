@@ -73,7 +73,7 @@ void CDemoCloud::SubmitDraw(IDrawableListener *listener) {
         CTexture *texture = mTextureData->mTexture;
         reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & ~0xe0000000 | (texture->mFormat << 0x1a) | 0x40000000 |
                                 (texture->mWidthCode << 0x14) | (texture->mHeightCode << 0x17) | 0x30000 | 0x20000000;
-        G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);
+        G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 2, 0x1f, 0);
         G3_Color(0x7fff);
         s32 texT = 0;
         for (s32 i = 0; i < 16; i++) {

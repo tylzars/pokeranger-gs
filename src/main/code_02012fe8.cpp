@@ -112,7 +112,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
         if (texture == NULL) {
             AddCommandListTexImage(list, 0, 0, 0, 0, 0, 0, 1, 0);
         }
-        AddCommandListPolygonAttr(list, 0, 0, 3, 0, 0x1f, 0);
+        AddCommandListPolygonAttr(list, GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
         AddCommandListColor(list, 0x7fff);
         PadCommandList(list);
         if (oamStartWord != NULL) {

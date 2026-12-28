@@ -1834,7 +1834,8 @@ RangerNetInfoPanel::~RangerNetInfoPanel() {}
 void RangerNetInfoPanel::Init(MenuManager *menuManager, MessageFiles *messageFiles) {
     mMenuManager = menuManager;
     mMessageFiles = messageFiles;
-    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 6, 8, 4, 0xc);
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, 4,
+                       0xc);
     mObjFiles = mMenuManager->LoadObjFiles(1, 0xd96, 0xd95, 0xd97, 0xd98, 1, 1);
     mMenuManager->SetExtObjAnimation(1, 1, mObjFiles, 0);
     SetLayout(RANGER_NET_INFO_HIDDEN);
@@ -1972,21 +1973,21 @@ void RangerNetInfoPanel::PrintPlayerName() {
 void RangerNetInfoPanel::SetLayout(s32 layout) {
     switch (layout) {
         case RANGER_NET_INFO_HIDDEN:
-            GXS_SetVisiblePlane(VISIBLE_PLANE_BG3);
+            GXS_SetVisiblePlane(GX_PLANEMASK_BG3);
             (mMenuManager)->SetExtObjVisible(1, 1, FALSE);
             break;
         case RANGER_NET_INFO_TEXT:
-            GXS_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+            GXS_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             (mMenuManager)->QueueScreenCopy(1, 1);
             (mMenuManager)->SetExtObjVisible(1, 1, FALSE);
             break;
         case RANGER_NET_INFO_PEER:
-            GXS_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+            GXS_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             (mMenuManager)->QueueScreenCopy(1, 0);
             (mMenuManager)->SetExtObjVisible(1, 1, FALSE);
             break;
         case RANGER_NET_INFO_SLOT:
-            GXS_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+            GXS_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             (mMenuManager)->SetExtObjVisible(1, 1, TRUE);
             break;
     }

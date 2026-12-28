@@ -38,8 +38,8 @@ void CCaptureDeltaLine::SubmitDraw(IDrawableListener *listener) {
     palette = mActorData->mPalette;
     reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x1200000 | 0x20000000;
     SetTexPlttBase((u16) palette->mVramKey * 8 + (paletteIndex << 5), palette->mFormat);
-    G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
-    G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
     G3_Begin(1);
     G3_Color(0x7fff);
     offsetX = mSin * halfWidth;
@@ -243,7 +243,7 @@ void CCaptureDeltaPolygon::DrawTriangle() {
 
     for (i = 0; i < 5; i++) {
         if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
-            SetPolygonAttr(0, 0, 3, i + 0xa, mAlpha, 0);
+            SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, i + 0xa, mAlpha, 0);
             G3_PushMtx();
             scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
@@ -264,7 +264,7 @@ void CCaptureDeltaPolygon::DrawQuad() {
 
     for (i = 0; i < 5; i++) {
         if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
-            SetPolygonAttr(0, 0, 3, i + 0xa, mAlpha, 0);
+            SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, i + 0xa, mAlpha, 0);
             G3_PushMtx();
             scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
@@ -290,7 +290,7 @@ void CCaptureDeltaPolygon::DrawConcave() {
         if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
             s32 scale;
 
-            G3_PolygonAttr(0, 0, 3, i + 0xa, mAlpha, 0);
+            G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, i + 0xa, mAlpha, 0);
             G3_PushMtx();
             scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
@@ -319,7 +319,7 @@ void CCaptureDeltaPolygon::DrawCrossed() {
         if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
             s32 scale;
 
-            G3_PolygonAttr(0, 0, 3, i + 0xa, mAlpha, 0);
+            G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, i + 0xa, mAlpha, 0);
             G3_PushMtx();
             scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);

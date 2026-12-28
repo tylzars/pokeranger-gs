@@ -91,7 +91,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
             struct ScriptBlock *block = commuContext->mQuestScript.GetScriptBlock();
             if ((block == NULL || !mScriptRunner.StartNamedFunction(block, commuContext->GetScriptFunction())) &&
                 gScreenFaders.GetBrightness(0)) {
-                gScreenFaders.StartFadeIn(0, 16, 1);
+                gScreenFaders.StartFadeIn(0, 16, FADE_COLOR_BLACK);
             }
             commuContext->ClearScriptFunction();
             mState = COMMU_EVENT_STATE_RUN_SCRIPT;
@@ -102,7 +102,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
                 return;
             }
             mState = COMMU_EVENT_STATE_WAIT_FADE_IN;
-            gScreenFaders.StartFadeIn(0, 30, 1);
+            gScreenFaders.StartFadeIn(0, 30, FADE_COLOR_BLACK);
             commuContext->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
                                          ~(FIELD_ACTIVE_EVENT_ACTOR_UPDATE | FIELD_ACTIVE_EVENT_ACTOR_DRAW);
             return;

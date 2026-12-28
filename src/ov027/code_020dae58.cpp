@@ -1311,8 +1311,8 @@ void CRangerNetScene::RunAction(s32 action) {
         case RANGER_NET_ACTION_FADE_TO_MAIN_LOOP:
             RequestAction(RANGER_NET_ACTION_DISABLE_INPUT, FALSE);
             StopSeq(25);
-            gScreenFaders.StartFadeOut(0, 10, 2);
-            gScreenFaders.StartFadeOut(1, 10, 2);
+            gScreenFaders.StartFadeOut(0, 10, FADE_COLOR_WHITE);
+            gScreenFaders.StartFadeOut(1, 10, FADE_COLOR_WHITE);
             SetState(RANGER_NET_SCENE_WAIT_MAIN_LOOP);
             return;
         case RANGER_NET_ACTION_START_BROADCAST_SEARCH:
@@ -1391,15 +1391,15 @@ void CRangerNetScene::SetupVram() {
     GX_SetBankForBG(VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
     GX_SetBankForSubOBJ(VRAM_BANK_D);
-    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
 }
 
 void CRangerNetScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3);
+    GX_SetVisiblePlane(GX_PLANEMASK_ALL);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG3);
 }
 
 void CRangerNetScene::LoadMenuResource() {
@@ -1577,13 +1577,13 @@ void CMultiPlayMenuScene::InitRangerNetLabels() {
 }
 
 void CRangerNetScene::InitBlendClearAndViewport() {
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
 }
 
 static inline BOOL IsTapOrAPressed() {
-    return gTouchInput.GetTouchPanel()->mPressed || gKeyInput.GetPadKey()->GetPressedKeys(1);
+    return gTouchInput.GetTouchPanel()->mPressed || gKeyInput.GetPadKey()->GetPressedKeys(PAD_KEY_A);
 }
 
 void CRangerNetScene::UpdateMenu() {

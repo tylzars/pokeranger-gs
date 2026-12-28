@@ -55,8 +55,8 @@ void CDemoTitleState::Proc(CDemoContext *contextParam, s32 frames) {
             if (PlaySoundIfInputPressed(context, 9) != TRUE) {
                 return;
             }
-            gScreenFaders.StartFadeOut(0, 8, 1);
-            gScreenFaders.StartFadeOut(1, 8, 1);
+            gScreenFaders.StartFadeOut(0, 8, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 8, FADE_COLOR_BLACK);
             mState = DEMO_TITLE_STATE_FADE_OUT;
             break;
         case DEMO_TITLE_STATE_FADE_OUT:

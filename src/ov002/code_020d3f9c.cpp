@@ -24,6 +24,7 @@
 #include "game_files.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
+#include "gx_blend_planes.h"
 
 void CFieldContext::SetFieldContext() {
     gFieldContext = this;
@@ -617,7 +618,7 @@ void CFieldContext::UpdateFieldVisuals(s32 frames) {
                 brightness = -16;
                 mEffectManage.mFadeState = FIELD_FADE_OUT_DONE;
             }
-            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 1, brightness);
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0, brightness);
             break;
         case FIELD_FADE_IN:
             fadeInFrame = mEffectManage.mFadeFrames + 1;
@@ -629,7 +630,7 @@ void CFieldContext::UpdateFieldVisuals(s32 frames) {
             } else {
                 inBrightness = -(fadeInFrames - fadeInFrame << 4) / fadeInFrames;
             }
-            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 1, inBrightness);
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0, inBrightness);
             break;
     }
     mMap.ScrollToCenter(frames, mCamera.mCenter.mX >> 0xc, mCamera.mCenter.mY >> 0xc);

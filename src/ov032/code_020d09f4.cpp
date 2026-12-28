@@ -160,15 +160,15 @@ s32 CDownloadMissionEndScene::Update() {
             break;
         }
         case DOWNLOAD_END_STATE_START_SAVE:
-            gScreenFaders.StartFadeIn(0, 0, 1);
-            gScreenFaders.StartFadeIn(1, 0, 1);
+            gScreenFaders.StartFadeIn(0, 0, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeIn(1, 0, FADE_COLOR_BLACK);
             GetBackupScript()->StartSaveScript(0x80);
             mState = DOWNLOAD_END_STATE_WAIT_SAVE;
             break;
         case DOWNLOAD_END_STATE_WAIT_SAVE:
             if (GetBackupScript()->Update() == FALSE) {
-                gScreenFaders.StartFadeOut(0, 30, 1);
-                gScreenFaders.StartFadeOut(1, 30, 1);
+                gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
                 mState = DOWNLOAD_END_STATE_WAIT_FADE;
             }
             break;
@@ -179,8 +179,8 @@ s32 CDownloadMissionEndScene::Update() {
             break;
         case DOWNLOAD_END_STATE_BROKEN_MESSAGE:
             messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3e, 0, 1, 0, TRUE, 1, FALSE);
-            gScreenFaders.StartFadeIn(0, 5, 0);
-            gScreenFaders.StartFadeIn(1, 5, 0);
+            gScreenFaders.StartFadeIn(0, 5, FADE_COLOR_LAST);
+            gScreenFaders.StartFadeIn(1, 5, FADE_COLOR_LAST);
             mState = DOWNLOAD_END_STATE_WAIT_MESSAGE;
             break;
         case DOWNLOAD_END_STATE_WAIT_MESSAGE:
@@ -191,15 +191,15 @@ s32 CDownloadMissionEndScene::Update() {
             break;
         case DOWNLOAD_END_STATE_ERROR_MESSAGE:
             messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 0, TRUE, 1, FALSE);
-            gScreenFaders.StartFadeIn(0, 5, 0);
-            gScreenFaders.StartFadeIn(1, 5, 0);
+            gScreenFaders.StartFadeIn(0, 5, FADE_COLOR_LAST);
+            gScreenFaders.StartFadeIn(1, 5, FADE_COLOR_LAST);
             mState = DOWNLOAD_END_STATE_HALT;
             break;
         case DOWNLOAD_END_STATE_HALT:
             break;
         case DOWNLOAD_END_STATE_START_FADE_OUT:
-            gScreenFaders.StartFadeOut(0, 30, 1);
-            gScreenFaders.StartFadeOut(1, 30, 1);
+            gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
             mState = DOWNLOAD_END_STATE_WAIT_FADE_OUT;
             break;
         case DOWNLOAD_END_STATE_WAIT_FADE_OUT:
@@ -228,8 +228,8 @@ void CDownloadMissionEndScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_F);
     GX_SetBankForSubBG(VRAM_BANK_C);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -252,5 +252,5 @@ void CDownloadMissionEndScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0);
 }

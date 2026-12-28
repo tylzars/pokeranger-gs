@@ -174,8 +174,8 @@ void CCaptureResultState::ChooseNextState(CCaptureContext *context) {
         context->RequestState(CAPTURE_STATE_CHECK_RELEASE);
         return;
     }
-    gScreenFaders.StartFadeOut(0, 0x1e, 1);
-    gScreenFaders.StartFadeOut(1, 0x1e, 1);
+    gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
     mStateFrames = 0;
     mState = CAPTURE_SHOW_RESULT_FADE_OUT;
 }

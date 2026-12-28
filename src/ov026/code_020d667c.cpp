@@ -56,11 +56,12 @@ void CMultiPlayPartnerInfo::Init(MenuManager *menuManager, s32 isLevelUp) {
     mLevelCounters[1]->InitWithLimit(mMenuManager, 1, 0x14, 0, 5, 0xb);
     mLevelCounters[2]->InitWithLimit(mMenuManager, 1, 0x16, 0, 5, 0xb);
     if (isLevelUp != 0) {
-        GXS_SetVisiblePlane(VISIBLE_PLANE_ALL);
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 3, 0xa, 6, 0xa);
+        GXS_SetVisiblePlane(GX_PLANEMASK_ALL);
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1,
+                           GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG3, 6, 0xa);
         return;
     }
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
 }
 
 void CMultiPlayPartnerInfo::Release() {

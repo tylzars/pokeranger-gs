@@ -26,8 +26,8 @@ BOOL CCaptureRewardState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
     state = mRewardState;
     switch (state) {
         case CAPTURE_REWARD_STATE_START_FADE:
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mRewardState = CAPTURE_REWARD_STATE_WAIT_FADE;
             break;
         case CAPTURE_REWARD_STATE_WAIT_FADE:

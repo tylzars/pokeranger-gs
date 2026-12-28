@@ -46,8 +46,8 @@ void CSignScene::InitGraphics() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x204 | 0xc00;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x600;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x308 | 0x4400;
-    GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    GX_SetVisiblePlane(GX_PLANEMASK_ALL);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -58,7 +58,7 @@ void CSignScene::InitGraphics() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
@@ -95,7 +95,7 @@ void CSignScene::InitGraphics() {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     gDisplaySystem.EnableDisplays();
 }
 
@@ -196,8 +196,8 @@ void CSignScene::LoadResource() {
     gSaveData.SetSaveValue(SAVE_VALUE_KEEPS_SEQ, 0);
     gScreenFaders.SetMaxBrightness(0);
     gScreenFaders.SetMaxBrightness(1);
-    gScreenFaders.StartFadeIn(0, 0x1e, 2);
-    gScreenFaders.StartFadeIn(1, 0x1e, 2);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_WHITE);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_WHITE);
 }
 
 void CSignScene::ReleaseResource() {
@@ -270,8 +270,8 @@ s32 CSignScene::Update() {
                 mState = SIGN_SCENE_STATE_LEAVE;
                 mTimer = 30;
                 soundManager->StopSeq(30);
-                gScreenFaders.StartFadeOut(0, 30, 1);
-                gScreenFaders.StartFadeOut(1, 30, 1);
+                gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
                 return -2;
             }
         } else if (mTimer > 0) {
@@ -314,8 +314,8 @@ s32 CSignScene::Update() {
                 soundManager->StartSeqArc(SE_MEN_SIGN_MARK_01);
             }
             if (mTimer == 120) {
-                gScreenFaders.StartFadeOut(0, 10, 2);
-                gScreenFaders.StartFadeOut(1, 10, 2);
+                gScreenFaders.StartFadeOut(0, 10, FADE_COLOR_WHITE);
+                gScreenFaders.StartFadeOut(1, 10, FADE_COLOR_WHITE);
             }
             if (mTimer > 150) {
                 return mReturnSceneId;
@@ -323,15 +323,15 @@ s32 CSignScene::Update() {
             return -2;
         }
         if (mTimer == 100) {
-            gScreenFaders.StartFadeOut(0, 10, 2);
+            gScreenFaders.StartFadeOut(0, 10, FADE_COLOR_WHITE);
         }
         if (mTimer == 110) {
             if (LoadSignPicture(mSignIndex) != -1) {
-                GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3);
+                GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3);
             } else {
-                GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
+                GX_SetVisiblePlane(GX_PLANEMASK_BG0);
             }
-            gScreenFaders.StartFadeIn(0, 10, 2);
+            gScreenFaders.StartFadeIn(0, 10, FADE_COLOR_WHITE);
             mFlashFrames = 0;
         }
         if (mTimer == 110) {
@@ -351,9 +351,9 @@ s32 CSignScene::Update() {
             }
         }
         if (mTimer > 110 && mSignScore == 1000 && mSkipsHoldEffect == FALSE) {
-            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 8, ++mFlashFrames % 8);
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG3, ++mFlashFrames % 8);
         } else if (mTimer > 110 && mSignIndex == 5) {
-            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 8, ++mFlashFrames % 8);
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG3, ++mFlashFrames % 8);
         }
         if (mTimer == 190) {
             soundManager->StartSeqArc(SE_MEN_SIGN_MARK_01);
@@ -371,8 +371,8 @@ s32 CSignScene::Update() {
             if (mSignIndex <= 3) {
                 gSaveData.SetSaveValue(SAVE_VALUE_KEEPS_SEQ, 1);
             }
-            gScreenFaders.StartFadeOut(0, 10, 2);
-            gScreenFaders.StartFadeOut(1, 10, 2);
+            gScreenFaders.StartFadeOut(0, 10, FADE_COLOR_WHITE);
+            gScreenFaders.StartFadeOut(1, 10, FADE_COLOR_WHITE);
         }
         if (mTimer > 220) {
             return mReturnSceneId;
@@ -423,8 +423,8 @@ s32 CSignScene::UpdateButtons() {
                 soundManager->StopSeq(0x1e);
                 soundManager->StopSeqArc(SE_MEN_CHARGE_01, 0);
                 soundManager->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
-                gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                gScreenFaders.StartFadeOut(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 return -2;
             }
             if (touchPanel->mPressed != 0) {
@@ -440,8 +440,8 @@ s32 CSignScene::UpdateButtons() {
                     soundManager->StopSeq(0x1e);
                     soundManager->StopSeqArc(SE_MEN_CHARGE_01, 0);
                     soundManager->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
-                    gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                    gScreenFaders.StartFadeOut(1, 0x1e, 1);
+                    gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                    gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                     return -2;
                 }
             }
@@ -458,8 +458,8 @@ s32 CSignScene::UpdateButtons() {
                 mTimer = 0x1e;
                 soundManager->StopSeqArc(SE_MEN_CHARGE_01, 0);
                 soundManager->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
-                gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                gScreenFaders.StartFadeOut(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 mOpensSignList = TRUE;
                 return -2;
             }

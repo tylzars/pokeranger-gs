@@ -34,7 +34,7 @@ void CDemoScene::InitGraphics() {
     gDisplaySystem.InitPalettePool(0x20);
     GX_SetBankForBG(VRAM_BANK_E);
     GX_SetBankForOBJ(VRAM_BANK_G);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc | 0xa000;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x208 | 0x4400;
@@ -42,11 +42,11 @@ void CDemoScene::InitGraphics() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0);
     GXS_SetGraphicsMode(5);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | 0x4000;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e04;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x700;
@@ -55,7 +55,10 @@ void CDemoScene::InitGraphics() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     GXS_SetVisiblePlane(0);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1a, 6);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3,
+                       GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
+                           GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD,
+                       0x1a, 6);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);

@@ -18,10 +18,10 @@ void CDemoSignState::Enter(CDemoContext *contextParam) {
     colorFilter->mDraws[1].mColor = 0;
     colorFilter->StartFade(0x1f, 0x1f, 0, 0x10000);
     if (gScreenFaders.GetBrightness(0) != 0) {
-        gScreenFaders.StartFadeIn(0, 1, 0);
+        gScreenFaders.StartFadeIn(0, 1, FADE_COLOR_LAST);
     }
     if (gScreenFaders.GetBrightness(1) != 0) {
-        gScreenFaders.StartFadeIn(1, 0x1e, 0);
+        gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_LAST);
     }
     mNeedsVramSetup = TRUE;
     context->mBlinkingMessage.mFlags =
@@ -48,8 +48,8 @@ void CDemoSignState::Enter(CDemoContext *contextParam) {
             context->mSaveState = DEMO_SAVE_EMPTY;
             break;
         default:
-            gScreenFaders.StartFadeOut(0, 1, 1);
-            gScreenFaders.StartFadeOut(1, 1, 1);
+            gScreenFaders.StartFadeOut(0, 1, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 1, FADE_COLOR_BLACK);
             context->mSaveState = DEMO_SAVE_ERROR;
             mState = DEMO_SIGN_STATE_LOAD_ERROR;
             break;
@@ -81,8 +81,8 @@ void CDemoSignState::Proc(CDemoContext *contextParam, s32 frames) {
                 return;
             }
             gSoundManager.StopSeqArc(SE_MEN_SIGN_LINE01, 0);
-            gScreenFaders.StartFadeOut(0, 4, 2);
-            gScreenFaders.StartFadeOut(1, 4, 2);
+            gScreenFaders.StartFadeOut(0, 4, FADE_COLOR_WHITE);
+            gScreenFaders.StartFadeOut(1, 4, FADE_COLOR_WHITE);
             mState = DEMO_SIGN_STATE_FADE_OUT;
             break;
         case DEMO_SIGN_STATE_FADE_OUT:
@@ -117,8 +117,8 @@ void CDemoSignState::UpdateAfterVBlank() {
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_OBJ);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     reg_G2_BG2OFS = 0;
     ((vu16 *) HW_BG_PLTT)[0] = 0;

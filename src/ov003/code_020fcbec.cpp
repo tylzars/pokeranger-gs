@@ -12,7 +12,7 @@ CCaptureIntrusionState::CCaptureIntrusionState() {
 
 void CCaptureIntrusionState::Init(CCaptureContext *context) {
     context->ResetForIntrusion();
-    gScreenFaders.StartFadeOut(0, 5, 1);
+    gScreenFaders.StartFadeOut(0, 5, FADE_COLOR_BLACK);
     mIsHostDone = FALSE;
     SetIntrusionState(CAPTURE_INTRUSION_STATE_SETUP);
 }

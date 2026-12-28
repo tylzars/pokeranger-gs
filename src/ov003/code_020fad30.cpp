@@ -49,8 +49,8 @@ BOOL CCaptureLoseState::ProcMain(CCaptureContext *context, s32 frames, CCaptureC
                 return TRUE;
             }
             if (fadeFrames == 0xa) {
-                gScreenFaders.StartFadeOut(0, 0x3c, 2);
-                gScreenFaders.StartFadeOut(1, 0x3c, 2);
+                gScreenFaders.StartFadeOut(0, 0x3c, FADE_COLOR_WHITE);
+                gScreenFaders.StartFadeOut(1, 0x3c, FADE_COLOR_WHITE);
             }
             break;
     }

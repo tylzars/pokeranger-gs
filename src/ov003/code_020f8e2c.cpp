@@ -198,10 +198,11 @@ void CCaptureBeforeState::Init(CCaptureContext *context) {
     PrintCaptureMessage(context);
     SetupActors(context);
     gBinaryFileLoadManage->SetAsync(wasAsync, "CaptureBeforeState.cpp", 0x70, __FUNCTION__);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 3, 0x1d, 2);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1, 0x1d,
+                       2);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
     CDrawable::mDrawSortKey = -0x80000001;
     mStateFrames = 0;
     CCaptureState::mState = CAPTURE_BEFORE_STATE_START;
@@ -253,7 +254,7 @@ void CCaptureBeforeState::Proc(CCaptureContext *context, s32 frames) {
 
     switch (CCaptureState::CCaptureState::mState) {
         case CAPTURE_BEFORE_STATE_START:
-            gScreenFaders.StartFadeIn(0, 2, 0);
+            gScreenFaders.StartFadeIn(0, 2, FADE_COLOR_LAST);
             mBandHeight = 0x60;
             mStateFrames = 0;
             CCaptureState::CCaptureState::mState = CAPTURE_BEFORE_STATE_REVEAL;
@@ -321,7 +322,7 @@ void CCaptureBeforeState::Proc(CCaptureContext *context, s32 frames) {
         case CAPTURE_BEFORE_STATE_DELAY:
             mStateFrames = mStateFrames + 1;
             if (mStateFrames > 9) {
-                gScreenFaders.StartFadeOut(0, 8, 2);
+                gScreenFaders.StartFadeOut(0, 8, FADE_COLOR_WHITE);
                 CCaptureState::CCaptureState::mState = CAPTURE_BEFORE_STATE_FADE_OUT;
                 mStateFrames = 0;
             }
@@ -558,7 +559,7 @@ s32 CCaptureBeforeState::SetupDraw(s32 depth, struct Vec2 *unused) {
 
 void CCaptureBeforeState::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
-    G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
     G3_Color(0);
     G3_Begin(1);
     G3_Vtx(0, 0, 0);

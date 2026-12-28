@@ -89,7 +89,7 @@ void CFieldUpperNormal::InitSubScreen() {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_ALL);
+    GXS_SetVisiblePlane(GX_PLANEMASK_ALL);
     SetupWindows();
     OS_WaitVBlankIntr();
 }

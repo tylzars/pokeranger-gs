@@ -41,7 +41,7 @@ void CSubMap001Scene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -81,7 +81,7 @@ void CSubMap001Scene::InitGraphics() {
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
+    GX_SetVisiblePlane(GX_PLANEMASK_ALL);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     if (mShowsPokemonDetail == 0) {
         InitSubMapMarkerSubScreen(&mMarkerScreen);
@@ -261,8 +261,8 @@ void CSubMap001Scene::LoadResource() {
     }
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 30, 1);
-    gScreenFaders.StartFadeIn(1, 30, 1);
+    gScreenFaders.StartFadeIn(0, 30, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 30, FADE_COLOR_BLACK);
 }
 
 void CSubMap001Scene::ReleaseResource() {
@@ -288,16 +288,16 @@ s32 CSubMap001Scene::Update() {
         if (mMenuManager.GetPressedButtonId(1) == 0x18) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0x18, 1);
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = SUB_MAP_SCENE_STATE_FADE_OUT;
             return -2;
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0x18, 1);
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = SUB_MAP_SCENE_STATE_FADE_OUT;
             return -2;
         }

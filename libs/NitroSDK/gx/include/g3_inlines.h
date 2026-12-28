@@ -1,5 +1,6 @@
 #pragma once
 
+#include "gx_polygon_attr.h"
 #include "registers.h"
 
 enum G3TexFormat {

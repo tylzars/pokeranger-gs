@@ -70,7 +70,7 @@ void CMultiPlayLevelUpScene::OnPromptEvent(s32 event) {
 }
 
 void CMultiPlayLevelUpScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
 }
 
 void CMultiPlayLevelUpScene::LoadMenuResource() {
@@ -860,7 +860,7 @@ void CMultiPlayLevelUpScene::RefreshBottomButtons() {
     MenuManager *menuManager;
 
     if (HasSpentPoints() != FALSE) {
-        GX_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+        GX_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
         if (mNeedsButtonRedraw != FALSE || mIsResetPressed != mDrawnResetPressed) {
             mMenuManager.ClearLabel(0, 0x27, 0);
             resetTextY = 0;
@@ -892,7 +892,7 @@ void CMultiPlayLevelUpScene::RefreshBottomButtons() {
         mNeedsButtonRedraw = FALSE;
         return;
     }
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     mMenuManager.ClearLabel(0, 0x27, 0);
     mMenuManager.ClearLabel(0, 0x28, 0);
     mMenuManager.SetButtonVisible(0, 6, TRUE);

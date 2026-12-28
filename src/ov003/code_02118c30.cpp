@@ -126,7 +126,7 @@ void CStaffrollContext::InitBase(CScene *scene) {
         bgFiles.UnloadScreenFile();
         bgFiles.UnloadPaletteFile();
         planes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-        GXS_SetVisiblePlane(planes | VISIBLE_PLANE_BG0);
+        GXS_SetVisiblePlane(planes | GX_PLANEMASK_BG0);
     }
     gEnvEffectManage.AddEffect(ENV_EFFECT_SKY_BOOST_GROUP);
     gEnvEffectManage.AddEffect(ENV_EFFECT_SKY_RAY_GROUP);

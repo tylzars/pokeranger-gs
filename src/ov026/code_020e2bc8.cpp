@@ -21,7 +21,7 @@ CMultiPlaySealInfo::CMultiPlaySealInfo() : mMenuManager(NULL) {
 CMultiPlaySealInfo::~CMultiPlaySealInfo() {}
 
 void SetSealInfoVisiblePlanes(void *sealInfo) {
-    GXS_SetVisiblePlane(VISIBLE_PLANE_ALL);
+    GXS_SetVisiblePlane(GX_PLANEMASK_ALL);
 }
 
 void CMultiPlaySealInfo::Init(MenuManager *menuManager, s32 *memberAids, s32 memberCount) {
@@ -42,7 +42,8 @@ void CMultiPlaySealInfo::Init(MenuManager *menuManager, s32 *memberAids, s32 mem
     InitTextBoxes();
     LoadIconObjects();
     PrintFixedLabels();
-    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 5, 0xe, 9, 7);
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2,
+                       GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3, 9, 7);
     mNeedsFullRedraw = TRUE;
 }
 

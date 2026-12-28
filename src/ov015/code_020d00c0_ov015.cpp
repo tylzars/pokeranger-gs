@@ -31,7 +31,7 @@ void CQuestScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -71,12 +71,12 @@ void CQuestScene::InitGraphics() {
     SetBgPriority(2, 1);
     SetBgPriority(0, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
+    GX_SetVisiblePlane(GX_PLANEMASK_ALL);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
@@ -113,7 +113,7 @@ void CQuestScene::InitGraphics() {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_ALL);
+    GXS_SetVisiblePlane(GX_PLANEMASK_ALL);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
 }
@@ -188,8 +188,8 @@ void CQuestScene::LoadResource() {
     mMenuManager.SetScrollListEnabled(FALSE);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 30, 1);
-    gScreenFaders.StartFadeIn(1, 30, 1);
+    gScreenFaders.StartFadeIn(0, 30, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 30, FADE_COLOR_BLACK);
 }
 
 void CQuestScene::ReleaseResource() {
@@ -262,8 +262,8 @@ s32 CQuestScene::Update() {
             case 3:
                 sound->StartSeqArc(SE_MEN_CLOSE_01);
                 mMenuManager.SetButtonAnimation(0, 3, 1);
-                gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                gScreenFaders.StartFadeOut(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 mState = QUEST_SCENE_STATE_FADE_OUT;
                 mMenuManager.SetScrollListEnabled(FALSE);
                 return -2;
@@ -272,8 +272,8 @@ s32 CQuestScene::Update() {
         if ((u16) (pressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 3, 1);
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = QUEST_SCENE_STATE_FADE_OUT;
             mMenuManager.SetScrollListEnabled(FALSE);
             return -2;

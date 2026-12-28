@@ -84,7 +84,7 @@ void CSignMemoContext::UpdateAfterVBlank() {
         GX_SetBankForSubOBJ(VRAM_BANK_D);
         GX_SetBankForLCDC(VRAM_BANK_C);
         reg_GX_DISPCAPCNT = 0x80320010;
-        GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
+        GXS_SetVisiblePlane(GX_PLANEMASK_OBJ);
         return;
     }
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
@@ -92,7 +92,7 @@ void CSignMemoContext::UpdateAfterVBlank() {
     GX_SetBankForSubBG(VRAM_BANK_C);
     GX_SetBankForLCDC(VRAM_BANK_D);
     reg_GX_DISPCAPCNT = 0x80330010;
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG2);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG2);
 }
 
 CSignMemoState *CSignMemoContext::GetState(s32 stateId) {

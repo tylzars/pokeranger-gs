@@ -30,12 +30,15 @@ void CDemoErrorState::Enter(CDemoContext *context) {
     context->LoadMessageFile(MESSAGE_FILE_FIELD_SYSTEM);
     context->LoadMessageFile(MESSAGE_FILE_NEW_GAME);
     gMessageWindow.Init(3, MESSAGE_SOUND_SET_COMMON, 1);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3,
+                       GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
+                           GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD,
+                       0x1d, 2);
     BOOL hasFailed = FALSE;
     *(vu16 *) HW_BG_PLTT = hasFailed;
     *(vu16 *) HW_DB_BG_PLTT = hasFailed;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     GXS_SetVisiblePlane(0);
     messageWindow = &gMessageWindow;
     if (context->mIsErase == TRUE) {
@@ -89,8 +92,8 @@ void CDemoErrorState::Enter(CDemoContext *context) {
     }
     mFadedInState = nextState;
     messageWindow->StartMessage(messageFileId, messageIndex, 0, 1, 0, TRUE, 1, FALSE);
-    gScreenFaders.StartFadeIn(0, 8, 0);
-    gScreenFaders.StartFadeIn(1, 8, 0);
+    gScreenFaders.StartFadeIn(0, 8, FADE_COLOR_LAST);
+    gScreenFaders.StartFadeIn(1, 8, FADE_COLOR_LAST);
     mState = DEMO_ERROR_STATE_FADE_IN;
 }
 
@@ -110,8 +113,8 @@ void CDemoErrorState::Proc(CDemoContext *contextParam, s32 frames) {
             isBackupPending = (context->mFlags & DEMO_FLAG_BACKUP_PENDING) != 0;
             if (isBackupPending == FALSE && gMessageWindow.IsMessageActive() == FALSE &&
                 PlaySoundIfInputPressed(context, 9) == TRUE) {
-                gScreenFaders.StartFadeOut(0, 8, 1);
-                gScreenFaders.StartFadeOut(1, 8, 1);
+                gScreenFaders.StartFadeOut(0, 8, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 8, FADE_COLOR_BLACK);
                 mState = DEMO_ERROR_STATE_FADE_OUT;
             }
             break;

@@ -19,12 +19,12 @@ void CSignMemoOverwriteState::Enter(CSignMemoContext *context) {
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubOBJ(VRAM_BANK_D);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(GX_PLANEMASK_OBJ);
     CSignMemoInputState::Enter(context);
     mCaptureBank = 2;
     gSaveData.SetSaveValue(SAVE_VALUE_SIGN_MODE, gSignMemoParamTable.GetSignMode(context->mSignIndex));
-    gScreenFaders.StartFadeIn(0, 0xf, 1);
-    gScreenFaders.StartFadeIn(1, 0xf, 1);
+    gScreenFaders.StartFadeIn(0, 0xf, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 0xf, FADE_COLOR_BLACK);
     mState = SIGN_MEMO_STEP_FADE_IN;
 }
 
@@ -51,7 +51,7 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             mLine.RefreshCenterOffset();
             LoadResultScreenMap();
             PrintResultTexts();
-            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2);
+            GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
             GX_ResetBankForSubBG();
             GX_SetBankForLCDC(VRAM_BANK_C);
             mCaptureFlags |= 1;
@@ -64,8 +64,8 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             }
             GX_SetBankForSubBG(VRAM_BANK_C);
             (mActorManage.GetActor(1))->Disable();
-            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
-            GXS_SetVisiblePlane(VISIBLE_PLANE_BG2);
+            GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
+            GXS_SetVisiblePlane(GX_PLANEMASK_BG2);
             gFieldCaptureLine.mColor = 0x7fff;
             fader->StartFadeIn(0, 0xf, 1);
             fader->StartFadeIn(1, 0xf, 1);
@@ -106,7 +106,7 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             if (fader->IsFading(0) != 0) {
                 return;
             }
-            GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
+            GXS_SetVisiblePlane(GX_PLANEMASK_OBJ);
             mSignRecognizer->DiscardStroke();
             (mActorManage.GetActor(1))->Enable();
             fader->StartFadeIn(0, 0xf, 1);

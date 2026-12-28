@@ -147,7 +147,7 @@ void CFieldCaptureLine::SubmitDraw(IDrawableListener *listener) {
         reg_G3_TEXIMAGE_PARAM =
             ((u16) texture->mVramKey & ~0xe0000000) | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;
         SetTexPlttBase(GetPlttVramAddress(palette) + (mPaletteNo << 5), palette->mFormat);
-        G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
+        G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
         G3_Color(mColor);
         G3_Begin(3);
         normalX = normals[0].mX;

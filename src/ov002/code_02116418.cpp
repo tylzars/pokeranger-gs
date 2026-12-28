@@ -50,9 +50,9 @@ void CReleaseScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_D);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x600;
     GX_SetBankForOBJ(VRAM_BANK_E);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
@@ -114,8 +114,8 @@ void CReleaseScene::LoadResource() {
     gPlayerGauge->HideIfNoValueEffect();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 0x1e, 1);
-    gScreenFaders.StartFadeIn(1, 0x1e, 1);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
 }
 
 void CReleaseScene::ReleaseResource() {
@@ -153,8 +153,8 @@ s32 CReleaseScene::Update() {
             if (mSlotCount == 8) {
                 soundManager->StopSeq(30);
             }
-            gScreenFaders.StartFadeOut(0, 30, 1);
-            gScreenFaders.StartFadeOut(1, 30, 1);
+            gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
             mState = RELEASE_STATE_FADE_OUT;
             return -2;
         }
@@ -267,8 +267,8 @@ s32 CReleaseScene::Update() {
             if (mSlotCount == 8) {
                 soundManager->StopSeq(30);
             }
-            gScreenFaders.StartFadeOut(0, 30, 1);
-            gScreenFaders.StartFadeOut(1, 30, 1);
+            gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
             mState = RELEASE_STATE_FADE_OUT;
             return -2;
         }

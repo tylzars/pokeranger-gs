@@ -9,6 +9,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "mi_memory.h"
 #include "game_files.h"
+#include "gx_blend_planes.h"
 
 const struct RectS16 gDemoMenuRects[2] = {
     {48, 56, 160, 32},
@@ -91,7 +92,10 @@ void DemoMenu::Load() {
     LoadSprites();
     LoadBg();
     PrintTexts();
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1a, 6);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3,
+                       GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
+                           GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD,
+                       0x1a, 6);
 }
 
 void DemoMenu::Release() {

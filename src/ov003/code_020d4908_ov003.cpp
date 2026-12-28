@@ -151,7 +151,7 @@ s32 CCaptureParticle::SetupDraw(s32 depth, struct Vec2 *camera) {
 
 void CCaptureParticle::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
-    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x1f, 0x1f, 0);
     G3_Color(mColor);
     G3_Begin(1);
     G3_Vtx(-2, -2, 0);

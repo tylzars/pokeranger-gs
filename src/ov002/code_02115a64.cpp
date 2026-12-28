@@ -249,8 +249,8 @@ BOOL CCommuWaitingRoomState::CheckConnectionLost(CCommuDataManager *dataManager)
 }
 
 void CCommuWaitingRoomState::StartExit(s32 sceneId) {
-    gScreenFaders.StartFadeOut(0, 0x1e, 1);
-    gScreenFaders.StartFadeOut(1, 0x1e, 1);
+    gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
     mIsExiting = TRUE;
     mExitSceneId = sceneId;
     mState = COMMU_ROOM_STATE_EXIT_FADE;

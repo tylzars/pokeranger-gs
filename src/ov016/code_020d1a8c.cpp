@@ -29,8 +29,8 @@ void CFieldMenuSuspendScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_F);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     InitPartyListSubScreen(&mPartyList);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -56,8 +56,8 @@ void CFieldMenuSuspendScene::LoadResource() {
     ((gBinaryFileLoadManage))->SetAsync(isAsync, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 0x1e, 1);
-    gScreenFaders.StartFadeIn(1, 0x1e, 1);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
 }
 
 void CFieldMenuSuspendScene::ReleaseResource() {
@@ -84,8 +84,8 @@ s32 CFieldMenuSuspendScene::Update() {
             if (GetBackupScript()->Update() != 0) {
                 return -2;
             }
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = FIELD_MENU_SUSPEND_STATE_FADE_OUT;
             return -2;
         }

@@ -43,14 +43,14 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
             break;
         case CAPTURE_INTRUSION_STATE_START_FADE_IN:
             if (mIntrusionFrames >= 10) {
-                GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
+                GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
                 reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
                 reg_G2_WINOUT = reg_G2_WINOUT & ~0x3f;
                 reg_G2_WIN0H = 0xff;
                 reg_G2_WIN0V = 0x6060;
                 mUnused10 = 0x60;
-                gScreenFaders.StartFadeIn(0, 5, 1);
+                gScreenFaders.StartFadeIn(0, 5, FADE_COLOR_BLACK);
                 context->ResetCapture();
                 if (IsCaptureHost() != FALSE) {
                     context->StoreParentInfo();
@@ -91,7 +91,7 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
             if (mIntrusionFrames >= 120) {
                 if (context->IsTimeUp() != 0 || IsIntrusionFinished(context) != FALSE || mIsHostDone != FALSE) {
                     context->mChangedMembers = 0;
-                    gScreenFaders.StartFadeOut(0, 5, 2);
+                    gScreenFaders.StartFadeOut(0, 5, FADE_COLOR_WHITE);
                     SetIntrusionState(CAPTURE_INTRUSION_STATE_FADE_OUT);
                 } else {
                     mIntrusionFrames = 120;
@@ -103,13 +103,13 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
         case CAPTURE_INTRUSION_STATE_WAIT_FINISH:
             if (IsIntrusionFinished(context) != FALSE) {
                 context->mChangedMembers = 0;
-                gScreenFaders.StartFadeOut(0, 5, 2);
+                gScreenFaders.StartFadeOut(0, 5, FADE_COLOR_WHITE);
                 SetIntrusionState(CAPTURE_INTRUSION_STATE_FADE_OUT);
             }
             break;
         case CAPTURE_INTRUSION_STATE_FADE_OUT:
             if (mIntrusionFrames >= 7) {
-                GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_OBJ);
+                GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_OBJ);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
                 context->RequestState(CAPTURE_STATE_NORMAL);
             }
@@ -267,7 +267,7 @@ BOOL CCaptureIntrusionState::HasHostFinished(CCaptureContext *context) {
 CCaptureDataChangeState::CCaptureDataChangeState() {}
 
 void CCaptureDataChangeState::Init(CCaptureContext *context) {
-    gScreenFaders.StartFadeOut(0, 5, 2);
+    gScreenFaders.StartFadeOut(0, 5, FADE_COLOR_WHITE);
     mChangeFrames = 0;
     mChangeState = CAPTURE_DATA_CHANGE_STATE_WAIT_FADE;
 }

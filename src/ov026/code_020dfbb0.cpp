@@ -111,14 +111,14 @@ void CMultiPlayQuestFailureScene::SetupVram() {
     GX_SetBankForBG(VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
     GX_SetBankForSubOBJ(VRAM_BANK_D);
-    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
 }
 
 void CMultiPlayQuestFailureScene::SetVisiblePlanes() {
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
 }
 
 static inline BOOL IsPlayerOutReason(u32 failReason) {
@@ -211,7 +211,7 @@ void CMultiPlayQuestFailureScene::LoadMemberScreen() {
     s32 i;
     s32 *memberX;
 
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     if (mSecondMenuManager != NULL) {
         delete mSecondMenuManager;
         mSecondMenuManager = NULL;
@@ -225,7 +225,7 @@ void CMultiPlayQuestFailureScene::LoadMemberScreen() {
     for (i = 0; i < 4; i++) {
         mSecondMenuManager->SetButtonPriority(0, i + 3, 1);
     }
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
@@ -292,7 +292,7 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
         CPadKey *padKey = gKeyInput.GetPadKey();
         CTouchPanel *panel = gTouchInput.GetTouchPanel();
 
-        if (padKey->GetPressedKeys(1) || panel->mPressed) {
+        if (padKey->GetPressedKeys(PAD_KEY_A) || panel->mPressed) {
             mExperience.Finish();
             SetState(QUEST_FAILURE_STATE_SHOW_NEXT);
             mIsSkippable = FALSE;
@@ -316,14 +316,14 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
         case QUEST_FAILURE_STATE_WAIT_NEXT: {
             BOOL isPressed = FALSE;
 
-            if (gKeyInput.GetPadKey()->GetPressedKeys(1)) {
+            if (gKeyInput.GetPadKey()->GetPressedKeys(PAD_KEY_A)) {
                 mExperience.PressNextButton();
                 isPressed = TRUE;
             } else if (mExperience.UpdateTouchInput() != FALSE) {
                 isPressed = TRUE;
             }
             if (isPressed) {
-                gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
                 SetState(QUEST_FAILURE_STATE_FADE_OUT);
             }
             break;
@@ -332,7 +332,7 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
             if (gScreenFaders.IsFading(0) == FALSE) {
                 mExperience.Release();
                 LoadMemberScreen();
-                gScreenFaders.StartFadeIn(0, 0x1e, 1);
+                gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
                 SetState(QUEST_FAILURE_STATE_FADE_IN);
             }
             break;
@@ -343,7 +343,8 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
             break;
         case QUEST_FAILURE_STATE_START_ALPHA:
             mActorAlpha = 0;
-            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0x18, 0, 0);
+            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0, GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ,
+                               0, 0);
             SetState(QUEST_FAILURE_STATE_FADE_ACTORS);
             break;
         case QUEST_FAILURE_STATE_FADE_ACTORS:
@@ -362,7 +363,7 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
             SetState(QUEST_FAILURE_STATE_WAIT_BACK);
             break;
         case QUEST_FAILURE_STATE_WAIT_BACK:
-            if (gKeyInput.GetPadKey()->GetPressedKeys(1) || mSecondMenuManager->GetPressedButtonId(1) == 0) {
+            if (gKeyInput.GetPadKey()->GetPressedKeys(PAD_KEY_A) || mSecondMenuManager->GetPressedButtonId(1) == 0) {
                 StartSeqArc(SE_CAP_YES_01);
                 mSecondMenuManager->SetButtonAnimation(0, 0, 1);
                 mSecondMenuManager->SetComponentPosition(0, 1, 0x48, 0xaa);

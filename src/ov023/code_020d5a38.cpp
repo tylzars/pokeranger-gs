@@ -178,7 +178,7 @@ void CWaterActor::CDrawBlur::SubmitDraw(IDrawableListener *listener) {
             if (palette != NULL) {
                 SetPaletteBase(palette);
             }
-            G3_PolygonAttr(0, 0, 3, i + 4, mAfterimages[i].mAlpha, 0);
+            G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, i + 4, mAfterimages[i].mAlpha, 0);
             G3_Color(0x774c);
             mAfterimages[i].mCell->Draw(listener, 1);
         }

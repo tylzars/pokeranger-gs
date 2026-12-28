@@ -169,20 +169,20 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             mState = SKY_BEFORE_STATE_FLICKER;
         case SKY_BEFORE_STATE_FLICKER:
             if (mStateFrames > 12) {
-                gScreenFaders.StartFadeOut(0, 8, 2);
+                gScreenFaders.StartFadeOut(0, 8, FADE_COLOR_WHITE);
                 mStateFrames = 0;
                 mState = SKY_BEFORE_STATE_WAIT_FADE_OUT;
             } else if ((mStateFrames >> 1) & 1) {
-                gScreenFaders.StartFadeOut(0, 0, 2);
+                gScreenFaders.StartFadeOut(0, 0, FADE_COLOR_WHITE);
             } else {
-                gScreenFaders.StartFadeIn(0, 0, 0);
+                gScreenFaders.StartFadeIn(0, 0, FADE_COLOR_LAST);
             }
             break;
         case SKY_BEFORE_STATE_WAIT_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 gSoundManager.ResetToBattleGroup();
                 gSoundManager.LoadGroup(GRP_ASS_HIKOU);
-                gScreenFaders.StartFadeIn(0, 4, 0);
+                gScreenFaders.StartFadeIn(0, 4, FADE_COLOR_LAST);
                 mStateFrames = 0;
                 mState = SKY_BEFORE_STATE_WAIT_FADE_IN;
             }
@@ -191,7 +191,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             break;
         case SKY_BEFORE_STATE_WAIT_FADE_IN:
             if (gScreenFaders.IsFading(0) == FALSE) {
-                gScreenFaders.StartFadeOut(0, 4, 2);
+                gScreenFaders.StartFadeOut(0, 4, FADE_COLOR_WHITE);
                 mState = SKY_BEFORE_STATE_ADD_POKEMON;
             }
             break;
@@ -206,7 +206,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             }
             break;
         case SKY_BEFORE_STATE_START_FADE_IN:
-            gScreenFaders.StartFadeIn(0, 8, 0);
+            gScreenFaders.StartFadeIn(0, 8, FADE_COLOR_LAST);
             mState = SKY_BEFORE_STATE_START_PLAYER;
             break;
         case SKY_BEFORE_STATE_START_PLAYER:
@@ -226,7 +226,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 if (mHasLongIntro == FALSE) {
                     mState = SKY_BEFORE_STATE_SHOW_MESSAGE;
                 } else {
-                    gScreenFaders.StartFadeOut(0, 16, 1);
+                    gScreenFaders.StartFadeOut(0, 16, FADE_COLOR_BLACK);
                     mState = SKY_BEFORE_STATE_BOSS_WAIT_FADE;
                 }
             }
@@ -294,7 +294,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 gSoundManager.LoadGroup(GRP_EVE_BOSS_IN_01);
                 gSoundManager.LoadGroup(GRP_EVE_BOSS_IN_02);
                 gSoundManager.StartSeqArc(SE_EVE_BOSS_IN_01);
-                gScreenFaders.StartFadeIn(0, 1, 0);
+                gScreenFaders.StartFadeIn(0, 1, FADE_COLOR_LAST);
                 context->mColorFilter.StartFade(31, 31, 0, 0x10000);
                 actorData = gCaptureActorDataManage.FindData(gSkyCaptureGroupTable.mActorDataId, 0xffff,
                                                              ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
@@ -319,7 +319,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 gSoundManager.StartSeqArc(SE_EVE_BOSS_IN_02);
             }
             if (!UpdateRise()) {
-                gScreenFaders.StartFadeOut(0, 0, 2);
+                gScreenFaders.StartFadeOut(0, 0, FADE_COLOR_WHITE);
                 mStateFrames = 0;
                 GetDirectionActor(2)->StartScaleChange(0x4000, 30);
                 GetDirectionActor(2)->StartAlphaChange(0, 30);
@@ -331,7 +331,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             break;
         case SKY_BEFORE_STATE_BOSS_CROSSFADE:
             if (mStateFrames == 1) {
-                gScreenFaders.StartFadeIn(0, 4, 0);
+                gScreenFaders.StartFadeIn(0, 4, FADE_COLOR_LAST);
             }
             if (!GetDirectionActor(3)->IsAlphaChanging()) {
                 mStateFrames = 0;

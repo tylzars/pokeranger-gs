@@ -9,7 +9,7 @@ s32 CFieldTargetLine::SetupDraw(s32 depth, struct Vec2 *position) {
 
 void CFieldTargetLine::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
-    G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
     s32 ex = mEndX;
     ex -= mStartX;
     s32 ey = mEndY;

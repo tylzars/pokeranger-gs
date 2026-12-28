@@ -116,7 +116,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
             break;
         case SKY_CAPTURE_STATE_WIN:
             if (gScreenFaders.GetBrightness(0) != 0) {
-                gScreenFaders.StartFadeIn(0, 1, 0);
+                gScreenFaders.StartFadeIn(0, 1, FADE_COLOR_LAST);
             }
             FindOwnPlayer()->InitResultValues();
             gSoundManager.LoadSeqGroup(GRP_FAN_CAP_END);
@@ -197,8 +197,8 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
         case SKY_CAPTURE_STATE_LOSE:
             if (++mStateFrames > 0xa0) {
                 gCaptureData.mOutcome.mResult = CAPTURE_OUTCOME_LOSE;
-                gScreenFaders.StartFadeOut(0, 0x3c, 2);
-                gScreenFaders.StartFadeOut(1, 0x3c, 2);
+                gScreenFaders.StartFadeOut(0, 0x3c, FADE_COLOR_WHITE);
+                gScreenFaders.StartFadeOut(1, 0x3c, FADE_COLOR_WHITE);
                 mState = SKY_CAPTURE_STATE_GAME_OVER;
             }
             break;
@@ -222,7 +222,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
             break;
         case SKY_CAPTURE_STATE_RUNAWAY:
             if (gScreenFaders.GetBrightness(0) != 0) {
-                gScreenFaders.StartFadeIn(0, 1, 0);
+                gScreenFaders.StartFadeIn(0, 1, FADE_COLOR_LAST);
             }
             gCaptureData.mOutcome.mResult = CAPTURE_OUTCOME_RUNAWAY;
             context->mNextState = SKY_STATE_CAPTURE_AFTER;

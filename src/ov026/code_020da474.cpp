@@ -15,8 +15,8 @@ CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuSce
 CMultiPlayDeokisisCheckScene::~CMultiPlayDeokisisCheckScene() {}
 
 void CMultiPlayDeokisisCheckScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0);
 }
 
 void CMultiPlayDeokisisCheckScene::LoadMenuResource() {
@@ -100,14 +100,14 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
             }
             break;
         case DEOKISIS_STATE_NO_DATA:
-            gScreenFaders.StartFadeIn(0, 0x1e, 1);
-            gScreenFaders.StartFadeIn(1, 0x1e, 1);
+            gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
             messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 1, TRUE, 1, FALSE);
             SetState(DEOKISIS_STATE_DONE);
             break;
         case DEOKISIS_STATE_BAD_DATA:
-            gScreenFaders.StartFadeIn(0, 0x1e, 1);
-            gScreenFaders.StartFadeIn(1, 0x1e, 1);
+            gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
             messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3b, 0, 1, 1, TRUE, 1, FALSE);
             SetState(DEOKISIS_STATE_WAIT_BAD_DATA);
             break;
@@ -134,8 +134,8 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
             SetState(DEOKISIS_STATE_FADE_OUT);
             break;
         case DEOKISIS_STATE_FADE_OUT:
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             SetState(DEOKISIS_STATE_NEXT_SCENE);
             break;
         case DEOKISIS_STATE_NEXT_SCENE:

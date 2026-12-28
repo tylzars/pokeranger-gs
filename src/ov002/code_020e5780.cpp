@@ -133,7 +133,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             }
             return;
         case POKE_PORT_STATE_FADE_OUT:
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             gSoundManager.StopSeqArc(SE_EVE_TORINEESAN, 0x1e);
             mState = POKE_PORT_STATE_WAIT_FADE_OUT;
             return;
@@ -199,7 +199,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mState = POKE_PORT_STATE_FADE_IN;
             return;
         case POKE_PORT_STATE_FADE_IN:
-            gScreenFaders.StartFadeIn(0, 0x1e, 1);
+            gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
             for (s32 i = 0; i < mPokemonCount; i++) {
                 CFieldActor *movingActor = gFieldEventActorManage.FindActor(i + 0x80);
                 movingActor->StartMoveBySpeed(
@@ -242,7 +242,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mState = POKE_PORT_STATE_PICK;
             return;
         case POKE_PORT_STATE_PICK: {
-            if (gKeyInput.GetPadKey()->GetPressedKeys(2)) {
+            if (gKeyInput.GetPadKey()->GetPressedKeys(PAD_KEY_B)) {
                 gSoundManager.StartSeqArc(SE_COM_CLOSE_01);
                 mBackButton->SetAnim(2, 0);
                 mState = POKE_PORT_STATE_CLOSE;
@@ -374,7 +374,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mState = POKE_PORT_STATE_LEAVE_FADE_OUT;
             return;
         case POKE_PORT_STATE_LEAVE_FADE_OUT:
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             mState = POKE_PORT_STATE_WAIT_LEAVE_FADE;
             return;
         case POKE_PORT_STATE_WAIT_LEAVE_FADE:
@@ -455,7 +455,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             }
             context->mCamera.mTargetActor = context->GetPlayer(-1);
             context->mCamera.mMoveFrameCount = 0;
-            gScreenFaders.StartFadeIn(0, 0x1e, 1);
+            gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
             mState = POKE_PORT_STATE_WAIT_RETURN_FADE;
             return;
         case POKE_PORT_STATE_WAIT_RETURN_FADE:

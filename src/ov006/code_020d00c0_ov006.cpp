@@ -28,8 +28,8 @@ void CCommuErrorMessageScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_F);
     GX_SetBankForSubBG(VRAM_BANK_C);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -52,7 +52,7 @@ void CCommuErrorMessageScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0);
 }
 
 void CCommuErrorMessageScene::LoadResource() {

@@ -50,7 +50,7 @@ void CStylerCustomScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -90,12 +90,12 @@ void CStylerCustomScene::InitGraphics() {
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
@@ -132,7 +132,7 @@ void CStylerCustomScene::InitGraphics() {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     gMessageWindow.Init(0, MESSAGE_SOUND_SET_MENU, 1);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
@@ -182,8 +182,8 @@ void CStylerCustomScene::LoadResource() {
     InitUpgradeList();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 0x1e, 1);
-    gScreenFaders.StartFadeIn(1, 0x1e, 1);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
 }
 
 void CStylerCustomScene::ReleaseResource() {
@@ -574,7 +574,7 @@ BOOL CStylerCustomScene::UpdateCursorInput() {
     s32 column = -1;
     s32 row = -1;
 
-    if (keys->GetPressedKeys(0x40) || keys->GetRepeatedKeys(0x40)) {
+    if (keys->GetPressedKeys(PAD_KEY_DIRECTION_UP) || keys->GetRepeatedKeys(PAD_KEY_DIRECTION_UP)) {
         if (mCursorRow > 0) {
             if (mUpgradeSet == 0 && mCursorRow == 7) {
                 column = mCursorColumn;
@@ -587,7 +587,7 @@ BOOL CStylerCustomScene::UpdateCursorInput() {
                 column = 0;
             }
         }
-    } else if (keys->GetPressedKeys(0x80) || keys->GetRepeatedKeys(0x80)) {
+    } else if (keys->GetPressedKeys(PAD_KEY_DIRECTION_DOWN) || keys->GetRepeatedKeys(PAD_KEY_DIRECTION_DOWN)) {
         if (mCursorRow < 7) {
             if (mUpgradeSet == 0 && mCursorRow == 2) {
                 column = mCursorColumn;
@@ -605,12 +605,12 @@ BOOL CStylerCustomScene::UpdateCursorInput() {
                 }
             }
         }
-    } else if (keys->GetPressedKeys(0x20) || keys->GetRepeatedKeys(0x20)) {
+    } else if (keys->GetPressedKeys(PAD_KEY_DIRECTION_LEFT) || keys->GetRepeatedKeys(PAD_KEY_DIRECTION_LEFT)) {
         if (mCursorColumn == 1) {
             row = mCursorRow;
             column = 0;
         }
-    } else if (keys->GetPressedKeys(0x10) || keys->GetRepeatedKeys(0x10)) {
+    } else if (keys->GetPressedKeys(PAD_KEY_DIRECTION_RIGHT) || keys->GetRepeatedKeys(PAD_KEY_DIRECTION_RIGHT)) {
         if (mCursorColumn == 0) {
             row = mCursorRow;
             column = 1;
@@ -675,16 +675,16 @@ BOOL CStylerCustomScene::UpdateButtonInput() {
         if ((u16) (keys->mPressed & PAD_KEY_B) && mMenuManager.IsButtonVisible(0, 0) == TRUE) {
             mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0, 1);
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = STYLER_CUSTOM_STATE_FADE_OUT;
             return TRUE;
         }
         if (mMenuManager.GetPressedButtonId(1) == 0) {
             mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0, 1);
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = STYLER_CUSTOM_STATE_FADE_OUT;
             return TRUE;
         }
@@ -790,14 +790,14 @@ void CStylerCustomScene::UpdateConfirm() {
         }
     } else if (mConfirmStep == STYLER_CUSTOM_STEP_INPUT) {
         if (mIsTutorial == FALSE) {
-            if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->GetPressedKeys(1)) {
+            if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->GetPressedKeys(PAD_KEY_A)) {
                 mSoundManager->StartSeqArc(SE_MEN_LV_UP);
                 mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER;
                 mChoice = STYLER_CUSTOM_CHOICE_APPLY;
                 mConfirmTimer = 5;
                 mDelayTimer = 20;
                 mMenuManager.SetButtonAnimation(0, 0x43, 1);
-            } else if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->GetPressedKeys(2)) {
+            } else if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->GetPressedKeys(PAD_KEY_B)) {
                 mSoundManager->StartSeqArc(SE_MEN_NO_01);
                 mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER;
                 mChoice = STYLER_CUSTOM_CHOICE_CANCEL;
@@ -1700,8 +1700,8 @@ void CStylerCustomScene::UpdateTutorial() {
             }
             mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0, 1);
-            gScreenFaders.StartFadeOut(0, 30, 1);
-            gScreenFaders.StartFadeOut(1, 30, 1);
+            gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
             mState = STYLER_CUSTOM_STATE_FADE_OUT;
             mTutorialFrames = 0;
             mTutorialState = STYLER_CUSTOM_TUTORIAL_DONE;

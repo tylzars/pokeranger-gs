@@ -202,7 +202,7 @@ void SkyControls::UpdateInput() {
     CPadKey *padKey = gKeyInput.GetPadKey();
     CTouchPanel *touch = gTouchInput.GetTouchPanel();
     s32 touchPressed;
-    u16 pressed = padKey->mPressed & 0x2f0f;
+    u16 pressed = padKey->mPressed & PAD_BUTTON_MASK;
     u16 held = padKey->mDown & 0x2fff;
     s32 touchDown;
     s32 touchX;
@@ -366,7 +366,8 @@ void SkyCaption::StartFade(s32 alpha, s32 frames) {
         mGoalAlpha = alpha;
         return;
     }
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 3, alpha, 0x1f - alpha);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3,
+                       GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1, alpha, 0x1f - alpha);
 }
 
 void UpdateSkyCaptionFade(SkyCaption *caption) {
@@ -388,7 +389,8 @@ void UpdateSkyCaptionFade(SkyCaption *caption) {
         startAlpha = caption->mStartAlpha;
         alpha = startAlpha + frames * (caption->mGoalAlpha - startAlpha) / frameCount;
     }
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 3, alpha, 0x1f - alpha);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3,
+                       GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1, alpha, 0x1f - alpha);
 }
 
 static inline s32 GetVisiblePlane() {
@@ -420,7 +422,7 @@ void ShowSkyCaption(void) {
     context = gCurrentSkyContext;
     context->mEnableFlags = context->mEnableFlags | SKY_ENABLE_CAPTION;
     plane = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(plane | VISIBLE_PLANE_BG3);
+    GX_SetVisiblePlane(plane | GX_PLANEMASK_BG3);
 }
 
 void HideSkyCaption(void) {
@@ -430,6 +432,7 @@ void HideSkyCaption(void) {
     context = gCurrentSkyContext;
     context->mEnableFlags = context->mEnableFlags & ~SKY_ENABLE_CAPTION;
     plane = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(plane & ~VISIBLE_PLANE_BG3);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
+    GX_SetVisiblePlane(plane & ~GX_PLANEMASK_BG3);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2,
+                       GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG3, 0x1d, 2);
 }

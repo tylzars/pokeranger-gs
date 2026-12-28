@@ -26,9 +26,9 @@ void CCaptureUpperResultScreen::InitDisplay() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_SetBankForOBJ(VRAM_BANK_E);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     bgControl.SetBg(5);
     params.mExtPlttSlot = 0;
     params.mAreaOver = 0;
@@ -40,7 +40,7 @@ void CCaptureUpperResultScreen::InitDisplay() {
     bgControl.SetControl(&params);
     SetBgPriority(4, 0);
     SetBgPriority(5, 3);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
 }
 
 void CCaptureUpperResultScreen::InitScreen() {

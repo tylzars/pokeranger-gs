@@ -42,7 +42,7 @@ void CMapScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -82,13 +82,13 @@ void CMapScene::InitGraphics() {
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     if (mShowsPokemonDetail == FALSE) {
         GXS_SetGraphicsMode(0);
         GX_SetBankForSubBG(VRAM_BANK_H);
         GX_SetBankForSubOBJ(VRAM_BANK_I);
-        GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+        GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
         bgControl.SetBg(4);
         bgParams.SetDefaults();
         bgParams.mKind = BG_KIND_TEXT;
@@ -117,7 +117,7 @@ void CMapScene::InitGraphics() {
         SetBgPriority(5, 1);
         SetBgPriority(6, 2);
         SetBgPriority(7, 3);
-        GXS_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+        GXS_SetVisiblePlane(GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     } else {
         InitPokemonDetailSubScreen(&mPokemonDetail);
     }
@@ -311,14 +311,15 @@ void CMapScene::LoadResource() {
             mAreaButtonCount++;
         }
         if (mAreaButtonCount == 0) {
-            GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
-            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 2, 12, 26, 5);
+            GX_SetVisiblePlane(GX_PLANEMASK_ALL);
+            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3,
+                               26, 5);
         }
     }
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 30, 1);
-    gScreenFaders.StartFadeIn(1, 30, 1);
+    gScreenFaders.StartFadeIn(0, 30, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 30, FADE_COLOR_BLACK);
 }
 
 void CMapScene::ReleaseResource() {
@@ -346,8 +347,8 @@ s32 CMapScene::Update() {
         if (mMenuManager.GetPressedButtonId(1) == 0xb) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0xb, 1);
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = MAP_SCENE_STATE_FADE_OUT;
             if (mShowsPokemonDetail == FALSE) {
                 mNextSceneId = SCENE_ID_FIELD_MENU;
@@ -359,8 +360,8 @@ s32 CMapScene::Update() {
         if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0xb, 1);
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = MAP_SCENE_STATE_FADE_OUT;
             if (mShowsPokemonDetail == FALSE) {
                 mNextSceneId = SCENE_ID_FIELD_MENU;
@@ -408,8 +409,8 @@ BOOL CMapScene::UpdateAreaButtons() {
                 mMenuManager.SetComponentPosition(0, 14, x + 24, y + 20);
                 mMenuManager.SetButtonVisible(0, 14, TRUE);
             } else if (mAreaFlags[0] == 1 && mSelectedIndex == 0) {
-                gScreenFaders.StartFadeOut(0, 30, 1);
-                gScreenFaders.StartFadeOut(1, 30, 1);
+                gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
                 mState = MAP_SCENE_STATE_FADE_OUT;
                 sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_SUB_MAP_001;
@@ -425,8 +426,8 @@ BOOL CMapScene::UpdateAreaButtons() {
                 mMenuManager.SetComponentPosition(0, 14, x + 20, y + 16);
                 mMenuManager.SetButtonVisible(0, 14, TRUE);
             } else if (mAreaFlags[15] == 1 && mSelectedIndex == 1) {
-                gScreenFaders.StartFadeOut(0, 30, 1);
-                gScreenFaders.StartFadeOut(1, 30, 1);
+                gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
                 mState = MAP_SCENE_STATE_FADE_OUT;
                 sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_SUB_MAP_002;
@@ -450,8 +451,8 @@ BOOL CMapScene::UpdateAreaButtons() {
                 mMenuManager.SetComponentPosition(0, 14, x + 24, y + 20);
                 mMenuManager.SetButtonVisible(0, 14, TRUE);
             } else if (mAreaFlags[23] == 1 && mSelectedIndex == 3) {
-                gScreenFaders.StartFadeOut(0, 30, 1);
-                gScreenFaders.StartFadeOut(1, 30, 1);
+                gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
                 mState = MAP_SCENE_STATE_FADE_OUT;
                 sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_SUB_MAP_003;

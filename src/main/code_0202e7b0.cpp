@@ -96,7 +96,8 @@ void CEnvEffectStormEdge::BuildCommandList() {
     struct CommandListWriter writer;
 
     InitCommandList(&writer, mQuadLists[0], mCommandListSize);
-    AddCommandListPolygonAttr(&writer, 0, 0, 3, mPolygonId, mPolygonAlpha, 0);
+    AddCommandListPolygonAttr(&writer, GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId,
+                              mPolygonAlpha, 0);
     AddCommandListColor(&writer, 0x7fff);
     palette = mTexturePalette;
     AddCommandListTexPalette(&writer, (u16) palette->mVramKey << 3, palette->mFormat);

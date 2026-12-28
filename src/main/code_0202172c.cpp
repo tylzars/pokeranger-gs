@@ -501,7 +501,7 @@ void CFaderBase::Reset() {
     mIsStarted = FALSE;
     mTimer = 0;
     mBrightness = 0;
-    mMode = 1;
+    mMode = FADE_COLOR_BLACK;
 }
 
 void CFaderBase::Update(s32 frames) {
@@ -569,15 +569,15 @@ void CFaderBase::StartFade(s32 frames, s16 startBrightness, s32 endBrightness) {
 void CFaderBase::StartFadeIn(s32 frames, s32 newMode) {
     s32 mode;
 
-    if (newMode != 0) {
+    if (newMode != FADE_COLOR_LAST) {
         mMode = newMode;
     }
     mode = mMode;
-    if (mode == 2) {
+    if (mode == FADE_COLOR_WHITE) {
         StartFade(frames, 0x10, 0);
         return;
     }
-    if (mode != 1) {
+    if (mode != FADE_COLOR_BLACK) {
         return;
     }
     StartFade(frames, -0x10, 0);
@@ -586,15 +586,15 @@ void CFaderBase::StartFadeIn(s32 frames, s32 newMode) {
 void CFaderBase::StartFadeOut(s32 frames, s32 newMode) {
     s32 mode;
 
-    if (newMode != 0) {
+    if (newMode != FADE_COLOR_LAST) {
         mMode = newMode;
     }
     mode = mMode;
-    if (mode == 2) {
+    if (mode == FADE_COLOR_WHITE) {
         StartFade(frames, GetBrightness(), 0x10);
         return;
     }
-    if (mode != 1) {
+    if (mode != FADE_COLOR_BLACK) {
         return;
     }
     StartFade(frames, GetBrightness(), -0x10);

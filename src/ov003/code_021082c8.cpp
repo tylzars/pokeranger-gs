@@ -298,10 +298,10 @@ void CSkyMenuState::UpdateAfterVBlank() {
     }
     if (!((mFlags & SKY_MENU_SHOWN) == 0)) {
         planesBeforeShow = GX_GetVisiblePlane();
-        GX_SetVisiblePlane(planesBeforeShow | VISIBLE_PLANE_BG3);
+        GX_SetVisiblePlane(planesBeforeShow | GX_PLANEMASK_BG3);
     } else {
         planesBeforeHide = GX_GetVisiblePlane();
-        GX_SetVisiblePlane(planesBeforeHide & ~VISIBLE_PLANE_BG3);
+        GX_SetVisiblePlane(planesBeforeHide & ~GX_PLANEMASK_BG3);
     }
 }
 

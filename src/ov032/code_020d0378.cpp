@@ -107,8 +107,8 @@ s32 CDownloadMissionRestartScene::Update() {
         case DOWNLOAD_RESTART_STATE_ERASE:
             GetBackupScript()->StartErase(mMissionIndex + 2);
             messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3d, 0, 1, 0, TRUE, 1, FALSE);
-            gScreenFaders.StartFadeIn(0, 5, 0);
-            gScreenFaders.StartFadeIn(1, 5, 0);
+            gScreenFaders.StartFadeIn(0, 5, FADE_COLOR_LAST);
+            gScreenFaders.StartFadeIn(1, 5, FADE_COLOR_LAST);
             mState = DOWNLOAD_RESTART_STATE_WAIT_ERASE;
             break;
         case DOWNLOAD_RESTART_STATE_WAIT_ERASE:
@@ -128,13 +128,13 @@ s32 CDownloadMissionRestartScene::Update() {
             break;
         case DOWNLOAD_RESTART_STATE_ERROR_MESSAGE:
             messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 0, TRUE, 1, FALSE);
-            gScreenFaders.StartFadeIn(0, 5, 0);
-            gScreenFaders.StartFadeIn(1, 5, 0);
+            gScreenFaders.StartFadeIn(0, 5, FADE_COLOR_LAST);
+            gScreenFaders.StartFadeIn(1, 5, FADE_COLOR_LAST);
             mState = DOWNLOAD_RESTART_STATE_HALT;
             break;
         case DOWNLOAD_RESTART_STATE_FADE_OUT:
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = DOWNLOAD_RESTART_STATE_WAIT_FADE;
             break;
         case DOWNLOAD_RESTART_STATE_WAIT_FADE:
@@ -169,8 +169,8 @@ void CDownloadMissionRestartScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_F);
     GX_SetBankForSubBG(VRAM_BANK_C);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -192,5 +192,5 @@ void CDownloadMissionRestartScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0);
 }

@@ -35,8 +35,8 @@ BOOL CCaptureRunawayState::ProcMain(CCaptureContext *context, s32 frames, CCaptu
         return TRUE;
     }
     if (runawayFrames == 0x1e) {
-        gScreenFaders.StartFadeOut(0, 0x1e, 1);
-        gScreenFaders.StartFadeOut(1, 0x1e, 1);
+        gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+        gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
     }
     return FALSE;
 }

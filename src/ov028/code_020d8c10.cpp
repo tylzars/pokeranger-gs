@@ -15,7 +15,7 @@ void CDemoWaterState::Enter(CDemoContext *contextParam) {
     mMap.SetSortKeys(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     visiblePlanes = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(visiblePlanes | VISIBLE_PLANE_BG1);
+    GX_SetVisiblePlane(visiblePlanes | GX_PLANEMASK_BG1);
     context->mFlags = context->mFlags | DEMO_FLAG_KEEP_STREAM;
     context->mScriptPlayer.StartFunction((s8 *) "water_scene");
     mState = DEMO_WATER_STATE_SCRIPT;
@@ -42,8 +42,8 @@ void CDemoWaterState::Proc(CDemoContext *contextArg, s32 frames) {
             }
             context->mFlags = context->mFlags & ~DEMO_FLAG_KEEP_STREAM;
             gSoundManager.StopSeqArc(SE_ENV_SEA_02, 4);
-            gScreenFaders.StartFadeOut(0, 4, 2);
-            gScreenFaders.StartFadeOut(1, 4, 2);
+            gScreenFaders.StartFadeOut(0, 4, FADE_COLOR_WHITE);
+            gScreenFaders.StartFadeOut(1, 4, FADE_COLOR_WHITE);
             mState = DEMO_WATER_STATE_FADE_OUT;
             break;
         case DEMO_WATER_STATE_FADE_OUT:

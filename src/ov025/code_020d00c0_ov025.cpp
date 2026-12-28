@@ -20,13 +20,13 @@ void CDoubleScreenScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_B);
     GX_SetBankForBGExtPltt(VRAM_BANK_G);
     GX_SetBankForOBJ(VRAM_BANK_E);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_SetBankForLCDC(VRAM_BANK_D);
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0);
     GXS_SetGraphicsMode(5);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | 0x4000;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
@@ -34,7 +34,9 @@ void CDoubleScreenScene::InitGraphics() {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xf, 0, 0);
+    G2x_SetBlendAlpha_(
+        &reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0,
+        GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -44,8 +46,8 @@ void CDoubleScreenScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "DoubleScreenScene.cpp", 0x81, __FUNCTION__);
     mContext = &gDoubleScreenContextObject;
     InitContext();
-    gScreenFaders.StartFadeIn(0, 0x1e, 0);
-    gScreenFaders.StartFadeIn(1, 0x1e, 0);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_LAST);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_LAST);
 }
 
 void CDoubleScreenScene::InitContext() {
@@ -131,14 +133,14 @@ void CDoubleScreenScene::UpdateAfterVBlank() {
         GX_SetBankForSubOBJ(VRAM_BANK_D);
         GX_SetBankForLCDC(VRAM_BANK_C);
         reg_GX_DISPCAPCNT = 0x80320010;
-        GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
+        GXS_SetVisiblePlane(GX_PLANEMASK_OBJ);
     } else {
         GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
         GX_ResetBankForSubOBJ();
         GX_SetBankForSubBG(VRAM_BANK_C);
         GX_SetBankForLCDC(VRAM_BANK_D);
         reg_GX_DISPCAPCNT = 0x80330010;
-        GXS_SetVisiblePlane(VISIBLE_PLANE_BG2);
+        GXS_SetVisiblePlane(GX_PLANEMASK_BG2);
     }
     context = mContext;
     if (!context) {

@@ -87,8 +87,8 @@ void CCommuFieldMapJumpState::Leave(CFieldContext *context) {
 }
 
 void CCommuFieldMapJumpState::StartJumpFadeIn() {
-    gScreenFaders.StartFadeIn(0, 0x10, 1);
-    gScreenFaders.StartFadeIn(1, 0x10, 1);
+    gScreenFaders.StartFadeIn(0, 0x10, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 0x10, FADE_COLOR_BLACK);
     mJumpStep = COMMU_JUMP_STEP_WAIT_FADE_IN;
 }
 

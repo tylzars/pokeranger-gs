@@ -240,7 +240,7 @@ void CSkyCapturePlayer::EndPokeAssist() {
     if (gScreenFaders.GetBrightness(0) == 0) {
         return;
     }
-    gScreenFaders.StartFadeIn(0, 1, 0);
+    gScreenFaders.StartFadeIn(0, 1, FADE_COLOR_LAST);
 }
 
 static inline s32 MulByFixedOne(s32 value) {

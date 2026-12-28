@@ -172,10 +172,10 @@ void CMultiPlayQuestExperience::Reset() {
 
 void CMultiPlayQuestExperience::SetVisiblePlanes() {
     if (mScreen == 0) {
-        GX_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+        GX_SetVisiblePlane(GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
         return;
     }
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
 }
 
 void CMultiPlayQuestExperience::InitTextBoxes() {

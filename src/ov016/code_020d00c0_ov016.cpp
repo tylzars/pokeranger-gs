@@ -38,7 +38,7 @@ void CFieldMenuScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -70,7 +70,7 @@ void CFieldMenuScene::InitGraphics() {
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     InitPartyListSubScreen(&mPartyList);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     OS_WaitVBlankIntr();
@@ -175,8 +175,8 @@ void CFieldMenuScene::LoadResource() {
     self->mPartyList.Init();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 0x1e, 1);
-    gScreenFaders.StartFadeIn(1, 0x1e, 1);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
 }
 
 void CFieldMenuScene::ReleaseResource() {
@@ -205,20 +205,20 @@ s32 CFieldMenuScene::Update() {
         s32 leftItems[9] = {-1, 0, -1, 2, -1, 4, -1, 6, -1};
         s32 rightItems[9] = {1, -1, 3, -1, 5, -1, 7, -1, -1};
         CPadKey *keys = &gKeyInput.mPad;
-        if (keys->GetPressedKeys(0x40) || keys->GetRepeatedKeys(0x40)) {
+        if (keys->GetPressedKeys(PAD_KEY_DIRECTION_UP) || keys->GetRepeatedKeys(PAD_KEY_DIRECTION_UP)) {
             nextIndex = upItems[mCursorIndex];
             if (nextIndex == FIELD_MENU_ITEM_MAP &&
                 (mPrevCursorIndex == FIELD_MENU_ITEM_MAP || mPrevCursorIndex == FIELD_MENU_ITEM_DICTIONARY)) {
                 nextIndex = mPrevCursorIndex;
             }
-        } else if (keys->GetPressedKeys(0x80) || keys->GetRepeatedKeys(0x80)) {
+        } else if (keys->GetPressedKeys(PAD_KEY_DIRECTION_DOWN) || keys->GetRepeatedKeys(PAD_KEY_DIRECTION_DOWN)) {
             nextIndex = downItems[mCursorIndex];
             if (nextIndex == FIELD_MENU_ITEM_SUSPEND && mCanSuspend == 0) {
                 nextIndex = -1;
             }
-        } else if (keys->GetPressedKeys(0x20) || keys->GetRepeatedKeys(0x20)) {
+        } else if (keys->GetPressedKeys(PAD_KEY_DIRECTION_LEFT) || keys->GetRepeatedKeys(PAD_KEY_DIRECTION_LEFT)) {
             nextIndex = leftItems[mCursorIndex];
-        } else if (keys->GetPressedKeys(0x10) || keys->GetRepeatedKeys(0x10)) {
+        } else if (keys->GetPressedKeys(PAD_KEY_DIRECTION_RIGHT) || keys->GetRepeatedKeys(PAD_KEY_DIRECTION_RIGHT)) {
             nextIndex = rightItems[mCursorIndex];
         }
         if (nextIndex >= 0) {
@@ -250,9 +250,9 @@ s32 CFieldMenuScene::Update() {
         if (!mMenuManager.GetPressedButtonId(1)) {
             mChosenItem = FIELD_MENU_ITEM_BACK;
         }
-        if (gKeyInput.mPad.GetPressedKeys(2)) {
+        if (gKeyInput.mPad.GetPressedKeys(PAD_KEY_B)) {
             mChosenItem = FIELD_MENU_ITEM_BACK;
-        } else if (gKeyInput.mPad.GetPressedKeys(1)) {
+        } else if (gKeyInput.mPad.GetPressedKeys(PAD_KEY_A)) {
             mChosenItem = mCursorIndex;
         }
         switch (mChosenItem) {
@@ -383,8 +383,8 @@ s32 CFieldMenuScene::Update() {
             if (mNextSceneId == SCENE_ID_FIELD) {
                 sound->StopSeq(30);
             }
-            gScreenFaders.StartFadeOut(0, 30, 1);
-            gScreenFaders.StartFadeOut(1, 30, 1);
+            gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
             mState = FIELD_MENU_SCENE_STATE_FADE_OUT;
             return -2;
         }

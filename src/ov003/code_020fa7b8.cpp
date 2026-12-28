@@ -34,18 +34,18 @@ BOOL CCaptureNormalState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                 if (context->IsSinglePlay() != FALSE) {
                     if (gScreenFaders.GetBrightness(1) != 0) {
                         if (gScreenFaders.IsFading(1) != FALSE) {
-                            gScreenFaders.StartFadeIn(0, 8, 0);
+                            gScreenFaders.StartFadeIn(0, 8, FADE_COLOR_LAST);
                             mState = CAPTURE_NORMAL_STATE_FADE_IN;
                             mStateFrames = 0;
                         }
                     } else {
-                        gScreenFaders.StartFadeIn(0, 8, 0);
+                        gScreenFaders.StartFadeIn(0, 8, FADE_COLOR_LAST);
                         mState = CAPTURE_NORMAL_STATE_FADE_IN;
                         mStateFrames = 0;
                     }
                 } else if (context->mIsPlayStarted != FALSE) {
-                    gScreenFaders.StartFadeIn(1, 2, 0);
-                    gScreenFaders.StartFadeIn(0, 2, 0);
+                    gScreenFaders.StartFadeIn(1, 2, FADE_COLOR_LAST);
+                    gScreenFaders.StartFadeIn(0, 2, FADE_COLOR_LAST);
                     mState = CAPTURE_NORMAL_STATE_FADE_IN;
                     mStateFrames = 0;
                     mUnused08 = 0;

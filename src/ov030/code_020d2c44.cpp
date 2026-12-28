@@ -21,7 +21,7 @@ void CSignMemoInputState::Enter(CSignMemoContext *context) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 2;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
@@ -117,7 +117,7 @@ void CSignMemoInputState::Leave(CSignMemoContext *context) {
     SignRecognizer *recognizer;
     CActorManage *actors;
 
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     mSignRecognizer->Stop();
     mSignRecognizer->Release();
     recognizer = mSignRecognizer;

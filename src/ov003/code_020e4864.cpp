@@ -1072,7 +1072,7 @@ void CCaptureStylerLine::DrawNormal() {
     reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & ~0xe0000000 | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;
     G3_TexPlttBase(GetPlttVramAddress(palette) + (mPaletteNumber << 5), palette->mFormat);
     if (mIsOwnLine != FALSE || (mLinkedLine != NULL && mLinkedLine->mIsOwnLine != FALSE)) {
-        G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
+        G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
     } else {
         reg_G3_POLYGON_ATTR = 0x1000c0 | (mPaletteNumber + 1 << 0x18);
     }
@@ -1124,7 +1124,7 @@ void CCaptureStylerLine::DrawCharged() {
     u32 colorIndex = mColorIndex;
     u32 i;
     if (mIsOwnLine != FALSE) {
-        G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
+        G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
     } else {
         reg_G3_POLYGON_ATTR = 0x1000c0 | (mPaletteNumber + 1 << 0x18);
     }
@@ -1169,7 +1169,7 @@ void CCaptureStylerLine::DrawHighCharged() {
     u32 colorIndex = mColorIndex;
     u32 i;
     if (mIsOwnLine != FALSE) {
-        G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
+        G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0, 0x1f, 0);
     } else {
         reg_G3_POLYGON_ATTR = 0x1000c0 | (mPaletteNumber + 1 << 0x18);
     }

@@ -194,14 +194,14 @@ void CMultiPlayQuestResultScene::SetupVram() {
     GX_SetBankForBG(VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
     GX_SetBankForSubOBJ(VRAM_BANK_D);
-    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
 }
 
 void CMultiPlayQuestResultScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
 }
 
 void CMultiPlayQuestResultScene::SetDisplaySwap() {
@@ -290,7 +290,7 @@ void CMultiPlayQuestResultScene::ReleaseMenuResource() {
 }
 
 void CMultiPlayQuestResultScene::LoadActors() {
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     mCamera.mPos.mX = 0;
@@ -437,7 +437,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             mTimeCounter->SetVisible(FALSE);
             GetSceneMenuManager(this)->SetButtonPriority(0, 0, 1);
             GetSceneMenuManager(this)->SetButtonVisible(0, 0, FALSE);
-            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+            GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             mExperience.ShowNextButton(FALSE, TRUE);
             mStamper->Reset();
             SetState(QUEST_RESULT_STATE_BEGIN, FALSE, 0);
@@ -445,17 +445,17 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
         case QUEST_RESULT_STATE_SHOW_IMAGE:
             GetSceneMenuManager(this)->SetButtonVisible(0, 0, TRUE);
             GetSceneMenuManager(this)->EnableButtonBlend(0, 0);
-            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, 0, 16);
-            GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
+            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_BG1, 0, 16);
+            GX_SetVisiblePlane(GX_PLANEMASK_ALL);
             SetState(QUEST_RESULT_STATE_FADE_IMAGE_IN, FALSE, 0);
             break;
         case QUEST_RESULT_STATE_FADE_IMAGE_IN:
             if (mStateFrames >= 10) {
-                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, 16, 0);
+                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_BG1, 16, 0);
                 SetState(QUEST_RESULT_STATE_FADE_IMAGE_OUT, FALSE, 0);
             } else {
                 s32 alpha = mStateFrames * 16 / 10;
-                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, alpha, 16 - alpha);
+                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_BG1, alpha, 16 - alpha);
                 mStateFrames++;
             }
             break;
@@ -463,11 +463,11 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             if (mStateFrames >= 30) {
                 GetSceneMenuManager(this)->SetButtonVisible(0, 0, FALSE);
                 GetSceneMenuManager(this)->DisableButtonBlend(0, 0);
-                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, 0, 16);
+                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_BG1, 0, 16);
                 SetState(QUEST_RESULT_STATE_SHOW_TIME, FALSE, 0);
             } else {
                 s32 alpha = mStateFrames * 16 / 30;
-                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, 16 - alpha, alpha);
+                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_BG1, 16 - alpha, alpha);
                 mStateFrames++;
             }
             break;
@@ -563,7 +563,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
                 isPressed = TRUE;
             }
             if (isPressed) {
-                gScreenFaders.StartFadeOut(1, 30, 1);
+                gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
                 SetState(QUEST_RESULT_STATE_FADE_OUT, FALSE, 0);
             }
             break;
@@ -596,7 +596,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
                 mCaptureInfo.Init(mSecondMenuManager, mQuestState == MULTI_QUEST_STATE_CLEARED_RANK_1 ||
                                                           mQuestState == MULTI_QUEST_STATE_CLEARED_RANK_0);
                 mCaptureInfo.ShowNextButton(TRUE, HasTrade());
-                gScreenFaders.StartFadeIn(1, 30, 1);
+                gScreenFaders.StartFadeIn(1, 30, FADE_COLOR_BLACK);
                 SetState(QUEST_RESULT_STATE_FADE_IN, FALSE, 0);
             }
             break;

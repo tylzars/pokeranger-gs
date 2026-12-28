@@ -62,7 +62,7 @@ void CMultiPlayQuestStartScene::InitGraphics() {
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
     gScreenFaders.SetMinBrightness(0);
-    gScreenFaders.StartFadeIn(0, 0x1e, 1);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
 }
 
 void CMultiPlayQuestStartScene::ReleaseResource() {
@@ -118,11 +118,11 @@ void CMultiPlayQuestStartScene::SetupVram() {
     GX_SetBankForBG(VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
 }
 
 void CMultiPlayQuestStartScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
 }
 
 void CMultiPlayQuestStartScene::LoadMenuResource() {
@@ -155,7 +155,7 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     mMenuManager.SetButtonPriority(0, 2, 1);
     mMenuManager.SetButtonPriority(0, 3, 1);
     mMenuManager.SetButtonPriority(0, 4, 1);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     mCamera.mPos.mX = 0;

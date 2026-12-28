@@ -36,7 +36,7 @@ void CNameEntryScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -76,12 +76,12 @@ void CNameEntryScene::InitGraphics() {
     SetBgPriority(2, 1);
     SetBgPriority(0, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
@@ -118,7 +118,7 @@ void CNameEntryScene::InitGraphics() {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG3);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
 }
@@ -190,11 +190,12 @@ void CNameEntryScene::LoadResource() {
     UpdateNameSlots();
     RefreshPageButtons();
     DrawPageKeys();
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 0x19, 0x1a, 5);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG2,
+                       GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ, 0x1a, 5);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 0x1e, 1);
-    gScreenFaders.StartFadeIn(1, 0x1e, 1);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
 }
 
 void CNameEntryScene::ReleaseResource() {
@@ -226,15 +227,15 @@ s32 CNameEntryScene::Update() {
             TryOpenConfirm();
             return -2;
         }
-        if (padKey->GetPressedKeys(1)) {
+        if (padKey->GetPressedKeys(PAD_KEY_A)) {
             if (mCursorIndex == 0x40) {
                 TryOpenConfirm();
                 return -2;
             }
-        } else if (padKey->GetPressedKeys(8)) {
+        } else if (padKey->GetPressedKeys(PAD_KEY_START)) {
             TryOpenConfirm();
             return -2;
-        } else if (padKey->GetPressedKeys(2)) {
+        } else if (padKey->GetPressedKeys(PAD_KEY_B)) {
             mMenuManager.SetButtonAnimation(0, NAME_ENTRY_BUTTON_ERASE, 14);
             mPressedButtonId = NAME_ENTRY_BUTTON_ERASE;
             mPressTimer = 4;
@@ -273,17 +274,18 @@ s32 CNameEntryScene::Update() {
                             break;
                         }
                     }
-                } else if (padKey->GetPressedKeys(1)) {
+                } else if (padKey->GetPressedKeys(PAD_KEY_A)) {
                     chosen = mChoiceIndex;
-                } else if (padKey->GetPressedKeys(2)) {
+                } else if (padKey->GetPressedKeys(PAD_KEY_B)) {
                     chosen = NAME_ENTRY_CHOICE_BACK;
                     moved = NAME_ENTRY_CHOICE_BACK;
                     mChoiceIndex = NAME_ENTRY_CHOICE_BACK;
-                } else if (padKey->GetPressedKeys(0x20) && mChoiceIndex == NAME_ENTRY_CHOICE_BACK) {
+                } else if (padKey->GetPressedKeys(PAD_KEY_DIRECTION_LEFT) && mChoiceIndex == NAME_ENTRY_CHOICE_BACK) {
                     moved = NAME_ENTRY_CHOICE_ACCEPT;
                     mChoiceIndex = NAME_ENTRY_CHOICE_ACCEPT;
                     sound->StartSeqArc(SE_MEN_CURSOR_01);
-                } else if (padKey->GetPressedKeys(0x10) && mChoiceIndex == NAME_ENTRY_CHOICE_ACCEPT) {
+                } else if (padKey->GetPressedKeys(PAD_KEY_DIRECTION_RIGHT) &&
+                           mChoiceIndex == NAME_ENTRY_CHOICE_ACCEPT) {
                     moved = NAME_ENTRY_CHOICE_BACK;
                     mChoiceIndex = NAME_ENTRY_CHOICE_BACK;
                     sound->StartSeqArc(SE_MEN_CURSOR_01);
@@ -305,8 +307,8 @@ s32 CNameEntryScene::Update() {
                                                           mMenuManager.GetComponentY(0, 0x55) + 1);
                         mState = NAME_ENTRY_STATE_FADE_OUT;
                         sound->StopSeq(30);
-                        gScreenFaders.StartFadeOut(0, 30, 1);
-                        gScreenFaders.StartFadeOut(1, 30, 1);
+                        gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+                        gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
                     } else {
                         sound->StartSeqArc(SE_MEN_NO_01);
                         mMenuManager.QueueScreenCopy(0, 4);
@@ -328,7 +330,7 @@ s32 CNameEntryScene::Update() {
                     mMenuManager.ResetComponentPosition(0, 0x53);
                     mMenuManager.ResetComponentPosition(0, 0x54);
                     mMenuManager.SetButtonVisible(0, 0x55, FALSE);
-                    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+                    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
                     mMenuManager.SetComponentPosition(0, 0x4d, mMenuManager.GetComponentX(0, 0x4d),
                                                       mMenuManager.GetComponentY(0, 0x4d) - 1);
                     mMenuManager.SetButtonAnimation(0, NAME_ENTRY_BUTTON_FINISH, 20);
@@ -470,10 +472,10 @@ BOOL CNameEntryScene::UpdateKeyInput() {
     s32 prevCursorIndex = mCursorIndex;
     CPadKey *padKey = gKeyInput.GetPadKey();
 
-    if (padKey->GetPressedKeys(1) && mPressedButtonId == -1) {
+    if (padKey->GetPressedKeys(PAD_KEY_A) && mPressedButtonId == -1) {
         PressButton(mCursorIndex + 12);
     }
-    if (padKey->GetPressedKeys(0x40) || padKey->GetRepeatedKeys(0x40)) {
+    if (padKey->GetPressedKeys(PAD_KEY_DIRECTION_UP) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_UP)) {
         if (mCursorIndex < 60) {
             if (mCursorIndex > 11) {
                 mCursorIndex -= 12;
@@ -494,7 +496,7 @@ BOOL CNameEntryScene::UpdateKeyInput() {
                     break;
             }
         }
-    } else if (padKey->GetPressedKeys(0x80) || padKey->GetRepeatedKeys(0x80)) {
+    } else if (padKey->GetPressedKeys(PAD_KEY_DIRECTION_DOWN) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_DOWN)) {
         if (mCursorIndex < 48) {
             mCursorIndex += 12;
         } else if (mCursorIndex < 60) {
@@ -515,7 +517,7 @@ BOOL CNameEntryScene::UpdateKeyInput() {
                     break;
             }
         }
-    } else if (padKey->GetPressedKeys(0x10) || padKey->GetRepeatedKeys(0x10)) {
+    } else if (padKey->GetPressedKeys(PAD_KEY_DIRECTION_RIGHT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_RIGHT)) {
         if (mCursorIndex < 60) {
             if (mCursorIndex % 12 < 11) {
                 mCursorIndex++;
@@ -536,7 +538,7 @@ BOOL CNameEntryScene::UpdateKeyInput() {
                 }
             }
         }
-    } else if (padKey->GetPressedKeys(0x20) || padKey->GetRepeatedKeys(0x20)) {
+    } else if (padKey->GetPressedKeys(PAD_KEY_DIRECTION_LEFT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_LEFT)) {
         if (mCursorIndex < 60) {
             if (mCursorIndex % 12 > 0) {
                 mCursorIndex--;
@@ -930,7 +932,7 @@ void CNameEntryScene::TryOpenConfirm() {
         mMenuManager.QueueScreenCopy(0, 2);
         mMenuManager.QueueScreenCopy(0, 4);
         saveData = &gSaveData;
-        GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
+        GX_SetVisiblePlane(GX_PLANEMASK_ALL);
         save = saveData->GetBlock();
         OS_SPrintf(prompt, "%s%s", save->mPlayerName, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 0xe));
         mMenuManager.PrintLabelText(0, 0x52, prompt, 0x60, 0, 0xb, 1, FALSE);

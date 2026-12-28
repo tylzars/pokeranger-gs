@@ -4,6 +4,11 @@
 
 struct SoundSystem;
 // Fades one screen by its master brightness, -16 to 16.
+// The last argument of StartFadeIn and StartFadeOut: the colour to fade from or to
+// the colour of the fade before
+#define FADE_COLOR_LAST 0
+#define FADE_COLOR_BLACK 1
+#define FADE_COLOR_WHITE 2
 class CFaderBase {
 public:
     CFaderBase();

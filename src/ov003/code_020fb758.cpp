@@ -136,8 +136,8 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
             if (context->NeedsPartyRelease() != FALSE) {
                 context->RequestState(CAPTURE_STATE_CHECK_RELEASE);
             } else {
-                gScreenFaders.StartFadeOut(0, 30, 1);
-                gScreenFaders.StartFadeOut(1, 30, 1);
+                gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
                 SetState(CAPTURE_ADD_BROWSER_STATE_FADE_OUT);
             }
             break;

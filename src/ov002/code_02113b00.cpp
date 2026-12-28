@@ -29,8 +29,8 @@ void CCommuWaitingRoom::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_F);
     GX_SetBankForOBJ(VRAM_BANK_E);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -38,7 +38,7 @@ void CCommuWaitingRoom::InitGraphics() {
     SetBgPriority(1, 2);
     SetBgPriority(2, 1);
     SetBgPriority(3, 0);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
     gDisplaySystem.EnableDisplays();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
@@ -121,8 +121,8 @@ void CCommuWaitingRoom::LoadResource() {
     gSoundManager.LoadSeqGroupTwin(GRP_BGM_FLD_NET_TAIKI);
     gSoundManager.StartSeq(SEQ_BGM_FLD_NET_TAIKI, 0);
     mPlayer = mContext->GetPlayer(-1);
-    gScreenFaders.StartFadeIn(0, 30, 1);
-    gScreenFaders.StartFadeIn(1, 30, 1);
+    gScreenFaders.StartFadeIn(0, 30, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 30, FADE_COLOR_BLACK);
     DisableScreenFaders();
 }
 

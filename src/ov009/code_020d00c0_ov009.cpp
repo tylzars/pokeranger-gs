@@ -158,8 +158,8 @@ void CDictionaryScene::LoadResource() {
     mMenuManager.SetScrollListEnabled(FALSE);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 0x1e, 1);
-    gScreenFaders.StartFadeIn(1, 0x1e, 1);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
 }
 
 void CDictionaryScene::ReleaseResource() {
@@ -407,23 +407,23 @@ s32 CDictionaryScene::UpdateListInput() {
         case DICTIONARY_BUTTON_CLOSE:
             sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 1);
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = DICTIONARY_SCENE_STATE_FADE_OUT;
             mMenuManager.SetScrollListEnabled(FALSE);
             return -2;
     }
     CPadKey *keys = gKeyInput.GetPadKey();
-    if (keys->GetPressedKeys(2)) {
+    if (keys->GetPressedKeys(PAD_KEY_B)) {
         sound->StartSeqArc(SE_MEN_CLOSE_01);
         mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_CLOSE, 1);
-        gScreenFaders.StartFadeOut(0, 0x1e, 1);
-        gScreenFaders.StartFadeOut(1, 0x1e, 1);
+        gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+        gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
         mState = DICTIONARY_SCENE_STATE_FADE_OUT;
         mMenuManager.SetScrollListEnabled(FALSE);
         return -2;
     }
-    if (keys->GetPressedKeys(0x200)) {
+    if (keys->GetPressedKeys(PAD_KEY_L)) {
         if (mListKind == 0) {
             mListKind = 2;
         } else {
@@ -434,7 +434,7 @@ s32 CDictionaryScene::UpdateListInput() {
         ShowListKind(mListKind);
         return -2;
     }
-    if (keys->GetPressedKeys(0x100)) {
+    if (keys->GetPressedKeys(PAD_KEY_R)) {
         if (mListKind == 2) {
             mListKind = 0;
         } else {
@@ -896,7 +896,7 @@ void CDictionaryScene::SetupEntryView() {
     messages = &gMessageFiles;
     mListScrollY = mMenuManager.GetBgScrollY(0, 0);
     mMenuManager.SetBgScroll(0, 0, 0, 0);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     mMenuManager.ClearLabel(0, 0xa, 0);
     mMenuManager.ClearLabel(0, 0xb, 0);
     mMenuManager.ClearLabel(0, 0xc, 0);

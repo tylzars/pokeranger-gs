@@ -93,8 +93,8 @@ s32 CRetryScene::Update() {
             }
             break;
         case RETRY_STATE_ASK:
-            gScreenFaders.StartFadeIn(0, 0, 0);
-            gScreenFaders.StartFadeIn(1, 0, 0);
+            gScreenFaders.StartFadeIn(0, 0, FADE_COLOR_LAST);
+            gScreenFaders.StartFadeIn(1, 0, FADE_COLOR_LAST);
             messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3f, 0, 1, 0, TRUE, 1, FALSE);
             mState = RETRY_STATE_WAIT_CHOICE;
             break;
@@ -106,8 +106,8 @@ s32 CRetryScene::Update() {
                     mNextSceneId = SCENE_ID_DEMO;
                 }
                 messageWindow->CloseMessageWindow();
-                gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                gScreenFaders.StartFadeOut(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 mState = RETRY_STATE_WAIT_FADE;
             }
             break;
@@ -125,8 +125,8 @@ s32 CRetryScene::Update() {
             break;
         case RETRY_STATE_WAIT_ERASE:
             if (GetBackupScript()->UpdateBackup() != BACKUP_RESULT_BUSY) {
-                gScreenFaders.StartFadeIn(0, 0, 0);
-                gScreenFaders.StartFadeIn(1, 0, 0);
+                gScreenFaders.StartFadeIn(0, 0, FADE_COLOR_LAST);
+                gScreenFaders.StartFadeIn(1, 0, FADE_COLOR_LAST);
                 mEraseCount++;
                 if (mEraseCount <= 1) {
                     messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xf, 0, 1, 0, TRUE, 1, FALSE);
@@ -143,15 +143,15 @@ s32 CRetryScene::Update() {
                     mState = RETRY_STATE_LOAD;
                 } else {
                     mNextSceneId = SCENE_ID_DEMO;
-                    gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                    gScreenFaders.StartFadeOut(1, 0x1e, 1);
+                    gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                    gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                     mState = RETRY_STATE_WAIT_FADE;
                 }
             }
             break;
         case RETRY_STATE_ERROR_MESSAGE:
-            gScreenFaders.StartFadeIn(0, 0, 0);
-            gScreenFaders.StartFadeIn(1, 0, 0);
+            gScreenFaders.StartFadeIn(0, 0, FADE_COLOR_LAST);
+            gScreenFaders.StartFadeIn(1, 0, FADE_COLOR_LAST);
             messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 0, TRUE, 1, FALSE);
             mState = RETRY_STATE_HALT;
             break;
@@ -176,8 +176,8 @@ void CRetryScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_F);
     GX_SetBankForSubBG(VRAM_BANK_C);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -200,5 +200,5 @@ void CRetryScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0);
 }

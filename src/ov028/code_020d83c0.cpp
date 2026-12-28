@@ -17,9 +17,9 @@ void CDemoLogoState::Enter(CDemoContext *context) {
     *(vu16 *) HW_BG_PLTT = 0x7fff;
     context->mShowsLowerHalf = FALSE;
     context->mFlags = context->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG1);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG1);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
     context->StartBackup(1, FALSE, TRUE);
     fadeMode = GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT) > 0 ? 2 : 1;
     gScreenFaders.StartFadeIn(0, 0x1e, fadeMode);
@@ -43,7 +43,7 @@ void CDemoLogoState::Proc(CDemoContext *contextParam, s32 frames) {
     if (enterState < DEMO_LOGO_STATE_START_EXIT) {
         panel = &gTouchInput.mDirect;
         isSkipped = FALSE;
-        if ((u16) (gKeyInput.mPad.mPressed & 0x2fff) != 0) {
+        if ((u16) (gKeyInput.mPad.mPressed & PAD_ALL_MASK) != 0) {
             isSkipped = TRUE;
         } else if (panel->mPressed != 0) {
             isSkipped = TRUE;
@@ -72,16 +72,16 @@ void CDemoLogoState::Proc(CDemoContext *contextParam, s32 frames) {
             if (waitFrames < 0x78) {
                 return;
             }
-            gScreenFaders.StartFadeOut(0, 0x1e, 2);
-            gScreenFaders.StartFadeOut(1, 0x1e, 2);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_WHITE);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_WHITE);
             mState = DEMO_LOGO_STATE_FADE_OUT;
             break;
         case DEMO_LOGO_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) != FALSE) {
                 return;
             }
-            gScreenFaders.StartFadeIn(0, 0x1e, 0);
-            gScreenFaders.StartFadeIn(1, 0x1e, 0);
+            gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_LAST);
+            gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_LAST);
             LoadLogoBg(1, 0x2569, TRUE);
             GX_SetVisiblePlane(0);
             mStateFrames = 0;
@@ -107,8 +107,8 @@ void CDemoLogoState::Proc(CDemoContext *contextParam, s32 frames) {
                 brightness = -brightness;
             }
             fadeFrames = 0x10 - brightness << 1;
-            gScreenFaders.StartFadeOut(0, fadeFrames, 1);
-            gScreenFaders.StartFadeOut(1, fadeFrames, 1);
+            gScreenFaders.StartFadeOut(0, fadeFrames, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, fadeFrames, FADE_COLOR_BLACK);
             mState = DEMO_LOGO_STATE_EXIT;
             break;
         case DEMO_LOGO_STATE_EXIT:

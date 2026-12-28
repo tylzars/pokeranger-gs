@@ -541,7 +541,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
                 ReleaseEventActors(context);
                 FinishTargetClear();
                 if (gScreenFaders.GetBrightness(0) != 0) {
-                    gScreenFaders.StartFadeIn(0, 16, 1);
+                    gScreenFaders.StartFadeIn(0, 16, FADE_COLOR_BLACK);
                 }
                 mClearStep = TARGET_CLEAR_STEP_GROUP_DONE;
             } else {
@@ -865,7 +865,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
     if (flags & 1) {
         if (mNeedsSeveralPokemon == FALSE) {
             if (fadeKind == 4) {
-                gScreenFaders.StartFadeOut(0, 0x10, 1);
+                gScreenFaders.StartFadeOut(0, 0x10, FADE_COLOR_BLACK);
                 mUsesSingleScreenFade = TRUE;
             } else {
                 gEnvEffectManage.AddEffect(ENV_EFFECT_BLACK_FILTER);
@@ -883,7 +883,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
             }
         } else {
             if (fadeKind == 0) {
-                gScreenFaders.StartFadeOut(0, 0x10, 1);
+                gScreenFaders.StartFadeOut(0, 0x10, FADE_COLOR_BLACK);
             } else {
                 gEnvEffectManage.AddEffect(ENV_EFFECT_BLACK_FILTER);
                 gEnvEffectManage.mIsFadeOutRequested = TRUE;
@@ -909,7 +909,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
     } else {
         if (mNeedsSeveralPokemon == FALSE) {
             if (fadeKind == 4) {
-                gScreenFaders.StartFadeIn(0, 0x10, 1);
+                gScreenFaders.StartFadeIn(0, 0x10, FADE_COLOR_BLACK);
                 mIsOthersSwitchPending = TRUE;
             } else {
                 gEnvEffectManage.StopEffect(ENV_EFFECT_BLACK_FILTER, -1);
@@ -919,7 +919,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
         } else {
             mIsOthersSwitchPending = TRUE;
             if (fadeKind == 0) {
-                gScreenFaders.StartFadeIn(0, 0x10, 1);
+                gScreenFaders.StartFadeIn(0, 0x10, FADE_COLOR_BLACK);
             } else {
                 gEnvEffectManage.StopEffect(ENV_EFFECT_BLACK_FILTER, -1);
                 gEnvEffectManage.mIsFadeInRequested = TRUE;

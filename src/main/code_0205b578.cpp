@@ -87,7 +87,7 @@ void CPlayerMapLocation::AddFrame(struct CommandListWriter *writer) {
 
     x = GetLeftX() + (mOffsetX >> 0xc);
     y = (mOffsetY >> 0xc) + 0xb;
-    AddCommandListPolygonAttr(writer, 0, 0, 3, 0x27, 0x12, 0);
+    AddCommandListPolygonAttr(writer, GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x27, 0x12, 0);
     AddCommandListColor(writer, 0x421);
     left = x - 1;
     AddCommandListRect(writer, left, y, 1, 7);
@@ -109,14 +109,14 @@ void CPlayerMapLocation::AddAreaBox(struct CommandListWriter *writer, s32 area) 
     y = (mOffsetY >> 0xc) + 0xb;
     lockedArea = mLockedExitArea;
     if (area == lockedArea || area == mAreaCount - 1) {
-        AddCommandListPolygonAttr(writer, 0, 0, 3, 0x26, 0x12, 0);
+        AddCommandListPolygonAttr(writer, GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x26, 0x12, 0);
         AddCommandListColor(writer, 0x80c);
     } else {
-        AddCommandListPolygonAttr(writer, 0, 0, 3, 0x26, 0x12, 0);
+        AddCommandListPolygonAttr(writer, GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x26, 0x12, 0);
         AddCommandListColor(writer, 0x2108);
     }
     AddCommandListRect(writer, x, y, 9, 7);
-    AddCommandListPolygonAttr(writer, 0, 0, 3, 0x27, 0x12, 0);
+    AddCommandListPolygonAttr(writer, GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x27, 0x12, 0);
     AddCommandListColor(writer, 0x421);
     AddCommandListRect(writer, (x + 9), y, 1, 7);
 }
@@ -140,7 +140,7 @@ void CPlayerMapLocation::AddPlayerMarker(struct CommandListWriter *writer, s32 p
     u16 colors[4] = {0x7fe0, 0x1f, 0x3a3, 0xbbf};
     MarkerOffset pos[4] = {MarkerOffset(1, 1), MarkerOffset(5, 1), MarkerOffset(1, 4), MarkerOffset(5, 4)};
 
-    AddCommandListPolygonAttr(writer, 0, 0, 3, 0x27, 0x1f, 0);
+    AddCommandListPolygonAttr(writer, GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x27, 0x1f, 0);
     AddCommandListColor(writer, colors[player]);
     AddCommandListRect(writer, pos[player].x + x, pos[player].y + y, 3, 2);
     if (player != mOwnAid) {

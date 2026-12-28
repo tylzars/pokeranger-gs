@@ -56,7 +56,7 @@ void CDemoWave::SubmitDraw(IDrawableListener *listener) {
     CTexture *texture = mTextureData->mTexture;
     reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x40000000 |
                             (texture->mWidthCode << 0x14) | (texture->mHeightCode << 0x17) | 0x30000;
-    G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 2, 0x1f, 0);
     G3_Color(0x7fff);
     s32 texS, texT, x, z, i, j;
     z = 0;

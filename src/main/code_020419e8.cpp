@@ -81,7 +81,7 @@ void CCaptureBG::BuildCommandLists() {
     AddCommandListMtxMode(&writer, 3);
     AddCommandListMtxIdentity(&writer);
     AddCommandListMtxMode(&writer, 1);
-    AddCommandListPolygonAttr(&writer, 0, 0, 3, mPolygonId, mAlpha, 0);
+    AddCommandListPolygonAttr(&writer, GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mAlpha, 0);
     mSetupListSize = FinishCommandList(&writer);
     DC_StoreRange(mSetupList, mSetupListSize);
     InitCommandList(&writer, mQuadList, 0x80);

@@ -22,7 +22,7 @@ void CDemoSkyState::Enter(CDemoContext *contextParam) {
     context->mScenery->Setup();
     context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     visiblePlanes = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(visiblePlanes | VISIBLE_PLANE_BG1);
+    GX_SetVisiblePlane(visiblePlanes | GX_PLANEMASK_BG1);
     context->mFlags = context->mFlags | DEMO_FLAG_LOOP_SOUND;
     context->mScriptPlayer.StartFunction((s8 *) "sky_scene");
     mState = DEMO_SKY_STATE_SCRIPT;
@@ -45,8 +45,8 @@ void CDemoSkyState::Proc(CDemoContext *contextParam, s32 frames) {
             break;
         case DEMO_SKY_STATE_START_FADE_OUT:
             context->mFlags = context->mFlags & ~DEMO_FLAG_KEEP_STREAM;
-            gScreenFaders.StartFadeOut(0, 4, 2);
-            gScreenFaders.StartFadeOut(1, 4, 2);
+            gScreenFaders.StartFadeOut(0, 4, FADE_COLOR_WHITE);
+            gScreenFaders.StartFadeOut(1, 4, FADE_COLOR_WHITE);
             mState = DEMO_SKY_STATE_FADE_OUT;
             break;
         case DEMO_SKY_STATE_FADE_OUT:

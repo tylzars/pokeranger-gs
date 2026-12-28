@@ -22,7 +22,7 @@ void CBossProduceScene::InitGraphics() {
     GX_SetBankForTexPltt(VRAM_BANK_NONE);
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -54,12 +54,12 @@ void CBossProduceScene::InitGraphics() {
     SetBgPriority(3, 1);
     SetBgPriority(1, 2);
     SetBgPriority(0, 3);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     bgControl.SetBg(7);
     bgParams.mKind = 0;
     bgParams.SetDefaults();
@@ -73,7 +73,7 @@ void CBossProduceScene::InitGraphics() {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG3);
     reg_G2S_DB_BG3OFS = 0;
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
@@ -104,12 +104,12 @@ void CBossProduceScene::LoadResource() {
         G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &affine, 0x80, 0xa0, 0, 0x40);
         gScreenFaders.SetMinBrightness(0);
         gScreenFaders.SetMinBrightness(1);
-        gScreenFaders.StartFadeIn(0, 0x1e, 1);
-        gScreenFaders.StartFadeIn(1, 0x1e, 1);
+        gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+        gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
         gSoundManager.StartSeqArc(SE_EVE_BOSS_IN_01);
         return;
     }
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3);
     scene->mMenuManager.StartLoadMenu(0, FILE_BOSS_PRODUCE_ZOOM_MENU, 0, 0, 0, 0, 0);
     scene->mMenuManager.StartLoadMenu(1, FILE_BOSS_PRODUCE_UPPER_MENU, 0, 0, 0, 1, 0);
     scene->mScrollY = 0;
@@ -119,11 +119,11 @@ void CBossProduceScene::LoadResource() {
     zoomAffine._[2] = 0;
     zoomAffine._[3] = scene->mScale;
     G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &zoomAffine, 0x80, 0x60, 0, 0);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 1, 1);
-    gScreenFaders.StartFadeIn(1, 1, 1);
+    gScreenFaders.StartFadeIn(0, 1, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 1, FADE_COLOR_BLACK);
 }
 
 void CBossProduceScene::ReleaseResource() {
@@ -146,12 +146,13 @@ s32 CBossProduceScene::Update() {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0x80, 0xa0, 0, mScrollY);
                 if (mScrollY == 0x40) {
                     mState = BOSS_PRODUCE_STATE_ZOOM;
-                    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 0xa, 6, 0x19);
-                    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3);
+                    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG2,
+                                       GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG3, 6, 0x19);
+                    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3);
                     gScreenFaders.SetMaxBrightness(0);
                     gScreenFaders.SetMaxBrightness(1);
-                    gScreenFaders.StartFadeIn(0, 0x1e, 2);
-                    gScreenFaders.StartFadeIn(1, 0x1e, 2);
+                    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_WHITE);
+                    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_WHITE);
                     mFrames = 0;
                 }
                 break;
@@ -170,7 +171,7 @@ s32 CBossProduceScene::Update() {
                 }
                 if (mFrames == 0x1e) {
                     mState = BOSS_PRODUCE_STATE_START_STREAM;
-                    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3);
+                    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3);
                     mFrames = 0;
                 }
                 break;
@@ -189,8 +190,8 @@ s32 CBossProduceScene::Update() {
                 if (++mFrames == 0x1e) {
                     mState = BOSS_PRODUCE_STATE_SECOND_ZOOM;
                     mFrames = 0;
-                    gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                    gScreenFaders.StartFadeOut(1, 0x1e, 1);
+                    gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                    gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 }
                 break;
             case BOSS_PRODUCE_STATE_SECOND_ZOOM: {
@@ -253,8 +254,8 @@ s32 CBossProduceScene::Update() {
                 finishMatrix[3] = mScale;
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, finishMatrix, 0x80, 0x60, 0, 0);
                 if (mFrames == 30) {
-                    gScreenFaders.StartFadeOut(0, 5, 1);
-                    gScreenFaders.StartFadeOut(1, 5, 1);
+                    gScreenFaders.StartFadeOut(0, 5, FADE_COLOR_BLACK);
+                    gScreenFaders.StartFadeOut(1, 5, FADE_COLOR_BLACK);
                 }
                 if (mFrames == 35) {
                     if (mNextBossIndex < 0) {

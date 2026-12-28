@@ -17,8 +17,8 @@ void CFieldToSignState::Enter(CFieldContext *context) {
     mTimer = 0;
     context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
     if (gSaveData.GetSaveValue(SAVE_VALUE_SIGN_MODE) != 0) {
-        gScreenFaders.StartFadeOut(0, 0x1e, 2);
-        gScreenFaders.StartFadeOut(1, 0x1e, 2);
+        gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_WHITE);
+        gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_WHITE);
         mState = TO_SIGN_STATE_WAIT_FADE;
     }
     upper = context->mUpper;
@@ -86,8 +86,8 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->mHeightMotion.StartJump(0x100000, 90, 0);
             gSoundManager.LoadGroup(GRP_COM_SIGN_JUMP_01);
             gSoundManager.StartSeqArc(SE_COM_SIGN_JUMP_01);
-            gScreenFaders.StartFadeOut(0, 15, 2);
-            gScreenFaders.StartFadeOut(1, 15, 2);
+            gScreenFaders.StartFadeOut(0, 15, FADE_COLOR_WHITE);
+            gScreenFaders.StartFadeOut(1, 15, FADE_COLOR_WHITE);
             mState = TO_SIGN_STATE_WAIT_FADE;
             break;
         case TO_SIGN_STATE_WAIT_FADE:

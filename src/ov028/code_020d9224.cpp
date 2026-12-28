@@ -23,8 +23,8 @@ void CDemoMenuState::Enter(CDemoContext *contextParam) {
     mMenu.mFlags = mMenu.mFlags | DEMO_MENU_FLAG_ACTIVE;
     context->mBlinkingMessage.mFlags =
         (context->mBlinkingMessage.mFlags | DEMO_MESSAGE_KEEP_PLANES) & ~(DEMO_MESSAGE_SHOWN | 1);
-    gScreenFaders.StartFadeIn(0, 8, 0);
-    gScreenFaders.StartFadeIn(1, 8, 0);
+    gScreenFaders.StartFadeIn(0, 8, FADE_COLOR_LAST);
+    gScreenFaders.StartFadeIn(1, 8, FADE_COLOR_LAST);
     context->mFlags = context->mFlags | (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
     mStateFrames = 0;
     mShowsMessageWindow = FALSE;
@@ -55,8 +55,8 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
             break;
         case DEMO_MENU_STATE_CONFIRM_DELAY:
             if (++mStateFrames >= 10) {
-                gScreenFaders.StartFadeOut(0, 8, 1);
-                gScreenFaders.StartFadeOut(1, 8, 1);
+                gScreenFaders.StartFadeOut(0, 8, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 8, FADE_COLOR_BLACK);
                 mState = DEMO_MENU_STATE_CONFIRM_OPEN;
             }
             break;
@@ -64,11 +64,14 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
             if (gScreenFaders.IsFading(0) == FALSE) {
                 mMenu.Release();
                 gMessageWindow.Init(3, MESSAGE_SOUND_SET_COMMON, 1);
-                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
+                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3,
+                                   GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
+                                       GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD,
+                                   0x1d, 2);
                 gMessageWindow.StartMessage(0x10000e8, 0x14, 0, 1, 0, TRUE, 1, FALSE);
                 mShowsMessageWindow = TRUE;
-                gScreenFaders.StartFadeIn(0, 8, 0);
-                gScreenFaders.StartFadeIn(1, 8, 0);
+                gScreenFaders.StartFadeIn(0, 8, FADE_COLOR_LAST);
+                gScreenFaders.StartFadeIn(1, 8, FADE_COLOR_LAST);
                 mState = DEMO_MENU_STATE_CONFIRM_CHOICE;
             }
             break;
@@ -80,8 +83,8 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
                         mIsItemDecided = TRUE;
                         mState = DEMO_MENU_STATE_FADE_OUT;
                     } else {
-                        gScreenFaders.StartFadeOut(0, 8, 1);
-                        gScreenFaders.StartFadeOut(1, 8, 1);
+                        gScreenFaders.StartFadeOut(0, 8, FADE_COLOR_BLACK);
+                        gScreenFaders.StartFadeOut(1, 8, FADE_COLOR_BLACK);
                         mState = DEMO_MENU_STATE_CONFIRM_CANCEL;
                     }
                 }
@@ -95,16 +98,16 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
                 mMenu.mFlags |= DEMO_MENU_FLAG_ACTIVE;
                 mMenu.mSelectedIndex = DEMO_MENU_ITEM_PLAYER_SELECT;
                 mMenu.MoveCursor();
-                gScreenFaders.StartFadeIn(0, 8, 0);
-                gScreenFaders.StartFadeIn(1, 8, 0);
+                gScreenFaders.StartFadeIn(0, 8, FADE_COLOR_LAST);
+                gScreenFaders.StartFadeIn(1, 8, FADE_COLOR_LAST);
                 mState = DEMO_MENU_STATE_FADE_IN;
             }
             break;
         case DEMO_MENU_STATE_FADE_OUT:
             context->mFlags &= ~DEMO_FLAG_STREAM;
             context->mFlags &= ~DEMO_FLAG_LOOP_SOUND;
-            gScreenFaders.StartFadeOut(0, 30, 1);
-            gScreenFaders.StartFadeOut(1, 30, 1);
+            gScreenFaders.StartFadeOut(0, 30, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 30, FADE_COLOR_BLACK);
             mState = DEMO_MENU_STATE_EXIT;
             break;
         case DEMO_MENU_STATE_EXIT:

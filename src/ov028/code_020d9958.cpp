@@ -20,12 +20,15 @@ void CDemoContinueState::Enter(CDemoContext *contextParam) {
     colorFilter->mDraws[1].mColor = colorFilter->mDraws[0].mColor = 0;
     colorFilter->StartFade(0, 0, 0, 0x10000);
     gMessageWindow.Init(3, MESSAGE_SOUND_SET_COMMON, 1);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3,
+                       GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
+                           GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD,
+                       0x1d, 2);
     context->mBlinkingMessage.mFlags =
         (context->mBlinkingMessage.mFlags | DEMO_MESSAGE_KEEP_PLANES) & ~(DEMO_MESSAGE_SHOWN | 1);
     context->mFlags = context->mFlags | (DEMO_FLAG_STREAM | DEMO_FLAG_LOOP_SOUND);
-    gScreenFaders.StartFadeIn(0, 8, 0);
-    gScreenFaders.StartFadeIn(1, 8, 0);
+    gScreenFaders.StartFadeIn(0, 8, FADE_COLOR_LAST);
+    gScreenFaders.StartFadeIn(1, 8, FADE_COLOR_LAST);
     mChoiceFlags = 0;
     mStateFrames = 0;
     mShowsMessageWindow = TRUE;
@@ -82,8 +85,8 @@ void CDemoContinueState::Proc(CDemoContext *context, s32 frames) {
             break;
         case DEMO_CONTINUE_STATE_FADE_OUT:
             context->mFlags = context->mFlags & ~DEMO_FLAG_STREAM & ~DEMO_FLAG_LOOP_SOUND;
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = DEMO_CONTINUE_STATE_RELEASE;
             break;
         case DEMO_CONTINUE_STATE_RELEASE:

@@ -446,7 +446,7 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
     if (hasOwnAttr) {
         G3_RotZ(mSin, mCos);
         G3_Scale(mScaleX, mScaleY, 0x1000);
-        SetPolygonAttr(0, 0, 3, mPolygonId, mAlpha, 0);
+        SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mAlpha, 0);
         G3_Color(mColor);
     }
     G3_Translate(0, 0, -(hasTint * GetCellOamCount(mCell)));
@@ -480,7 +480,7 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
             }
             G3_RotZ(mSin, mCos);
             G3_Scale(mScaleX, mScaleY, 0x1000);
-            SetPolygonAttr(0, 0, 3, mPolygonId, mAlpha, 0);
+            SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mAlpha, 0);
             G3_Color(mOutlineColor);
             mPlainCell->Draw(listener, 1);
             G3_PopMtx(1);
@@ -509,7 +509,8 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
             G3_Translate(mAfterimageX[i] - mX, mAfterimageY[i] - mY, -((i + trailDepth) * GetCellOamCount(mCell)));
             G3_RotZ(mSin, mCos);
             G3_Scale(mScaleX, mScaleY, 0x1000);
-            SetPolygonAttr(0, 0, 3, mPolygonId, gAfterimageAlphaTables[mAfterimageCount - 1][i], 0);
+            SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId,
+                           gAfterimageAlphaTables[mAfterimageCount - 1][i], 0);
             G3_Color(mAfterimageColor);
             if ((mDrawFlags & ACTOR_DRAW_FLAT_AFTERIMAGES) && mPlainCell != NULL) {
                 mPlainCell->Draw(listener, 1);
@@ -527,7 +528,7 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
         }
         G3_RotZ(mSin, mCos);
         G3_Scale(mScaleX, mScaleY, 0x1000);
-        SetPolygonAttr(0, 0, 3, mPolygonId, mTintAlpha, 0);
+        SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mTintAlpha, 0);
         G3_Color(mTintColor);
         mPlainCell->Draw(listener, 1);
         G3_PopMtx(1);

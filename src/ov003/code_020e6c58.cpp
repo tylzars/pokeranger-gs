@@ -43,7 +43,7 @@ s32 CCaptureStylerChargePoint::SetupDraw(s32 depth, struct Vec2 *origin) {
 }
 
 void CCaptureStylerChargePoint::SubmitDraw(IDrawableListener *listener) {
-    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x1f, 0x1f, 0);
     MI_SendGXCommand(3, gChargePointCommandList, gChargePointGraphics.mCommandListSize);
     if (!listener) {
         return;
@@ -78,7 +78,7 @@ void CCaptureDeltaChargePoint::SubmitDraw(IDrawableListener *listener) {
     s32 angleIndex;
 
     reg_G3_TEXIMAGE_PARAM = 0x40000000;
-    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x1f, 0x1f, 0);
     angleIndex = mAngle >> 4 << 1;
     G3_RotZ(FX_SinCosTable_[angleIndex], FX_SinCosTable_[angleIndex + 1]);
     sine = SIN_OF_ANGLE(0x5300);

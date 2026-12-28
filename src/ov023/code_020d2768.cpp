@@ -20,7 +20,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
     const char *message;
 
     context->mEnableFlags = 0;
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0);
     mActor.SetData(context->mActorDataManage.FindOrLoadData(
                        FILE_WATER_INFO_ACTOR, 0xffff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0),
                    NULL);
@@ -45,7 +45,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
         PrintCenteredMessage(1, 0x50, 6);
         mActor.SetAnim(2, 0);
         mActor.SetPositionXY(0x50000, 0x80000);
-        GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1);
+        GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
         mNextVisiblePlanes = 5;
     } else {
         message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, 5);
@@ -56,13 +56,13 @@ void CWaterInfoState::Enter(CWaterContext *context) {
         PrintCenteredMessage(1, 0x10, 4);
         mActor.SetAnim(1, 0);
         mActor.SetPositionXY(0x60000, 0x70000);
-        GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2);
+        GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2);
         mNextVisiblePlanes = 3;
     }
     *(vu16 *) HW_BG_PLTT = 0;
     mWaitFrames = 0;
-    gScreenFaders.StartFadeIn(0, 0x1e, 0);
-    gScreenFaders.StartFadeIn(1, 0x1e, 0);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_LAST);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_LAST);
     mState = WATER_INFO_STATE_FADE_IN;
 }
 
@@ -101,7 +101,7 @@ void CWaterInfoState::Proc(CWaterContext *context, s32 frames) {
                     mState = WATER_INFO_STATE_START_FADE_OUT;
                 } else {
                     mWaitFrames = 0;
-                    GX_SetVisiblePlane(VISIBLE_PLANE_BG3);
+                    GX_SetVisiblePlane(GX_PLANEMASK_BG3);
                     mState = WATER_INFO_STATE_SHOW_INFO_TEXT;
                 }
             }
@@ -117,15 +117,15 @@ void CWaterInfoState::Proc(CWaterContext *context, s32 frames) {
             mState = WATER_INFO_STATE_START_FADE_OUT;
             break;
         case WATER_INFO_STATE_START_FADE_OUT:
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = WATER_INFO_STATE_FADE_OUT;
             break;
         case WATER_INFO_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 if (context->mProgress == WATER_PROGRESS_START) {
-                    GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
-                    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3);
+                    GX_SetVisiblePlane(GX_PLANEMASK_BG0);
+                    GXS_SetVisiblePlane(GX_PLANEMASK_BG3);
                     context->mNextState = WATER_STATE_EVENT;
                 } else if (context->mNextSceneId < 0) {
                     context->mNextSceneId = SCENE_ID_SKY_TO_FIELD;

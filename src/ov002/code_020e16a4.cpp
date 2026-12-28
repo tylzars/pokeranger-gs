@@ -72,8 +72,8 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
         upper->mIsReturnTimed = FALSE;
         upper->mReturnFrames = 0;
         context->mUpper->mUsesFade = FALSE;
-        gScreenFaders.StartFadeOut(1, 0x1e, 1);
-        gScreenFaders.StartFadeOut(0, 0x1e, 1);
+        gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
+        gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
         mState = AUTHORING_STATE_RESET_CAMERA;
         context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
         if (cameraOffset.mX != 0 || cameraOffset.mY != 0) {
@@ -154,7 +154,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
         if (!mUsesFade) {
             mState = AUTHORING_STATE_END;
         } else {
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
             mState = AUTHORING_STATE_WAIT_FADE_OUT;
         }
     }
@@ -233,7 +233,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
             }
             if (!scriptBlock || !mScriptRunner.StartNamedFunction(scriptBlock, context->GetScriptFunction())) {
                 if (gScreenFaders.GetBrightness(0)) {
-                    gScreenFaders.StartFadeIn(0, 0x10, 0);
+                    gScreenFaders.StartFadeIn(0, 0x10, FADE_COLOR_LAST);
                 }
             }
             context->ClearScriptFunction();
@@ -412,7 +412,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             if (gScreenFaders.IsFadedOut(0) == TRUE) {
-                gScreenFaders.StartFadeIn(0, 0x1e, 0);
+                gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_LAST);
                 if (mUsesFade) {
                     SetUpperPlayerIconVisible(FALSE);
                 }
@@ -497,8 +497,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             mState = AUTHORING_STATE_WAIT_RESTORE_FADE;
-            gScreenFaders.StartFadeIn(1, 0x1e, 1);
-            gScreenFaders.StartFadeIn(0, 0x1e, 1);
+            gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
             context->mActiveFlags = (FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED) &
                                     ~(FIELD_ACTIVE_EVENT_ACTOR_UPDATE | FIELD_ACTIVE_EVENT_ACTOR_DRAW);
             SetUpperPlayerIconVisible(TRUE);

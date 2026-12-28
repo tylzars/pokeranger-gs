@@ -59,7 +59,7 @@ void CSignMemoListState::Enter(CSignMemoContext *context) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
     gCurrentSignMemoContext->LoadMessageFile(MESSAGE_FILE_POKEMON_NAMES);
     mUnused08 = 0;
     mSelectedIndex = context->mSelectedIndex;

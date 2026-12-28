@@ -58,7 +58,7 @@ void CCommuScene::InitGraphics() {
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
     GX_SetBankForSubOBJ(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -79,7 +79,7 @@ void CCommuScene::InitGraphics() {
     SetBgPriority(5, 2);
     SetBgPriority(6, 1);
     SetBgPriority(7, 0);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     bgControl.SetBg(7);
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
@@ -89,7 +89,7 @@ void CCommuScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
@@ -639,8 +639,8 @@ BOOL CCommuScene::TryStartExit() {
     exitKind = gCommuData.mExitKind;
     switch (exitKind) {
         case COMMU_EXIT_KIND_QUEST_LOST:
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             SetSysMode(COMMU_SYS_MODE_QUEST_DISCONNECT);
             return TRUE;
         case COMMU_EXIT_KIND_LOST_AFTER_END:
@@ -649,8 +649,8 @@ BOOL CCommuScene::TryStartExit() {
             }
             break;
         case COMMU_EXIT_KIND_ERROR:
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             SetSysMode(COMMU_SYS_MODE_ERROR_EXIT);
             return TRUE;
         case COMMU_EXIT_KIND_RETRY:

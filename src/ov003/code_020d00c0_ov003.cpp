@@ -42,7 +42,7 @@ void CCaptureScene::InitGraphics() {
 void CCaptureScene::InitDisplay() {
     GX_SetGraphicsMode(1, 0, 1);
     ((s32(*)(...)) GX_SetBankForOBJ)(VRAM_BANK_E);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     GX_SetBankForBG(VRAM_BANK_F);
     BgControl bgControl;
     struct BgControlParams bgParams;
@@ -55,7 +55,7 @@ void CCaptureScene::InitDisplay() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
     SetBgPriority(0, 3);
     SetBgPriority(1, 2);
     SetBgPriority(2, 1);

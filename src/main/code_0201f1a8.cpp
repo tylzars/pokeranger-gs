@@ -3,6 +3,7 @@
 #include "main/code_02022000.h"
 #include "code_020744a4.h"
 #include "sound_ids.h"
+#include "gx_blend_planes.h"
 
 static inline BOOL IsLoadStateLoaded(s32 loadState) {
     return loadState == FILE_LOAD_LOADED;
@@ -127,12 +128,12 @@ void MessageBanner::UpdateMissionClearBanner() {
             mState = BANNER_MISSION_CLEAR_STATE_ZOOM;
             mStateFrames = 0;
             mCells[0].SetAnimation(1, 0x1000, 0);
-            gScreenFaders.StartFadeOut(0, 10, 2);
+            gScreenFaders.StartFadeOut(0, 10, FADE_COLOR_WHITE);
             break;
         case BANNER_MISSION_CLEAR_STATE_ZOOM:
             mStateFrames++;
             if (mStateFrames == 10) {
-                gScreenFaders.StartFadeIn(0, 10, 2);
+                gScreenFaders.StartFadeIn(0, 10, FADE_COLOR_WHITE);
             }
             value = mStateFrames * 0x140 + 0x1000;
             mCells[0].mScaleX = value;
@@ -174,7 +175,10 @@ void MessageBanner::UpdateMissionClearBanner() {
             if (value > 31) {
                 value = 31;
             }
-            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 15, otherAlpha, value);
+            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE,
+                               GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
+                                   GX_BLEND_PLANEMASK_BG3,
+                               otherAlpha, value);
             if (mCellPositions[2].mX <= 0x120000) {
                 return;
             }

@@ -16,6 +16,9 @@
 #define HW_OAM 0x07000000
 #define HW_OBJ_PLTT 0x05000200
 #define HW_OBJ_VRAM 0x06400000
+// the direction keys left out
+#define PAD_BUTTON_MASK 0x2f0f
+#define PAD_ALL_MASK 0x2fff
 #define PAD_DETECT_FOLD_MASK 0x8000
 #define PAD_KEY_A 0x1
 #define PAD_KEY_B 0x2
@@ -26,6 +29,7 @@
 #define PAD_KEY_L 0x200
 #define PAD_KEY_R 0x100
 #define PAD_KEY_SELECT 0x4
+#define PAD_KEY_START 0x8
 #define PAD_KEY_X 0x400
 #define PAD_KEY_Y 0x800
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000

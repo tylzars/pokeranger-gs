@@ -33,9 +33,9 @@ void TwoButtonPrompt::Update() {
             CPadKey *padKey = gKeyInput.GetPadKey();
             CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
             if (mTouchedIndex == 3) {
-                if (padKey->GetPressedKeys(1)) {
+                if (padKey->GetPressedKeys(PAD_KEY_A)) {
                     Choose(TRUE);
-                } else if (padKey->GetPressedKeys(2)) {
+                } else if (padKey->GetPressedKeys(PAD_KEY_B)) {
                     Choose(FALSE);
                 } else if (touchPanel->mPressed != 0) {
                     s32 touchX = touchPanel->mX;

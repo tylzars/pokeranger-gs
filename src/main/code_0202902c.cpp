@@ -128,7 +128,8 @@ void CEnvEffectBase::BuildMaterial(struct EnvEffectMaterial *material) {
     } else {
         AddCommandListTexImage(&writer, 0, 0, 0, 0, 0, 0, 0, 0);
     }
-    AddCommandListPolygonAttr(&writer, 0, 0, 3, material->mPolygonId, material->mAlpha, material->mPolygonFlags);
+    AddCommandListPolygonAttr(&writer, GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, material->mPolygonId,
+                              material->mAlpha, material->mPolygonFlags);
     AddCommandListColor(&writer, material->mColor);
     AddCommandListEnd(&writer);
     mMaterialListSize = FinishCommandList(&writer);

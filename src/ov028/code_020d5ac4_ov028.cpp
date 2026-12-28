@@ -693,7 +693,7 @@ void CDemoLargeBmpMapLayerPlane::BuildCommandLists(s32 texAddress, s32 plttAddre
     mTranslateWriter = writer;
     AddCommandListTranslate(&writer, 0, 0, 0);
     AddCommandListMtxMode(&writer, 1);
-    AddCommandListPolygonAttr(&writer, 0, 0, 3, polygonId, alpha, 0);
+    AddCommandListPolygonAttr(&writer, GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, polygonId, alpha, 0);
     mSetupListSize = FinishCommandList(&writer);
     DC_StoreRange(mSetupList, mSetupListSize);
     InitCommandList(&writer, mTileList, 0xc684);

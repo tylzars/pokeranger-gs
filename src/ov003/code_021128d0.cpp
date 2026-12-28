@@ -2,6 +2,7 @@
 #include "ov003/code_020d8cc8_ov003.h"
 #include "ov003/code_02113810.h"
 #include "code_020744a4.h"
+#include "gx_blend_planes.h"
 
 CSkyUpper::CSkyUpper() : mScreen(NULL) {
     mScreenKind = SKY_UPPER_SCREEN_NONE;
@@ -110,7 +111,8 @@ void CSkyUpper::UpdateAfterVBlank() {
     if (reg_G2_BLDCNT != 0) {
         return;
     }
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2,
+                       GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG3, 0x1d, 2);
 }
 
 void CSkyUpper::ChangeScreen(s32 screenKind) {

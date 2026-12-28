@@ -129,8 +129,8 @@ void CGameTitleScene::LoadResource() {
     mContext->mScriptPlayer.Init();
     mContext->mScriptPlayer.RunFunction((s8 *) "title_init");
     mContext->mScriptPlayer.StartFunction((s8 *) "title_main");
-    gScreenFaders.StartFadeIn(0, 0x1e, 1);
-    gScreenFaders.StartFadeIn(1, 0x1e, 1);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_BLACK);
 }
 
 void CGameTitleScene::InitContext() {

@@ -24,8 +24,8 @@ void CCommuField::InitGraphics() {
     gDisplaySystem.InitTexturePool(0xb);
     gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(VRAM_BANK_E);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_NONE, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -134,8 +134,8 @@ void CCommuField::LoadResource() {
     gSoundManager.LoadSeqGroupTwin(quest->mSeqGroup);
     gSoundManager.StartSeq(quest->mSeqIndex, 0);
     mPlayer = mContext->GetPlayer(-1);
-    gScreenFaders.StartFadeIn(0, 30, 1);
-    gScreenFaders.StartFadeIn(1, 30, 1);
+    gScreenFaders.StartFadeIn(0, 30, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 30, FADE_COLOR_BLACK);
     DisableScreenFaders();
     mCommuDataManager->mElapsedFrames = 1;
 }

@@ -75,12 +75,12 @@ s32 CapturePokeAssistManage::Update(s32 frames) {
             mActiveAssist = NULL;
             if (mPlayer->mKind == CAPTURE_PLAYER_KIND_OWN) {
                 mIsFadeInPending = TRUE;
-                gScreenFaders.StartFadeOut(0, 5, 2);
+                gScreenFaders.StartFadeOut(0, 5, FADE_COLOR_WHITE);
             }
         }
     }
     if (mIsFadeInPending == TRUE && gScreenFaders.IsFading(0) == 0) {
-        gScreenFaders.StartFadeIn(0, 5, 2);
+        gScreenFaders.StartFadeIn(0, 5, FADE_COLOR_WHITE);
         mIsFadeInPending = FALSE;
     }
     skipActors = mShowsIcons == TRUE;

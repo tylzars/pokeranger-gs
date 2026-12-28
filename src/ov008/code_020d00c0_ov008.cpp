@@ -30,7 +30,7 @@ void CBrowserScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -70,7 +70,7 @@ void CBrowserScene::InitGraphics() {
     SetBgPriority(0, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     InitPokemonDetailSubScreen(&mPokemonDetail);
     OS_WaitVBlankIntr();
@@ -199,8 +199,8 @@ void CBrowserScene::LoadResource() {
     mMenuManager.SetScrollListEnabled(FALSE);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    gScreenFaders.StartFadeIn(0, 30, 1);
-    gScreenFaders.StartFadeIn(1, 30, 1);
+    gScreenFaders.StartFadeIn(0, 30, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 30, FADE_COLOR_BLACK);
 }
 
 void CBrowserScene::ReleaseResource() {
@@ -324,8 +324,8 @@ s32 CBrowserScene::Update() {
             case BROWSER_BUTTON_CLOSE:
                 soundManager->StartSeqArc(SE_MEN_CLOSE_01);
                 mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CLOSE, 1);
-                gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                gScreenFaders.StartFadeOut(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 mState = BROWSER_SCENE_STATE_FADE_OUT;
                 mNextSceneId = SCENE_ID_FIELD_MENU;
                 mMenuManager.SetScrollListEnabled(FALSE);
@@ -335,8 +335,8 @@ s32 CBrowserScene::Update() {
         if ((u16) (pressed & PAD_KEY_B)) {
             soundManager->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, BROWSER_BUTTON_CLOSE, 1);
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = BROWSER_SCENE_STATE_FADE_OUT;
             mNextSceneId = SCENE_ID_FIELD_MENU;
             mMenuManager.SetScrollListEnabled(FALSE);
@@ -637,13 +637,15 @@ BOOL CBrowserScene::MoveCellCursor() {
     CPadKey *padKey = gKeyInput.GetPadKey();
     switch (mViewKind) {
         case BROWSER_VIEW_GROUP:
-            if ((padKey->GetPressedKeys(0x40) || padKey->GetRepeatedKeys(0x40)) && mCursorIndex > 4) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_UP) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_UP)) &&
+                mCursorIndex > 4) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 5;
                 mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->GetPressedKeys(0x80) || padKey->GetRepeatedKeys(0x80)) && mCursorIndex < 5) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_DOWN) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_DOWN)) &&
+                mCursorIndex < 5) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex += 5;
                 if (mCursorIndex == 9) {
@@ -652,15 +654,15 @@ BOOL CBrowserScene::MoveCellCursor() {
                 mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->GetPressedKeys(0x10) || padKey->GetRepeatedKeys(0x10)) && mCursorIndex != 4 &&
-                mCursorIndex != 8) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_RIGHT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_RIGHT)) &&
+                mCursorIndex != 4 && mCursorIndex != 8) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex += 1;
                 mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->GetPressedKeys(0x20) || padKey->GetRepeatedKeys(0x20)) && mCursorIndex != 0 &&
-                mCursorIndex != 5) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_LEFT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_LEFT)) &&
+                mCursorIndex != 0 && mCursorIndex != 5) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 1;
                 mMenuManager.SetComponentPosition(0, 11, groupX[mCursorIndex], groupY[mCursorIndex]);
@@ -668,27 +670,29 @@ BOOL CBrowserScene::MoveCellCursor() {
             }
             break;
         case BROWSER_VIEW_ASSIST:
-            if ((padKey->GetPressedKeys(0x40) || padKey->GetRepeatedKeys(0x40)) && mCursorIndex > 5) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_UP) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_UP)) &&
+                mCursorIndex > 5) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 6;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->GetPressedKeys(0x80) || padKey->GetRepeatedKeys(0x80)) && mCursorIndex < 12) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_DOWN) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_DOWN)) &&
+                mCursorIndex < 12) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex += 6;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->GetPressedKeys(0x10) || padKey->GetRepeatedKeys(0x10)) && mCursorIndex != 5 &&
-                mCursorIndex != 11 && mCursorIndex != 17) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_RIGHT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_RIGHT)) &&
+                mCursorIndex != 5 && mCursorIndex != 11 && mCursorIndex != 17) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex += 1;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->GetPressedKeys(0x20) || padKey->GetRepeatedKeys(0x20)) && mCursorIndex != 0 &&
-                mCursorIndex != 6 && mCursorIndex != 12) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_LEFT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_LEFT)) &&
+                mCursorIndex != 0 && mCursorIndex != 6 && mCursorIndex != 12) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 1;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
@@ -696,13 +700,15 @@ BOOL CBrowserScene::MoveCellCursor() {
             }
             break;
         case BROWSER_VIEW_FIELD_MOVE:
-            if ((padKey->GetPressedKeys(0x40) || padKey->GetRepeatedKeys(0x40)) && mCursorIndex > 5) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_UP) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_UP)) &&
+                mCursorIndex > 5) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 6;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->GetPressedKeys(0x80) || padKey->GetRepeatedKeys(0x80)) && mCursorIndex < 6) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_DOWN) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_DOWN)) &&
+                mCursorIndex < 6) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex += 6;
                 if (mCursorIndex == 11) {
@@ -711,8 +717,8 @@ BOOL CBrowserScene::MoveCellCursor() {
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->GetPressedKeys(0x10) || padKey->GetRepeatedKeys(0x10)) && mCursorIndex != 5 &&
-                mCursorIndex != 11 && mCursorIndex != 17) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_RIGHT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_RIGHT)) &&
+                mCursorIndex != 5 && mCursorIndex != 11 && mCursorIndex != 17) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex += 1;
                 if (mCursorIndex == 11) {
@@ -721,8 +727,8 @@ BOOL CBrowserScene::MoveCellCursor() {
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
                 return TRUE;
             }
-            if ((padKey->GetPressedKeys(0x20) || padKey->GetRepeatedKeys(0x20)) && mCursorIndex != 0 &&
-                mCursorIndex != 6 && mCursorIndex != 12) {
+            if ((padKey->GetPressedKeys(PAD_KEY_DIRECTION_LEFT) || padKey->GetRepeatedKeys(PAD_KEY_DIRECTION_LEFT)) &&
+                mCursorIndex != 0 && mCursorIndex != 6 && mCursorIndex != 12) {
                 soundManager->StartSeqArc(SE_MEN_CURSOR_01);
                 mCursorIndex -= 1;
                 mMenuManager.SetComponentPosition(0, 12, cellX[mCursorIndex], cellY[mCursorIndex]);
@@ -1071,7 +1077,7 @@ void CBrowserScene::DrawListViewText() {
 
     messageFiles = &gMessageFiles;
     mMenuManager.SetScrollListEnabled(TRUE);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     mMenuManager.ClearLabel(0, 0xd, 0);
     mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, mListedViewKind + 1),
                                 0x28, 1, 3, 1, FALSE);
@@ -1124,7 +1130,7 @@ void CBrowserScene::DrawGroupViewText() {
     s32 i;
 
     messageFiles = &gMessageFiles;
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     mMenuManager.ClearLabel(0, 0xd, 0);
     mMenuManager.PrintLabelText(0, 0xd, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 2), 0x28, 1, 3, 1,
                                 FALSE);
@@ -1170,7 +1176,7 @@ void CBrowserScene::SetupAssistView() {
 void CBrowserScene::DrawAssistViewText() {
     s32 i;
 
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     mMenuManager.ClearLabel(0, 0xd, 0);
     mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 3), 0x28, 1, 3, 1,
                                 FALSE);
@@ -1221,7 +1227,7 @@ void CBrowserScene::SetupFieldMoveView() {
 void CBrowserScene::DrawFieldMoveViewText() {
     s32 i;
 
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     mMenuManager.ClearLabel(0, 0xd, 0);
     mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 4), 0x28, 1, 3, 1,
                                 FALSE);
@@ -1288,8 +1294,8 @@ BOOL CBrowserScene::TryOpenMap() {
                 mMenuManager.QueueScreenCopy(0, 0x9f);
                 buttonX = mMenuManager.GetComponentX(0, 0x12);
                 mMenuManager.SetComponentPosition(0, 0x12, buttonX, mMenuManager.GetComponentY(0, 0x12) + 1);
-                gScreenFaders.StartFadeOut(0, 0x1e, 1);
-                gScreenFaders.StartFadeOut(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+                gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
                 mState = BROWSER_SCENE_STATE_FADE_OUT;
                 mNextSceneId = SCENE_ID_MAP;
                 mMenuManager.SetScrollListEnabled(FALSE);
@@ -1301,8 +1307,8 @@ BOOL CBrowserScene::TryOpenMap() {
             mMenuManager.QueueScreenCopy(0, 0x9f);
             keyButtonX = mMenuManager.GetComponentX(0, 0x12);
             mMenuManager.SetComponentPosition(0, 0x12, keyButtonX, mMenuManager.GetComponentY(0, 0x12) + 1);
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = BROWSER_SCENE_STATE_FADE_OUT;
             mNextSceneId = SCENE_ID_MAP;
             mMenuManager.SetScrollListEnabled(FALSE);

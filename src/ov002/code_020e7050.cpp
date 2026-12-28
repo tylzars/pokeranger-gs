@@ -286,8 +286,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
-            gScreenFaders.StartFadeIn(0, 30, 0);
-            gScreenFaders.StartFadeIn(1, 30, 0);
+            gScreenFaders.StartFadeIn(0, 30, FADE_COLOR_LAST);
+            gScreenFaders.StartFadeIn(1, 30, FADE_COLOR_LAST);
             mState = PARTNER_ADD_STATE_WAIT_FADE_IN;
             return;
         }
@@ -296,8 +296,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
-            gScreenFaders.StartFadeIn(0, 30, 0);
-            gScreenFaders.StartFadeIn(1, 30, 0);
+            gScreenFaders.StartFadeIn(0, 30, FADE_COLOR_LAST);
+            gScreenFaders.StartFadeIn(1, 30, FADE_COLOR_LAST);
             mState = PARTNER_ADD_STATE_WAIT_FADE_IN;
             return;
         case PARTNER_ADD_STATE_WAIT_FADE_IN:

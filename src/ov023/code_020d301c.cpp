@@ -32,12 +32,12 @@ void CWaterGameOverState::Enter(CWaterContext *contextArg) {
     secondMessage = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_INPUT, 0xf);
     secondWidth = NNSi_G2dFontGetStringWidth(font, 1, (const u8 *) secondMessage, NULL);
     mText.PrintText(0, 0x10, 0x60 - (secondWidth / 2 + secondWidth % 2), 1, secondMessage, 0);
-    GX_SetVisiblePlane(VISIBLE_PLANE_BG2);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG2);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0);
     gSoundManager.LoadSeqGroupOtherTwin(GRP_BGM_GAMEOVER);
     gSoundManager.StartSeq(SEQ_BGM_GAMEOVER, 0);
-    gScreenFaders.StartFadeIn(0, 0x1e, 0);
-    gScreenFaders.StartFadeIn(1, 0x1e, 0);
+    gScreenFaders.StartFadeIn(0, 0x1e, FADE_COLOR_LAST);
+    gScreenFaders.StartFadeIn(1, 0x1e, FADE_COLOR_LAST);
     mState = WATER_GAME_OVER_STATE_FADE_IN;
 }
 
@@ -60,8 +60,8 @@ void CWaterGameOverState::Proc(CWaterContext *context, s32 frames) {
             if (waitFrames < 0xb4) {
                 return;
             }
-            gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gScreenFaders.StartFadeOut(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_BLACK);
+            gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_BLACK);
             mState = WATER_GAME_OVER_STATE_FADE_OUT;
             break;
         case WATER_GAME_OVER_STATE_FADE_OUT:

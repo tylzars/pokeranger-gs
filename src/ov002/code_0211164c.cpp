@@ -100,8 +100,8 @@ void CCommuFieldToCaptureState::Leave(CFieldContext *context) {
 }
 
 void CCommuFieldToCaptureState::StartCaptureFadeOut() {
-    gScreenFaders.StartFadeOut(0, 0xf, 1);
-    gScreenFaders.StartFadeOut(1, 0xf, 1);
+    gScreenFaders.StartFadeOut(0, 0xf, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeOut(1, 0xf, FADE_COLOR_BLACK);
     gSoundManager.StartSeqArc(SE_FLD_ENCOUNT_01);
     mCaptureStep = COMMU_TO_CAPTURE_STEP_WAIT_FADE_OUT;
 }

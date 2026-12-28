@@ -55,7 +55,8 @@ void CWaterGauge::SubmitDraw(IDrawableListener *listener) {
     s16 barX;
 
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    G3_PolygonAttr(0, 0, 3, 0x3f, 0x1f, 0x800);
+    G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, 0x3f, 0x1f,
+                   GX_POLYGON_ATTR_MISC_XLU_DEPTH_UPDATE);
     barX = (mGaugeValue << 0x10) / mGaugeMax >> 0xc;
     if (barX != 0) {
         barX -= 8;

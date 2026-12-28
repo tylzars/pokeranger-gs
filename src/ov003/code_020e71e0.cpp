@@ -101,7 +101,7 @@ static inline void SetPolygonAttr(s32 light, s32 mode, s32 cull, s32 id, s32 alp
 
 void CCaptureCircle::SubmitDraw(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
-    SetPolygonAttr(0, 0, 3, mPolygonId, mAlpha, 0);
+    SetPolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, mPolygonId, mAlpha, 0);
     G3_Color(mColor);
     G3_Begin(2);
     struct LineSegment *segments = mSegments;

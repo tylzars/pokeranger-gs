@@ -19,11 +19,11 @@ void CSignMemoNewState::Enter(CSignMemoContext *context) {
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubOBJ(VRAM_BANK_D);
-    GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(GX_PLANEMASK_OBJ);
     self->CSignMemoInputState::Enter(context);
     gSaveData.SetSaveValue(SAVE_VALUE_SIGN_MODE, 0);
-    gScreenFaders.StartFadeIn(0, 0xf, 1);
-    gScreenFaders.StartFadeIn(1, 0xf, 1);
+    gScreenFaders.StartFadeIn(0, 0xf, FADE_COLOR_BLACK);
+    gScreenFaders.StartFadeIn(1, 0xf, FADE_COLOR_BLACK);
     self->mState = SIGN_MEMO_STEP_FADE_IN;
 }
 
@@ -64,7 +64,7 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             self->mLine.RefreshCenterOffset();
             self->LoadResultScreenMap();
             self->PrintResultTexts();
-            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2);
+            GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
             GX_ResetBankForSubOBJ();
             GX_SetBankForLCDC(VRAM_BANK_D);
             self->mCaptureFlags |= 1;
@@ -80,8 +80,8 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             actor->Disable();
             self->ShowPokemonActor();
             self->mSignRecognizer->DiscardStroke();
-            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
-            GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
+            GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
+            GXS_SetVisiblePlane(GX_PLANEMASK_OBJ);
             fader->StartFadeIn(0, 0xf, 2);
             fader->StartFadeIn(1, 0xf, 2);
             self->mState = SIGN_MEMO_STEP_RESULT_FADE_IN;
