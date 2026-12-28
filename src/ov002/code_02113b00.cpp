@@ -115,7 +115,7 @@ void CCommuWaitingRoom::LoadResource() {
     sceneData.mPlacementFileNumber = 0x18b;
     sceneData.mMapScriptNumber = FIELD_MAP_FILE_NONE;
     sceneData.mEventRectScriptNumber = FIELD_MAP_FILE_NONE;
-    sceneData.mUnk_68 = FIELD_MAP_FILE_NONE;
+    sceneData.mNpcTalkScriptNumber = FIELD_MAP_FILE_NONE;
     sceneData.mEventScriptNumber = FIELD_MAP_FILE_NONE;
     sceneData.mUpperScreenFileId = 0x24c6;
     sceneData.mNpcScriptNumber = FIELD_MAP_FILE_NONE;

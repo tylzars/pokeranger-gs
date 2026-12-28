@@ -77,7 +77,7 @@ struct FieldMapDataRow {
     /* 08 */ u16 mDataFileNumber;
     /* 0a */ u16 mMapScriptNumber;
     /* 0c */ u16 mEventRectScriptNumber;
-    /* 0e */ u16 mUnk_0e;
+    /* 0e */ u16 mNpcTalkScriptNumber;
     /* 10 */ u16 mEventScriptNumber;
     /* 12 */ u16 mUpperScreenFileNumber;
     /* 14 */ u16 mNpcScriptNumber;
@@ -135,7 +135,7 @@ struct MapEnterParams {
     /* 62 */ u16 mPlacementFileNumber;
     /* 64 */ u16 mMapScriptNumber;
     /* 66 */ u16 mEventRectScriptNumber;
-    /* 68 */ u16 mUnk_68;
+    /* 68 */ u16 mNpcTalkScriptNumber;
     /* 6a */ u16 mEventScriptNumber;
     /* 6c */ u16 mNpcScriptNumber;
     /* 6e */ u16 mTargetObjectScriptNumber;

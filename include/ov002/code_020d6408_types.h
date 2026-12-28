@@ -1140,7 +1140,7 @@ public:
     /* 1fa0 */ CScriptData mMapScript;
     /* 1fb8 */ CScriptData mEventRectScript;
     /* 1fd0 */ CScriptData mChapterScript;
-    /* 1fe8 */ CScriptData mUnk_1fe8;
+    /* 1fe8 */ CScriptData mNpcTalkScript;
     /* 2000 */ CScriptData mCommonScript;
     /* 2018 */ CScriptData mNpcScript;
     /* 2030 */ CScriptData mTargetObjectScript;

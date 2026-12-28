@@ -123,7 +123,7 @@ void CCommuField::LoadResource() {
     initData.mPlacementFileNumber = area->mPlacementFileNumber;
     initData.mMapScriptNumber = FIELD_MAP_FILE_NONE;
     initData.mEventRectScriptNumber = FIELD_MAP_FILE_NONE;
-    initData.mUnk_68 = FIELD_MAP_FILE_NONE;
+    initData.mNpcTalkScriptNumber = FIELD_MAP_FILE_NONE;
     initData.mEventScriptNumber = FIELD_MAP_FILE_NONE;
     initData.mUpperScreenFileId = area->mScreenFileId;
     initData.mNpcScriptNumber = FIELD_MAP_FILE_NONE;

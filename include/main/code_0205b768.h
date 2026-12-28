@@ -73,7 +73,7 @@ struct SaveBlock {
     /* 0000 */ u32 mShowsPartner : 1;
     /* 0000 */ u32 mNextScriptUsesFade : 1;
     /* 0000 */ u32 mHasMapState : 1;
-    /* 0000 */ u32 mUnk_00_4 : 1;
+    /* 0000 */ u32 mIsFreeSkyLocked : 1;
     /* 0000 */ u32 mIsLeftButtonLocked : 1;
     /* 0000 */ u32 mIsDownloadMission : 1;
     /* 0000 */ u32 mIsJumpPointNoButton : 1;

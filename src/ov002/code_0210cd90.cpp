@@ -567,7 +567,7 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     mapParams.mPlacementFileNumber = area->mPlacementFileNumber;
     mapParams.mMapScriptNumber = FIELD_MAP_FILE_NONE;
     mapParams.mEventRectScriptNumber = FIELD_MAP_FILE_NONE;
-    mapParams.mUnk_68 = FIELD_MAP_FILE_NONE;
+    mapParams.mNpcTalkScriptNumber = FIELD_MAP_FILE_NONE;
     mapParams.mEventScriptNumber = FIELD_MAP_FILE_NONE;
     mapParams.mStartPointNumber = startPoint;
     mapParams.mUpperScreenFileId = area->mScreenFileId;

@@ -222,7 +222,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     scriptBlock = context->mChapterScript.GetScriptBlock();
                     break;
                 case 'n':
-                    scriptBlock = context->mUnk_1fe8.GetScriptBlock();
+                    scriptBlock = context->mNpcTalkScript.GetScriptBlock();
                     break;
                 default:
                     scriptBlock = context->mMapScript.GetScriptBlock();

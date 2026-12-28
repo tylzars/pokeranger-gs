@@ -448,7 +448,7 @@ void CFieldContext::ReleaseManagers() {
     mMapScript.Unload();
     mEventRectScript.Unload();
     mChapterScript.Unload();
-    mUnk_1fe8.Unload();
+    mNpcTalkScript.Unload();
     mCommonScript.Unload();
     mNpcScript.Unload();
     mTargetObjectScript.Unload();
@@ -1130,10 +1130,10 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     } else {
         mEventRectScript.Unload();
     }
-    if (params->mUnk_68 != FIELD_MAP_FILE_NONE) {
-        loadManage->Load(&mUnk_1fe8, params->mUnk_68 + 0x4b0, NULL, 0);
+    if (params->mNpcTalkScriptNumber != FIELD_MAP_FILE_NONE) {
+        loadManage->Load(&mNpcTalkScript, params->mNpcTalkScriptNumber + 0x4b0, NULL, 0);
     } else {
-        mUnk_1fe8.Unload();
+        mNpcTalkScript.Unload();
     }
     if (params->mNpcScriptNumber != FIELD_MAP_FILE_NONE) {
         loadManage->Load(&mNpcScript, params->mNpcScriptNumber + 0x2dc, NULL, 0);
@@ -1628,7 +1628,7 @@ void CFieldContext::UnloadMap() {
     }
     mTargetObjectScript.Unload();
     mNpcScript.Unload();
-    mUnk_1fe8.Unload();
+    mNpcTalkScript.Unload();
     mEventRectScript.Unload();
     mMapScript.Unload();
     mMap.ReleaseDataWrapper();

@@ -40,7 +40,7 @@ void CFieldMapDataManage::ReadMapData(s32 mapId, s32 startPointNo, struct FieldM
     data->mPlacementFileNumber = record->mDataFileNumber;
     data->mMapScriptNumber = record->mMapScriptNumber;
     data->mEventRectScriptNumber = record->mEventRectScriptNumber;
-    data->mUnk_68 = record->mUnk_0e;
+    data->mNpcTalkScriptNumber = record->mNpcTalkScriptNumber;
     data->mEventScriptNumber = record->mEventScriptNumber;
     data->mNpcScriptNumber = record->mNpcScriptNumber;
     data->mTargetObjectScriptNumber = record->mTargetObjectScriptNumber;

@@ -78,9 +78,9 @@ ScriptSyscallFunc gSyscallPage4[78] = {
     (ScriptSyscallFunc) LockLeftButtonSyscall,
     (ScriptSyscallFunc) UnlockLeftButtonSyscall,
     (ScriptSyscallFunc) IsLeftButtonUnlockedSyscall,
-    (ScriptSyscallFunc) SetSaveBit4Syscall,
-    (ScriptSyscallFunc) ClearSaveBit4Syscall,
-    (ScriptSyscallFunc) IsSaveBit4ClearOnMapKind0Syscall,
+    (ScriptSyscallFunc) LockFreeSkySyscall,
+    (ScriptSyscallFunc) UnlockFreeSkySyscall,
+    (ScriptSyscallFunc) IsFreeSkyAllowedSyscall,
     (ScriptSyscallFunc) RequestBossProduceSyscall,
     (ScriptSyscallFunc) ClearPokePortIdsSyscall,
     (ScriptSyscallFunc) RequestSceneTwinSyscall,
@@ -549,20 +549,20 @@ BOOL IsLeftButtonUnlockedSyscall(void) {
     return gSaveData.GetBlock()->mIsLeftButtonLocked == FALSE;
 }
 
-s32 SetSaveBit4Syscall(void) {
+s32 LockFreeSkySyscall(void) {
 
-    gSaveData.GetBlock()->mUnk_00_4 = TRUE;
+    gSaveData.GetBlock()->mIsFreeSkyLocked = TRUE;
     return 0;
 }
 
-s32 ClearSaveBit4Syscall(void) {
+s32 UnlockFreeSkySyscall(void) {
 
-    gSaveData.GetBlock()->mUnk_00_4 = FALSE;
+    gSaveData.GetBlock()->mIsFreeSkyLocked = FALSE;
     return 0;
 }
 
-BOOL IsSaveBit4ClearOnMapKind0Syscall(void) {
-    if (gSaveData.GetBlock()->mUnk_00_4 == 0 && gFieldContext->mMapKind == 0) {
+BOOL IsFreeSkyAllowedSyscall(void) {
+    if (gSaveData.GetBlock()->mIsFreeSkyLocked == 0 && gFieldContext->mMapKind == 0) {
         return TRUE;
     }
     return FALSE;
