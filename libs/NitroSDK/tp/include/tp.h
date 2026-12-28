@@ -38,8 +38,8 @@ typedef struct {
 } TPRawBits;
 
 typedef union {
-    TPRawBits b;
-    u16 h[2];
+    TPRawBits bits;
+    u16 halves[2];
 } TPRawUnion;
 
 typedef struct {

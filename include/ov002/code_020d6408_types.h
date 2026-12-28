@@ -976,12 +976,12 @@ public:
     virtual void DrawField();
     virtual void UpdateAfterSwap();
     virtual void JumpToStartPoint(s32 mapId, s32 startPoint, class CCommuDataManager *commuData);
-    virtual void JumpToPosition(s32 mapId, s32 b, s32 c, u16 angle, s32 commuData);
+    virtual void JumpToPosition(s32 mapId, s32 x, s32 y, u16 angle, s32 commuData);
     virtual void SetupMap(FieldMapParams *params);
     virtual void UnloadMap();
     virtual CFieldPlayer *GetPlayer(s32 index);
     virtual class CActor *GetPlayerActor(s32 index);
-    virtual struct FieldCompanionManage *GetCompanions(s32 a) {
+    virtual struct FieldCompanionManage *GetCompanions(s32 playerIndex) {
         return &mCompanions;
     }
     virtual void *GetState(s32 stateId);

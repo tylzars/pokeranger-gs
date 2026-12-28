@@ -23,13 +23,13 @@ void TPi_TpCallback(int tag, u32 data, BOOL err) {
         if (gTouchPanelState.index >= gTouchPanelState.bufSize) {
             gTouchPanelState.index = 0;
         }
-        packed.h[0] = TP_SHARED[0];
-        packed.h[1] = TP_SHARED[1];
+        packed.halves[0] = TP_SHARED[0];
+        packed.halves[1] = TP_SHARED[1];
         sample = &gTouchPanelState.buf[gTouchPanelState.index];
-        sample->x = packed.b.x;
-        sample->y = packed.b.y;
-        sample->touch = (u8) packed.b.touch;
-        sample->validity = (u8) packed.b.validity;
+        sample->x = packed.bits.x;
+        sample->y = packed.bits.y;
+        sample->touch = (u8) packed.bits.touch;
+        sample->validity = (u8) packed.bits.validity;
         if (gTouchPanelState.callback) {
             gTouchPanelState.callback(tpCommand, 0, gTouchPanelState.index & 0xff);
         }
@@ -46,12 +46,12 @@ void TPi_TpCallback(int tag, u32 data, BOOL err) {
                 switch (tpCommand) {
                     case 0: {
                         TPRawUnion packed;
-                        packed.h[0] = TP_SHARED[0];
-                        packed.h[1] = TP_SHARED[1];
-                        gTouchPanelState.raw.x = packed.b.x;
-                        gTouchPanelState.raw.y = packed.b.y;
-                        gTouchPanelState.raw.touch = (u8) packed.b.touch;
-                        gTouchPanelState.raw.validity = (u8) packed.b.validity;
+                        packed.halves[0] = TP_SHARED[0];
+                        packed.halves[1] = TP_SHARED[1];
+                        gTouchPanelState.raw.x = packed.bits.x;
+                        gTouchPanelState.raw.y = packed.bits.y;
+                        gTouchPanelState.raw.touch = (u8) packed.bits.touch;
+                        gTouchPanelState.raw.validity = (u8) packed.bits.validity;
                         gTouchPanelState.state = 0;
                         break;
                     }

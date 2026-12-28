@@ -69,16 +69,16 @@ s32 WriteFlaggedNvramEntries(s32 data, s32 *flags, s32 verifyBuffer) {
 s32 WriteNvramEntriesWithCrc16(struct NvramPages *pages) {
     s32 i;
     u32 address;
-    u8 *p;
+    u8 *page;
 
     address = (gNvramState).mAddress;
-    p = (u8 *) pages;
+    page = (u8 *) pages;
     for (i = 0; i < 4; i++) {
-        pages->mPages[i].mCrc = MATH_CalcCRC16(pages->mCrcTable, p, 0xfe);
+        pages->mPages[i].mCrc = MATH_CalcCRC16(pages->mCrcTable, page, 0xfe);
         do {
-            writeNvram(address, 0x100, p);
-        } while (verify(p, address, 0x100, (u8 *) &pages->mPages[4]) == 0);
-        p += 0x100;
+            writeNvram(address, 0x100, page);
+        } while (verify(page, address, 0x100, (u8 *) &pages->mPages[4]) == 0);
+        page += 0x100;
         address += 0x100;
     }
     return writeDisable() != 0;

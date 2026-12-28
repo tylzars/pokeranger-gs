@@ -4,12 +4,12 @@
 
 struct EnvEffectPoint {
     EnvEffectPoint() {}
-    EnvEffectPoint(const EnvEffectPoint &a) {
-        EnvEffectPoint *p = this;
-        s32 x = a.mX;
-        s32 y = a.mY;
-        p->mX = x;
-        p->mY = y;
+    EnvEffectPoint(const EnvEffectPoint &other) {
+        EnvEffectPoint *self = this;
+        s32 x = other.mX;
+        s32 y = other.mY;
+        self->mX = x;
+        self->mY = y;
     }
 
     /* 0 */ s32 mX;

@@ -161,11 +161,11 @@ struct PokemonIdList {
             mOwners[i] = 0;
         }
     }
-    s16 GetPokemonId(s16 a) {
-        return mPokemonIds[a];
+    s16 GetPokemonId(s16 index) {
+        return mPokemonIds[index];
     }
-    u8 GetOwner(s16 a) {
-        return mOwners[a];
+    u8 GetOwner(s16 index) {
+        return mOwners[index];
     }
 };
 

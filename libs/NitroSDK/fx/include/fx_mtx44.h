@@ -8,8 +8,8 @@ static inline fx32 FX_Mul(fx32 multiplicand, fx32 multiplier) {
 }
 
 // Rounded product of a 32-bit value and a 64-bit reciprocal (32 fractional bits), as 20.12 fixed point.
-static inline fx32 FX_Mul32x64c(fx32 a, fx64 b) {
-    return (fx32) ((b * (fx64) a + 0x80000000LL) >> 32);
+static inline fx32 FX_Mul32x64c(fx32 value, fx64 reciprocal) {
+    return (fx32) ((reciprocal * (fx64) value + 0x80000000LL) >> 32);
 }
 
 #ifdef __cplusplus

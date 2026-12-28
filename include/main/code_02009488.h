@@ -8,9 +8,9 @@ typedef void (*VramLoadFunc)(const void *src, u32 offset, u32 size);
 // display functions, indexed by screen number or by BG number
 struct ScreenFuncTable {
     VramLoadFunc mBgPltt[2];
-    void (*mBgMosaicSize[2])(s32 h, s32 v);
+    void (*mBgMosaicSize[2])(s32 horizontal, s32 vertical);
     VramLoadFunc mObjPltt[2];
-    void (*mObjMosaicSize[2])(s32 h, s32 v);
+    void (*mObjMosaicSize[2])(s32 horizontal, s32 vertical);
     s32 (*mObjCharPtr[2])(void);
     VramLoadFunc mObj[2];
     VramLoadFunc mOam[2];

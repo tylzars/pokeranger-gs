@@ -20,17 +20,17 @@ static inline BOOL IsBinFileVersionAtLeast(NNSG2dBinaryFileHeader *file, u32 ver
 }
 
 static inline BOOL IsBinFileValid(NNSG2dBinaryFileHeader *file, u32 signature, u32 version) {
-    BOOL r;
+    BOOL result;
 
     if (file != 0) {
-        r = IsBinFileSignatureValid(file, signature) ? 1 : 0;
-        if (r) {
-            r = IsBinFileVersionAtLeast(file, version) ? 1 : 0;
+        result = IsBinFileSignatureValid(file, signature) ? 1 : 0;
+        if (result) {
+            result = IsBinFileVersionAtLeast(file, version) ? 1 : 0;
         }
     } else {
-        r = 0;
+        result = 0;
     }
-    return r;
+    return result;
 }
 
 #ifdef __cplusplus

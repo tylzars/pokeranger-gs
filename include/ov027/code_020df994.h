@@ -27,13 +27,13 @@ struct CircularDequeIterator {
         Increment();
     }
     CircularDequeIterator GetAdvanced(s32 count) const {
-        CircularDequeIterator b(*this);
-        return b.Advance(count);
+        CircularDequeIterator advanced(*this);
+        return advanced.Advance(count);
     }
     CircularDequeIterator GetAdvancedTwin(s32 count) const {
-        CircularDequeIterator b = *this;
-        b.Advance(count);
-        return b;
+        CircularDequeIterator advanced = *this;
+        advanced.Advance(count);
+        return advanced;
     }
     void Decrement() {
         if (mPtr == mBuffer) {
@@ -118,8 +118,8 @@ struct CircularDeque {
         return CircularDequeIterator(mBuffer + GetHeadIndex(), *this);
     }
     CircularDequeIterator End() const {
-        u32 a = GetEndIndex();
-        return CircularDequeIterator(mBuffer + a, *this);
+        u32 endIndex = GetEndIndex();
+        return CircularDequeIterator(mBuffer + endIndex, *this);
     }
     u32 GetCapacity() const {
         return mSlotCount == 0 ? 0 : mSlotCount - 1;
@@ -131,13 +131,13 @@ struct CircularDeque {
         return CircularDequeConstIterator(mBuffer + GetHeadIndex(), *this);
     }
     CircularDequeConstIterator EndConst() const {
-        u32 a = GetEndIndex();
-        return CircularDequeConstIterator(mBuffer + a, *this);
+        u32 endIndex = GetEndIndex();
+        return CircularDequeConstIterator(mBuffer + endIndex, *this);
     }
     s32 *&GetLastElement() {
         return mBuffer[(mHead + mCount - 1) % mSlotCount];
     }
-    void DropFront(DequeTag a) {
+    void DropFront(DequeTag tag) {
         if (++mHead == mSlotCount) {
             mHead = 0;
         }
@@ -153,16 +153,16 @@ struct CircularDeque {
         return mSlotCount;
     }
     static void SwapPointers(s32 **&first, s32 **&second) {
-        s32 **c = first;
+        s32 **swapped = first;
         first = second;
-        second = c;
+        second = swapped;
     }
     static void SwapValues(u32 &first, u32 &second) {
-        u32 c = first;
+        u32 swapped = first;
         first = second;
-        second = c;
+        second = swapped;
     }
-    void ClearCount(DequeTag a) {
+    void ClearCount(DequeTag tag) {
         mCount = 0;
     }
     void DropBack(u32 count, DequeTag tag) {
@@ -170,21 +170,23 @@ struct CircularDeque {
     }
 };
 
-inline CircularDequeIterator::CircularDequeIterator(s32 **a, const CircularDeque &b)
-    : mPtr(a), mBuffer(b.mBuffer), mHeadPtr(mBuffer + b.mHead), mBufferEnd(mBuffer + b.GetSlotCount()) {}
+inline CircularDequeIterator::CircularDequeIterator(s32 **element, const CircularDeque &deque)
+    : mPtr(element), mBuffer(deque.mBuffer), mHeadPtr(mBuffer + deque.mHead),
+      mBufferEnd(mBuffer + deque.GetSlotCount()) {}
 
-inline CircularDequeConstIterator::CircularDequeConstIterator(s32 **a, const CircularDeque &b)
-    : mPtr(a), mBuffer(b.mBuffer), mHeadPtr(b.mBuffer + b.mHead), mBufferEnd(b.mBuffer + b.mSlotCount) {}
+inline CircularDequeConstIterator::CircularDequeConstIterator(s32 **element, const CircularDeque &deque)
+    : mPtr(element), mBuffer(deque.mBuffer), mHeadPtr(deque.mBuffer + deque.mHead),
+      mBufferEnd(deque.mBuffer + deque.mSlotCount) {}
 
-inline CircularDeque::CircularDeque(const CircularDeque &a) {
-    CircularDeque *c = this;
-    DequeTag b;
+inline CircularDeque::CircularDeque(const CircularDeque &other) {
+    CircularDeque *self = this;
+    DequeTag tag;
 
-    c->mBuffer = 0;
-    c->mHead = 0;
-    c->mCount = 0;
-    c->mSlotCount = 0;
-    c->AssignRange(a.BeginConst(), a.EndConst(), b);
+    self->mBuffer = 0;
+    self->mHead = 0;
+    self->mCount = 0;
+    self->mSlotCount = 0;
+    self->AssignRange(other.BeginConst(), other.EndConst(), tag);
 }
 
 struct OwnedCircularDeque : public CircularDeque {
@@ -236,14 +238,14 @@ struct CommandDequeRef {
 
 struct Deque {
     Deque() : mStart(0), mSize(0), mBlocks(OwnedCircularDeque()) {}
-    Deque(s32 a) : mStart(a), mBlocks(a) {
-        Deque *c = this;
+    Deque(s32 start) : mStart(start), mBlocks(start) {
+        Deque *self = this;
 
-        c->mSize = 0;
-        c->mBlocks.mBuffer = 0;
-        c->mBlocks.mHead = 0;
-        c->mBlocks.mCount = 0;
-        c->mBlocks.mSlotCount = 0;
+        self->mSize = 0;
+        self->mBlocks.mBuffer = 0;
+        self->mBlocks.mHead = 0;
+        self->mBlocks.mCount = 0;
+        self->mBlocks.mSlotCount = 0;
     }
 
     DequeElementRef GetElementRef(s32 index);
@@ -261,7 +263,7 @@ struct Deque {
     void PopFrontOne() {
         PopFront(1, DequeTag());
     }
-    void ClearSize(DequeTag a) {
+    void ClearSize(DequeTag tag) {
         mSize = 0;
     }
 
@@ -284,10 +286,10 @@ static inline const u32 &MaxValue(const u32 &first, const u32 &second) {
 }
 
 static inline s32 **MoveElements(s32 *const *first, s32 *const *last, s32 **dest) {
-    s32 d = last - first;
+    s32 count = last - first;
 
-    memmove(dest, first, d * 4);
-    return dest + d;
+    memmove(dest, first, count * 4);
+    return dest + count;
 }
 
 static inline s32 **MoveElementsWrapper(s32 **first, s32 **last, s32 **dest) {
@@ -295,10 +297,10 @@ static inline s32 **MoveElementsWrapper(s32 **first, s32 **last, s32 **dest) {
 }
 
 static inline s32 **MoveElementsBackward(s32 *const *first, s32 *const *last, s32 **destEnd) {
-    s32 d = last - first;
+    s32 count = last - first;
 
-    destEnd -= d;
-    memmove(destEnd, first, d * 4);
+    destEnd -= count;
+    memmove(destEnd, first, count * 4);
     return destEnd;
 }
 

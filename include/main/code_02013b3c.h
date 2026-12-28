@@ -396,10 +396,10 @@ public:
     BOOL AdvanceSlotObjLoads();
 
     inline void MoveComponentBy(s32 screen, s32 componentId, s32 offsetX, s32 offsetY) {
-        s32 e = GetComponentX(screen, componentId);
-        s32 f = GetComponentY(screen, componentId);
-        f += offsetY;
-        SetComponentPosition(screen, componentId, e + offsetX, f);
+        s32 componentX = GetComponentX(screen, componentId);
+        s32 componentY = GetComponentY(screen, componentId);
+        componentY += offsetY;
+        SetComponentPosition(screen, componentId, componentX + offsetX, componentY);
     }
     inline void MoveComponentByTwin(s32 screen, s32 componentId, s32 offsetX, s32 offsetY) {
         SetComponentPosition(screen, componentId, GetComponentX(screen, componentId) + offsetX,

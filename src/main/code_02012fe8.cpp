@@ -44,13 +44,13 @@ struct OamAttrBits {
 
 // One OAM entry read as attributes, as bit fields or as a word.
 union OamAttrView {
-    /* 00 */ NNSG2dCellOAMAttrData a;
-    /* 00 */ struct OamAttrBits b;
-    /* 00 */ u32 c;
+    /* 00 */ NNSG2dCellOAMAttrData attr;
+    /* 00 */ struct OamAttrBits bits;
+    /* 00 */ u32 word;
 };
 
 static inline u32 GetOamShapeSize(const union OamAttrView *oam) {
-    return oam->c & 0xc000c000;
+    return oam->word & 0xc000c000;
 }
 
 static inline s32 GetOamWidth(u32 attributes) {
@@ -66,11 +66,11 @@ static inline s32 GetOamHeight(u32 attributes) {
 }
 
 static inline u32 GetOamX(const union OamAttrView *oam) {
-    return (oam->c & 0x1ff0000) >> 16;
+    return (oam->word & 0x1ff0000) >> 16;
 }
 
 static inline u32 GetOamY(const union OamAttrView *oam) {
-    return oam->c & 0xff;
+    return oam->word & 0xff;
 }
 
 static inline s16 SignExtendOamX(s16 value) {
@@ -135,7 +135,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
         for (u16 i = 0; i < cell->mNumOAMAttrs; i++) {
             union OamAttrView oam;
 
-            oam.a = cell->mPOamAttrArray[i];
+            oam.attr = cell->mPOamAttrArray[i];
 
             s32 startS = 0;
             s32 startT = 0;
@@ -145,11 +145,11 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
             s32 endS = width << 12;
             s32 endT = height << 12;
 
-            if (oam.b.mFlipX) {
+            if (oam.bits.mFlipX) {
                 startS = endS - 0x1000;
                 endS = -0x1000;
             }
-            if (oam.b.mFlipY) {
+            if (oam.bits.mFlipY) {
                 startT = endT - 0x1000;
                 endT = -0x1000;
             }
@@ -172,14 +172,14 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
                     }
                     offset += size;
                 } else {
-                    addr = (oam.b.mCharName + (oam.b.mCharNameHigh << 10)) << 5;
+                    addr = (oam.bits.mCharName + (oam.bits.mCharNameHigh << 10)) << 5;
                     addr += (u16) base << 3;
                 }
                 AddCommandListTexImage(list, texture->mFormat, 0, GetTexSizeCode(width), GetTexSizeCode(height), 0, 0,
                                        1, addr);
                 if (palette != NULL) {
                     AddCommandListTexPalette(list,
-                                             (((oam.a.mAttr2 & 0xf000) >> 12) << 5) + ((u16) palette->mVramKey << 3),
+                                             (((oam.attr.mAttr2 & 0xf000) >> 12) << 5) + ((u16) palette->mVramKey << 3),
                                              texture->mFormat);
                 }
             }

@@ -1780,7 +1780,7 @@ void CFieldTargetClearState::SpawnPointEffects() {
 }
 
 struct ShakeBasePosWords {
-    s32 v[2];
+    s32 words[2];
 };
 
 void CFieldTargetClearState::UpdateTargetEffects(CFieldContext *context) {

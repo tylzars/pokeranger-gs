@@ -471,7 +471,7 @@ public:
     void Update();
     void ResetPage();
     s32 GetPage();
-    void Show(BOOL a, BOOL b, s32 c);
+    void Show(BOOL showPrev, BOOL showNext, s32 action);
     void Hide();
     void Init(CRangerNetScene *scene, class MenuManager *menuManager);
     BOOL IsShown();

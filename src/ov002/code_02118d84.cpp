@@ -1479,12 +1479,12 @@ s32 SetNextScriptFunctionNoFadeSyscall(char **args) {
 
 BOOL HasNextScriptFunctionSyscall(void) {
     union {
-        s8 v;
+        s8 text;
         u8 pad[32];
     } name;
 
-    gSaveData.GetNextScriptFunction((char *) &name.v);
-    return name.v != 0;
+    gSaveData.GetNextScriptFunction((char *) &name.text);
+    return name.text != 0;
 }
 
 s32 CountWildPokemonSyscall(void) {

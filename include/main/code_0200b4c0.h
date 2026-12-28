@@ -32,8 +32,8 @@ public:
         return mSize;
     }
 
-    void *operator new(unsigned long a, void *p) {
-        return p;
+    void *operator new(unsigned long size, void *place) {
+        return place;
     }
 
     /* 04 */ s32 mFormat;

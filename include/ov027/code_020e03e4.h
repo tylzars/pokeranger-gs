@@ -9,8 +9,8 @@ struct DequeMoveIterator {
     DequeMoveIterator(const CircularDequeIterator &a) : mBase(a) {}
 
     DequeMoveIterator GetAdvanced(s32 count) const {
-        DequeMoveIterator b = *this;
-        return b.Advance(count);
+        DequeMoveIterator advanced = *this;
+        return advanced.Advance(count);
     }
     DequeMoveIterator &Advance(s32 count) {
         mBase.Advance(count);
@@ -30,9 +30,9 @@ static inline DequeMoveIterator MakeMoveIteratorWrapper(const CircularDequeItera
 }
 
 static inline void DropAllElements(CircularDeque *deque) {
-    u32 b = deque->mCount;
+    u32 count = deque->mCount;
 
-    deque->DropBack(b, DequeTag());
+    deque->DropBack(count, DequeTag());
 }
 
 static inline s32 *MoveValue(void *value, DequeTag tag) {
@@ -59,12 +59,12 @@ static inline s32 CountBetweenWrapper(DequeMoveIterator first, DequeMoveIterator
 }
 
 static inline u32 WrapDistance(s32 **to, s32 **from, const u32 &slotCount) {
-    u32 d = to - from;
+    u32 distance = to - from;
 
     if (to < from) {
-        d += slotCount;
+        distance += slotCount;
     }
-    return d;
+    return distance;
 }
 
 static inline void ClearCountWrapper(CircularDeque *deque) {

@@ -7,7 +7,7 @@ typedef struct MIiGXDmaParams {
     /* 04 */ u32 mDmaNo;
     /* 08 */ u8 *mSrc;
     /* 0c */ u32 mLength;
-    /* 10 */ void (*mCallback)(u32 a);
+    /* 10 */ void (*mCallback)(u32 callbackArg);
     /* 14 */ u32 mArg;
     /* 18 */ u32 mFifoCond;
     /* 1c */ void (*mFifoFunc)(void);

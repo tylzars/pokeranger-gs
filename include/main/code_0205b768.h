@@ -37,9 +37,9 @@ template <s32 N> struct SaveByteTable {
 struct SavePoint {
     u16 x;
     u16 y;
-    void Set(s32 a, s32 b) {
-        x = a;
-        y = b;
+    void Set(s32 xPos, s32 yPos) {
+        x = xPos;
+        y = yPos;
     }
 };
 

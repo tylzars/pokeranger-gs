@@ -63,7 +63,7 @@ typedef struct NNSSndStrmPlayer {
     /* 130 */ u32 mBufferSize;
     /* 134 */ void (*mDataCallback)(s32 status, s32 channelCount, u8 **buffers, u32 length, s32 format, s32 arg);
     /* 138 */ s32 mDataCallbackArg;
-    /* 13c */ s32 (*mNextStrmCallback)(s32 a, void *b, void *c, s32 d);
+    /* 13c */ s32 (*mNextStrmCallback)(s32 status, void *current, void *next, s32 userArg);
     /* 140 */ s32 mNextStrmArg;
     /* 144 */ s32 mStrmNo;
     /* 148 */ s32 mPlayerNo;
@@ -73,10 +73,10 @@ typedef struct NNSSndStrmPlayer {
     /* 158 */ s32 mVolume;
     /* 15c */ s32 mAppliedVolume;
     /* 160 */ u32 mPlayPosition;
-    /* 164 */ s32 (*mOpenFunc)(struct NNSSndStrmPlayer *a, u32 b);
-    /* 168 */ void (*mCloseFunc)(struct NNSSndStrmPlayer *a);
-    /* 16c */ u32 (*mReadFunc)(struct NNSSndStrmPlayer *a, void *b, u32 c, u32 d);
-    /* 170 */ void (*mStopFunc)(struct NNSSndStrmPlayer *a);
+    /* 164 */ s32 (*mOpenFunc)(struct NNSSndStrmPlayer *player, u32 fileId);
+    /* 168 */ void (*mCloseFunc)(struct NNSSndStrmPlayer *player);
+    /* 16c */ u32 (*mReadFunc)(struct NNSSndStrmPlayer *player, void *dest, u32 size, u32 position);
+    /* 170 */ void (*mStopFunc)(struct NNSSndStrmPlayer *player);
 } NNSSndStrmPlayer;
 
 #ifdef __cplusplus

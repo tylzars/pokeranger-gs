@@ -31,10 +31,10 @@ void *DWC_Alloc(u32 name, u32 size) {
 }
 
 void *DWC_AllocEx(u32 name, u32 size, s32 align) {
-    void *p;
-    p = gMemFuncs.mAlloc(name, size + 0x20, align);
-    if (p == NULL) {
+    void *block;
+    block = gMemFuncs.mAlloc(name, size + 0x20, align);
+    if (block == NULL) {
         return NULL;
     }
-    return WriteDwcAllocHeader(p, size);
+    return WriteDwcAllocHeader(block, size);
 }

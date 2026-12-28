@@ -52,8 +52,8 @@ static inline void G3_Color(u16 rgb) {
     reg_G3_COLOR = rgb;
 }
 
-static inline void G3_TexCoord(s32 s, s32 t) {
-    reg_G3_TEXCOORD = (u32) (u16) (s >> 8) | ((u32) (u16) (t >> 8) << 16);
+static inline void G3_TexCoord(s32 sCoord, s32 tCoord) {
+    reg_G3_TEXCOORD = (u32) (u16) (sCoord >> 8) | ((u32) (u16) (tCoord >> 8) << 16);
 }
 
 static inline void G3_Vtx(s16 x, s16 y, s16 z) {

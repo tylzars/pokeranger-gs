@@ -20,7 +20,7 @@ struct NumberActors {
     BOOL TryFinishLoad(s32 fileId, class CActorDataManage *actorDataManage, s32 flags);
     void Update(s32 frames);
     void Draw();
-    void SetPosition(s32 a, s32 b, s32 spacing);
+    void SetPosition(s32 x, s32 y, s32 spacing);
     void StartMove(struct Vec2 goal, s32 frames);
     void SetNumber(s32 number, BOOL showsZeros);
 

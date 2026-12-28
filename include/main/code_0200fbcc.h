@@ -77,8 +77,8 @@ public:
     virtual void Draw(class IDrawableListener *listener, s32 ownAttr);
     virtual void SetTextureAddress(class CTextureVramBlock *texture);
 
-    void *operator new(unsigned long a, void *b) {
-        return b;
+    void *operator new(unsigned long size, void *place) {
+        return place;
     }
 
     /* 10 */ NNSG2dCellDataWithBR *mCellData;
@@ -86,8 +86,8 @@ public:
 
 class CActorDLCell : public CCellData {
 public:
-    void *operator new(unsigned long a, void *b) {
-        return b;
+    void *operator new(unsigned long size, void *place) {
+        return place;
     }
 
     CActorDLCell(void *list, s32 listSize, u16 oamCount);

@@ -36,7 +36,7 @@ public:
     ~CCommuIcon();
     virtual void Update(s32 elapsedFrames);
     void Init(class CActorDataManage *manager);
-    void SetPosition(s32 a, s32 b);
+    void SetPosition(s32 x, s32 y);
     void UpdateActorPositions();
     void RestoreShownIcons();
     void CreateActors();
