@@ -2,6 +2,7 @@
 #include "main/code_02003060.h"
 #include "ov003/code_021018e4.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectFallIcicle::CFieldTargetObjectFallIcicle() : mWaitFrames(0) {}
 
@@ -102,7 +103,7 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
         return;
     }
     hitPlayer = fieldContext->GetPlayer(-1);
-    if (hitPlayer->KnockBack(diff.mX, diff.mY, 0x14, 5, 0x1e, 0x10) == 0) {
+    if (hitPlayer->KnockBack(diff.mX, diff.mY, 0x14, 5, 0x1e, PLAYER_ANIM_KNOCKBACK) == 0) {
         return;
     }
     StartSeqArcByDistance(SE_COM_DAMAGE_01);

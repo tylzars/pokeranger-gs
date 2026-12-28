@@ -4,6 +4,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02011414.h"
 #include "main/code_02022580.h"
+#include "actor_anims.h"
 
 class CCaptureActorDataManage;
 class CPokemonSkill;
@@ -102,7 +103,7 @@ public:
     void UpdateJumpAttack(s32 elapsedFrames);
     void SetParamAnim(s32 animIndex, s32 fallbackAnimId) {
         if (animIndex >= 0) {
-            SetAnim(8 << animIndex, 0);
+            SetAnim(POKEMON_ANIM_SKILL_1_START << animIndex, 0);
         } else {
             SetAnim(fallbackAnimId, 0);
         }

@@ -3,6 +3,7 @@
 #include "ov023/code_020d0d98.h"
 #include "fx_mtx44.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CWaterShotObject::CWaterShotObject() {
     SetupShot();
@@ -160,7 +161,7 @@ void CWaterShotObject::UpdateDelayed() {
             if (nextFrames >= mParams->mKindValueY) {
                 gSoundManager.StartSeqArc(SE_FLD_ELECTRIC_02);
                 mFlags = mFlags | WATER_SHOT_HIT_ON;
-                SetAnim(8, 0);
+                SetAnim(WATER_SHOT_ANIM_HIT_ON, 0);
             }
         } else {
             isAnimEnded = mAnimPlayer.mCommandPos == NULL;
@@ -182,7 +183,7 @@ void CWaterShotObject::UpdateDelayed() {
     mFlags = clearedFlags | WATER_SHOT_DELAY_STARTED;
     mHitRadius = mParams->mHitRadius;
     mShotFrames = 0;
-    SetAnim(2, 0);
+    SetAnim(WATER_SHOT_ANIM_DELAY_STARTED, 0);
     gSoundManager.StartSeqArc(SE_FLD_ELECTRIC_01);
 }
 

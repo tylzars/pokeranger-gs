@@ -2,6 +2,7 @@
 #include "ov003/code_020dfa94.h"
 #include "ov003/code_020e9ebc.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 s32 CCapturePlayer::WritePlayerRecord() {
     CCaptureCommandManage *commands;
@@ -116,7 +117,7 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
                     StartStreamIfOwn(STRM_CAP_CHARGE_02);
                     SetStylerTipData(1);
                     actor = &mChargeMarker;
-                    actor->SetAnim(0x10, 1);
+                    actor->SetAnim(STYLER_LINE_ANIM_MARKER_CHARGED, 1);
                 }
             }
         }

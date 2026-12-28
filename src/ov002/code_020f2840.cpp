@@ -1,6 +1,7 @@
 #include "ov002/code_020f22d8.h"
 #include "main/code_02003060.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectFlyingPlate::CFieldTargetObjectFlyingPlate() {}
 
@@ -109,7 +110,7 @@ BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
         mMover.HoldPosition();
         if (player->mMoveState != PLAYER_MOVE_KNOCKBACK) {
             damage = mPlacementValue3;
-            if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
+            if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, PLAYER_ANIM_KNOCKBACK) != 0) {
                 StartSeqArcByDistance(SE_COM_DAMAGE_01);
             }
         }

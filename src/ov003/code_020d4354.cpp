@@ -2,6 +2,7 @@
 #include "ov003/code_020da4c8.h"
 #include "code_020792f0.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 s32 gUnusedComboCounterValue;
 
@@ -44,12 +45,12 @@ void CaptureComboCounter::Init() {
     if (actorData != NULL) {
         mSymbolActor.SetData(actorData, 0);
         symbolActor = &mSymbolActor;
-        symbolActor->SetAnim(0x400, 1);
+        symbolActor->SetAnim(NUMBER_ANIM_SYMBOL, 1);
         mSymbolActor.mUsesFixedSortKey = TRUE;
         mSymbolActor.mFixedSortKey = 0x8ab;
         mSlidingActor.SetData(actorData, 0);
         slidingActor = &mSlidingActor;
-        slidingActor->SetAnim(0x800, 1);
+        slidingActor->SetAnim(COMBO_NUMBER_ANIM_SLIDING, 1);
         mSlidingActor.mUsesFixedSortKey = TRUE;
         mSlidingActor.mFixedSortKey = 0x8a8;
     }

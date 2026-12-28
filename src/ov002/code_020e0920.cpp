@@ -6,6 +6,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 static inline BOOL IsPlayerPathBlocked(CFieldContext *context, Vec2 *goal) {
     CFieldPlayer *player = context->GetPlayer(-1);
@@ -127,7 +128,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemonActor->SetPosition(context->GetPlayer(-1)->GetPosition());
             mPokemonActor->SetData(mActorData, NULL);
             mPokemonActor->SetUniformShadowScale(mShadowScale);
-            mPokemonActor->SetAnim(1, 0);
+            mPokemonActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mPokemonActor->SetFacingAngle(0);
             mPokemonActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             mState = GETOFF_STATE_WAIT_CAMERA;
@@ -160,9 +161,9 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
                     break;
             }
             mPokemonActor->StartMoveBySpeed(&goal, 0x2000);
-            mPokemonActor->SetAnim(2, 0);
+            mPokemonActor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             (context->GetPlayer(-1))->ApplyPlayerData();
-            context->GetPlayer(-1)->SetAnim(1, 1);
+            context->GetPlayer(-1)->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             gFieldPartyManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
@@ -175,7 +176,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->mDrawImp.ClearAfterimages();
             context->GetPlayer(-1)->mDrawImp.ClearOutline();
             context->GetPlayer(-1)->mHeightMotion.StartAccelerated(0x1a000, 0, -0x3000, 0x333);
-            context->GetPlayer(-1)->SetAnim(0x100, 0);
+            context->GetPlayer(-1)->SetAnim(PLAYER_ANIM_JUMP, 0);
             gSoundManager.StartSeqArc(SE_COM_JUMP_01);
             CFieldPlayer *player = context->GetPlayer(-1);
             context->mPlayerDataManage.DeleteData(player->mRideData);
@@ -193,7 +194,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             if (mPokemonActor->IsMoving() != 0) {
                 return;
             }
-            mPokemonActor->SetAnim(1, 0);
+            mPokemonActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mPokemonActor->SetFacingAngle((u16) ((mExitDirection & 1) != 0 ? 0x6000 : 0x2000));
             mState = GETOFF_STATE_WAIT_LAND;
         case GETOFF_STATE_WAIT_LAND:
@@ -201,7 +202,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
-            context->GetPlayer(-1)->SetAnim(0x200, 0);
+            context->GetPlayer(-1)->SetAnim(PLAYER_ANIM_LAND, 0);
             mWaitFrames = 0;
             mState = GETOFF_STATE_LAND_DELAY;
             (context->GetPlayer(-1))->PlayFootStep(TRUE, FALSE);
@@ -210,7 +211,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             if (mWaitFrames++ <= 10) {
                 return;
             }
-            context->GetPlayer(-1)->SetAnim(1, 0);
+            context->GetPlayer(-1)->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mState = GETOFF_STATE_WAIT_MESSAGE;
             gMessageWindow.SetMessageParam(0, mStreamIndex);
             gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 25, 0, 1, 0, TRUE, 1, FALSE);
@@ -223,7 +224,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = GETOFF_STATE_LEAVE;
             break;
         case GETOFF_STATE_LEAVE:
-            mPokemonActor->SetAnim(2, 0);
+            mPokemonActor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             mPokemonActor->StartLeavingView(context->mCamera.mCenter);
             gSoundManager.StartStreamTwin(mStreamIndex, 0x40);
             mState = GETOFF_STATE_WAIT_LEAVE;

@@ -16,6 +16,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CPlayerSelectScene::CPlayerSelectScene() {
     mSelectedIndex = -1;
@@ -251,7 +252,7 @@ s32 CPlayerSelectScene::Update() {
         }
         case PLAYER_SELECT_STATE_START_ANIM:
             if (++mFrames >= 30) {
-                GetActor(mSelectedIndex + 7)->SetAnim(0x20, 0);
+                GetActor(mSelectedIndex + 7)->SetAnim(PLAYER_ANIM_POSE, 0);
                 mState = PLAYER_SELECT_STATE_WAIT_ANIM;
             }
             break;

@@ -2,6 +2,7 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_020e9ebc.h"
 #include "ov003/code_021198c8.h"
+#include "actor_anims.h"
 
 void CapturePartyAssist::SetPosition(struct CapturePartyAssistManage *assistManage, s32 angle) {
     mX = assistManage->mPlaceX;
@@ -36,7 +37,7 @@ void CapturePartyAssist::Enter(struct CapturePartyAssistManage *assistManage, s3
 
 void CapturePartyAssist::StartAct() {
     mEntryActor->mAlpha = 0x1f;
-    mActor.SetAnim(8, 1);
+    mActor.SetAnim(POKEMON_ANIM_SKILL_1_START, 1);
     mActor.SetFacingAngle(mAngle);
     mActor.mAlpha = 0x1f;
     gSoundManager.StartStreamTwin(mPokeParam->mBrowserNumber, 0x40);

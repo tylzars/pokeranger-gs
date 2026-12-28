@@ -4,6 +4,7 @@
 #include "main/code_02003060.h"
 #include "code_02079d64.h"
 #include "main/code_0203f8f4.h"
+#include "actor_anims.h"
 
 CActor *CFieldPartyManage::CreateActor() {
     mIsPlaced = FALSE;
@@ -42,7 +43,7 @@ s32 CFieldPartyManage::PlaceAt(struct Vec2 *position) {
                 spot.mX = position->mX + state->mFollowTrail.mLeaderOffset.mX;
                 spot.mY = position->mY + state->mFollowTrail.mLeaderOffset.mY;
                 pokemon->StartMoveBySpeed((&spot), 0x1ccc);
-                pokemon->SetAnim(2, 0);
+                pokemon->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             }
         }
         hasNext = iterator.mIndex >= 0;

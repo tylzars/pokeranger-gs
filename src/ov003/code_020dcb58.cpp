@@ -24,6 +24,7 @@
 #include "game_files.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 struct CapturePokemonParam;
 
@@ -274,7 +275,7 @@ void CCapturePlayer::LoadActors() {
     mDamageSign.mUsesFixedSortKey = TRUE;
     mDamageSign.mFixedSortKey = 0x841;
     sign = &mDamageSign;
-    sign->SetAnim(0x400, 1);
+    sign->SetAnim(NUMBER_ANIM_SYMBOL, 1);
     support = mPichuSupport;
     if (support != NULL) {
         LoadPichuSupport(support);
@@ -1063,14 +1064,14 @@ void CCapturePlayer::UpdateGaugeEmpty(s32 frames) {
     CActor *stylerTip;
     s32 emptyFrames;
 
-    if (mStylerTip.mAnimId == 1) {
+    if (mStylerTip.mAnimId == STYLER_TIP_EMPTY_ANIM_START) {
         if (mGaugeEmptyFrames = 60) {
             stylerTip = &mStylerTip;
-            stylerTip->SetAnim(2, 1);
+            stylerTip->SetAnim(STYLER_TIP_EMPTY_ANIM_GAME_OVER, 1);
             mGaugeEmptyFrames = 0;
         }
     }
-    if (mStylerTip.mAnimId != 2) {
+    if (mStylerTip.mAnimId != STYLER_TIP_EMPTY_ANIM_GAME_OVER) {
         return;
     }
     emptyFrames = mGaugeEmptyFrames + 1;
@@ -1337,7 +1338,7 @@ void CCapturePlayer::StartLine(s32 x, s32 y) {
         return;
     }
     marker = &mChargeMarker;
-    marker->SetAnim(4, 1);
+    marker->SetAnim(STYLER_LINE_ANIM_MARKER_IDLE, 1);
 }
 
 void ClearCaptureLine(CCapturePlayer *player) {
@@ -1431,7 +1432,7 @@ void CCapturePlayer::StartGaugeEmpty() {
                                          ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS),
         NULL);
     stylerTip = &mStylerTip;
-    stylerTip->SetAnim(1, 1);
+    stylerTip->SetAnim(STYLER_TIP_EMPTY_ANIM_START, 1);
     mStylerTip.mMover.HoldPosition();
     tipAlias = &mStylerTip;
     tipAlias->Update(1);
@@ -2084,8 +2085,8 @@ void CCapturePlayer::UpdateCharge() {
         penPos.mY = penYFx;
         if (self->mStylerLine.IsStillAtStart(&penPos) == FALSE) {
             if (self->mStylerLine.mChargeLevel == 0 && self->mKind != CAPTURE_PLAYER_KIND_OWN &&
-                self->mChargeMarker.mAnimId != 4) {
-                self->mChargeMarker.SetAnim(4, 1);
+                self->mChargeMarker.mAnimId != STYLER_LINE_ANIM_MARKER_IDLE) {
+                self->mChargeMarker.SetAnim(STYLER_LINE_ANIM_MARKER_IDLE, 1);
             }
             self->mChargeFrames = 0;
             return;
@@ -2108,11 +2109,11 @@ void CCapturePlayer::UpdateCharge() {
                 self->StartStreamIfOwn(STRM_CAP_CHARGE_02);
                 self->mChargeEffect.SetData(self->mChargeEffectData, NULL);
                 self->mChargeEffect.RestartAnim();
-                self->mChargeEffect.SetAnim(1, 1);
+                self->mChargeEffect.SetAnim(CHARGE_EFFECT_ANIM_BURST, 1);
                 self->mChargeEffect.mUsesFixedSortKey = TRUE;
                 self->mChargeEffect.mFixedSortKey = 0x846;
-                self->mChargeMarker.SetAnim(2, 1);
-                self->mChargeUpActor.SetAnim(4, 1);
+                self->mChargeMarker.SetAnim(CHARGE_EFFECT_ANIM_MARK, 1);
+                self->mChargeUpActor.SetAnim(CHARGE_EFFECT_ANIM_UP, 1);
                 self->mChargeAnimStep = CAPTURE_CHARGE_ANIM_APPEAR;
                 self->mChargeAnimFrames = 0;
                 self->StartPitchedSeqArcIfOwn(SE_CAP_LINE_01);
@@ -2124,11 +2125,11 @@ void CCapturePlayer::UpdateCharge() {
                 self->StartStreamIfOwn(STRM_CAP_CHARGE_02);
                 self->mChargeEffect.SetData(self->mChargeEffectData, NULL);
                 self->mChargeEffect.RestartAnim();
-                self->mChargeEffect.SetAnim(1, 1);
+                self->mChargeEffect.SetAnim(CHARGE_EFFECT_ANIM_BURST, 1);
                 self->mChargeEffect.mUsesFixedSortKey = TRUE;
                 self->mChargeEffect.mFixedSortKey = 0x846;
-                self->mChargeMarker.SetAnim(2, 1);
-                self->mChargeUpActor.SetAnim(4, 1);
+                self->mChargeMarker.SetAnim(CHARGE_EFFECT_ANIM_MARK, 1);
+                self->mChargeUpActor.SetAnim(CHARGE_EFFECT_ANIM_UP, 1);
                 self->mChargeAnimStep = CAPTURE_CHARGE_ANIM_APPEAR;
                 self->mChargeAnimFrames = 0;
                 self->StartPitchedSeqArcIfOwn(SE_CAP_LINE_01);
@@ -2136,7 +2137,7 @@ void CCapturePlayer::UpdateCharge() {
         } else if (self->mStylerLine.mChargeLevel == 0) {
             penYFx = self->mChargeUpgrade;
             if (self->mKind != CAPTURE_PLAYER_KIND_OWN && self->mChargeFrames == 5) {
-                self->mChargeMarker.SetAnim(8, 1);
+                self->mChargeMarker.SetAnim(STYLER_LINE_ANIM_MARKER_CHARGING, 1);
             }
             if (self->mKind == CAPTURE_PLAYER_KIND_OWN && self->mChargeFrames == penYFx) {
                 self->mChargeFrames = 0;
@@ -2148,8 +2149,8 @@ void CCapturePlayer::UpdateCharge() {
         }
     } else {
         if (self->mStylerLine.mChargeLevel == 0 && !self->mContext->IsSinglePlay() &&
-            self->mKind != CAPTURE_PLAYER_KIND_OWN && self->mChargeMarker.mAnimId == 8) {
-            self->mChargeMarker.SetAnim(4, 1);
+            self->mKind != CAPTURE_PLAYER_KIND_OWN && self->mChargeMarker.mAnimId == STYLER_LINE_ANIM_MARKER_CHARGING) {
+            self->mChargeMarker.SetAnim(STYLER_LINE_ANIM_MARKER_IDLE, 1);
         }
         self->mChargeFrames = 0;
     }

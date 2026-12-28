@@ -5,6 +5,7 @@
 #include "ov003/code_020dfa94.h"
 #include "ov003/code_020e4864.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 static inline CCapturePlayer *FindPlayerByIndex(struct CapturePlayerManage *manage, s32 playerIndex) {
     for (s32 i = 0; i < 4; i++) {
@@ -116,18 +117,18 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
                 linkTarget->mStylerLine.mMaxLength = 0x380000;
                 mChargeEffect.SetData(mChargeEffectData, NULL);
                 mChargeEffect.RestartAnim();
-                mChargeEffect.SetAnim(1, 1);
+                mChargeEffect.SetAnim(CHARGE_EFFECT_ANIM_BURST, 1);
                 mChargeEffect.mUsesFixedSortKey = TRUE;
                 mChargeEffect.mFixedSortKey = 0x846;
                 SetStylerTipData(0);
-                mStylerTip.SetAnim(0x10, 0);
+                mStylerTip.SetAnim(STYLER_TIP_ANIM_LINKED, 0);
                 linkTarget->mChargeEffect.SetData(mChargeEffectData, NULL);
                 linkTarget->mChargeEffect.RestartAnim();
-                linkTarget->mChargeEffect.SetAnim(1, 1);
+                linkTarget->mChargeEffect.SetAnim(CHARGE_EFFECT_ANIM_BURST, 1);
                 linkTarget->mChargeEffect.mUsesFixedSortKey = TRUE;
                 linkTarget->mChargeEffect.mFixedSortKey = 0x846;
                 linkTarget->SetStylerTipData(0);
-                linkTarget->mStylerTip.SetAnim(0x10, 0);
+                linkTarget->mStylerTip.SetAnim(STYLER_TIP_ANIM_LINKED, 0);
                 StartSeqArcIfOwn(SE_CAP_GATTAI);
                 mLinkEffect.SetAnim(1, 1);
             }

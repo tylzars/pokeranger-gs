@@ -5,6 +5,7 @@
 #include "ov002/code_020ffa8c.h"
 #include "ov002/code_0211e628.h"
 #include "main/code_020422a4.h"
+#include "actor_anims.h"
 
 ScriptSyscallFunc gCommuSyscalls[8] = {
     (ScriptSyscallFunc) SendFieldSignalSyscall,
@@ -158,7 +159,7 @@ s32 RequestTargetJumpToOnSyscall(s32 *args) {
 }
 
 s32 StartClearPokemonSkillSyscall(s32 *args) {
-    gFieldTargetClearState.SetPokemonAnim(*args, 8);
+    gFieldTargetClearState.SetPokemonAnim(*args, POKEMON_ANIM_SKILL_1_START);
     return 0;
 }
 
@@ -225,7 +226,7 @@ s32 ShowLinkedPokemonSyscall(void) {
     pokemon = gFieldContext->mWildPokemonManage->GetActor(target->mPlacementValue1);
     pokemon->SetPosition(target->GetPosition());
     pokemon->StartAction(POKEMON_ACTION_NONE);
-    pokemon->SetAnim(0x4000000, FALSE);
+    pokemon->SetAnim(POKEMON_ANIM_APPEAR, FALSE);
     pokemon->Enable();
     pokemon->mIsShown = TRUE;
     pokemon->mFieldFlags = pokemon->mFieldFlags | FIELD_ACTOR_IGNORES_PAUSE;

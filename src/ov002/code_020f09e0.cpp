@@ -2,6 +2,7 @@
 #include "main/code_02003060.h"
 #include "main/code_0205ea50.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
     CFieldContext *fieldContext = context;
@@ -66,12 +67,12 @@ void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDat
             return;
         }
         if (mStopsAtGround != FALSE) {
-            if (fieldContext->GetPlayer(-1)->KnockBack(offset.mX, offset.mY, 20, 5, 30, 16) != 0) {
+            if (fieldContext->GetPlayer(-1)->KnockBack(offset.mX, offset.mY, 20, 5, 30, PLAYER_ANIM_KNOCKBACK) != 0) {
                 StartSeqArcByDistance(SE_COM_DAMAGE_01);
             }
             return;
         }
-        if (fieldContext->GetPlayer(-1)->KnockBack(0, 0, 60, 5, 30, 16) != 0) {
+        if (fieldContext->GetPlayer(-1)->KnockBack(0, 0, 60, 5, 30, PLAYER_ANIM_KNOCKBACK) != 0) {
             StartSeqArcByDistance(SE_COM_DAMAGE_01);
         }
         fieldContext->SetJumpDestination(fieldContext->mMapId, -1, fieldContext->GetReturnPointX(),

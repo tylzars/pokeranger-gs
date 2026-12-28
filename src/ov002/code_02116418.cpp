@@ -26,6 +26,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CReleaseScene::CReleaseScene() {
     SoundManager *soundManager = &gSoundManager;
@@ -191,7 +192,7 @@ s32 CReleaseScene::Update() {
                     PokeParam *param = gPokeParamTable.GetEntry(mPokemonIds[i]);
                     if (param->mAssistKind == POKE_ASSIST_RECOVER) {
                         recovery += GetGaugeRecovery(param->mFieldMoveLevel);
-                        mActors[i].mSlotActor->SetAnim(16, 0);
+                        mActors[i].mSlotActor->SetAnim(POKEMON_ANIM_SKILL_1_USE, 0);
                         mActors[i + 20].mSlotActor->Enable();
                         soundManager->StartSeqArc(SE_ACT_ELECTRIC_04);
                     }
@@ -216,7 +217,7 @@ s32 CReleaseScene::Update() {
         for (s32 i = 0; i < mSlotCount; i++) {
             if (mSelectedObjectIds[i] > 0 &&
                 gPokeParamTable.GetEntry(mPokemonIds[i])->mAssistKind == POKE_ASSIST_RECOVER) {
-                mActors[i].mSlotActor->SetAnim(1, 0);
+                mActors[i].mSlotActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                 mActors[i + 20].mSlotActor->Disable();
             }
         }
@@ -706,7 +707,7 @@ void CReleaseScene::UpdateLeaving() {
                     leftTarget.mX = cameraPos.mX - 0xc0000;
                     mActors[i].mSlotActor->StartMoveBySpeed(&leftTarget, 0x3000);
                     (mActors[i].mSlotActor)->SetFacingAngle(0x6000);
-                    mActors[i].mSlotActor->SetAnim(2, 0);
+                    mActors[i].mSlotActor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                 } else {
                     struct Vec2 rightTarget;
 
@@ -714,7 +715,7 @@ void CReleaseScene::UpdateLeaving() {
                     rightTarget.mX = cameraPos.mX + 0xc0000;
                     mActors[i].mSlotActor->StartMoveBySpeed(&rightTarget, 0x3000);
                     (mActors[i].mSlotActor)->SetFacingAngle(0x2000);
-                    mActors[i].mSlotActor->SetAnim(2, 0);
+                    mActors[i].mSlotActor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                 }
                 mActors[i].mSlotActor->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
                 mActors[i].mSlotActor->mUsesFixedSortKey = TRUE;

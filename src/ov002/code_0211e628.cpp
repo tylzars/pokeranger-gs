@@ -10,6 +10,7 @@
 #include "ov002/code_0211f2f8.h"
 #include "main/code_0201c000.h"
 #include "env_effect_ids.h"
+#include "actor_anims.h"
 
 ScriptSyscallFunc gTargetClearSyscalls[57] = {
     (ScriptSyscallFunc) NopTargetClearSyscall0,
@@ -183,7 +184,7 @@ s32 MovePokemonToRoamCenterSyscall(struct WildPokemonValueSyscallArgs *args) {
     pokemon = args->mPokemon;
     speed = args->mValue;
     Vec2 *center = &pokemon->mRoamCenter;
-    pokemon->SetAnim(2, FALSE);
+    pokemon->SetAnim(FIELD_ACTOR_ANIM_WALK, FALSE);
     pokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
     pokemon->StartMoveBySpeed(center, speed);
     pokemon->mTargetPosition.mX = center->mX;

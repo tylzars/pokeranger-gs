@@ -4,6 +4,7 @@
 #include "main/code_02003060.h"
 #include "ov002/code_0211e628.h"
 #include "ov002/code_020d6408.h"
+#include "actor_anims.h"
 
 ScriptSyscallFunc gWildPokemonSyscalls[90] = {
     (ScriptSyscallFunc) SetPokemonActKindSyscall,
@@ -208,7 +209,7 @@ s32 MovePokemonSyscall(struct PokemonMoveSyscallArgs *args) {
     goal.mY = goalY;
     if (pokemon) {
         pokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
-        pokemon->SetAnim(2, FALSE);
+        pokemon->SetAnim(FIELD_ACTOR_ANIM_WALK, FALSE);
         pokemon->StartMoveByFrames(&goal, frameCount);
     }
     return 0;
@@ -254,7 +255,7 @@ s32 MovePokemonToPointSyscall(struct PokemonPointSyscallArgs *args) {
     goal.mY = goalY;
     if (pokemon) {
         pokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
-        pokemon->SetAnim(2, FALSE);
+        pokemon->SetAnim(FIELD_ACTOR_ANIM_WALK, FALSE);
         pokemon->MoveToPoint(&goal);
     }
     return 0;

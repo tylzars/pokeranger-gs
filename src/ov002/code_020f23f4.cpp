@@ -1,6 +1,7 @@
 #include "ov002/code_020f22d8.h"
 #include "main/code_0205c000.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectSplinterFloor::CFieldTargetObjectSplinterFloor() {}
 
@@ -83,7 +84,7 @@ BOOL CFieldTargetObjectSplinterFloor::CheckPlayerHit(CFieldContext *context) {
         if (offset.mX == 0 && offset.mY == 0) {
             offset.mX = -0x1000;
         }
-        if (player->KnockBack(offset.mX, offset.mY, 0x14, 8, 0x1e, 0x10) != 0) {
+        if (player->KnockBack(offset.mX, offset.mY, 0x14, 8, 0x1e, PLAYER_ANIM_KNOCKBACK) != 0) {
             StartSeqArcByDistance(SE_COM_DAMAGE_01);
         }
         return TRUE;
@@ -117,7 +118,7 @@ s32 CFieldTargetObjectSplinterFloor::SyncCycle() {
             return SetState(TARGET_STATE_TURNING_ON, -1);
         }
         SetState(TARGET_STATE_ON, -1);
-        SetAnim(1, 0);
+        SetAnim(TARGET_OBJECT_ANIM_IDLE, 0);
         return 0;
     }
     return SetState(TARGET_STATE_IDLE, -1);

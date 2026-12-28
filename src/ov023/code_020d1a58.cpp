@@ -5,6 +5,7 @@
 #include "ov023/code_020d4d3c.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
+#include "actor_anims.h"
 
 CWaterNormalState gWaterNormalState;
 
@@ -351,7 +352,7 @@ s32 MoveWaterPlayerByFramesSyscall(TimedPositionSyscallArgs *args) {
     if (player) {
         player->mMover.StartMoveByFrames(&goal, frames);
         player->mMoveState = WATER_PLAYER_MOVE_SCRIPT;
-        player->SetAnim(1, 0);
+        player->SetAnim(WATER_PLAYER_ANIM_NORMAL, 0);
         player->mAnimSpeed = 0x1000;
     }
     return 0;

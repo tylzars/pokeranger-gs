@@ -8,6 +8,7 @@
 #include "main/code_0204058c.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
+#include "actor_anims.h"
 
 static inline void SubVec2Into(Vec2 &result, const Vec2 &left, const Vec2 &right) {
     result.mX = left.mX - right.mX;
@@ -293,7 +294,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
             if (mPlayer->HasAnim(mPlayer->mKnockbackAnimId)) {
                 mPlayer->MoveTowardPoint(context->mMapCollision, &move, mPlayer->mKnockbackAnimId, frames, 1);
             } else {
-                mPlayer->MoveTowardPoint(context->mMapCollision, &move, 1, frames, 1);
+                mPlayer->MoveTowardPoint(context->mMapCollision, &move, FIELD_ACTOR_ANIM_STAND, frames, 1);
             }
             mPlayer->mMoveState = PLAYER_MOVE_KNOCKBACK;
             break;
@@ -684,7 +685,7 @@ void CFieldPlayerControl::UpdateWalkPausingAnim(BOOL isMoving, CFieldContext *co
         position = mPlayer->GetPosition();
         goal.mX = move->mX + position->mX;
         goal.mY = move->mY + position->mY;
-        mPlayer->MoveTowardPoint(context->mMapCollision, &goal, 0x40000, frames, 1);
+        mPlayer->MoveTowardPoint(context->mMapCollision, &goal, PLAYER_ANIM_CLIMB, frames, 1);
         mPlayer->mAnimSpeed = 0x1000;
         mVelocity.mX = move->mX;
         mVelocity.mY = move->mY;
@@ -703,12 +704,12 @@ void CFieldPlayerControl::UpdateInertiaWalk(BOOL isMoving, CFieldContext *contex
 
     mPlayer->GetPosition();
     if (mHasKeyInput != FALSE) {
-        animId = 2;
+        animId = FIELD_ACTOR_ANIM_WALK;
         mPlayer->SetFacingAngle(FX_Atan2Idx(mKeyDirection.mY, mKeyDirection.mX));
     } else if (mButtonable.mTouchState == 0) {
-        animId = 1;
+        animId = FIELD_ACTOR_ANIM_STAND;
     } else {
-        animId = 2;
+        animId = FIELD_ACTOR_ANIM_WALK;
         mPlayer->SetFacingAngle(FX_Atan2Idx(mTouchDirection.mY, mTouchDirection.mX));
     }
     MoveByInertia(isMoving, context, move, speed, accel, friction, animId, 1, 0);
@@ -774,7 +775,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
         case RIDE_ACTION_DASH_START:
             mPlayer->ClearInvincibility();
             mPlayer->mRideActionState = RIDE_ACTION_DASH_WINDUP;
-            mPlayer->SetAnim(0x2000, 0);
+            mPlayer->SetAnim(PLAYER_ANIM_DASH_START, 0);
             mPlayer->mActionFrames = 0;
             mPlayer->mActionFrameCount = 0x1b;
             mPlayer->mIsDashing = TRUE;
@@ -847,7 +848,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                 mPlayer->mRideActionState = RIDE_ACTION_DASH_END;
                 mPlayer->mActionFrames = 0;
                 mPlayer->mHeightMotion.mBaseHeight = 0;
-                mPlayer->SetAnim(0x8000, 0);
+                mPlayer->SetAnim(PLAYER_ANIM_DASH_END, 0);
                 mPlayer->mHasJumpPoint = FALSE;
                 if (mHasLandingPoint != FALSE) {
                     mPlayer->SetPosition(&mLandingPosition);
@@ -924,7 +925,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
         case RIDE_ACTION_DASH_START:
             mPlayer->ClearInvincibility();
             mPlayer->mRideActionState = RIDE_ACTION_DASH_WINDUP;
-            mPlayer->SetAnim(0x2000, 0);
+            mPlayer->SetAnim(PLAYER_ANIM_DASH_START, 0);
             mPlayer->mActionFrames = 0;
             mPlayer->mActionFrameCount = 0x19;
             mPlayer->mIsDashing = TRUE;
@@ -945,7 +946,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
             if (mPlayer->mActionFrames > mPlayer->mActionFrameCount) {
                 mPlayer->mRideActionState = RIDE_ACTION_DASH_END;
                 mPlayer->mActionFrames = 0;
-                mPlayer->SetAnim(0x8000, 0);
+                mPlayer->SetAnim(PLAYER_ANIM_DASH_END, 0);
             } else {
                 Vec2 cameraDelta;
 
@@ -1022,7 +1023,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
         case RIDE_ACTION_DASH_START:
             mPlayer->ClearInvincibility();
             mPlayer->mRideActionState = RIDE_ACTION_DASH_WINDUP;
-            mPlayer->SetAnim(0x2000, 0);
+            mPlayer->SetAnim(PLAYER_ANIM_DASH_START, 0);
             mPlayer->mActionFrames = 0;
             mPlayer->mActionFrameCount = 0x19;
             mPlayer->mIsDashing = TRUE;
@@ -1085,7 +1086,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                 mPlayer->mRideActionState = RIDE_ACTION_DASH_END;
                 mPlayer->mActionFrames = 0;
                 mPlayer->mHeightMotion.mBaseHeight = 0;
-                mPlayer->SetAnim(0x8000, 0);
+                mPlayer->SetAnim(PLAYER_ANIM_DASH_END, 0);
                 mPlayer->mHasJumpPoint = FALSE;
                 if (mHasLandingPoint != FALSE) {
                     mPlayer->SetPosition(&mLandingPosition);
@@ -1346,7 +1347,7 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
             }
             mPlayer->mMoveVelocity.mY = mPlayer->mJumpMaxFallSpeed;
             mPlayer->mJumpStep = PLAYER_JUMP_STEP_FALL;
-            mPlayer->SetAnim(0x100, 0);
+            mPlayer->SetAnim(PLAYER_ANIM_JUMP, 0);
             gSoundManager.StartSeqArc(SE_COM_JUMP_01);
             return;
         case PLAYER_JUMP_STEP_FALL: {
@@ -1356,7 +1357,7 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
                 mPlayer->mHeightMotion.mBaseHeight = 0;
                 context->mCamera.ResetOffset();
                 mPlayer->mJumpStep = PLAYER_JUMP_STEP_LAND;
-                mPlayer->SetAnim(0x200, 0);
+                mPlayer->SetAnim(PLAYER_ANIM_LAND, 0);
                 mPlayer->PlayFootStep(TRUE, FALSE);
             } else {
                 mPlayer->mMoveVelocity.mY += mPlayer->mJumpGravity;
@@ -1394,7 +1395,7 @@ void CFieldPlayerControl::UpdateRideAction(CFieldContext *context) {
     switch (mPlayer->mRideActionState) {
         case RIDE_ACTION_POSE_START:
             mPlayer->SetFacingAngle((u16) (((mPlayer->mFacingAngle + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
-            mPlayer->SetAnim(0x200000, 0);
+            mPlayer->SetAnim(PLAYER_ANIM_RIDE_POSE, 0);
             mPlayer->SetRideActionState(RIDE_ACTION_POSE);
             mPlayer->SetActionFrameCount(0x14);
             mPlayer->SetActionFrames(0);
@@ -1403,7 +1404,7 @@ void CFieldPlayerControl::UpdateRideAction(CFieldContext *context) {
             if (mPlayer->GetActionFrames() < mPlayer->GetActionFrameCount()) {
                 return;
             }
-            mPlayer->SetAnim(0x400000, 0);
+            mPlayer->SetAnim(PLAYER_ANIM_CRY, 0);
             mPlayer->SetRideActionState(RIDE_ACTION_CRY);
             mPlayer->SetActionFrameCount(0x28);
             mPlayer->SetActionFrames(0);

@@ -5,6 +5,7 @@
 #include "sound_ids.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 BonusPointsDisplay::BonusPointsDisplay() {}
 
@@ -121,7 +122,7 @@ void BonusPointsDisplay::Start(s32 points) {
     symbolActor = &mSymbolActor;
     symbolActor->SetPositionXY(mNumberX << 0xc, -0x40000);
     animatedActor = &mSymbolActor;
-    animatedActor->SetAnim(0x400, 1);
+    animatedActor->SetAnim(NUMBER_ANIM_SYMBOL, 1);
     mState = BONUS_POINTS_STATE_DROP;
 }
 

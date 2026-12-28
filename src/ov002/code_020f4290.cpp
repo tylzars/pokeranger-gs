@@ -5,6 +5,7 @@
 #include "main/code_0205ea50.h"
 #include "ov002/code_0210b420.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
     if (mEnabled) {
@@ -309,12 +310,12 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
                 if (fieldMoveKind == -1) {
                     fieldMoveKind = 0;
                 }
-                SetAnim(0x20 << fieldMoveKind, 0);
+                SetAnim(TREASURE_ANIM_FIELD_MOVE_0 << fieldMoveKind, 0);
                 break;
             case TARGET_STATE_TURNING_ON:
             case TREASURE_BOX_STATE_MATCH_OPENING:
-                if (HasAnim(0x2000) != 0) {
-                    SetAnim(0x2000, 0);
+                if (HasAnim(TREASURE_ANIM_OPENING) != 0) {
+                    SetAnim(TREASURE_ANIM_OPENING, 0);
                     facingFieldMoveKind = mPlacementValue4;
                     if (facingFieldMoveKind == -1) {
                         facingFieldMoveKind = 0;

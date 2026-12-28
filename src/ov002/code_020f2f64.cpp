@@ -3,6 +3,7 @@
 #include "main/code_0205c000.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectElectricFloor::CFieldTargetObjectElectricFloor() {}
 
@@ -86,7 +87,7 @@ BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32
         if (frames < 0x1e) {
             frames = 0x1e;
         }
-        if (player->KnockBack(0, 0, frames, 2, frames, 0x800) != 0) {
+        if (player->KnockBack(0, 0, frames, 2, frames, PLAYER_ANIM_HIT_STILL) != 0) {
             if (context->GetGauge(-1) != 0) {
                 StartSeqArcByDistance(SE_FLD_THUNDER_02);
                 mIsHitSoundOn = TRUE;

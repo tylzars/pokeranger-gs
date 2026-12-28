@@ -3,6 +3,7 @@
 #include "code_02070dfc.h"
 #include "main/code_02003060.h"
 #include "fx_mtx44.h"
+#include "actor_anims.h"
 
 CWaterEnemyObject::CWaterEnemyObject() : mSwayAngle(0), mSwayAnglePerCall(0), mScaleFrameCount(0), mAlphaFrameCount(0) {
     mIcon.Setup(&gCurrentWaterContext->mActorDataManage, this, 0, 0, 0x20000);
@@ -203,7 +204,7 @@ void CWaterEnemyObject::UpdateFacing() {
         return;
     }
     if ((mFlags & WATER_ENEMY_KEEPS_ANIM) == 0) {
-        SetAnim(2, 0);
+        SetAnim(WATER_ENEMY_ANIM_MOVE, 0);
     }
     if (gWaterContextObject.mIsUpward != FALSE) {
         if (goalX > x) {

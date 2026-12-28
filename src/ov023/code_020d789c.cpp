@@ -2,6 +2,7 @@
 #include "main/code_02023f64.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CWaterEnvEffectManage gWaterEnvEffectManage;
 
@@ -25,7 +26,7 @@ void CWaterEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
         mActors[index]->SetData(data, NULL);
         mActors[index]->mUsesFixedSortKey = TRUE;
         mActors[index]->mFixedSortKey = 0x300;
-        mActors[index]->SetAnim(1, 0);
+        mActors[index]->SetAnim(WATER_ENV_EFFECT_ANIM_VARIANT_0, 0);
         effect = mActors[index];
         effect->SetDrawRotation(0xc000);
         mActors[index]->mDrawImp.mPolygonId = 2;

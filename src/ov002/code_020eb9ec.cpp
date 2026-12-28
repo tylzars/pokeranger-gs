@@ -1,6 +1,7 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "main/code_02003060.h"
 #include "code_0208cfc4.h"
+#include "actor_anims.h"
 
 CFieldPartyNpc::CFieldPartyNpc() {
     mFollowTrail.mPointCount = 0;
@@ -64,7 +65,7 @@ void CFieldPartyNpc::Update(s32 frames) {
                         }
                     }
                 } else {
-                    SetAnim(2, 0);
+                    SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                 }
             } else {
                 mFollowFlags = mFollowFlags & ~PARTY_NPC_FOLLOW_TAKES_FACING;
@@ -85,7 +86,7 @@ void CFieldPartyNpc::Update(s32 frames) {
                     if (delta.mX != 0 || delta.mY != 0) {
                         mMover.StartInstantMoveToXY(nextPosition.mX, nextPosition.mY);
                     }
-                    SetAnim(2, 0);
+                    SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                 } else {
                     isStanding = TRUE;
                 }
@@ -95,7 +96,7 @@ void CFieldPartyNpc::Update(s32 frames) {
         }
     }
     if (isStanding != 0) {
-        SetAnim(1, 0);
+        SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
     }
     CFieldActor::Update(frames);
     if (gFieldContext->mStateId != FIELD_STATE_NORMAL) {

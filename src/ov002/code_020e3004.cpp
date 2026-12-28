@@ -4,6 +4,7 @@
 #include "main/scene_ids.h"
 #include "sound_ids.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CFieldToSignState gFieldToSignState;
 
@@ -60,7 +61,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
 
             mActor->SetPositionXY(position->mX, context->GetPlayer(-1)->GetPosition()->mY);
             mActor->SetData(mActorData, NULL);
-            mActor->SetAnim(1, 0);
+            mActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mActor->SetFacingAngle(0x4000);
             mActor->Enable();
             context->GetPlayer(-1)->Disable();
@@ -74,7 +75,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             if (--mTimer != 0) {
                 break;
             }
-            mActor->SetAnim(0x2000, 0);
+            mActor->SetAnim(SIGN_POSE_PLAYER_ANIM_POSE, 0);
             mActor->mFieldFlags |= FIELD_ACTOR_ANIM_LOCKED;
             mState = TO_SIGN_STATE_WAIT_POSE;
             break;
@@ -82,7 +83,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             if (!mActor->mAnimPlayer.IsAnimEnded()) {
                 break;
             }
-            mActor->SetAnim(0x4000, 0);
+            mActor->SetAnim(SIGN_POSE_PLAYER_ANIM_JUMP, 0);
             mActor->mHeightMotion.StartJump(0x100000, 90, 0);
             gSoundManager.LoadGroup(GRP_COM_SIGN_JUMP_01);
             gSoundManager.StartSeqArc(SE_COM_SIGN_JUMP_01);

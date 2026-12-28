@@ -4,6 +4,7 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "fx_mtx44.h"
 #include "main/code_0203e6e4.h"
+#include "actor_anims.h"
 
 const s32 gChargePulseScales[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x1199, 0x1000};
 const s32 gHighChargePulseScales[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
@@ -102,7 +103,7 @@ void CCaptureDeltaChargePoint::SubmitDraw(IDrawableListener *listener) {
 
 void CaptureStylerPoint::SetActorData(ActorData *actorData) {
     mActor.SetData(actorData, NULL);
-    mActor.SetAnim(2, 1);
+    mActor.SetAnim(STYLER_LINE_ANIM_POINT, 1);
     mActor.mUsesFixedSortKey = TRUE;
     mActor.mFixedSortKey = 0x801;
 }

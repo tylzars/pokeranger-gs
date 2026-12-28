@@ -5,6 +5,7 @@
 #include "ov002/code_020dcee0.h"
 #include "sound_ids.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CFieldRidePokemonState gFieldRidePokemonState;
 
@@ -144,7 +145,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             pokemonActor->mShadowScaleX = shadowScale;
             pokemonActor->mShadowScaleY = shadowScale;
             animatedActor = mActors[0];
-            animatedActor->SetAnim(1, 0);
+            animatedActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mActors[0]->SetFacingAngle(0x2000);
             mState = RIDE_POKEMON_STATE_LOAD_SECOND;
             break;
@@ -177,7 +178,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
                 enabledActor = mActors[1];
                 enabledActor->Enable();
                 fadedInActor = mActors[1];
-                fadedInActor->SetAnim(1, 1);
+                fadedInActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
                 mState = RIDE_POKEMON_STATE_SHOW_POKEMON;
                 seqArcIndex = mSeqArcIndex;
                 if (seqArcIndex >= 0) {
@@ -213,7 +214,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             shownPlayer = context->GetPlayer(-1);
             shownPlayer->Enable();
             animatedPlayer = context->GetPlayer(-1);
-            animatedPlayer->SetAnim(0x100, 0);
+            animatedPlayer->SetAnim(PLAYER_ANIM_JUMP, 0);
             mState = RIDE_POKEMON_STATE_PLAYER_DESCEND;
             break;
         case RIDE_POKEMON_STATE_PLAYER_DESCEND:
@@ -227,7 +228,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
         case RIDE_POKEMON_STATE_MOUNT:
             context->GetPlayer(-1)->ApplyRideData();
             landedPlayer = context->GetPlayer(-1);
-            landedPlayer->SetAnim(1, 1);
+            landedPlayer->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->SetFacingAngle(0x2000);
             context->mPlayerGauge->SetButtonVariant(1);

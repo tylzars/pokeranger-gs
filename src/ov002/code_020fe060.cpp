@@ -1,6 +1,7 @@
 #include "main/code_0203f8f4.h"
 #include "main/code_02055f40.h"
 #include "ov002/code_020d6408.h"
+#include "actor_anims.h"
 
 void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, BOOL playsStream) {
     CMapPlacementDataLayerRunawayPoint *runaway;
@@ -27,7 +28,7 @@ void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, BOOL playsStream) {
     SetFacingMode(ACTOR_FACING_MOVE, NULL);
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
     if (isAnimLocked == FALSE) {
-        SetAnim(2, 0);
+        SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
     }
     StartMoveToPointAtSpeed(&goal, mPokeParam->mFleeSpeed);
     if (playsStream == 0) {

@@ -12,6 +12,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CSignMemoInputState::CSignMemoInputState() {}
 
@@ -230,11 +231,11 @@ s32 CSignMemoInputState::UpdateBackButton() {
                 isOnBack = FALSE;
             }
             if (isOnBack == TRUE) {
-                backActor->SetAnim(2, 0);
+                backActor->SetAnim(BACK_BUTTON_ANIM_PRESSED, 0);
                 result = -1;
             }
         } else if ((u16) (padKey->mPressed & PAD_KEY_B) != 0) {
-            backActor->SetAnim(2, result);
+            backActor->SetAnim(BACK_BUTTON_ANIM_PRESSED, result);
             result = -1;
         }
     }
@@ -280,7 +281,7 @@ void CSignMemoInputState::InitBgAndActors(CSignMemoContext *context, s32 actorCo
         (context->mActorDataManage.FindOrLoadData(FILE_BACK_BUTTON_ACTOR, 0xff,
                                                   ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0)),
         NULL);
-    backActor->SetAnim(1, 0);
+    backActor->SetAnim(BACK_BUTTON_ANIM_IDLE, 0);
     backActor->SetPositionXY(0xe6000, 0x2000);
     backActor->Enable();
     backActor->mUsesFixedSortKey = TRUE;
@@ -403,7 +404,7 @@ void CSignMemoInputState::ShowPokemonActor() {
         ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_NO_PLAIN_CELLS, 0, 0, 0, 0, 0, 0);
     mPokemonActorData = actorData;
     actor->SetData(mPokemonActorData, NULL);
-    actor->SetAnim(1, 0);
+    actor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
     actor->SetPositionXY(0x80000, 0x60000);
     actor->Enable();
     actor->mUsesFixedSortKey = TRUE;

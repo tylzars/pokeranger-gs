@@ -8,6 +8,7 @@
 #include "fx_mtx44.h"
 #include "ov002/code_020d4140.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 static inline BOOL IsNullCommand(const u16 *commandPos) {
     return !commandPos;
@@ -31,14 +32,14 @@ void CFieldPlayer::Update(s32 frames) {
     UpdateActorAndTimers(frames);
     fileId = mData->mFileId;
     if (fileId == 0x6a1 || fileId == 0x6ac) {
-        if (mAnimId == 1) {
+        if (mAnimId == FIELD_ACTOR_ANIM_STAND) {
             mIdleFrames += frames;
             if (mIdleFrames >= 0x1e0) {
-                SetAnim(8, 0);
+                SetAnim(PLAYER_ANIM_IDLE_FIDGET, 0);
                 mIdleFrames = 0;
             }
-        } else if (mAnimId == 8 && IsNullCommand(mAnimPlayer.mCommandPos)) {
-            SetAnim(1, 0);
+        } else if (mAnimId == PLAYER_ANIM_IDLE_FIDGET && IsNullCommand(mAnimPlayer.mCommandPos)) {
+            SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
         } else {
             mIdleFrames = 0;
         }
@@ -178,7 +179,7 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
     if (animId != 0) {
         SetAnim(animId, 0);
     }
-    if (animId == 2) {
+    if (animId == FIELD_ACTOR_ANIM_WALK) {
         mMoveState = PLAYER_MOVE_WALK;
     }
     if (AbsValueInline(delta.mX) < 0xcc && AbsValueInline(delta.mY) < 0xcc) {
@@ -213,7 +214,7 @@ s32 CFieldPlayer::StopMoving() {
         }
     }
     if (startsAnim) {
-        SetAnim(1, 0);
+        SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
     }
     mSpeed = 0;
     return 0;
@@ -221,14 +222,14 @@ s32 CFieldPlayer::StopMoving() {
 
 void CCommuPlayer::SetCapturing() {
     mMoveState = PLAYER_MOVE_CAPTURE;
-    SetAnim(1, 0);
+    SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
 }
 
 void CFieldPlayer::StartKnockBack() {
     mMoveState = PLAYER_MOVE_KNOCKBACK;
-    SetAnim(0x10, 0);
+    SetAnim(PLAYER_ANIM_KNOCKBACK, 0);
     mInvincibleTimer = 0;
-    mKnockbackAnimId = 0x10;
+    mKnockbackAnimId = PLAYER_ANIM_KNOCKBACK;
 }
 
 BOOL CFieldPlayer::IsTouchHit(s32 touchX, s32 touchY) {
@@ -362,7 +363,7 @@ BOOL CFieldPlayer::StartGameOver() {
         return FALSE;
     }
     mMoveState = PLAYER_MOVE_GAME_OVER;
-    SetAnim(0x40, 0);
+    SetAnim(PLAYER_ANIM_GAME_OVER, 0);
     return TRUE;
 }
 
@@ -418,10 +419,10 @@ BOOL CFieldPlayer::StartJumpToTile(s32 angle, s32 speedX, s32 speedY, s32 gravit
         mJumpStep = PLAYER_JUMP_STEP_DROP_WAIT;
         mActionFrames = 0;
         mActionFrameCount = 0x1e;
-        SetAnim(0x800, 0);
+        SetAnim(PLAYER_ANIM_HIT_STILL, 0);
     } else {
         mJumpStep = PLAYER_JUMP_STEP_ARC;
-        SetAnim(0x100, 0);
+        SetAnim(PLAYER_ANIM_JUMP, 0);
         gSoundManager.StartSeqArc(SE_COM_JUMP_01);
     }
     mMoveVelocity.mX = speedX;
@@ -571,10 +572,10 @@ s32 CFieldPlayer::GetFootStepInterval() {
     s32 animId;
 
     animId = mAnimId;
-    if (animId == 0x40000) {
+    if (animId == PLAYER_ANIM_CLIMB) {
         return 0xc;
     }
-    return animId == 1 ? 0x78 : (s8) mFootStepInterval;
+    return animId == FIELD_ACTOR_ANIM_STAND ? 0x78 : (s8) mFootStepInterval;
 }
 
 void CFieldPlayer::SetRideActionTimer(s32 frames) {

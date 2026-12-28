@@ -3,6 +3,7 @@
 #include "main/code_02003060.h"
 #include "main/code_02023f64.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 s32 MoveDemoObjectInArcSyscall(ObjectArcMoveSyscallArgs *args) {
     s32 objectId;
@@ -609,7 +610,7 @@ CDemoObject *CDemoObjectManage::SpawnObject(s32 index, s32 fileId, s32 kindMask,
         object->ResetParams();
         object->SetData(data, NULL);
         object->Enable();
-        object->SetAnim(1, 0);
+        object->SetAnim(DEMO_OBJECT_ANIM_IDLE, 0);
         object->mState = DEMO_OBJECT_STATE_IDLE;
         object->SetFacingMode(ACTOR_FACING_FIXED, NULL);
     }

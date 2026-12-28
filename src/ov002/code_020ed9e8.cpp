@@ -7,6 +7,7 @@
 #include "ov002/code_020da1d0.h"
 #include "code_02076ecc.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObject::CFieldTargetObject() : mState(TARGET_STATE_IDLE), mParamFlags(0) {
     mTouchRect.mX = 0;
@@ -274,40 +275,41 @@ s32 CFieldTargetObject::SetState(s32 state, s32 seqArcIndex) {
     if (mState != state) {
         switch (state) {
             case TARGET_STATE_IDLE:
-                if (HasAnim(1) != 0) {
-                    SetAnim(1, 0);
+                if (HasAnim(TARGET_OBJECT_ANIM_IDLE) != 0) {
+                    SetAnim(TARGET_OBJECT_ANIM_IDLE, 0);
                 } else {
                     SetAnim(0, 0);
                 }
                 break;
             case TARGET_STATE_TURNING_ON:
-                if (HasAnim(2) != 0) {
-                    SetAnim(2, 0);
+                if (HasAnim(TARGET_OBJECT_ANIM_TURNING_ON) != 0) {
+                    SetAnim(TARGET_OBJECT_ANIM_TURNING_ON, 0);
                 } else {
                     SetAnim(0, 0);
                 }
                 break;
             case TARGET_STATE_ON:
-                if (HasAnim(4) != 0) {
-                    SetAnim(4, 0);
+                if (HasAnim(TARGET_OBJECT_ANIM_ON) != 0) {
+                    SetAnim(TARGET_OBJECT_ANIM_ON, 0);
                 } else {
                     SetAnim(0, 0);
                 }
                 break;
             case TARGET_STATE_TURNING_OFF:
-                if (HasAnim(8) != 0) {
-                    SetAnim(8, 0);
-                } else if (HasAnim(0x10) == 0 && HasAnim(2) != 0 && mState == TARGET_STATE_IDLE) {
-                    SetAnim(2, 0);
+                if (HasAnim(TARGET_OBJECT_ANIM_TURNING_OFF) != 0) {
+                    SetAnim(TARGET_OBJECT_ANIM_TURNING_OFF, 0);
+                } else if (HasAnim(TARGET_OBJECT_ANIM_OFF) == 0 && HasAnim(TARGET_OBJECT_ANIM_TURNING_ON) != 0 &&
+                           mState == TARGET_STATE_IDLE) {
+                    SetAnim(TARGET_OBJECT_ANIM_TURNING_ON, 0);
                 } else {
                     SetAnim(0, 0);
                 }
                 break;
             case TARGET_STATE_OFF:
-                if (HasAnim(0x10) != 0) {
-                    SetAnim(0x10, 0);
-                } else if (HasAnim(8) == 0 && HasAnim(4) != 0) {
-                    SetAnim(4, 0);
+                if (HasAnim(TARGET_OBJECT_ANIM_OFF) != 0) {
+                    SetAnim(TARGET_OBJECT_ANIM_OFF, 0);
+                } else if (HasAnim(TARGET_OBJECT_ANIM_TURNING_OFF) == 0 && HasAnim(TARGET_OBJECT_ANIM_ON) != 0) {
+                    SetAnim(TARGET_OBJECT_ANIM_ON, 0);
                 } else {
                     SetAnim(0, 0);
                 }

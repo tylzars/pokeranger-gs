@@ -8,6 +8,7 @@
 #include "message_files.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CFieldTeleportState gFieldTeleportState;
 
@@ -192,7 +193,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetPosition(context->GetPlayer(-1)->GetPosition());
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
-            mActor->SetAnim(1, 0);
+            mActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mActor->SetFacingAngle(0x6000);
             mActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetActorShadowOffset(mActor, mPokemon->mShadowOffset);
@@ -260,14 +261,14 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             if (FinishEffectFileLoads(gEnvEffectManage.LoadEffectTextureAsync(ENV_EFFECT_POKEMON_TELEPORT)) != 1) {
                 return;
             }
-            mActor->SetAnim(8, 0);
+            mActor->SetAnim(POKEMON_ANIM_SKILL_1_START, 0);
             mState = TELEPORT_STATE_WAIT_ANIM;
             break;
         case TELEPORT_STATE_WAIT_ANIM:
             if (!IsFieldActorAnimEnded(mActor) && mActor->mAnimPlayer.mLooped == FALSE) {
                 return;
             }
-            mActor->SetAnim(0x10, 0);
+            mActor->SetAnim(POKEMON_ANIM_SKILL_1_USE, 0);
             mPokemon->StartPokemonStream();
             mWaitFrames = 0;
             mState = TELEPORT_STATE_STREAM_DELAY;
@@ -323,7 +324,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
-            mActor->SetAnim(0x10, 0);
+            mActor->SetAnim(POKEMON_ANIM_SKILL_1_USE, 0);
             mActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             SetActorShadowOffset(mActor, mPokemon->mShadowOffset);
             SetActorShadowScale(mActor, mPokemon->mShadowScaleX);
@@ -400,11 +401,11 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             if (mWaitFrames++ <= 60) {
                 return;
             }
-            if (mActor->HasAnim(0x20) != 0) {
-                mActor->SetAnim(0x20, 0);
+            if (mActor->HasAnim(POKEMON_ANIM_SKILL_1_END) != 0) {
+                mActor->SetAnim(POKEMON_ANIM_SKILL_1_END, 0);
                 mState = TELEPORT_STATE_WAIT_ARRIVE_ANIM;
             } else {
-                mActor->SetAnim(1, 0);
+                mActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                 mState = TELEPORT_STATE_SHOW_MESSAGE;
             }
             break;
@@ -412,7 +413,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             if (!IsFieldActorAnimEnded(mActor)) {
                 return;
             }
-            mActor->SetAnim(1, 0);
+            mActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mState = TELEPORT_STATE_SHOW_MESSAGE;
             break;
         case TELEPORT_STATE_SHOW_MESSAGE:

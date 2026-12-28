@@ -5,6 +5,7 @@
 #include "fx_mtx44.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectSpout::CFieldTargetObjectSpout() {}
 
@@ -114,7 +115,7 @@ BOOL CFieldTargetObjectSpout::CheckPlayerHit(CFieldContext *context) {
             pushX = 0x1000;
             pushX = -pushX;
         }
-        if (player->KnockBack(pushX, pushY, 0x14, mDamage, 0x1e, 0x10) != 0) {
+        if (player->KnockBack(pushX, pushY, 0x14, mDamage, 0x1e, PLAYER_ANIM_KNOCKBACK) != 0) {
             StartSeqArcByDistance(SE_COM_DAMAGE_01);
         }
         return TRUE;

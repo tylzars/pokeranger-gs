@@ -2,6 +2,7 @@
 #include "ov003/code_020da4c8.h"
 #include "cache_flush_and_invalidate.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 struct EffectivenessRow gEffectivenessTable[18] = {
     {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1}}, {{1, 0, 0, 1, 2, 2, 1, 1, 1, 1, 1, 2, 0, 1, 0, 1, 2, 1}},
@@ -89,15 +90,15 @@ BOOL PartyAssistMenu::UpdateSetup() {
         for (s32 j = 0; j < 2; j++) {
             item->mMarks[j].SetData(markData, NULL);
             if (j == 0) {
-                item->mMarks[j].SetAnim(1, 0);
+                item->mMarks[j].SetAnim(ASSIST_MARK_ANIM_FIRST, 0);
             } else {
-                item->mMarks[j].SetAnim(2, 0);
+                item->mMarks[j].SetAnim(ASSIST_MARK_ANIM_SECOND, 0);
             }
             item->mMarks[j].mUsesFixedSortKey = TRUE;
             item->mMarks[j].mFixedSortKey = 0x102a;
         }
         item->mBackActor.SetData(markData, NULL);
-        item->mBackActor.SetAnim(4, 0);
+        item->mBackActor.SetAnim(ASSIST_MARK_ANIM_BACK, 0);
         item->mBackActor.mAlpha = 0x1c;
         item->mBackActor.mDrawImp.mPolygonId = 9;
         item->mBackActor.mUsesFixedSortKey = TRUE;

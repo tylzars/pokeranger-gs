@@ -1,4 +1,5 @@
 #include "ov002/code_0210bb3c_ov002.h"
+#include "actor_anims.h"
 
 void CCommuPokemon::Update(s32 elapsedFrames) {
     s32 groupIndex;
@@ -88,7 +89,7 @@ void CCommuPokemon::StartAim(s32 playerIndex) {
 }
 
 void CCommuPokemon::StartChargeToPoint(Vec2 *goal) {
-    SetAnim(8 << mPokeParam->mMainAnim, 0);
+    SetAnim(POKEMON_ANIM_SKILL_1_START << mPokeParam->mMainAnim, 0);
     CFieldWildPokemon::StartChargeToPoint(goal);
     mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_CHARGE);
 }
@@ -101,7 +102,7 @@ void CCommuPokemon::StartJumpToPlayer(s32 playerIndex) {
 }
 
 void CCommuPokemon::StartJumpAttackAtPoint(Vec2 *goal) {
-    SetAnim(8 << mPokeParam->mMainAnim, 0);
+    SetAnim(POKEMON_ANIM_SKILL_1_START << mPokeParam->mMainAnim, 0);
     CFieldWildPokemon::StartJumpAttackAtPoint(goal);
     mSendAction = (POKEMON_SEND_NEW | POKEMON_SEND_JUMP_ATTACK);
 }

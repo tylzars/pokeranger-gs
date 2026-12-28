@@ -19,6 +19,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 struct PokeParam;
 
@@ -507,7 +508,7 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
     stateData = mActorDataManage.FindOrLoadData(FILE_CAPTURE_STYLER_TIP_ACTOR, 0xffff,
                                                 ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     GetStateActor(3)->SetData(stateData, NULL);
-    GetStateActor(3)->SetAnim(1, 0);
+    GetStateActor(3)->SetAnim(STYLER_TIP_ANIM_PLAYER_0, 0);
     SetActorDrawScale(GetStateActor(3), 0x800);
     GetStateActor(3)->SetPositionXY(0x48000, 0x88000);
     GetStateActor(3)->mUsesFixedSortKey = TRUE;
@@ -526,7 +527,7 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
             actorData = gCaptureActorDataManage.FindData(param->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1,
                                                          pokemon->mLoadFlags);
             GetStateActor(i + 4)->SetData(actorData, NULL);
-            GetStateActor(i + 4)->SetAnim(1, 1);
+            GetStateActor(i + 4)->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
             GetStateActor(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
             heightOrScale = param->mBaseHeight << 12;
             GetStateActor(i + 4)->mHeightMotion.mBaseHeight = heightOrScale;

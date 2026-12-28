@@ -6,6 +6,7 @@
 #include "ov002/code_020ed988.h"
 #include "fx_mtx44.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 static inline s32 DivFixed(s32 numerator, s32 denominator) {
     return ((s64) numerator << 12) / denominator;
@@ -313,7 +314,7 @@ void CFieldWildPokemon::StartMoveByFrames(Vec2 *goal, s32 frameCount) {
     angle = FX_Atan2Idx(goal->mY - position->mY, goal->mX - position->mX);
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
     if (isAnimLocked == FALSE) {
-        SetAnim(2, 0);
+        SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
     }
     SetFacingAngle(angle);
     mMover.StartMoveByFrames(goal, frameCount);
@@ -346,7 +347,7 @@ void CFieldWildPokemon::MoveToPoint(struct Vec2 *goal) {
     SetFacingAngle(FX_Atan2Idx(offsetY, offsetX));
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
     if (isAnimLocked == FALSE) {
-        SetAnim(2, 0);
+        SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
     }
     StartMoveBySpeed(goal, mMoveSpeed);
     mTargetPosition.mX = goal->mX;
@@ -486,7 +487,7 @@ BOOL CFieldWildPokemon::TryKnockBackPlayer(s32 playerIndex, s32 damage) {
         heightGap = player->mHeightMotion.mBaseHeight + player->mHeightMotion.mOffset -
                     (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
         if (distance <= hitRadius << 0xc && AbsValue(heightGap) < 0x20000) {
-            if (player->KnockBack(offset.mX, offsetY, 0x14, damage, 0x1e, 0x10) != 0) {
+            if (player->KnockBack(offset.mX, offsetY, 0x14, damage, 0x1e, PLAYER_ANIM_KNOCKBACK) != 0) {
                 gSoundManager.StartSeqArc(SE_COM_DAMAGE_01);
                 return TRUE;
             }
@@ -624,7 +625,7 @@ CFieldTargetObject *CFieldWildPokemon::FindLinkedTarget() {
 }
 
 void CFieldWildPokemon::StartMoveToPointAtSpeed(Vec2 *goal, s32 speed) {
-    SetAnim(2, 0);
+    SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
     StartMoveBySpeed(goal, speed);
     StartAction(POKEMON_ACTION_SPEED_MOVE);
 }
@@ -634,7 +635,7 @@ void CFieldWildPokemon::StartWait(s32 frameCount) {
 
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
     if (isAnimLocked == FALSE) {
-        SetAnim(1, 0);
+        SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
     }
     mMover.mMoveKind = MOVER_KIND_HOLD;
     mMover.mMoveFrames = 0;
@@ -648,7 +649,7 @@ void CFieldWildPokemon::StartWaitFacing(s32 angle) {
 
     isAnimLocked = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
     if (isAnimLocked == FALSE) {
-        SetAnim(1, 0);
+        SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
     }
     SetFacingAngle(angle);
     mMover.mMoveKind = MOVER_KIND_HOLD;

@@ -2,6 +2,7 @@
 #include "main/code_02003060.h"
 #include "ov002/code_020d6408.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mDropTimer(0), mRepeatTimer(0) {}
 
@@ -90,7 +91,7 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
                 return;
             }
             mAreaShape.mFlags &= ~FIELD_SHAPE_ENABLED;
-            if (fieldContext->GetPlayer(-1)->KnockBack(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
+            if (fieldContext->GetPlayer(-1)->KnockBack(0, 0x1000, 0x14, 2, 0x1e, PLAYER_ANIM_KNOCKBACK) == 0) {
                 return;
             }
             StartSeqArcByDistance(SE_COM_DAMAGE_01);

@@ -1,6 +1,7 @@
 #include "main/code_0204b960.h"
 #include "main/code_0204e55c.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CCommuIcon::CCommuIcon() {
     for (s32 i = 0; i < 4; i++) {
@@ -43,7 +44,7 @@ void CCommuIcon::RestoreShownIcons() {
     for (s32 i = 0; i < 4; i++) {
         mIsShown[i] = (*iconBits & (1 << i)) != 0;
         if (mIsShown[i] != FALSE) {
-            mActors[i]->SetAnim(2, 0);
+            mActors[i]->SetAnim(COMMU_ICON_ANIM_SHOWN, 0);
             mActors[i]->SetFacingAngle(0);
         }
     }
@@ -93,7 +94,7 @@ void CCommuIcon::Update(s32 elapsedFrames) {
             if (fieldUpper) {
                 fieldUpper->mNormalScreen->mMessageBar->RequestMessage(messageId);
             }
-            mActors[i]->SetAnim(1, 1);
+            mActors[i]->SetAnim(COMMU_ICON_ANIM_APPEAR, 1);
             mActors[i]->SetFacingAngle(0);
             mIsShown[i] = TRUE;
         }

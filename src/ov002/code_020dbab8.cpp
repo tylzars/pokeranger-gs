@@ -17,6 +17,7 @@
 #include "message_files.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CFieldTargetClearState gFieldTargetClearState;
 
@@ -634,7 +635,7 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
             shadow = &actor->mShadow;
             shadow->Disable();
             actor->mSortOffsetY = mFadeSortOffsetY;
-            actor->SetAnim(1, isDone);
+            actor->SetAnim(FIELD_ACTOR_ANIM_STAND, isDone);
             source = mPokemon[index];
             actor->SetPosition(source->GetPosition());
             actor->SetFacingAngle(mPokemon[index]->mFacingAngle);
@@ -1002,7 +1003,7 @@ BOOL CFieldTargetClearState::UpdatePokemonMoves() {
             SubVec2IntoPtr(&delta, &pos, &to);
             if (delta.LengthSquared() < 0x1000) {
                 if (mPokemon[i]->IsMoveDone() == 1) {
-                    mPokemon[i]->SetAnim(1, 0);
+                    mPokemon[i]->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                     count++;
                 }
             }
@@ -1027,7 +1028,7 @@ void CFieldTargetClearState::UpdatePendingFacings() {
             return;
         }
         stopped = mPokemon[0];
-        stopped->SetAnim(1, 0);
+        stopped->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
         SetPokemonFacing(0, work->mFirstFacingAngle);
         work->mIsFirstFacingPending = FALSE;
         return;
@@ -1035,7 +1036,7 @@ void CFieldTargetClearState::UpdatePendingFacings() {
     for (s32 i = 0; i < 8; i++) {
         if (work->mSpots[i].mIsFacingPending == TRUE && (pokemon = mPokemon[i]) && pokemon->IsMoving() == 0) {
             arrived = mPokemon[i];
-            arrived->SetAnim(1, 0);
+            arrived->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             SetPokemonFacing(i, work->mSpots[i].mFacingAngle);
             work->mSpots[i].mIsFacingPending = FALSE;
         }
@@ -1047,7 +1048,7 @@ void CFieldTargetClearState::DisableShadow() {
 }
 
 const u16 gClearSkillStepFrameCounts[4] = {0x50, 0x78, 0x3c, 0};
-const u16 gClearSkillStepAnims[4] = {8, 0x10, 0x20, 0};
+const u16 gClearSkillStepAnims[4] = {POKEMON_ANIM_SKILL_1_START, POKEMON_ANIM_SKILL_1_USE, POKEMON_ANIM_SKILL_1_END, 0};
 
 void CFieldTargetClearState::SetSpotPos(s32 index, s32 x, s32 y, BOOL isSecond) {
     TargetClearWork *work = &mWork;
@@ -1105,7 +1106,7 @@ void CFieldTargetClearState::StartPokemonMove(s32 index, s32 unused) {
     work->mIsFirstFacingPending = TRUE;
     work->mFirstFacingAngle = work->mSpotFacingAngles[spot];
     pokemon->StartMoveBySpeed(&goal, pokemon->mPokeParam->mTargetClearSpeed);
-    pokemon->SetAnim(2, 0);
+    pokemon->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
 }
 
 void CFieldTargetClearState::SetPokemonAnim(s32 index, s32 anim) {
@@ -1115,8 +1116,8 @@ void CFieldTargetClearState::SetPokemonAnim(s32 index, s32 anim) {
         return;
     }
     switch (anim) {
-        case 1:
-        case 2:
+        case FIELD_ACTOR_ANIM_STAND:
+        case FIELD_ACTOR_ANIM_WALK:
             pokemon->Enable();
             eventActor->Disable();
             pokemon->SetAnim(anim, 0);
@@ -1125,12 +1126,12 @@ void CFieldTargetClearState::SetPokemonAnim(s32 index, s32 anim) {
         default:
             pokemon->Disable();
             eventActor->Enable();
-            if (anim == 8) {
+            if (anim == POKEMON_ANIM_SKILL_1_START) {
                 TargetClearWork *work = &mWork;
                 work->mSkillStates[index].mStep = TARGET_SKILL_STEP_START;
                 work->mSkillStates[index].mHoldTimer = 0;
                 work->mSkillStates[index].mStepFrameCount = gClearSkillStepFrameCounts[work->mSkillStates[index].mStep];
-            } else if (anim == 0x10) {
+            } else if (anim == POKEMON_ANIM_SKILL_1_USE) {
                 Vec2WithConstructors target(mWork.mSpots[index].mSkillTargetPos);
                 mSkills[index].mSortOffsetY = mFadeSortOffsetY;
                 mSkills[index].StartToPoint(eventActor, &target);
@@ -1251,7 +1252,7 @@ void CFieldTargetClearState::UpdateSkillStates() {
             if (DoesSkillMoveUser(&mSkills[i]) == TRUE) {
                 mSkills[i].Stop();
             }
-            SetPokemonAnim(i, 1);
+            SetPokemonAnim(i, FIELD_ACTOR_ANIM_STAND);
             skillState->mIsSkillRunning = FALSE;
         } else if (skillState->mArrivalLimit > 1 && skillState->mRetargetFrames % 4 == 3) {
             Vec2 offset __attribute__((aligned(4)));
@@ -1399,10 +1400,10 @@ void CFieldTargetClearState::CreateLineActors() {
         actor->SetData(data, NULL);
         actor->mObjectId = i | (ACTOR_GROUP_EVENT_ACTOR << 28);
         if (i == 0) {
-            actor->SetAnim(1, 0);
+            actor->SetAnim(TARGET_LINE_ANIM_HEAD, 0);
             sortKey += 0x100;
         } else {
-            actor->SetAnim(2, 0);
+            actor->SetAnim(TARGET_LINE_ANIM_SEGMENT, 0);
         }
         actor->mUsesFixedSortKey = TRUE;
         actor->mFixedSortKey = sortKey;
@@ -1633,7 +1634,7 @@ BOOL CFieldTargetClearState::UpdatePokemonExit() {
             timer = mWork.mExitTimer;
             if (timer % 0x14 == 0) {
                 pokemon = mPokemon[sent];
-                pokemon->SetAnim(2, 0);
+                pokemon->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                 viewPos = &mWork.mExitViewPos;
                 leaver = mPokemon[mWork.mExitIndex];
                 leaver->StartLeavingView(*viewPos);

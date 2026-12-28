@@ -16,6 +16,7 @@
 #include "main/scene_ids.h"
 #include "main/code_0201c000.h"
 #include "env_effect_ids.h"
+#include "actor_anims.h"
 
 ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) RequestEventActorSyscall,
@@ -861,7 +862,7 @@ s32 StopActorAnimSyscall(s32 *args) {
 
     actor = FindFieldActor(*args, 1);
     if (actor) {
-        actor->SetAnim(1, 0);
+        actor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
         actor->mAnimSpeed = 0;
     }
     return 0;
@@ -905,7 +906,7 @@ s32 EnableActorAutoAnimSyscall(s32 *args) {
 
     actor = FindFieldActor(*args, 1);
     if (actor) {
-        actor->SetAnim(1, 0);
+        actor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
         actor->mFieldFlags = actor->mFieldFlags & ~FIELD_ACTOR_ANIM_LOCKED;
     }
     return 0;
@@ -1789,7 +1790,7 @@ s32 EndRideSyscall(void) {
         gSaveData.GetBlock()->mRideKind = PLAYER_RIDE_NONE;
         player->mRideKind = PLAYER_RIDE_NONE;
         player->ApplyPlayerData();
-        player->SetAnim(1, 1);
+        player->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
         player->mHeightMotion.mBaseHeight = 0;
         context->mPlayerDataManage.DeleteData(player->mRideData);
         player->mRideData = NULL;
@@ -1846,7 +1847,7 @@ s32 EndRideStagedLoadSyscall(void) {
         gSaveData.GetBlock()->mRideKind = PLAYER_RIDE_NONE;
         player->mRideKind = PLAYER_RIDE_NONE;
         player->ApplyPlayerData();
-        player->SetAnim(1, 1);
+        player->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
         player->mHeightMotion.mBaseHeight = 0;
         context->mPlayerDataManage.DeleteData(player->mRideData);
         player->mRideData = NULL;

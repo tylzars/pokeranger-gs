@@ -1,5 +1,6 @@
 #include "ov002/code_020f5544.h"
 #include "ov002/code_020d1cec.h"
+#include "actor_anims.h"
 
 s32 gTreasureEffectSeqArcs[7] = {0x1ee, 0x1f0, 0x1f1, 0x1ef, 0x1ec, 0x1ed, 0x1eb};
 
@@ -26,7 +27,7 @@ s32 CFieldTargetObjectTreasureEffect::TurnOn(s32 kind) {
 
     Enable();
     RestartAnim();
-    SetAnim(0x20 << kind, 0);
+    SetAnim(TREASURE_ANIM_FIELD_MOVE_0 << kind, 0);
     context = gFieldContext;
     volume = context->ComputeDistanceVolume(GetPosition(), 0x30, 0x60, 0x260);
     if (volume > 0) {

@@ -8,6 +8,7 @@
 #include "message_files.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
     SaveData *saveData;
@@ -106,7 +107,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             partner->SetPositionXY(context->GetPlayer(-1)->GetPosition()->mX,
                                    context->GetPlayer(-1)->GetPosition()->mY);
             partner->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
-            partner->SetAnim(1, 0);
+            partner->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             partner->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             partner->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
                                   partnerParam->mBodyHeight);
@@ -117,7 +118,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             return;
         }
         case PARTNER_ADD_STATE_LOAD_PARTNER_ACTOR: {
-            context->GetPlayer(-1)->SetAnim(0x100, 0);
+            context->GetPlayer(-1)->SetAnim(PLAYER_ANIM_JUMP, 0);
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x78000;
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, partnerParam->mActorNumber + 0x6b7, 1,
@@ -186,7 +187,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mPartnerActor->SetPosition(&partnerPosition);
             mPartnerActor->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
             mPartnerActor->SetData(mActorData, NULL);
-            mPartnerActor->SetAnim(1, 0);
+            mPartnerActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mPartnerActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             mPartnerActor->SetUniformShadowScale(ToShadowScale(partnerParam->mShadowScale));
             mPartnerActor->ShowShadow();
@@ -275,7 +276,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->SetPosition(&secondPosition);
             mSecondActor->mHeightMotion.mBaseHeight = secondParam->mBaseHeight << 12;
             mSecondActor->SetData(mSecondActorData, NULL);
-            mSecondActor->SetAnim(1, 0);
+            mSecondActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mSecondActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             mSecondActor->SetUniformShadowScale(ToShadowScale(secondParam->mShadowScale));
             mSecondActor->ShowShadow();
@@ -329,7 +330,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
-            context->GetPlayer(-1)->SetAnim(0x200, 0);
+            context->GetPlayer(-1)->SetAnim(PLAYER_ANIM_LAND, 0);
             mSecondActor->Enable();
             mSecondActor->mAlpha = 0;
             mSecondActor->StartAlphaFade(31, 30);
@@ -341,7 +342,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (mWaitFrames++ <= 10) {
                 return;
             }
-            context->GetPlayer(-1)->SetAnim(1, 0);
+            context->GetPlayer(-1)->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             gEnvEffectManage.StopEffect(ENV_EFFECT_POKEMON_TELEPORT, 0);
             gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
             mSecondActor->ShowShadow();
@@ -395,7 +396,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
-            context->GetPlayer(-1)->SetAnim(0x200, 0);
+            context->GetPlayer(-1)->SetAnim(PLAYER_ANIM_LAND, 0);
             mWaitFrames = 0;
             mPartnerActor->Enable();
             mSecondActor->Enable();
@@ -411,7 +412,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (mWaitFrames++ <= 10) {
                 return;
             }
-            context->GetPlayer(-1)->SetAnim(1, 0);
+            context->GetPlayer(-1)->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             gEnvEffectManage.StopEffect(ENV_EFFECT_POKEMON_TELEPORT, 0);
             gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
             mPartnerActor->ShowShadow();
@@ -481,7 +482,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
-            context->GetPlayer(-1)->SetAnim(0x200, 0);
+            context->GetPlayer(-1)->SetAnim(PLAYER_ANIM_LAND, 0);
             mWaitFrames = 0;
             mPartnerActor->Enable();
             mSecondActor->Enable();
@@ -497,7 +498,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (mWaitFrames++ <= 10) {
                 return;
             }
-            context->GetPlayer(-1)->SetAnim(1, 0);
+            context->GetPlayer(-1)->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             gEnvEffectManage.StopEffect(ENV_EFFECT_POKEMON_TELEPORT, 0);
             gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
             mPartnerActor->ShowShadow();

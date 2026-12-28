@@ -1,5 +1,6 @@
 #include "ov002/code_020e8a64.h"
 #include "ov002/code_020d8404_ov002.h"
+#include "actor_anims.h"
 
 CFieldToGameOverState::CFieldToGameOverState() {}
 
@@ -40,7 +41,7 @@ void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {
         if (player->HasAnim(player->mKnockbackAnimId) != 0) {
             player->MoveTowardPoint(context->mMapCollision, &goal, player->mKnockbackAnimId, 1, 1);
         } else {
-            player->MoveTowardPoint(context->mMapCollision, &goal, 1, 1, 1);
+            player->MoveTowardPoint(context->mMapCollision, &goal, FIELD_ACTOR_ANIM_STAND, 1, 1);
         }
         player->mMoveState = PLAYER_MOVE_KNOCKBACK;
     }

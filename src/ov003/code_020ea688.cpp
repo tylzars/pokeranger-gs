@@ -2,6 +2,7 @@
 #include "main/code_02041f14.h"
 #include "ov003/code_020e9ebc.h"
 #include "ov003/code_020edb9c.h"
+#include "actor_anims.h"
 
 static inline void FinishAssistAttack(struct CapturePartyAssist *assist) {
     assist->mShowsEntryActor = TRUE;
@@ -32,15 +33,15 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                 mTimer = 0x3c;
                 mActStep = CAPTURE_PARTY_ASSIST_ACT_APPEAR;
                 mShowsEntryActor = FALSE;
-                mActor.SetAnim(8, 1);
+                mActor.SetAnim(POKEMON_ANIM_SKILL_1_START, 1);
                 gSoundManager.StartStreamTwin(mPokeParam->mBrowserNumber, 0x40);
             }
             break;
         case CAPTURE_PARTY_ASSIST_ACT_APPEAR:
             if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.IsAnimEnded()) {
                 mActStep = CAPTURE_PARTY_ASSIST_ACT_ATTACK;
-                if (mActor.HasAnim(0x10)) {
-                    mActor.SetAnim(0x10, 1);
+                if (mActor.HasAnim(POKEMON_ANIM_SKILL_1_USE)) {
+                    mActor.SetAnim(POKEMON_ANIM_SKILL_1_USE, 1);
                     if (mActor.mAnimPlayer.mLoops == TRUE) {
                         mAttackAnimLoops = TRUE;
                     } else {
@@ -57,8 +58,8 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                     mTimer--;
                 } else if (mSkill->mIsRunning == FALSE) {
                     if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.IsAnimEnded()) {
-                        if (mActor.mAnimId == 0x10 && mActor.HasAnim(0x20)) {
-                            mActor.SetAnim(0x20, 1);
+                        if (mActor.mAnimId == POKEMON_ANIM_SKILL_1_USE && mActor.HasAnim(POKEMON_ANIM_SKILL_1_END)) {
+                            mActor.SetAnim(POKEMON_ANIM_SKILL_1_END, 1);
                         } else {
                             FinishAssistAttack(this);
                         }
@@ -69,8 +70,9 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                     BOOL isDone = TRUE;
                     if (mShowsEntryActor == FALSE) {
                         if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.IsAnimEnded()) {
-                            if (mActor.mAnimId == 0x10 && mActor.HasAnim(0x20)) {
-                                mActor.SetAnim(0x20, 1);
+                            if (mActor.mAnimId == POKEMON_ANIM_SKILL_1_USE &&
+                                mActor.HasAnim(POKEMON_ANIM_SKILL_1_END)) {
+                                mActor.SetAnim(POKEMON_ANIM_SKILL_1_END, 1);
                                 isDone = FALSE;
                             }
                         } else {
@@ -84,10 +86,10 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                     switch (mActor.mAnimId) {
                         case 0x10:
                             if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.IsAnimEnded()) {
-                                if (!mActor.HasAnim(0x20)) {
+                                if (!mActor.HasAnim(POKEMON_ANIM_SKILL_1_END)) {
                                     mShowsEntryActor = TRUE;
                                 } else {
-                                    mActor.SetAnim(0x20, 1);
+                                    mActor.SetAnim(POKEMON_ANIM_SKILL_1_END, 1);
                                 }
                             }
                             break;

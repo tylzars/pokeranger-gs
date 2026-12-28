@@ -6,6 +6,7 @@
 #include "ov003/code_020ea688.h"
 #include "main/code_020096fc.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 void CCapturePokemon::StoreWaitCommand(s32 frames) {
     class CCaptureCommandManage *commandManage;
@@ -895,27 +896,27 @@ void CCapturePokemon::StartSpecialAction(u8 specialKind) {
             endedKind = mSpecialKind;
             switch (endedKind) {
                 case CAPTURE_SPECIAL_KIND_RESISTS_ASSIST:
-                    SetAnim(0x4000, 1);
+                    SetAnim(POKEMON_ANIM_SKILL_4_END, 1);
                     break;
                 case CAPTURE_SPECIAL_KIND_HURTS_TOUCH:
-                    SetAnim(0x800, 1);
+                    SetAnim(POKEMON_ANIM_SKILL_3_END, 1);
                     break;
                 case 3:
-                    SetAnim(0x100, 1);
+                    SetAnim(POKEMON_ANIM_SKILL_2_END, 1);
                     break;
             }
             mSpecialKind = CAPTURE_SPECIAL_KIND_NONE;
             break;
         case CAPTURE_SPECIAL_KIND_RESISTS_ASSIST:
             ShowSkillMark(3);
-            SetAnim(0x1000, 1);
+            SetAnim(POKEMON_ANIM_SKILL_4_START, 1);
             break;
         case CAPTURE_SPECIAL_KIND_HURTS_TOUCH:
             ShowSkillMark(2);
-            SetAnim(0x200, 1);
+            SetAnim(POKEMON_ANIM_SKILL_3_START, 1);
             break;
         case 3:
-            SetAnim(0x40, 1);
+            SetAnim(POKEMON_ANIM_SKILL_2_START, 1);
             break;
     }
     mMover.HoldPosition();
@@ -967,7 +968,7 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                             return;
                         }
                     }
-                    SetAnim(0x2000, 1);
+                    SetAnim(POKEMON_ANIM_SKILL_4_USE, 1);
                     mActionStep = 1;
                     return;
                 case 1:
@@ -1017,7 +1018,7 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                 }
             }
             mSpecialKind = mActionArg;
-            SetAnim(0x400, 1);
+            SetAnim(POKEMON_ANIM_SKILL_3_USE, 1);
             SetPositionXY(0x80000, 0x100000);
             mActionStep = 1;
             mActionTimer = 0xa;
@@ -1040,7 +1041,7 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                             return;
                         }
                     }
-                    SetAnim(0x80, 1);
+                    SetAnim(POKEMON_ANIM_SKILL_2_USE, 1);
                     mActionStep = 1;
                     return;
                 case 1:
@@ -1101,7 +1102,7 @@ void CCapturePokemon::UpdateSpecialWarp(s32 frames) {
             }
             mSoundManager->StartSeqArc(SE_ACT_WARP_02);
             SetPositionXY(mTargetX, mTargetY);
-            SetAnim(0x400, 0);
+            SetAnim(POKEMON_ANIM_SKILL_3_USE, 0);
             mActionStep = CAPTURE_WARP_STEP_ARRIVE;
             mActionTimer = 0x28;
             break;
@@ -1169,10 +1170,14 @@ BOOL CCapturePokemon::IsLeavingScreen() {
 }
 
 struct CaptureChangeAnim gCaptureChangeAnims[8] = {
-    {0x40, 88, 120, 0x8, 0},     {0x41, 20, 120, 0x8, 0x10},
-    {0x42, 20, 120, 0x8, 0x10},  {0x43, 20, 120, 0x8, 0x10},
-    {0x149, 20, 40, 0x200, 0},   {0x14a, 20, 40, 0x40, 0},
-    {0x168, 20, 40, 0x40, 0x80}, {CAPTURE_CHANGE_ANIM_END, 20, 40, 0x40, 0x80},
+    {0x40, 88, 120, POKEMON_ANIM_SKILL_1_START, 0},
+    {0x41, 20, 120, POKEMON_ANIM_SKILL_1_START, POKEMON_ANIM_SKILL_1_USE},
+    {0x42, 20, 120, POKEMON_ANIM_SKILL_1_START, POKEMON_ANIM_SKILL_1_USE},
+    {0x43, 20, 120, POKEMON_ANIM_SKILL_1_START, POKEMON_ANIM_SKILL_1_USE},
+    {0x149, 20, 40, POKEMON_ANIM_SKILL_3_START, 0},
+    {0x14a, 20, 40, POKEMON_ANIM_SKILL_2_START, 0},
+    {0x168, 20, 40, POKEMON_ANIM_SKILL_2_START, POKEMON_ANIM_SKILL_2_USE},
+    {CAPTURE_CHANGE_ANIM_END, 20, 40, POKEMON_ANIM_SKILL_2_START, POKEMON_ANIM_SKILL_2_USE},
 };
 
 void CCapturePokemon::StartDataChange(u16 changeId) {

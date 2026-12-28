@@ -14,6 +14,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 // CMultiPlayQuestFailureScene::mState
 #define QUEST_FAILURE_STATE_START 0
@@ -250,7 +251,7 @@ void CMultiPlayQuestFailureScene::LoadMemberScreen() {
             ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);
-        mMemberActors[i]->SetAnim(0x40, 0);
+        mMemberActors[i]->SetAnim(PLAYER_ANIM_GAME_OVER, 0);
         actorX = memberX[i];
         mMemberActors[i]->SetPositionXY(actorX << 12, 0x10000);
         mMemberActors[i]->mDrawImp.mPaletteNumber = mMemberAids[i];

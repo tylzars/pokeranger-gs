@@ -5,6 +5,7 @@
 #include "sound_ids.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CCapturePichuSupportBigIcon::CCapturePichuSupportBigIcon() {}
 
@@ -46,7 +47,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
             break;
         case PICHU_SUPPORT_ICON_STATE_BOUNCE:
             if (mHeightMotion.mBaseHeight + mHeightMotion.mOffset >= 0x28000) {
-                SetAnim(2, 0);
+                SetAnim(PICHU_BIG_ICON_ANIM_BOUNCE, 0);
             }
             if (!IsBouncing()) {
                 dropPos.mX = GetPosition()->mX;
@@ -57,14 +58,14 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
             break;
         case PICHU_SUPPORT_ICON_STATE_SETTLE:
             if (IsMoving() == 0) {
-                SetAnim(4, 0);
+                SetAnim(PICHU_BIG_ICON_ANIM_WAIT, 0);
                 mFrames = 0;
                 mState = PICHU_SUPPORT_ICON_STATE_WAIT_TAP;
             }
             break;
         case PICHU_SUPPORT_ICON_STATE_WAIT_TAP:
             if (IsTapped(GetPosition()) == TRUE) {
-                SetAnim(1, 0);
+                SetAnim(PICHU_BIG_ICON_ANIM_NORMAL, 0);
                 mHeightMotion.StartJump(0x8000, 0x14, 0);
                 gSoundManager.StartStreamTwin(STRM_PV_172, 0x40);
                 mFlags |= PICHU_SUPPORT_ICON_TAPPED;
@@ -83,14 +84,14 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
             break;
         case PICHU_SUPPORT_ICON_STATE_RISE_AGAIN:
             if (IsMoving() == 0) {
-                SetAnim(4, 0);
+                SetAnim(PICHU_BIG_ICON_ANIM_WAIT, 0);
                 mFrames = 0;
                 mState = PICHU_SUPPORT_ICON_STATE_WAIT_TAP;
             }
             break;
         case PICHU_SUPPORT_ICON_STATE_TAPPED:
             if (!mHeightMotion.IsActive()) {
-                SetAnim(4, 0);
+                SetAnim(PICHU_BIG_ICON_ANIM_WAIT, 0);
                 mFrames = 0;
                 mState = PICHU_SUPPORT_ICON_STATE_PAUSE;
             }
@@ -98,7 +99,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
         case PICHU_SUPPORT_ICON_STATE_PAUSE:
             mFrames++;
             if (mFrames >= 0xf) {
-                SetAnim(8, 0);
+                SetAnim(PICHU_BIG_ICON_ANIM_TAPPED_END, 0);
                 mState = PICHU_SUPPORT_ICON_STATE_WAIT_ANIM;
             }
             break;
@@ -152,7 +153,7 @@ void CCapturePichuSupportBigIcon::StartRise(s32 targetY) {
     targetPos.mX = 0xc0000;
     targetPos.mY = targetY;
     icon->StartMoveBySpeed(&targetPos, 0x8000);
-    icon->SetAnim(1, 0);
+    icon->SetAnim(PICHU_BIG_ICON_ANIM_NORMAL, 0);
     icon->mFrames = 0;
 }
 
@@ -165,7 +166,7 @@ void CCapturePichuSupportBigIcon::StartEnter() {
 void CCapturePichuSupportBigIcon::StartSink() {
     Vec2 targetPos;
 
-    SetAnim(1, 0);
+    SetAnim(PICHU_BIG_ICON_ANIM_NORMAL, 0);
     targetPos.mX = GetPosition()->mX;
     targetPos.mY = 0xf0000;
     StartMoveBySpeed(&targetPos, 0x8000);
@@ -184,7 +185,7 @@ void CCapturePichuSupportBigIcon::StartLeave() {
 
 void CCapturePichuSupportBigIcon::Reshow() {
     mFlags = mFlags | PICHU_SUPPORT_ICON_ACTIVE;
-    SetAnim(1, 0);
+    SetAnim(PICHU_BIG_ICON_ANIM_NORMAL, 0);
     mState = PICHU_SUPPORT_ICON_STATE_SUNK;
 }
 

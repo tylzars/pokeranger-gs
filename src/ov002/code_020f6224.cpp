@@ -8,6 +8,7 @@
 #include "fx_mtx44.h"
 #include "ov002/code_020f88ac.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 void ResetActorDataLoader(struct ActorDataAsyncLoad *loader) {
     loader->mState = ACTOR_LOAD_IDLE;
@@ -253,9 +254,9 @@ void CFieldActor::Update(s32 frames) {
     if (HasFieldFlag(FIELD_ACTOR_AUTO_WALK_ANIM) && context->mStateId == FIELD_STATE_AUTHORING_EVENT &&
         !HasFieldFlag(FIELD_ACTOR_ANIM_LOCKED)) {
         if (IsMoving()) {
-            SetAnim(2, 0);
+            SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
         } else {
-            SetAnim(1, 0);
+            SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
         }
     }
     if (IsNotEqual(mIcon.mKind, -1)) {
@@ -500,7 +501,7 @@ void CFieldActor::StartAlphaFade(s32 alpha, s32 frames) {
 }
 
 BOOL CFieldActor::IsFootStepAnim() {
-    return mAnimId == 2;
+    return mAnimId == FIELD_ACTOR_ANIM_WALK;
 }
 
 void CFieldActor::PlayFootStep(BOOL playsSound, BOOL showsEffect) {

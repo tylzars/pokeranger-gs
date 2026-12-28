@@ -12,6 +12,7 @@
 #include "code_02079c48.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CCommuContext::~CCommuContext() {
     if (mTreasureEffectManage) {
@@ -722,7 +723,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
             } else {
                 warpPoint->Disable();
             }
-            warpPoint->SetAnim(4, 0);
+            warpPoint->SetAnim(COMMU_MARKER_ANIM_OPEN, 0);
             ((CCommuWarpPoint *) warpPoint)->SetExit(exit->mTargetArea, exit->mEntrance);
             if (mCommuUpper != NULL) {
                 mCommuUpper->GetExitMarker(markerCount)->mX = position->mX;
@@ -751,7 +752,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
             box->SetData(boxData, NULL);
             box->SetPositionXY(0, 0);
             box->Enable();
-            box->SetAnim(1, 0);
+            box->SetAnim(TARGET_OBJECT_ANIM_IDLE, 0);
             box->SetFacingAngle(0);
             box->mDrawImp.mPolygonId = 7;
             box->SetTouchRect(boxParam->mBodyX, boxParam->mBodyY, boxParam->mBodyWidth, boxParam->mBodyHeight);
@@ -897,7 +898,7 @@ void CCommuContext::InitPlayerPartner(s32 playerIndex, s32 pokemonId) {
     partner->SetData(FindOrLoadPokemonData(pokemonId, kindMask, loadFlags), NULL);
     partner->Enable();
     partner->SetPosition(player->GetPosition());
-    partner->SetAnim(1, 0);
+    partner->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
     partner->SetFacingMode(ACTOR_FACING_MOVE, NULL);
 
     struct PokeParam *param = paramTable->GetEntry(pokemonId);
@@ -1095,10 +1096,10 @@ void CCommuContext::UpdateQuestProgress() {
     exit = warpPointManage->GetActor(commuData->mAreaMap.mLockedExitIndex);
     if (HasAnyBitLongAt(&status->mFlags, 1ULL << 48)) {
         exit->Enable();
-        exit->SetAnim(4, 0);
+        exit->SetAnim(COMMU_MARKER_ANIM_OPEN, 0);
     } else {
         exit->Enable();
-        exit->SetAnim(1, 0);
+        exit->SetAnim(COMMU_MARKER_ANIM_LOCKED, 0);
     }
 }
 

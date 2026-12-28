@@ -3,6 +3,7 @@
 #include "code_0208d024.h"
 #include "code_0208cfc4.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CCommuPlayer::CCommuPlayer() {
     EnableFootSteps(0x1cc, 0x18);
@@ -103,7 +104,7 @@ s32 CCommuPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
 void CCommuPlayer::StartMoveBySpeed(struct Vec2 *goal, s32 speed) {
     CCommuPlayer *player = this;
     player->mMover.StartMoveBySpeed(goal, speed);
-    player->SetAnim(2, 0);
+    player->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
     player->mMoveState = PLAYER_MOVE_BY_SPEED;
 }
 

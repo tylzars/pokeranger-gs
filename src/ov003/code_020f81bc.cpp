@@ -4,6 +4,7 @@
 #include "ov003/code_020d18d8.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CapturePokemonSkillManage::CapturePokemonSkillManage() : mSkills(NULL) {}
 
@@ -184,8 +185,8 @@ void CapturedEffect::SetupActors(CCaptureActorDataManage *actorDataManage) {
         actor->SetData(data, NULL);
         actor++;
     }
-    mActors[0].SetAnim(1, 0);
-    mActors[1].SetAnim(2, 0);
+    mActors[0].SetAnim(CAPTURED_EFFECT_ANIM_FIRST, 0);
+    mActors[1].SetAnim(CAPTURED_EFFECT_ANIM_SECOND, 0);
 }
 
 void CapturedEffect::Update(s32 frames) {

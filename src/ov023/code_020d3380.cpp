@@ -1,6 +1,7 @@
 #include "ov023/code_020d26bc.h"
 #include "ov023/code_020d0d98.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CActor *CWaterEnemyObjectManage::CreateActor() {
     return new CWaterEnemyObject;
@@ -56,7 +57,7 @@ CWaterEnemyObject *CWaterEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFile
                            dataFileId, 0xff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0),
                        NULL);
         enemy->Enable();
-        enemy->SetAnim(2, 0);
+        enemy->SetAnim(WATER_ENEMY_ANIM_MOVE, 0);
         enemy->mState = WATER_ACTOR_STATE_IDLE;
         enemy->mFlags = 0;
         enemy->mFlags |= 2;

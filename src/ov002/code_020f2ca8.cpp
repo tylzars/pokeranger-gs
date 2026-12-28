@@ -1,5 +1,6 @@
 #include "ov002/code_020f22d8.h"
 #include "main/code_0205c000.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectFallFloor::CFieldTargetObjectFallFloor() : mCrumbleFrames(0) {}
 
@@ -48,7 +49,7 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDa
                 return;
             }
             fallingPlayer = fieldContext->GetPlayer(-1);
-            fallingPlayer->KnockBack(0, 0, 0x3c, 2, 0x1e, 0x10);
+            fallingPlayer->KnockBack(0, 0, 0x3c, 2, 0x1e, PLAYER_ANIM_KNOCKBACK);
             fieldContext->SetScriptFunction("sFallCrumbledFloor", FALSE, 0);
             fieldContext->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
             fieldContext->mNextStateArg = 0;

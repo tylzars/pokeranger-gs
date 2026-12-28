@@ -8,6 +8,7 @@
 #include "sound_ids.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 void CapturePartyAssistManage::Update(s32 frames) {
     s32 i;
@@ -276,7 +277,7 @@ BOOL CapturePartyAssistManage::AddPartyAssist(s32 pokemonId, s32 upgrade) {
     if (data != NULL) {
         mEntryActors[mAssistCount].SetData(data, NULL);
         actor = &mEntryActors[mAssistCount];
-        actor->SetAnim(1, 1);
+        actor->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
     }
     mAssistCount = mAssistCount + 1;
     return TRUE;
@@ -315,7 +316,7 @@ BOOL CapturePartyAssistManage::AddPartnerAssist(s32 pokemonId, s32 power, s32 sk
     if (data != NULL) {
         mEntryActors[mAssistCount].SetData(data, NULL);
         actor = &mEntryActors[mAssistCount];
-        actor->SetAnim(1, 1);
+        actor->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
     }
     mAssistCount = mAssistCount + 1;
     return TRUE;
@@ -342,7 +343,7 @@ BOOL CapturePartyAssistManage::AddMultiPlayAssist(s32 pokemonId, s32 power, s32 
     if (data != NULL) {
         mEntryActors[mAssistCount].SetData(data, NULL);
         actor = &mEntryActors[mAssistCount];
-        actor->SetAnim(1, 1);
+        actor->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
     }
     mAssistCount = mAssistCount + 1;
     return TRUE;

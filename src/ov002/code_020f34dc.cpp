@@ -3,6 +3,7 @@
 #include "ov002/code_020f88ac.h"
 #include "main/code_02003060.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectThrowRock::CFieldTargetObjectThrowRock() : mWaitFrames(0), mThrowStep(0) {}
 
@@ -103,7 +104,7 @@ BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
         mMover.HoldPosition();
         if (player->mMoveState != PLAYER_MOVE_KNOCKBACK) {
             damage = mPlacementValue3;
-            if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
+            if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, PLAYER_ANIM_KNOCKBACK) != 0) {
                 StartSeqArcByDistance(SE_COM_DAMAGE_01);
             }
         }

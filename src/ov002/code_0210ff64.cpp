@@ -4,6 +4,7 @@
 #include "main/code_02003060.h"
 #include "main/code_0206149c.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL isFinal) {
     BOOL isInvincible;
@@ -296,7 +297,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             GetPlayerStatePosition(walkGoal, i);
                             player->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                             player->mMover.StartMoveByFrames(&walkGoal, (s16) gCommuData.mMoveFrameCount);
-                            player->SetAnim(2, 0);
+                            player->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                             break;
                         }
                         case PLAYER_MOVE_BY_SPEED: {
@@ -304,7 +305,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             GetPlayerStatePosition(moveGoal, i);
                             player->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                             player->mMover.StartMoveByFrames(&moveGoal, (s16) gCommuData.mMoveFrameCount);
-                            player->SetAnim(2, 0);
+                            player->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                             break;
                         }
                         case PLAYER_MOVE_STOPPED: {
@@ -352,7 +353,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->SetFacingMode(ACTOR_FACING_FIXED, NULL);
                             player->mPlacedPosition = gameOverPosition;
                             player->SetPosition(&gameOverPosition);
-                            player->SetAnim(64, 0);
+                            player->SetAnim(PLAYER_ANIM_GAME_OVER, 0);
                             player->SetFacingAngle(GetPlayerStateAngle(i));
                             break;
                         }

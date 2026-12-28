@@ -17,6 +17,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 // CMultiPlayQuestStartScene::mState
 #define QUEST_START_STATE_START 0
@@ -176,7 +177,7 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
             ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);
-        mMemberActors[i]->SetAnim(1, 0);
+        mMemberActors[i]->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
         mMemberActors[i]->SetPositionXY(memberX[i] << 12, 0x30000);
         mMemberActors[i]->mDrawImp.mPaletteNumber = mMemberAids[i];
     }
@@ -256,7 +257,7 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
             break;
         case QUEST_START_STATE_START_ANIM:
             for (i = 0; i < mMemberCount; i++) {
-                mMemberActors[i]->SetAnim(0x20, 0);
+                mMemberActors[i]->SetAnim(PLAYER_ANIM_POSE, 0);
             }
             SetState(QUEST_START_STATE_PLAY_ANIM);
             break;

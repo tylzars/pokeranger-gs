@@ -2,6 +2,7 @@
 #include "matrix_3x3_basic_3.h"
 #include "fx_vec.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectThunderBar::CFieldTargetObjectThunderBar() {}
 
@@ -138,7 +139,7 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
     sinCosIndex = mDrawImp.mAngle >> 4 << 1;
     MTX_RotZ33_(&rotation, FX_SinCosTable_[sinCosIndex], FX_SinCosTable_[sinCosIndex + 1]);
     MTX_MultVec33((const Vec3 *) &normal, &rotation, (Vec3 *) &rotated);
-    if (player->KnockBack(rotated.x, rotated.y, 0x14, 3, 0x1e, 0x10) != 0) {
+    if (player->KnockBack(rotated.x, rotated.y, 0x14, 3, 0x1e, PLAYER_ANIM_KNOCKBACK) != 0) {
         StartSeqArcByDistance(SE_COM_DAMAGE_01);
     }
     return TRUE;

@@ -9,6 +9,7 @@
 #include "sound_ids.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
 
@@ -275,7 +276,7 @@ void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
             warpPoint->SetPositionXY(entry->mX << 0xc, entry->mY << 0xc);
             warpPoint->SetData(actorData, NULL);
             warpPoint->Enable();
-            warpPoint->SetAnim(4, 0);
+            warpPoint->SetAnim(COMMU_MARKER_ANIM_OPEN, 0);
             warpPoint->mTargetArea = 0;
             warpPoint->mEntrance = 0;
             markerUpper = mCommuUpper;
@@ -428,7 +429,7 @@ BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
     follower->SetData(partnerData, NULL);
     follower->Enable();
     follower->SetPosition(player->GetPosition());
-    follower->SetAnim(1, 0);
+    follower->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
     follower->SetFacingMode(ACTOR_FACING_MOVE, NULL);
 
     struct PokeParam *param = gPokeParamTable.GetEntry(pokemonId);

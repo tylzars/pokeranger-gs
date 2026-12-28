@@ -1,6 +1,7 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "fx_mtx44.h"
 #include "code_02079d64.h"
+#include "actor_anims.h"
 
 void CFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon *pokemon) {
     if (context->mStateId != FIELD_STATE_NORMAL) {
@@ -47,14 +48,14 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
             if (gFieldContext->mStateId == FIELD_STATE_NORMAL) {
                 if (mAnimFrames < 0x1fa) {
                     mAnimFrames += frameStep;
-                } else if (pokemon->mAnimId != 0x80000) {
-                    pokemon->SetAnim(0x80000, 0);
+                } else if (pokemon->mAnimId != POKEMON_ANIM_PICHU_IDLE) {
+                    pokemon->SetAnim(POKEMON_ANIM_PICHU_IDLE, 0);
                 } else if (pokemon->mAnimPlayer.IsAnimEnded()) {
-                    pokemon->SetAnim(1, 0);
+                    pokemon->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                     mAnimFrames = 0;
                 }
             } else {
-                pokemon->SetAnim(1, 0);
+                pokemon->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                 mAnimFrames = 0;
             }
         } else {
@@ -63,8 +64,8 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                     break;
                 case PARTNER_ANIM_STATE_REQUESTED:
                     if (pokemon->mPokeParam->mStartAnim >= 0 &&
-                        pokemon->HasAnim(8 << pokemon->mPokeParam->mStartAnim)) {
-                        pokemon->SetAnim(8 << pokemon->mPokeParam->mStartAnim, 0);
+                        pokemon->HasAnim(POKEMON_ANIM_SKILL_1_START << pokemon->mPokeParam->mStartAnim)) {
+                        pokemon->SetAnim(POKEMON_ANIM_SKILL_1_START << pokemon->mPokeParam->mStartAnim, 0);
                         mAnimFrames = 0;
                     } else {
                         mAnimFrames = pokemon->mPokeParam->mStartFrameCount;
@@ -77,8 +78,9 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                           (pokemon->mAnimPlayer.mLoops != FALSE && pokemon->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    if (pokemon->mPokeParam->mMainAnim >= 0 && pokemon->HasAnim(8 << pokemon->mPokeParam->mMainAnim)) {
-                        pokemon->SetAnim(8 << pokemon->mPokeParam->mMainAnim, 0);
+                    if (pokemon->mPokeParam->mMainAnim >= 0 &&
+                        pokemon->HasAnim(POKEMON_ANIM_SKILL_1_START << pokemon->mPokeParam->mMainAnim)) {
+                        pokemon->SetAnim(POKEMON_ANIM_SKILL_1_START << pokemon->mPokeParam->mMainAnim, 0);
                         mAnimFrames = 0;
                     } else {
                         mAnimFrames = pokemon->mPokeParam->mMainFrameCount;
@@ -92,8 +94,9 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                           (pokemon->mAnimPlayer.mLoops != FALSE && pokemon->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    if (pokemon->mPokeParam->mEndAnim >= 0 && pokemon->HasAnim(8 << pokemon->mPokeParam->mEndAnim)) {
-                        pokemon->SetAnim(8 << pokemon->mPokeParam->mEndAnim, 0);
+                    if (pokemon->mPokeParam->mEndAnim >= 0 &&
+                        pokemon->HasAnim(POKEMON_ANIM_SKILL_1_START << pokemon->mPokeParam->mEndAnim)) {
+                        pokemon->SetAnim(POKEMON_ANIM_SKILL_1_START << pokemon->mPokeParam->mEndAnim, 0);
                         mAnimFrames = 0;
                     } else {
                         mAnimFrames = pokemon->mPokeParam->mEndFrameCount;
@@ -106,7 +109,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                           (pokemon->mAnimPlayer.mLoops != FALSE && pokemon->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    pokemon->SetAnim(1, 0);
+                    pokemon->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                     mAnimState = PARTNER_ANIM_STATE_IDLE;
                     break;
             }

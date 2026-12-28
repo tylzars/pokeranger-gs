@@ -28,6 +28,7 @@
 #include "code_02076ecc.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_anims.h"
 
 s32 RunAndInvert(s32 func) {
     if (func != 0) {
@@ -245,7 +246,7 @@ void CFieldScene::LoadResource() {
     npcs = mContext->mNpcManage;
     targetObjects = mContext->mTargetObjectManage;
     if (saveData->mIsCaptureFailed) {
-        (mContext->GetPlayer(-1))->KnockBack(0, 0, 0, 0, 60, 16);
+        (mContext->GetPlayer(-1))->KnockBack(0, 0, 0, 0, 60, PLAYER_ANIM_KNOCKBACK);
         saveData->mIsCaptureFailed = FALSE;
     }
     if (gSaveData.GetBlock()->mHasMapState) {

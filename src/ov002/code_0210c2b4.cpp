@@ -1,5 +1,6 @@
 #include "ov002/code_0210c5e8.h"
 #include "ov002/code_0210d3ec.h"
+#include "actor_anims.h"
 
 void CCommuPokemonManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData) {
     s32 commandGroup;
@@ -206,7 +207,7 @@ void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CField
         case POKEMON_SEND_TIMED_MOVE: {
             struct Vec2 timedGoal;
 
-            pokemon->SetAnim(2, 0);
+            pokemon->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             pokemon->SetFacingAngle(record->mSendArg);
 
             s32 timedGoalY = record->mTargetY << 12;

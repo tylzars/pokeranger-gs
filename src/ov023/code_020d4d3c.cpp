@@ -1,5 +1,6 @@
 #include "ov023/code_020d4d3c.h"
 #include "ov023/code_020d0d98.h"
+#include "actor_anims.h"
 
 CWaterLaser::CWaterLaser() {}
 
@@ -95,7 +96,7 @@ void StartWaterLaser(CWaterLaser *self, CActor *shooter, struct WaterShotParams 
     self->SetDrawRotation(angle);
     self->mUsesFixedSortKey = TRUE;
     self->mFixedSortKey = -0xff;
-    self->SetAnim(1, 0);
+    self->SetAnim(WATER_LASER_ANIM_HEAD, 0);
     self->Enable();
     self->mFlags |= 2;
     self->mSegmentCount = 0;
@@ -104,14 +105,14 @@ void StartWaterLaser(CWaterLaser *self, CActor *shooter, struct WaterShotParams 
         self->mSegments[i].SetDrawRotation(angle);
         self->mSegments[i].mUsesFixedSortKey = TRUE;
         self->mSegments[i].mFixedSortKey = -0x100;
-        self->mSegments[i].SetAnim(2, 0);
+        self->mSegments[i].SetAnim(WATER_LASER_ANIM_SEGMENT, 0);
         self->mSegments[i].Disable();
     }
     self->mStartActor.SetData(self->mParams->mActorData, NULL);
     self->mStartActor.SetDrawRotation(angle);
     self->mStartActor.mUsesFixedSortKey = TRUE;
     self->mStartActor.mFixedSortKey = -0x100;
-    self->mStartActor.SetAnim(4, 0);
+    self->mStartActor.SetAnim(WATER_LASER_ANIM_START, 0);
     self->mStartActor.Enable();
     s32 offsetX = self->mShooter->mAnimPlayer.mOffset.mX;
     s32 shooterX = self->mShooter->GetPosition()->mX;

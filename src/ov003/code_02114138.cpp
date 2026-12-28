@@ -9,6 +9,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 SkyControls::SkyControls() {
     mFlags = 0;
@@ -44,13 +45,13 @@ void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
         mDescentButton.mUsesFixedSortKey = TRUE;
         mDescentButton.mFixedSortKey = 0x2000;
         mDescentButton.SetPositionXY(0x74000, 0xc0000);
-        mDescentButton.SetAnim(1, 0);
+        mDescentButton.SetAnim(SKY_DESCENT_BUTTON_ANIM_IDLE, 0);
         mDescentButton.Enable();
         mDescentButtonShadow.SetData(descentData, NULL);
         mDescentButtonShadow.mUsesFixedSortKey = TRUE;
         mDescentButtonShadow.mFixedSortKey = 0x2000;
         mDescentButtonShadow.SetPositionXY(0x6c000, 0xc8000);
-        mDescentButtonShadow.SetAnim(4, 0);
+        mDescentButtonShadow.SetAnim(SKY_DESCENT_BUTTON_ANIM_SHADOW, 0);
         mDescentButtonShadow.mAlpha = 0x10;
         mDescentButtonShadow.Enable();
     }
@@ -62,7 +63,7 @@ void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
         mLeftSteerButton.mFixedSortKey = 0x2000;
         mLeftSteerButton.SetPositionXY(-0x20000, 0x40000);
         mLeftSteerButton.mAlpha = 0x10;
-        mLeftSteerButton.SetAnim(1, 0);
+        mLeftSteerButton.SetAnim(SKY_STEER_BUTTON_ANIM_LEFT, 0);
         mLeftSteerButton.mDrawImp.mPolygonId = 4;
         mLeftSteerButton.Enable();
         mRightSteerButton.SetData(steerButtonData, NULL);
@@ -70,7 +71,7 @@ void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
         mRightSteerButton.mFixedSortKey = 0x2000;
         mRightSteerButton.SetPositionXY(0x100000, 0x40000);
         mRightSteerButton.mAlpha = 0x10;
-        mRightSteerButton.SetAnim(2, 0);
+        mRightSteerButton.SetAnim(SKY_STEER_BUTTON_ANIM_RIGHT, 0);
         mRightSteerButton.mDrawImp.mPolygonId = 4;
         mRightSteerButton.Enable();
     }
@@ -83,7 +84,7 @@ void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
     mMenuButton.mUsesFixedSortKey = TRUE;
     mMenuButton.mFixedSortKey = 0x2000;
     mMenuButton.SetPositionXY(0xde000, 0xc0000);
-    mMenuButton.SetAnim(1, 0);
+    mMenuButton.SetAnim(SKY_MENU_BUTTON_ANIM_IDLE, 0);
     mMenuButton.Enable();
 }
 
@@ -111,7 +112,7 @@ void SkyControls::Update(s32 frames) {
         }
         if (mDescentButton.IsMoving() == 0) {
             if (mDescentButton.GetPosition()->mY == 0xc0000) {
-                mDescentButton.SetAnim(1, 0);
+                mDescentButton.SetAnim(SKY_DESCENT_BUTTON_ANIM_IDLE, 0);
             }
             if (descentGoal.mY != mDescentButton.GetPosition()->mY) {
                 mDescentButton.mMover.StartMoveByFrames(&descentGoal, 5);
@@ -161,7 +162,7 @@ void SkyControls::Update(s32 frames) {
     }
     if (mMenuButton.IsMoving() == 0) {
         if (mMenuButton.GetPosition()->mY == 0xc0000) {
-            mMenuButton.SetAnim(1, 0);
+            mMenuButton.SetAnim(SKY_MENU_BUTTON_ANIM_IDLE, 0);
         }
         if (menuGoal.mY != mMenuButton.GetPosition()->mY) {
             mMenuButton.mMover.StartMoveByFrames(&menuGoal, 5);
@@ -236,7 +237,7 @@ void SkyControls::UpdateInput() {
         }
         if (isDescentPressed == TRUE) {
             gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
-            mDescentButton.SetAnim(2, 0);
+            mDescentButton.SetAnim(SKY_DESCENT_BUTTON_ANIM_PRESSED, 0);
             pressed = 0;
             held = 0;
             touchDown = 0;
@@ -254,7 +255,7 @@ void SkyControls::UpdateInput() {
         }
         if (isMenuPressed == TRUE) {
             gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
-            mMenuButton.SetAnim(2, 0);
+            mMenuButton.SetAnim(SKY_MENU_BUTTON_ANIM_PRESSED, 0);
             pressed = 0;
             held = 0;
             touchDown = 0;

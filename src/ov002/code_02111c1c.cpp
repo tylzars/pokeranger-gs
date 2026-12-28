@@ -4,6 +4,7 @@
 #include "main/code_02001000.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
+#include "actor_anims.h"
 
 CCommuFieldTargetClearState::CCommuFieldTargetClearState() {}
 
@@ -143,7 +144,7 @@ void CCommuFieldTargetClearState::ClearSelection() {
     if (pokemon != NULL) {
         pokemon->mIsStateSuspended = FALSE;
         resumed = mSelectedPokemon;
-        resumed->SetAnim(1, 0);
+        resumed->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
     }
     ClearOutlines();
     i = 0;
@@ -212,7 +213,7 @@ BOOL CCommuFieldTargetClearState::UpdateTargetClear(CCommuContext *context) {
             s32 dy = targetY - position->mY;
             s32 dx = targetX - position->mX;
             angle = FX_Atan2Idx(dy, dx);
-            mSelectedPokemon->SetAnim(0x10, 0);
+            mSelectedPokemon->SetAnim(POKEMON_ANIM_SKILL_1_USE, 0);
             mSelectedPokemon->SetFacingAngle(angle);
             ((CCommuPlayer *) context->GetPlayer(-1))->SetClearingObject(mTargetObject->mObjectId);
             mClearStep = COMMU_TARGET_CLEAR_STEP_WAIT_OBJECT;
@@ -225,7 +226,7 @@ BOOL CCommuFieldTargetClearState::UpdateTargetClear(CCommuContext *context) {
                 donePokemon = mSelectedPokemon;
                 donePokemon->mIsStateSuspended = FALSE;
                 animPokemon = mSelectedPokemon;
-                animPokemon->SetAnim(1, 0);
+                animPokemon->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             }
             break;
         case COMMU_TARGET_CLEAR_STEP_DONE:
@@ -322,10 +323,10 @@ void CCommuFieldTargetClearState::CreateLineActors() {
         actor->SetData(data, NULL);
         actor->mObjectId = i | (ACTOR_GROUP_EVENT_ACTOR << 28);
         if (i == 0) {
-            actor->SetAnim(1, 0);
+            actor->SetAnim(TARGET_LINE_ANIM_HEAD, 0);
             sortKey += 0x60;
         } else {
-            actor->SetAnim(2, 0);
+            actor->SetAnim(TARGET_LINE_ANIM_SEGMENT, 0);
         }
         actor->mUsesFixedSortKey = TRUE;
         actor->mFixedSortKey = sortKey;

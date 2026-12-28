@@ -8,6 +8,7 @@
 #include "ov002/code_020e8a64.h"
 #include "ov002/code_020f88ac.h"
 #include "env_effect_ids.h"
+#include "actor_anims.h"
 
 BOOL FieldMapCollision::SweepCircleToPoint(struct Vec2 *point, struct Vec2 *center, s32 radius, struct Vec2 *movement,
                                            s32 *outFraction, struct Vec2 *outNormal) {
@@ -322,7 +323,7 @@ BOOL CFieldPokemon::ClearIconCodeIfSet() {
         if (state) {
             state->Reset();
         }
-        pokemon->SetAnim(1, 0);
+        pokemon->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
         pokemon->mMover.HoldPosition();
         return TRUE;
     }
@@ -341,7 +342,7 @@ BOOL CFieldPokemon::ClearIconCode() {
         if (state) {
             state->Reset();
         }
-        SetAnim(1, 0);
+        SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
         mMover.HoldPosition();
         return TRUE;
     }
@@ -540,11 +541,11 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
                 return;
             }
             mFieldFlags = mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
-            CActor::SetAnim(0x1000000, 1);
+            CActor::SetAnim(POKEMON_ANIM_VANISH, 1);
             mShownMoveState = SHOWN_MOVE_OUT;
             break;
         case SHOWN_MOVE_OUT:
-            if (mAnimId != 0x1000000) {
+            if (mAnimId != POKEMON_ANIM_VANISH) {
                 mShownMoveState = SHOWN_MOVE_SWITCH;
             } else if (mAnimPlayer.IsAnimEnded()) {
                 mShownMoveState = SHOWN_MOVE_SWITCH;
@@ -553,18 +554,18 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
         case SHOWN_MOVE_SWITCH:
             *&mShownPosition = mMover.mPosition;
             mFieldFlags = mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
-            CActor::SetAnim(0x4000000, 1);
+            CActor::SetAnim(POKEMON_ANIM_APPEAR, 1);
             mShownMoveState = SHOWN_MOVE_IN;
             break;
         case SHOWN_MOVE_IN:
-            if (mAnimId != 0x4000000) {
+            if (mAnimId != POKEMON_ANIM_APPEAR) {
                 mShownMoveState = SHOWN_MOVE_END;
             } else if (mAnimPlayer.IsAnimEnded()) {
                 mShownMoveState = SHOWN_MOVE_END;
             }
             break;
         case SHOWN_MOVE_END:
-            CActor::SetAnim(1, 1);
+            CActor::SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
             mShownMoveState = SHOWN_MOVE_IDLE;
             break;
         case 5:
@@ -581,7 +582,7 @@ static inline void StartHop(CFieldPokemon *pokemon, const struct Vec2 &start, co
     pokemon->SetFacingAngle(FX_Atan2Idx(pokemon->mHopYPerFrame, pokemon->mHopXPerFrame));
     pokemon->SetFacingMode(ACTOR_FACING_FIXED, NULL);
     pokemon->mFieldFlags = pokemon->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
-    pokemon->CActor::SetAnim(2, 1);
+    pokemon->CActor::SetAnim(FIELD_ACTOR_ANIM_WALK, 1);
 }
 void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
     struct Vec2 cur = mShownPosition;
@@ -619,7 +620,7 @@ void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
                     mShownPosition = dst;
                     mShownMoveState = SHOWN_MOVE_IDLE;
                     mFieldFlags = mFieldFlags & ~FIELD_ACTOR_ANIM_LOCKED;
-                    CActor::SetAnim(1, 0);
+                    CActor::SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                 } else {
                     mShownMoveState = SHOWN_MOVE_SWITCH;
                     mShownMoveFrames = 0xa;
@@ -635,7 +636,7 @@ void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
                     mShownMoveFrames = 0xa;
                     mShownMoveState = SHOWN_MOVE_IDLE;
                     mFieldFlags = mFieldFlags & ~FIELD_ACTOR_ANIM_LOCKED;
-                    CActor::SetAnim(1, 0);
+                    CActor::SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                 }
             } else {
                 mShownMoveFrames -= elapsedFrames;

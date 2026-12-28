@@ -16,6 +16,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 // CMultiPlayQuestResultScene::mState
 #define QUEST_RESULT_STATE_RESET 0
@@ -307,7 +308,7 @@ void CMultiPlayQuestResultScene::LoadFinalPokemonActor() {
         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0, 0, 0, 0, 0, 0);
     mFinalPokemonActor = new CActor();
     mFinalPokemonActor->SetData(actorData, 0);
-    mFinalPokemonActor->SetAnim(1, 0);
+    mFinalPokemonActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
     mFinalPokemonActor->SetPositionXY(0, -0x20000);
 }
 
@@ -322,7 +323,7 @@ void CMultiPlayQuestResultScene::LoadMemberActors() {
             ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);
-        mMemberActors[i]->SetAnim(0x20, 0);
+        mMemberActors[i]->SetAnim(PLAYER_ANIM_POSE, 0);
         mMemberActors[i]->SetPositionXY(mMemberPositions[i * 2] << 0xc, mMemberPositions[i * 2 + 1] << 0xc);
         mMemberActors[i]->mDrawImp.mPaletteNumber = mMemberAids[i];
         while (mMemberActors[i]->IsAnimPlaying()) {

@@ -34,6 +34,7 @@
 #include "sound_ids.h"
 #include "code_02074a94.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 void CFieldAuthoringEventState::Enter(CFieldContext *context) {
     for (s32 i = 0; i < 0x10; i++) {
@@ -179,7 +180,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
             }
             if (context->mScriptDismounts) {
                 (context->GetPlayer(-1))->ApplyPlayerData();
-                context->GetPlayer(-1)->SetAnim(1, 1);
+                context->GetPlayer(-1)->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
                 context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
                 gFieldPartyManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
                 gFieldPartyNpcManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
@@ -268,7 +269,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         partyNpc->SetData(actorData, context->GetPartyNpcVramBlock(i));
                         partyNpc->mObjectId = mPartyNpcObjectIds[i];
                         partyNpc->Enable();
-                        partyNpc->SetAnim(1, 0);
+                        partyNpc->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                         partyNpc->SetFacingAngle(0);
                         partyNpc->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                         partyNpc->SetTouchFunction((char *) mPartyNpcNames[i]);
@@ -307,7 +308,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         partyPokemon->Enable();
                         partyPokemon->SetPosition(context->GetPlayer(-1)->GetPosition());
                         partyPokemon->mHeightMotion.mBaseHeight = pokeParam->mBaseHeight << 12;
-                        partyPokemon->SetAnim(1, 0);
+                        partyPokemon->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                         partyPokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                         partyPokemon->SetTouchRect(pokeParam->mBodyX, pokeParam->mBodyY, pokeParam->mBodyWidth,
                                                    pokeParam->mBodyHeight);
@@ -331,7 +332,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         eventActor->SetPosition(&playerPosition);
                         eventActor->SetData(actorData, NULL);
                         eventActor->mObjectId = i | (ACTOR_GROUP_EVENT_ACTOR << 28);
-                        eventActor->SetAnim(1, 0);
+                        eventActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                         eventActor->SetFacingAngle(0);
                         eventActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                         eventActor->mDrawImp.mPolygonId = 8;
@@ -437,7 +438,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     partyPokemon->Enable();
                     partyPokemon->SetPosition(context->GetPlayer(-1)->GetPosition());
                     partyPokemon->mHeightMotion.mBaseHeight = pokeParam->mBaseHeight << 12;
-                    partyPokemon->SetAnim(1, 0);
+                    partyPokemon->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                     partyPokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                     partyPokemon->SetTouchRect(pokeParam->mBodyX, pokeParam->mBodyY, pokeParam->mBodyWidth,
                                                pokeParam->mBodyHeight);
@@ -461,7 +462,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     partyNpc->SetData(actorData, context->GetPartyNpcVramBlock(i));
                     partyNpc->mObjectId = mPartyNpcObjectIds[i];
                     partyNpc->Enable();
-                    partyNpc->SetAnim(1, 0);
+                    partyNpc->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                     partyNpc->SetFacingAngle(0);
                     partyNpc->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                     partyNpc->SetTouchFunction((char *) mPartyNpcNames[i]);
@@ -479,7 +480,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     eventActor->SetPosition(&playerPosition);
                     eventActor->SetData(actorData, NULL);
                     eventActor->mObjectId = mLoadingRequest | (ACTOR_GROUP_EVENT_ACTOR << 28);
-                    eventActor->SetAnim(1, 0);
+                    eventActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                     eventActor->SetFacingAngle(0);
                     eventActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                     eventActor->mDrawImp.mPolygonId = 8;

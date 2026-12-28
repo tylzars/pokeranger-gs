@@ -3,6 +3,7 @@
 #include "ov003/code_020e8508.h"
 #include "ov003/code_020ed44c.h"
 #include "ov003/code_020dd640.h"
+#include "actor_anims.h"
 
 BOOL CCapturePlayer::ExecCircleCommand(union CaptureCommandArgs *command) {
     CCapturePlayer *self = this;
@@ -220,7 +221,7 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
             } else {
                 mChargeAnimStep = CAPTURE_CHARGE_ANIM_PLAY;
                 mChargeAnimFrames = 0;
-                mChargeEffect.SetAnim(1, 1);
+                mChargeEffect.SetAnim(CHARGE_EFFECT_ANIM_BURST, 1);
                 mChargeEffect.mAlpha = 0x1f;
             }
             break;

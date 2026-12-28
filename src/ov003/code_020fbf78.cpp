@@ -13,6 +13,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 struct CapturePokemonParam;
 
@@ -96,7 +97,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                     (gCaptureActorDataManage.FindData(mCaptureParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0xff,
                                                       ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL)),
                     NULL);
-                mPokemonActor->SetAnim(1, 1);
+                mPokemonActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 1);
                 mPokemonActor->SetPositionXY(0x80000, 0x60000);
                 mPokemonActor->Disable();
                 gSoundManager.ResetToCommonGroup();
@@ -247,7 +248,7 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
                 if (newValue > maxValue) {
                     newValue = maxValue;
                 }
-                mPokemonActor->SetAnim(0x10, 0);
+                mPokemonActor->SetAnim(POKEMON_ANIM_SKILL_1_USE, 0);
                 mRecoveryActor->SetAnim(1, 0);
                 position = mPokemonActor->GetPosition();
                 mRecoveryActor->SetPositionXY(position->mX, mPokemonActor->GetPosition()->mY);
@@ -267,7 +268,7 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
                 mReleaseFrames = frames;
                 if (frames == 3) {
                     pokemonActor = mPokemonActor;
-                    pokemonActor->SetAnim(1, 0);
+                    pokemonActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                     recoveryActor = mRecoveryActor;
                     recoveryActor->Disable();
                     gSoundManager.StopSeqArc(SE_ACT_ELECTRIC_04, 0);
@@ -322,7 +323,7 @@ BOOL CCaptureCheckReleaseState::UpdatePokemonMoveOff() {
         moveActor->StartMoveBySpeed(&target, 0x3000);
         mPokemonActor->SetFacingAngle(0x6000);
         animActor = mPokemonActor;
-        animActor->SetAnim(2, 0);
+        animActor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
         mPokemonActor->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
         soundManager->StartStreamTwin(mPokeParam->mBrowserNumber, 0x40);
         mMoveOffStep = CAPTURE_MOVE_OFF_STEP_RUN;

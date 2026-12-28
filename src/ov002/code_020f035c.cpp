@@ -3,6 +3,7 @@
 #include "ov002/code_020f09e0.h"
 #include "fx_mtx44.h"
 #include "sound_ids.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectMine::CFieldTargetObjectMine() {}
 
@@ -27,7 +28,7 @@ s32 CFieldTargetObjectMine::UpdateTargetObject(s32 frames) {
         case TARGET_STATE_TURNING_OFF:
             isEndAnimDone = mAnimPlayer.mCommandPos == NULL;
             if (isEndAnimDone != FALSE) {
-                SetAnim(0x10, 0);
+                SetAnim(TARGET_OBJECT_ANIM_OFF, 0);
                 mState = TARGET_STATE_OFF;
             }
             break;
@@ -146,7 +147,7 @@ void CFieldTargetObjectMine::UpdateShownAndHit(CFieldContext *context) {
     offset.mX = playerPosition->mX - position->mX;
     offset.mY = playerPosition->mY - position->mY;
     NormalizeVector(&offset);
-    if (player->KnockBack(offset.mX, offset.mY, 0x14, 5, 0x1e, 0x10) == 0) {
+    if (player->KnockBack(offset.mX, offset.mY, 0x14, 5, 0x1e, PLAYER_ANIM_KNOCKBACK) == 0) {
         return;
     }
     StartSeqArcByDistance(SE_COM_DAMAGE_01);

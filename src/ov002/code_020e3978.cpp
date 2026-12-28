@@ -7,6 +7,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CFieldChargeState::CFieldChargeState() {}
 
@@ -135,7 +136,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetPosition(mPokemon->GetPosition());
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
-            mActor->SetAnim(1, 0);
+            mActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             mActor->SetFacingAngle(0x6000);
             mActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             if (context->mMapKind == MAP_KIND_UNDERSEA) {
@@ -158,7 +159,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemon->StartPokemonStream();
             mPokemon->Disable();
             mActor->Enable();
-            mActor->SetAnim(8, 0);
+            mActor->SetAnim(POKEMON_ANIM_SKILL_1_START, 0);
             mWaitFrames = 0;
             mState = CHARGE_STATE_WAIT_POSE;
             break;
@@ -171,7 +172,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
                     return;
                 }
             }
-            mActor->SetAnim(16, 0);
+            mActor->SetAnim(POKEMON_ANIM_SKILL_1_USE, 0);
             mNewGaugeValue = context->GetGauge(-1) + GetGaugeRecovery(mFieldMoveLevel);
             context->mPlayerGauge->SetGaugeValueWithEffect(mFieldMoveLevel, mNewGaugeValue);
             gSoundManager.StartSeqArc(SE_COM_CHARGE_01);
@@ -185,7 +186,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             context->SetGauge((u8) (mNewGaugeValue > 0xff ? 0xff : mNewGaugeValue), -1);
             mPokemon->Enable();
             mActor->Disable();
-            mPokemon->SetAnim(1, 0);
+            mPokemon->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             gSoundManager.StopSeqArc(SE_COM_CHARGE_01, 0);
             mState = CHARGE_STATE_CAMERA_BACK;
             break;

@@ -7,6 +7,7 @@
 #include "game_files.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CWaterPlayer::CWaterPlayer() : mMoveState(WATER_PLAYER_MOVE_CONTROL) {
     mStateFrames = 0;
@@ -144,7 +145,7 @@ s32 CWaterPlayer::UpdateKnockback() {
     mStateFrames = frames;
     if (frames <= 0) {
         mStateFrames = result;
-        SetAnim(1, result);
+        SetAnim(WATER_PLAYER_ANIM_NORMAL, result);
         angle = mBaseAngle;
         sine = FX_SinIdx(angle);
         mDrawImp.mAngle = angle;
@@ -234,10 +235,10 @@ BOOL CWaterPlayer::TakeDamage(s32 knockback, s32 damage) {
             context = &gWaterContextObject;
             if (gWaterContextObject.mIsUpward != FALSE) {
                 mMoveDistanceY = knockback;
-                SetAnim(2, 0);
+                SetAnim(WATER_PLAYER_ANIM_KNOCKBACK_UPWARD, 0);
             } else {
                 mMoveDistanceY = -knockback;
-                SetAnim(4, 0);
+                SetAnim(WATER_PLAYER_ANIM_KNOCKBACK_DOWNWARD, 0);
             }
             oldGauge = mGaugeValue;
             newGauge = oldGauge - damage;
@@ -272,7 +273,7 @@ static inline CActor *GetIconByIndex(CActor *actors, s32 index) {
 void CWaterPlayer::Init(s32 x, s32 y) {
     Enable();
     mMoveState = WATER_PLAYER_MOVE_CONTROL;
-    SetAnim(1, 0);
+    SetAnim(WATER_PLAYER_ANIM_NORMAL, 0);
     SetFacingAngle(0x2000);
     SetPositionXY(x, y);
     mBaseAngle = 0;

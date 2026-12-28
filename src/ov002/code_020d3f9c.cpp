@@ -25,6 +25,7 @@
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
 #include "gx_blend_planes.h"
+#include "actor_anims.h"
 
 void CFieldContext::SetFieldContext() {
     gFieldContext = this;
@@ -871,7 +872,7 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
             playerFileId, 0x40b9b, ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0, 0, 0, 0, 0, 0);
         mPlayer->ApplyPlayerData();
         loadedPlayer = mPlayer;
-        loadedPlayer->SetAnim(1, 0);
+        loadedPlayer->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
         if (params->mMapKind == MAP_KIND_UNDERSEA) {
             mPlayer->EnableFootSteps(0x1cc, 0x40);
             footStepPlayer = mPlayer;
@@ -933,7 +934,7 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
                 tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(floorPlayer->GetPosition()));
                 if (tile == FLOOR_TILE_CLIMB || tile == FLOOR_TILE_CLIMB_OTHER) {
                     animatedPlayer = mPlayer;
-                    animatedPlayer->SetAnim(0x40000, 0);
+                    animatedPlayer->SetAnim(PLAYER_ANIM_CLIMB, 0);
                     lockedPlayer = mPlayer;
                     lockedPlayer->mFieldFlags = lockedPlayer->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
                     gSaveData.GetBlock()->mIsPartyHidden = TRUE;
@@ -1184,7 +1185,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 targetObject->SetPositionXY(objectEntry->mX << 12, objectEntry->mY << 12);
                 targetObject->SetData(objectData, NULL);
                 targetObject->Enable();
-                targetObject->SetAnim(1, 0);
+                targetObject->SetAnim(TARGET_OBJECT_ANIM_IDLE, 0);
                 targetObject->SetFacingAngle(0);
                 targetObject->mDrawImp.mPolygonId = 7;
                 targetObject->SetTouchRect(objectParam->mBodyX, objectParam->mBodyY, objectParam->mBodyWidth,
@@ -1255,7 +1256,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
 
                 wildPokemon->ResetScriptAndParam();
                 loadFlags = 3;
-                animId = 1;
+                animId = FIELD_ACTOR_ANIM_STAND;
                 behaviorOrHasRects = 0;
                 firstLimit = enemyEntry->mFirstBehaviorWeight;
                 secondLimit = firstLimit + enemyEntry->mSecondBehaviorWeight;
@@ -1516,7 +1517,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 npc->SetData(npcData, NULL);
                 npc->Enable();
                 npc->SetFacingMode(ACTOR_FACING_MOVE, NULL);
-                npc->SetAnim(1, 0);
+                npc->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                 SetActorShadowScale(npc, shadowScale);
                 npc->SetFacingAngle((u16) ((npcEntry->mFacingQuarter + 1) << 14));
                 npc->mScriptNumber = npcEntry->mScriptNumber;
@@ -2084,7 +2085,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             partner->Enable();
             partner->SetPosition(GetPlayer(-1)->GetPosition());
             partner->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
-            partner->SetAnim(1, 0);
+            partner->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             partner->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             partner->SetFacingAngle(0x4000);
             partner->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
@@ -2124,7 +2125,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             follower->Enable();
             follower->SetPosition(GetPlayer(-1)->GetPosition());
             follower->mHeightMotion.mBaseHeight = memberParam->mBaseHeight << 12;
-            follower->SetAnim(1, 0);
+            follower->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             follower->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             follower->SetFacingAngle(0x4000);
             follower->SetTouchRect(memberParam->mBodyX, memberParam->mBodyY, memberParam->mBodyWidth,
@@ -2164,7 +2165,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             follower->SetTouchFunction(gSaveData.GetBlock()->mPartyNpcNames[i]);
             follower->Enable();
             follower->SetPosition(GetPlayer(-1)->GetPosition());
-            follower->SetAnim(1, 0);
+            follower->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             follower->SetFacingMode(ACTOR_FACING_MOVE, NULL);
             follower->SetFacingAngle(0x4000);
             ((CFieldNpc *) follower)->SetTouchRect(-0x10, -0x20, 0x20, 0x30);
@@ -2233,7 +2234,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 mPartnerPokemon->mPokeParam = partnerParam;
                 mPartnerPokemon->SetPosition(GetPlayer(-1)->GetPosition());
                 mPartnerPokemon->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
-                mPartnerPokemon->SetAnim(1, 0);
+                mPartnerPokemon->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                 mPartnerPokemon->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                 mPartnerPokemon->SetFacingAngle(0x4000);
                 mPartnerPokemon->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
@@ -2292,7 +2293,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 member->mPokeParam = pokeParam;
                 member->SetPosition(GetPlayer(-1)->GetPosition());
                 member->mHeightMotion.mBaseHeight = pokeParam->mBaseHeight << 12;
-                member->SetAnim(1, 0);
+                member->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                 member->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                 member->SetFacingAngle(0x4000);
                 member->SetTouchRect(pokeParam->mBodyX, pokeParam->mBodyY, pokeParam->mBodyWidth,
@@ -2345,7 +2346,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 npcActor->SetTouchFunction(gSaveData.GetBlock()->mPartyNpcNames[mPartyLoadIndex]);
                 CFieldPlayer *player = GetPlayer(-1);
                 npcActor->SetPosition(player->GetPosition());
-                npcActor->SetAnim(1, 0);
+                npcActor->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                 npcActor->SetFacingMode(ACTOR_FACING_MOVE, NULL);
                 npcActor->SetFacingAngle(0x4000);
                 ((CFieldNpc *) npcActor)->SetTouchRect(-16, -32, 32, 48);

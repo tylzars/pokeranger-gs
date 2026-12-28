@@ -10,6 +10,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CWaterInfoState gWaterInfoState;
 
@@ -43,7 +44,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
         mTexts[0].PrintText(0, 0x80, 0x50, 1, message, 1);
         PrintCenteredMessage(1, 0x60, 5);
         PrintCenteredMessage(1, 0x50, 6);
-        mActor.SetAnim(2, 0);
+        mActor.SetAnim(WATER_INFO_ANIM_START, 0);
         mActor.SetPositionXY(0x50000, 0x80000);
         GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
         mNextVisiblePlanes = 5;
@@ -54,7 +55,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
         mTexts[0].PrintText(0, 0x80, 0x10, 1, message, 1);
         PrintCenteredMessage(1, 0x20, 3);
         PrintCenteredMessage(1, 0x10, 4);
-        mActor.SetAnim(1, 0);
+        mActor.SetAnim(WATER_INFO_ANIM_CLEAR, 0);
         mActor.SetPositionXY(0x60000, 0x70000);
         GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2);
         mNextVisiblePlanes = 3;

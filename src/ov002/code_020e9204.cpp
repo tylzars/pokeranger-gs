@@ -2,6 +2,7 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "fx_mtx44.h"
 #include "main/code_02003060.h"
+#include "actor_anims.h"
 
 void CFieldCompanionState::Init() {
     mStateFlags = mStateFlags | POKEMON_STATE_FLAG_ACTIVE;
@@ -44,7 +45,8 @@ void CFieldCompanionState::Update(s32 frameStep, CFieldPokemon *pokemon) {
             animId = pokemon->mAnimId;
             pokemonParam = pokemon->mPokeParam;
 
-            if (animId != 0x80000 && (pokemonParam->mStartAnim < 0 || 8 << pokemonParam->mStartAnim != animId) &&
+            if (animId != POKEMON_ANIM_PICHU_IDLE &&
+                (pokemonParam->mStartAnim < 0 || 8 << pokemonParam->mStartAnim != animId) &&
                 (pokemonParam->mMainAnim < 0 || 8 << pokemonParam->mMainAnim != animId) &&
                 (pokemonParam->mEndAnim < 0 || 8 << pokemonParam->mEndAnim != animId)) {
                 SetFollowAnim(pokemon, 1);
@@ -136,7 +138,7 @@ void CFieldCompanionState::FollowPokemonAhead(CFieldPokemon *pokemon, s32 frameS
     mFollowTrail.AddPoint(followedPosition);
     distance = ComputeApproxLength(followedPosition->mX - pokemon->mMover.mPosition.mX,
                                    followedPosition->mY - pokemon->mMover.mPosition.mY);
-    if (pokemon->mAnimId == 1) {
+    if (pokemon->mAnimId == FIELD_ACTOR_ANIM_STAND) {
         leaderPosition = mFollowTrail.GetActorPosition(mFollowTrail.mLeader);
         if (ComputeApproxLength(leaderPosition->mX - pokemon->mMover.mPosition.mX,
                                 leaderPosition->mY - pokemon->mMover.mPosition.mY) < distance) {

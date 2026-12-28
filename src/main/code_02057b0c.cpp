@@ -5,6 +5,7 @@
 #include "main/code_02022000.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 // the gauge in use (see CreatePlayerGauge)
 CPlayerGauge *gPlayerGauge;
@@ -173,14 +174,14 @@ void CPlayerGauge::UpdateGauge(s32 frames) {
             if (mKind == PLAYER_GAUGE_KIND_COMMU) {
                 SetButtonVariant(mButtonVariant == 0);
             }
-            mRightButton.SetAnim(1, 0);
+            mRightButton.SetAnim(PLAYER_GAUGE_BUTTON_ANIM_IDLE, 0);
         }
     }
     if (mLeftPressTimer != 0) {
         mLeftPressTimer--;
         if (mLeftPressTimer == 0) {
             mLeftPressTimer = 0;
-            mLeftButton.SetAnim(1, 0);
+            mLeftButton.SetAnim(PLAYER_GAUGE_BUTTON_ANIM_IDLE, 0);
         }
     }
     mParts[0].Update(frames);
@@ -324,34 +325,34 @@ BOOL CPlayerGauge::TryFinishLoad() {
     mParts[0].SetData(frameData, NULL);
     mParts[0].mUsesFixedSortKey = TRUE;
     mParts[1].SetData(frameData, NULL);
-    mParts[1].SetAnim(4, 0);
+    mParts[1].SetAnim(PLAYER_GAUGE_FRAME_ANIM_FILL_HIGH, 0);
     mParts[1].mUsesFixedSortKey = TRUE;
     mParts[2].SetData(frameData, NULL);
-    mParts[2].SetAnim(2, 0);
+    mParts[2].SetAnim(PLAYER_GAUGE_FRAME_ANIM_EMPTY, 0);
     mParts[2].mUsesFixedSortKey = TRUE;
     mParts[2].mAlpha = 0x18;
     mParts[2].mDrawImp.mPolygonId = 0x27;
     mParts[3].SetData(frameData, NULL);
-    mParts[3].SetAnim(0x200, 0);
+    mParts[3].SetAnim(PLAYER_GAUGE_FRAME_ANIM_EMPTY_BLINK, 0);
     mParts[3].mUsesFixedSortKey = TRUE;
     mParts[3].mDrawImp.mPolygonId = 0x26;
     mParts[4].SetData(frameData, NULL);
-    mParts[4].SetAnim(8, 0);
+    mParts[4].SetAnim(PLAYER_GAUGE_FRAME_ANIM_FILL_LOW, 0);
     mParts[4].mUsesFixedSortKey = TRUE;
     mParts[5].SetData(frameData, NULL);
-    mParts[5].SetAnim(0x20, 0);
+    mParts[5].SetAnim(PLAYER_GAUGE_FRAME_ANIM_SMALL_EMPTY, 0);
     mParts[5].mUsesFixedSortKey = TRUE;
     mParts[5].mDrawImp.mPolygonId = 0x27;
     mParts[5].mAlpha = 0x18;
     mParts[8].SetData(frameData, NULL);
-    mParts[8].SetAnim(0x400, 0);
+    mParts[8].SetAnim(PLAYER_GAUGE_FRAME_ANIM_SMALL_EMPTY_BLINK, 0);
     mParts[8].mUsesFixedSortKey = TRUE;
     mParts[8].mDrawImp.mPolygonId = 0x26;
     mParts[6].SetData(frameData, NULL);
-    mParts[6].SetAnim(0x40, 0);
+    mParts[6].SetAnim(PLAYER_GAUGE_FRAME_ANIM_SMALL_FILL_LOW, 0);
     mParts[6].mUsesFixedSortKey = TRUE;
     mParts[7].SetData(frameData, NULL);
-    mParts[7].SetAnim(0x40, 0);
+    mParts[7].SetAnim(PLAYER_GAUGE_FRAME_ANIM_SMALL_FILL_LOW, 0);
     mParts[7].mUsesFixedSortKey = TRUE;
     switch (mKind) {
         case PLAYER_GAUGE_KIND_FIELD:
@@ -374,24 +375,24 @@ BOOL CPlayerGauge::TryFinishLoad() {
             }
             break;
     }
-    mLeftButton.SetAnim(1, 1);
+    mLeftButton.SetAnim(PLAYER_GAUGE_BUTTON_ANIM_IDLE, 1);
     mLeftButton.mUsesFixedSortKey = TRUE;
-    mRightButton.SetAnim(1, 1);
+    mRightButton.SetAnim(PLAYER_GAUGE_BUTTON_ANIM_IDLE, 1);
     mRightButton.mUsesFixedSortKey = TRUE;
     mValueEffect.mUsesFixedSortKey = TRUE;
     SetSmall(FALSE);
     SetSortKey(mSortKey);
     mParts[9].SetData(separatorData, NULL);
-    mParts[9].SetAnim(0x400, 0);
+    mParts[9].SetAnim(NUMBER_ANIM_SYMBOL, 0);
     mParts[9].mUsesFixedSortKey = TRUE;
     mValueDigits.mFirstDigitAnim = 0;
     mMaxDigits.mFirstDigitAnim = 0xb;
     for (i = 0; i < 5; i++) {
         mTimeDigits[i].SetData(timeDigitData, NULL);
         mTimeDigits[i].mUsesFixedSortKey = TRUE;
-        mTimeDigits[i].SetAnim(1, 1);
+        mTimeDigits[i].SetAnim(NUMBER_ANIM_DIGIT_0, 1);
     }
-    mTimeDigits[2].SetAnim(0x800, 0);
+    mTimeDigits[2].SetAnim(GAUGE_TIME_DIGITS_ANIM_COLON, 0);
     mLoadStatus = PLAYER_GAUGE_LOAD_DONE;
     return TRUE;
 }
@@ -615,11 +616,11 @@ void CPlayerGauge::Draw() {
     if (mIsSmall == FALSE) {
         mParts[0].Draw();
         if (mGaugeRatio <= 0x333) {
-            mParts[1].SetAnim(8, 0);
+            mParts[1].SetAnim(PLAYER_GAUGE_FRAME_ANIM_FILL_LOW, 0);
         } else if (mGaugeRatio <= 0x666) {
-            mParts[1].SetAnim(0x80, 0);
+            mParts[1].SetAnim(PLAYER_GAUGE_FRAME_ANIM_FILL_MIDDLE, 0);
         } else {
-            mParts[1].SetAnim(4, 0);
+            mParts[1].SetAnim(PLAYER_GAUGE_FRAME_ANIM_FILL_HIGH, 0);
         }
         mParts[1].Update(1);
         mParts[1].Draw();
@@ -667,9 +668,9 @@ void CPlayerGauge::Draw() {
         }
         if (mGaugeRatio <= 0x666) {
             if (mGaugeRatio <= 0x333) {
-                mParts[7].SetAnim(0x40, 0);
+                mParts[7].SetAnim(PLAYER_GAUGE_FRAME_ANIM_SMALL_FILL_LOW, 0);
             } else {
-                mParts[7].SetAnim(0x100, 0);
+                mParts[7].SetAnim(PLAYER_GAUGE_FRAME_ANIM_SMALL_FILL_MIDDLE, 0);
             }
             mParts[7].Draw();
         }
@@ -801,10 +802,10 @@ void CPlayerGauge::SetButtonVariant(u8 variant) {
                 }
                 mLeftButton.SetData(leftData, NULL);
                 if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) != 0) {
-                    mLeftButton.SetAnim(1, 1);
+                    mLeftButton.SetAnim(PLAYER_GAUGE_BUTTON_ANIM_IDLE, 1);
                     return;
                 }
-                mLeftButton.SetAnim(4, 1);
+                mLeftButton.SetAnim(PLAYER_GAUGE_BUTTON_ANIM_DISABLED, 1);
                 break;
             case 1:
                 otherLeftData = mButtonData[2];
@@ -813,10 +814,10 @@ void CPlayerGauge::SetButtonVariant(u8 variant) {
                 }
                 mLeftButton.SetData(otherLeftData, NULL);
                 if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) != 0) {
-                    mLeftButton.SetAnim(1, 1);
+                    mLeftButton.SetAnim(PLAYER_GAUGE_BUTTON_ANIM_IDLE, 1);
                     return;
                 }
-                mLeftButton.SetAnim(4, 1);
+                mLeftButton.SetAnim(PLAYER_GAUGE_BUTTON_ANIM_DISABLED, 1);
                 break;
         }
     } else {
@@ -828,7 +829,7 @@ void CPlayerGauge::SetButtonVariant(u8 variant) {
                 }
                 mRightButton.SetData(rightData, NULL);
                 rightButton = &mRightButton;
-                rightButton->SetAnim(1, 1);
+                rightButton->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_IDLE, 1);
                 break;
             case 1:
                 otherRightData = mButtonData[1];
@@ -837,7 +838,7 @@ void CPlayerGauge::SetButtonVariant(u8 variant) {
                 }
                 mRightButton.SetData(otherRightData, NULL);
                 otherRightButton = &mRightButton;
-                otherRightButton->SetAnim(1, 1);
+                otherRightButton->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_IDLE, 1);
                 break;
         }
     }
@@ -858,12 +859,12 @@ void CPlayerGauge::SetButtonEnabled(s32 button, s32 enabled) {
         if (enabled == TRUE) {
             mDisabledButtons = mDisabledButtons & ~PLAYER_GAUGE_DISABLE_LEFT;
             leftButton = &mLeftButton;
-            leftButton->SetAnim(1, 1);
+            leftButton->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_IDLE, 1);
         } else {
             mDisabledButtons = mDisabledButtons | PLAYER_GAUGE_DISABLE_LEFT;
-            if (mLeftButton.HasAnim(4) != 0) {
+            if (mLeftButton.HasAnim(PLAYER_GAUGE_BUTTON_ANIM_DISABLED) != 0) {
                 disabledLeftButton = &mLeftButton;
-                disabledLeftButton->SetAnim(4, 1);
+                disabledLeftButton->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_DISABLED, 1);
             }
         }
     }
@@ -873,15 +874,15 @@ void CPlayerGauge::SetButtonEnabled(s32 button, s32 enabled) {
     if (enabled == TRUE) {
         mDisabledButtons = mDisabledButtons & ~PLAYER_GAUGE_DISABLE_RIGHT;
         rightButton = &mRightButton;
-        rightButton->SetAnim(1, 1);
+        rightButton->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_IDLE, 1);
         return;
     }
     mDisabledButtons = mDisabledButtons | PLAYER_GAUGE_DISABLE_RIGHT;
-    if (mRightButton.HasAnim(4) == 0) {
+    if (mRightButton.HasAnim(PLAYER_GAUGE_BUTTON_ANIM_DISABLED) == 0) {
         return;
     }
     disabledRightButton = &mRightButton;
-    disabledRightButton->SetAnim(4, 1);
+    disabledRightButton->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_DISABLED, 1);
 }
 
 BOOL CPlayerGauge::IsButtonEnabled(s32 button) {
@@ -906,10 +907,10 @@ void CPlayerGauge::SetSmall(BOOL isSmall) {
     mIsSmall = isSmall;
     frame = &mParts[0];
     if (isSmall == 0) {
-        frame->SetAnim(1, 1);
+        frame->SetAnim(PLAYER_GAUGE_FRAME_ANIM_FULL, 1);
         return;
     }
-    frame->SetAnim(0x10, 1);
+    frame->SetAnim(PLAYER_GAUGE_FRAME_ANIM_SMALL, 1);
 }
 
 void CPlayerGauge::SetTimeLeft(s32 frames) {
@@ -1017,7 +1018,7 @@ s32 CPlayerGauge::CheckButtonTouch(struct Vec2 *point, s32 press) {
                         sound->StartSeqArc(leftSeqArc);
                     }
                     leftActor = &mLeftButton;
-                    leftActor->SetAnim(2, 1);
+                    leftActor->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_PRESSED, 1);
                     mLeftPressTimer = 0xa;
                 }
                 return PLAYER_GAUGE_BUTTON_LEFT;
@@ -1040,7 +1041,7 @@ s32 CPlayerGauge::CheckButtonTouch(struct Vec2 *point, s32 press) {
                         sound->StartSeqArc(rightSeqArc);
                     }
                     rightActor = &mRightButton;
-                    rightActor->SetAnim(2, 1);
+                    rightActor->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_PRESSED, 1);
                     mRightPressTimer = 0xa;
                 }
                 return PLAYER_GAUGE_BUTTON_RIGHT;
@@ -1082,7 +1083,7 @@ s32 CPlayerGauge::CheckEnabledButtonTouch(struct Vec2 *point, s32 press) {
                     sound->StartSeqArc(leftSeqArc);
                 }
                 leftActor = &mLeftButton;
-                leftActor->SetAnim(2, 0);
+                leftActor->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_PRESSED, 0);
                 mLeftPressTimer = 0xa;
             }
             return PLAYER_GAUGE_BUTTON_LEFT;
@@ -1102,7 +1103,7 @@ s32 CPlayerGauge::CheckEnabledButtonTouch(struct Vec2 *point, s32 press) {
                     sound->StartSeqArc(rightSeqArc);
                 }
                 rightActor = &mRightButton;
-                rightActor->SetAnim(2, 0);
+                rightActor->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_PRESSED, 0);
                 mRightPressTimer = 0xa;
             }
             return PLAYER_GAUGE_BUTTON_RIGHT;
@@ -1133,7 +1134,7 @@ void CPlayerGauge::PressButton(s32 button) {
             sound->StartSeqArc(leftSeqArc);
         }
         leftActor = &mLeftButton;
-        leftActor->SetAnim(2, 0);
+        leftActor->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_PRESSED, 0);
         mLeftPressTimer = 0xa;
     }
     if (button != PLAYER_GAUGE_BUTTON_RIGHT) {
@@ -1144,7 +1145,7 @@ void CPlayerGauge::PressButton(s32 button) {
         sound->StartSeqArc(rightSeqArc);
     }
     rightActor = &mRightButton;
-    rightActor->SetAnim(2, 0);
+    rightActor->SetAnim(PLAYER_GAUGE_BUTTON_ANIM_PRESSED, 0);
     mRightPressTimer = 0xa;
 }
 
@@ -1209,7 +1210,7 @@ BOOL NumberActors::Load(s32 fileId, CActorDataManage *actorDataManage, s32 flags
     for (i = 0; i < mDigitCount; i++) {
         mDigits[i].SetData(data, NULL);
         mDigits[i].mUsesFixedSortKey = TRUE;
-        mDigits[i].SetAnim(1, 1);
+        mDigits[i].SetAnim(NUMBER_ANIM_DIGIT_0, 1);
     }
     mIsLoaded = TRUE;
     mDigitSpacing = 0;
@@ -1232,7 +1233,7 @@ BOOL NumberActors::TryFinishLoad(s32 fileId, CActorDataManage *actorDataManage, 
     for (i = 0; i < mDigitCount; i++) {
         mDigits[i].SetData(data, NULL);
         mDigits[i].mUsesFixedSortKey = TRUE;
-        mDigits[i].SetAnim(1, 1);
+        mDigits[i].SetAnim(NUMBER_ANIM_DIGIT_0, 1);
     }
     mIsLoaded = TRUE;
     mDigitSpacing = 0;
@@ -1296,7 +1297,7 @@ void NumberActors::Draw() {
         return;
     }
     for (drawCount = mDigitCount - 1; drawCount > 0; drawCount--) {
-        if (mShowsLeadingZeros != FALSE || mDigits[drawCount].mAnimId != 1) {
+        if (mShowsLeadingZeros != FALSE || mDigits[drawCount].mAnimId != NUMBER_ANIM_DIGIT_0) {
             drawCount++;
             break;
         }

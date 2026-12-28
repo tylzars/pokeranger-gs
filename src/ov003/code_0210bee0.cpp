@@ -12,6 +12,7 @@
 #include "sound_ids.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 typedef enum { GX_BG_COLORMODE_16 = 0, GX_BG_COLORMODE_256 = 1 } GXBGColorMode;
 
@@ -217,7 +218,7 @@ void CSkyPlayer::PlayAnimSound() {
 
     if (mIsVariant == TRUE) {
         animId = mRequestedAnimId;
-        if (animId != 0x100000 && animId != 0x400000) {
+        if (animId != SKY_PLAYER_ANIM_FLY && animId != SKY_PLAYER_ANIM_TURN) {
             return;
         }
         if (mAnimPlayer.mElapsedTime != 0x12000) {
@@ -226,7 +227,7 @@ void CSkyPlayer::PlayAnimSound() {
         gSoundManager.StartSeqArc(SE_FLD_SKY_FLAP_01);
         return;
     }
-    if (mRequestedAnimId != 0x100000) {
+    if (mRequestedAnimId != SKY_PLAYER_ANIM_FLY) {
         return;
     }
     if (CountSeqArcPlayers(0, 0x1c6) != 0) {
@@ -256,7 +257,7 @@ void CSkyPlayer::UpdateRequestedAnimSequence() {
     }
     turnDirection = mTurnInPlace;
     if (turnDirection != 0) {
-        if (mRequestedAnimId == 0x100000) {
+        if (mRequestedAnimId == SKY_PLAYER_ANIM_FLY) {
             turnSequence = mAnimSequence;
             if (turnDirection == SKY_PLAYER_TURN_YAW_PLUS) {
                 if (turnSequence != 3) {

@@ -2,6 +2,7 @@
 #include "ov002/code_020f09e0.h"
 #include "main/code_02003060.h"
 #include "main/code_0205ea50.h"
+#include "actor_anims.h"
 
 CFieldTargetObjectStayRock::CFieldTargetObjectStayRock() {}
 
@@ -120,5 +121,5 @@ void CFieldTargetObjectStayRockExplosion::UpdateLocally(CFieldContext *context, 
     Vec2 offset = *pushedPosition;
     offset.mX -= ((mBlockShape.mRect.mX + (mBlockShape.mRect.mWidth >> 1)));
     offset.mY -= ((mBlockShape.mRect.mY + (mBlockShape.mRect.mHeight >> 1)));
-    player->KnockBack(offset.mX, offset.mY, 0x14, mPlacementValue1, 0x1e, 0x10);
+    player->KnockBack(offset.mX, offset.mY, 0x14, mPlacementValue1, 0x1e, PLAYER_ANIM_KNOCKBACK);
 }

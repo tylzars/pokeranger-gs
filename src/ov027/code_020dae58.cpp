@@ -30,6 +30,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "actor_anims.h"
 
 CRangerNetScene::CRangerNetScene()
     : CMultiPlayMenuScene(TRUE), mBackupManager(NULL), mState(RANGER_NET_SCENE_INIT), mIsInputEnabled(FALSE),
@@ -2518,7 +2519,7 @@ void RangerNetBanner::Update() {
             if (HasFlag(RANGER_NET_BANNER_STOP_REQUESTED) && x >= -100 && x <= 0) {
                 ClearFlags(RANGER_NET_BANNER_ACTOR_MOVING | RANGER_NET_BANNER_STOP_REQUESTED);
                 mScene->StartSeqArcWrapper(SE_EVE_COMPLETE);
-                mScrollActor->SetAnim(0x20, 0);
+                mScrollActor->SetAnim(PLAYER_ANIM_POSE, 0);
                 mScrollActor->SetFacingAngle(0x4000);
             }
             if (++mScrollFrames >= 240) {
@@ -2637,7 +2638,7 @@ void RangerNetBanner::Draw() {
 
 void RangerNetBanner::StartScroll() {
     SetFlags(RANGER_NET_BANNER_ACTOR_SHOWN | RANGER_NET_BANNER_ACTOR_MOVING);
-    mScrollActor->SetAnim(2, 0);
+    mScrollActor->SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
     mScrollActor->SetFacingAngle(0x8000);
     mScrollFrames = 0;
 }

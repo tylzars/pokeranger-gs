@@ -8,6 +8,7 @@
 #include "ov002/code_020d6408.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
+#include "actor_anims.h"
 
 CFieldWildPokemon::CFieldWildPokemon() {
     Reset();
@@ -146,19 +147,19 @@ void CFieldWildPokemon::UpdateAction(s32 elapsedFrames) {
         case POKEMON_ACTION_SPEED_MOVE:
             keepsAnimMoving = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
             if (keepsAnimMoving == 0) {
-                SetAnim(2, 0);
+                SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             }
             break;
         case POKEMON_ACTION_WAIT:
             keepsAnimStanding = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
             if (keepsAnimStanding == 0) {
-                SetAnim(1, 0);
+                SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             }
             break;
         case POKEMON_ACTION_STOP:
             keepsAnimOther = (mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
             if (keepsAnimOther == 0) {
-                SetAnim(1, 0);
+                SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             }
             break;
         case POKEMON_ACTION_JUMP:
@@ -241,7 +242,8 @@ void CFieldWildPokemon::CheckSkillHitPlayer() {
     knockback.mX = playerPosition->mX - effectPosition->mX;
     knockback.mY = playerPosition->mY - effectPosition->mY;
     NormalizeVector(&knockback);
-    if (player->KnockBack(knockback.mX, knockback.mY, 0x14, mPokeParam->mAttackDamage, 0x1e, 0x10) == 0) {
+    if (player->KnockBack(knockback.mX, knockback.mY, 0x14, mPokeParam->mAttackDamage, 0x1e, PLAYER_ANIM_KNOCKBACK) ==
+        0) {
         return;
     }
     gSoundManager.StartSeqArc(SE_COM_DAMAGE_01);
@@ -374,14 +376,14 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
             startParam = mPokeParam;
             startAnim = startParam->mStartAnim;
             if (startAnim >= 0) {
-                SetAnim(8 << startAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << startAnim, 0);
                 mActionStep = POKEMON_STEP_START;
                 mStepTimer = mPokeParam->mStartFrameCount;
                 return;
             }
             mainAnim = startParam->mMainAnim;
             if (mainAnim >= 0) {
-                SetAnim(8 << mainAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << mainAnim, 0);
                 mActionStep = POKEMON_STEP_MAIN;
                 mStepTimer = mPokeParam->mMainFrameCount;
                 return;
@@ -391,7 +393,7 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
                 mActionStep = POKEMON_STEP_DONE;
                 return;
             }
-            SetAnim(8 << endAnim, 0);
+            SetAnim(POKEMON_ANIM_SKILL_1_START << endAnim, 0);
             mActionStep = POKEMON_STEP_END;
             mStepTimer = mPokeParam->mEndFrameCount;
             break;
@@ -409,7 +411,7 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
             mainParam = mPokeParam;
             nextMainAnim = mainParam->mMainAnim;
             if (nextMainAnim >= 0) {
-                SetAnim(8 << nextMainAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << nextMainAnim, 0);
                 mActionStep = POKEMON_STEP_MAIN;
                 mStepTimer = mPokeParam->mMainFrameCount;
                 return;
@@ -419,7 +421,7 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
                 mActionStep = POKEMON_STEP_DONE;
                 return;
             }
-            SetAnim(8 << nextEndAnim, 0);
+            SetAnim(POKEMON_ANIM_SKILL_1_START << nextEndAnim, 0);
             mActionStep = POKEMON_STEP_END;
             mStepTimer = mPokeParam->mEndFrameCount;
             break;
@@ -440,7 +442,7 @@ void CFieldWildPokemon::UpdateAnimSequence(s32 elapsedFrames) {
                 mActionStep = POKEMON_STEP_DONE;
                 return;
             }
-            SetAnim(8 << lastAnim, 0);
+            SetAnim(POKEMON_ANIM_SKILL_1_START << lastAnim, 0);
             mActionStep = POKEMON_STEP_END;
             mStepTimer = mPokeParam->mEndFrameCount;
             break;
@@ -492,9 +494,9 @@ void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
             }
             s32 startAnim = mPokeParam->mStartAnim;
             if (startAnim >= 0) {
-                SetAnim(8 << startAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << startAnim, 0);
             } else {
-                SetAnim(2, 0);
+                SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             }
             Vec2 toTarget;
             if (mTargetPlayerIndex < 0) {
@@ -530,10 +532,10 @@ void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
             mMover.StartMoveByFrames(&to, mStepTimer);
             s32 mainAnim = mPokeParam->mMainAnim;
             if (mainAnim >= 0) {
-                SetAnim(8 << mainAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << mainAnim, 0);
                 return;
             }
-            SetAnim(2, 0);
+            SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             break;
         }
         case POKEMON_STEP_DONE:
@@ -671,9 +673,9 @@ void CFieldWildPokemon::UpdateAimAnim(s32 elapsedFrames) {
             mStepTimer = mPokeParam->mStartFrameCount;
             startAnim = mPokeParam->mStartAnim;
             if (startAnim >= 0) {
-                SetAnim(8 << startAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << startAnim, 0);
             } else {
-                SetAnim(2, 0);
+                SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             }
             position = GetPosition();
             playerPosition = player->GetPosition();
@@ -698,10 +700,10 @@ void CFieldWildPokemon::UpdateAimAnim(s32 elapsedFrames) {
             mActionStep = POKEMON_STEP_DONE;
             mainAnim = mPokeParam->mMainAnim;
             if (mainAnim >= 0) {
-                SetAnim(8 << mainAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << mainAnim, 0);
                 return;
             }
-            SetAnim(2, 0);
+            SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             break;
         case POKEMON_STEP_DONE:
             break;
@@ -746,9 +748,9 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
                 mActionStep = POKEMON_STEP_BLOCKED;
                 mainAnim = mPokeParam->mMainAnim;
                 if (mainAnim >= 0) {
-                    SetAnim(8 << mainAnim, 0);
+                    SetAnim(POKEMON_ANIM_SKILL_1_START << mainAnim, 0);
                 } else {
-                    SetAnim(2, 0);
+                    SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                 }
                 SetFacingMode(ACTOR_FACING_FIXED, NULL);
                 mMover.mMoveKind = MOVER_KIND_HOLD;
@@ -769,10 +771,10 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
             mStepTimer = mPokeParam->mEndFrameCount;
             endAnim = mPokeParam->mEndAnim;
             if (endAnim >= 0) {
-                SetAnim(8 << endAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << endAnim, 0);
                 return;
             }
-            SetAnim(1, 0);
+            SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             break;
         case POKEMON_STEP_BLOCKED:
             mMover.StartAngleMove(mFacingAngle + 0x8000, mPokeParam->mAttackSpeed);
@@ -785,9 +787,9 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
                 mStepTimer = mPokeParam->mEndFrameCount;
                 knockEndAnim = mPokeParam->mEndAnim;
                 if (knockEndAnim >= 0) {
-                    SetAnim(8 << knockEndAnim, 0);
+                    SetAnim(POKEMON_ANIM_SKILL_1_START << knockEndAnim, 0);
                 } else {
-                    SetAnim(2, 0);
+                    SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                 }
             }
         case POKEMON_STEP_END:
@@ -803,7 +805,7 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
             }
             mStepTimer = mPokeParam->mAfterFrameCount;
             mActionStep = POKEMON_STEP_AFTER;
-            SetAnim(1, 0);
+            SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             return;
         case POKEMON_STEP_AFTER:
             afterTimer = mStepTimer;
@@ -850,11 +852,11 @@ void CFieldWildPokemon::UpdateAngleAnim(s32 elapsedFrames) {
             startParam = mPokeParam;
             startAnim = startParam->mStartAnim;
             if (startAnim >= 0) {
-                SetAnim(8 << startAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << startAnim, 0);
                 mActionStep = POKEMON_STEP_START;
                 mStepTimer = mPokeParam->mStartFrameCount;
             } else if (startParam->mMainAnim >= 0) {
-                SetAnim(8 << startAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << startAnim, 0);
                 mActionStep = POKEMON_STEP_START;
                 mStepTimer = mPokeParam->mStartFrameCount;
             } else {
@@ -862,7 +864,7 @@ void CFieldWildPokemon::UpdateAngleAnim(s32 elapsedFrames) {
                 if (endAnim < 0) {
                     mActionStep = POKEMON_STEP_DONE;
                 } else {
-                    SetAnim(8 << endAnim, 0);
+                    SetAnim(POKEMON_ANIM_SKILL_1_START << endAnim, 0);
                     mActionStep = POKEMON_STEP_DONE;
                 }
             }
@@ -889,7 +891,7 @@ void CFieldWildPokemon::UpdateAngleAnim(s32 elapsedFrames) {
                 mActionStep = POKEMON_STEP_DONE;
                 return;
             }
-            SetAnim(8 << lastAnim, 0);
+            SetAnim(POKEMON_ANIM_SKILL_1_START << lastAnim, 0);
             mActionStep = POKEMON_STEP_DONE;
             break;
         case POKEMON_STEP_DONE:
@@ -922,7 +924,7 @@ void CFieldWildPokemon::UpdateSkillAttack(s32 elapsedFrames) {
     }
     switch (mActionStep) {
         case POKEMON_STEP_INIT:
-            SetAnim(8 << mPokeParam->mMainAnim, 0);
+            SetAnim(POKEMON_ANIM_SKILL_1_START << mPokeParam->mMainAnim, 0);
             targetX = mTargetPosition.mX;
             targetY = mTargetPosition.mY;
             target.mX = targetX;
@@ -954,10 +956,10 @@ void CFieldWildPokemon::UpdateSkillAttack(s32 elapsedFrames) {
             mStepTimer = mPokeParam->mEndFrameCount;
             endAnim = mPokeParam->mEndAnim;
             if (endAnim >= 0) {
-                SetAnim(8 << endAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << endAnim, 0);
                 return;
             }
-            SetAnim(1, 0);
+            SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
             break;
         case POKEMON_STEP_END:
             endTimer = mStepTimer;
@@ -1020,7 +1022,7 @@ void CFieldWildPokemon::UpdateShortJump(s32 elapsedFrames) {
             mMover.mMoveFrameCount = 0;
             mActionStep = POKEMON_STEP_START;
             mStepTimer = 0;
-            SetAnim(2, 0);
+            SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             break;
         case POKEMON_STEP_START:
             startTimer = mStepTimer;
@@ -1092,7 +1094,7 @@ void CFieldWildPokemon::UpdateFallAttack(s32 elapsedFrames) {
             mMover.mMoveFrameCount = 0;
             mActionStep = POKEMON_STEP_START;
             mStepTimer = 0;
-            SetAnim(2, 0);
+            SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             SetFacingMode(ACTOR_FACING_MOVE, NULL);
             gSoundManager.StartSeqArc(SE_COM_FALL_01);
         case POKEMON_STEP_START:
@@ -1190,9 +1192,9 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
                 gEnvEffectManage.SpawnEffect(&effectParams);
             }
             if (mPokeParam->mStartAnim >= 0) {
-                SetAnim(8 << mPokeParam->mStartAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << mPokeParam->mStartAnim, 0);
             } else {
-                SetAnim(2, 0);
+                SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             }
             break;
         }
@@ -1207,9 +1209,9 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
                 mActionStep = POKEMON_STEP_MAIN;
                 mSkill.Start(this, mFacingAngle);
                 if (mPokeParam->mMainAnim >= 0) {
-                    SetAnim(8 << mPokeParam->mMainAnim, 0);
+                    SetAnim(POKEMON_ANIM_SKILL_1_START << mPokeParam->mMainAnim, 0);
                 } else {
-                    SetAnim(2, 0);
+                    SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                 }
             }
             break;
@@ -1230,9 +1232,9 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             mActionStep = POKEMON_STEP_END;
             mStepTimer = mPokeParam->mEndFrameCount;
             if (mPokeParam->mEndAnim >= 0) {
-                SetAnim(8 << mPokeParam->mEndAnim, 0);
+                SetAnim(POKEMON_ANIM_SKILL_1_START << mPokeParam->mEndAnim, 0);
             } else {
-                SetAnim(2, 0);
+                SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
             }
             break;
         }
@@ -1482,7 +1484,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     SetMoverKind(this, MOVER_KIND_HOLD);
                     SetFacingAngle(FX_Atan2Idx(watchedStepY, watchedStepX));
                     if (!IsAnimLocked(this)) {
-                        SetAnim(1, 0);
+                        SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                     }
                 }
             } else {
@@ -1504,7 +1506,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                 Vec2 *roamCenter = &mRoamCenter;
                 if (ComputeApproxLength(fleePoint.mX - roamCenter->mX, fleePoint.mY - roamCenter->mY) <= roamRange) {
                     if (!IsAnimLocked(this)) {
-                        SetAnim(2, 0);
+                        SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
                     }
                     StartMoveBySpeed(&fleePoint, mPokeParam->mFleeSpeed);
                     mFleeFrames += elapsedFrames;
@@ -1515,7 +1517,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                 SetMoverKind(this, MOVER_KIND_HOLD);
                 SetFacingAngle(FX_Atan2Idx(fleeStepY, fleeStepX));
                 if (!IsAnimLocked(this)) {
-                    SetAnim(1, 0);
+                    SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
                 }
             }
             mRunawayState = POKEMON_RUNAWAY_DONE;
