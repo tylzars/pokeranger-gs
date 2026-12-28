@@ -4,48 +4,48 @@
 #include "string.h"
 
 u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header) {
-    ArchiveBlock *d;
-    ArchiveBlock *e;
-    u8 *f;
-    s32 h;
-    ArchiveBlock *g;
-    u8 *i;
-    d = 0;
-    e = 0;
-    f = 0;
+    ArchiveBlock *fatBlock;
+    ArchiveBlock *fntBlock;
+    u8 *image;
+    s32 blockIndex;
+    ArchiveBlock *block;
+    u8 *fileImage;
+    fatBlock = 0;
+    fntBlock = 0;
+    image = 0;
     if (!ArchiveHeaderMatches(header)) {
         return 0;
     }
-    g = (header + ((NNSiFndArchiveHeader *) header)->mHeaderSize);
-    for (h = 0; h < ((NNSiFndArchiveHeader *) header)->mDataBlocks; h++) {
-        switch (g->mKind) {
+    block = (header + ((NNSiFndArchiveHeader *) header)->mHeaderSize);
+    for (blockIndex = 0; blockIndex < ((NNSiFndArchiveHeader *) header)->mDataBlocks; blockIndex++) {
+        switch (block->mKind) {
             case 0x46415442:
-                d = g;
+                fatBlock = block;
                 break;
 
             case 0x464e5442:
-                e = g;
+                fntBlock = block;
                 break;
 
             case 0x46494d47:
-                f = (u8 *) g;
+                image = (u8 *) block;
                 break;
         }
 
-        g = PTR_AT(ArchiveBlock, g, g->mSize);
+        block = PTR_AT(ArchiveBlock, block, block->mSize);
     }
 
     FS_InitArchive(&archive->mFsArchive);
     archive->mArcBinary = header;
-    archive->mFatData = d;
-    i = f + 8;
-    f = i;
-    archive->mFileImage = f;
+    archive->mFatData = fatBlock;
+    fileImage = image + 8;
+    image = fileImage;
+    archive->mFileImage = image;
     if (!FS_RegisterArchiveName(&archive->mFsArchive, name, strlen(name))) {
         return 0;
     }
-    if (FS_LoadArchive(&archive->mFsArchive, f, (u8 *) d->mEntries - f, d->mSize - 12, (u8 *) e + 8 - f, e->mSize - 8,
-                       0, 0)) {
+    if (FS_LoadArchive(&archive->mFsArchive, image, (u8 *) fatBlock->mEntries - image, fatBlock->mSize - 12,
+                       (u8 *) fntBlock + 8 - image, fntBlock->mSize - 8, 0, 0)) {
         return 1;
     }
     FS_ReleaseArchiveName(&archive->mFsArchive);

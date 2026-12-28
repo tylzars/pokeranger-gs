@@ -1,104 +1,105 @@
 #include "code_020952a0.h"
 
-BOOL MatchEncodedTypeStrings(const u8 *a, const u8 *b, u32 *c) {
-    const u8 *p;
-    u32 n;
-    u32 e;
-    u32 d;
+BOOL MatchEncodedTypeStrings(const u8 *throwType, const u8 *catchType, u32 *offsetOut) {
+    const u8 *catchCursor;
+    u32 offset;
+    u32 throwMark;
+    u32 catchMark;
 
-    p = b;
-    *c = 0;
-    if (b == NULL) {
+    catchCursor = catchType;
+    *offsetOut = 0;
+    if (catchType == NULL) {
         return TRUE;
     }
-    if (*p == 'P') {
-        p++;
-        if (*p == 'V') {
-            p++;
+    if (*catchCursor == 'P') {
+        catchCursor++;
+        if (*catchCursor == 'V') {
+            catchCursor++;
         }
-        if (*p == 'K') {
-            p++;
+        if (*catchCursor == 'K') {
+            catchCursor++;
         }
-        if (*p == 'v') {
-            if (*a == 'P' || *a == '*') {
+        if (*catchCursor == 'v') {
+            if (*throwType == 'P' || *throwType == '*') {
                 return TRUE;
             }
         }
-        p = b;
+        catchCursor = catchType;
     }
-    switch (*(u8 *) a) {
+    switch (*(u8 *) throwType) {
         case '!':
         case '*':
-            e = a[0];
-            d = p[0];
-            p++;
-            a++;
-            if (e != d) {
+            throwMark = throwType[0];
+            catchMark = catchCursor[0];
+            catchCursor++;
+            throwType++;
+            if (throwMark != catchMark) {
                 return FALSE;
             }
             for (;;) {
-                if (*a == *p++) {
-                    if (*a++ == '!') {
-                        for (n = 0; *a != '!';) {
-                            n = n * 10 + *a++ - '0';
+                if (*throwType == *catchCursor++) {
+                    if (*throwType++ == '!') {
+                        for (offset = 0; *throwType != '!';) {
+                            offset = offset * 10 + *throwType++ - '0';
                         }
-                        *c = n;
+                        *offsetOut = offset;
                         return TRUE;
                     }
                 } else {
-                    while (*a++ != '!') {
+                    while (*throwType++ != '!') {
                     }
-                    while (*a++ != '!') {
+                    while (*throwType++ != '!') {
                     }
-                    if (*a == 0) {
+                    if (*throwType == 0) {
                         return FALSE;
                     }
-                    p = b + 1;
+                    catchCursor = catchType + 1;
                 }
             }
     }
-    while ((*a == 'P' || *a == 'R') && *a == *p) {
-        a++;
-        p++;
-        if (*p == 'K') {
-            if (*a == 'K') {
-                a++;
+    while ((*throwType == 'P' || *throwType == 'R') && *throwType == *catchCursor) {
+        throwType++;
+        catchCursor++;
+        if (*catchCursor == 'K') {
+            if (*throwType == 'K') {
+                throwType++;
             }
-            p++;
+            catchCursor++;
         }
-        if (*a == 'K') {
+        if (*throwType == 'K') {
             return FALSE;
         }
-        if (*p == 'V') {
-            if (*a == 'V') {
-                a++;
+        if (*catchCursor == 'V') {
+            if (*throwType == 'V') {
+                throwType++;
             }
-            p++;
+            catchCursor++;
         }
-        if (*a == 'V') {
+        if (*throwType == 'V') {
             return FALSE;
         }
     }
-    for (; *a == *p; a++, p++) {
-        if (*a == 0) {
+    for (; *throwType == *catchCursor; throwType++, catchCursor++) {
+        if (*throwType == 0) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-u32 RestoreFrameRegistersFromStack(ThrowState *a, UnwindInfo *b, u8 *c) {
-    u32 n;
-    u32 *p;
+u32 RestoreFrameRegistersFromStack(ThrowState *throwState, UnwindInfo *info, u8 *action) {
+    u32 frameSize;
+    u32 *savedRegister;
     s32 i;
 
-    n = a->mFrame.mFrameSize;
-    p = (u32 *) ((u32) a->mFramePointer + n - (a->mFrame.mHasSavedArgs != 0 ? 16 : 0));
+    frameSize = throwState->mFrame.mFrameSize;
+    savedRegister =
+        (u32 *) ((u32) throwState->mFramePointer + frameSize - (throwState->mFrame.mHasSavedArgs != 0 ? 16 : 0));
     for (i = 15; i >= 0; i--) {
-        if ((a->mFrame.mSavedRegisters & (1 << i)) != 0) {
-            a->mFrame.mRegisters[i] = *--p;
+        if ((throwState->mFrame.mSavedRegisters & (1 << i)) != 0) {
+            throwState->mFrame.mRegisters[i] = *--savedRegister;
         }
     }
-    a->mStackPointer = a->mFramePointer + n;
-    return a->mFrame.mRegisters[14];
+    throwState->mStackPointer = throwState->mFramePointer + frameSize;
+    return throwState->mFrame.mRegisters[14];
 }

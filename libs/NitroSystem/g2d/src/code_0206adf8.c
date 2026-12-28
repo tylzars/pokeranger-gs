@@ -19,21 +19,21 @@ const u32 gObjShapes[4][4] = {{0, 0x4000, 0x40004000, 0},
 
 s32 GetCharIndex1D(u32 charX, u32 charY, s32 areaWidth, s32 areaHeight, s32 objWidthShift, s32 objHeightShift) {
     s32 charIdx;
-    s32 h;
+    s32 heightShiftOrColumn;
     u32 fillBits;
-    const u8 *p;
+    const u8 *objSize;
     u32 widthOrIndex;
     u32 alignedHeight;
-    s32 w;
-    u32 m;
+    s32 widthShiftOrRow;
+    u32 heightMask;
 
-    w = objWidthShift;
-    h = objHeightShift;
+    widthShiftOrRow = objWidthShift;
+    heightShiftOrColumn = objHeightShift;
     charIdx = 0;
     while (1) {
         fillBits = -1;
-        widthOrIndex = areaWidth & (fillBits << w);
-        alignedHeight = areaHeight & (fillBits << h);
+        widthOrIndex = areaWidth & (fillBits << widthShiftOrRow);
+        alignedHeight = areaHeight & (fillBits << heightShiftOrColumn);
         if (alignedHeight <= charY) {
             charIdx += areaWidth * alignedHeight;
             if (widthOrIndex <= charX) {
@@ -48,37 +48,37 @@ s32 GetCharIndex1D(u32 charX, u32 charY, s32 areaWidth, s32 areaHeight, s32 objW
                 areaHeight -= alignedHeight;
             }
         } else {
-            m = ~(fillBits << h);
+            heightMask = ~(fillBits << heightShiftOrColumn);
             if (widthOrIndex <= charX) {
                 charIdx += widthOrIndex * alignedHeight;
                 areaHeight = alignedHeight;
                 charX -= widthOrIndex;
                 areaWidth -= widthOrIndex;
             } else {
-                charIdx += widthOrIndex * (charY & (fillBits << h));
-                widthOrIndex = charX & (fillBits << w);
-                fillBits = ~(fillBits << w);
-                widthOrIndex = charIdx + (widthOrIndex << h);
-                charY &= m;
-                widthOrIndex += charY << w;
+                charIdx += widthOrIndex * (charY & (fillBits << heightShiftOrColumn));
+                widthOrIndex = charX & (fillBits << widthShiftOrRow);
+                fillBits = ~(fillBits << widthShiftOrRow);
+                widthOrIndex = charIdx + (widthOrIndex << heightShiftOrColumn);
+                charY &= heightMask;
+                widthOrIndex += charY << widthShiftOrRow;
                 charX &= fillBits;
                 widthOrIndex += charX;
                 return widthOrIndex;
             }
         }
         if (areaWidth >= 8) {
-            h = 3;
+            heightShiftOrColumn = 3;
         } else {
-            h = 31 - CountLeadingZeros(areaWidth);
+            heightShiftOrColumn = 31 - CountLeadingZeros(areaWidth);
         }
         if (areaHeight >= 8) {
-            w = 3;
+            widthShiftOrRow = 3;
         } else {
-            w = 31 - CountLeadingZeros(areaHeight);
+            widthShiftOrRow = 31 - CountLeadingZeros(areaHeight);
         }
-        p = gObjSizes[w][h];
-        objWidthShift = w = p[0];
-        objHeightShift = h = p[1];
+        objSize = gObjSizes[widthShiftOrRow][heightShiftOrColumn];
+        objWidthShift = widthShiftOrRow = objSize[0];
+        objHeightShift = heightShiftOrColumn = objSize[1];
     }
 }
 

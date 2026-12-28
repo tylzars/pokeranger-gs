@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-BOOL MatchEncodedTypeStrings(const u8 *a, const u8 *b, u32 *c);
-u32 RestoreFrameRegistersFromStack(ThrowState *a, UnwindInfo *b, u8 *c);
+BOOL MatchEncodedTypeStrings(const u8 *throwType, const u8 *catchType, u32 *offsetOut);
+u32 RestoreFrameRegistersFromStack(ThrowState *throwState, UnwindInfo *info, u8 *action);
 
 #ifdef __cplusplus
 }

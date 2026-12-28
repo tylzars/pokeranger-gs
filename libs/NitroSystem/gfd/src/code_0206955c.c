@@ -102,11 +102,11 @@ void MergeFreeVramBlocks(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock
 }
 
 static inline NNSiGfdLnkVramBlock *PopVramBlock(NNSiGfdLnkVramBlock **listHead) {
-    NNSiGfdLnkVramBlock *v = *listHead;
-    if (v) {
-        *listHead = v->mPBlkNext;
+    NNSiGfdLnkVramBlock *block = *listHead;
+    if (block) {
+        *listHead = block->mPBlkNext;
     }
-    return v;
+    return block;
 }
 s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 addr, u32 size) {
     NNSiGfdLnkVramBlock *block;

@@ -71,20 +71,20 @@ NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo) {
 }
 
 StrmInfo *GetStrmInfo(s32 strmNo) {
-    NNSSndArc *a = sCurrent;
-    NNSSndArcOffsetTable *t;
+    NNSSndArc *arc = sCurrent;
+    NNSSndArcOffsetTable *table;
 
-    t = GetOffsetAddress(a->mInfo, a->mInfo->mStrmInfoOffset);
-    if (t == 0) {
+    table = GetOffsetAddress(arc->mInfo, arc->mInfo->mStrmInfoOffset);
+    if (table == 0) {
         return 0;
     }
     if (strmNo < 0) {
         return 0;
     }
-    if (strmNo >= t->mCount) {
+    if (strmNo >= table->mCount) {
         return 0;
     }
-    return GetOffsetAddress(a->mInfo, t->mOffset[strmNo]);
+    return GetOffsetAddress(arc->mInfo, table->mOffset[strmNo]);
 }
 
 NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo) {
@@ -139,12 +139,12 @@ NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo) {
 }
 
 u32 _Z16GetArcFileOffsetj(u32 fileId) {
-    NNSSndArcFat *f = sCurrent->mFat;
+    NNSSndArcFat *fat = sCurrent->mFat;
 
-    if (fileId >= f->mCount) {
+    if (fileId >= fat->mCount) {
         return 0;
     }
-    return f->mFiles[fileId].mOffset;
+    return fat->mFiles[fileId].mOffset;
 }
 
 u32 NNS_SndArcGetFileSize(u32 fileId) {

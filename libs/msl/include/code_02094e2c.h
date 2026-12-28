@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void __end__catch(struct CatchRecord *a);
+void __end__catch(struct CatchRecord *record);
 
 #ifdef __cplusplus
 }

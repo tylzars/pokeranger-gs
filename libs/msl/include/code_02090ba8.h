@@ -79,9 +79,9 @@ typedef struct {
 extern "C" {
 #endif
 
-void MultiplyDigits(DecDigits *res, const DecDigits *a, const DecDigits *b);
-void SetDigitsFromString(DecDigits *d, const char *s, short exp);
-void SetDigitsPow2(DecDigits *d, int n);
+void MultiplyDigits(DecDigits *res, const DecDigits *lhs, const DecDigits *rhs);
+void SetDigitsFromString(DecDigits *record, const char *text, short exp);
+void SetDigitsPow2(DecDigits *record, int power);
 
 #ifdef __cplusplus
 }
@@ -91,7 +91,7 @@ void SetDigitsPow2(DecDigits *d, int n);
 extern "C" {
 #endif
 
-int GetRoundDirection(const DecDigits *d, int n);
+int GetRoundDirection(const DecDigits *record, int digitCount);
 
 #ifdef __cplusplus
 }
@@ -111,7 +111,7 @@ void RoundUpDigits(DecDigits *record, int digitCount);
 extern "C" {
 #endif
 
-void RoundDigits(DecDigits *d, int n);
+void RoundDigits(DecDigits *record, int digitCount);
 
 #ifdef __cplusplus
 }
@@ -137,7 +137,7 @@ typedef struct {
 extern "C" {
 #endif
 
-void DoubleToAsciiDigits(const DecForm *form, double x, DecDigits *d);
+void DoubleToAsciiDigits(const DecForm *form, double x, DecDigits *record);
 
 #ifdef __cplusplus
 }
@@ -184,7 +184,7 @@ extern "C" {
 #endif
 
 double frexp(double value, int *exponentOut);
-double scalbn(double x, int n);
+double scalbn(double x, int power);
 
 #ifdef __cplusplus
 }

@@ -20,7 +20,7 @@ void DestructElementsDownTo(void *array, u8 *end, s32 size, s32 (*destructor)(..
 
 void *__cxa_vec_new(s32 count, s32 size, s32 header, s32 (*constructor)(...), s32 (*destructor)(...)) {
     u8 *block;
-    u8 *p;
+    u8 *element;
     s32 i;
 
     block = (u8 *) operator new[](count * size + header);
@@ -36,14 +36,14 @@ void *__cxa_vec_new(s32 count, s32 size, s32 header, s32 (*constructor)(...), s3
     if (constructor != 0) {
         try {
             i = count;
-            p = block + header;
+            element = block + header;
             for (; i != 0; i--) {
-                constructor(p);
-                p += size;
+                constructor(element);
+                element += size;
             }
         } catch (...) {
             if (destructor != 0) {
-                DestructElementsDownTo(block + header, p, size, destructor);
+                DestructElementsDownTo(block + header, element, size, destructor);
             }
             operator delete[](block);
             throw;
@@ -53,20 +53,20 @@ void *__cxa_vec_new(s32 count, s32 size, s32 header, s32 (*constructor)(...), s3
 }
 
 void __cxa_vec_ctor(void *array, s32 count, s32 size, s32 (*constructor)(...), s32 (*destructor)(...)) {
-    u8 *p;
+    u8 *element;
 
     if (constructor == 0) {
         return;
     }
     if (destructor != 0) {
-        p = (u8 *) array;
+        element = (u8 *) array;
         try {
             for (; count != 0; count--) {
-                constructor(p);
-                p += size;
+                constructor(element);
+                element += size;
             }
         } catch (...) {
-            DestructElementsDownTo(array, p, size, destructor);
+            DestructElementsDownTo(array, element, size, destructor);
             throw;
         }
     } else {
@@ -78,20 +78,20 @@ void __cxa_vec_ctor(void *array, s32 count, s32 size, s32 (*constructor)(...), s
 }
 
 void DestructArrayElements(void *array, u32 count, u32 size, void (*destructor)(void *)) {
-    u8 *p;
+    u8 *element;
 
     if (destructor != 0) {
-        p = (u8 *) array + count * size;
+        element = (u8 *) array + count * size;
         try {
             for (; count != 0; count--) {
-                p -= size;
-                destructor(p);
+                element -= size;
+                destructor(element);
             }
         } catch (...) {
             try {
                 while (--count != 0) {
-                    p -= size;
-                    destructor(p);
+                    element -= size;
+                    destructor(element);
                 }
             } catch (...) {
                 CallTerminateHandler();
@@ -102,14 +102,14 @@ void DestructArrayElements(void *array, u32 count, u32 size, void (*destructor)(
 }
 
 void __cxa_vec_cleanup(void *array, s32 count, s32 size, s32 (*destructor)(...)) {
-    u8 *p;
+    u8 *element;
 
     if (destructor != 0) {
-        p = (u8 *) array + count * size;
+        element = (u8 *) array + count * size;
         try {
             for (; count != 0; count--) {
-                p -= size;
-                destructor(p);
+                element -= size;
+                destructor(element);
             }
         } catch (...) {
             CallTerminateHandler();
@@ -119,12 +119,12 @@ void __cxa_vec_cleanup(void *array, s32 count, s32 size, s32 (*destructor)(...))
 
 void operator delete[](void *memory) throw();
 
-void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
-    if (a == NULL) {
+void __cxa_vec_delete(void *array, u32 size, u32 header, void (*destructor)(void *)) {
+    if (array == NULL) {
         return;
     }
-    if (d != NULL) {
-        DestructArrayElements(a, ((u32 *) a)[-1], b, d);
+    if (destructor != NULL) {
+        DestructArrayElements(array, ((u32 *) array)[-1], size, destructor);
     }
-    operator delete[]((u8 *) a - c);
+    operator delete[]((u8 *) array - header);
 }

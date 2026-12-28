@@ -31,7 +31,7 @@ extern "C" {
 
 size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const char *fmt, char *ap);
 void *FormatPutFwrite(void *file, const char *text, size_t count);
-void *AppendToBuffer(void *arg, const char *src, size_t n);
+void *AppendToBuffer(void *arg, const char *src, size_t count);
 
 #ifdef __cplusplus
 }

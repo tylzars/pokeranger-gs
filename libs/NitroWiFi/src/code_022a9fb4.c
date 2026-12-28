@@ -403,80 +403,80 @@ s32 WCM_DisconnectAsync(void) {
 }
 
 s32 WCM_TerminateAsync(void) {
-    u32 a;
-    s32 b;
-    WCMWork *c;
-    WMStatus *d;
+    u32 savedInterrupts;
+    s32 result;
+    WCMWork *wcm;
+    WMStatus *status;
 
-    a = OS_DisableInterrupts();
-    c = gWcmWork;
-    if (c == NULL) {
-        OS_RestoreInterrupts(a);
+    savedInterrupts = OS_DisableInterrupts();
+    wcm = gWcmWork;
+    if (wcm == NULL) {
+        OS_RestoreInterrupts(savedInterrupts);
         return 1;
     }
-    switch (c->mPhase) {
+    switch (wcm->mPhase) {
         case WIFI_LINK_PHASE_TERMINATING:
-            OS_RestoreInterrupts(a);
+            OS_RestoreInterrupts(savedInterrupts);
             return 2;
         case WIFI_LINK_PHASE_STOPPED:
-            OS_RestoreInterrupts(a);
+            OS_RestoreInterrupts(savedInterrupts);
             return 0;
         case WIFI_LINK_PHASE_SEARCHING:
             WcmSetPhase(WIFI_LINK_PHASE_TERMINATING);
             gWcmWork->mNotifyId = WIFI_NOTIFY_TERMINATE_REQUEST;
-            OS_RestoreInterrupts(a);
+            OS_RestoreInterrupts(savedInterrupts);
             return 3;
         case WIFI_LINK_PHASE_READY:
         case WIFI_LINK_PHASE_CONNECTED:
         case WIFI_LINK_PHASE_ABORT_PENDING:
             break;
         default:
-            OS_RestoreInterrupts(a);
+            OS_RestoreInterrupts(savedInterrupts);
             return 1;
     }
-    if (c->mResetting == 1) {
+    if (wcm->mResetting == 1) {
         WcmSetPhase(WIFI_LINK_PHASE_TERMINATING);
         gWcmWork->mNotifyId = WIFI_NOTIFY_TERMINATE_REQUEST;
     } else {
-        d = WMi_GetStatusAddress();
-        DC_InvalidateRange(d, 2);
-        switch (d->mState) {
+        status = WMi_GetStatusAddress();
+        DC_InvalidateRange(status, 2);
+        switch (status->mState) {
             case WIRELESS_UNIT_STATE_DISABLED:
-                b = WM_Finish();
-                if (b == 0) {
+                result = WM_Finish();
+                if (result == 0) {
                     WcmSetPhase(WIFI_LINK_PHASE_STOPPED);
                     gWcmWork->mNotifyId = WIFI_NOTIFY_NONE;
-                    OS_RestoreInterrupts(a);
+                    OS_RestoreInterrupts(savedInterrupts);
                     return 0;
                 }
                 break;
             case WIRELESS_UNIT_STATE_ENABLED:
-                b = WM_Disable(WcmWmcbCommon);
+                result = WM_Disable(WcmWmcbCommon);
                 break;
             case WIRELESS_UNIT_STATE_POWERED_ON:
-                b = WM_PowerOff(WcmWmcbCommon);
+                result = WM_PowerOff(WcmWmcbCommon);
                 break;
             default:
                 gWcmWork->mResetting = 1;
-                b = WM_Reset(WcmWmcbReset);
+                result = WM_Reset(WcmWmcbReset);
                 break;
         }
-        switch (b) {
+        switch (result) {
             case WIRELESS_CALL_QUEUED:
                 WcmSetPhase(WIFI_LINK_PHASE_TERMINATING);
                 gWcmWork->mNotifyId = WIFI_NOTIFY_TERMINATE_REQUEST;
                 break;
             case WIRELESS_RESULT_PIPE_ERROR:
-                OS_RestoreInterrupts(a);
+                OS_RestoreInterrupts(savedInterrupts);
                 return 4;
             case WIRELESS_RESULT_BAD_PHASE:
             default:
                 WcmSetPhase(WIFI_LINK_PHASE_FAILED);
-                OS_RestoreInterrupts(a);
+                OS_RestoreInterrupts(savedInterrupts);
                 return 7;
         }
     }
-    OS_RestoreInterrupts(a);
+    OS_RestoreInterrupts(savedInterrupts);
     return 3;
 }
 

@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-u8 *ReadSignedVariableLengthValue(u8 *a, s32 *b);
-u8 *ReadUnsignedVariableLengthValue(u8 *a, u32 *b);
-UnwindEntry *FindRecordCoveringAddress(UnwindEntry *a, s32 b, u32 c);
+u8 *ReadSignedVariableLengthValue(u8 *data, s32 *result);
+u8 *ReadUnsignedVariableLengthValue(u8 *data, u32 *result);
+UnwindEntry *FindRecordCoveringAddress(UnwindEntry *table, s32 count, u32 address);
 
 #ifdef __cplusplus
 }

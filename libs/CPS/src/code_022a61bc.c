@@ -41,7 +41,7 @@ void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
 }
 
 void decrypt_premaster_secret(u8 *secret, u8 *encrypted, CPSPrivateKey *privateKey) {
-    s32 n;
+    s32 digitCount;
     u16 *workBase;
     u16 *keyPart;
     u16 *recombined;
@@ -54,45 +54,45 @@ void decrypt_premaster_secret(u8 *secret, u8 *encrypted, CPSPrivateKey *privateK
     if (privateKey == NULL || privateKey->mModulusLength == 0) {
         return;
     }
-    n = privateKey->mModulusLength * 2 / 2 + 1;
-    workBase = CPSiAlloc(n * 0x14);
+    digitCount = privateKey->mModulusLength * 2 / 2 + 1;
+    workBase = CPSiAlloc(digitCount * 0x14);
     if (workBase == NULL) {
         return;
     }
-    keyPart = workBase + n;
-    recombined = keyPart + n;
-    residueP = recombined + n;
-    residueQ = residueP + n;
-    prime = residueQ + n;
-    plain = prime + n;
-    divisionWork = plain + n;
-    CPSi_big_from_char(workBase, encrypted, privateKey->mModulusLength, n);
-    CPSi_big_from_char(keyPart, privateKey->mExponent1, privateKey->mExponent1Length, n);
-    CPSi_big_from_char(prime, privateKey->mPrime1, privateKey->mPrime1Length, n);
+    keyPart = workBase + digitCount;
+    recombined = keyPart + digitCount;
+    residueP = recombined + digitCount;
+    residueQ = residueP + digitCount;
+    prime = residueQ + digitCount;
+    plain = prime + digitCount;
+    divisionWork = plain + digitCount;
+    CPSi_big_from_char(workBase, encrypted, privateKey->mModulusLength, digitCount);
+    CPSi_big_from_char(keyPart, privateKey->mExponent1, privateKey->mExponent1Length, digitCount);
+    CPSi_big_from_char(prime, privateKey->mPrime1, privateKey->mPrime1Length, digitCount);
     {
-        s32 v = LowerSslThreadPriority();
+        s32 savedPriority = LowerSslThreadPriority();
 
-        CPSi_big_montpower(residueP, workBase, keyPart, n, prime);
-        CPSi_big_from_char(keyPart, privateKey->mExponent2, privateKey->mExponent2Length, n);
-        CPSi_big_from_char(prime, privateKey->mPrime2, privateKey->mPrime2Length, n);
-        CPSi_big_montpower(residueQ, workBase, keyPart, n, prime);
-        RestoreSslThreadPriority(v);
+        CPSi_big_montpower(residueP, workBase, keyPart, digitCount, prime);
+        CPSi_big_from_char(keyPart, privateKey->mExponent2, privateKey->mExponent2Length, digitCount);
+        CPSi_big_from_char(prime, privateKey->mPrime2, privateKey->mPrime2Length, digitCount);
+        CPSi_big_montpower(residueQ, workBase, keyPart, digitCount, prime);
+        RestoreSslThreadPriority(savedPriority);
     }
-    CPSi_big_sub(workBase, residueP, residueQ, n);
-    CPSi_big_from_char(keyPart, privateKey->mCoefficient, privateKey->mCoefficientLength, n);
-    CPSi_big_mult(recombined, workBase, keyPart, n);
-    CPSi_big_from_char(keyPart, privateKey->mPrime2, privateKey->mPrime2Length, n);
-    CPSi_big_mult(workBase, recombined, keyPart, n);
-    CPSi_big_add(recombined, workBase, residueQ, n);
-    CPSi_big_from_char(keyPart, privateKey->mModulus, privateKey->mModulusLength, n);
-    if (CPSi_big_sign(recombined, n) < 0) {
-        CPSi_big_negate(recombined, n);
-        CPSi_big_div(NULL, recombined, keyPart, plain, n, divisionWork);
-        CPSi_big_sub(plain, keyPart, plain, n);
+    CPSi_big_sub(workBase, residueP, residueQ, digitCount);
+    CPSi_big_from_char(keyPart, privateKey->mCoefficient, privateKey->mCoefficientLength, digitCount);
+    CPSi_big_mult(recombined, workBase, keyPart, digitCount);
+    CPSi_big_from_char(keyPart, privateKey->mPrime2, privateKey->mPrime2Length, digitCount);
+    CPSi_big_mult(workBase, recombined, keyPart, digitCount);
+    CPSi_big_add(recombined, workBase, residueQ, digitCount);
+    CPSi_big_from_char(keyPart, privateKey->mModulus, privateKey->mModulusLength, digitCount);
+    if (CPSi_big_sign(recombined, digitCount) < 0) {
+        CPSi_big_negate(recombined, digitCount);
+        CPSi_big_div(NULL, recombined, keyPart, plain, digitCount, divisionWork);
+        CPSi_big_sub(plain, keyPart, plain, digitCount);
     } else {
-        CPSi_big_div(NULL, recombined, keyPart, plain, n, divisionWork);
+        CPSi_big_div(NULL, recombined, keyPart, plain, digitCount, divisionWork);
     }
-    CPSi_char_from_big(secret, plain, 0x30, n);
+    CPSi_char_from_big(secret, plain, 0x30, digitCount);
     CPSiFree(workBase);
 }
 

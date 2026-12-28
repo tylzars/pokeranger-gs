@@ -1,35 +1,35 @@
 #include "code_020687f4.h"
 
 BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region) {
-    NNSiFndExpHeapMBlockHead *c;
-    NNSiFndExpHeapMBlockHead *d;
-    NNSiMemRegion e;
+    NNSiFndExpHeapMBlockHead *block;
+    NNSiFndExpHeapMBlockHead *prev;
+    NNSiMemRegion merged;
 
-    e = *region;
-    d = 0;
-    c = expHeap->mHead;
-    if (c != 0) {
+    merged = *region;
+    prev = 0;
+    block = expHeap->mHead;
+    if (block != 0) {
         do {
-            if (c < region->mStart) {
-                d = c;
+            if (block < region->mStart) {
+                prev = block;
             } else {
-                if (c == region->mEnd) {
-                    e.mEnd = (void *) (c->mBlockSize + (u32) (c + 1));
-                    RemoveMBlock(expHeap, c);
+                if (block == region->mEnd) {
+                    merged.mEnd = (void *) (block->mBlockSize + (u32) (block + 1));
+                    RemoveMBlock(expHeap, block);
                 }
                 break;
             }
-            c = c->mMBHeadNext;
-        } while (c != 0);
+            block = block->mMBHeadNext;
+        } while (block != 0);
     }
-    if (d != 0 && (void *) (d->mBlockSize + (u32) (d + 1)) == region->mStart) {
-        e.mStart = d;
-        d = RemoveMBlock(expHeap, d);
+    if (prev != 0 && (void *) (prev->mBlockSize + (u32) (prev + 1)) == region->mStart) {
+        merged.mStart = prev;
+        prev = RemoveMBlock(expHeap, prev);
     }
-    if ((u32) e.mEnd - (u32) e.mStart < 16) {
+    if ((u32) merged.mEnd - (u32) merged.mStart < 16) {
         return FALSE;
     }
-    InsertMBlock(expHeap, InitMBlock(&e, 0x4652), d);
+    InsertMBlock(expHeap, InitMBlock(&merged, 0x4652), prev);
     return TRUE;
 }
 

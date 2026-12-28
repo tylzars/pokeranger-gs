@@ -3,19 +3,19 @@
 #include "code_0206e778.h"
 
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2) {
-    NNSSndHeapBlock *p = NNS_FndAllocFromFrmHeapEx(heap->mHandle, ((size + 31) & ~31) + 32, 32);
-    NNSFndList *l;
+    NNSSndHeapBlock *block = NNS_FndAllocFromFrmHeapEx(heap->mHandle, ((size + 31) & ~31) + 32, 32);
+    NNSFndList *blockList;
 
-    if (p == 0) {
+    if (block == 0) {
         return 0;
     }
-    l = NNS_FndGetPrevListObject(&heap->mSectionList, 0);
-    p->mSize = size;
-    p->mCallback = callback;
-    p->mData1 = data1;
-    p->mData2 = data2;
-    NNS_FndAppendListObject(l, p);
-    return p->mData;
+    blockList = NNS_FndGetPrevListObject(&heap->mSectionList, 0);
+    block->mSize = size;
+    block->mCallback = callback;
+    block->mData1 = data1;
+    block->mData2 = data2;
+    NNS_FndAppendListObject(blockList, block);
+    return block->mData;
 }
 
 s32 NNS_SndHeapSaveState(NNSSndHeap *heap) {

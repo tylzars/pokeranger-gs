@@ -34,7 +34,7 @@ s32 ParseServerDate(char *dateText) {
     char dateCopy[0x20];
     s64 localSecond;
     s64 serverSecond;
-    char **t;
+    char **monthNames;
     s32 i;
 
     if (strlen(dateText) != strlen("Fri, 03 Mar 2006 01:28:13 GMT") || dateText[7] != ' ' || dateText[11] != ' ' ||
@@ -62,9 +62,9 @@ s32 ParseServerDate(char *dateText) {
     }
     date.year -= 2000;
     date.month = 13;
-    t = gHttpMonthNames;
+    monthNames = gHttpMonthNames;
     for (i = 0; i < 12; i++) {
-        if (strcmp(t[i], dateCopy + 8) == 0) {
+        if (strcmp(monthNames[i], dateCopy + 8) == 0) {
             date.month = i + 1;
             break;
         }

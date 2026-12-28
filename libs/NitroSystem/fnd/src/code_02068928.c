@@ -17,15 +17,15 @@ void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) 
 }
 
 void NNS_FndFreeToExpHeap(NNSFndHeapHandle heap, void *memBlock) {
-    NNSiFndExpHeapHead *d;
-    NNSiFndExpHeapMBlockHead *c;
-    NNSiMemRegion e;
+    NNSiFndExpHeapHead *expHeap;
+    NNSiFndExpHeapMBlockHead *block;
+    NNSiMemRegion region;
 
-    c = (NNSiFndExpHeapMBlockHead *) memBlock - 1;
-    d = EXP_HEAP_HEAD(heap);
-    GetRegionOfMBlock(&e, c);
-    RemoveMBlock(&d->mMbUsedList, c);
-    RecycleRegion(&d->mMbFreeList, &e);
+    block = (NNSiFndExpHeapMBlockHead *) memBlock - 1;
+    expHeap = EXP_HEAP_HEAD(heap);
+    GetRegionOfMBlock(&region, block);
+    RemoveMBlock(&expHeap->mMbUsedList, block);
+    RecycleRegion(&expHeap->mMbFreeList, &region);
 }
 
 u32 NNS_FndGetTotalFreeSizeForExpHeap(NNSFndHeapHandle heap) {

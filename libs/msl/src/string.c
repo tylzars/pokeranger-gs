@@ -9,59 +9,59 @@ size_t strlen(const char *string) {
 }
 
 char *strcpy(char *dst, const char *src) {
-    unsigned char c;
+    unsigned char character;
     unsigned sa = (unsigned) src & 3;
     unsigned dstAlign = (unsigned) dst & 3;
     unsigned k;
-    const unsigned char *s = src;
-    unsigned char *d = dst;
+    const unsigned char *srcCursor = src;
+    unsigned char *dstCursor = dst;
     if (dstAlign == sa) {
         if (sa != 0) {
-            c = *s;
-            *d = c;
-            if (c == 0) {
+            character = *srcCursor;
+            *dstCursor = character;
+            if (character == 0) {
                 return dst;
             }
             k = 3 - sa;
             if (k != 0) {
                 do {
-                    c = *++s;
-                    *++d = c;
-                    if (c == 0) {
+                    character = *++srcCursor;
+                    *++dstCursor = character;
+                    if (character == 0) {
                         return dst;
                     }
                 } while (--k);
             }
-            d++;
-            s++;
+            dstCursor++;
+            srcCursor++;
         }
         {
-            unsigned w = *(const unsigned *) s;
-            if (!(((w + 0xfefefeff) & ~w) & 0x80808080)) {
-                d -= 4;
+            unsigned word = *(const unsigned *) srcCursor;
+            if (!(((word + 0xfefefeff) & ~word) & 0x80808080)) {
+                dstCursor -= 4;
                 do {
-                    unsigned t;
-                    *(unsigned *) (d += 4) = w;
-                    w = *(const unsigned *) (s += 4);
-                    t = w + 0xfefefeff;
-                    t = t & ~w;
-                    if (t & 0x80808080) {
+                    unsigned zeroBits;
+                    *(unsigned *) (dstCursor += 4) = word;
+                    word = *(const unsigned *) (srcCursor += 4);
+                    zeroBits = word + 0xfefefeff;
+                    zeroBits = zeroBits & ~word;
+                    if (zeroBits & 0x80808080) {
                         break;
                     }
                 } while (1);
-                d += 4;
+                dstCursor += 4;
             }
         }
     }
-    c = *s;
-    *d = c;
-    if (c == 0) {
+    character = *srcCursor;
+    *dstCursor = character;
+    if (character == 0) {
         return dst;
     }
     do {
-        c = *++s;
-        *++d = c;
-    } while (c != 0);
+        character = *++srcCursor;
+        *++dstCursor = character;
+    } while (character != 0);
     return dst;
 }
 

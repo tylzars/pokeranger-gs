@@ -166,18 +166,18 @@ BOOL StartSeq(void *handle, s32 playerNo, s32 bankNo, s32 playerPrio, NNSSndArcS
 
 s32 StartSeqArc(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, NNSSndSeqArcSeqInfo *sound,
                 NNSSndSeqArc *seqArc, s32 seqArcNo, s32 index) {
-    void *p;
-    SNDBankData *r;
+    void *seqPlayer;
+    SNDBankData *bank;
 
-    p = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, playerPrio);
-    if (p == 0) {
+    seqPlayer = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, playerPrio);
+    if (seqPlayer == 0) {
         return 0;
     }
-    if (NNSi_SndArcLoadBank(bankNo, 6, NNSi_SndPlayerAllocHeap(playerNo, p), 0, &r) != 0) {
-        NNSi_SndPlayerFreeSeqPlayer(p);
+    if (NNSi_SndArcLoadBank(bankNo, 6, NNSi_SndPlayerAllocHeap(playerNo, seqPlayer), 0, &bank) != 0) {
+        NNSi_SndPlayerFreeSeqPlayer(seqPlayer);
         return 0;
     }
-    NNSi_SndPlayerStartSeq(p, OFFSET_PTR(void, seqArc, seqArc->mBaseOffset), sound->mOffset, r);
+    NNSi_SndPlayerStartSeq(seqPlayer, OFFSET_PTR(void, seqArc, seqArc->mBaseOffset), sound->mOffset, bank);
     NNS_SndPlayerSetInitialVolume(handle, sound->mParam.mVolume);
     NNS_SndPlayerSetChannelPriority(handle, sound->mParam.mChannelPrio);
     NNS_SndPlayerSetSeqArcNo(handle, seqArcNo, index);

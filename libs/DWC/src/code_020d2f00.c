@@ -9,21 +9,21 @@
 
 void InitTransferBuffers(void) {
     s32 i;
-    s32 n;
+    s32 playerCount;
 
     gTransferState.mWork->mUnused628 = 0;
     gTransferState.mWork->mUnused629 = 0;
     gTransferState.mWork->mSendBufIndex = 0;
     gTransferState.mWork->mParentSendBufIndex = 0;
-    n = GetModeMaxEntry(GetSessionMode()) + 1;
-    MI_CpuFill8(gTransferState.mWork->mRecvRingData, 0, gTransferState.mWork->mRingSize * n);
-    for (i = 0; i < n; i++) {
+    playerCount = GetModeMaxEntry(GetSessionMode()) + 1;
+    MI_CpuFill8(gTransferState.mWork->mRecvRingData, 0, gTransferState.mWork->mRingSize * playerCount);
+    for (i = 0; i < playerCount; i++) {
         InitRingBuffer(&gTransferState.mWork->mRecvRing[i],
                        gTransferState.mWork->mRecvRingData + i * gTransferState.mWork->mRingSize,
                        gTransferState.mWork->mRingSize);
     }
-    MI_CpuFill8(gTransferState.mWork->mRelayRingData, 0, gTransferState.mWork->mRingSize * n);
-    for (i = 0; i < n; i++) {
+    MI_CpuFill8(gTransferState.mWork->mRelayRingData, 0, gTransferState.mWork->mRingSize * playerCount);
+    for (i = 0; i < playerCount; i++) {
         InitRingBuffer(&gTransferState.mWork->mRelayRing[i],
                        gTransferState.mWork->mRelayRingData + i * gTransferState.mWork->mRingSize,
                        gTransferState.mWork->mRingSize);
@@ -77,19 +77,19 @@ void InitTransferBuffers(void) {
 
 void ResetTransferBuffers(void) {
     s32 i;
-    s32 n;
+    s32 playerCount;
 
     gTransferState.mWork->mUnused628 = 0;
     gTransferState.mWork->mUnused629 = 0;
-    n = GetModeMaxEntry(GetSessionMode()) + 1;
-    MI_CpuFill8(gTransferState.mWork->mRecvRingData, 0, gTransferState.mWork->mRingSize * n);
-    for (i = 0; i < n; i++) {
+    playerCount = GetModeMaxEntry(GetSessionMode()) + 1;
+    MI_CpuFill8(gTransferState.mWork->mRecvRingData, 0, gTransferState.mWork->mRingSize * playerCount);
+    for (i = 0; i < playerCount; i++) {
         InitRingBuffer(&gTransferState.mWork->mRecvRing[i],
                        gTransferState.mWork->mRecvRingData + i * gTransferState.mWork->mRingSize,
                        gTransferState.mWork->mRingSize);
     }
-    MI_CpuFill8(gTransferState.mWork->mRelayRingData, 0, gTransferState.mWork->mRingSize * n);
-    for (i = 0; i < n; i++) {
+    MI_CpuFill8(gTransferState.mWork->mRelayRingData, 0, gTransferState.mWork->mRingSize * playerCount);
+    for (i = 0; i < playerCount; i++) {
         InitRingBuffer(&gTransferState.mWork->mRelayRing[i],
                        gTransferState.mWork->mRelayRingData + i * gTransferState.mWork->mRingSize,
                        gTransferState.mWork->mRingSize);

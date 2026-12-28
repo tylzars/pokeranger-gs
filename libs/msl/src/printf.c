@@ -2,17 +2,17 @@
 
 /* integer to digits, written backwards from end; returns start (0 if too long) */
 char *FormatInt(int val, char *end, FmtSpec spec) {
-    unsigned u, base;
-    char *p;
+    unsigned magnitude, base;
+    char *cursor;
     int digit, count;
     int neg = 0;
-    u = val;
+    magnitude = val;
     neg = 0;
-    p = end;
-    *--p = 0;
+    cursor = end;
+    *--cursor = 0;
     count = 0;
     if (val == 0 && spec.prec == 0 && !(spec.alt && spec.conv == 'o')) {
-        return p;
+        return cursor;
     }
     switch (spec.conv) {
         case 'd':
@@ -20,7 +20,7 @@ char *FormatInt(int val, char *end, FmtSpec spec) {
             base = 10;
             if (val < 0) {
                 if (val != 0x80000000) {
-                    u = -val;
+                    magnitude = -val;
                 }
                 neg = 1;
             }
@@ -40,8 +40,8 @@ char *FormatInt(int val, char *end, FmtSpec spec) {
             break;
     }
     do {
-        digit = u % base;
-        u /= base;
+        digit = magnitude % base;
+        magnitude /= base;
         if (digit < 10) {
             digit += '0';
         } else {
@@ -52,11 +52,11 @@ char *FormatInt(int val, char *end, FmtSpec spec) {
                 digit += 'A';
             }
         }
-        *--p = digit;
+        *--cursor = digit;
         ++count;
-    } while (u != 0);
-    if (base == 8 && spec.alt && *p != '0') {
-        *--p = '0';
+    } while (magnitude != 0);
+    if (base == 8 && spec.alt && *cursor != '0') {
+        *--cursor = '0';
         ++count;
     }
     if (spec.justify == 2) {
@@ -68,23 +68,23 @@ char *FormatInt(int val, char *end, FmtSpec spec) {
             spec.prec -= 2;
         }
     }
-    if (end - p + spec.prec > 509) {
+    if (end - cursor + spec.prec > 509) {
         return 0;
     }
     while (count < spec.prec) {
-        *--p = '0';
+        *--cursor = '0';
         ++count;
     }
     if (base == 16 && spec.alt) {
-        *--p = spec.conv;
-        *--p = '0';
+        *--cursor = spec.conv;
+        *--cursor = '0';
     }
     if (neg) {
-        *--p = '-';
+        *--cursor = '-';
     } else if (spec.sign == 1) {
-        *--p = '+';
+        *--cursor = '+';
     } else if (spec.sign == 2) {
-        *--p = ' ';
+        *--cursor = ' ';
     }
-    return p;
+    return cursor;
 }

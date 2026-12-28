@@ -61,7 +61,7 @@ void SkipHttpsReceivedBytes(u32 count, CPSSoc *connection) {
 void ReadBufferedHttpsRecord(CPSSoc *connection) {
     HttpsState *httpsState;
     u8 *chunk;
-    u32 n;
+    u32 length;
     s32 isComplete;
 
     httpsState = connection->mHttpsState;
@@ -69,39 +69,39 @@ void ReadBufferedHttpsRecord(CPSSoc *connection) {
         if (connection->mReceiveBufferLength < 5) {
             return;
         }
-        chunk = CPSi_TcpReadRaw(&n, connection);
-        n = (chunk[3] << 8) + chunk[4] + 5;
-        if (n > 0x4805) {
+        chunk = CPSi_TcpReadRaw(&length, connection);
+        length = (chunk[3] << 8) + chunk[4] + 5;
+        if (length > 0x4805) {
             httpsState->mSetupState = 9;
             return;
         }
-        httpsState->mReceivedBlock = CPSiAlloc(n);
+        httpsState->mReceivedBlock = CPSiAlloc(length);
         if (httpsState->mReceivedBlock == 0) {
             httpsState->mSetupState = 9;
             return;
         }
-        httpsState->mReceivedBlockEnd = n;
+        httpsState->mReceivedBlockEnd = length;
         httpsState->mReceivedBlockOffset = 0;
         httpsState->mReceivedBlockReady = 0;
     } else if (connection->mReceiveBufferLength == 0) {
         return;
     }
-    chunk = CPSi_TcpReadRaw(&n, connection);
-    if (n >= httpsState->mReceivedBlockEnd - httpsState->mReceivedBlockOffset) {
-        n = httpsState->mReceivedBlockEnd - httpsState->mReceivedBlockOffset;
+    chunk = CPSi_TcpReadRaw(&length, connection);
+    if (length >= httpsState->mReceivedBlockEnd - httpsState->mReceivedBlockOffset) {
+        length = httpsState->mReceivedBlockEnd - httpsState->mReceivedBlockOffset;
         isComplete = 1;
     } else {
         isComplete = 0;
     }
-    MI_CpuCopy8(chunk, httpsState->mReceivedBlock + httpsState->mReceivedBlockOffset, n);
-    CPSi_SocConsumeRaw(n, connection);
+    MI_CpuCopy8(chunk, httpsState->mReceivedBlock + httpsState->mReceivedBlockOffset, length);
+    CPSi_SocConsumeRaw(length, connection);
     if (isComplete) {
         ProcessHttpsRecord(httpsState, httpsState->mReceivedBlock);
         if (httpsState->mReceivedBlockReady == 0) {
             httpsState->mReceivedBlock = 0;
         }
     } else {
-        httpsState->mReceivedBlockOffset += n;
+        httpsState->mReceivedBlockOffset += length;
     }
 }
 

@@ -184,8 +184,8 @@ void FreePlayer(NNSSndStrmPlayer *player) {
 }
 
 BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 priority, s32 strmNo, u32 offsetMs,
-                   void (*callback)(...), s32 callbackArg, s32 (*nextCallback)(s32 a, void *b, void *c, s32 d),
-                   s32 nextArg) {
+                   void (*callback)(...), s32 callbackArg,
+                   s32 (*nextCallback)(s32 status, void *current, void *next, s32 userArg), s32 nextArg) {
     NNSSndStrmPlayer *player;
     s32 format;
     s32 channelCount;

@@ -1,11 +1,11 @@
 #include "code_02070d74.h"
 
 s32 NNSi_SndFaderGet(NNSSndFader *fade) {
-    s32 s;
+    s32 start;
 
     if (fade->mCounter >= fade->mFrame) {
         return fade->mTarget;
     }
-    s = fade->mOrigin;
-    return s + fade->mCounter * (fade->mTarget - s) / fade->mFrame;
+    start = fade->mOrigin;
+    return start + fade->mCounter * (fade->mTarget - start) / fade->mFrame;
 }

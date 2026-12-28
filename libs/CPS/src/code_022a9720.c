@@ -7,53 +7,53 @@
 #include "code_02052ec4.h"
 
 void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work) {
-    s32 a;
-    s32 b;
+    s32 dividendDigits;
+    s32 divisorDigits;
     s32 i;
-    u32 t;
-    u16 *q;
-    u16 *r;
-    u64 d;
-    q = work + digitCount;
-    r = q + digitCount;
-    MI_CpuFill8(q, 0, digitCount * 4);
-    a = count_digits(dividend, digitCount);
-    b = count_digits(divisor, digitCount);
-    if (a > 0 && b > 0) {
-        i = b + (digitCount - a) - 1;
+    u32 trialDigit;
+    u16 *quotientWork;
+    u16 *remainderWork;
+    u64 trialDivisor;
+    quotientWork = work + digitCount;
+    remainderWork = quotientWork + digitCount;
+    MI_CpuFill8(quotientWork, 0, digitCount * 4);
+    dividendDigits = count_digits(dividend, digitCount);
+    divisorDigits = count_digits(divisor, digitCount);
+    if (dividendDigits > 0 && divisorDigits > 0) {
+        i = divisorDigits + (digitCount - dividendDigits) - 1;
         if (i >= digitCount) {
-            MI_CpuCopy8(dividend, r, digitCount * 2);
+            MI_CpuCopy8(dividend, remainderWork, digitCount * 2);
         } else {
-            MI_CpuCopy8(dividend, q + i, a * 2);
-            if (b > 2) {
-                d = GetThreeDigitTrialDivisor(divisor + b - 1);
-            } else if (b > 1) {
-                d = GetTwoDigitTrialDivisor(divisor + b - 1);
+            MI_CpuCopy8(dividend, quotientWork + i, dividendDigits * 2);
+            if (divisorDigits > 2) {
+                trialDivisor = GetThreeDigitTrialDivisor(divisor + divisorDigits - 1);
+            } else if (divisorDigits > 1) {
+                trialDivisor = GetTwoDigitTrialDivisor(divisor + divisorDigits - 1);
             } else {
-                d = GetOneDigitTrialDivisor(divisor + b - 1);
+                trialDivisor = GetOneDigitTrialDivisor(divisor + divisorDigits - 1);
             }
             for (; i < digitCount; i++) {
-                memmove(q + 1, q, (digitCount * 2 - 1) * 2);
-                t = GetFourDigitTrialDividend(r + b) / d;
-                if (t > 0xffff) {
-                    t = 0xffff;
+                memmove(quotientWork + 1, quotientWork, (digitCount * 2 - 1) * 2);
+                trialDigit = GetFourDigitTrialDividend(remainderWork + divisorDigits) / trialDivisor;
+                if (trialDigit > 0xffff) {
+                    trialDigit = 0xffff;
                 }
                 while (1) {
-                    CPSi_big_mult_small(work, divisor, t, digitCount);
-                    if (CPSi_big_compare(r, work, digitCount) >= 0) {
+                    CPSi_big_mult_small(work, divisor, trialDigit, digitCount);
+                    if (CPSi_big_compare(remainderWork, work, digitCount) >= 0) {
                         break;
                     }
-                    t--;
+                    trialDigit--;
                 }
-                CPSi_big_sub(r, r, work, digitCount);
-                q[0] = t;
+                CPSi_big_sub(remainderWork, remainderWork, work, digitCount);
+                quotientWork[0] = trialDigit;
             }
         }
     }
     if (quotient != NULL) {
-        MI_CpuCopy8(q, quotient, digitCount * 2);
+        MI_CpuCopy8(quotientWork, quotient, digitCount * 2);
     }
     if (remainder != NULL) {
-        MI_CpuCopy8(r, remainder, digitCount * 2);
+        MI_CpuCopy8(remainderWork, remainder, digitCount * 2);
     }
 }

@@ -16,7 +16,7 @@ struct CatchRecord {
 extern "C" {
 #endif
 
-void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c);
+void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction);
 
 #ifdef __cplusplus
 }

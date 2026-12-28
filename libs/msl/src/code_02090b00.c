@@ -1,18 +1,18 @@
 #include "code_02090b00.h"
 
-char *strchr(const char *s, int c) {
-    char ch = c;
-    char current = *s++;
+char *strchr(const char *string, int character) {
+    char ch = character;
+    char current = *string++;
     if (current) {
         do {
             if (current == ch) {
-                return s - 1;
+                return string - 1;
             }
-            current = *s++;
+            current = *string++;
         } while (current);
     }
     if (ch != 0) {
         return 0;
     }
-    return s - 1;
+    return string - 1;
 }

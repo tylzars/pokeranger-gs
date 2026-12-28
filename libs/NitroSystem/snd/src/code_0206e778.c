@@ -22,8 +22,8 @@ BOOL NewSection(NNSSndHeap *heap) {
 }
 
 void EraseSync(void) {
-    s32 r = SND_GetCurrentCommandTag();
+    s32 commandTag = SND_GetCurrentCommandTag();
 
     SND_FlushCommand(1);
-    SND_WaitForCommandProc(r);
+    SND_WaitForCommandProc(commandTag);
 }

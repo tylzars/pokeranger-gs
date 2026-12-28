@@ -29,20 +29,20 @@ void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, int mode) {
 }
 
 u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle heap, s32 alignment) {
-    u32 c;
-    NNSiFndFrmHeapHead *e;
-    u32 f;
-    u8 *g;
-    c = 0;
-    c = (u32) (c + AbsWrapper(alignment));
-    c -= 1;
-    e = (NNSiFndFrmHeapHead *) (heap + 1);
-    g = e->mHeadAllocator;
-    f = (u32) e->mTailAllocator;
-    if ((~c & c + (u32) g) > f) {
+    u32 mask;
+    NNSiFndFrmHeapHead *frmHeap;
+    u32 tail;
+    u8 *head;
+    mask = 0;
+    mask = (u32) (mask + AbsWrapper(alignment));
+    mask -= 1;
+    frmHeap = (NNSiFndFrmHeapHead *) (heap + 1);
+    head = frmHeap->mHeadAllocator;
+    tail = (u32) frmHeap->mTailAllocator;
+    if ((~mask & mask + (u32) head) > tail) {
         return 0;
     }
-    return f - (~c & c + (u32) g);
+    return tail - (~mask & mask + (u32) head);
 }
 
 // Records both allocation positions under tagName in a 16-byte entry taken from the front; returns 0 when there is no

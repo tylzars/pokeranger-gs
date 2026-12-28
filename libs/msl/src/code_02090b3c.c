@@ -259,7 +259,7 @@ double frexp(double value, int *exponentOut) {
     return value;
 }
 
-double scalbn(double x, int n) {
+double scalbn(double x, int power) {
     int k, hx, lx;
     if (DoubleFpClassify(x) <= FP_INFINITE || x == 0.0) {
         return x;
@@ -274,14 +274,14 @@ double scalbn(double x, int n) {
         x *= 18014398509481984.0;
         hx = __HI(x);
         k = ((hx & 0x7ff00000) >> 20) - 54;
-        if (n < -50000) {
+        if (power < -50000) {
             return 1.0e-300 * x;
         }
     }
     if (k == 0x7ff) {
         return x + x;
     }
-    k = k + n;
+    k = k + power;
     if (k > 0x7fe) {
         return 1.0e+300 * copysign(1.0e+300, x);
     }
@@ -290,7 +290,7 @@ double scalbn(double x, int n) {
         return x;
     }
     if (k <= -54) {
-        if (n > 50000) {
+        if (power > 50000) {
             return 1.0e+300 * copysign(1.0e+300, x);
         } else {
             return 1.0e-300 * copysign(1.0e-300, x);
@@ -303,24 +303,24 @@ double scalbn(double x, int n) {
 
 // Decides how to round the digit string when only the first n digits are kept: 1 rounds up, -1 rounds down.
 // Exactly one half rounds to the even digit.
-int GetRoundDirection(const DecDigits *d, int n) {
-    const unsigned char *p = &d->text[n];
+int GetRoundDirection(const DecDigits *record, int digitCount) {
+    const unsigned char *cursor = &record->text[digitCount];
     const unsigned char *end;
-    if (d->text[n] > 5) {
+    if (record->text[digitCount] > 5) {
         return 1;
     }
-    if (d->text[n] < 5) {
+    if (record->text[digitCount] < 5) {
         return -1;
     }
-    p++;
-    end = d->text + d->len;
-    while (p < end) {
-        if (*p != 0) {
+    cursor++;
+    end = record->text + record->len;
+    while (cursor < end) {
+        if (*cursor != 0) {
             return 1;
         }
-        p++;
+        cursor++;
     }
-    return (d->text[n - 1] & 1) ? 1 : -1;
+    return (record->text[digitCount - 1] & 1) ? 1 : -1;
 }
 
 void RoundUpDigits(DecDigits *record, int digitCount) {
@@ -346,20 +346,20 @@ void RoundUpDigits(DecDigits *record, int digitCount) {
 }
 
 // Rounds the digit string to n digits (n must be below the current length).
-void RoundDigits(DecDigits *d, int n) {
-    if (n <= 0) {
+void RoundDigits(DecDigits *record, int digitCount) {
+    if (digitCount <= 0) {
         return;
     }
-    if (n >= d->len) {
+    if (digitCount >= record->len) {
         return;
     }
     {
-        int r = GetRoundDirection(d, n);
-        d->len = n;
-        if (r < 0) {
+        int direction = GetRoundDirection(record, digitCount);
+        record->len = digitCount;
+        if (direction < 0) {
             return;
         }
-        RoundUpDigits(d, n);
+        RoundUpDigits(record, digitCount);
     }
 }
 
@@ -390,29 +390,29 @@ void DigitsFromU64(DecDigits *out, u64 value) {
 }
 
 // Multiplies two digit strings and keeps up to 32 digits, rounded to nearest even.
-void MultiplyDigits(DecDigits *res, const DecDigits *a, const DecDigits *b) {
+void MultiplyDigits(DecDigits *res, const DecDigits *lhs, const DecDigits *rhs) {
     unsigned char buf[64];
     unsigned int sum = 0;
-    int n = a->len + b->len - 1;
-    unsigned char *p = buf + n + 1;
-    unsigned char *end = p;
+    int position = lhs->len + rhs->len - 1;
+    unsigned char *cursor = buf + position + 1;
+    unsigned char *end = cursor;
     int k;
 
     res->sign = 0;
-    while (n > 0) {
-        int i = b->len - 1;
-        int j = n - i - 1;
+    while (position > 0) {
+        int i = rhs->len - 1;
+        int j = position - i - 1;
         int cnt;
         const unsigned char *pa, *pb;
         if (j < 0) {
             j = 0;
-            i = n - 1;
+            i = position - 1;
         }
-        pa = &a->text[j];
-        pb = &b->text[i];
+        pa = &lhs->text[j];
+        pb = &rhs->text[i];
         cnt = i + 1;
-        if (cnt > a->len - j) {
-            cnt = a->len - j;
+        if (cnt > lhs->len - j) {
+            cnt = lhs->len - j;
         }
         while (cnt > 0) {
             sum += *pa * *pb;
@@ -420,35 +420,35 @@ void MultiplyDigits(DecDigits *res, const DecDigits *a, const DecDigits *b) {
             pb--;
             cnt--;
         }
-        n--;
-        *--p = sum % 10;
+        position--;
+        *--cursor = sum % 10;
         sum /= 10;
     }
-    res->exp = a->exp + b->exp;
+    res->exp = lhs->exp + rhs->exp;
     if (sum != 0) {
-        *--p = sum;
+        *--cursor = sum;
         res->exp++;
     }
-    for (k = 0; k < 32 && p < end; k++) {
-        res->text[k] = *p;
-        p++;
+    for (k = 0; k < 32 && cursor < end; k++) {
+        res->text[k] = *cursor;
+        cursor++;
     }
     res->len = k;
-    if (p >= end) {
+    if (cursor >= end) {
         return;
     }
-    if (*p < 5) {
+    if (*cursor < 5) {
         return;
     }
-    if (*p == 5) {
-        const unsigned char *tail = p + 1;
+    if (*cursor == 5) {
+        const unsigned char *tail = cursor + 1;
         while (tail < end) {
             if (*tail != 0) {
                 goto up;
             }
             tail++;
         }
-        if (!(p[-1] & 1)) {
+        if (!(cursor[-1] & 1)) {
             return;
         }
     }
@@ -457,112 +457,112 @@ up:
 }
 
 // Fills a digit string from the characters of s (at most 32, rounded) with the given exponent.
-void SetDigitsFromString(DecDigits *d, const char *s, short exp) {
+void SetDigitsFromString(DecDigits *record, const char *text, short exp) {
     int i;
-    d->exp = exp;
-    d->sign = 0;
-    for (i = 0; i < 32 && *s != 0; i++) {
-        d->text[i] = *s++ - '0';
+    record->exp = exp;
+    record->sign = 0;
+    for (i = 0; i < 32 && *text != 0; i++) {
+        record->text[i] = *text++ - '0';
     }
-    d->len = i;
-    if (*s == 0) {
+    record->len = i;
+    if (*text == 0) {
         return;
     }
-    if (*s < 5) {
+    if (*text < 5) {
         return;
     }
-    if (*s <= 5) {
-        const char *p = s + 1;
-        for (; *p != 0; p++) {
-            if (*p != '0') {
+    if (*text <= 5) {
+        const char *tail = text + 1;
+        for (; *tail != 0; tail++) {
+            if (*tail != '0') {
                 goto up;
             }
         }
-        if (!(d->text[i - 1] & 1)) {
+        if (!(record->text[i - 1] & 1)) {
             return;
         }
     }
 up:
-    RoundUpDigits(d, d->len);
+    RoundUpDigits(record, record->len);
 }
 
-void SetDigitsPow2(DecDigits *d, int n) {
-    DecDigits b, a;
-    switch (n) {
+void SetDigitsPow2(DecDigits *record, int power) {
+    DecDigits factor, partial;
+    switch (power) {
         case -64:
-            SetDigitsFromString(d, "542101086242752217003726400434970855712890625", -20);
+            SetDigitsFromString(record, "542101086242752217003726400434970855712890625", -20);
             return;
         case -53:
-            SetDigitsFromString(d, "11102230246251565404236316680908203125", -16);
+            SetDigitsFromString(record, "11102230246251565404236316680908203125", -16);
             return;
         case -32:
-            SetDigitsFromString(d, "23283064365386962890625", -10);
+            SetDigitsFromString(record, "23283064365386962890625", -10);
             return;
         case -16:
-            SetDigitsFromString(d, "152587890625", -5);
+            SetDigitsFromString(record, "152587890625", -5);
             return;
         case -8:
-            SetDigitsFromString(d, "390625", -3);
+            SetDigitsFromString(record, "390625", -3);
             return;
         case -7:
-            SetDigitsFromString(d, "78125", -3);
+            SetDigitsFromString(record, "78125", -3);
             return;
         case -6:
-            SetDigitsFromString(d, "15625", -2);
+            SetDigitsFromString(record, "15625", -2);
             return;
         case -5:
-            SetDigitsFromString(d, "3125", -2);
+            SetDigitsFromString(record, "3125", -2);
             return;
         case -4:
-            SetDigitsFromString(d, "625", -2);
+            SetDigitsFromString(record, "625", -2);
             return;
         case -3:
-            SetDigitsFromString(d, "125", -1);
+            SetDigitsFromString(record, "125", -1);
             return;
         case -2:
-            SetDigitsFromString(d, "25", -1);
+            SetDigitsFromString(record, "25", -1);
             return;
         case -1:
-            SetDigitsFromString(d, "5", -1);
+            SetDigitsFromString(record, "5", -1);
             return;
         case 0:
-            SetDigitsFromString(d, "1", 0);
+            SetDigitsFromString(record, "1", 0);
             return;
         case 1:
-            SetDigitsFromString(d, "2", 0);
+            SetDigitsFromString(record, "2", 0);
             return;
         case 2:
-            SetDigitsFromString(d, "4", 0);
+            SetDigitsFromString(record, "4", 0);
             return;
         case 3:
-            SetDigitsFromString(d, "8", 0);
+            SetDigitsFromString(record, "8", 0);
             return;
         case 4:
-            SetDigitsFromString(d, "16", 1);
+            SetDigitsFromString(record, "16", 1);
             return;
         case 5:
-            SetDigitsFromString(d, "32", 1);
+            SetDigitsFromString(record, "32", 1);
             return;
         case 6:
-            SetDigitsFromString(d, "64", 1);
+            SetDigitsFromString(record, "64", 1);
             return;
         case 7:
-            SetDigitsFromString(d, "128", 2);
+            SetDigitsFromString(record, "128", 2);
             return;
         case 8:
-            SetDigitsFromString(d, "256", 2);
+            SetDigitsFromString(record, "256", 2);
             return;
     }
-    SetDigitsPow2(&b, (n + (int) ((n & 0x80000000) >> 31)) >> 1);
-    MultiplyDigits(d, &b, &b);
-    if (n & 1) {
-        a = *d;
-        if (n > 0) {
-            SetDigitsFromString(&b, "2", 0);
+    SetDigitsPow2(&factor, (power + (int) ((power & 0x80000000) >> 31)) >> 1);
+    MultiplyDigits(record, &factor, &factor);
+    if (power & 1) {
+        partial = *record;
+        if (power > 0) {
+            SetDigitsFromString(&factor, "2", 0);
         } else {
-            SetDigitsFromString(&b, "5", -1);
+            SetDigitsFromString(&factor, "5", -1);
         }
-        MultiplyDigits(d, &a, &b);
+        MultiplyDigits(record, &partial, &factor);
     }
 }
 
@@ -570,8 +570,8 @@ void SetDigitsPow2(DecDigits *d, int n) {
 void DoubleToDigits(DecDigits *out, double value) {
     char sign = DoubleSignBit(value) != 0;
     DecDigits iv, powerOfTwo;
-    int binaryExponent, n;
-    double mantissa, t;
+    int binaryExponent, bitCount;
+    double mantissa, mantissaCopy;
     unsigned long long bits;
 
     if (value == 0.0) {
@@ -592,33 +592,33 @@ void DoubleToDigits(DecDigits *out, double value) {
         value = -value;
     }
     mantissa = frexp(value, &binaryExponent);
-    t = mantissa;
-    bits = *(unsigned long long *) &t | 0x0010000000000000ULL;
-    n = 53 - PopCount64((bits & -bits) - 1);
-    SetDigitsPow2(&powerOfTwo, binaryExponent - n);
-    DigitsFromU64(&iv, scalbn(mantissa, n));
+    mantissaCopy = mantissa;
+    bits = *(unsigned long long *) &mantissaCopy | 0x0010000000000000ULL;
+    bitCount = 53 - PopCount64((bits & -bits) - 1);
+    SetDigitsPow2(&powerOfTwo, binaryExponent - bitCount);
+    DigitsFromU64(&iv, scalbn(mantissa, bitCount));
     MultiplyDigits(out, &iv, &powerOfTwo);
     out->sign = sign;
 }
 
 // Converts a double to digits as asked by the format: rounded to form->ndigits, then as ASCII characters.
-void DoubleToAsciiDigits(const DecForm *form, double x, DecDigits *d) {
+void DoubleToAsciiDigits(const DecForm *form, double x, DecDigits *record) {
     int digits = form->ndigits;
     int i;
-    DoubleToDigits(d, x);
-    if (d->text[0] > 9) {
+    DoubleToDigits(record, x);
+    if (record->text[0] > 9) {
         return;
     }
     if (digits > 32) {
         digits = 32;
     }
-    RoundDigits(d, digits);
-    while (d->len < digits) {
-        d->text[d->len++] = 0;
+    RoundDigits(record, digits);
+    while (record->len < digits) {
+        record->text[record->len++] = 0;
     }
-    d->exp -= d->len - 1;
-    for (i = 0; i < d->len; i++) {
-        d->text[i] += '0';
+    record->exp -= record->len - 1;
+    for (i = 0; i < record->len; i++) {
+        record->text[i] += '0';
     }
 }
 
@@ -639,8 +639,8 @@ int DoubleSignBit(double x) {
 
 int DoubleFpClassify(double x) {
     int hx = __HI(x);
-    int e = hx & 0x7ff00000;
-    switch (e) {
+    int exponentBits = hx & 0x7ff00000;
+    switch (exponentBits) {
         case 0x7ff00000:
             return ((hx & 0xfffff) != 0 || __LO(x) != 0) ? FP_NAN : FP_INFINITE;
         case 0:

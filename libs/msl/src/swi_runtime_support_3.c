@@ -3,16 +3,16 @@
 
 s32 SwiReadBytes(s32 fileHandle, u8 *buffer, u32 *countPtr) {
     u32 i;
-    u32 n;
-    s32 c;
-    u32 d;
+    u32 capacity;
+    s32 character;
+    u32 lowByte;
 
-    n = *countPtr;
-    for (i = 0; i < n; i++) {
-        c = SwiReadByte();
-        d = c & 0xff;
-        buffer[i] = c;
-        if (d == 13 || d == 10) {
+    capacity = *countPtr;
+    for (i = 0; i < capacity; i++) {
+        character = SwiReadByte();
+        lowByte = character & 0xff;
+        buffer[i] = character;
+        if (lowByte == 13 || lowByte == 10) {
             *countPtr = i + 1;
             break;
         }

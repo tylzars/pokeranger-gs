@@ -118,33 +118,33 @@ void *NNS_FndGetPrevListObject(NNSFndList *list, void *object) {
 }
 
 NNSFndHeapHandle FindContainHeap(NNSFndList *list, NNSFndHeapHandle memBlock) {
-    NNSFndHeapHandle c;
-    NNSFndHeapHandle d;
+    NNSFndHeapHandle candidate;
+    NNSFndHeapHandle child;
 
-    c = NNS_FndGetNextListObject(list, 0);
-    while (c != 0) {
-        if (c->mHeapStart <= (u8 *) memBlock && (u8 *) memBlock < c->mHeapEnd) {
-            d = FindContainHeap(&c->mChildList, memBlock);
-            if (d == 0) {
-                d = c;
+    candidate = NNS_FndGetNextListObject(list, 0);
+    while (candidate != 0) {
+        if (candidate->mHeapStart <= (u8 *) memBlock && (u8 *) memBlock < candidate->mHeapEnd) {
+            child = FindContainHeap(&candidate->mChildList, memBlock);
+            if (child == 0) {
+                child = candidate;
             }
-            return d;
+            return child;
         }
-        c = NNS_FndGetNextListObject(list, c);
+        candidate = NNS_FndGetNextListObject(list, candidate);
     }
     return 0;
 }
 
 NNSFndList *FindListContainHeap(NNSFndHeapHandle heap) {
-    NNSFndList *b;
-    NNSFndHeapHandle c;
+    NNSFndList *list;
+    NNSFndHeapHandle container;
 
-    b = &sRootList;
-    c = FindContainHeap(b, heap);
-    if (c != 0) {
-        b = &c->mChildList;
+    list = &sRootList;
+    container = FindContainHeap(list, heap);
+    if (container != 0) {
+        list = &container->mChildList;
     }
-    return b;
+    return list;
 }
 
 // Fills in the heap header and links the heap into the child list of the heap that contains it.

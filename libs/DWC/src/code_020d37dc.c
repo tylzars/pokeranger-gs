@@ -193,8 +193,8 @@ s32 BuildRelayParentPacket(s32 bufIndex) {
 }
 
 void SendParentData(void) {
-    s32 n;
-    s32 m;
+    s32 childDataSize;
+    s32 playerCount;
     s32 i;
 
     if (!gTransferState.mWork) {
@@ -203,8 +203,8 @@ void SendParentData(void) {
     if (GetSessionMode() >= 0x13) {
         return;
     }
-    n = GetChildDataSize(GetSessionMode());
-    m = GetModeMaxEntry(GetSessionMode()) + 1;
+    childDataSize = GetChildDataSize(GetSessionMode());
+    playerCount = GetModeMaxEntry(GetSessionMode()) + 1;
     if (gSendStates.mParentSendState != 2 && gSendStates.mParentSendState != 0) {
         return;
     }
@@ -219,7 +219,7 @@ void SendParentData(void) {
         }
     }
     if (gSendStates.mParentSendState == 1 || gSendStates.mParentSendState == 3) {
-        for (i = 0; i < m; i++) {
+        for (i = 0; i < playerCount; i++) {
             if (IsAidConnected((u16) i) != 0) {
                 gTransferState.mWork->mUnansweredParentSendCount[i]++;
             } else if (IsAlone() && i == 0) {
@@ -229,9 +229,9 @@ void SendParentData(void) {
         ReceiveParentData(0, gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex], 0xc0);
         gTransferState.mWork->mParentSendBufIndex = 1 - gTransferState.mWork->mParentSendBufIndex;
     }
-    for (i = 0; i < m; i++) {
+    for (i = 0; i < playerCount; i++) {
         if (IsAidConnected((u16) i) == 0 && GetRelayState() == 1) {
-            gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex][i * n] = 0xff;
+            gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex][i * childDataSize] = 0xff;
         }
     }
     if (WhGetSysState() != 4 || IsAlone()) {

@@ -12,10 +12,10 @@
 extern "C" {
 #endif
 
-void MIi_DmaSetParams(u32 n, u32 src, u32 dst, u32 cnt);
-void MIi_DmaSetParams_wait(u32 n, u32 src, u32 dst, u32 cnt);
-void MIi_DmaSetParams_noInt(u32 n, u32 src, u32 dst, u32 cnt);
-void MIi_DmaSetParams_wait_noInt(u32 n, u32 src, u32 dst, u32 cnt);
+void MIi_DmaSetParams(u32 dmaNo, u32 src, u32 dst, u32 cnt);
+void MIi_DmaSetParams_wait(u32 dmaNo, u32 src, u32 dst, u32 cnt);
+void MIi_DmaSetParams_noInt(u32 dmaNo, u32 src, u32 dst, u32 cnt);
+void MIi_DmaSetParams_wait_noInt(u32 dmaNo, u32 src, u32 dst, u32 cnt);
 void MI_SendGXCommand(int dmaNo, const void *src, u32 commandLength);
 
 #ifdef __cplusplus

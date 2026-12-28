@@ -1,15 +1,15 @@
 #include "exception_record_header_skip.h"
 #include "code_020939f8.h"
 
-u8 *SkipExceptionRecordHeader(u8 *a) {
-    u32 b;
-    u32 c;
+u8 *SkipExceptionRecordHeader(u8 *cursor) {
+    u32 skipped;
+    u32 flags;
 
-    c = *a;
-    a += 2;
-    a = ReadUnsignedVariableLengthValue(a, &b);
-    if ((c & 0x40) != 0) {
-        a = ReadUnsignedVariableLengthValue(a, &b);
+    flags = *cursor;
+    cursor += 2;
+    cursor = ReadUnsignedVariableLengthValue(cursor, &skipped);
+    if ((flags & 0x40) != 0) {
+        cursor = ReadUnsignedVariableLengthValue(cursor, &skipped);
     }
-    return a;
+    return cursor;
 }

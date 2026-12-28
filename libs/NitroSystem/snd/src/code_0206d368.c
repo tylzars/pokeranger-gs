@@ -5,33 +5,33 @@
 #include "code_0206cdac.h"
 
 void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
-    NNSSndPlayerHeap *a = mem;
-    NNSSndSeqPlayer *n;
+    NNSSndPlayerHeap *heap = mem;
+    NNSSndSeqPlayer *seq;
 
-    if (a->mHandle == 0) {
+    if (heap->mHandle == 0) {
         return;
     }
-    NNS_SndHeapDestroy(a->mHandle);
-    n = a->mPlayer;
-    if (n != NULL) {
-        n->mHeap = 0;
+    NNS_SndHeapDestroy(heap->mHandle);
+    seq = heap->mPlayer;
+    if (seq != NULL) {
+        seq->mHeap = 0;
         return;
     }
-    NNS_FndRemoveListObject(&sPlayer[a->mPlayerNo].mHeapList, a);
+    NNS_FndRemoveListObject(&sPlayer[heap->mPlayerNo].mHeapList, heap);
 }
 
 void SetPlayerPriority(NNSSndSeqPlayer *seq, u32 priority) {
-    NNSSndPlayer *p;
+    NNSSndPlayer *playerSlot;
 
-    p = seq->mPlayer;
-    if (p != NULL) {
-        NNS_FndRemoveListObject(&p->mPlayerList, seq);
+    playerSlot = seq->mPlayer;
+    if (playerSlot != NULL) {
+        NNS_FndRemoveListObject(&playerSlot->mPlayerList, seq);
         seq->mPlayer = NULL;
     }
     NNS_FndRemoveListObject(&sPrioList, seq);
     seq->mPrio = priority;
-    if (p != NULL) {
-        InsertPlayerList(p, seq);
+    if (playerSlot != NULL) {
+        InsertPlayerList(playerSlot, seq);
     }
     InsertPrioList(seq);
 }

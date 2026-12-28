@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void ParseExceptionFrameRecord(ThrowState *a, UnwindInfo *b);
+void ParseExceptionFrameRecord(ThrowState *throwState, UnwindInfo *info);
 
 #ifdef __cplusplus
 }

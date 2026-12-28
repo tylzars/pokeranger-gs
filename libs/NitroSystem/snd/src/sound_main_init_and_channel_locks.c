@@ -15,11 +15,11 @@ void NNS_SndMain(void) {
 }
 
 void BeginSleep(void *arg) {
-    u32 t;
+    u32 commandTag;
 
     NNSi_SndCaptureBeginSleep();
     SND_StopTimer(0, 0, 0, 0);
-    t = SND_GetCurrentCommandTag();
+    commandTag = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
-    SND_WaitForCommandProc(t);
+    SND_WaitForCommandProc(commandTag);
 }

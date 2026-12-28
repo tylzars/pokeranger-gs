@@ -96,52 +96,53 @@ static inline void AddFreeBlockIfSized(void *mgr, void *list, u32 offset, u32 sz
 }
 
 void NNS_GfdResetLnkTexVramState(void) {
-    u32 h;
-    u32 n;
-    u32 z;
+    u32 indexSize;
+    u32 remainingNrm;
+    u32 remaining4x4;
     u32 i;
-    struct TexVramSlotSizes t = {131072, 0, 0, 131072, 0, 0, 131072, 0, 0, 131072, 0, 0};
-    z = gTexVramManager.mSzByteFor4x4;
-    h = z >> 1;
-    n = gTexVramManager.mSzByte - (z + (z >> 1));
+    struct TexVramSlotSizes slotSizes = {131072, 0, 0, 131072, 0, 0, 131072, 0, 0, 131072, 0, 0};
+    remaining4x4 = gTexVramManager.mSzByteFor4x4;
+    indexSize = remaining4x4 >> 1;
+    remainingNrm = gTexVramManager.mSzByte - (remaining4x4 + (remaining4x4 >> 1));
     {
-        struct TexVramSlotSize *p = t.mSlots;
+        struct TexVramSlotSize *slot = slotSizes.mSlots;
         for (i = 0; i < 4; i++) {
-            if ((i == 0 || i == 2) && p->mSzByte != 0 && z != 0) {
-                u32 v = p->mSzByte > z ? z : p->mSzByte;
-                p->mSzByte4x4 += v;
-                z -= v;
-                p->mSzByte -= v;
+            if ((i == 0 || i == 2) && slot->mSzByte != 0 && remaining4x4 != 0) {
+                u32 amount = slot->mSzByte > remaining4x4 ? remaining4x4 : slot->mSzByte;
+                slot->mSzByte4x4 += amount;
+                remaining4x4 -= amount;
+                slot->mSzByte -= amount;
             }
-            p++;
+            slot++;
         }
     }
-    t.mSlots[1].mSzByte -= h;
+    slotSizes.mSlots[1].mSzByte -= indexSize;
     {
-        struct TexVramSlotSize *p = t.mSlots;
+        struct TexVramSlotSize *slot = slotSizes.mSlots;
         u32 j;
         for (j = 0; j < 4; j++) {
-            if (p->mSzByte != 0 && n != 0) {
-                u32 v = p->mSzByte > n ? n : p->mSzByte;
-                p->mSzByteNrm += v;
-                n -= v;
-                p->mSzByte -= v;
+            if (slot->mSzByte != 0 && remainingNrm != 0) {
+                u32 amount = slot->mSzByte > remainingNrm ? remainingNrm : slot->mSzByte;
+                slot->mSzByteNrm += amount;
+                remainingNrm -= amount;
+                slot->mSzByte -= amount;
             }
-            p++;
+            slot++;
         }
     }
     NNSi_GfdInitLnkVramMan(&gTexVramManager.mMgrNrm);
     NNSi_GfdInitLnkVramMan(&gTexVramManager.mMgr4x4);
     gTexVramManager.mBlockList =
         (void *) NNSi_GfdInitLnkVramBlockPool(gTexVramManager.mWorkHead, gTexVramManager.mSzByteManagementWork >> 4);
-    AddFreeBlockIfSized(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0, t.mSlots[0].mSzByte4x4);
-    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mSlots[0].mSzByte4x4,
-                        t.mSlots[0].mSzByteNrm);
-    AddFreeBlockIfSized(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0x40000, t.mSlots[2].mSzByte4x4);
-    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mSlots[2].mSzByte4x4 + 0x40000,
-                        t.mSlots[2].mSzByteNrm);
-    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, 0x60000, t.mSlots[3].mSzByteNrm);
-    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, h + 0x20000, t.mSlots[1].mSzByteNrm);
+    AddFreeBlockIfSized(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0, slotSizes.mSlots[0].mSzByte4x4);
+    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, slotSizes.mSlots[0].mSzByte4x4,
+                        slotSizes.mSlots[0].mSzByteNrm);
+    AddFreeBlockIfSized(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0x40000, slotSizes.mSlots[2].mSzByte4x4);
+    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, slotSizes.mSlots[2].mSzByte4x4 + 0x40000,
+                        slotSizes.mSlots[2].mSzByteNrm);
+    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, 0x60000, slotSizes.mSlots[3].mSzByteNrm);
+    AddFreeBlockIfSized(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, indexSize + 0x20000,
+                        slotSizes.mSlots[1].mSzByteNrm);
     MergeFreeVramBlocks(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList);
     MergeFreeVramBlocks(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList);
 }

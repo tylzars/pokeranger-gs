@@ -2399,20 +2399,20 @@ struct DhcpMessage {
     /* ec */ u8 mOptions[0x4];
 };
 
-static inline u16 func_ov004_022a4600_swap16(u16 a) {
-    return (u16) ((a >> 8) | (a << 8));
+static inline u16 func_ov004_022a4600_swap16(u16 value) {
+    return (u16) ((value >> 8) | (value << 8));
 }
 
-static inline u32 func_ov004_022a4600_swap32(u16 a, u16 b) {
-    return (u32) (func_ov004_022a4600_swap16(a) << 16) | func_ov004_022a4600_swap16(b);
+static inline u32 func_ov004_022a4600_swap32(u16 high, u16 low) {
+    return (u32) (func_ov004_022a4600_swap16(high) << 16) | func_ov004_022a4600_swap16(low);
 }
 
-static inline u16 func_ov004_022a4600_read16(const u8 *p) {
-    return (u16) ((p[0] << 8) | p[1]);
+static inline u16 func_ov004_022a4600_read16(const u8 *bytes) {
+    return (u16) ((bytes[0] << 8) | bytes[1]);
 }
 
-static inline u32 func_ov004_022a4600_read32(const u8 *p) {
-    return (u32) (func_ov004_022a4600_read16(p) << 16) | func_ov004_022a4600_read16(p + 2);
+static inline u32 func_ov004_022a4600_read32(const u8 *bytes) {
+    return (u32) (func_ov004_022a4600_read16(bytes) << 16) | func_ov004_022a4600_read16(bytes + 2);
 }
 
 s32 dhcp_analyze_response(u32 queryId, s32 retry) {
@@ -2434,38 +2434,39 @@ s32 dhcp_analyze_response(u32 queryId, s32 retry) {
             maccmp(msg->mClientMac, CPSMyMac) == 0) {
             u8 *end;
             u32 ip = func_ov004_022a4600_read32(msg->mYourAddress);
-            u8 *p = msg->mOptions;
+            u8 *optionCursor = msg->mOptions;
 
             end = (u8 *) msg + len;
 
             state = 3;
-            if (*p++ == 0x63 && *p++ == 0x82 && *p++ == 0x53 && *p++ == 0x63) {
-                s32 c;
+            if (*optionCursor++ == 0x63 && *optionCursor++ == 0x82 && *optionCursor++ == 0x53 &&
+                *optionCursor++ == 0x63) {
+                s32 option;
 
-                while (p < end && (c = *p++) != 0xff) {
-                    if (c == 0) {
+                while (optionCursor < end && (option = *optionCursor++) != 0xff) {
+                    if (option == 0) {
                         continue;
                     }
-                    switch (c) {
+                    switch (option) {
                         case 1:
-                            CPSNetMask = func_ov004_022a4600_read32(p + 1);
+                            CPSNetMask = func_ov004_022a4600_read32(optionCursor + 1);
                             break;
                         case 3:
-                            CPSGatewayIp = func_ov004_022a4600_read32(p + 1);
+                            CPSGatewayIp = func_ov004_022a4600_read32(optionCursor + 1);
                             break;
                         case 6:
-                            if (p[0] < 8) {
+                            if (optionCursor[0] < 8) {
                                 CPSDnsIp[1] = 0;
                             } else {
-                                CPSDnsIp[1] = func_ov004_022a4600_read32(p + 5);
+                                CPSDnsIp[1] = func_ov004_022a4600_read32(optionCursor + 5);
                             }
-                            CPSDnsIp[0] = func_ov004_022a4600_read32(p + 1);
+                            CPSDnsIp[0] = func_ov004_022a4600_read32(optionCursor + 1);
                             break;
                         case 0x33:
-                            gLeaseTime = func_ov004_022a4600_read32(p + 1);
+                            gLeaseTime = func_ov004_022a4600_read32(optionCursor + 1);
                             break;
                         case 0x35:
-                            switch (p[1]) {
+                            switch (optionCursor[1]) {
                                 case 2:
                                     state = 1;
                                     gOfferedMyIp = ip;
@@ -2477,10 +2478,10 @@ s32 dhcp_analyze_response(u32 queryId, s32 retry) {
                             }
                             break;
                         case 0x36:
-                            CPSDhcpServerIp = func_ov004_022a4600_read32(p + 1);
+                            CPSDhcpServerIp = func_ov004_022a4600_read32(optionCursor + 1);
                             break;
                     }
-                    p += p[0] + 1;
+                    optionCursor += optionCursor[0] + 1;
                 }
             }
         }
@@ -2596,25 +2597,25 @@ struct DnsQueryPacket {
     /* 0c */ u8 mQuestion[0x30];
 };
 
-static inline u16 func_ov004_022a4b40_swap16(u16 a) {
-    return (u16) ((a >> 8) | (a << 8));
+static inline u16 func_ov004_022a4b40_swap16(u16 value) {
+    return (u16) ((value >> 8) | (value << 8));
 }
 
-static inline u16 func_ov004_022a4b40_read16(const u8 *p) {
-    return (u16) ((p[0] << 8) | p[1]);
+static inline u16 func_ov004_022a4b40_read16(const u8 *bytes) {
+    return (u16) ((bytes[0] << 8) | bytes[1]);
 }
 
-static inline u32 func_ov004_022a4b40_read32(const u8 *p) {
-    return (func_ov004_022a4b40_read16(p) << 16) | func_ov004_022a4b40_read16(p + 2);
+static inline u32 func_ov004_022a4b40_read32(const u8 *bytes) {
+    return (func_ov004_022a4b40_read16(bytes) << 16) | func_ov004_022a4b40_read16(bytes + 2);
 }
 
 s32 resolve_common(const u8 *name, u32 recordType, u16 queryId, void *nameOut, u32 nameOutSize) {
     struct DnsQueryPacket packet;
     u32 len;
     u8 *label;
-    u8 *p;
-    s32 n;
-    s32 c;
+    u8 *cursor;
+    s32 labelLength;
+    s32 character;
     s32 state;
     s32 start;
 
@@ -2629,28 +2630,28 @@ s32 resolve_common(const u8 *name, u32 recordType, u16 queryId, void *nameOut, u
     packet.mAuthorityCount = 0;
     packet.mAdditionalCount = 0;
     label = packet.mQuestion;
-    p = label + 1;
-    n = len = 0;
-    while ((c = *name++) != 0) {
-        if (c != '.') {
-            if (p - (u8 *) &packet >= 60) {
+    cursor = label + 1;
+    labelLength = len = 0;
+    while ((character = *name++) != 0) {
+        if (character != '.') {
+            if (cursor - (u8 *) &packet >= 60) {
                 return -1;
             }
-            n = ++len;
-            *p++ = c;
+            labelLength = ++len;
+            *cursor++ = character;
         } else {
-            *label = n;
-            label = p++;
-            n = len = 0;
+            *label = labelLength;
+            label = cursor++;
+            labelLength = len = 0;
         }
     }
     *label = len;
-    *p++ = 0;
-    *p++ = recordType >> 8;
-    *p++ = recordType;
-    *p++ = 0;
-    *p++ = 1;
-    CPS_SocWrite(&packet, p - (u8 *) &packet);
+    *cursor++ = 0;
+    *cursor++ = recordType >> 8;
+    *cursor++ = recordType;
+    *cursor++ = 0;
+    *cursor++ = 1;
+    CPS_SocWrite(&packet, cursor - (u8 *) &packet);
     state = 0;
     start = OS_GetTick() >> 16;
     while (gLinkIsOn() != 0 && state == 0 && (s32) (OS_GetTick() >> 16) - start < 15) {
@@ -2669,32 +2670,32 @@ s32 resolve_common(const u8 *name, u32 recordType, u16 queryId, void *nameOut, u
             } else if (code == 0) {
                 s32 count = (u16) (msg[5] | (msg[4] << 8));
                 const u8 *end = msg + len;
-                const u8 *q = msg + 12;
+                const u8 *record = msg + 12;
 
                 while (count-- != 0) {
-                    q = dns_skipname(q) + 4;
+                    record = dns_skipname(record) + 4;
                 }
-                while (q < end) {
+                while (record < end) {
                     u32 size;
 
-                    q = dns_skipname(q);
-                    size = func_ov004_022a4b40_read16(q + 8);
-                    if (recordType == func_ov004_022a4b40_read16(q)) {
+                    record = dns_skipname(record);
+                    size = func_ov004_022a4b40_read16(record + 8);
+                    if (recordType == func_ov004_022a4b40_read16(record)) {
                         if (recordType != 12) {
-                            const u8 *hi = q + 6;
-                            const u8 *lo = q + 8;
+                            const u8 *hi = record + 6;
+                            const u8 *lo = record + 8;
 
                             state =
                                 (func_ov004_022a4b40_read16(hi + size) << 16) | func_ov004_022a4b40_read16(lo + size);
                         } else if (size > nameOutSize) {
                             state = 2;
                         } else {
-                            MI_CpuCopy8(q + 10, nameOut, size);
+                            MI_CpuCopy8(record + 10, nameOut, size);
                             state = 1;
                         }
                         break;
                     }
-                    q += size + 10;
+                    record += size + 10;
                 }
             }
         }

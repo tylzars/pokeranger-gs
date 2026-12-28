@@ -2,16 +2,16 @@
 #include "code_02068e64.h"
 #include "code_020697b0.h"
 
-u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *a, u32 b) {
-    ArchiveBlock *c;
-    u8 *d;
+u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *archive, u32 index) {
+    ArchiveBlock *fatData;
+    u8 *address;
 
-    c = a->mFatData;
-    d = 0;
-    if (b < c->mNumFiles) {
-        d = a->mFileImage + c->mEntries[b].mTop;
+    fatData = archive->mFatData;
+    address = 0;
+    if (index < fatData->mNumFiles) {
+        address = archive->mFileImage + fatData->mEntries[index].mTop;
     }
-    return d;
+    return address;
 }
 
 s32 NopAlwaysZeroAllocTexVramKey(void) {

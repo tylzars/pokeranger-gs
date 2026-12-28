@@ -25,11 +25,11 @@ typedef unsigned short wchar_t;
 extern "C" {
 #endif
 
-int mbtowc(wchar_t *dst, const char *src, size_t n);
+int mbtowc(wchar_t *dst, const char *src, size_t count);
 int wctomb(char *dst, wchar_t wc);
-int WcToMbLocale(char *s, wchar_t wc);
+int WcToMbLocale(char *dst, wchar_t wc);
 size_t wcstombs(char *dst, const wchar_t *src, size_t count);
-void *memcpy(void *dst, const void *s, size_t count);
+void *memcpy(void *dst, const void *source, size_t count);
 
 #ifdef __cplusplus
 }

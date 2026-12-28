@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *a, u32 b);
+u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *archive, u32 index);
 
 #ifdef __cplusplus
 }

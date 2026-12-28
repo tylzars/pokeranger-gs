@@ -4,54 +4,54 @@
 #include "registers.h"
 
 // Programs the source, destination and control words of DMA channel n with interrupts disabled.
-void MIi_DmaSetParams(u32 n, u32 src, u32 dst, u32 cnt) {
+void MIi_DmaSetParams(u32 dmaNo, u32 src, u32 dst, u32 cnt) {
     u32 old = OS_DisableInterrupts();
-    vu32 *d = (vu32 *) (DMA_BASE + n * 12);
-    d[0] = src;
-    d[1] = dst;
-    d[2] = cnt;
+    vu32 *channelRegs = (vu32 *) (DMA_BASE + dmaNo * 12);
+    channelRegs[0] = src;
+    channelRegs[1] = dst;
+    channelRegs[2] = cnt;
     OS_RestoreInterrupts(old);
 }
 
 // As MIi_DmaSetParams, then reads the DMA 0 source register twice and, for channel 0, re-arms the channel with a zero
 // source and destination and control word 0x81400001.
-void MIi_DmaSetParams_wait(u32 n, u32 src, u32 dst, u32 cnt) {
+void MIi_DmaSetParams_wait(u32 dmaNo, u32 src, u32 dst, u32 cnt) {
     u32 old = OS_DisableInterrupts();
-    vu32 *d = (vu32 *) (DMA_BASE + n * 12);
-    d[0] = src;
-    d[1] = dst;
-    d[2] = cnt;
+    vu32 *channelRegs = (vu32 *) (DMA_BASE + dmaNo * 12);
+    channelRegs[0] = src;
+    channelRegs[1] = dst;
+    channelRegs[2] = cnt;
     (void) reg_MI_DMA0SAD;
     (void) reg_MI_DMA0SAD;
-    if (n == 0) {
-        d[0] = 0;
-        d[1] = 0;
-        d[2] = 0x81400001;
+    if (dmaNo == 0) {
+        channelRegs[0] = 0;
+        channelRegs[1] = 0;
+        channelRegs[2] = 0x81400001;
     }
     OS_RestoreInterrupts(old);
 }
 
 // Programs the three words of DMA channel n; interrupts are left alone.
-void MIi_DmaSetParams_noInt(u32 n, u32 src, u32 dst, u32 cnt) {
-    vu32 *d = (vu32 *) (DMA_BASE + n * 12);
-    d[0] = src;
-    d[1] = dst;
-    d[2] = cnt;
+void MIi_DmaSetParams_noInt(u32 dmaNo, u32 src, u32 dst, u32 cnt) {
+    vu32 *channelRegs = (vu32 *) (DMA_BASE + dmaNo * 12);
+    channelRegs[0] = src;
+    channelRegs[1] = dst;
+    channelRegs[2] = cnt;
 }
 
 // As MIi_DmaSetParams_noInt, then the read and channel 0 re-arm sequence of MIi_DmaSetParams_wait, with two more reads
 // of the DMA 0 source register afterwards.
-void MIi_DmaSetParams_wait_noInt(u32 n, u32 src, u32 dst, u32 cnt) {
-    vu32 *d = (vu32 *) (DMA_BASE + n * 12);
-    d[0] = src;
-    d[1] = dst;
-    d[2] = cnt;
+void MIi_DmaSetParams_wait_noInt(u32 dmaNo, u32 src, u32 dst, u32 cnt) {
+    vu32 *channelRegs = (vu32 *) (DMA_BASE + dmaNo * 12);
+    channelRegs[0] = src;
+    channelRegs[1] = dst;
+    channelRegs[2] = cnt;
     (void) reg_MI_DMA0SAD;
     (void) reg_MI_DMA0SAD;
-    if (n == 0) {
-        d[0] = 0;
-        d[1] = 0;
-        d[2] = 0x81400001;
+    if (dmaNo == 0) {
+        channelRegs[0] = 0;
+        channelRegs[1] = 0;
+        channelRegs[2] = 0x81400001;
     }
     (void) reg_MI_DMA0SAD;
     (void) reg_MI_DMA0SAD;

@@ -171,11 +171,11 @@ int fflush(FILE *stream) {
     return 0;
 }
 
-int mbtowc(wchar_t *dst, const char *src, size_t n) {
+int mbtowc(wchar_t *dst, const char *src, size_t count) {
     if (src == 0) {
         return 0;
     }
-    if (n == 0) {
+    if (count == 0) {
         return -1;
     }
     if (dst) {
@@ -196,8 +196,8 @@ int wctomb(char *dst, wchar_t wc) {
 }
 
 /* wide char to multibyte through the active locale's converter */
-int WcToMbLocale(char *s, wchar_t wc) {
-    return sLocale.conv->wctomb(s, wc);
+int WcToMbLocale(char *dst, wchar_t wc) {
+    return sLocale.conv->wctomb(dst, wc);
 }
 
 size_t wcstombs(char *dst, const wchar_t *src, size_t count) {
@@ -225,9 +225,9 @@ size_t wcstombs(char *dst, const wchar_t *src, size_t count) {
     return len;
 }
 
-void *memcpy(void *dst, const void *s, size_t count) {
+void *memcpy(void *dst, const void *source, size_t count) {
     char *dstBytes = dst;
-    const char *srcBytes = s;
+    const char *srcBytes = source;
     if (count) {
         do {
             *dstBytes++ = *srcBytes++;
