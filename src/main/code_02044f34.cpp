@@ -842,7 +842,6 @@ void OnCommuVBlank(void) {
 // Quest to start at once without wireless, or -1
 s32 gSoloQuestId = -1;
 
-// non-matching: order
 void CCommuScene::OpenFirstScene() {
     s32 questId;
     CCommuDataManager *commuDataManager;
@@ -861,7 +860,7 @@ void CCommuScene::OpenFirstScene() {
     gCommuData.mQuestId = questId;
     gCommuData.mStartMemberMask = commuDataManager->GetConnectedMask();
     mNextSceneId = SCENE_ID_COMMU_AREA_CHANGE;
-    mSceneManage.ChangeScene(SCENE_ID_COMMU_AREA_CHANGE);
+    mSceneManage.ChangeScene(mNextSceneId);
     mSceneManage.LoadScene();
     SetOwnPlayerRecord();
     releasedUpper = gCommuFieldUpper;

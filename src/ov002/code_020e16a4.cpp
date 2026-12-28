@@ -107,15 +107,21 @@ static inline BOOL AreUpdateFlagsClear(CFieldContext *context, s32 flags) {
     return !(context->mUpdateFlags & flags);
 }
 
+static inline void SetScreenPlayerIconVisible(CFieldUpper *const upper, BOOL isVisible) {
+    if (upper->mScreenKind == FIELD_UPPER_SCREEN_NORMAL && upper->mScreen) {
+        ((CFieldUpperNormal *) upper->mScreen)->SetPlayerIconVisible(isVisible);
+    }
+}
+
 static inline void SetUpperPlayerIconVisible(BOOL isVisible) {
     if (isVisible) {
         gSaveData.mUpperPlayerIconVisible = TRUE;
     } else {
         gSaveData.mUpperPlayerIconVisible = FALSE;
     }
-    const CFieldUpper *upper = &gFieldUpper;
-    if (upper->mScreenKind == FIELD_UPPER_SCREEN_NORMAL && upper->mScreen) {
-        ((CFieldUpperNormal *) upper->mScreen)->SetPlayerIconVisible(isVisible);
+    CFieldUpper *const upper = &gFieldUpper;
+    if (upper->mScreenKind == FIELD_UPPER_SCREEN_NORMAL) {
+        SetScreenPlayerIconVisible(upper, isVisible);
     }
 }
 
@@ -146,7 +152,6 @@ static inline void GetPartyNpcActorFile(s32 npcId, s32 *fileId, s32 *kindMask) {
     }
 }
 
-// non-matching: regs, order
 void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
     struct Vec2 playerPosition = *context->GetPlayer(-1)->GetPosition();
 
@@ -244,6 +249,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
         }
         case AUTHORING_STATE_LOAD_ACTORS: {
             s32 isLoadStarted = 0;
+            CFieldPartyManage *partyManage = &gFieldPartyManage;
             if (gScreenFaders.IsFadedOut(0) == TRUE && !HasQueuedLoad(gBinaryFileLoadManage)) {
                 CBinaryFileLoadManage *loadManager = gBinaryFileLoadManage;
                 s32 wasAsync = loadManager->mIsAsync;
@@ -294,9 +300,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                             ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
                             context->GetPartyActorBuffer(partySlot), context->GetPartyActorBufferSize(), 0, 0, 0, 0);
                         gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);
-                        CFieldPokemon *partyPokemon =
-                            (CFieldPokemon *) (&gFieldPartyManage)
-                                ->CActorManage::AddActor(context->GetPartyPokemon(partySlot), FALSE);
+                        CFieldPokemon *partyPokemon = (CFieldPokemon *) partyManage->CActorManage::AddActor(
+                            context->GetPartyPokemon(partySlot), FALSE);
                         partyPokemon->ResetPokemonFields();
                         partyPokemon->mIsPartyMember = TRUE;
                         partyPokemon->mObjectId = mPartyObjectIds[i];
@@ -377,9 +382,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                                                        ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, buffer,
                                                        context->GetPartyActorBufferSize(), 0, 0, 0, 0);
                             gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);
-                            CFieldPokemon *partyPokemon =
-                                (CFieldPokemon *) (&gFieldPartyManage)
-                                    ->CActorManage::AddActor(context->GetPartyPokemon(partySlot), FALSE);
+                            CFieldPokemon *partyPokemon = (CFieldPokemon *) partyManage->CActorManage::AddActor(
+                                context->GetPartyPokemon(partySlot), FALSE);
                             partyPokemon->ResetPokemonFields();
                             partyPokemon->mIsPartyMember = TRUE;
                             partyPokemon->mObjectId = mPartyObjectIds[i];
