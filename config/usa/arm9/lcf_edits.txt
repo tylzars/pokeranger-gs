@@ -2000,7 +2000,7 @@ alias _Z19func_ov003_020ffca0z _ZN19CCommuCapturePlayerC1Ev 0
 alias _Z11InitContextz _ZN9CSkyScene11InitContextEv 0
 alias _Z19func_ov003_02101df4z _ZN15CSkyColorFilterC1Ev 0
 alias _Z6Updatez _ZN16PaletteCrossFade6UpdateEi 0
-alias _Z22InitFromTexturePalettez _ZN16PaletteCrossFade22InitFromTexturePaletteEP18TexturePaletteViewi 0
+alias _Z22InitFromTexturePalettez _ZN16PaletteCrossFade22InitFromTexturePaletteEP14TexturePalettei 0
 alias _Z8Transferz _ZN16PaletteCrossFade8TransferEv 0
 alias _Z6Unloadz _ZN15SkyScriptPlayer6UnloadEv 0
 alias _Z18UpdateCenterResizeP13CSkyMenuStateiii _ZN13CSkyMenuState18UpdateCenterResizeEiii 0
@@ -2611,13 +2611,13 @@ alias func_02004304 _ZN13BackupManagerC1Ei 0
 alias func_0200570c _ZN7CBackupC1Ev 0
 alias func_02005738 _ZN7CBackupD1Ev 0
 alias func_0200574c _ZN7CBackupD0Ev 0
-alias func_02005768 _ZN7CBackup5WriteEiPhii 0
-alias func_020058a0 _ZN7CBackup4ReadEiPhii 0
+alias func_02005768 _ZN7CBackup5WriteEiPhiPFizE 0
+alias func_020058a0 _ZN7CBackup4ReadEiPhiPFizE 0
 alias func_02005a40 _ZN11CBackupSyncC1Ev 0
 alias func_02005a74 _ZN11CBackupSyncD1Ev 0
 alias func_02005a88 _ZN11CBackupSyncD0Ev 0
-alias func_02005ac4 _ZN11CBackupSync5WriteEiPhii 0
-alias func_02005b28 _ZN11CBackupSync4ReadEiPhii 0
+alias func_02005ac4 _ZN11CBackupSync5WriteEiPhiPFizE 0
+alias func_02005b28 _ZN11CBackupSync4ReadEiPhiPFizE 0
 alias func_020064ac _ZN7CBGTextC1Ev 0
 alias func_020064c4 _ZN7CBGTextD1Ev 0
 alias func_020064e4 _ZN7CBGTextD0Ev 0

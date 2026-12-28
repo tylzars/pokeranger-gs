@@ -51,14 +51,13 @@
 #define BACKUP_ERROR_DATA_CHECKSUM 11
 // BackupManager.mTableIndex: no table of gBackupRegionTables is chosen.
 #define BACKUP_TABLE_NONE 9
-typedef s32 (*BackupCallback)(...);
 
 class CBackup : public CBackupBase {
 public:
     CBackup();
     virtual ~CBackup();
-    virtual s32 Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback);
-    virtual s32 Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback);
+    virtual s32 Write(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callback);
+    virtual s32 Read(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callback);
     virtual s32 AdvanceRequest(s32 wait);
 
     /* 10 */ BackupCallback mCallback;
@@ -70,8 +69,8 @@ public:
     CBackupSync();
     virtual ~CBackupSync();
     virtual s32 Open();
-    virtual s32 Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback);
-    virtual s32 Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback);
+    virtual s32 Write(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callback);
+    virtual s32 Read(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callback);
     virtual s32 AdvanceRequest(s32 wait); // advances the pending request
 
     /* 10 */ s32 mSizeRemaining;

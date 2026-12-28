@@ -13,7 +13,7 @@
 #include "main/scene_ids.h"
 
 class IDrawableListener;
-struct TexturePaletteView;
+struct TexturePalette;
 struct LoadedMessageFile;
 class CSkyContext;
 class CSkyCaptureContext;

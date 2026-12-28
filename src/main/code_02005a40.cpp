@@ -20,7 +20,7 @@ s32 CBackupSync::Open() {
     CBackupBase::Open();
 }
 
-s32 CBackupSync::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
+s32 CBackupSync::Write(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callback) {
     s32 source = (s32) buffer;
     if (mIsOpen == FALSE && Open() == 0) {
         return 0;
@@ -35,7 +35,7 @@ s32 CBackupSync::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     return 1;
 }
 
-s32 CBackupSync::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
+s32 CBackupSync::Read(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callback) {
     s32 dest = (s32) buffer;
     if (mIsOpen == FALSE && Open() == 0) {
         return 0;

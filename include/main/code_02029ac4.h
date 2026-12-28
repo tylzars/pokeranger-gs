@@ -86,7 +86,7 @@ struct PaletteCrossFade {
     void Update(s32 frames);
     void StartFade(s32 fromIndex, s32 toIndex, s32 frameCount);
     void Init(const u8 *palettes, s32 index);
-    void InitFromTexturePalette(struct TexturePaletteView *palette, s32 index);
+    void InitFromTexturePalette(struct TexturePalette *palette, s32 index);
     void Transfer();
 
     /* 00 */ s32 mFlags;

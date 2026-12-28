@@ -182,7 +182,7 @@ CBackup::CBackup() {
 
 CBackup::~CBackup() {}
 
-s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
+s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callback) {
     s32 source = (s32) buffer;
     BOOL isEeprom;
     BOOL isFlash;
@@ -195,7 +195,7 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     }
     GetBackupPageSize();
     CARD_GetBackupTotalSize();
-    mCallback = (BackupCallback) callback;
+    mCallback = callback;
     CARD_LockBackup((u16) mLockId);
     isEeprom = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_EEPROM;
     if (isEeprom != FALSE) {
@@ -219,7 +219,7 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     return sent;
 }
 
-s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
+s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callback) {
     s32 dest = (s32) buffer;
     BOOL isEeprom;
     BOOL isFlash;
@@ -232,7 +232,7 @@ s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     }
     GetBackupPageSize();
     CARD_GetBackupTotalSize();
-    mCallback = (BackupCallback) callback;
+    mCallback = callback;
     CARD_LockBackup((u16) mLockId);
     isEeprom = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_EEPROM;
     if (isEeprom != FALSE) {

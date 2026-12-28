@@ -59,17 +59,11 @@ void PaletteCrossFade::Init(const u8 *palettes, s32 index) {
     mPaletteIndex = index;
 }
 
-struct TexturePaletteView {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mVramKey;
-    /* 08 */ const u8 *mData;
-};
-
-void PaletteCrossFade::InitFromTexturePalette(TexturePaletteView *palette, s32 index) {
+void PaletteCrossFade::InitFromTexturePalette(TexturePalette *palette, s32 index) {
     mTransferKind = 0;
     mFlags = 0;
     mVramOffset = ((u16) palette->mVramKey * 0x8) + (index << 5);
-    mPalettes = palette->mData;
+    mPalettes = (const u8 *) palette->mData;
     mPaletteIndex = index;
 }
 

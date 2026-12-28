@@ -29,7 +29,7 @@ void CSkyEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
     data = dataManage->FindOrLoadData(FILE_SKY_ENV_EFFECT_ACTOR, -1,
                                       ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_KEEP_FILES | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0,
                                       0, 0);
-    mPaletteFade.InitFromTexturePalette((TexturePaletteView *) data->mPalette.mPalette, 0);
+    mPaletteFade.InitFromTexturePalette(data->mPalette.mPalette, 0);
     index = 0;
     for (; index < mCapacity; index++) {
         AddActor(NULL, TRUE);

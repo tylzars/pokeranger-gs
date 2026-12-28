@@ -4,6 +4,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_020620e8.h"
 struct BackupManager;
+typedef s32 (*BackupCallback)(...);
 
 struct BackupRegion;
 struct RangerNetMissionRecord;
@@ -83,8 +84,8 @@ public:
     virtual ~CBackupBase();
     virtual s32 Open();
     virtual s32 Close();
-    virtual s32 Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) = 0;
-    virtual s32 Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) = 0;
+    virtual s32 Write(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callback) = 0;
+    virtual s32 Read(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callback) = 0;
     virtual s32 AdvanceRequest(s32 wait) = 0;
 
     /* 04 */ BOOL mIsOpen;
