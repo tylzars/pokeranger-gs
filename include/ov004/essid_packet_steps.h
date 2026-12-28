@@ -169,7 +169,7 @@ typedef struct PacketItem {
     /* 06 */ u8 mValue[1];
 } PacketItem;
 
-typedef struct ItemContainerView {
+typedef struct PacketItemContainer {
     union {
         PacketItem mItem;
         struct {
@@ -182,7 +182,7 @@ typedef struct ItemContainerView {
             };
         };
     };
-} ItemContainerView;
+} PacketItemContainer;
 
 typedef struct WantedMaskItem {
     /* 0 */ u8 mType;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02077c2c.h"
 #include "code_020846d0.h"
 
 typedef struct HttpsState HttpsState;
@@ -183,7 +184,7 @@ typedef struct SOCLiSocketRecvCommandPipe {
     /* 108 */ u16 mUdpDataSize;
     /* 10a */ u16 mUdpDataSizeMax;
     /* 10c */ OSThreadQueue mUdpDataWaiting;
-    /* 114 */ u8 mCommandMessages[4];
+    /* 114 */ OSMessage mCommandMessages[1];
 } SOCLiSocketRecvCommandPipe;
 
 typedef struct SOCLiSocketSendCommandPipe {
@@ -194,7 +195,7 @@ typedef struct SOCLiSocketSendCommandPipe {
     /* 104 */ s32 mBufferWaitingHead;
     /* 108 */ s32 mBufferWaitingTail;
     /* 10c */ struct SOCLSocket *mExeSocket;
-    /* 110 */ u8 mCommandMessages[4];
+    /* 110 */ OSMessage mCommandMessages[1];
 } SOCLiSocketSendCommandPipe;
 
 struct SOCLSocket {

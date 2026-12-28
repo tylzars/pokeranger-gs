@@ -180,8 +180,7 @@ BOOL WhSetParentWepKey(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
-    result = WM_SetWEPKey((WirelessMessageCallback) WhSetParentWepKeyCallback,
-                          gWhParentWepKeyFunc(gWhWepKey, &gWhParentParam), gWhWepKey);
+    result = WM_SetWEPKey(WhSetParentWepKeyCallback, gWhParentWepKeyFunc(gWhWepKey, &gWhParentParam), gWhWepKey);
     if (result == 2) {
         return TRUE;
     }
@@ -308,8 +307,8 @@ BOOL WhStartParentMpTwin(void) {
         return TRUE;
     }
     WhSetSysStateTwin(WH_SYSSTATE_CONNECTED);
-    result = WM_StartMP((WirelessMessageCallback) WhStartParentMpCallbackTwin, (u32) gWhRecvBuffer,
-                        (u16) gWhRecvBufferSize, (u32) gWhSendBuffer, gWhSendBufferSize, 1);
+    result = WM_StartMP(WhStartParentMpCallbackTwin, (u32) gWhRecvBuffer, (u16) gWhRecvBufferSize, (u32) gWhSendBuffer,
+                        gWhSendBufferSize, 1);
     if (result == 2) {
         return TRUE;
     }
@@ -421,7 +420,7 @@ BOOL WhEndParentMpTwin(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
-    result = WM_EndMP((WirelessMessageCallback) WhEndParentMpCallbackTwin);
+    result = WM_EndMP(WhEndParentMpCallbackTwin);
     if (result == 2) {
         return TRUE;
     }
@@ -452,7 +451,7 @@ void WhEndParentMpCallbackTwin(WirelessMessage *message) {
 BOOL WhEndParentTwin(void) {
     s32 result;
 
-    result = WM_EndParent((WirelessMessageCallback) WhEndParentCallbackTwin);
+    result = WM_EndParent(WhEndParentCallbackTwin);
     if (result == 2) {
         return TRUE;
     }
@@ -670,8 +669,7 @@ BOOL WhSetChildWepKey(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
-    result = WM_SetWEPKey((WirelessMessageCallback) WhSetChildWepKeyCallback,
-                          gWhChildWepKeyFunc(gWhWepKey, &gWhBssDesc), gWhWepKey);
+    result = WM_SetWEPKey(WhSetChildWepKeyCallback, gWhChildWepKeyFunc(gWhWepKey, &gWhBssDesc), gWhWepKey);
     if (result == 2) {
         return TRUE;
     }
@@ -717,8 +715,7 @@ BOOL WhStartChild(void) {
     }
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     isUsingKey = gWhChildWepKeyFunc != NULL;
-    result =
-        WM_StartConnectEx((WirelessMessageCallback) WhStartChildCallback, (u16 *) &gWhBssDesc, gWhSsid, 1, isUsingKey);
+    result = WM_StartConnectEx(WhStartChildCallback, (u16 *) &gWhBssDesc, gWhSsid, 1, isUsingKey);
     if (result == 2) {
         return TRUE;
     }
@@ -802,8 +799,8 @@ void WhStartChildCallback(WirelessMessage *message) {
 BOOL WhStartChildMp(void) {
     s32 result;
 
-    result = WM_StartMP((WirelessMessageCallback) WhStartChildMpCallback, (u32) gWhRecvBuffer, (u16) gWhRecvBufferSize,
-                        (u32) gWhSendBuffer, gWhSendBufferSize, 1);
+    result = WM_StartMP(WhStartChildMpCallback, (u32) gWhRecvBuffer, (u16) gWhRecvBufferSize, (u32) gWhSendBuffer,
+                        gWhSendBufferSize, 1);
     if (result == 2) {
         return TRUE;
     }
@@ -906,7 +903,7 @@ BOOL WhEndChildMpTwin(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
-    result = WM_EndMP((WirelessMessageCallback) WhEndChildMpCallbackTwin);
+    result = WM_EndMP(WhEndChildMpCallbackTwin);
     if (result == 2) {
         return TRUE;
     }
@@ -933,7 +930,7 @@ BOOL WhEndChildTwin(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
-    result = WM_Disconnect((WirelessMessageCallback) WhEndChildCallbackTwin, 0);
+    result = WM_Disconnect(WhEndChildCallbackTwin, 0);
     if (result == 2) {
         return TRUE;
     }
@@ -957,7 +954,7 @@ BOOL WhStartShutDownTwin(void) {
     s32 result;
 
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
-    result = WM_Reset((WirelessMessageCallback) WhShutDownCallbackTwin);
+    result = WM_Reset(WhShutDownCallbackTwin);
     if (result == 2) {
         return TRUE;
     }
@@ -1051,7 +1048,7 @@ s32 WhMeasureNextChannel(s32 channel) {
             return 0x18;
         }
     }
-    return (u16) WhStartMeasureChannelTwin((WirelessMessageCallback) WhMeasureChannelCallback, nextChannel);
+    return (u16) WhStartMeasureChannelTwin(WhMeasureChannelCallback, nextChannel);
 }
 
 void WhMeasureChannelCallback(WirelessMessage *message) {
@@ -1455,7 +1452,7 @@ BOOL WhEndTwin(void) {
         OS_Terminate();
     }
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
-    if (WM_End((WirelessMessageCallback) WhEndCallbackTwin) != 2) {
+    if (WM_End(WhEndCallbackTwin) != 2) {
         WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return FALSE;
     }

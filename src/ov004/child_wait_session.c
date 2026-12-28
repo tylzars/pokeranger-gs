@@ -10,42 +10,42 @@
 #include "code_02078944.h"
 #include "code_020792f0.h"
 
-ChildWaitSessionView *gChildWaitSessionView;
+ChildWaitSessionState *gChildWaitSessionState;
 
-void InitChildWaitSession(ChildWaitSessionView *session, ChildWaitParams *params) {
-    gChildWaitSessionView = session;
+void InitChildWaitSession(ChildWaitSessionState *session, ChildWaitParams *params) {
+    gChildWaitSessionState = session;
     InitMultiBootParent(session->mMultiBootParent);
-    gChildWaitSessionView->mTgid = 0;
-    gChildWaitSessionView->mChannel = 0;
-    gChildWaitSessionView->mState = CHILD_WAIT_STATE_IDLE;
-    gChildWaitSessionView->mPrevState = CHILD_WAIT_STATE_IDLE;
-    gChildWaitSessionView->mEndWaitFrames = 0;
+    gChildWaitSessionState->mTgid = 0;
+    gChildWaitSessionState->mChannel = 0;
+    gChildWaitSessionState->mState = CHILD_WAIT_STATE_IDLE;
+    gChildWaitSessionState->mPrevState = CHILD_WAIT_STATE_IDLE;
+    gChildWaitSessionState->mEndWaitFrames = 0;
     ClearChildWaitSharedEntries();
-    gChildWaitSessionView->mGameRegistry.mRomFilePathp = params->mRomFilePathp;
-    gChildWaitSessionView->mGameRegistry.mGameNamep = params->mGameNamep;
-    gChildWaitSessionView->mGameRegistry.mGameIntroductionp = params->mGameIntroductionp;
-    gChildWaitSessionView->mGameRegistry.mIconCharPathp = params->mBannerCharFilePathp;
-    gChildWaitSessionView->mGameRegistry.mIconPalettePathp = params->mBannerPaletteFilePathp;
-    gChildWaitSessionView->mGameRegistry.mGgid = params->mGgid;
-    gChildWaitSessionView->mHandshakeByte = params->mHandshakeByte;
-    gChildWaitSessionView->mGameRegistry.mMaxPlayerNum = 2;
+    gChildWaitSessionState->mGameRegistry.mRomFilePathp = params->mRomFilePathp;
+    gChildWaitSessionState->mGameRegistry.mGameNamep = params->mGameNamep;
+    gChildWaitSessionState->mGameRegistry.mGameIntroductionp = params->mGameIntroductionp;
+    gChildWaitSessionState->mGameRegistry.mIconCharPathp = params->mBannerCharFilePathp;
+    gChildWaitSessionState->mGameRegistry.mIconPalettePathp = params->mBannerPaletteFilePathp;
+    gChildWaitSessionState->mGameRegistry.mGgid = params->mGgid;
+    gChildWaitSessionState->mHandshakeByte = params->mHandshakeByte;
+    gChildWaitSessionState->mGameRegistry.mMaxPlayerNum = 2;
     OS_GetTick();
-    ReadNvramEntries(gChildWaitSessionView->mNvramEntries);
+    ReadNvramEntries(gChildWaitSessionState->mNvramEntries);
     OS_GetTick();
-    gChildWaitSessionView->mRecords[1] = GetApStore();
+    gChildWaitSessionState->mRecords[1] = GetApStore();
 }
 
 BOOL StopChildWaitSession(void) {
-    ChildWaitSessionView *session;
+    ChildWaitSessionState *session;
     s32 state;
 
-    session = gChildWaitSessionView;
+    session = gChildWaitSessionState;
     state = session->mState;
     if (state == CHILD_WAIT_STATE_IDLE || state == CHILD_WAIT_STATE_END_WH_DONE ||
         state == CHILD_WAIT_STATE_CLOSE_NO_RESTART_DONE || state == CHILD_WAIT_STATE_CLOSE_RESTARTABLE_DONE ||
         state == CHILD_WAIT_STATE_ABORT_DONE) {
         session->mState = CHILD_WAIT_STATE_ENDED;
-        gChildWaitSessionView->mRequest = CHILD_WAIT_REQUEST_NONE;
+        gChildWaitSessionState->mRequest = CHILD_WAIT_REQUEST_NONE;
         return TRUE;
     }
     if (state == CHILD_WAIT_STATE_MULTIBOOT_WAIT || state == CHILD_WAIT_STATE_CHILD_JOINED ||
@@ -55,8 +55,8 @@ BOOL StopChildWaitSession(void) {
             return FALSE;
         }
         MB_EndToIdle();
-        gChildWaitSessionView->mState = CHILD_WAIT_STATE_STOP_MULTIBOOT;
-        gChildWaitSessionView->mRequest = CHILD_WAIT_REQUEST_STOP;
+        gChildWaitSessionState->mState = CHILD_WAIT_STATE_STOP_MULTIBOOT;
+        gChildWaitSessionState->mRequest = CHILD_WAIT_REQUEST_STOP;
         return TRUE;
     }
     if ((u32) ((state + (256 - CHILD_WAIT_STATE_SHARING_HANDSHAKE_ACKED)) & 0xff) <= 1) {
@@ -71,31 +71,31 @@ BOOL StopChildWaitSession(void) {
 }
 
 void ResetChildWaitSessionState(void) {
-    SetWhGgid(gChildWaitSessionView->mGameRegistry.mGgid);
-    gChildWaitSessionView->mState = CHILD_WAIT_STATE_IDLE;
-    gChildWaitSessionView->mTgid = WM_GetNextTgid();
-    MI_CpuCopy8(gChildWaitSessionView->mRecords[1], gChildWaitSessionView->mApStoreFirstBlockCopy,
-                sizeof(gChildWaitSessionView->mApStoreFirstBlockCopy));
-    gChildWaitSessionView->mHandshakeDone = FALSE;
-    gChildWaitSessionView->mStallCount = 0;
-    gChildWaitSessionView->mTgid++;
+    SetWhGgid(gChildWaitSessionState->mGameRegistry.mGgid);
+    gChildWaitSessionState->mState = CHILD_WAIT_STATE_IDLE;
+    gChildWaitSessionState->mTgid = WM_GetNextTgid();
+    MI_CpuCopy8(gChildWaitSessionState->mRecords[1], gChildWaitSessionState->mApStoreFirstBlockCopy,
+                sizeof(gChildWaitSessionState->mApStoreFirstBlockCopy));
+    gChildWaitSessionState->mHandshakeDone = FALSE;
+    gChildWaitSessionState->mStallCount = 0;
+    gChildWaitSessionState->mTgid++;
 }
 
 BOOL StartChildWaitSession(void) {
-    if (gChildWaitSessionView->mState == CHILD_WAIT_STATE_IDLE ||
-        gChildWaitSessionView->mState == CHILD_WAIT_STATE_CLOSE_RESTARTABLE_DONE ||
-        gChildWaitSessionView->mState == CHILD_WAIT_STATE_ABORT_DONE) {
+    if (gChildWaitSessionState->mState == CHILD_WAIT_STATE_IDLE ||
+        gChildWaitSessionState->mState == CHILD_WAIT_STATE_CLOSE_RESTARTABLE_DONE ||
+        gChildWaitSessionState->mState == CHILD_WAIT_STATE_ABORT_DONE) {
         ResetChildWaitSessionState();
         ClearWhAndInitialize();
-        gChildWaitSessionView->mState = CHILD_WAIT_STATE_WH_START;
+        gChildWaitSessionState->mState = CHILD_WAIT_STATE_WH_START;
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL StartChildWaitDownload(void) {
-    if (gChildWaitSessionView->mState == CHILD_WAIT_STATE_CHILD_JOINED) {
-        gChildWaitSessionView->mState = CHILD_WAIT_STATE_DOWNLOADING;
+    if (gChildWaitSessionState->mState == CHILD_WAIT_STATE_CHILD_JOINED) {
+        gChildWaitSessionState->mState = CHILD_WAIT_STATE_DOWNLOADING;
         StartMultiBootDownloads();
         return TRUE;
     }
@@ -103,16 +103,16 @@ BOOL StartChildWaitDownload(void) {
 }
 
 void AdvanceChildWaitState(void) {
-    switch (gChildWaitSessionView->mState) {
+    switch (gChildWaitSessionState->mState) {
         case CHILD_WAIT_STATE_IDLE:
-            if (gChildWaitSessionView->mRequest == CHILD_WAIT_REQUEST_START) {
-                gChildWaitSessionView->mRequest = CHILD_WAIT_REQUEST_NONE;
+            if (gChildWaitSessionState->mRequest == CHILD_WAIT_REQUEST_START) {
+                gChildWaitSessionState->mRequest = CHILD_WAIT_REQUEST_NONE;
                 StartChildWaitSession();
                 return;
             }
-            if (gChildWaitSessionView->mRequest == CHILD_WAIT_REQUEST_STOP) {
-                gChildWaitSessionView->mRequest = CHILD_WAIT_REQUEST_NONE;
-                gChildWaitSessionView->mState = CHILD_WAIT_STATE_ENDED;
+            if (gChildWaitSessionState->mRequest == CHILD_WAIT_REQUEST_STOP) {
+                gChildWaitSessionState->mRequest = CHILD_WAIT_REQUEST_NONE;
+                gChildWaitSessionState->mState = CHILD_WAIT_STATE_ENDED;
             }
             return;
         case CHILD_WAIT_STATE_WH_START:
@@ -120,10 +120,10 @@ void AdvanceChildWaitState(void) {
             return;
         case CHILD_WAIT_STATE_MULTIBOOT_START:
             InitChildWaitMultiBoot();
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_MULTIBOOT_WAIT;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_MULTIBOOT_WAIT;
             return;
         case CHILD_WAIT_STATE_MULTIBOOT_WAIT:
-            gChildWaitSessionView->mMultiBootInitFrames++;
+            gChildWaitSessionState->mMultiBootInitFrames++;
             AdvanceChildWaitMultiBoot();
             return;
         case CHILD_WAIT_STATE_CHILD_JOINED:
@@ -142,66 +142,66 @@ void AdvanceChildWaitState(void) {
             AdvanceChildWaitAfterReply();
             return;
         case CHILD_WAIT_STATE_STOP_MULTIBOOT:
-            gChildWaitSessionView->mEndWaitFrames = 0;
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_STOP_MULTIBOOT_WAIT;
+            gChildWaitSessionState->mEndWaitFrames = 0;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_STOP_MULTIBOOT_WAIT;
             return;
         case CHILD_WAIT_STATE_STOP_MULTIBOOT_WAIT:
-            if (gChildWaitSessionView->mEndWaitFrames++ > 0x1e) {
+            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
                 EndChildWaitWh();
             }
             return;
         case CHILD_WAIT_STATE_DOWNLOAD_STARTED_NONE:
             MB_EndToIdle();
-            gChildWaitSessionView->mEndWaitFrames = 0;
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_WAIT;
+            gChildWaitSessionState->mEndWaitFrames = 0;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_WAIT;
             return;
         case CHILD_WAIT_STATE_END_WH_WAIT:
-            if (gChildWaitSessionView->mEndWaitFrames++ > 0x1e) {
+            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
                 if (GetWhState() == WH_STATE_IDLE) {
                     EndWh();
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_END_WH_DONE;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_END_WH_DONE;
                 }
             }
             return;
         case CHILD_WAIT_STATE_CLOSE_NO_RESTART_FINALIZE:
             FinalizeWh();
-            gChildWaitSessionView->mEndWaitFrames = 0;
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_WAIT;
+            gChildWaitSessionState->mEndWaitFrames = 0;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_WAIT;
             return;
         case CHILD_WAIT_STATE_CLOSE_NO_RESTART_WAIT:
-            if (gChildWaitSessionView->mEndWaitFrames++ > 0x1e) {
+            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
                 if (GetWhState() == WH_STATE_IDLE) {
                     EndWh();
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_DONE;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_DONE;
                 }
             }
             return;
         case CHILD_WAIT_STATE_CLOSE_RESTARTABLE_FINALIZE:
             FinalizeWh();
-            gChildWaitSessionView->mEndWaitFrames = 0;
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_CLOSE_RESTARTABLE_WAIT;
+            gChildWaitSessionState->mEndWaitFrames = 0;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_RESTARTABLE_WAIT;
             return;
         case CHILD_WAIT_STATE_CLOSE_RESTARTABLE_WAIT:
-            if (gChildWaitSessionView->mEndWaitFrames++ > 0x1e) {
+            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
                 if (GetWhState() == WH_STATE_IDLE) {
                     EndWh();
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_CLOSE_RESTARTABLE_DONE;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_RESTARTABLE_DONE;
                 }
             }
             return;
         case CHILD_WAIT_STATE_ABORT_FINALIZE:
             FinalizeWh();
-            gChildWaitSessionView->mEndWaitFrames = 0;
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_ABORT_WAIT;
+            gChildWaitSessionState->mEndWaitFrames = 0;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_WAIT;
             return;
         case CHILD_WAIT_STATE_ABORT_WAIT:
-            if (gChildWaitSessionView->mEndWaitFrames++ > 0x1e) {
+            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
                 if (GetWhState() == WH_STATE_IDLE) {
                     EndWh();
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_ABORT_DONE;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_DONE;
                     return;
                 } else {
-                    u32 stateFrames = gChildWaitSessionView->mEndWaitFrames;
+                    u32 stateFrames = gChildWaitSessionState->mEndWaitFrames;
 
                     if (stateFrames % 0x1e == 1 && stateFrames > 0x37) {
                         FinalizeWh();
@@ -211,14 +211,14 @@ void AdvanceChildWaitState(void) {
             return;
         case CHILD_WAIT_STATE_STOP_FINALIZE:
             FinalizeWh();
-            gChildWaitSessionView->mEndWaitFrames = 0;
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_STOP_WAIT;
+            gChildWaitSessionState->mEndWaitFrames = 0;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_STOP_WAIT;
             return;
         case CHILD_WAIT_STATE_STOP_WAIT:
-            if (gChildWaitSessionView->mEndWaitFrames++ > 0x1e) {
+            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
                 if (GetWhState() == WH_STATE_IDLE) {
                     EndWh();
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_ENDED;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ENDED;
                 }
             }
             return;
@@ -231,13 +231,13 @@ void AdvanceChildWaitState(void) {
 }
 
 void GetChildWaitStateChange(u8 *stateOut, u8 *changedOut) {
-    *stateOut = gChildWaitSessionView->mState;
-    if (gChildWaitSessionView->mState != gChildWaitSessionView->mPrevState) {
+    *stateOut = gChildWaitSessionState->mState;
+    if (gChildWaitSessionState->mState != gChildWaitSessionState->mPrevState) {
         *changedOut = TRUE;
     } else {
         *changedOut = FALSE;
     }
-    gChildWaitSessionView->mPrevState = gChildWaitSessionView->mState;
+    gChildWaitSessionState->mPrevState = gChildWaitSessionState->mState;
 }
 
 void *GetChildWaitChildUser(void) {
@@ -250,13 +250,13 @@ void AdvanceChildWaitWhStart(void) {
             StartWhChannelSearch();
             return;
         case WH_STATE_MEASURE_CHANNEL:
-            gChildWaitSessionView->mChannel = DecideWhChannel();
-            gChildWaitSessionView->mMultiBootInitFrames = 0;
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_MULTIBOOT_START;
+            gChildWaitSessionState->mChannel = DecideWhChannel();
+            gChildWaitSessionState->mMultiBootInitFrames = 0;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_MULTIBOOT_START;
             return;
         case WH_STATE_STOP:
-            gChildWaitSessionView->mMultiBootInitFrames = 0;
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_MULTIBOOT_START;
+            gChildWaitSessionState->mMultiBootInitFrames = 0;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_MULTIBOOT_START;
             return;
         case WH_STATE_ERROR:
             StartWhResetOrFail();
@@ -270,27 +270,27 @@ void AdvanceChildWaitWhStart(void) {
 }
 
 void InitChildWaitMultiBoot(void) {
-    InitMultiBootParentComm(gChildWaitSessionView->mGameRegistry.mGgid, gChildWaitSessionView->mTgid);
+    InitMultiBootParentComm(gChildWaitSessionState->mGameRegistry.mGgid, gChildWaitSessionState->mTgid);
 }
 
 void AdvanceChildWaitMultiBoot(void) {
     switch (GetMultiBootParentState()) {
         case MULTIBOOT_PARENT_STATE_INITIALIZED:
-            StartMultiBootParentFromIdle(&gChildWaitSessionView->mGameRegistry, gChildWaitSessionView->mChannel);
+            StartMultiBootParentFromIdle(&gChildWaitSessionState->mGameRegistry, gChildWaitSessionState->mChannel);
             return;
         case MULTIBOOT_PARENT_STATE_ACCEPTING_CHILDREN:
             if (GetMultiBootChildMask(MULTIBOOT_CHILD_MASK_DOWNLOAD_PENDING) != 0) {
-                gChildWaitSessionView->mState = CHILD_WAIT_STATE_CHILD_JOINED;
+                gChildWaitSessionState->mState = CHILD_WAIT_STATE_CHILD_JOINED;
                 return;
             }
             if (GetMultiBootChildMask(MULTIBOOT_CHILD_MASK_DOWNLOAD_STARTED) != 0 ||
                 GetMultiBootChildMask(MULTIBOOT_CHILD_MASK_SEND_COMPLETE) != 0) {
-                gChildWaitSessionView->mState = CHILD_WAIT_STATE_DOWNLOADING;
+                gChildWaitSessionState->mState = CHILD_WAIT_STATE_DOWNLOADING;
                 return;
             }
-            if (gChildWaitSessionView->mState == CHILD_WAIT_STATE_CHILD_JOINED) {
+            if (gChildWaitSessionState->mState == CHILD_WAIT_STATE_CHILD_JOINED) {
                 if (GetMultiBootChildMask(MULTIBOOT_CHILD_MASK_DOWNLOAD_PENDING) == 0) {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_CHILD_LEFT;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_CHILD_LEFT;
                     return;
                 }
             }
@@ -300,19 +300,19 @@ void AdvanceChildWaitMultiBoot(void) {
                 StartMultiBootBootRequests();
                 return;
             }
-            if ((u8) (gChildWaitSessionView->mState + (256 - CHILD_WAIT_STATE_DOWNLOADING)) <= 1) {
+            if ((u8) (gChildWaitSessionState->mState + (256 - CHILD_WAIT_STATE_DOWNLOADING)) <= 1) {
                 if (GetMultiBootChildMask(MULTIBOOT_CHILD_MASK_DOWNLOAD_STARTED) == 0) {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_DOWNLOAD_STARTED_NONE;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_DOWNLOAD_STARTED_NONE;
                     return;
                 }
             }
             break;
         case MULTIBOOT_PARENT_STATE_BOOTED:
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_DATA_CONNECT;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_DATA_CONNECT;
             return;
         case MULTIBOOT_PARENT_STATE_FAILED:
             StartMultiBootEndToIdle();
-            gChildWaitSessionView->mState = CHILD_WAIT_STATE_IDLE;
+            gChildWaitSessionState->mState = CHILD_WAIT_STATE_IDLE;
             return;
         case MULTIBOOT_PARENT_STATE_ENDED:
             switch (GetWhState()) {
@@ -320,12 +320,12 @@ void AdvanceChildWaitMultiBoot(void) {
                     EndWh();
                     return;
                 case WH_STATE_STOP:
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_ERROR;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ERROR;
                     return;
                 case WH_STATE_BUSY:
                     break;
                 default:
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_ERROR;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ERROR;
                     break;
             }
             break;
@@ -335,7 +335,7 @@ void AdvanceChildWaitMultiBoot(void) {
 void StartChildWaitDataConnect(void) {
     ClearChildWaitSharedEntries();
     SetWhConnectCallback(AcceptMatchingWhChild);
-    gChildWaitSessionView->mState = CHILD_WAIT_STATE_DATA_SHARING;
+    gChildWaitSessionState->mState = CHILD_WAIT_STATE_DATA_SHARING;
 }
 
 void AdvanceChildWaitDataSharing(void) {
@@ -344,42 +344,42 @@ void AdvanceChildWaitDataSharing(void) {
 
     switch (GetWhState()) {
         case WH_STATE_IDLE:
-            StartWhParentConnect(WIRELESS_CONNECT_MODE_DATA_SHARING, gChildWaitSessionView->mTgid + 1,
-                                 gChildWaitSessionView->mChannel);
+            StartWhParentConnect(WIRELESS_CONNECT_MODE_DATA_SHARING, gChildWaitSessionState->mTgid + 1,
+                                 gChildWaitSessionState->mChannel);
             break;
         case WH_STATE_CONNECTED:
         case WH_STATE_DATA_SHARING:
         case WH_STATE_KEY_SHARING:
-            blockNumber = gChildWaitSessionView->mBlockNumber;
+            blockNumber = gChildWaitSessionState->mBlockNumber;
             blockIndex = blockNumber % 16;
             ExchangeChildWaitSharedEntries(CHILD_WAIT_CODE_NONE, blockNumber,
-                                           gChildWaitSessionView->mRecords[1] + (blockIndex << 6));
+                                           gChildWaitSessionState->mRecords[1] + (blockIndex << 6));
             ReadChildWaitReply();
-            if (gChildWaitSessionView->mState != CHILD_WAIT_STATE_ABORT_FINALIZE) {
-                if (gChildWaitSessionView->mStallCount > CHILD_WAIT_STALL_ABORT_LIMIT) {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
+            if (gChildWaitSessionState->mState != CHILD_WAIT_STATE_ABORT_FINALIZE) {
+                if (gChildWaitSessionState->mStallCount > CHILD_WAIT_STALL_ABORT_LIMIT) {
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
                     return;
                 }
                 if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_BLOCK_ACK ||
                     GetChildWaitReplyCode() == CHILD_WAIT_CODE_BLOCK_ACK_NO_ADVANCE) {
                     GetChildWaitReplyCode();
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_SHARING_BLOCK_ACKED;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_SHARING_BLOCK_ACKED;
                 } else if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_FINAL_REPLY) {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_FINAL_REPLY;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_FINAL_REPLY;
                 } else if (GetChildWaitReplyCode() == 0xff) {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
                 } else if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_CLOSE_NO_RESTART) {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_FINALIZE;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_FINALIZE;
                 } else if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_CLOSE_RESTARTABLE) {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_CLOSE_RESTARTABLE_FINALIZE;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_RESTARTABLE_FINALIZE;
                 } else if (GetChildWaitReplyCode() == 0x70) {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
                 } else if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_NONE) {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_DATA_SHARING;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_DATA_SHARING;
                 } else if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_HANDSHAKE_ACK) {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_SHARING_HANDSHAKE_ACKED;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_SHARING_HANDSHAKE_ACKED;
                 } else {
-                    gChildWaitSessionView->mState = CHILD_WAIT_STATE_ERROR;
+                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ERROR;
                 }
             }
             break;
@@ -387,7 +387,7 @@ void AdvanceChildWaitDataSharing(void) {
 }
 
 void AdvanceChildWaitAfterReply(void) {
-    gChildWaitSessionView->mState = CHILD_WAIT_STATE_FINAL_REPLY_DONE;
+    gChildWaitSessionState->mState = CHILD_WAIT_STATE_FINAL_REPLY_DONE;
 }
 
 BOOL EndChildWaitWh(void) {
@@ -395,7 +395,7 @@ BOOL EndChildWaitWh(void) {
     whState = GetWhState();
     if (whState == WH_STATE_IDLE) {
         EndWh();
-        gChildWaitSessionView->mState = CHILD_WAIT_STATE_IDLE;
+        gChildWaitSessionState->mState = CHILD_WAIT_STATE_IDLE;
         return TRUE;
     }
     return FALSE;
@@ -406,51 +406,51 @@ u32 AcceptMatchingWhChild(WirelessMessage *event) {
     if (aid == 0) {
         return 0;
     }
-    gChildWaitSessionView->mRecords[aid - 1] = GetMultiBootChildRecord(aid);
+    gChildWaitSessionState->mRecords[aid - 1] = GetMultiBootChildRecord(aid);
     return 1;
 }
 
 void ClearChildWaitSharedEntries(void) {
-    MI_CpuFill8(gChildWaitSessionView->mSharedEntries, 0, 0x100);
-    MI_CpuFill8(gChildWaitSessionView, 0, 0x100);
-    gChildWaitSessionView->mSendEntry = &gChildWaitSessionView->mSendEntryStorage;
+    MI_CpuFill8(gChildWaitSessionState->mSharedEntries, 0, 0x100);
+    MI_CpuFill8(gChildWaitSessionState, 0, 0x100);
+    gChildWaitSessionState->mSendEntry = &gChildWaitSessionState->mSendEntryStorage;
 }
 
 void ExchangeChildWaitSharedEntries(u16 code, u16 value, u8 *payload) {
     u16 aid;
 
-    if (gChildWaitSessionView->mHandshakeDone == TRUE) {
-        gChildWaitSessionView->mSendEntry->mCode = code;
-        gChildWaitSessionView->mSendEntry->mValue = value;
-        MI_CpuCopy8(payload, gChildWaitSessionView->mSendEntry->mPayload,
-                    sizeof(gChildWaitSessionView->mSendEntry->mPayload));
+    if (gChildWaitSessionState->mHandshakeDone == TRUE) {
+        gChildWaitSessionState->mSendEntry->mCode = code;
+        gChildWaitSessionState->mSendEntry->mValue = value;
+        MI_CpuCopy8(payload, gChildWaitSessionState->mSendEntry->mPayload,
+                    sizeof(gChildWaitSessionState->mSendEntry->mPayload));
     } else {
-        gChildWaitSessionView->mStallCount = gChildWaitSessionView->mStallCount + 1;
-        gChildWaitSessionView->mSendEntry->mCode = CHILD_WAIT_CODE_HANDSHAKE_REQUEST;
-        gChildWaitSessionView->mSendEntry->mPayload[0] = gChildWaitSessionView->mHandshakeByte;
+        gChildWaitSessionState->mStallCount = gChildWaitSessionState->mStallCount + 1;
+        gChildWaitSessionState->mSendEntry->mCode = CHILD_WAIT_CODE_HANDSHAKE_REQUEST;
+        gChildWaitSessionState->mSendEntry->mPayload[0] = gChildWaitSessionState->mHandshakeByte;
     }
     if (GetWhState() == WH_STATE_DATA_SHARING) {
-        if (StepWhDataSharing(gChildWaitSessionView) == FALSE) {
-            gChildWaitSessionView->mStallCount = gChildWaitSessionView->mStallCount + 4;
+        if (StepWhDataSharing(gChildWaitSessionState) == FALSE) {
+            gChildWaitSessionState->mStallCount = gChildWaitSessionState->mStallCount + 4;
             return;
         }
-        if (gChildWaitSessionView->mHandshakeDone == FALSE) {
-            gChildWaitSessionView->mStallCount = gChildWaitSessionView->mStallCount + 1;
+        if (gChildWaitSessionState->mHandshakeDone == FALSE) {
+            gChildWaitSessionState->mStallCount = gChildWaitSessionState->mStallCount + 1;
         } else {
-            gChildWaitSessionView->mStallCount = 0;
+            gChildWaitSessionState->mStallCount = 0;
             if (GetWhConnectedMask() != 3) {
-                gChildWaitSessionView->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
+                gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
                 return;
             }
         }
         for (aid = 0; aid < 2; aid++) {
             u8 *sharedData = GetWhSharedDataAddress(aid);
             if (sharedData != NULL) {
-                MI_CpuCopy8(sharedData, &gChildWaitSessionView->mSharedEntries[aid],
-                            sizeof(gChildWaitSessionView->mSharedEntries[aid]));
-                gChildWaitSessionView->mEntryPresent[aid] = TRUE;
+                MI_CpuCopy8(sharedData, &gChildWaitSessionState->mSharedEntries[aid],
+                            sizeof(gChildWaitSessionState->mSharedEntries[aid]));
+                gChildWaitSessionState->mEntryPresent[aid] = TRUE;
             } else {
-                gChildWaitSessionView->mEntryPresent[aid] = FALSE;
+                gChildWaitSessionState->mEntryPresent[aid] = FALSE;
             }
         }
     }
@@ -458,11 +458,11 @@ void ExchangeChildWaitSharedEntries(u16 code, u16 value, u8 *payload) {
 
 void ReadChildWaitReply(void) {
     s32 entryIndex;
-    ChildWaitSessionView *session;
+    ChildWaitSessionState *session;
     ChildWaitSharedEntry *entry;
 
     for (entryIndex = 0; entryIndex < 16; entryIndex++) {
-        session = gChildWaitSessionView;
+        session = gChildWaitSessionState;
         if (session->mEntryPresent[entryIndex] != 0) {
             entry = GetChildWaitSharedEntry(session, entryIndex);
             if (entryIndex == 1) {
@@ -471,18 +471,18 @@ void ReadChildWaitReply(void) {
                         return;
                     }
                     session->mReplyCount = session->mReplyCount + 1;
-                    if ((gChildWaitSessionView->mReplyCount & 1) == 0) {
-                        gChildWaitSessionView->mBlockNumber = gChildWaitSessionView->mBlockNumber + 1;
-                        if (gChildWaitSessionView->mBlockNumber >= CHILD_WAIT_BLOCK_COUNT) {
-                            gChildWaitSessionView->mBlockNumber = 0;
+                    if ((gChildWaitSessionState->mReplyCount & 1) == 0) {
+                        gChildWaitSessionState->mBlockNumber = gChildWaitSessionState->mBlockNumber + 1;
+                        if (gChildWaitSessionState->mBlockNumber >= CHILD_WAIT_BLOCK_COUNT) {
+                            gChildWaitSessionState->mBlockNumber = 0;
                         }
                     }
                 } else {
                     session->mUnused202 = CHILD_WAIT_CODE_HANDSHAKE_REQUEST;
                     if (entry->mCode == CHILD_WAIT_CODE_HANDSHAKE_ACK) {
-                        gChildWaitSessionView->mHandshakeDone = TRUE;
-                        gChildWaitSessionView->mBlockNumber = 0;
-                        gChildWaitSessionView->mReplyCount = 0;
+                        gChildWaitSessionState->mHandshakeDone = TRUE;
+                        gChildWaitSessionState->mBlockNumber = 0;
+                        gChildWaitSessionState->mReplyCount = 0;
                     }
                 }
             }
@@ -491,5 +491,5 @@ void ReadChildWaitReply(void) {
 }
 
 u16 GetChildWaitReplyCode(void) {
-    return gChildWaitSessionView->mSharedEntries[1].mCode;
+    return gChildWaitSessionState->mSharedEntries[1].mCode;
 }

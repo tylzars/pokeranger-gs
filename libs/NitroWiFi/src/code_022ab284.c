@@ -24,7 +24,7 @@ void WcmWmcbCommon(struct WirelessMessage *callback) {
         case 0:
             switch (callback->mCommand) {
                 case 3:
-                    result = WM_PowerOn((WirelessMessageCallback) WcmWmcbCommon);
+                    result = WM_PowerOn(WcmWmcbCommon);
                     break;
                 case 4:
                     switch (WM_Finish()) {
@@ -44,15 +44,14 @@ void WcmWmcbCommon(struct WirelessMessage *callback) {
                     WcmNotify(0, 0, 0, 0x673);
                     return;
                 case 6:
-                    result = WM_Disable((WirelessMessageCallback) WcmWmcbCommon);
+                    result = WM_Disable(WcmWmcbCommon);
                     break;
                 case 0x1d:
-                    result = WM_SetBeaconIndication((WirelessMessageCallback) WcmWmcbCommon, 0);
+                    result = WM_SetBeaconIndication(WcmWmcbCommon, 0);
                     break;
                 case 0x19:
                     work = gWcmWork;
-                    result = WM_SetWEPKeyEx((WirelessMessageCallback) WcmWmcbCommon, work->mWepMode, work->mWepKeyId,
-                                            work->mWepKey);
+                    result = WM_SetWEPKeyEx(WcmWmcbCommon, work->mWepMode, work->mWepKeyId, work->mWepKey);
                     break;
                 case 0x27:
                     connectWork = gWcmWork;
@@ -141,7 +140,7 @@ void WcmWmcbScanEx(WMStartScanExCallback *callback) {
                     result = WM_StartScanEx((WirelessMessageCallback) WcmWmcbScanEx, &gWcmWork->mScanExParam);
                     break;
                 case 7:
-                    result = WM_EndScan((WirelessMessageCallback) WcmWmcbEndScan);
+                    result = WM_EndScan(WcmWmcbEndScan);
                     break;
                 case 0xd:
                     WcmWmReset();
@@ -472,7 +471,7 @@ void WcmWmcbReset(struct WirelessMessage *callback) {
                 WcmNotify(0, &gWcmWork->mBssDesc, 0, 0x93c);
                 return;
             case 0xd:
-                powerOffResult = WM_PowerOff((WirelessMessageCallback) WcmWmcbCommon);
+                powerOffResult = WM_PowerOff(WcmWmcbCommon);
                 if (powerOffResult == 2) {
                     return;
                 }

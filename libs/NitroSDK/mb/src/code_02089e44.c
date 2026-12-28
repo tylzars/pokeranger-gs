@@ -445,7 +445,7 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
                     work->mMyAid = result->mOwnAid;
                     work->mCallback(6, result);
                     work->mConnectedAids = 1;
-                    if (WM_SetPortCallback(1, (WMCallback) ProcessMultiBootChildPortMessage, 0) != 0) {
+                    if (WM_SetPortCallback(1, ProcessMultiBootChildPortMessage, 0) != 0) {
                         return;
                     }
                     MBi_CheckWmErrcode(14,
@@ -841,7 +841,7 @@ int MBi_SendMP(void *data, u32 size, u32 childMask) {
             }
             return result == 2 ? 0 : result;
         case 2:
-            result = MBi_SetMPData((WMCallback) MBi_ChildCallback, data, sizeHalfword, 0, childMaskHalfword);
+            result = MBi_SetMPData(MBi_ChildCallback, data, sizeHalfword, 0, childMaskHalfword);
             if (result == 2) {
                 gWirelessWork->mDataQueued = 1;
             }

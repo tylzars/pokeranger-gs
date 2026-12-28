@@ -3,7 +3,7 @@
 #include "ov004/child_wait_session_object.h"
 #include "code_02085794.h"
 
-// Values of ChildWaitSessionView.mState.
+// Values of ChildWaitSessionState.mState.
 enum {
     CHILD_WAIT_STATE_IDLE = 1,
     CHILD_WAIT_STATE_WH_START,
@@ -53,13 +53,13 @@ typedef struct ChildWaitParams {
 
 // Calls of the step in CHILD_WAIT_STATE_MULTIBOOT_WAIT needed before a stop request is accepted there.
 #define CHILD_WAIT_MULTIBOOT_INIT_FRAME_COUNT 6
-extern ChildWaitSessionView *gChildWaitSessionView;
+extern ChildWaitSessionState *gChildWaitSessionState;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void InitChildWaitSession(ChildWaitSessionView *session, ChildWaitParams *params);
+void InitChildWaitSession(ChildWaitSessionState *session, ChildWaitParams *params);
 
 #ifdef __cplusplus
 }
@@ -75,7 +75,7 @@ BOOL StopChildWaitSession(void);
 }
 #endif
 
-// Values of ChildWaitSessionView.mRequest.
+// Values of ChildWaitSessionState.mRequest.
 enum {
     CHILD_WAIT_REQUEST_NONE,
     CHILD_WAIT_REQUEST_START,
@@ -118,7 +118,7 @@ enum {
 };
 
 // mStallCount value above which the session aborts, and the number of blocks mBlockNumber counts
-// before it wraps (ChildWaitSessionView).
+// before it wraps (ChildWaitSessionState).
 #define CHILD_WAIT_STALL_ABORT_LIMIT 0x1e0
 
 #define CHILD_WAIT_BLOCK_COUNT 0x24
@@ -150,7 +150,7 @@ enum {
     WIRELESS_CONNECT_MODE_END_MP_FIRST_ALSO = 5,
 };
 
-static inline ChildWaitSharedEntry *GetChildWaitSharedEntry(ChildWaitSessionView *session, u32 entryIndex) {
+static inline ChildWaitSharedEntry *GetChildWaitSharedEntry(ChildWaitSessionState *session, u32 entryIndex) {
     return &session->mSharedEntries[entryIndex];
 }
 

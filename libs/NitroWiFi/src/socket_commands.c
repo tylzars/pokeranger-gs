@@ -15,8 +15,7 @@ u8 *SOCLi_InitSocket(SOCLSocket *socket, SOCLSocketParam *param) {
         inPipe = &socket->mBlockArea;
         socket->mReceiveBlock = inPipe;
         inPipe->mConsumedMin = param->mRcvbufConsumeMin;
-        cursor =
-            SOCLi_InitCommandPipe((OSMessage *) inPipe->mCommandMessages, &inPipe->mCommandPipe, &param->mRecvPipe);
+        cursor = SOCLi_InitCommandPipe(inPipe->mCommandMessages, &inPipe->mCommandPipe, &param->mRecvPipe);
         cursor = SOCLi_InitSocketBuffer(cursor, &socket->mCps.mReceiveBuffer, param->mRcvbufSize);
         cursor = SOCLi_InitSocketBuffer(cursor, &socket->mCps.mLinbuf, param->mLinbufSize);
         inPipe->mUdpDataSizeMax = param->mUdpbufSize;
@@ -27,8 +26,7 @@ u8 *SOCLi_InitSocket(SOCLSocket *socket, SOCLSocketParam *param) {
         outPipe = (SOCLiSocketSendCommandPipe *) cursor;
         socket->mSendBlock = outPipe;
         outPipe->mExeSocket = socket;
-        cursor =
-            SOCLi_InitCommandPipe((OSMessage *) outPipe->mCommandMessages, &outPipe->mCommandPipe, &param->mSendPipe);
+        cursor = SOCLi_InitCommandPipe(outPipe->mCommandMessages, &outPipe->mCommandPipe, &param->mSendPipe);
         cursor = SOCLi_InitSocketBuffer(cursor, &socket->mCps.mSendBuffer, param->mSndbufSize);
         cursor = SOCLi_InitSocketBuffer(cursor, &socket->mCps.mOutBuffer, param->mOutbufSize);
         cursor = SOCLi_InitSocketBuffer(cursor, &outPipe->mBufferArea, param->mWrtbufSize);

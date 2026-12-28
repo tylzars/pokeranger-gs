@@ -23,13 +23,13 @@ void CTRDG_Init(void) {
     PXI_Init();
     while (PXI_IsCallbackReady(0xd, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(0xd, (PXIFifoCallback) CTRDGi_CallbackForInitModuleInfo);
+    PXI_SetFifoRecvCallback(0xd, CTRDGi_CallbackForInitModuleInfo);
     CTRDGi_InitModuleInfo();
     PXI_SetFifoRecvCallback(0xd, 0);
-    PXI_SetFifoRecvCallback(0xd, (PXIFifoCallback) CTRDGi_PulledOutCallback);
+    PXI_SetFifoRecvCallback(0xd, CTRDGi_PulledOutCallback);
     sCtrdgWork.cb = 0;
     CTRDGi_InitTaskThread(&gCtrdgTaskWork);
-    PXI_SetFifoRecvCallback(0x11, (PXIFifoCallback) ReceiveCtrdgPxiReply);
+    PXI_SetFifoRecvCallback(0x11, ReceiveCtrdgPxiReply);
     CTRDG_Enable(0);
 }
 

@@ -341,7 +341,7 @@ void CReleaseScene::ResetActors() {
     actorManageAgain = &mActorManage;
     actorManageAgain->InitActors(0x20);
     MI_CpuFill8(mActorData, 0, sizeof(mActorData));
-    MI_CpuFill8(&mActors[0], 0, 0x1c0);
+    MI_CpuFill8(&mActors[0], 0, sizeof(mActors));
 }
 
 void CReleaseScene::CreatePokemonActors() {

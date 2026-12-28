@@ -757,7 +757,7 @@ s32 AdvanceStepByKind(s32 mode, PacketBuffer *buffer, s32 *attempts, PacketTag *
 
 s32 AdvanceStepForItemChainReply(s32 mode, PacketBuffer *buffer, s32 *attempts, PacketTag *list) {
     Packet *packet;
-    ItemContainerView *payload;
+    PacketItemContainer *payload;
     u32 *valuePointer;
     s32 result;
     if (mode != ESSID_REQUEST_STEP_ITEM_CHAIN) {
@@ -765,7 +765,7 @@ s32 AdvanceStepForItemChainReply(s32 mode, PacketBuffer *buffer, s32 *attempts, 
         return mode;
     }
     packet = (Packet *) buffer->mBytes;
-    payload = (ItemContainerView *) &buffer->mBytes[0x18];
+    payload = (PacketItemContainer *) &buffer->mBytes[0x18];
     result = XorSwapAndCheckTag(&list[0], &packet->mTag);
     if (result < 0) {
         (*attempts)++;
@@ -806,14 +806,14 @@ s32 AdvanceStepForItemChainReply(s32 mode, PacketBuffer *buffer, s32 *attempts, 
 
 s32 AdvanceStepForRecordsReply(s32 mode, PacketBuffer *buffer, s32 *attempts, PacketTag *list) {
     Packet *packet;
-    ItemContainerView *payload;
+    PacketItemContainer *payload;
     s32 result;
     if (mode != ESSID_REQUEST_STEP_WANTED_MASK) {
         (*attempts)++;
         return mode;
     }
     packet = (Packet *) buffer->mBytes;
-    payload = (ItemContainerView *) &buffer->mBytes[0x18];
+    payload = (PacketItemContainer *) &buffer->mBytes[0x18];
     result = XorSwapAndCheckTag(&list[1], &packet->mTag);
     if (result < 0) {
         (*attempts)++;
@@ -849,14 +849,14 @@ s32 AdvanceStepForRecordsReply(s32 mode, PacketBuffer *buffer, s32 *attempts, Pa
 
 s32 AdvanceStepForFinishReply(s32 mode, PacketBuffer *buffer, s32 *attempts, PacketTag *list) {
     Packet *packet;
-    ItemContainerView *payload;
+    PacketItemContainer *payload;
     s32 result;
     if (mode != ESSID_REQUEST_STEP_FINISH) {
         (*attempts)++;
         return mode;
     }
     packet = (Packet *) buffer->mBytes;
-    payload = (ItemContainerView *) &buffer->mBytes[0x18];
+    payload = (PacketItemContainer *) &buffer->mBytes[0x18];
     result = XorSwapAndCheckTag(&list[2], &packet->mTag);
     if (result < 0) {
         (*attempts)++;

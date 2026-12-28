@@ -161,7 +161,7 @@ s32 StartUsbApScanWireless(struct UsbApScanWork *work, void (*callback)(), u16 d
     WORK->mState = 0;
     WORK->mCrcContext = 0;
     MATHi_CRC16InitTableRev(&WORK->mCrcTable, 0xa001);
-    result = InitializeWmWithFlags(WORK, (WirelessMessageCallback) callback, dmaNo, omitFlag);
+    result = InitializeWmWithFlags(WORK, callback, dmaNo, omitFlag);
     if (result == 2) {
         result = 0;
     }
@@ -176,7 +176,7 @@ s32 EndUsbApScanWireless(void (*callback)()) {
     }
     WORK->mState = 3;
     WORK = 0;
-    result = WM_End((WirelessMessageCallback) callback);
+    result = WM_End(callback);
     if (result == 2) {
         result = 0;
     }
@@ -211,7 +211,7 @@ s32 StopUsbApScan(void (*callback)()) {
         return -1;
     }
     WORK->mState = 2;
-    result = WM_EndScan((WirelessMessageCallback) callback);
+    result = WM_EndScan(callback);
     if (result == 2) {
         result = 0;
     }

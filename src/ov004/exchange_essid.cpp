@@ -1580,7 +1580,8 @@ s32 ParseExchangeResultPacketItems(u8 *body) {
             case EXCHANGE_ITEM_VALUE_TEXT_FIRST + 1:
             case EXCHANGE_ITEM_VALUE_TEXT_FIRST + 2:
             case EXCHANGE_ITEM_VALUE_TEXT_FIRST + 3:
-                memset(gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText, 0, 0x20);
+                memset(gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText, 0,
+                       sizeof(gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText));
                 if (gExchangeResultItems.mValues[0].mStoreAsHex == 1) {
                     hexCursor = gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText;
                     for (index = 0; index < length; index++) {

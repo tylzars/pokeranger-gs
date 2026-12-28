@@ -12,7 +12,7 @@ typedef struct ChildWaitSharedEntry {
 
 // The session view of the child wait session: its shared entries, block number, channel, state, handshake and multiboot
 // game registry.
-typedef struct ChildWaitSessionView {
+typedef struct ChildWaitSessionState {
     /* 000 */ ChildWaitSharedEntry mSendEntryStorage;
     /* 044 */ u8 pad_44[0xbc];
     /* 100 */ ChildWaitSharedEntry mSharedEntries[2];
@@ -41,11 +41,11 @@ typedef struct ChildWaitSessionView {
     /* ab4 */ MBGameRegistry mGameRegistry;
     /* af0 */ u8 pad_af0[0x10];
     /* b00 */ u8 mMultiBootParent[4];
-} ChildWaitSessionView;
+} ChildWaitSessionState;
 
 // The child wait session: the session view, the child user, the event callback, step task and event and stop flags.
 typedef struct ChildWaitSession {
-    /* 00000 */ ChildWaitSessionView mSessionView;
+    /* 00000 */ ChildWaitSessionState mSessionView;
     /* 00b04 */ u8 mMultiBootParentTail[0x1e280 - 0xb04];
     /* 1e280 */ MBUserInfo mChildUser;
     /* 1e296 */ u8 pad_1e296[0x2];
