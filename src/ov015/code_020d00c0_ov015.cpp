@@ -320,7 +320,7 @@ void CQuestScene::Draw() {
     mMenuManager.Draw();
 }
 
-void CQuestScene::func_v5() {}
+void CQuestScene::OnDrawFinished() {}
 
 void CQuestScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

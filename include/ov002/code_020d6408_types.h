@@ -529,7 +529,7 @@ public:
     virtual void Release();
     virtual s32 UpdateUpper(s32 elapsedFrames);
     virtual void Draw();
-    virtual void func_v7();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void Reset();
     void ReleaseScreen();
@@ -998,7 +998,7 @@ public:
     virtual void SetGaugeMax(s32 gaugeMax, s32 playerIndex);
     virtual void SetGauge(s32 gauge, s32 playerIndex);
     virtual void SetSecondGauge(s32 secondGauge);
-    virtual void func_v28();
+    virtual void NopFieldContext();
     virtual BOOL IsHiddenMineShown();
     virtual s32 GetMapFrames();
     virtual FieldMapParams *GetMapParams();

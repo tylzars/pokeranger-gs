@@ -61,7 +61,7 @@ public:
                                   u16 placementValue4, u16 placementValue5);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
-    virtual void func_v51();
+    virtual void NopTargetObject();
     virtual s32 GetCommuState();
     virtual s32 SetState(s32 state, s32 seqArcIndex);
     void InitAreaCollision(s32 offsetX, s32 offsetY, s32 width, s32 height, BOOL isEllipse);

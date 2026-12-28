@@ -133,7 +133,7 @@ void CSceneManage::UpdateAfterDraw() {
     scene->UpdateAfterDraw();
 }
 
-void CSceneManage::func_0200e320() {
+void CSceneManage::OnDrawFinished() {
     CScene *scene;
     BOOL isLoaded;
 
@@ -141,7 +141,7 @@ void CSceneManage::func_0200e320() {
     if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
         return;
     }
-    scene->func_v5();
+    scene->OnDrawFinished();
 }
 
 void CSceneManage::UpdateBeforeVBlank() {

@@ -758,11 +758,11 @@ void CCaptureContext::UpdateShake(s32 frames) {
     mShakeTimer--;
 }
 
-void CCaptureContext::func_v6() {
+void CCaptureContext::OnDrawFinished() {
     if (IsSinglePlay() == 0) {
         return;
     }
-    mUpper->func_v7();
+    mUpper->OnDrawFinished();
 }
 
 void CCaptureContext::UpdateAfterVBlank() {

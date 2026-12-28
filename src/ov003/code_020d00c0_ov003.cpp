@@ -269,8 +269,8 @@ void CCaptureScene::UpdateAfterDraw() {
     gCaptureContext->DrawUpper();
 }
 
-void CCaptureScene::func_v5() {
-    gCaptureContext->func_v6();
+void CCaptureScene::OnDrawFinished() {
+    gCaptureContext->OnDrawFinished();
 }
 
 void CCaptureScene::UpdateAfterVBlank() {

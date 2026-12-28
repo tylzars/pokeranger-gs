@@ -321,7 +321,7 @@ void CReleaseScene::Draw() {
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CReleaseScene::func_v5() {
+void CReleaseScene::OnDrawFinished() {
     mMenuManager.NopMenuManager();
 }
 

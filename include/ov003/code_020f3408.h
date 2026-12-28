@@ -63,7 +63,7 @@ public:
     CCapturePokemonState() : mUnused04(0), mUnused08(0) {}
     virtual void Reset() {}
     virtual void Update(s32 frames, class CCapturePokemon *pokemon) = 0;
-    virtual void func_v2();
+    virtual void NopPokemonState();
 
     /* 4 */ s32 mUnused04;
     /* 8 */ s32 mUnused08;

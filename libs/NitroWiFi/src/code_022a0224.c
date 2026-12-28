@@ -44,7 +44,7 @@ s32 SOC_Poll(struct SOCPollFD *entries, u32 entryCount, s64 ticksLeft) {
 s32 SetSocketSsl(s32 socketHandle, struct HttpsState *httpsState) {
     s32 flagMode;
     s32 isTcp;
-    enum func_022a02d8_inline_enum isCreated;
+    enum SocketCreated isCreated;
     SOCLSocket *sockObj = (SOCLSocket *) socketHandle;
 
     if (SOCL_SocketIsInvalid(sockObj) != 0) {
@@ -71,7 +71,7 @@ s32 SetSocketSsl(s32 socketHandle, struct HttpsState *httpsState) {
     return ExecSetSocketSslCommand(sockObj, httpsState);
 }
 
-struct Unkov004_022a0358Z {
+struct SslCommandArgs {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mHttpsState;
 };
@@ -79,9 +79,9 @@ struct Unkov004_022a0358Z {
 s32 RunSetSocketSslCommand();
 
 s32 ExecSetSocketSslCommand(s32 socket, s32 httpsState) {
-    struct Unkov004_022a0358Z *command;
+    struct SslCommandArgs *command;
 
-    command = (struct Unkov004_022a0358Z *) SOCLi_CreateCommandPacket(RunSetSocketSslCommand, (SOCLSocket *) socket, 1);
+    command = (struct SslCommandArgs *) SOCLi_CreateCommandPacket(RunSetSocketSslCommand, (SOCLSocket *) socket, 1);
     if (!command) {
         return -0x21;
     }
@@ -89,42 +89,42 @@ s32 ExecSetSocketSslCommand(s32 socket, s32 httpsState) {
     return SOCLi_ExecCommandPacketInRecvPipe((SOCLSocket *) socket, (SOCLiCommandPacket *) command);
 }
 
-struct Unkov004_022a0394 {
+struct SslCommandPacket {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unkov004_022a0394B *mSocket;
+    /* 04 */ struct SslCommandSocket *mSocket;
     /* 08 */ u8 pad_08[0x8];
     /* 10 */ s32 mHttpsState;
 };
 
-struct Unkov004_022a0394B {
+struct SslCommandSocket {
     /* 00 */ u8 pad_00[0x64];
-    /* 64 */ struct Unkov004_022a0394C *mReceiveBlock;
+    /* 64 */ struct SslCommandReceiveBlock *mReceiveBlock;
     /* 68 */ u8 pad_68[0xb];
     /* 73 */ u8 mFlagMode;
 };
 
-struct Unkov004_022a0394C {
+struct SslCommandReceiveBlock {
     /* 00 */ u8 pad_00[0xc4];
-    /* c4 */ struct Unkov004_022a0394D *mUnk_c4;
+    /* c4 */ struct SslCommandConnection *mConnection;
     /* c8 */ u8 pad_c8[0x18];
-    /* e0 */ OSMutex mUnk_e0;
+    /* e0 */ OSMutex mMutex;
 };
 
-struct Unkov004_022a0394D {
+struct SslCommandConnection {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 mHttpsState;
 };
 
-s32 RunSetSocketSslCommand(struct Unkov004_022a0394 *packet) {
-    struct Unkov004_022a0394B *sockObj;
-    struct Unkov004_022a0394C *inPipe;
-    struct Unkov004_022a0394D *soc;
+s32 RunSetSocketSslCommand(struct SslCommandPacket *packet) {
+    struct SslCommandSocket *sockObj;
+    struct SslCommandReceiveBlock *inPipe;
+    struct SslCommandConnection *soc;
     s32 httpsState;
 
     sockObj = packet->mSocket;
     inPipe = sockObj->mReceiveBlock;
-    soc = inPipe->mUnk_c4;
-    OS_LockMutex(&inPipe->mUnk_e0);
+    soc = inPipe->mConnection;
+    OS_LockMutex(&inPipe->mMutex);
     httpsState = packet->mHttpsState;
     if (httpsState != 0) {
         soc->mHttpsState = httpsState;
@@ -135,6 +135,6 @@ s32 RunSetSocketSslCommand(struct Unkov004_022a0394 *packet) {
         CPS_SetSsl(0);
         soc->mHttpsState = 0;
     }
-    OS_UnlockMutex(&inPipe->mUnk_e0);
+    OS_UnlockMutex(&inPipe->mMutex);
     return 0;
 }

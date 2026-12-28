@@ -748,7 +748,7 @@ void CBrowserScene::Draw() {
     mMenuManager.Draw();
 }
 
-void CBrowserScene::func_v5() {}
+void CBrowserScene::OnDrawFinished() {}
 
 void CBrowserScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

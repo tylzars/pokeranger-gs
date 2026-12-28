@@ -47,7 +47,7 @@ public:
     virtual ~CNameEntryScene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual s32 GetSceneId();
     virtual void UpdateAfterVBlank();
     virtual void InitGraphics();

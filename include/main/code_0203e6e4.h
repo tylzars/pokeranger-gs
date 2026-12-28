@@ -97,7 +97,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
@@ -189,7 +189,7 @@ public:
     virtual s32 Update();
     virtual void Draw();
     virtual void UpdateAfterDraw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
@@ -684,7 +684,7 @@ public:
     virtual ~CMultiPlayQuestFailureScene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual s32 GetSceneId();
     virtual void SetGraphicsModes();
@@ -733,7 +733,7 @@ public:
     virtual ~CMultiPlayQuestResultScene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual s32 GetSceneId();
     virtual void SetGraphicsModes();
@@ -956,7 +956,7 @@ public:
     virtual BOOL Load();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    virtual void func_v14();
+    virtual void NopCommuField();
 
     /* 1c */ CFieldPlayer *mPlayer;
     /* 20 */ CCommuDataManager *mCommuDataManager;
@@ -975,7 +975,7 @@ public:
     virtual BOOL Load();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    virtual void func_v14();
+    virtual void NopCommuField();
 };
 
 struct ReleaseSceneActor {
@@ -1013,7 +1013,7 @@ public:
     virtual ~CReleaseScene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
@@ -1162,7 +1162,7 @@ public:
     virtual ~CDictionaryScene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
@@ -1209,7 +1209,7 @@ public:
     virtual ~CSubMap002Scene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
@@ -1240,7 +1240,7 @@ public:
     virtual ~CSubMap003Scene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
@@ -1282,7 +1282,7 @@ public:
     virtual ~CSCustomTutoScene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();
@@ -1307,7 +1307,7 @@ public:
     virtual ~CBossProduceScene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();

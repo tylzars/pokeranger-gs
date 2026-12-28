@@ -442,9 +442,9 @@ public:
     /* ac */ struct CommuAreaUnusedEntry mUnusedEntries[4];
 };
 
-struct UnkStruct_020420f8 {
-    UnkStruct_020420f8();
-    ~UnkStruct_020420f8();
+struct CommuConnectStub {
+    CommuConnectStub();
+    ~CommuConnectStub();
     s32 NopCommuConnect();
 
     /* 0 */ u8 pad_00[0x2];
@@ -467,14 +467,14 @@ public:
     virtual BOOL IsIdle();
     virtual BOOL IsEnding();
     virtual s32 GetConnectStatus();
-    virtual s32 func_v15();
+    virtual s32 GetUnused08();
     virtual BOOL IsSyncStalled();
     virtual s32 GetConnectedMask();
     virtual s32 IsConnected(s32 aid);
 
-    /* 4 */ UnkStruct_020420f8 mUnk_04;
+    /* 4 */ CommuConnectStub mStub;
     /* 6 */ s16 mConnectStatus;
-    /* 8 */ s16 mUnk_08;
+    /* 8 */ s16 mUnused08;
     /* a */ u16 mUnused0A;
 };
 

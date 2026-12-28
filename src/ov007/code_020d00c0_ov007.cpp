@@ -572,7 +572,7 @@ void CSignScene::Draw() {
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void CSignScene::func_v5() {}
+void CSignScene::OnDrawFinished() {}
 
 void CSignScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

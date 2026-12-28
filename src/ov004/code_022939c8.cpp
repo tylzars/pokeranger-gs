@@ -618,7 +618,7 @@ s32 PickWhChannel(s32 channelMask) {
     return 0;
 }
 
-enum WhInitResult { UNK02294664_0, UNK02294664_1 };
+enum WhInitResult { WH_INIT_FAILED, WH_INIT_STARTED };
 
 BOOL ClearWhAndInitialize(void) {
     gWhMovWork->mReceiveBufferSize = 0;
@@ -630,7 +630,7 @@ BOOL ClearWhAndInitialize(void) {
     gWhMovWork->mParentParameter.mUserGameInfo = NULL;
     gWhMovWork->mParentParameter.mUserGameInfoLength = 0;
     gWhMovWork->mConnectCallback = NULL;
-    return StartWhInitialize() == 0 ? UNK02294664_0 : UNK02294664_1;
+    return StartWhInitialize() == 0 ? WH_INIT_FAILED : WH_INIT_STARTED;
 }
 
 void WhIndicationCallback(WirelessMessage *event) {

@@ -202,8 +202,8 @@ public:
     virtual void Release();
     virtual void Update(s32 frameCount);
     virtual void UpdateFrame();
-    virtual void func_v9();
-    virtual void func_v10();
+    virtual void NopFirstEmitterHook();
+    virtual void NopSecondEmitterHook();
     virtual void SetDrawOrder(s32 drawOrder);
 
     /* cc */ s32 mBurstCount;

@@ -242,7 +242,7 @@ void CDictionaryScene::Draw() {
     mMenuManager.Draw();
 }
 
-void CDictionaryScene::func_v5() {}
+void CDictionaryScene::OnDrawFinished() {}
 
 void CDictionaryScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

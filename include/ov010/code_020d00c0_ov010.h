@@ -14,7 +14,7 @@ public:
     virtual ~CMapScene();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void InitGraphics();
     virtual void LoadResource();

@@ -6,7 +6,7 @@ _ZN9CMapScene12LoadResourceEv kind:function(arm,size=0xb24) addr:0x020d0570
 _ZN9CMapScene15ReleaseResourceEv kind:function(arm,size=0x3c) addr:0x020d1094
 _ZN9CMapScene6UpdateEv kind:function(arm,size=0x1e0) addr:0x020d10d0
 _ZN9CMapScene4DrawEv kind:function(arm,size=0x10) addr:0x020d12b0
-_ZN9CMapScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d12c0
+_ZN9CMapScene14OnDrawFinishedEv kind:function(arm,size=0x4) addr:0x020d12c0
 _ZN9CMapScene17UpdateAfterVBlankEv kind:function(arm,size=0x10) addr:0x020d12c4
 _ZN9CMapScene17UpdateAreaButtonsEv kind:function(arm,size=0x7b4) addr:0x020d12d4
 _ZTS9CMapScene kind:data(byte[11]) addr:0x020d1aa0 weak

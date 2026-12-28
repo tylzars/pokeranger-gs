@@ -65,7 +65,7 @@ public:
     virtual void Release();
     virtual s32 Update();
     virtual void Draw();
-    virtual void func_v7();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     void ScrollMapTo(s32 x, s32 y);
     void ReloadMapScreen();

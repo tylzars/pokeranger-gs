@@ -12,11 +12,11 @@
 #include "code_02079c48.h"
 #include "code_02079d64.h"
 
-UnkStruct_020420f8::UnkStruct_020420f8() {}
+CommuConnectStub::CommuConnectStub() {}
 
-UnkStruct_020420f8::~UnkStruct_020420f8() {}
+CommuConnectStub::~CommuConnectStub() {}
 
-s32 UnkStruct_020420f8::NopCommuConnect() {
+s32 CommuConnectStub::NopCommuConnect() {
     return 1;
 }
 
@@ -1281,8 +1281,8 @@ BOOL CCommuConnectBase::IsSyncStalled() {
     return FALSE;
 }
 
-s32 CCommuConnectBase::func_v15() {
-    return mUnk_08;
+s32 CCommuConnectBase::GetUnused08() {
+    return mUnused08;
 }
 
 s32 CCommuConnectBase::GetConnectStatus() {

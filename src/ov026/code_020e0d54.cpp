@@ -398,9 +398,9 @@ s32 CMultiPlayQuestResultScene::Update() {
     return result;
 }
 
-void CMultiPlayQuestResultScene::func_v5() {
+void CMultiPlayQuestResultScene::OnDrawFinished() {
     CMultiPlayQuestResultScene *self = this;
-    self->CMultiPlayMenuScene::func_v5();
+    self->CMultiPlayMenuScene::OnDrawFinished();
     self->mSecondMenuManager->NopMenuManager();
 }
 

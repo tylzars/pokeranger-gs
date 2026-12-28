@@ -61,7 +61,7 @@ void CCommuFieldUpper::Draw() {
     mNormalScreen->DrawScreen();
 }
 
-void CCommuFieldUpper::func_v7() {
+void CCommuFieldUpper::OnDrawFinished() {
     BOOL isLoaded;
 
     if (!mNormalScreen || (isLoaded = mIsLoaded) == FALSE) {

@@ -813,7 +813,7 @@ gSyncWork kind:bss(size=0x4) addr:0x020eacb0
 gWirelessHelperGlobals kind:bss(size=0x8) addr:0x020eacb4
 gBroadcastStatus kind:bss(size=0x8) addr:0x020eacbc
 gRangerNetWirelessDone kind:bss(size=0x4) addr:0x020eacc4
-data_ov027_020eacc8 kind:bss addr:0x020eacc8
+gUnusedLinkWords kind:bss addr:0x020eacc8
 gWirelessLink kind:bss(size=0xec) addr:0x020eacdc
 _ZGVZ16GetMaxBlockCountvE8maxCount kind:bss addr:0x020eadc8 weak
 _ZGVZ15GetMaxDequeSizevE7maxSize kind:bss addr:0x020eadcc weak

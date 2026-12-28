@@ -217,7 +217,8 @@ void LookupNamedValueSyscall(s32 *args) {
     LookupNamedValue(gNameTable, *args);
 }
 
-// the object behind the handle that entries 17 to 22 of gSyscallPage0 are given
+// The object behind the handle that entries 17 to 22 of gSyscallPage0 are given. No class of the game is known to
+// implement it, so its methods keep their slot numbers.
 struct ScriptSyscallObject {
     virtual void func_v0() = 0;
     virtual void func_v1(void *restArgs, s32 restArgCount) = 0;
@@ -227,27 +228,27 @@ struct ScriptSyscallObject {
     virtual void func_v5() = 0;
 };
 
-void func_02067768(ScriptSyscallObject **args) {
+void CallObjectMethod0Syscall(ScriptSyscallObject **args) {
     (*args)->func_v0();
 }
 
-void func_02067780(ScriptSyscallObject **args, s32 argCount) {
+void CallObjectMethod1Syscall(ScriptSyscallObject **args, s32 argCount) {
     (*args)->func_v1(args + 1, argCount - 1);
 }
 
-void func_020677a8(ScriptSyscallObject **args) {
+void CallObjectMethod2Syscall(ScriptSyscallObject **args) {
     (*args)->func_v2();
 }
 
-void func_020677c0(ScriptSyscallObject **args) {
+void CallObjectMethod3Syscall(ScriptSyscallObject **args) {
     (*args)->func_v3();
 }
 
-void func_020677d8(struct ScriptObjectCallArgs *args, s32 argCount) {
+void CallObjectMethod4Syscall(struct ScriptObjectCallArgs *args, s32 argCount) {
     args->mObject->func_v4(args->mFirstArg, &args->mOtherArgs, argCount - 2);
 }
 
-void func_02067800(ScriptSyscallObject **args) {
+void CallObjectMethod5Syscall(ScriptSyscallObject **args) {
     (*args)->func_v5();
 }
 
@@ -343,12 +344,12 @@ ScriptSyscallFunc gSyscallPage0[80] = {(ScriptSyscallFunc) NopSyscall0,
                                        0,
                                        0,
                                        (ScriptSyscallFunc) LookupNamedValueSyscall,
-                                       (ScriptSyscallFunc) func_02067768,
-                                       (ScriptSyscallFunc) func_02067780,
-                                       (ScriptSyscallFunc) func_020677a8,
-                                       (ScriptSyscallFunc) func_020677c0,
-                                       (ScriptSyscallFunc) func_020677d8,
-                                       (ScriptSyscallFunc) func_02067800,
+                                       (ScriptSyscallFunc) CallObjectMethod0Syscall,
+                                       (ScriptSyscallFunc) CallObjectMethod1Syscall,
+                                       (ScriptSyscallFunc) CallObjectMethod2Syscall,
+                                       (ScriptSyscallFunc) CallObjectMethod3Syscall,
+                                       (ScriptSyscallFunc) CallObjectMethod4Syscall,
+                                       (ScriptSyscallFunc) CallObjectMethod5Syscall,
                                        0,
                                        0,
                                        0,

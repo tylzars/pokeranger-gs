@@ -71,7 +71,7 @@ public:
 
     virtual void Draw() {}
     virtual void UpdateAfterDraw() {}
-    virtual void func_v5() {}
+    virtual void OnDrawFinished() {}
     virtual void UpdateBeforeVBlank() {}
     virtual void UpdateAfterVBlank() {}
     virtual void UpdateAtLoopEnd() {}
@@ -103,7 +103,7 @@ public:
     s32 Update();
     void Draw();
     void UpdateAfterDraw();
-    void func_0200e320();
+    void OnDrawFinished();
     void UpdateBeforeVBlank();
     void UpdateAtLoopEnd();
 

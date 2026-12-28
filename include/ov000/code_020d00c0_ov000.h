@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern const u8 data_ov000_020d1b14[];
+extern const u8 gUnusedProtectionBytes[];
 extern u8 DSProt_BSS[];
 
 s32 RunIfRomReadsDifferBody(s32 callback, s32 argument);

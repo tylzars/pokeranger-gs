@@ -105,7 +105,7 @@ s32 RecognizeStrokePattern(struct PrototypeEntry **entries, s32 *scores, s32 res
                         }
                         if (angleSum > strokeLimit) {
                             distance = 0x8000000;
-                            goto _02082198_1;
+                            goto countPattern;
                         }
                     }
                     distance += MUL_FIXED12_ROUNDED(angleSum, strokeRatio);
@@ -113,7 +113,7 @@ s32 RecognizeStrokePattern(struct PrototypeEntry **entries, s32 *scores, s32 res
                 if (entry->mCorrection != 0) {
                     distance = MUL_FIXED12_ROUNDED(distance, 0x1000 - entry->mCorrection);
                 }
-            _02082198_1:
+            countPattern:
                 comparedCount++;
                 if (scores[resultCount - 1] > distance) {
                     scores[resultCount - 1] = distance;

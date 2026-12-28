@@ -230,7 +230,7 @@ void CGameSystem::Update() {
         self->mNextSceneId = self->mSceneManage->Update();
         self->mSceneManage->Draw();
         self->mSceneManage->UpdateAfterDraw();
-        self->mSceneManage->func_0200e320();
+        self->mSceneManage->OnDrawFinished();
     }
     gScreenFaders.Update(1);
     gScreenOamBuffers->StoreCache();

@@ -685,7 +685,7 @@ const struct CharCanvasVtable gFillCharCanvasVtable = {DrawGlyphLine, FillCharCa
 
 const struct CharCanvasVtable gObj1DCharCanvasVtable = {DrawGlyph1D, ClearContinuous, ClearArea1D};
 
-const u32 data_0209c9f0[3] = {0xffffffff, 0xffffffff, 0xffffffff};
+const u32 gUnusedCharCanvasWords[3] = {0xffffffff, 0xffffffff, 0xffffffff};
 
 void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode) {
     InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &gBgCharCanvasVtable, areaWidth);

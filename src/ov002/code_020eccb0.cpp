@@ -320,6 +320,6 @@ void CFieldTargetObjectManage::SetFieldCamera(struct FieldCamera *camera) {
     }
 }
 
-void CFieldTargetObject::func_v51() {}
+void CFieldTargetObject::NopTargetObject() {}
 
 CFieldTargetObjectManage gFieldTargetObjectManage;

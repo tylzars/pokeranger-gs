@@ -22,6 +22,6 @@ s32 CActorEffectDirect::StopEffect(s32 endDuration) {
     CActorEffect::StopEffect(endDuration);
 }
 
-void CActorEffectDirect::func_v28() {}
+void CActorEffectDirect::NopActorEffect() {}
 
 CActorEffectDirect::~CActorEffectDirect() {}

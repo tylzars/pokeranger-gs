@@ -52,7 +52,7 @@ _Z11DecryptCodeP11CipherStatePhS1_j kind:function(arm,size=0x188,dsprot=0x184) a
 _Z14EncryptWithKeyPhS_S_j kind:function(arm,size=0x58,dsprot=0x58) addr:0x020d1a18
 _Z14DecryptWithKeyPhS_S_j kind:function(arm,size=0x58,dsprot=0x58) addr:0x020d1a70
 DecryptCipherFunctions kind:function(arm,size=0x4c) addr:0x020d1ac8
-data_ov000_020d1b14 kind:data(any) addr:0x020d1b14
+gUnusedProtectionBytes kind:data(any) addr:0x020d1b14
 gListedMacInverted kind:data(any) addr:0x020d1b2c
 data_ov000_020d1b34 kind:data(word) addr:0x020d1b34
 data_ov000_020d1b38 kind:data(word) addr:0x020d1b38

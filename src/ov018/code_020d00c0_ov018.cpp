@@ -262,7 +262,7 @@ void CStylerCustomScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CStylerCustomScene::func_v5() {}
+void CStylerCustomScene::OnDrawFinished() {}
 
 void CStylerCustomScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

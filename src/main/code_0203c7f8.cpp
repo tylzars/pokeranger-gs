@@ -377,6 +377,6 @@ void CEnvEffectMorpthPrimTri::AdvanceMorph() {
 
 CEnvEffectMorpthPrimTri::~CEnvEffectMorpthPrimTri() {}
 
-const u8 data_0209c34e[10] = {2, 0, 0, 0, 0, 0x10, 0x80, 0xff, 0, 0};
+const u8 gUnusedMorpthPrimBytes[10] = {2, 0, 0, 0, 0, 0x10, 0x80, 0xff, 0, 0};
 
 const struct AlphaRampPreset gMorpthPrimTriAlphaRamps[2] = {{1, {0, 0}, 256, 256, 4096}, {2, {0, 0}, 4096, -128, 0}};

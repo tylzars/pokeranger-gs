@@ -6,7 +6,7 @@ _ZN15CSubMap001Scene12LoadResourceEv kind:function(arm,size=0xb28) addr:0x020d04
 _ZN15CSubMap001Scene15ReleaseResourceEv kind:function(arm,size=0x3c) addr:0x020d0f7c
 _ZN15CSubMap001Scene6UpdateEv kind:function(arm,size=0x178) addr:0x020d0fb8
 _ZN15CSubMap001Scene4DrawEv kind:function(arm,size=0x10) addr:0x020d1130
-_ZN15CSubMap001Scene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d1140
+_ZN15CSubMap001Scene14OnDrawFinishedEv kind:function(arm,size=0x4) addr:0x020d1140
 _ZN15CSubMap001Scene17UpdateAfterVBlankEv kind:function(arm,size=0x10) addr:0x020d1144
 _ZN15CSubMap001Scene17UpdateAreaButtonsEv kind:function(arm,size=0x24c) addr:0x020d1154
 @5216 kind:data(any) addr:0x020d13a0 local

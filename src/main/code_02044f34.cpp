@@ -309,7 +309,7 @@ void CCommuScene::Draw() {
         return;
     }
     mSceneManage.Draw();
-    mSceneManage.func_0200e320();
+    mSceneManage.OnDrawFinished();
 }
 
 void CCommuScene::UpdateAfterDraw() {

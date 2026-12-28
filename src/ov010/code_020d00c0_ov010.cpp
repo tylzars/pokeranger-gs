@@ -392,7 +392,7 @@ void CMapScene::Draw() {
     mMenuManager.Draw();
 }
 
-void CMapScene::func_v5() {}
+void CMapScene::OnDrawFinished() {}
 
 void CMapScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

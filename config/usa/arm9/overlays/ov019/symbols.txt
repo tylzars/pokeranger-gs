@@ -6,7 +6,7 @@ _ZN17CSCustomTutoScene12LoadResourceEv kind:function(arm,size=0x4) addr:0x020d00
 _ZN17CSCustomTutoScene15ReleaseResourceEv kind:function(arm,size=0x4) addr:0x020d00f0
 _ZN17CSCustomTutoScene6UpdateEv kind:function(arm,size=0x8) addr:0x020d00f4
 _ZN17CSCustomTutoScene4DrawEv kind:function(arm,size=0x4) addr:0x020d00fc
-_ZN17CSCustomTutoScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0100
+_ZN17CSCustomTutoScene14OnDrawFinishedEv kind:function(arm,size=0x4) addr:0x020d0100
 _ZN17CSCustomTutoScene17UpdateAfterVBlankEv kind:function(arm,size=0x4) addr:0x020d0104
 _ZTI17CSCustomTutoScene kind:data(any) addr:0x020d0120 weak
 _ZTS17CSCustomTutoScene kind:data(any) addr:0x020d012c weak

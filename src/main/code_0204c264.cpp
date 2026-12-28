@@ -518,7 +518,7 @@ void CCommuFieldUpperNormal::SetupPlayerSlot(s32 slot, s32 aid) {
     mMenuManager->PrintLabelText(1, gCommuNameLabelIds[slot], playerName, textLeft, textTop, 0xb, 0, FALSE);
 }
 
-static inline s32 data_020b974c_isFlag178() {
+static inline s32 IsQuestNotPlaying() {
     if (gCommuData.mQuestState != COMMU_QUEST_STATE_PLAYING) {
         return 1;
     }
@@ -553,7 +553,7 @@ void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, s32 o
         if (slot > 0) {
             playerState = gCommuData.mPlayers[aid].mPlayerState.mState;
             state = playerState & 0x7f;
-            if (data_020b974c_isFlag178()) {
+            if (IsQuestNotPlaying()) {
                 state = PLAYER_MOVE_STOPPED;
             }
             if (manager->GetPlayerMode(((u8) aid)) == COMMU_MODE_CAPTURE) {

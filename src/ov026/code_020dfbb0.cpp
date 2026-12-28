@@ -76,8 +76,8 @@ s32 CMultiPlayQuestFailureScene::Update() {
     return nextSceneId;
 }
 
-void CMultiPlayQuestFailureScene::func_v5() {
-    CMultiPlayMenuScene::func_v5();
+void CMultiPlayQuestFailureScene::OnDrawFinished() {
+    CMultiPlayMenuScene::OnDrawFinished();
     mSecondMenuManager->NopMenuManager();
 }
 

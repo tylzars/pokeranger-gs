@@ -46,7 +46,7 @@ BOOL RunCapturePokemonScripts(void *state, CCapturePokemon *pokemon, CCaptureCom
     return TRUE;
 }
 
-void CCapturePokemonState::func_v2() {}
+void CCapturePokemonState::NopPokemonState() {}
 
 void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
     s32 commandSerial;

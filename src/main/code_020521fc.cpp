@@ -22,6 +22,6 @@ s32 CActorEffectExplosion::StopEffect(s32 endDuration) {
     CActorEffect::StopEffect(endDuration);
 }
 
-void CActorEffectExplosion::func_v28() {}
+void CActorEffectExplosion::NopActorEffect() {}
 
 CActorEffectExplosion::~CActorEffectExplosion() {}

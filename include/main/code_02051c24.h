@@ -59,7 +59,7 @@ public:
     virtual void Draw();
     virtual s32 StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration);
     virtual s32 StopEffect(s32 endDuration);
-    virtual void func_v28();
+    virtual void NopActorEffect();
 };
 
 class CActorEffectExplosion : public CActorEffect {
@@ -72,7 +72,7 @@ public:
     virtual void Draw();
     virtual s32 StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration);
     virtual s32 StopEffect(s32 endDuration);
-    virtual void func_v28();
+    virtual void NopActorEffect();
 };
 
 class CActorEffectLump : public CActorEffect {

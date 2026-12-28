@@ -138,7 +138,7 @@ _ZN21CBinaryFileLoadManage4LoadEPviS0_i kind:function(arm,size=0x1e8) addr:0x020
 _ZN21CBinaryFileLoadManage10CancelLoadEP11CBinaryFile kind:function(arm,size=0xbc) addr:0x02002800
 _ZN21CBinaryFileLoadManage14CancelAllLoadsEv kind:function(arm,size=0xa4) addr:0x020028bc
 _ZN21CBinaryFileLoadManage8SetAsyncEiPKciS1_ kind:function(arm,size=0x38) addr:0x02002960
-_ZN21CBinaryFileLoadManage7func_v1Ev kind:function(arm,size=0x8) addr:0x02002998
+_ZN21CBinaryFileLoadManage13NopLoadManageEv kind:function(arm,size=0x8) addr:0x02002998
 _ZN21CBinaryFileLoadManage12GetEntrySizeEi kind:function(arm,size=0x1c) addr:0x020029a0
 _ZN21CBinaryFileLoadManage12ReadOnThreadEP6FSFilePvi kind:function(arm,size=0x78) addr:0x020029bc
 _ZN21CBinaryFileLoadManage14AdvanceRequestEP11LoadRequest kind:function(arm,size=0x2e0) addr:0x02002a34
@@ -645,7 +645,7 @@ _ZN6CSceneD0Ev kind:function(arm,size=0x14) addr:0x0200df44 weak
 _ZN6CScene15ReleaseResourceEv kind:function(arm,size=0x4) addr:0x0200df58 weak
 _ZN6CScene12InitGraphicsEv kind:function(arm,size=0x4) addr:0x0200df5c weak
 _ZN6CScene17UpdateAfterVBlankEv kind:function(arm,size=0x4) addr:0x0200df60 weak
-_ZN6CScene7func_v5Ev kind:function(arm,size=0x4) addr:0x0200df64 weak
+_ZN6CScene14OnDrawFinishedEv kind:function(arm,size=0x4) addr:0x0200df64 weak
 _ZN6CScene4DrawEv kind:function(arm,size=0x4) addr:0x0200df68 weak
 _ZN6CScene6UpdateEv kind:function(arm,size=0x8) addr:0x0200df6c weak
 _ZN6CSceneD1Ev kind:function(arm,size=0x4) addr:0x0200df74 weak
@@ -658,7 +658,7 @@ _ZN12CSceneManage9LoadSceneEv kind:function(arm,size=0x34) addr:0x0200e270
 _ZN12CSceneManage6UpdateEv kind:function(arm,size=0x2c) addr:0x0200e2a4
 _ZN12CSceneManage4DrawEv kind:function(arm,size=0x28) addr:0x0200e2d0
 _ZN12CSceneManage15UpdateAfterDrawEv kind:function(arm,size=0x28) addr:0x0200e2f8
-_ZN12CSceneManage13func_0200e320Ev kind:function(arm,size=0x28) addr:0x0200e320
+_ZN12CSceneManage14OnDrawFinishedEv kind:function(arm,size=0x28) addr:0x0200e320
 _ZN12CSceneManage18UpdateBeforeVBlankEv kind:function(arm,size=0x28) addr:0x0200e348
 _ZN12CSceneManage17UpdateAfterVBlankEv kind:function(arm,size=0x28) addr:0x0200e370
 _ZN12CSceneManage15UpdateAtLoopEndEv kind:function(arm,size=0x28) addr:0x0200e398
@@ -1555,8 +1555,8 @@ _ZN17CEnvEffectEmitter11UpdateFrameEv kind:function(arm,size=0x2f0) addr:0x0202f
 _ZN17CEnvEffectEmitter8EmitRingEP16EnvEmitterRecordP15EnvEffectParams kind:function(arm,size=0xb8) addr:0x0202f5f4
 _ZN17CEnvEffectEmitter11GetEffectIdEv kind:function(arm,size=0x8) addr:0x0202f6ac
 _ZN17CEnvEffectEmitter12SetDrawOrderEi kind:function(arm,size=0x10) addr:0x0202f6b4
-_ZN17CEnvEffectEmitter8func_v10Ev kind:function(arm,size=0x4) addr:0x0202f6c4
-_ZN17CEnvEffectEmitter7func_v9Ev kind:function(arm,size=0x4) addr:0x0202f6c8
+_ZN17CEnvEffectEmitter20NopSecondEmitterHookEv kind:function(arm,size=0x4) addr:0x0202f6c4
+_ZN17CEnvEffectEmitter19NopFirstEmitterHookEv kind:function(arm,size=0x4) addr:0x0202f6c8
 _ZN17CEnvEffectEmitter16GetInstanceIndexEv kind:function(arm,size=0x8) addr:0x0202f6cc
 _ZN15CEnvEfParamPrimC1Ev kind:function(arm,size=0x38) addr:0x0202f6d4
 _ZN15CEnvEfParamPrim5ResetEv kind:function(arm,size=0xd0) addr:0x0202f70c
@@ -1892,8 +1892,8 @@ _ZN20CEnvEffectEmitterMap6UpdateEi kind:function(arm,size=0x2c) addr:0x0203d700
 .L_0203d728 kind:label(arm) addr:0x0203d728
 _ZN20CEnvEffectEmitterMap11UpdateFrameEv kind:function(arm,size=0x268) addr:0x0203d72c
 _ZN20CEnvEffectEmitterMap12SetDrawOrderEi kind:function(arm,size=0x10) addr:0x0203d994
-_ZN20CEnvEffectEmitterMap8func_v10Ev kind:function(arm,size=0x4) addr:0x0203d9a4
-_ZN20CEnvEffectEmitterMap7func_v9Ev kind:function(arm,size=0x4) addr:0x0203d9a8
+_ZN20CEnvEffectEmitterMap20NopSecondEmitterHookEv kind:function(arm,size=0x4) addr:0x0203d9a4
+_ZN20CEnvEffectEmitterMap19NopFirstEmitterHookEv kind:function(arm,size=0x4) addr:0x0203d9a8
 _ZN20CEnvEffectEmitterMap16GetInstanceIndexEv kind:function(arm,size=0x8) addr:0x0203d9ac
 _ZN20CEnvEffectEmitterMap11GetEffectIdEv kind:function(arm,size=0x8) addr:0x0203d9b4
 _Z31LoadSceneOverlayAndGetHeapRangeiPPvS0_ kind:function(arm,size=0x524) addr:0x0203d9bc
@@ -2032,10 +2032,10 @@ _ZN35CMapPlacementDataLayerWallAttribute7GetTileEi kind:function(arm,size=0x2c) 
 _ZN35CMapPlacementDataLayerWallAttribute19ComputeTilePositionEP4Vec2P8PointS16 kind:function(arm,size=0x80) addr:0x02040860
 _ZN35CMapPlacementDataLayerWallAttribute12GetTileIndexEP8PointS16 kind:function(arm,size=0x30) addr:0x020408e0
 _ZN35CMapPlacementDataLayerWallAttribute22GetTileIndexAtPositionEP4Vec2 kind:function(arm,size=0x38) addr:0x02040910
-_Z13func_02040948i kind:function(arm,size=0x1c) addr:0x02040948
-_Z13func_02040964i kind:function(arm,size=0x1c) addr:0x02040964
+_Z14IsLowSolidTilei kind:function(arm,size=0x1c) addr:0x02040948
+_Z15IsHighSolidTilei kind:function(arm,size=0x1c) addr:0x02040964
 _Z11IsSolidTilei kind:function(arm,size=0x1c) addr:0x02040980
-_Z13func_0204099ci kind:function(arm,size=0x28) addr:0x0204099c
+_Z21IsHighSolidOrLastTilei kind:function(arm,size=0x28) addr:0x0204099c
 _ZN35CMapPlacementDataLayerWallAttribute15IsSquareBlockedE4Vec2ii kind:function(arm,size=0x1d4) addr:0x020409c4
 _ZN35CMapPlacementDataLayerWallAttributeD0Ev kind:function(arm,size=0x30) addr:0x02040b98 weak
 _ZN35CMapPlacementDataLayerWallAttributeD1Ev kind:function(arm,size=0x28) addr:0x02040bc8 weak
@@ -2098,9 +2098,9 @@ _ZN17PokemonSkillTable4LoadEv kind:function(arm,size=0x34) addr:0x02042040
 _ZN17PokemonSkillTable8GetEntryEi kind:function(arm,size=0xc) addr:0x02042074
 _ZN17PokemonSkillTable9FindEntryEii kind:function(arm,size=0x64) addr:0x02042080
 _ZN17PokemonSkillTableD1Ev kind:function(arm,size=0x14) addr:0x020420e4 weak
-_ZN18UnkStruct_020420f8C1Ev kind:function(arm,size=0x4) addr:0x020420f8
-_ZN18UnkStruct_020420f8D1Ev kind:function(arm,size=0x4) addr:0x020420fc
-_ZN18UnkStruct_020420f815NopCommuConnectEv kind:function(arm,size=0x8) addr:0x02042100
+_ZN16CommuConnectStubC1Ev kind:function(arm,size=0x4) addr:0x020420f8
+_ZN16CommuConnectStubD1Ev kind:function(arm,size=0x4) addr:0x020420fc
+_ZN16CommuConnectStub15NopCommuConnectEv kind:function(arm,size=0x8) addr:0x02042100
 _ZN17CCommuDataManagerC2Ev kind:function(arm,size=0x60) addr:0x02042108
 _ZN17CCommuDataManagerD1Ev kind:function(arm,size=0x20) addr:0x02042168
 _ZN17CCommuDataManagerD0Ev kind:function(arm,size=0x28) addr:0x02042188
@@ -2167,7 +2167,7 @@ _ZN17CCommuDataManager14SetMessageTextEPa kind:function(arm,size=0x48) addr:0x02
 _ZN17CCommuDataManager14IsDisconnectedEv kind:function(arm,size=0x158) addr:0x020449d8
 _ZN17CCommuConnectBase6IsIdleEv kind:function(arm,size=0x8) addr:0x02044b30
 _ZN17CCommuConnectBase13IsSyncStalledEv kind:function(arm,size=0x8) addr:0x02044b38
-_ZN17CCommuConnectBase8func_v15Ev kind:function(arm,size=0x8) addr:0x02044b40
+_ZN17CCommuConnectBase11GetUnused08Ev kind:function(arm,size=0x8) addr:0x02044b40
 _ZN17CCommuConnectBase16GetConnectStatusEv kind:function(arm,size=0x8) addr:0x02044b48
 _ZN17CCommuConnectBase8IsEndingEv kind:function(arm,size=0x8) addr:0x02044b50
 _ZN17CCommuConnectBase10DisconnectEv kind:function(arm,size=0x4) addr:0x02044b58
@@ -2408,7 +2408,7 @@ _ZN16CCommuFieldUpper4LoadEv kind:function(arm,size=0x18) addr:0x0204c040
 _ZN16CCommuFieldUpper7ReleaseEv kind:function(arm,size=0x50) addr:0x0204c058
 _ZN16CCommuFieldUpper6UpdateEv kind:function(arm,size=0x40) addr:0x0204c0a8
 _ZN16CCommuFieldUpper4DrawEv kind:function(arm,size=0x2c) addr:0x0204c0e8
-_ZN16CCommuFieldUpper7func_v7Ev kind:function(arm,size=0x2c) addr:0x0204c114
+_ZN16CCommuFieldUpper14OnDrawFinishedEv kind:function(arm,size=0x2c) addr:0x0204c114
 _ZN16CCommuFieldUpper17UpdateAfterVBlankEv kind:function(arm,size=0x2c) addr:0x0204c140
 _ZN16CCommuFieldUpper11ScrollMapToEii kind:function(arm,size=0x5c) addr:0x0204c16c
 _ZN16CCommuFieldUpper15ReloadMapScreenEv kind:function(arm,size=0x1c) addr:0x0204c1c8
@@ -2555,14 +2555,14 @@ _ZN18CActorEffectDirect6UpdateEi kind:function(arm,size=0xc) addr:0x02052198
 _ZN18CActorEffectDirect4DrawEv kind:function(arm,size=0xc) addr:0x020521a4
 _ZN18CActorEffectDirect11StartEffectEiii kind:function(arm,size=0xc) addr:0x020521b0
 _ZN18CActorEffectDirect10StopEffectEi kind:function(arm,size=0xc) addr:0x020521bc
-_ZN18CActorEffectDirect8func_v28Ev kind:function(arm,size=0x4) addr:0x020521c8
+_ZN18CActorEffectDirect14NopActorEffectEv kind:function(arm,size=0x4) addr:0x020521c8
 _ZN18CActorEffectDirectD1Ev kind:function(arm,size=0x14) addr:0x020521cc
 _ZN18CActorEffectDirectD0Ev kind:function(arm,size=0x1c) addr:0x020521e0
 _ZN21CActorEffectExplosion6UpdateEi kind:function(arm,size=0xc) addr:0x020521fc
 _ZN21CActorEffectExplosion4DrawEv kind:function(arm,size=0xc) addr:0x02052208
 _ZN21CActorEffectExplosion11StartEffectEiii kind:function(arm,size=0xc) addr:0x02052214
 _ZN21CActorEffectExplosion10StopEffectEi kind:function(arm,size=0xc) addr:0x02052220
-_ZN21CActorEffectExplosion8func_v28Ev kind:function(arm,size=0x4) addr:0x0205222c
+_ZN21CActorEffectExplosion14NopActorEffectEv kind:function(arm,size=0x4) addr:0x0205222c
 _ZN21CActorEffectExplosionD1Ev kind:function(arm,size=0x14) addr:0x02052230
 _ZN21CActorEffectExplosionD0Ev kind:function(arm,size=0x1c) addr:0x02052244
 _ZN16CActorEffectLump6UpdateEi kind:function(arm,size=0xc) addr:0x02052260
@@ -3041,7 +3041,7 @@ _ZN19CMultiPlayMenuScene10StopSeqArcEi kind:function(arm,size=0x18) addr:0x02062
 _ZN19CMultiPlayMenuScene22IsSceneChangeRequestedEv kind:function(arm,size=0x1c) addr:0x02062524
 _ZN19CMultiPlayMenuScene16IsResourceLoadedEv kind:function(arm,size=0xc) addr:0x02062540
 _ZN19CMultiPlayMenuScene4DrawEv kind:function(arm,size=0x10) addr:0x0206254c
-_ZN19CMultiPlayMenuScene7func_v5Ev kind:function(arm,size=0x10) addr:0x0206255c
+_ZN19CMultiPlayMenuScene14OnDrawFinishedEv kind:function(arm,size=0x10) addr:0x0206255c
 _ZN19CMultiPlayMenuScene17UpdateAfterVBlankEv kind:function(arm,size=0x10) addr:0x0206256c
 _ZN19CMultiPlayMenuScene13OnPromptEventEi kind:function(arm,size=0x4) addr:0x0206257c
 _ZN19CMultiPlayMenuScene14SetDisplaySwapEv kind:function(arm,size=0x18) addr:0x02062580
@@ -3240,12 +3240,12 @@ _Z21CompareStringsSyscallP12MulFixedArgs kind:function(arm,size=0x14) addr:0x020
 _Z31CompareStringsIgnoreCaseSyscallP12MulFixedArgs kind:function(arm,size=0x14) addr:0x0206771c
 _Z17CopyStringSyscallP12MulFixedArgs kind:function(arm,size=0x18) addr:0x02067730
 _Z23LookupNamedValueSyscallPi kind:function(arm,size=0x20) addr:0x02067748
-_Z13func_02067768PP19ScriptSyscallObject kind:function(arm,size=0x18) addr:0x02067768
-_Z13func_02067780PP19ScriptSyscallObjecti kind:function(arm,size=0x28) addr:0x02067780
-_Z13func_020677a8PP19ScriptSyscallObject kind:function(arm,size=0x18) addr:0x020677a8
-_Z13func_020677c0PP19ScriptSyscallObject kind:function(arm,size=0x18) addr:0x020677c0
-_Z13func_020677d8P20ScriptObjectCallArgsi kind:function(arm,size=0x28) addr:0x020677d8
-_Z13func_02067800PP19ScriptSyscallObject kind:function(arm,size=0x18) addr:0x02067800
+_Z24CallObjectMethod0SyscallPP19ScriptSyscallObject kind:function(arm,size=0x18) addr:0x02067768
+_Z24CallObjectMethod1SyscallPP19ScriptSyscallObjecti kind:function(arm,size=0x28) addr:0x02067780
+_Z24CallObjectMethod2SyscallPP19ScriptSyscallObject kind:function(arm,size=0x18) addr:0x020677a8
+_Z24CallObjectMethod3SyscallPP19ScriptSyscallObject kind:function(arm,size=0x18) addr:0x020677c0
+_Z24CallObjectMethod4SyscallP20ScriptObjectCallArgsi kind:function(arm,size=0x28) addr:0x020677d8
+_Z24CallObjectMethod5SyscallPP19ScriptSyscallObject kind:function(arm,size=0x18) addr:0x02067800
 _Z20FindNameTableSectionP9NameTablePKc kind:function(arm,size=0x8c) addr:0x02067818
 _Z14FindNameRecordP9NameTablei kind:function(arm,size=0xa4) addr:0x020678a4
 _Z16LookupNamedValueP9NameTablei kind:function(arm,size=0x34) addr:0x02067948
@@ -4909,7 +4909,7 @@ gTransferFunctions kind:data(any) addr:0x0209c900
 @129 kind:data(any) addr:0x0209c990 local
 gObjShapeHeight kind:data(any) addr:0x0209c9c0
 gObjShapeWidth kind:data(any) addr:0x0209c9d8
-data_0209c9f0 kind:data(any) addr:0x0209c9f0
+gUnusedCharCanvasWords kind:data(any) addr:0x0209c9f0
 gFillCharCanvasVtable kind:data(any) addr:0x0209c9fc
 gBgCharCanvasVtable kind:data(any) addr:0x0209ca08
 gObj1DCharCanvasVtable kind:data(any) addr:0x0209ca14
@@ -6019,7 +6019,7 @@ OSi_IsThreadInitialized kind:bss addr:0x020c656c
 OSi_ThreadInfo kind:bss addr:0x020c6584
 sArenaState kind:bss(size=0x8) addr:0x020c67dc
 sExceptionState kind:bss(size=0xc) addr:0x020c67e4
-data_020c67f0 kind:bss addr:0x020c67f0
+gUnusedExceptionWords kind:bss addr:0x020c67f0
 OSi_ExContext kind:bss(size=0x80) addr:0x020c6810
 OSi_TimerReserved kind:bss(size=0x2) addr:0x020c6890
 gTickInitialized kind:bss(size=0x2) addr:0x020c6894 local
@@ -6075,7 +6075,7 @@ gNextSendBlockSetMask kind:bss(size=0x4) addr:0x020c9a40
 gNextSeqNoFixed kind:bss(size=0x1) addr:0x020c9a44
 mbss kind:bss(size=0x2c) addr:0x020c9a60
 gGameInfoBlock kind:bss addr:0x020c9aa0
-data_020c9b10 kind:bss(size=0x59f0) addr:0x020c9b10
+gUnusedGameInfoBuffer kind:bss(size=0x59f0) addr:0x020c9b10
 gWirelessDmaNo kind:bss(size=0x2) addr:0x020cf500 local
 gWMSysBuf kind:bss addr:0x020cf504 local
 gWirelessWork kind:bss addr:0x020cf508 local

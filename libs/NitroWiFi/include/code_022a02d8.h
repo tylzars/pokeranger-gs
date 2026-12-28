@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02274d3c_types.h"
 
-enum func_022a02d8_inline_enum { func_022a02d8_inline_enum_0, func_022a02d8_inline_enum_1 };
+enum SocketCreated { SOCKET_NOT_CREATED, SOCKET_CREATED };
 
 #ifdef __cplusplus
 extern "C" {

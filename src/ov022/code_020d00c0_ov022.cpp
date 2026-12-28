@@ -290,7 +290,7 @@ void CBossProduceScene::Draw() {
     mMenuManager.Draw();
 }
 
-void CBossProduceScene::func_v5() {}
+void CBossProduceScene::OnDrawFinished() {}
 
 void CBossProduceScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

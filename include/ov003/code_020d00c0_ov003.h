@@ -46,7 +46,7 @@ public:
     virtual s32 UpdateAfterVBlank() {}
     virtual void Draw() = 0;
     virtual void Leave(class CCaptureContext *context) = 0;
-    virtual s32 func_v5() {
+    virtual s32 NopCaptureState() {
         return 1;
     }
 
@@ -150,7 +150,7 @@ public:
     virtual void Term();
     virtual void ResetCapture();
     virtual void Update(s32 frames);
-    virtual void func_v6();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     virtual void Draw();
     virtual void DrawUpper();

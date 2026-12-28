@@ -199,4 +199,4 @@ void CCommuWaitingRoom::InitOwnPlayerState() {
     gCommuData.mSharedMasks.mCaptureTargets[aid] = -1;
 }
 
-void CCommuWaitingRoom::func_v14() {}
+void CCommuWaitingRoom::NopCommuField() {}

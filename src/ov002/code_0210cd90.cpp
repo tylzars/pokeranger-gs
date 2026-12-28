@@ -855,7 +855,7 @@ void CCommuContext::SetGauge(s32 value, s32 playerIndex) {
 
 void CCommuContext::SetSecondGauge(s32 value) {}
 
-void CCommuContext::func_v28() {}
+void CCommuContext::NopFieldContext() {}
 
 s32 CCommuContext::GetPlayerAid(s32 playerIndex) {
     if (playerIndex < 0) {

@@ -1921,7 +1921,7 @@ void CFieldContext::SetSecondGauge(s32 secondGauge) {
     gSaveData.GetBlock()->mSecondGauge = secondGauge;
 }
 
-void CFieldContext::func_v28() {}
+void CFieldContext::NopFieldContext() {}
 
 s32 CFieldContext::GetMapFrames() {
     return gSaveData.GetBlock()->mMapFrames;

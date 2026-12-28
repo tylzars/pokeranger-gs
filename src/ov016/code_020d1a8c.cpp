@@ -118,7 +118,7 @@ void CFieldMenuSuspendScene::Draw() {
 
 void CFieldMenuSuspendScene::UpdateAfterDraw() {}
 
-void CFieldMenuSuspendScene::func_v5() {
+void CFieldMenuSuspendScene::OnDrawFinished() {
     mMenuManager.NopMenuManager();
 }
 

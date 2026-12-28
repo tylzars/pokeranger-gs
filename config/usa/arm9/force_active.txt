@@ -8,7 +8,7 @@ data_ov003_0211e04c
 data_ov003_02122484
 data_ov003_02122bf0
 data_ov003_0212588c
-data_ov000_020d1b14
+gUnusedProtectionBytes
 gUnusedQuestMarkerWord
 data_ov002_0212c958
 gCommuScriptStackRest
@@ -21,16 +21,16 @@ _ZTV28CDownloadMissionRestartScene
 _ZTV24CDownloadMissionEndScene
 gUnusedDoubleScreenWords
 gUnusedRangerNetWord
-data_020c9b10
+gUnusedGameInfoBuffer
 data_ov003_021227dc
 gUnusedBackupWord
 gUnusedCommuJumpWord  # nothing refers to it
-data_ov027_020eacc8  # nothing refers to it
+gUnusedLinkWords  # nothing refers to it
 data_020a1f0c  # nothing refers to it
-data_0209c9f0  # nothing refers to it
+gUnusedCharCanvasWords  # nothing refers to it
 gFillCharCanvasVtable  # nothing refers to it
 gUnusedQuestMarkerWord  # nothing refers to it
-data_020c67f0  # nothing refers to it
+gUnusedExceptionWords  # nothing refers to it
 gUnusedHttpsWord  # nothing refers to it
 gVolumeDecibelSquareTable  # nothing refers to it
 gPitchTable  # nothing refers to it

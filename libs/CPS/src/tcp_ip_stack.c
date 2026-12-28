@@ -2399,20 +2399,20 @@ struct DhcpMessage {
     /* ec */ u8 mOptions[0x4];
 };
 
-static inline u16 func_ov004_022a4600_swap16(u16 value) {
+static inline u16 SwapDhcpBytes16(u16 value) {
     return (u16) ((value >> 8) | (value << 8));
 }
 
-static inline u32 func_ov004_022a4600_swap32(u16 high, u16 low) {
-    return (u32) (func_ov004_022a4600_swap16(high) << 16) | func_ov004_022a4600_swap16(low);
+static inline u32 SwapDhcpBytes32(u16 high, u16 low) {
+    return (u32) (SwapDhcpBytes16(high) << 16) | SwapDhcpBytes16(low);
 }
 
-static inline u16 func_ov004_022a4600_read16(const u8 *bytes) {
+static inline u16 ReadDhcp16(const u8 *bytes) {
     return (u16) ((bytes[0] << 8) | bytes[1]);
 }
 
-static inline u32 func_ov004_022a4600_read32(const u8 *bytes) {
-    return (u32) (func_ov004_022a4600_read16(bytes) << 16) | func_ov004_022a4600_read16(bytes + 2);
+static inline u32 ReadDhcp32(const u8 *bytes) {
+    return (u32) (ReadDhcp16(bytes) << 16) | ReadDhcp16(bytes + 2);
 }
 
 s32 dhcp_analyze_response(u32 queryId, s32 retry) {
@@ -2430,10 +2430,10 @@ s32 dhcp_analyze_response(u32 queryId, s32 retry) {
         }
         msg = (struct DhcpMessage *) CPS_SocRead(&len);
         if (len > 0xf0 && msg->mOp == 2 &&
-            queryId == func_ov004_022a4600_swap32(msg->mTransactionIdHigh, msg->mTransactionIdLow) &&
+            queryId == SwapDhcpBytes32(msg->mTransactionIdHigh, msg->mTransactionIdLow) &&
             maccmp(msg->mClientMac, CPSMyMac) == 0) {
             u8 *end;
-            u32 ip = func_ov004_022a4600_read32(msg->mYourAddress);
+            u32 ip = ReadDhcp32(msg->mYourAddress);
             u8 *optionCursor = msg->mOptions;
 
             end = (u8 *) msg + len;
@@ -2449,21 +2449,21 @@ s32 dhcp_analyze_response(u32 queryId, s32 retry) {
                     }
                     switch (option) {
                         case 1:
-                            CPSNetMask = func_ov004_022a4600_read32(optionCursor + 1);
+                            CPSNetMask = ReadDhcp32(optionCursor + 1);
                             break;
                         case 3:
-                            CPSGatewayIp = func_ov004_022a4600_read32(optionCursor + 1);
+                            CPSGatewayIp = ReadDhcp32(optionCursor + 1);
                             break;
                         case 6:
                             if (optionCursor[0] < 8) {
                                 CPSDnsIp[1] = 0;
                             } else {
-                                CPSDnsIp[1] = func_ov004_022a4600_read32(optionCursor + 5);
+                                CPSDnsIp[1] = ReadDhcp32(optionCursor + 5);
                             }
-                            CPSDnsIp[0] = func_ov004_022a4600_read32(optionCursor + 1);
+                            CPSDnsIp[0] = ReadDhcp32(optionCursor + 1);
                             break;
                         case 0x33:
-                            gLeaseTime = func_ov004_022a4600_read32(optionCursor + 1);
+                            gLeaseTime = ReadDhcp32(optionCursor + 1);
                             break;
                         case 0x35:
                             switch (optionCursor[1]) {
@@ -2478,7 +2478,7 @@ s32 dhcp_analyze_response(u32 queryId, s32 retry) {
                             }
                             break;
                         case 0x36:
-                            CPSDhcpServerIp = func_ov004_022a4600_read32(optionCursor + 1);
+                            CPSDhcpServerIp = ReadDhcp32(optionCursor + 1);
                             break;
                     }
                     optionCursor += optionCursor[0] + 1;
@@ -2597,16 +2597,16 @@ struct DnsQueryPacket {
     /* 0c */ u8 mQuestion[0x30];
 };
 
-static inline u16 func_ov004_022a4b40_swap16(u16 value) {
+static inline u16 SwapDnsBytes16(u16 value) {
     return (u16) ((value >> 8) | (value << 8));
 }
 
-static inline u16 func_ov004_022a4b40_read16(const u8 *bytes) {
+static inline u16 ReadDns16(const u8 *bytes) {
     return (u16) ((bytes[0] << 8) | bytes[1]);
 }
 
-static inline u32 func_ov004_022a4b40_read32(const u8 *bytes) {
-    return (func_ov004_022a4b40_read16(bytes) << 16) | func_ov004_022a4b40_read16(bytes + 2);
+static inline u32 ReadDns32(const u8 *bytes) {
+    return (ReadDns16(bytes) << 16) | ReadDns16(bytes + 2);
 }
 
 s32 resolve_common(const u8 *name, u32 recordType, u16 queryId, void *nameOut, u32 nameOutSize) {
@@ -2619,7 +2619,7 @@ s32 resolve_common(const u8 *name, u32 recordType, u16 queryId, void *nameOut, u
     s32 state;
     s32 start;
 
-    packet.mId = func_ov004_022a4b40_swap16(queryId);
+    packet.mId = SwapDnsBytes16(queryId);
     if (recordType != 0x20) {
         packet.mFlags = 1;
     } else {
@@ -2662,7 +2662,7 @@ s32 resolve_common(const u8 *name, u32 recordType, u16 queryId, void *nameOut, u
             continue;
         }
         msg = CPS_SocRead(&len);
-        if (len > 12 && queryId == func_ov004_022a4b40_swap16(*(u16 *) msg)) {
+        if (len > 12 && queryId == SwapDnsBytes16(*(u16 *) msg)) {
             s32 code = msg[3] & 0xf;
 
             if (code == 3) {
@@ -2679,14 +2679,13 @@ s32 resolve_common(const u8 *name, u32 recordType, u16 queryId, void *nameOut, u
                     u32 size;
 
                     record = dns_skipname(record);
-                    size = func_ov004_022a4b40_read16(record + 8);
-                    if (recordType == func_ov004_022a4b40_read16(record)) {
+                    size = ReadDns16(record + 8);
+                    if (recordType == ReadDns16(record)) {
                         if (recordType != 12) {
                             const u8 *hi = record + 6;
                             const u8 *lo = record + 8;
 
-                            state =
-                                (func_ov004_022a4b40_read16(hi + size) << 16) | func_ov004_022a4b40_read16(lo + size);
+                            state = (ReadDns16(hi + size) << 16) | ReadDns16(lo + size);
                         } else if (size > nameOutSize) {
                             state = 2;
                         } else {

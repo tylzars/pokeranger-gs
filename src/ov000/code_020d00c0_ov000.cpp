@@ -12,7 +12,7 @@ extern u8 GetRomMatchValue[];
 extern u8 GetRunNeverValue[];
 extern u8 GetRunAlwaysValue[];
 
-const u8 data_ov000_020d1b14[24] = {
+const u8 gUnusedProtectionBytes[24] = {
     0x17, 0xfe, 0xdf, 0xe8, 0xde, 0xf0, 0x3d, 0xe4, 0x5c, 0x33, 0xe8, 0x2a,
     0x26, 0x98, 0xc0, 0x0a, 0xdc, 0x38, 0xa8, 0xe7, 0xfc, 0xa6, 0x91, 0xe8,
 };
@@ -263,7 +263,7 @@ asm void DecryptRunStubs(void) {
     dcd DSProt_BSS + 0x1624
     dcd 0
     dcd 0
-    dcd data_ov000_020d1b14 + 0x1600
+    dcd gUnusedProtectionBytes + 0x1600
 } // clang-format on
 
 u8 DSProt_BSS[0x20] __attribute__((aligned(32)));

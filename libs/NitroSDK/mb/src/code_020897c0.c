@@ -47,7 +47,7 @@ struct GameInfoBlock {
 
 struct GameInfoList mbss;
 struct GameInfoBlock gGameInfoBlock __attribute__((aligned(32)));
-u8 data_020c9b10[0x59f0];
+u8 gUnusedGameInfoBuffer[0x59f0];
 
 void MB_AddGameInfo(GameInfoEntry *newEntry) {
     GameInfoEntry *lastEntry;

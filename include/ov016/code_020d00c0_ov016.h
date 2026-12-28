@@ -15,7 +15,7 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void OnDrawFinished();
     virtual void UpdateAfterVBlank();
     void SetCursor();
 

@@ -38,8 +38,8 @@ public:
     virtual void Release();
     virtual void Update(s32 frameCount);
     virtual void UpdateFrame();
-    virtual void func_v9() = 0;
-    virtual void func_v10() = 0;
+    virtual void NopFirstEmitterHook() = 0;
+    virtual void NopSecondEmitterHook() = 0;
     virtual void Start();
     virtual void Stop();
     virtual s32 IsDone();

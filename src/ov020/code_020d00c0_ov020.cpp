@@ -356,7 +356,7 @@ void CNameEntryScene::Draw() {
     mMenuManager.Draw();
 }
 
-void CNameEntryScene::func_v5() {}
+void CNameEntryScene::OnDrawFinished() {}
 
 void CNameEntryScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

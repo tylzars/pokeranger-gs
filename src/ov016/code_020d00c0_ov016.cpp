@@ -399,7 +399,7 @@ void CFieldMenuScene::Draw() {
     mMenuManager.Draw();
 }
 
-void CFieldMenuScene::func_v5() {
+void CFieldMenuScene::OnDrawFinished() {
     mMenuManager.NopMenuManager();
 }
 

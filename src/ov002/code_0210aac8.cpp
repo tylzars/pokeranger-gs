@@ -205,4 +205,4 @@ void CCommuField::UpdateAfterVBlank() {
     field->mCommuDataManager->mElapsedFrames = 0;
 }
 
-void CCommuField::func_v14() {}
+void CCommuField::NopCommuField() {}

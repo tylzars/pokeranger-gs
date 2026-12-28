@@ -6,7 +6,7 @@ _ZN17CBossProduceScene12LoadResourceEv kind:function(arm,size=0x294) addr:0x020d
 _ZN17CBossProduceScene15ReleaseResourceEv kind:function(arm,size=0x10) addr:0x020d067c
 _ZN17CBossProduceScene6UpdateEv kind:function(arm,size=0x4b0) addr:0x020d068c
 _ZN17CBossProduceScene4DrawEv kind:function(arm,size=0x10) addr:0x020d0b3c
-_ZN17CBossProduceScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0b4c
+_ZN17CBossProduceScene14OnDrawFinishedEv kind:function(arm,size=0x4) addr:0x020d0b4c
 _ZN17CBossProduceScene17UpdateAfterVBlankEv kind:function(arm,size=0x10) addr:0x020d0b50
 @4666 kind:data(any) addr:0x020d0b60 local
 _ZTI17CBossProduceScene kind:data(any) addr:0x020d0be0 weak

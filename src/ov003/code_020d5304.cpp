@@ -236,7 +236,7 @@ void CCaptureUpper::Draw() {
     }
 }
 
-void CCaptureUpper::func_v7() {
+void CCaptureUpper::OnDrawFinished() {
     if (mSwitchState != CAPTURE_UPPER_SWITCH_LOAD && mScreen) {
         mScreen->NopScreen();
     }

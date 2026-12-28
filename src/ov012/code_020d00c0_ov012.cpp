@@ -278,7 +278,7 @@ void CSubMap002Scene::Draw() {
     mMenuManager.Draw();
 }
 
-void CSubMap002Scene::func_v5() {}
+void CSubMap002Scene::OnDrawFinished() {}
 
 void CSubMap002Scene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

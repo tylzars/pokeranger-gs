@@ -380,7 +380,7 @@ void CNameEntryUsScene::Draw() {
     mMenuManager.Draw();
 }
 
-void CNameEntryUsScene::func_v5() {}
+void CNameEntryUsScene::OnDrawFinished() {}
 
 void CNameEntryUsScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

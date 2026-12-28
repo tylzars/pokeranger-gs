@@ -42,5 +42,5 @@ asm void OSi_SetExContext(u32 exinfo) {
 }
 
 // Nothing reads this.
-u32 data_020c67f0[8];
+u32 gUnusedExceptionWords[8];
 u8 OSi_ExContext[0x80];

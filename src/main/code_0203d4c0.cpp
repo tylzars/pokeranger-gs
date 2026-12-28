@@ -183,9 +183,9 @@ void CEnvEffectEmitterMap::SetDrawOrder(s32 drawOrder) {
     mForcedDrawOrder = drawOrder;
 }
 
-void CEnvEffectEmitterMap::func_v10() {}
+void CEnvEffectEmitterMap::NopSecondEmitterHook() {}
 
-void CEnvEffectEmitterMap::func_v9() {}
+void CEnvEffectEmitterMap::NopFirstEmitterHook() {}
 
 s32 CEnvEffectEmitterMap::GetInstanceIndex() {
     return mInstanceIndex;

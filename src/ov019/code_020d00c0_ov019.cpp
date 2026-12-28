@@ -19,6 +19,6 @@ s32 CSCustomTutoScene::Update() {
 
 void CSCustomTutoScene::Draw() {}
 
-void CSCustomTutoScene::func_v5() {}
+void CSCustomTutoScene::OnDrawFinished() {}
 
 void CSCustomTutoScene::UpdateAfterVBlank() {}

@@ -409,7 +409,7 @@ void CPlayerStatusScene::Draw() {
     mMenuManager.Draw();
 }
 
-void CPlayerStatusScene::func_v5() {}
+void CPlayerStatusScene::OnDrawFinished() {}
 
 void CPlayerStatusScene::UpdateAfterVBlank() {
     mMenuManager.ArrangeText();

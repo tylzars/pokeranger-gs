@@ -116,7 +116,7 @@ void CSkyUpper::Draw() {
     }
 }
 
-void CSkyUpper::func_v7() {
+void CSkyUpper::OnDrawFinished() {
     if (mSwitchState != SKY_UPPER_SWITCH_LOAD && mSwitchState != SKY_UPPER_SWITCH_LOAD_NO_FADE && mScreen) {
         mScreen->NopScreen();
     }

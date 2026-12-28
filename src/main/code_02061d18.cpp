@@ -301,7 +301,7 @@ void CMultiPlayMenuScene::Draw() {
     mMenuManager.Draw();
 }
 
-void CMultiPlayMenuScene::func_v5() {
+void CMultiPlayMenuScene::OnDrawFinished() {
     mMenuManager.NopMenuManager();
 }
 

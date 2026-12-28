@@ -126,7 +126,7 @@ void CFieldUpper::Draw() {
     screen->DrawScreen();
 }
 
-void CFieldUpper::func_v7() {
+void CFieldUpper::OnDrawFinished() {
     CUpperScreenBase *screen;
 
     if (mSwitchState == FIELD_UPPER_SWITCH_LOAD || !((screen = mScreen))) {
