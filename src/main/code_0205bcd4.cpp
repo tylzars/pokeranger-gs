@@ -80,7 +80,7 @@ void SaveData::ResetSaveData() {
     GetSaveBlock()->mFloorCarrySpeed = 0x2000;
     GetSaveBlock()->mShowsPartner = TRUE;
     for (i = 0; i < 4; i++) {
-        GetSaveBlock()->mPlayerName[i] = 0x30;
+        GetSaveBlock()->mPlayerName[i] = '0';
     }
     GetSaveBlock()->mPlayerName[4] = 0;
     mFlags |= SAVE_DATA_FLAG_UPPER_PLAYER_ICON;
