@@ -128,7 +128,7 @@ void CCapturePlayer::Init(s32 isFullInit) {
     if (mContext->IsSkyCapture() == 0) {
         if (mContext->IsSinglePlay() != 0) {
             GetPartyMenu(this)->Init();
-            isLocal = mContext->IsCaptureOnMapKind1() == 0;
+            isLocal = mContext->IsCaptureUndersea() == 0;
             assist = new CapturePartyAssistManage();
             mAssistManage = assist;
             mAssistManage->Init(7, this, isLocal);

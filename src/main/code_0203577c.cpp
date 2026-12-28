@@ -55,7 +55,7 @@ void CEnvEffectVolcano::Setup(void *data) {
     s32 i __attribute__((aligned(4)));
 
     mUnused100 = setup->mUnused28;
-    if (setup->mWeather == 5) {
+    if (setup->mWeather == WEATHER_VOLCANO) {
         mDepthCount = 0x10;
         mParticleCount = 0x10;
     }

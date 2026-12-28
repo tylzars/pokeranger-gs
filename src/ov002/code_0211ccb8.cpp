@@ -562,7 +562,7 @@ s32 UnlockFreeSkySyscall(void) {
 }
 
 BOOL IsFreeSkyAllowedSyscall(void) {
-    if (gSaveData.GetBlock()->mIsFreeSkyLocked == 0 && gFieldContext->mMapKind == 0) {
+    if (gSaveData.GetBlock()->mIsFreeSkyLocked == 0 && gFieldContext->mMapKind == MAP_KIND_OUTDOORS) {
         return TRUE;
     }
     return FALSE;

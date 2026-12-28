@@ -67,7 +67,7 @@ static inline u8 GetSavedCustomUpgradeLevel(SaveData *saveData, s32 upgradeIndex
 static inline void ResetCaptureSetup(struct CaptureSetup *setup) {
     setup->mSeqKind = CAPTURE_SEQ_KIND_NORMAL;
     setup->mCaptureBgIndex = 0xffff;
-    setup->mWeather = 0;
+    setup->mWeather = WEATHER_NONE;
     setup->mFlags = 0;
     setup->mUsesPartner = TRUE;
     setup->mTutorialIndex = 0;

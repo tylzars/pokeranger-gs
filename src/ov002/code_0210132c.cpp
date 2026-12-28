@@ -244,8 +244,9 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
                     mPlayer->SetRideActionTimer(-1);
                     return 0x800;
                 }
-            } else if (!gSaveData.GetBlock()->mIsPartyHidden && context->mMapKind != 6 && context->mMapKind != 5 &&
-                       context->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
+            } else if (!gSaveData.GetBlock()->mIsPartyHidden && context->mMapKind != MAP_KIND_HOUSE &&
+                       context->mMapKind != 5 && context->mMapKind != MAP_KIND_SLOW_WALK &&
+                       gFieldPartyManage.mActorCount != 0) {
                 switch (player->mMoveState) {
                     case PLAYER_MOVE_STOPPED:
                     case PLAYER_MOVE_WALK:
@@ -355,14 +356,14 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     speed = 0x2ccc;
                     break;
                 default:
-                    if (context->mMapKind == 1) {
+                    if (context->mMapKind == MAP_KIND_UNDERSEA) {
                         speed = 0x1333;
                     } else if (floorTile == FLOOR_TILE_CLIMB || floorTile == FLOOR_TILE_CLIMB_OTHER) {
                         speed = 0x1000;
                     } else {
                         speed = mPlayer->mMaxSpeed;
                     }
-                    if (context->mMapKind == 11) {
+                    if (context->mMapKind == MAP_KIND_SLOW_WALK) {
                         speed /= 2;
                     }
                     break;
@@ -626,7 +627,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                     UpdateRide2(isMoving, context, &move, speed, 0);
                     break;
                 default:
-                    if (context->mMapKind == 1) {
+                    if (context->mMapKind == MAP_KIND_UNDERSEA) {
                         UpdateInertiaWalk(isMoving, context, &move, speed, 0, 0x199, 0xcc);
                     } else if (usesInertia) {
                         UpdateInertiaWalk(isMoving, context, &move, speed, 0, 0x199, 0x51);

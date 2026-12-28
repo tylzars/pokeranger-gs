@@ -54,14 +54,31 @@ struct MapActorPlacement {
     /* 1c */ u16 mThirdBehaviorWeight;
 };
 
+// mMapKind of a field map. Kind 5 is tested but no map has it; 7 has a party list of its own; 2 to 4 are caves, ruins,
+// ships and boss rooms and are never tested.
+#define MAP_KIND_OUTDOORS 0
+#define MAP_KIND_UNDERSEA 1
+#define MAP_KIND_HOUSE 6
+#define MAP_KIND_LOBBY 10
+#define MAP_KIND_SLOW_WALK 11
+// mWeather of a field map or a capture. 3, 0xa, 0xb and 0xf are snow and 0xc and 0xd the volcano with a filter over
+// the screen; 7 does the same as 6; 9 (no map has it) and 0xe pick another preset of the volcano and of snow.
+#define WEATHER_NONE 0
+#define WEATHER_DARK 1
+#define WEATHER_SNOW 2
+#define WEATHER_RAIN 4
+#define WEATHER_VOLCANO 5
+#define WEATHER_UNDERSEA 6
+#define WEATHER_RECOLLECTION 8
+
 struct FieldMapDataRow {
     s32 GetParty() {
         switch (mMapKind) {
-            case 1:
+            case MAP_KIND_UNDERSEA:
                 return 1;
             case 7:
                 return 2;
-            case 10:
+            case MAP_KIND_LOBBY:
                 return 3;
         }
         return 0;

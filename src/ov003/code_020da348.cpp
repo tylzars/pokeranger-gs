@@ -65,7 +65,7 @@ void CapturePichuSupportControl::Release() {
 }
 
 void LoadPichuSupport(CapturePichuSupportControl *control) {
-    if (gCurrentCaptureContext->IsCaptureOnMapKind1() != 0) {
+    if (gCurrentCaptureContext->IsCaptureUndersea() != 0) {
         return;
     }
     if (gCaptureData.mPlayers[0].mPichuSkillCount == 0) {

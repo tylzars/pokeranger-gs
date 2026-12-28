@@ -571,8 +571,8 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     mapParams.mEventScriptNumber = FIELD_MAP_FILE_NONE;
     mapParams.mStartPointNumber = startPoint;
     mapParams.mUpperScreenFileId = area->mScreenFileId;
-    mapParams.mMapKind = 0;
-    mapParams.mWeather = 0;
+    mapParams.mMapKind = MAP_KIND_OUTDOORS;
+    mapParams.mWeather = WEATHER_NONE;
     mapParams.mStartX = 0;
     mapParams.mStartY = 0;
     mapParams.mFirstNpcId = (ACTOR_GROUP_NPC << 28);

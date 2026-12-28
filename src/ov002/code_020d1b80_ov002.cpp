@@ -141,7 +141,8 @@ void CFieldScene::LoadResource() {
     SaveBlock *saveBlock = saveData->GetBlock();
     BOOL isScriptArg = saveBlock->mNextScriptUsesFade;
     if (saveBlock->GetGauge() == 0 && !saveData->mIsGameOverSkipped) {
-        if (mapRow->mMapKind == 1 || (saveBlock->mRideKind == PLAYER_RIDE_SUIKUN && saveBlock->mIsJumpPointNoButton)) {
+        if (mapRow->mMapKind == MAP_KIND_UNDERSEA ||
+            (saveBlock->mRideKind == PLAYER_RIDE_SUIKUN && saveBlock->mIsJumpPointNoButton)) {
             STD_CopyLStringZeroFill((u8 *) scriptName, (s8 *) "sGameOverSea", 32);
         } else {
             STD_CopyLStringZeroFill((u8 *) scriptName, (s8 *) "sGameOver", 32);

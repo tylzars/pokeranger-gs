@@ -277,7 +277,7 @@ void CCaptureContext::LoadGraphics() {
         background->LoadByIndex(setup->mCaptureBgIndex);
         background->mDrawSortKey = -0x200;
     }
-    if (setup->mWeather != 0) {
+    if (setup->mWeather != WEATHER_NONE) {
         gEnvEffectManage.LoadWeatherEffects(setup->mWeather, 0x100);
     } else {
         gEnvEffectManage.LoadWeatherEffects(4, 0x100);
@@ -1297,8 +1297,8 @@ BOOL CCaptureContext::IsSinglePlay() {
     return mIsCommu == FALSE;
 }
 
-BOOL IsCaptureOnMapKind1(CCaptureContext *context) {
-    return gCaptureData.mSetup.mMapKind == 1;
+BOOL IsCaptureUndersea(CCaptureContext *context) {
+    return gCaptureData.mSetup.mMapKind == MAP_KIND_UNDERSEA;
 }
 
 BOOL CCaptureContext::IsBossCapture() {

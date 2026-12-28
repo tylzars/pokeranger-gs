@@ -165,7 +165,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
     }
     effects = &gFieldEventActorManage;
     effects->InitActors(16);
-    if (params->mMapKind != 1) {
+    if (params->mMapKind != MAP_KIND_UNDERSEA) {
         actorData =
             mPlayerDataManage.FindOrLoadData(gSaveData.GetPlayerSex() ? 0x6ac : 0x6a1, 0x40b9b, 12, 0, 0, 0, 0, 0, 0);
         mPlayer->EnableFootSteps(0x1cc, 24);
@@ -234,7 +234,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mCompanions.Init(mPlayer, NULL);
     mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
     if ((saveData->GetSaveValue(11) || saveData->GetSaveValue(18) || saveData->GetSaveValue(19)) &&
-        !gSaveData.GetBlock()->mIsLeftButtonLocked && params->mMapKind == 0 &&
+        !gSaveData.GetBlock()->mIsLeftButtonLocked && params->mMapKind == MAP_KIND_OUTDOORS &&
         !gSaveData.GetBlock()->mIsJumpPointNoButton) {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
@@ -286,8 +286,8 @@ void CFieldContext::InitManagers(struct FieldManageCapacities *info) {
     mActiveFlags = -1;
     mIsGameOver = FALSE;
     mMapMessageFileId = 0xffff;
-    mMapKind = 0;
-    mWeather = 0;
+    mMapKind = MAP_KIND_OUTDOORS;
+    mWeather = WEATHER_NONE;
     mEffectDataManage.Init(0x20);
     effectManage = &mEffectManage;
     effectManage->InitActors(0x20);
@@ -499,8 +499,9 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             mPartnerPokemon->mIsPartnerShown = gSaveData.GetBlock()->mShowsPartner;
             mPartnerPokemon->Update(frames);
         }
-        if ((GetActiveFlags() & FIELD_ACTIVE_PARTY_UPDATE) && mMapKind != 6 && mMapKind != 5 && mMapKind != 0xb &&
-            !gSaveData.GetBlock()->mIsPartyAbsorbed && !gSaveData.GetBlock()->mIsPartyHidden && isUpdatingCompanions) {
+        if ((GetActiveFlags() & FIELD_ACTIVE_PARTY_UPDATE) && mMapKind != MAP_KIND_HOUSE && mMapKind != 5 &&
+            mMapKind != MAP_KIND_SLOW_WALK && !gSaveData.GetBlock()->mIsPartyAbsorbed &&
+            !gSaveData.GetBlock()->mIsPartyHidden && isUpdatingCompanions) {
             CActorManage *fieldPartyManage = &gFieldPartyManage;
             fieldPartyManage->UpdateActors(frames);
         }
@@ -554,7 +555,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         }
     }
     UpdateFieldVisuals(frames);
-    if (mWeather == 1) {
+    if (mWeather == WEATHER_DARK) {
         Vec2 spotPosition = *mPlayer->GetPosition();
         Vec2WithConstructors spotScale(GetPlayerSpotSize() << 12, GetPlayerSpotSize() << 12);
 
@@ -616,7 +617,7 @@ void CFieldContext::UpdateFieldVisuals(s32 frames) {
         if (mUpdatesEnvEffects != 0) {
             gEnvEffectManage.Update(frames);
         }
-        if (mMapKind != 0xa) {
+        if (mMapKind != MAP_KIND_LOBBY) {
             mPlayerGauge->SetPosition(mCamera.mCamera.mPos.mX - 0x80000, mCamera.mCamera.mPos.mY - 0x60000);
             gauge = mPlayerGauge;
             gauge->UpdateGauge(frames);
@@ -694,7 +695,7 @@ void CFieldContext::AddFieldDrawables() {
 
     if ((GetActiveFlags() & FIELD_ACTIVE_PARTNER_DRAW) != 0) {
         SaveBlock *saveBlock = gSaveData.GetBlock();
-        if ((saveBlock->mShowsPartner != FALSE || mMapKind == 0xa) && (partner = mPartnerPokemon) &&
+        if ((saveBlock->mShowsPartner != FALSE || mMapKind == MAP_KIND_LOBBY) && (partner = mPartnerPokemon) &&
             partner->mEnabled != 0 && saveBlock->mIsPartnerHidden == FALSE) {
             partner->Draw();
         }
@@ -730,7 +731,7 @@ void CFieldContext::AddFieldDrawables() {
     if (mUpdatesEnvEffects != 0) {
         gEnvEffectManage.AddDrawables();
     }
-    if (mMapKind == 0xa) {
+    if (mMapKind == MAP_KIND_LOBBY) {
         return;
     }
     mPlayerGauge->Draw();
@@ -876,7 +877,8 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
             mForcesPartyReload = 0;
         }
     }
-    playerFileId = params->mMapKind != 1 ? (gSaveData.GetBlock()->mPlayerSex & 0xff) != 0 ? 0x6ac : 0x6a1
+    playerFileId = params->mMapKind != MAP_KIND_UNDERSEA
+                       ? (gSaveData.GetBlock()->mPlayerSex & 0xff) != 0 ? 0x6ac : 0x6a1
                    : (gSaveData.GetBlock()->mPlayerSex & 0xff) != 0 ? 0x6ad
                                                                     : 0x6a2;
     playerData = mPlayer->mPlayerData;
@@ -892,7 +894,7 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
         mPlayer->ApplyPlayerData();
         loadedPlayer = mPlayer;
         loadedPlayer->SetAnim(1, 0);
-        if (params->mMapKind == 1) {
+        if (params->mMapKind == MAP_KIND_UNDERSEA) {
             mPlayer->EnableFootSteps(0x1cc, 0x40);
             footStepPlayer = mPlayer;
             footStepPlayer->mFootStepEffectX = 0;
@@ -904,7 +906,7 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
             otherFootStepPlayer->mFootStepEffectY = 0;
         }
     }
-    if (params->mMapKind == 1) {
+    if (params->mMapKind == MAP_KIND_UNDERSEA) {
         mPlayer->mShadow.Disable();
     } else {
         mPlayer->ShowShadow();
@@ -1113,7 +1115,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     mCamera.mMoveFrameCount = 0;
     mCamera.Update(0);
     mPlayerGauge->SetPosition(mCamera.mCamera.mPos.mX - 0x80000, mCamera.mCamera.mPos.mY - 0x60000);
-    if (params->mWeather == 1) {
+    if (params->mWeather == WEATHER_DARK) {
         gEnvEffectManage.AddEffectWrapper(4, 0);
         gEnvEffectManage.SetEffectVisible(0xe8, 1, 0);
         mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0);
@@ -1213,10 +1215,10 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 targetObject->mParam = objectParam;
                 targetObject->mObjectId = params->mFirstObjectId + i;
                 targetObject->mTouchScriptNumber = objectEntry->mTouchScriptNumber;
-                if (params->mMapKind == 1) {
+                if (params->mMapKind == MAP_KIND_UNDERSEA) {
                     targetObject->mShadow.Disable();
                 }
-                if (mWeather == 1 && (objectParam->mFlags & TARGET_PARAM_DARK_SPOT) != 0) {
+                if (mWeather == WEATHER_DARK && (objectParam->mFlags & TARGET_PARAM_DARK_SPOT) != 0) {
                     CActorEffect *spotEffect = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
                     spotEffect->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
@@ -1393,7 +1395,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 wildPokemon->mPokemonId = enemyEntry->mParamIndex;
                 wildPokemon->mPokeParam = pokeParam;
                 wildPokemon->ClearIconCodeIfSet();
-                if (params->mMapKind == 1) {
+                if (params->mMapKind == MAP_KIND_UNDERSEA) {
                     wildPokemon->mShadow.Disable();
                 } else {
                     SetActorShadowScale(wildPokemon, (pokeParam->mShadowScale << 12) / 64);
@@ -1416,7 +1418,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                     wildPokemon->mIsShown = FALSE;
                     wildPokemon->CallHideScriptInit();
                 }
-                if (mWeather == 1) {
+                if (mWeather == WEATHER_DARK) {
                     s32 startFrame = RandomBelow(0x20);
 
                     switch (enemyEntry->mParamIndex) {
@@ -1566,7 +1568,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     if (behaviorOrHasRects == 0) {
         mEventRectManage.ReleaseRects();
     }
-    if (mMapKind != 10) {
+    if (mMapKind != MAP_KIND_LOBBY) {
         ShowNormalUpperScreen(TRUE);
     } else if (mUpper != NULL) {
         mUpper->ChangeScreen(FIELD_UPPER_SCREEN_LOBBY, 0, 1, 1);
@@ -1691,7 +1693,8 @@ void CFieldContext::FinishMapChange() {
     }
     mMapEventScript.RunEnter();
     if ((gSaveData.GetSaveValue(11) || gSaveData.GetSaveValue(18) || gSaveData.GetSaveValue(19)) &&
-        !gSaveData.GetBlock()->mIsLeftButtonLocked && mMapKind == 0 && !gSaveData.GetBlock()->mIsJumpPointNoButton) {
+        !gSaveData.GetBlock()->mIsLeftButtonLocked && mMapKind == MAP_KIND_OUTDOORS &&
+        !gSaveData.GetBlock()->mIsJumpPointNoButton) {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
@@ -2360,7 +2363,7 @@ s32 CFieldContext::UpdatePartyLoad() {
 
 BOOL CFieldContext::IsOutsidePlayerSpot(struct Vec2 position) {
     s32 top = position.mY;
-    if (mWeather == 1) {
+    if (mWeather == WEATHER_DARK) {
         Vec2 pos = *mPlayer->GetPosition();
         pos.mY -= 0xc000;
         s32 dist = ComputeApproxLength(position.mX - pos.mX, top - pos.mY);

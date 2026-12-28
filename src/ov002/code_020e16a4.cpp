@@ -270,7 +270,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         partyNpc->SetFacingMode(1, NULL);
                         partyNpc->SetTouchFunction((char *) mPartyNpcNames[i]);
                         partyNpc->mDrawImp.mPolygonId = 3;
-                        if (context->mMapKind == 1) {
+                        if (context->mMapKind == MAP_KIND_UNDERSEA) {
                             partyNpc->mShadow.Disable();
                         } else {
                             partyNpc->ShowShadow();
@@ -310,7 +310,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                                                    pokeParam->mBodyHeight);
                         partyPokemon->mDrawImp.mPolygonId = 4;
                         context->GetCompanions(-1)->AddFollower(partyPokemon);
-                        if (context->mMapKind == 1) {
+                        if (context->mMapKind == MAP_KIND_UNDERSEA) {
                             partyPokemon->mShadow.Disable();
                         } else {
                             SetActorShadowScale(partyPokemon, (pokeParam->mShadowScale << 12) / 64);
@@ -331,7 +331,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         eventActor->SetFacingAngle(0);
                         eventActor->SetFacingMode(1, NULL);
                         eventActor->mDrawImp.mPolygonId = 8;
-                        if (context->mMapKind == 1) {
+                        if (context->mMapKind == MAP_KIND_UNDERSEA) {
                             ((CFieldActor *) eventActor)->mShadow.Disable();
                         }
                         mEventActorFileIds[i] = -1;
@@ -436,7 +436,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                                                pokeParam->mBodyHeight);
                     partyPokemon->mDrawImp.mPolygonId = 4;
                     context->GetCompanions(-1)->AddFollower(partyPokemon);
-                    if (context->mMapKind == 1) {
+                    if (context->mMapKind == MAP_KIND_UNDERSEA) {
                         partyPokemon->mShadow.Disable();
                     } else {
                         SetActorShadowScale(partyPokemon, (pokeParam->mShadowScale << 12) / 64);
@@ -460,7 +460,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     partyNpc->SetTouchFunction((char *) mPartyNpcNames[i]);
                     partyNpc->mDrawImp.mPolygonId = 3;
                     mState = AUTHORING_STATE_LOAD_ACTORS;
-                    if (context->mMapKind == 1) {
+                    if (context->mMapKind == MAP_KIND_UNDERSEA) {
                         partyNpc->mShadow.Disable();
                     } else {
                         partyNpc->ShowShadow();
@@ -478,7 +478,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     eventActor->mDrawImp.mPolygonId = 8;
                     mState = AUTHORING_STATE_LOAD_ACTORS;
                     gUnusedActorLoadCount.mY++;
-                    if (context->mMapKind == 1) {
+                    if (context->mMapKind == MAP_KIND_UNDERSEA) {
                         ((CFieldActor *) eventActor)->mShadow.Disable();
                     }
                     return;
@@ -558,7 +558,7 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     (context->GetPlayer(-1))->SetFacingMode(0, NULL);
     context->mNpcManage->ShowQuestIcons();
     if ((gSaveData.GetSaveValue(0xb) != 0 || gSaveData.GetSaveValue(0x12) != 0 || gSaveData.GetSaveValue(0x13) != 0) &&
-        !gSaveData.GetBlock()->mIsLeftButtonLocked && *&context->mMapKind == 0 &&
+        !gSaveData.GetBlock()->mIsLeftButtonLocked && *&context->mMapKind == MAP_KIND_OUTDOORS &&
         !gSaveData.GetBlock()->mIsJumpPointNoButton) {
         context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {

@@ -288,8 +288,9 @@ BOOL CFieldPlayer::IsTouchHit(s32 touchX, s32 touchY) {
 s32 CFieldPlayer::OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY) {
     if (context->mStateId == FIELD_STATE_NORMAL && context->mNextStateId == FIELD_STATE_NONE) {
         if (mRideKind < 0) {
-            if (!gSaveData.GetBlock()->mIsPartyHidden && context->mMapKind != 6 && context->mMapKind != 5 &&
-                context->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
+            if (!gSaveData.GetBlock()->mIsPartyHidden && context->mMapKind != MAP_KIND_HOUSE &&
+                context->mMapKind != 5 && context->mMapKind != MAP_KIND_SLOW_WALK &&
+                gFieldPartyManage.mActorCount != 0) {
                 switch (mMoveState) {
                     case PLAYER_MOVE_STOPPED:
                     case PLAYER_MOVE_WALK:
@@ -326,7 +327,8 @@ s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
         !IsTimerRunning(mInvincibleTimer) && (mRideKind != PLAYER_RIDE_SUIKUN || mIsDashing == FALSE)) {
         if (mRideKind >= 0 && mIsDashing != FALSE) {
             SaveBlock *saveData = gSaveData.GetBlock();
-            if (!saveData->mIsLeftButtonLocked && context->mMapKind == 0 && !saveData->mIsJumpPointNoButton) {
+            if (!saveData->mIsLeftButtonLocked && context->mMapKind == MAP_KIND_OUTDOORS &&
+                !saveData->mIsJumpPointNoButton) {
                 context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
             }
         }

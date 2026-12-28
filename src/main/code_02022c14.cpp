@@ -2088,20 +2088,20 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
         case 0xe:
             params.mEffectId = 0x19;
             break;
-        case 2:
+        case WEATHER_SNOW:
             params.mEffectId = 0x13;
             break;
-        case 8:
+        case WEATHER_RECOLLECTION:
             mCache.LoadTexture(0x201b);
             mCache.LoadPalette(0x201c);
             mCache.LoadTexture(0x201d);
             mCache.LoadPalette(0x201e);
             params.mEffectId = 0x108;
             break;
-        case 4:
+        case WEATHER_RAIN:
             params.mEffectId = 0x12;
             break;
-        case 5:
+        case WEATHER_VOLCANO:
         case 0xc:
             mCache.LoadTexture(0x2115);
             mCache.LoadPalette(0x2116);
@@ -2117,7 +2117,7 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
             params.mEffectId = 0x15;
             AddEffectInstance(0x104, -1);
             break;
-        case 6:
+        case WEATHER_UNDERSEA:
             params.mEffectId = 0x16;
             break;
         case 7:

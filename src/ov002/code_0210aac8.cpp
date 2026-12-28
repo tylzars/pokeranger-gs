@@ -129,8 +129,8 @@ void CCommuField::LoadResource() {
     initData.mNpcScriptNumber = FIELD_MAP_FILE_NONE;
     initData.mTargetObjectScriptNumber = FIELD_MAP_FILE_NONE;
     initData.mMessageFileNumber = FIELD_MAP_FILE_NONE;
-    initData.mMapKind = 0;
-    initData.mWeather = 0;
+    initData.mMapKind = MAP_KIND_OUTDOORS;
+    initData.mWeather = WEATHER_NONE;
     initData.mFirstNpcId = (ACTOR_GROUP_NPC << 28);
     playerState = &gCommuData.mPlayers[mCommuDataManager->GetAid()].mPlayerState;
     initData.mFacingAngle = playerState->mAngle;

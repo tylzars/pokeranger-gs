@@ -121,8 +121,8 @@ void CCommuWaitingRoom::LoadResource() {
     sceneData.mNpcScriptNumber = FIELD_MAP_FILE_NONE;
     sceneData.mTargetObjectScriptNumber = FIELD_MAP_FILE_NONE;
     sceneData.mMessageFileNumber = FIELD_MAP_FILE_NONE;
-    sceneData.mMapKind = 0;
-    sceneData.mWeather = 0;
+    sceneData.mMapKind = MAP_KIND_OUTDOORS;
+    sceneData.mWeather = WEATHER_NONE;
     sceneData.mFacingAngle = 0x4000;
     sceneData.mAid = mCommuDataManager->GetAid();
     InitOwnPlayerState();

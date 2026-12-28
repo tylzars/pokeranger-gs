@@ -179,7 +179,7 @@ public:
     void StartCaptureSeq(s32 seqKind);
     BOOL NeedsExtraBuffers();
     void StoreRecordUpdate();
-    s32 IsCaptureOnMapKind1();
+    s32 IsCaptureUndersea();
     BOOL IsBossCapture();
     BOOL IsCaptureOngoing();
     s32 RequestState(s32 state);

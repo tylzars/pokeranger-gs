@@ -160,7 +160,7 @@ CCapturePokemon *CCapturePokemonManage::AddInfoPokemon(struct CaptureParentPokem
         points = pokemon->mPoints;
         pokemon->mHPDisplay.Init(4, points, pokemon->GetMaxPoints());
     }
-    if (gCurrentCaptureContext->IsCaptureOnMapKind1() != 0) {
+    if (gCurrentCaptureContext->IsCaptureUndersea() != 0) {
         pokemon->mFlags = pokemon->mFlags & ~CAPTURE_POKEMON_FLAG_SHADOW;
     }
     return pokemon;
@@ -236,7 +236,7 @@ CCapturePokemon *CCapturePokemonManage::AddEntryPokemon(s32 index, s32 count, Ca
     Vec2 position = gCapturePokemonPositions[positionIndex];
     pokemon->SetPositionXY(position.mX, position.mY);
     pokemon->SetFacingAngle(0x6000);
-    if (gCurrentCaptureContext->IsCaptureOnMapKind1() != 0) {
+    if (gCurrentCaptureContext->IsCaptureUndersea() != 0) {
         pokemon->mFlags = pokemon->mFlags & ~CAPTURE_POKEMON_FLAG_SHADOW;
     }
     return pokemon;

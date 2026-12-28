@@ -2009,7 +2009,7 @@ s32 RestoreNormalUpperScreenSyscall(void) {
 
     upper = &gFieldUpper;
     shownKind = upper->mScreenKind;
-    mapScreenKind = gFieldContext->mMapKind != 0xa ? FIELD_UPPER_SCREEN_NORMAL : FIELD_UPPER_SCREEN_LOBBY;
+    mapScreenKind = gFieldContext->mMapKind != MAP_KIND_LOBBY ? FIELD_UPPER_SCREEN_NORMAL : FIELD_UPPER_SCREEN_LOBBY;
     if ((mapScreenKind != shownKind || (nextKind = upper->mNextScreenKind) != FIELD_UPPER_SCREEN_NONE) &&
         mapScreenKind != upper->mNextScreenKind) {
         upper->ChangeScreen(mapScreenKind, 0, 1, 0);
@@ -2019,8 +2019,8 @@ s32 RestoreNormalUpperScreenSyscall(void) {
 
 s32 ShowNormalUpperScreenSyscall(void) {
     CFieldUpper *upper = &gFieldUpper;
-    upper->ChangeScreen((gFieldContext->mMapKind != 0xa ? FIELD_UPPER_SCREEN_NORMAL : FIELD_UPPER_SCREEN_LOBBY), 0, 1,
-                        0);
+    upper->ChangeScreen(
+        (gFieldContext->mMapKind != MAP_KIND_LOBBY ? FIELD_UPPER_SCREEN_NORMAL : FIELD_UPPER_SCREEN_LOBBY), 0, 1, 0);
     return 0;
 }
 

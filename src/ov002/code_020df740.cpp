@@ -100,13 +100,13 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     partySaveData = &gSaveData;
     partyIndex = 0;
     switch (context->mMapKind) {
-        case 1:
+        case MAP_KIND_UNDERSEA:
             partyIndex = 1;
             break;
         case 7:
             partyIndex = 2;
             break;
-        case 10:
+        case MAP_KIND_LOBBY:
             partyIndex = 3;
             break;
     }
