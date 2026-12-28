@@ -133,10 +133,10 @@ void CFieldTargetObjectFallRock::Draw() {
     CFieldTargetObject::Draw();
 }
 
-void CFieldTargetObjectFallRockGround::SetPlacementData(s32 kind, s32 placementValue1, s32 placementValue2,
-                                                        u16 placementValue3, u16 placementValue4, u16 placementValue5) {
-    this->CFieldTargetObjectFallRock::SetPlacementData(kind, placementValue1, placementValue2, placementValue3,
-                                                       placementValue4, placementValue5);
+void CFieldTargetObjectFallRockGround::SetPlacementData(s32 kind, s32 startFrame, s32 intervalFrames, u16 dropHeight,
+                                                        u16 fallSpeed, u16 placementValue5) {
+    this->CFieldTargetObjectFallRock::SetPlacementData(kind, startFrame, intervalFrames, dropHeight, fallSpeed,
+                                                       placementValue5);
     mStopsAtGround = TRUE;
 }
 
@@ -170,10 +170,10 @@ s32 CFieldTargetObjectFallRock::SetState(s32 newState, s32 seqArcIndex) {
     return changed;
 }
 
-void CFieldTargetObjectFallRockPlayer::SetPlacementData(s32 kind, s32 placementValue1, s32 placementValue2,
-                                                        u16 placementValue3, u16 placementValue4, u16 placementValue5) {
-    this->CFieldTargetObjectFallRock::SetPlacementData(kind, placementValue1, placementValue2, placementValue3,
-                                                       placementValue4, placementValue5);
+void CFieldTargetObjectFallRockPlayer::SetPlacementData(s32 kind, s32 startFrame, s32 intervalFrames, u16 dropHeight,
+                                                        u16 fallSpeed, u16 placementValue5) {
+    this->CFieldTargetObjectFallRock::SetPlacementData(kind, startFrame, intervalFrames, dropHeight, fallSpeed,
+                                                       placementValue5);
     mStopsAtGround = TRUE;
     mDropsOnPlayer = TRUE;
 }

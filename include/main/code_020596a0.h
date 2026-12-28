@@ -124,9 +124,9 @@ struct CPlayerGauge {
     s32 CheckEnabledButtonTouchAt(s32 x, s32 y, s32 press);
     void PressButton(s32 button);
     void SetSmall(BOOL isSmall);
-    void RequestKind0Files();
-    void RequestKind1Files();
-    void RequestKind2Files();
+    void RequestFieldFiles();
+    void RequestCaptureFiles();
+    void RequestCommuFiles();
     BOOL TryFinishLoad();
     s32 CheckEnabledButtonTouch(struct Vec2 *point, s32 press);
     s32 CheckButtonTouch(struct Vec2 *point, s32 press);

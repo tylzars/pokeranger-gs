@@ -130,28 +130,28 @@ void CSkyActorIcon::Update(s32 elapsedFrames) {
     shownKind = mKind;
     switch (shownKind) {
         case 0:
-            UpdateKind0(elapsedFrames);
+            UpdateRisingSway(elapsedFrames);
             break;
         case 1:
-            UpdateKind1(elapsedFrames);
+            UpdateWideSway(elapsedFrames);
             break;
         case 2:
-            UpdateKind2(elapsedFrames);
+            UpdatePulsingPair(elapsedFrames);
             break;
         case 3:
-            UpdateKind3(elapsedFrames);
+            UpdateDriftingPair(elapsedFrames);
             break;
         case 4:
-            UpdateKind4(elapsedFrames);
+            UpdatePopUp(elapsedFrames);
             break;
         case 5:
-            UpdateKind5(elapsedFrames);
+            UpdatePopUpTwin(elapsedFrames);
             break;
     }
     mShownFrames = mShownFrames + elapsedFrames;
 }
 
-void CSkyActorIcon::UpdateKind0(s32 unused) {
+void CSkyActorIcon::UpdateRisingSway(s32 unused) {
     s32 shownFrames;
     s32 cycleFrame;
     s32 y;
@@ -174,7 +174,7 @@ void CSkyActorIcon::UpdateKind0(s32 unused) {
     mIcons[0].mDrawImp.mScaleY = scale;
 }
 
-void CSkyActorIcon::UpdateKind1(s32 unused) {
+void CSkyActorIcon::UpdateWideSway(s32 unused) {
     s32 shownFrames;
     s32 sine;
 
@@ -191,7 +191,7 @@ void CSkyActorIcon::UpdateKind1(s32 unused) {
     mIcons[0].mDrawImp.mScaleY = scale;
 }
 
-void CSkyActorIcon::UpdateKind2(s32 unused) {
+void CSkyActorIcon::UpdatePulsingPair(s32 unused) {
     s32 offsetY;
     s32 height;
     s32 secondOffsetY;
@@ -223,7 +223,7 @@ void CSkyActorIcon::UpdateKind2(s32 unused) {
     mIcons[1].mDrawImp.mScaleY = secondScale;
 }
 
-void CSkyActorIcon::UpdateKind3(s32 elapsedFrames) {
+void CSkyActorIcon::UpdateDriftingPair(s32 elapsedFrames) {
     s32 shownFrames;
     s32 offsetY;
     s32 height;
@@ -269,7 +269,7 @@ void CSkyActorIcon::UpdateKind3(s32 elapsedFrames) {
     } while (index < 2);
 }
 
-void CSkyActorIcon::UpdateKind4(s32 unused) {
+void CSkyActorIcon::UpdatePopUp(s32 unused) {
     s32 y;
     s32 shownFrames;
     s32 stretch;
@@ -296,7 +296,7 @@ void CSkyActorIcon::UpdateKind4(s32 unused) {
     mIcons[0].mDrawImp.mScaleY = scaleY >> 12;
 }
 
-void CSkyActorIcon::UpdateKind5(s32 unused) {
+void CSkyActorIcon::UpdatePopUpTwin(s32 unused) {
     s32 y;
     s32 shownFrames;
     s32 stretch;

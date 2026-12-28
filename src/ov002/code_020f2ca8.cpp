@@ -80,9 +80,9 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDa
     }
 }
 
-void CFieldTargetObjectFallFloor::SetPlacementData(s32 kind, s32 placementValue1, s32 placementValue2,
-                                                   u16 placementValue3, u16 placementValue4, u16 placementValue5) {
-    CFieldTargetObject::SetPlacementData(kind, placementValue1, placementValue2, placementValue3, placementValue4,
+void CFieldTargetObjectFallFloor::SetPlacementData(s32 kind, s32 startFrame, s32 placementValue2, u16 placementValue3,
+                                                   u16 placementValue4, u16 placementValue5) {
+    CFieldTargetObject::SetPlacementData(kind, startFrame, placementValue2, placementValue3, placementValue4,
                                          placementValue5);
 }
 

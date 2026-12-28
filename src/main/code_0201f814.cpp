@@ -16,16 +16,16 @@
 #include "code_020697b0.h"
 #include "code_0206ca58.h"
 
-s32 MessageBanner::UpdateKind24() {
+s32 MessageBanner::UpdateEmptyBanner() {
     if (mIsLoaded != FALSE) {
         return (s32) this;
     }
-    NopSetupKind24();
+    NopSetupEmptyBanner();
     mIsLoaded = TRUE;
     return 1;
 }
 
-void MessageBanner::UpdateKind25() {
+void MessageBanner::UpdatePichuBanner() {
     BOOL areCharsLoaded;
     BOOL isPaletteLoaded;
     BOOL isCellLoaded;
@@ -55,7 +55,7 @@ void MessageBanner::UpdateKind25() {
         if (isAnimLoaded == FALSE) {
             return;
         }
-        SetupKind25();
+        SetupPichuBanner();
         mIsLoaded = TRUE;
         return;
     }

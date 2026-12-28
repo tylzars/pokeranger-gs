@@ -65,11 +65,11 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
     const char *goalText;
     MessageFiles *messages;
     s32 lineWidth;
-    char lineCase1[128];
-    char lineCase2[128];
-    char goalCase2[128];
-    char lineCase5[128];
-    char goalCase5[128];
+    char iconAfterLine[128];
+    char iconBeforeLine[128];
+    char iconBeforeGoal[128];
+    char iconBeforeLineTwin[128];
+    char iconBeforeGoalTwin[128];
 
     messages = &gMessageFiles;
     prefix = messages->GetMessage(0x1000112, 8);
@@ -83,12 +83,12 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
                 OS_SPrintf(out, "%s%s%d%s%s%s", prefix, " ", count, " ", goalText, "!");
             } else {
                 if (targetKind != 0) {
-                    OS_SPrintf(lineCase1, "%s%s%d%s%s%s%s", prefix, " ", count, " ", goalText, iconSpace, "!");
+                    OS_SPrintf(iconAfterLine, "%s%s%d%s%s%s%s", prefix, " ", count, " ", goalText, iconSpace, "!");
                 } else {
-                    OS_SPrintf(lineCase1, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
+                    OS_SPrintf(iconAfterLine, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
                 }
-                mIconOffsetX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) lineCase1, 0) - 32;
-                OS_SPrintf(out, "%s", lineCase1);
+                mIconOffsetX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconAfterLine, 0) - 32;
+                OS_SPrintf(out, "%s", iconAfterLine);
             }
             break;
         case 2:
@@ -97,16 +97,17 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
                 OS_SPrintf(out, "%s%s%d%s%s%s", prefix, " ", count, " ", goalText, "!");
             } else {
                 if (targetKind != 0) {
-                    OS_SPrintf(lineCase2, "%s%s%d%s%s%s", prefix, " ", count, iconSpace, goalText, "!");
-                    lineWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) lineCase2, 0);
-                    OS_SPrintf(goalCase2, "%s", goalText);
+                    OS_SPrintf(iconBeforeLine, "%s%s%d%s%s%s", prefix, " ", count, iconSpace, goalText, "!");
+                    lineWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeLine, 0);
+                    OS_SPrintf(iconBeforeGoal, "%s", goalText);
                     mIconOffsetX = lineWidth - 32 -
-                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) goalCase2, 0);
+                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeGoal, 0);
                 } else {
-                    OS_SPrintf(lineCase2, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
-                    mIconOffsetX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) lineCase2, 0) - 32;
+                    OS_SPrintf(iconBeforeLine, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
+                    mIconOffsetX =
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeLine, 0) - 32;
                 }
-                OS_SPrintf(out, "%s", lineCase2);
+                OS_SPrintf(out, "%s", iconBeforeLine);
             }
             break;
         case 5:
@@ -114,16 +115,19 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
                 OS_SPrintf(out, "%s%d%s%s%s", prefix, count, " ", goalText, "!");
             } else {
                 if (targetKind != 0) {
-                    OS_SPrintf(lineCase5, "%s%s%d%s%s%s", prefix, " ", count, iconSpace, goalText, "!");
-                    lineWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) lineCase5, 0);
-                    OS_SPrintf(goalCase5, "%s", goalText);
-                    mIconOffsetX = lineWidth - 32 -
-                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) goalCase5, 0);
+                    OS_SPrintf(iconBeforeLineTwin, "%s%s%d%s%s%s", prefix, " ", count, iconSpace, goalText, "!");
+                    lineWidth =
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeLineTwin, 0);
+                    OS_SPrintf(iconBeforeGoalTwin, "%s", goalText);
+                    mIconOffsetX =
+                        lineWidth - 32 -
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeGoalTwin, 0);
                 } else {
-                    OS_SPrintf(lineCase5, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
-                    mIconOffsetX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) lineCase5, 0) - 32;
+                    OS_SPrintf(iconBeforeLineTwin, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
+                    mIconOffsetX =
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeLineTwin, 0) - 32;
                 }
-                OS_SPrintf(out, "%s", lineCase5);
+                OS_SPrintf(out, "%s", iconBeforeLineTwin);
             }
             break;
     }

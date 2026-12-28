@@ -9,7 +9,7 @@ static inline BOOL IsLoadStateLoaded(s32 loadState) {
     return loadState == FILE_LOAD_LOADED;
 }
 
-void MessageBanner::UpdateKind22() {
+void MessageBanner::UpdateMissionClearBanner() {
     s32 value;
     s32 otherAlpha;
 
@@ -26,7 +26,7 @@ void MessageBanner::UpdateKind22() {
         if (!IsLoadStateLoaded(mObjFiles[2].mAnimFile.mFileLoadState)) {
             return;
         }
-        SetupKind22();
+        SetupMissionClearBanner();
         mIsLoaded = TRUE;
         return;
     }

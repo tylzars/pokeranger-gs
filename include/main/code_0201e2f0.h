@@ -19,7 +19,7 @@
 #define BANNER_STATE_MOVE_OUT_X 4
 #define BANNER_STATE_MOVE_OUT_Y 5
 #define BANNER_STATE_WAIT_SOUND 6
-// MessageBanner.mState, the states of UpdateKind22
+// MessageBanner.mState, the states of UpdateMissionClearBanner
 #define BANNER_MISSION_CLEAR_STATE_IDLE 0
 #define BANNER_MISSION_CLEAR_STATE_MEET 1
 #define BANNER_MISSION_CLEAR_STATE_SPREAD 2
@@ -30,7 +30,7 @@
 #define BANNER_MISSION_CLEAR_STATE_WAIT_SOUND 7
 #define BANNER_MISSION_CLEAR_STATE_ENTER 10
 #define BANNER_MISSION_CLEAR_STATE_PAUSE 35
-// MessageBanner.mState, the states of UpdateKind25
+// MessageBanner.mState, the states of UpdatePichuBanner
 #define BANNER_PICHU_STATE_IDLE 0
 #define BANNER_PICHU_STATE_DROP 1
 #define BANNER_PICHU_STATE_BOUNCE 2
@@ -48,16 +48,16 @@ struct MessageBanner {
     void Start(s32 kind);
     void Release();
     void LoadDefaultKind();
-    void LoadKind22();
-    s32 InitKind24();
-    void LoadKind25();
+    void LoadMissionClearBanner();
+    s32 InitEmptyBanner();
+    void LoadPichuBanner();
     void SetupDefaultKind();
-    void SetupKind22();
-    void SetupKind25();
-    s32 UpdateKind24();
-    void UpdateKind25();
+    void SetupMissionClearBanner();
+    void SetupPichuBanner();
+    s32 UpdateEmptyBanner();
+    void UpdatePichuBanner();
     void UpdateDefaultKind();
-    void UpdateKind22();
+    void UpdateMissionClearBanner();
 
     /* 000 */ s32 mKind;
     /* 004 */ s32 mStatus;
@@ -70,4 +70,4 @@ struct MessageBanner {
 };
 
 void NopMessageBanner(void *banner);
-void NopSetupKind24(void);
+void NopSetupEmptyBanner(void);

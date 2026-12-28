@@ -1031,7 +1031,7 @@ void DisconnectExchangeAndStopSockets(void) {
     }
 }
 
-BOOL FindEntryWithBit4NewlyCleared(EntrySummaryList *current, EntrySummaryList *previous, s32 *foundIndex) {
+BOOL FindNewlyOpenEntry(EntrySummaryList *current, EntrySummaryList *previous, s32 *foundIndex) {
     s32 found;
     s32 result;
     s32 currentHasSixAsterisks;
@@ -1067,7 +1067,7 @@ BOOL FindEntryWithBit4NewlyCleared(EntrySummaryList *current, EntrySummaryList *
                 }
                 if (memcmp(currentName, previousEntry->mSsid, strlen(currentName)) == 0 &&
                     memcmp(currentEntry->mAddress, previousEntry->mAddress, 6) == 0 &&
-                    currentEntry->mBit4Set != previousEntry->mBit4Set && currentEntry->mBit4Set == 0) {
+                    currentEntry->mIsEncrypted != previousEntry->mIsEncrypted && currentEntry->mIsEncrypted == 0) {
                     found = 1;
                     break;
                 }
@@ -1092,7 +1092,7 @@ BOOL FindEntryWithBit4NewlyCleared(EntrySummaryList *current, EntrySummaryList *
             memcpy(entryName, previousEntry->mSsid, sizeof(previousEntry->mSsid));
             entryName[previousEntry->mSsidLength] = 0;
             if (memcmp(entryName, gSixAsterisksString, strlen(gSixAsterisksString)) == 0 &&
-                previousEntry->mBit4Set == 0) {
+                previousEntry->mIsEncrypted == 0) {
                 previousHasSixAsterisks = 1;
                 break;
             }
@@ -1102,7 +1102,7 @@ BOOL FindEntryWithBit4NewlyCleared(EntrySummaryList *current, EntrySummaryList *
             entryName[currentEntry->mSsidLength] = 0;
             if (strlen(entryName) == strlen(gSixAsterisksString) &&
                 memcmp(entryName, gSixAsterisksString, strlen(gSixAsterisksString)) == 0 &&
-                currentEntry->mBit4Set == 0) {
+                currentEntry->mIsEncrypted == 0) {
                 currentHasSixAsterisks = 1;
                 break;
             }
@@ -1123,7 +1123,7 @@ static inline u16 SwapHalfwordBytes(u16 value) {
 }
 
 #pragma opt_dead_assignments off
-s32 SearchEntriesAndStoreEntryWithBit4NewlyCleared(void) {
+s32 SearchAndStoreNewlyOpenEntry(void) {
     s32 countOrResult;
     s32 round;
     s32 copied;
@@ -1226,7 +1226,7 @@ s32 SearchEntriesAndStoreEntryWithBit4NewlyCleared(void) {
                 memcpy(currentList->mEntries[index].mSsid, rawEntry->mSsid, sizeof(currentList->mEntries[index].mSsid));
                 currentList->mEntries[index].mSsidLength = rawEntry->mSsidLength;
                 currentList->mEntries[index].mSsid[rawEntry->mSsidLength] = 0;
-                currentList->mEntries[index].mBit4Set = (rawEntry->mCapaInfo & AP_SCAN_CAPA_INFO_ENCRYPTED) ? 1 : 0;
+                currentList->mEntries[index].mIsEncrypted = (rawEntry->mCapaInfo & AP_SCAN_CAPA_INFO_ENCRYPTED) ? 1 : 0;
                 __memcpy(currentList->mEntries[index].mAddress, rawEntry->mBssid, 6);
                 index++;
                 rawEntry++;
@@ -1234,7 +1234,7 @@ s32 SearchEntriesAndStoreEntryWithBit4NewlyCleared(void) {
         }
         currentList->mCount = countOrResult;
         if (gExchangeStatus != EXCHANGE_STATUS_STARTED &&
-            FindEntryWithBit4NewlyCleared(currentList, previousList, &changedIndex) != FALSE) {
+            FindNewlyOpenEntry(currentList, previousList, &changedIndex) != FALSE) {
             entry = &currentList->mEntries[changedIndex];
             gSelectedEntryIndex = changedIndex;
             strcpy(gSelectedEntryName, (char *) entry->mSsid);
@@ -1746,7 +1746,7 @@ s32 RunExchange(void) {
             case 0:
                 break;
             case EXCHANGE_STEP_SEARCH_ENTRY:
-                result = SearchEntriesAndStoreEntryWithBit4NewlyCleared();
+                result = SearchAndStoreNewlyOpenEntry();
                 if (result != 1) {
                     done = 1;
                     break;

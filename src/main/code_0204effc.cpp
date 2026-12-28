@@ -114,39 +114,39 @@ void CActorIcon::Show(s32 kind) {
     mHeight = mOffsetHeight + (baseHeight + heightActor->mHeightMotion.mOffset);
     switch (kind) {
         case 0:
-            SetupKind0(baseHeight);
+            SetupRisingSway(baseHeight);
             break;
         case 1:
-            SetupKind1(baseHeight);
+            SetupWideSway(baseHeight);
             break;
         case 2:
-            SetupKind2(baseHeight);
+            SetupPulsingPair(baseHeight);
             break;
         case 3:
-            SetupKind3(baseHeight);
+            SetupDriftingPair(baseHeight);
             break;
         case 4:
-            SetupKind4(baseHeight);
+            SetupPopUp(baseHeight);
             break;
         case 5:
-            SetupKind5(baseHeight);
+            SetupPopUpTwin(baseHeight);
             break;
         case 7:
-            SetupKind7(baseHeight);
+            SetupOfferedQuest(baseHeight);
             break;
         case 8:
-            SetupKind8(baseHeight);
+            SetupOngoingQuest(baseHeight);
             break;
         case 6:
-            SetupKind6(baseHeight);
+            SetupGatheredPokemon(baseHeight);
             break;
         default:
             if (kind >= 0x64 && kind < 0xc8) {
-                SetupNumberKind100(baseHeight);
+                SetupDamageNumber(baseHeight);
             } else if (kind >= 0xc8 && kind < 0x12c) {
-                SetupNumberKind200(baseHeight);
+                SetupGaugeNumber(baseHeight);
             } else if (kind >= 0x12c) {
-                SetupNumberKind300(baseHeight);
+                SetupTimeNumber(baseHeight);
             }
             break;
     }
@@ -189,39 +189,39 @@ void CActorIcon::Update(s32 elapsedFrames) {
     kind = mKind;
     switch (kind) {
         case 0:
-            UpdateKind0(elapsedFrames);
+            UpdateRisingSway(elapsedFrames);
             break;
         case 1:
-            UpdateKind1(elapsedFrames);
+            UpdateWideSway(elapsedFrames);
             break;
         case 2:
-            UpdateKind2(elapsedFrames);
+            UpdatePulsingPair(elapsedFrames);
             break;
         case 3:
-            UpdateKind3(elapsedFrames);
+            UpdateDriftingPair(elapsedFrames);
             break;
         case 4:
-            UpdateKind4(elapsedFrames);
+            UpdatePopUp(elapsedFrames);
             break;
         case 5:
-            UpdateKind5(elapsedFrames);
+            UpdatePopUpTwin(elapsedFrames);
             break;
         case 7:
-            UpdateKind7(elapsedFrames);
+            UpdateOfferedQuest(elapsedFrames);
             break;
         case 8:
-            UpdateKind8(elapsedFrames);
+            UpdateOngoingQuest(elapsedFrames);
             break;
         case 6:
-            UpdateKind6(elapsedFrames);
+            UpdateGatheredPokemon(elapsedFrames);
             break;
         default:
             if (kind >= 0x64 && kind < 0xc8) {
-                UpdateNumberKind100(elapsedFrames);
+                UpdateDamageNumber(elapsedFrames);
             } else if (kind >= 0xc8 && kind < 0x12c) {
-                UpdateNumberKind200(elapsedFrames);
+                UpdateGaugeNumber(elapsedFrames);
             } else if (kind >= 0x12c) {
-                UpdateNumberKind300(elapsedFrames);
+                UpdateTimeNumber(elapsedFrames);
             }
             break;
     }
@@ -252,7 +252,7 @@ void CActorIcon::Draw() {
     } while (i < 2);
 }
 
-void CActorIcon::SetupKind0(s32 unused) {
+void CActorIcon::SetupRisingSway(s32 unused) {
     class CActorDataManage *actorDataManage;
     CActor *owner;
     CActor *animIcon;
@@ -272,7 +272,7 @@ void CActorIcon::SetupKind0(s32 unused) {
     disabledIcon->Disable();
 }
 
-void CActorIcon::UpdateKind0(s32 unused) {
+void CActorIcon::UpdateRisingSway(s32 unused) {
     s32 frames;
     s32 cycleFrame;
     CActor *icon;
@@ -291,7 +291,7 @@ void CActorIcon::UpdateKind0(s32 unused) {
     mIcons[0].mDrawImp.mScaleY = scale;
 }
 
-void CActorIcon::SetupKind1(s32 unused) {
+void CActorIcon::SetupWideSway(s32 unused) {
     class CActorDataManage *actorDataManage;
     CActor *owner;
     CActor *animIcon;
@@ -311,7 +311,7 @@ void CActorIcon::SetupKind1(s32 unused) {
     disabledIcon->Disable();
 }
 
-void CActorIcon::UpdateKind1(s32 unused) {
+void CActorIcon::UpdateWideSway(s32 unused) {
     s32 frames;
     CActor *icon;
 
@@ -322,7 +322,7 @@ void CActorIcon::UpdateKind1(s32 unused) {
     mIcons[0].mDrawImp.mScaleY = 0x1000;
 }
 
-void CActorIcon::SetupKind2(s32 unused) {
+void CActorIcon::SetupPulsingPair(s32 unused) {
     class CActorDataManage *actorDataManage;
     CActor *owner;
     ActorData *data;
@@ -348,7 +348,7 @@ void CActorIcon::SetupKind2(s32 unused) {
     secondIcon->Enable();
 }
 
-void CActorIcon::UpdateKind2(s32 unused) {
+void CActorIcon::UpdatePulsingPair(s32 unused) {
     CActor *leftIcon;
     CActor *rightIcon;
     s32 frames;
@@ -374,7 +374,7 @@ void CActorIcon::UpdateKind2(s32 unused) {
     mIcons[1].mDrawImp.mScaleY = secondScale;
 }
 
-void CActorIcon::SetupKind3(s32 unused) {
+void CActorIcon::SetupDriftingPair(s32 unused) {
     class CActorDataManage *actorDataManage;
     CActor *owner;
     ActorData *data;
@@ -400,7 +400,7 @@ void CActorIcon::SetupKind3(s32 unused) {
     secondIcon->Enable();
 }
 
-void CActorIcon::UpdateKind3(s32 unused) {
+void CActorIcon::UpdateDriftingPair(s32 unused) {
     s32 frames;
     CActor *leftIcon;
     s32 shiftedFrames;
@@ -431,7 +431,7 @@ void CActorIcon::UpdateKind3(s32 unused) {
     mIcons[1].mDrawImp.mScaleY = secondScale;
 }
 
-void CActorIcon::SetupKind4(s32 unused) {
+void CActorIcon::SetupPopUp(s32 unused) {
     class CActorDataManage *actorDataManage;
     CActor *owner;
     CActor *animIcon;
@@ -451,7 +451,7 @@ void CActorIcon::SetupKind4(s32 unused) {
     disabledIcon->Disable();
 }
 
-void CActorIcon::UpdateKind4(s32 unused) {
+void CActorIcon::UpdatePopUp(s32 unused) {
     CActor *icon;
     s32 frames;
     s32 scaleY;
@@ -473,7 +473,7 @@ void CActorIcon::UpdateKind4(s32 unused) {
     mIcons[0].mDrawImp.mScaleY = scaleY;
 }
 
-void CActorIcon::SetupKind5(s32 unused) {
+void CActorIcon::SetupPopUpTwin(s32 unused) {
     class CActorDataManage *actorDataManage;
     CActor *owner;
     CActor *animIcon;
@@ -493,7 +493,7 @@ void CActorIcon::SetupKind5(s32 unused) {
     disabledIcon->Disable();
 }
 
-void CActorIcon::UpdateKind5(s32 unused) {
+void CActorIcon::UpdatePopUpTwin(s32 unused) {
     CActor *icon;
     s32 frames;
     s32 scaleY;
@@ -515,7 +515,7 @@ void CActorIcon::UpdateKind5(s32 unused) {
     mIcons[0].mDrawImp.mScaleY = scaleY;
 }
 
-void CActorIcon::SetupKind6(s32 unused) {
+void CActorIcon::SetupGatheredPokemon(s32 unused) {
     if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
@@ -525,7 +525,7 @@ void CActorIcon::SetupKind6(s32 unused) {
     mIcons[1].Disable();
 }
 
-void CActorIcon::UpdateKind6(s32 unused) {
+void CActorIcon::UpdateGatheredPokemon(s32 unused) {
     CActor *icon;
 
     icon = &mIcons[0];
@@ -534,7 +534,7 @@ void CActorIcon::UpdateKind6(s32 unused) {
     mIcons[0].mDrawImp.mScaleY = 0x1000;
 }
 
-void CActorIcon::SetupKind7(s32 unused) {
+void CActorIcon::SetupOfferedQuest(s32 unused) {
     if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
@@ -544,7 +544,7 @@ void CActorIcon::SetupKind7(s32 unused) {
     mIcons[1].Disable();
 }
 
-void CActorIcon::UpdateKind7(s32 unused) {
+void CActorIcon::UpdateOfferedQuest(s32 unused) {
     CActor *icon;
 
     icon = &mIcons[0];
@@ -553,7 +553,7 @@ void CActorIcon::UpdateKind7(s32 unused) {
     mIcons[0].mDrawImp.mScaleY = 0x1000;
 }
 
-void CActorIcon::SetupKind8(s32 unused) {
+void CActorIcon::SetupOngoingQuest(s32 unused) {
     if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
@@ -563,7 +563,7 @@ void CActorIcon::SetupKind8(s32 unused) {
     mIcons[1].Disable();
 }
 
-void CActorIcon::UpdateKind8(s32 unused) {
+void CActorIcon::UpdateOngoingQuest(s32 unused) {
     CActor *icon;
 
     icon = &mIcons[0];
@@ -572,7 +572,7 @@ void CActorIcon::UpdateKind8(s32 unused) {
     mIcons[0].mDrawImp.mScaleY = 0x1000;
 }
 
-void CActorIcon::SetupNumberKind100(s32 unused) {
+void CActorIcon::SetupDamageNumber(s32 unused) {
     s32 number;
     struct ActorData *data;
     s32 ones;
@@ -607,10 +607,10 @@ void CActorIcon::SetupNumberKind100(s32 unused) {
         mIcons[0].mDrawImp.mScaleX = 0x1000;
         mIcons[0].mDrawImp.mScaleY = 0x1000;
     }
-    UpdateNumberKind100(1);
+    UpdateDamageNumber(1);
 }
 
-void CActorIcon::UpdateNumberKind100(s32 unused) {
+void CActorIcon::UpdateDamageNumber(s32 unused) {
     struct IconHeightTable tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
     struct IconHeightTable onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 tensHeight = 0;
@@ -631,7 +631,7 @@ void CActorIcon::UpdateNumberKind100(s32 unused) {
     }
 }
 
-void CActorIcon::SetupNumberKind200(s32 unused) {
+void CActorIcon::SetupGaugeNumber(s32 unused) {
     s32 number;
     struct ActorData *data;
     s32 ones;
@@ -666,10 +666,10 @@ void CActorIcon::SetupNumberKind200(s32 unused) {
         mIcons[0].mDrawImp.mScaleX = 0x1000;
         mIcons[0].mDrawImp.mScaleY = 0x1000;
     }
-    UpdateNumberKind200(1);
+    UpdateGaugeNumber(1);
 }
 
-void CActorIcon::UpdateNumberKind200(s32 unused) {
+void CActorIcon::UpdateGaugeNumber(s32 unused) {
     struct IconHeightTable tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
     struct IconHeightTable onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 tensHeight = 0;
@@ -690,7 +690,7 @@ void CActorIcon::UpdateNumberKind200(s32 unused) {
     }
 }
 
-void CActorIcon::SetupNumberKind300(s32 unused) {
+void CActorIcon::SetupTimeNumber(s32 unused) {
     s32 number;
     struct ActorData *data;
     s32 ones;
@@ -725,10 +725,10 @@ void CActorIcon::SetupNumberKind300(s32 unused) {
         mIcons[0].mDrawImp.mScaleX = 0x1000;
         mIcons[0].mDrawImp.mScaleY = 0x1000;
     }
-    UpdateNumberKind300(1);
+    UpdateTimeNumber(1);
 }
 
-void CActorIcon::UpdateNumberKind300(s32 unused) {
+void CActorIcon::UpdateTimeNumber(s32 unused) {
     struct IconHeightTable tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
     struct IconHeightTable onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 tensHeight = 0;

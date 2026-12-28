@@ -223,18 +223,18 @@ ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) AddCapturePokemonSyscall,
     (ScriptSyscallFunc) AddCapturePokemonWithValueSyscall,
     (ScriptSyscallFunc) SetCaptureSeqKindSyscall,
-    (ScriptSyscallFunc) SetCaptureFlag2Syscall,
+    (ScriptSyscallFunc) DisableCaptureLeftButtonSyscall,
     (ScriptSyscallFunc) SetUnusedCaptureValueSyscall,
     (ScriptSyscallFunc) SetCaptureMessageIndexSyscall,
-    (ScriptSyscallFunc) SetCaptureFlag1Syscall,
+    (ScriptSyscallFunc) SetBossCaptureSyscall,
     (ScriptSyscallFunc) SetCaptureTutorialIndexSyscall,
     (ScriptSyscallFunc) RequestCaptureSyscall,
     (ScriptSyscallFunc) RequestCaptureWithArgSyscall,
     (ScriptSyscallFunc) GetCaptureResultSyscall,
     (ScriptSyscallFunc) SetCaptureBgIndexSyscall,
     (ScriptSyscallFunc) SetCaptureWeatherSyscall,
-    (ScriptSyscallFunc) SetCaptureFlag4Syscall,
-    (ScriptSyscallFunc) SetSaveFlag8Syscall,
+    (ScriptSyscallFunc) SetSureFirstPichuSupportSyscall,
+    (ScriptSyscallFunc) SetGameOverSkippedSyscall,
     (ScriptSyscallFunc) StartBannerSyscall,
     (ScriptSyscallFunc) GetBannerStateSyscall,
     (ScriptSyscallFunc) ReleaseBannerSyscall,
@@ -284,7 +284,7 @@ ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) CheckBrowserCapturedTotalSyscall,
     (ScriptSyscallFunc) CheckQuestValueTotalSyscall,
     (ScriptSyscallFunc) NopFieldSyscall228,
-    (ScriptSyscallFunc) CheckBrowserState6TotalSyscall,
+    (ScriptSyscallFunc) CheckBrowserRank0TotalSyscall,
     (ScriptSyscallFunc) StartSignRegisterSyscall,
     (ScriptSyscallFunc) StartSignRegisterNoFadeSyscall,
     (ScriptSyscallFunc) ShowPokemonUpperScreenSyscall,
@@ -1609,7 +1609,7 @@ s32 SetCaptureSeqKindSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetCaptureFlag2Syscall(void) {
+s32 DisableCaptureLeftButtonSyscall(void) {
     gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 2;
     return 0;
 }
@@ -1624,7 +1624,7 @@ s32 SetCaptureMessageIndexSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetCaptureFlag1Syscall(void) {
+s32 SetBossCaptureSyscall(void) {
     gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 1;
     return 0;
 }
@@ -1679,12 +1679,12 @@ s32 SetCaptureWeatherSyscall(s32 *args) {
     return 0;
 }
 
-s32 SetCaptureFlag4Syscall(void) {
+s32 SetSureFirstPichuSupportSyscall(void) {
     gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 4;
     return 0;
 }
 
-s32 SetSaveFlag8Syscall(void) {
+s32 SetGameOverSkippedSyscall(void) {
     gSaveData.mFlags = gSaveData.mFlags | 8;
     return 0;
 }
@@ -2180,7 +2180,7 @@ s32 NopFieldSyscall228(void) {
     return 0;
 }
 
-s32 CheckBrowserState6TotalSyscall(void) {
+s32 CheckBrowserRank0TotalSyscall(void) {
     s32 total;
     s32 index;
     s32 state;

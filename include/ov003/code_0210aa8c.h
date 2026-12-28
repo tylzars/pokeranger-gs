@@ -11,18 +11,18 @@ class CSkyActorIcon {
 public:
     CSkyActorIcon();
     ~CSkyActorIcon();
-    void UpdateKind0(s32 unused);
-    void UpdateKind1(s32 unused);
-    void UpdateKind2(s32 unused);
-    void UpdateKind4(s32 unused);
-    void UpdateKind5(s32 unused);
+    void UpdateRisingSway(s32 unused);
+    void UpdateWideSway(s32 unused);
+    void UpdatePulsingPair(s32 unused);
+    void UpdatePopUp(s32 unused);
+    void UpdatePopUpTwin(s32 unused);
     virtual void Update(s32 elapsedFrames);
     void Setup(CActorDataManage *actorDataManage, class CSkyActor *owner, s32 offsetX, s32 offsetY, s32 offsetHeight);
     void SetOffset(s32 offsetX, s32 offsetY, s32 offsetHeight);
     void Reset();
     void Show(s32 kind);
     void Hide();
-    void UpdateKind3(s32 elapsedFrames);
+    void UpdateDriftingPair(s32 elapsedFrames);
     void Draw();
     void SetCamera(class SkyCamera *camera);
     void SetSortKey(s32 sortKey);

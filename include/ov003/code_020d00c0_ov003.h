@@ -180,7 +180,7 @@ public:
     BOOL NeedsExtraBuffers();
     void StoreRecordUpdate();
     s32 IsCaptureOnMapKind1();
-    BOOL HasCaptureFlag1();
+    BOOL IsBossCapture();
     BOOL IsCaptureOngoing();
     s32 RequestState(s32 state);
     BOOL AreMembersReady();

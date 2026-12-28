@@ -153,14 +153,14 @@ typedef void (CEnvEffMassEmitter::*MassEmitterStateFunc)(struct MassEmitterParti
 MassEmitterStateFunc gMassEmitterStateFuncs[20] = {
     &CEnvEffMassEmitter::AdvanceOrbitParticle,         &CEnvEffMassEmitter::AdvanceSpinningParticle,
     &CEnvEffMassEmitter::AdvanceAreaParticle,          &CEnvEffMassEmitter::PlaceParticleAtPoint,
-    &CEnvEffMassEmitter::AdvanceConvergeState4,        &CEnvEffMassEmitter::AdvanceBurstParticle,
+    &CEnvEffMassEmitter::AdvanceSlowConvergeParticle,  &CEnvEffMassEmitter::AdvanceBurstParticle,
     &CEnvEffMassEmitter::AdvanceOrbitParticle,         &CEnvEffMassEmitter::AdvanceOrbitParticle,
     &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle, &CEnvEffMassEmitter::AdvanceFastOrbitParticle,
-    &CEnvEffMassEmitter::AdvanceGrowingOrbitState10,   &CEnvEffMassEmitter::ShowParticleAtPoint,
-    &CEnvEffMassEmitter::AdvanceFallingParticle,       &CEnvEffMassEmitter::AdvanceConvergeState13,
-    &CEnvEffMassEmitter::AdvanceConvergeState14,       &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle,
-    &CEnvEffMassEmitter::AdvanceRadialState16,         &CEnvEffMassEmitter::AdvanceGrowingOrbitState17,
-    &CEnvEffMassEmitter::AdvanceRadialState18,         &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle};
+    &CEnvEffMassEmitter::AdvanceGrowingOrbitParticle,  &CEnvEffMassEmitter::ShowParticleAtPoint,
+    &CEnvEffMassEmitter::AdvanceFallingParticle,       &CEnvEffMassEmitter::AdvanceFastConvergeParticle,
+    &CEnvEffMassEmitter::AdvanceFaintConvergeParticle, &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle,
+    &CEnvEffMassEmitter::AdvanceRadialParticle,        &CEnvEffMassEmitter::AdvanceGrowingFlashingOrbitParticle,
+    &CEnvEffMassEmitter::AdvanceFadingRadialParticle,  &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle};
 const struct AlphaRampPreset gMassEmitterFadeOutRamp = {2, {0, 0}, 4096, -128, 0};
 const struct AlphaRampPreset gMassEmitterStopFadeRamp = {2, {0, 0}, 0x1000, -64, 0};
 const struct AlphaRampPreset gMassEmitterFastFadeRamp = {2, {0, 0}, 2048, -256, 0};
@@ -169,8 +169,8 @@ const struct AlphaRampPreset gMassEmitterFadeInRamp = {1, {0, 0}, 0, 0x400, 0x10
 const struct AlphaRampPreset gMassEmitterBrightenRamp = {1, {0, 0}, 0xa80, 0x40, 0xd68};
 const struct AlphaRampPreset gMassEmitterDimRamp = {2, {0, 0}, 0xd00, -128, 0xb00};
 const struct AlphaRampPreset gMassEmitterFallFadeRamp = {2, {0, 0}, 0x1000, -64, 0};
-const struct ScaleAnimPreset gMassEmitterScaleAnimState10 = {0x1000, 0x1000, 5, 0x66, 0x1800, 0, 0x3000, 0, 0, 0};
-const struct ScaleAnimPreset gMassEmitterScaleAnimState17 = {0x1000, 0x1000, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
+const struct ScaleAnimPreset gMassEmitterOrbitStopScaleAnim = {0x1000, 0x1000, 5, 0x66, 0x1800, 0, 0x3000, 0, 0, 0};
+const struct ScaleAnimPreset gMassEmitterFlashingStopScaleAnim = {0x1000, 0x1000, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
 
 void CEnvEffMassEmitter::Advance() {
     s32 timer;
@@ -281,7 +281,7 @@ void CEnvEffMassEmitter::Stop() {
                 break;
             case MASS_PARTICLE_STATE_FAST_ORBIT:
                 InitAlphaRamp(&gMassEmitterStopFadeRamp, &sprite->mFade);
-                InitScaleAnimFromPreset(&gMassEmitterScaleAnimState10, &sprite->mScaleAnim);
+                InitScaleAnimFromPreset(&gMassEmitterOrbitStopScaleAnim, &sprite->mScaleAnim);
                 particle->mTimer = 0xb4;
                 particle->mSpinAngle = i % 4;
                 particle->mState = MASS_PARTICLE_STATE_GROWING_ORBIT;
@@ -304,7 +304,7 @@ void CEnvEffMassEmitter::Stop() {
                 break;
             case MASS_PARTICLE_STATE_FLASHING_ORBIT:
                 InitAlphaRampFromAlpha(&gMassEmitterStopFadeRamp, &sprite->mFade, sprite->mFade.mAlpha);
-                InitScaleAnimFromPreset(&gMassEmitterScaleAnimState17, &sprite->mScaleAnim);
+                InitScaleAnimFromPreset(&gMassEmitterFlashingStopScaleAnim, &sprite->mScaleAnim);
                 particle->mTimer = 0x5a;
                 particle->mSpinAngle = i % 4 << 1;
                 particle->mState = MASS_PARTICLE_STATE_GROWING_FLASHING_ORBIT;
@@ -711,8 +711,8 @@ void CEnvEffMassEmitter::AdvanceFastOrbitParticle(struct MassEmitterParticle *pa
     }
 }
 
-void CEnvEffMassEmitter::AdvanceGrowingOrbitState10(struct MassEmitterParticle *particle,
-                                                    struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceGrowingOrbitParticle(struct MassEmitterParticle *particle,
+                                                     struct MassEmitterSprite *sprite) {
     s32 index;
     s32 radius;
     s32 sinValue;
@@ -1000,7 +1000,8 @@ void CEnvEffMassEmitter::AdvanceFallingParticle(struct MassEmitterParticle *part
 static inline u16 RandInRange(s32 range) {
     return RandFromContext16(&gRandContext, range);
 }
-void CEnvEffMassEmitter::AdvanceConvergeState4(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceSlowConvergeParticle(struct MassEmitterParticle *particle,
+                                                     struct MassEmitterSprite *sprite) {
     if (particle->mDelayTimer != 0) {
         particle->mDelayTimer--;
         return;
@@ -1078,8 +1079,8 @@ void CEnvEffMassEmitter::AdvanceConvergeState4(struct MassEmitterParticle *parti
     sprite->mScaleAnim.AdvanceUniform(1);
 }
 
-void CEnvEffMassEmitter::AdvanceConvergeState13(struct MassEmitterParticle *particle,
-                                                struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceFastConvergeParticle(struct MassEmitterParticle *particle,
+                                                     struct MassEmitterSprite *sprite) {
     if (particle->mDelayTimer != 0) {
         particle->mDelayTimer--;
         return;
@@ -1155,8 +1156,8 @@ void CEnvEffMassEmitter::AdvanceConvergeState13(struct MassEmitterParticle *part
     sprite->mScaleAnim.AdvanceUniform(1);
 }
 
-void CEnvEffMassEmitter::AdvanceConvergeState14(struct MassEmitterParticle *particle,
-                                                struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceFaintConvergeParticle(struct MassEmitterParticle *particle,
+                                                      struct MassEmitterSprite *sprite) {
     s32 delay;
     s32 timer;
     s32 startRadius;
@@ -1399,8 +1400,8 @@ void CEnvEffMassEmitter::AdvanceFlashingOrbitParticle(struct MassEmitterParticle
     }
 }
 
-void CEnvEffMassEmitter::AdvanceGrowingOrbitState17(struct MassEmitterParticle *particle,
-                                                    struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceGrowingFlashingOrbitParticle(struct MassEmitterParticle *particle,
+                                                             struct MassEmitterSprite *sprite) {
     s32 index;
     s32 radius;
     s32 sinValue;
@@ -1451,7 +1452,7 @@ static inline s32 GetAtanAngle(s32 x, s32 y) {
 }
 
 // non-matching: order
-void CEnvEffMassEmitter::AdvanceRadialState16(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceRadialParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
     if (particle->mDelayTimer != 0) {
         sprite->mAlpha = 0;
         particle->mAngle += particle->mAnglePerCall;
@@ -1514,7 +1515,8 @@ void CEnvEffMassEmitter::AdvanceRadialState16(struct MassEmitterParticle *partic
 }
 
 // non-matching: order
-void CEnvEffMassEmitter::AdvanceRadialState18(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceFadingRadialParticle(struct MassEmitterParticle *particle,
+                                                     struct MassEmitterSprite *sprite) {
     if (particle->mDelayTimer != 0) {
         sprite->mAlpha = 0;
         particle->mAngle += particle->mAnglePerCall;

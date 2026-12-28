@@ -35,7 +35,7 @@ s32 RequestStylerCustomSceneSyscall(char **args);
 s32 RequestNameEntrySceneSyscall(char **args);
 s32 CheckBrowserCapturedTotalSyscall(void);
 s32 CheckQuestValueTotalSyscall(void);
-s32 CheckBrowserState6TotalSyscall(void);
+s32 CheckBrowserRank0TotalSyscall(void);
 s32 StartSignRegisterSyscall(struct SignRegisterSyscallArgs *args);
 s32 StartSignRegisterNoFadeSyscall(struct SignRegisterSyscallArgs *args);
 s32 HidePartySyscall(void);

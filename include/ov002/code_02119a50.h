@@ -128,10 +128,10 @@ s32 SetNextScriptNoFadeTwinSyscall(char **args);
 s32 AddCapturePokemonSyscall(s32 *args);
 s32 AddCapturePokemonWithValueSyscall(struct AddCapturePokemonWithValueSyscallArgs *args);
 s32 SetCaptureSeqKindSyscall(s32 *args);
-s32 SetCaptureFlag2Syscall(void);
+s32 DisableCaptureLeftButtonSyscall(void);
 s32 SetUnusedCaptureValueSyscall(s32 *args);
 s32 SetCaptureMessageIndexSyscall(s32 *args);
-s32 SetCaptureFlag1Syscall(void);
+s32 SetBossCaptureSyscall(void);
 s32 SetCaptureTutorialIndexSyscall(s32 *args);
 
 struct RequestMapJumpSyscallArgs {

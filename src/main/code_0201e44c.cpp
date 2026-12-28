@@ -25,13 +25,13 @@ void MessageBanner::Update() {
     switch (kindOffset) {
         case 0:
         case 1:
-            UpdateKind22();
+            UpdateMissionClearBanner();
             break;
         case 2:
-            UpdateKind24();
+            UpdateEmptyBanner();
             break;
         case 3:
-            UpdateKind25();
+            UpdatePichuBanner();
             break;
         default:
             UpdateDefaultKind();
@@ -76,13 +76,13 @@ void MessageBanner::Start(s32 kind) {
     switch (kindOffset) {
         case 0:
         case 1:
-            LoadKind22();
+            LoadMissionClearBanner();
             break;
         case 2:
-            InitKind24();
+            InitEmptyBanner();
             break;
         case 3:
-            LoadKind25();
+            LoadPichuBanner();
             break;
         default:
             LoadDefaultKind();
@@ -131,7 +131,7 @@ void MessageBanner::LoadDefaultKind() {
     mIsLoaded = TRUE;
 }
 
-void MessageBanner::LoadKind22() {
+void MessageBanner::LoadMissionClearBanner() {
     s32 isAsync;
 
     mState = BANNER_MISSION_CLEAR_STATE_ENTER;
@@ -168,23 +168,23 @@ void MessageBanner::LoadKind22() {
         mIsLoaded = FALSE;
         return;
     }
-    SetupKind22();
+    SetupMissionClearBanner();
     mIsLoaded = TRUE;
 }
 
-s32 MessageBanner::InitKind24() {
+s32 MessageBanner::InitEmptyBanner() {
     mState = 1;
     mStateFrames = 0;
     if (gBinaryFileLoadManage->mIsAsync != 0) {
         mIsLoaded = FALSE;
         return (s32) this;
     }
-    NopSetupKind24();
+    NopSetupEmptyBanner();
     mIsLoaded = TRUE;
     return 1;
 }
 
-void MessageBanner::LoadKind25() {
+void MessageBanner::LoadPichuBanner() {
     s32 isAsync;
 
     mState = BANNER_PICHU_STATE_DROP;
@@ -198,7 +198,7 @@ void MessageBanner::LoadKind25() {
         mIsLoaded = FALSE;
         return;
     }
-    SetupKind25();
+    SetupPichuBanner();
     mIsLoaded = TRUE;
 }
 
@@ -255,7 +255,7 @@ void MessageBanner::SetupDefaultKind() {
     mStatus = BANNER_STATUS_APPEARING;
 }
 
-void MessageBanner::SetupKind22() {
+void MessageBanner::SetupMissionClearBanner() {
     s32 charOffset;
     s32 paletteOffset;
     s32 i;
@@ -354,9 +354,9 @@ void MessageBanner::SetupKind22() {
     mStatus = BANNER_STATUS_APPEARING;
 }
 
-void NopSetupKind24(void) {}
+void NopSetupEmptyBanner(void) {}
 
-void MessageBanner::SetupKind25() {
+void MessageBanner::SetupPichuBanner() {
     struct ObjFiles *files;
 
     DC_StoreAll();

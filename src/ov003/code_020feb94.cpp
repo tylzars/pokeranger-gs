@@ -56,13 +56,13 @@ void CCommuCaptureContext::Init(CScene *scene) {
     InitResources();
     commuData = GetCommuDataManagerOtherTwin(this);
     mapLocation = gPlayerGauge->mMapLocation;
-    if (mapLocation && HasCaptureFlag1() == 0) {
+    if (mapLocation && IsBossCapture() == 0) {
         mapLocation->mVisible = TRUE;
         mapLocation->mAreaCount = commuData->mAreaMap.mAreaCount;
         mapLocation->mOwnAid = commuData->GetAid();
         mapLocation->mLockedExitArea = commuData->mAreaMap.mLockedExitArea;
     }
-    if (HasCaptureFlag1() != 0) {
+    if (IsBossCapture() != 0) {
         gCommuData.mIsTimerRunning = TRUE;
     }
     aidCommuData = GetCommuDataManagerOtherTwin(this);

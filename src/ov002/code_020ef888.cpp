@@ -139,14 +139,14 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
     } while (j < linkCount);
 }
 
-void CFieldTargetObjectDoorCoupledWithSwitch::SetPlacementData(s32 kind, s32 placementValue1, s32 placementValue2,
+void CFieldTargetObjectDoorCoupledWithSwitch::SetPlacementData(s32 kind, s32 linkCount, s32 placementValue2,
                                                                u16 placementValue3, u16 placementValue4,
                                                                u16 placementValue5) {
     CFieldTargetObject *obj = this;
     CActor *shadow;
     CActor *otherShadow;
 
-    obj->CFieldTargetObject::SetPlacementData(kind, placementValue1, placementValue2, placementValue3, placementValue4,
+    obj->CFieldTargetObject::SetPlacementData(kind, linkCount, placementValue2, placementValue3, placementValue4,
                                               placementValue5);
     if (obj->mEnabled != 0) {
         obj->mBlockShape.mFlags = obj->mBlockShape.mFlags | FIELD_SHAPE_ENABLED;

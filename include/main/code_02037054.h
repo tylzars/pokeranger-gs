@@ -165,20 +165,20 @@ public:
     void InitParticleBuffers();
     void AdvanceOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void AdvanceFastOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
-    void AdvanceGrowingOrbitState10(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceGrowingOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void AdvanceSpinningParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void AdvanceAreaParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void PlaceParticleAtPoint(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void ShowParticleAtPoint(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void AdvanceFallingParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
-    void AdvanceConvergeState4(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
-    void AdvanceConvergeState13(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
-    void AdvanceConvergeState14(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceSlowConvergeParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceFastConvergeParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceFaintConvergeParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void AdvanceBurstParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void AdvanceFlashingOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
-    void AdvanceGrowingOrbitState17(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
-    void AdvanceRadialState16(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
-    void AdvanceRadialState18(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceGrowingFlashingOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceRadialParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceFadingRadialParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
 
     /* 3c8 */ u8 pad_3c8[0x10];
     /* 3d8 */ u8 mKind;
@@ -202,7 +202,7 @@ public:
 
 extern const struct AlphaRampPreset gMassEmitterFallFadeRamp;
 extern const struct AlphaRampPreset gMassEmitterStopFadeRamp;
-extern const struct ScaleAnimPreset gMassEmitterScaleAnimState10;
-extern const struct ScaleAnimPreset gMassEmitterScaleAnimState17;
+extern const struct ScaleAnimPreset gMassEmitterOrbitStopScaleAnim;
+extern const struct ScaleAnimPreset gMassEmitterFlashingStopScaleAnim;
 extern const struct AlphaRampPreset gMassEmitterBrightenRamp;
 extern const struct AlphaRampPreset gMassEmitterDimRamp;

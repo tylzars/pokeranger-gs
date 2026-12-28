@@ -46,7 +46,7 @@ typedef struct EntrySummary {
     /* 04 */ u8 mSsid[0x20];
     /* 24 */ u8 pad_24[0x4];
     /* 28 */ u8 mAddress[0x6];
-    /* 2e */ u16 mBit4Set;
+    /* 2e */ u16 mIsEncrypted;
 } EntrySummary; /* 30 */
 
 typedef struct EntrySummaryList {
@@ -195,8 +195,8 @@ s32 InitExchangeWiFi(s32 entryCount);
 s32 ReleaseExchangeWiFi(void);
 s32 ConnectExchangeAndStartSockets(void);
 void DisconnectExchangeAndStopSockets(void);
-BOOL FindEntryWithBit4NewlyCleared(EntrySummaryList *current, EntrySummaryList *previous, s32 *foundIndex);
-s32 SearchEntriesAndStoreEntryWithBit4NewlyCleared(void);
+BOOL FindNewlyOpenEntry(EntrySummaryList *current, EntrySummaryList *previous, s32 *foundIndex);
+s32 SearchAndStoreNewlyOpenEntry(void);
 s32 SendBytesToAddress(s32 descriptor, SOCSockAddrIn *address, u8 *unused, void *data, s32 size);
 s32 SendBytesToAllOnesAddress(s32 descriptor, void *data, s32 size);
 s32 SendBytesToAllOnesAddressWrapper(s32 descriptor, void *unused, void *data, s32 size);

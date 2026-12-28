@@ -102,13 +102,13 @@ void CPlayerGauge::StartLoad() {
     kind = mKind;
     switch (kind) {
         case PLAYER_GAUGE_KIND_FIELD:
-            RequestKind0Files();
+            RequestFieldFiles();
             break;
         case PLAYER_GAUGE_KIND_COMMU:
-            RequestKind2Files();
+            RequestCommuFiles();
             break;
         case PLAYER_GAUGE_KIND_CAPTURE:
-            RequestKind1Files();
+            RequestCaptureFiles();
             break;
     }
     SetSortKey(0x1000);
@@ -128,18 +128,18 @@ void CPlayerGauge::RequestFiles() {
     ArrangeParts();
 }
 
-void CPlayerGauge::RequestKind0Files() {
+void CPlayerGauge::RequestFieldFiles() {
     RequestActorData(mActorDataManage, 0x18e8, -1, 0x45, 0, 0, 0, 0, 0, 0);
     RequestActorData(mActorDataManage, 0x18ea, -1, 0x45, 0, 0, 0, 0, 0, 0);
     RequestActorData(mActorDataManage, 0x18eb, -1, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
-void CPlayerGauge::RequestKind1Files() {
+void CPlayerGauge::RequestCaptureFiles() {
     RequestActorData(mActorDataManage, 0x18e9, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
     RequestActorData(mActorDataManage, 0x18ec, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
-void CPlayerGauge::RequestKind2Files() {
+void CPlayerGauge::RequestCommuFiles() {
     RequestActorData(mActorDataManage, 0x18ed, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
     RequestActorData(mActorDataManage, 0x18ee, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
 }

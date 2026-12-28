@@ -206,7 +206,7 @@ void CCaptureContext::InitResources() {
         soundManager->LoadGroup(GRP_CAP_GATTAI);
     }
     soundManager->SetSeqTempoRatio(0x100);
-    if (IsSinglePlay() != 0 || HasCaptureFlag1() == 0) {
+    if (IsSinglePlay() != 0 || IsBossCapture() == 0) {
         StartCaptureSeq(setup->mSeqKind);
     }
     if (IsSinglePlay() != 0) {
@@ -1301,7 +1301,7 @@ BOOL IsCaptureOnMapKind1(CCaptureContext *context) {
     return gCaptureData.mSetup.mMapKind == 1;
 }
 
-BOOL CCaptureContext::HasCaptureFlag1() {
+BOOL CCaptureContext::IsBossCapture() {
     return gCaptureData.mSetup.mFlags & 1;
 }
 

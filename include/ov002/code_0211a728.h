@@ -6,8 +6,8 @@
 s32 GetCaptureResultSyscall(void);
 s32 SetCaptureBgIndexSyscall(s32 *args);
 s32 SetCaptureWeatherSyscall(s32 *args);
-s32 SetCaptureFlag4Syscall(void);
-s32 SetSaveFlag8Syscall(void);
+s32 SetSureFirstPichuSupportSyscall(void);
+s32 SetGameOverSkippedSyscall(void);
 s32 StartBannerSyscall(s32 *args);
 void GetBannerStateSyscall(void);
 s32 ReleaseBannerSyscall(void);

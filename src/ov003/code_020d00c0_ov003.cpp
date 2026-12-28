@@ -112,7 +112,7 @@ void CCaptureScene::LoadResourceBase() {
             scriptedContext->mPrevState = scriptedContext->mState;
             scriptedContext->mState = CAPTURE_STATE_NORMAL;
         }
-    } else if (context->HasCaptureFlag1() == 0) {
+    } else if (context->IsBossCapture() == 0) {
         mState = &gCaptureNormalState;
         mState->Init(gCaptureContext);
         commuContext = gCaptureContext;
