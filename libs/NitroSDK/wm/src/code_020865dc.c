@@ -17,17 +17,17 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
     u32 aid;
     int k;
     int result = WMi_CheckStateEx(2, 9, 10);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     if (dsInfo == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (port >= 0x10) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (aidBitmap == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     aid = WM_GetAID();
     if (aid == 0) {
@@ -50,7 +50,7 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
     dsInfo->mDataSetLength = dataLength * cnt;
     if (dsInfo->mDataSetLength > WIRELESS_DATA_SHARING_MAX_SET_LENGTH) {
         dsInfo->mMemberMask = 0;
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     dsInfo->mDataSetLength = dsInfo->mDataSetLength + 4;
     dsInfo->mStatus = 1;
@@ -65,12 +65,12 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
             dsInfo->mWriteIndex = (dsInfo->mWriteIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
             result = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo, cur,
                                           dsInfo->mDataSetLength, dsInfo->mMemberMask & bm, dsInfo->mPort, 1);
-            if (result == 7) {
+            if (result == WIRELESS_RESULT_NO_REMOTE) {
                 dsInfo->mSeqNum[k] = WIRELESS_SEQ_NO_NONE;
                 dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
-            } else if (result != 0 && result != 2) {
+            } else if (result != WIRELESS_RESULT_SUCCEEDED && result != WIRELESS_CALL_QUEUED) {
                 dsInfo->mStatus = 5;
-                return 1;
+                return WIRELESS_RESULT_REFUSED;
             }
             cur += 0x200;
         }
@@ -78,21 +78,21 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
         dsInfo->mSendIndex = WIRELESS_DATA_SHARING_RING_LAST_INDEX;
         WM_SetPortCallback(port, (WirelessMessageCallback) WmDataSharingReceiveCallback_Child, dsInfo);
     }
-    return 0;
+    return WIRELESS_RESULT_SUCCEEDED;
 }
 
 // Ends data sharing and removes the port callback; returns 3 when dsInfo is not running data sharing.
 int WM_EndDataSharing(WMDataSharing *dsInfo) {
     if (dsInfo == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (dsInfo->mMemberMask == 0) {
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     WM_SetPortCallback(dsInfo->mPort, 0, 0);
     dsInfo->mMemberMask = 0;
     dsInfo->mStatus = 0;
-    return 0;
+    return WIRELESS_RESULT_SUCCEEDED;
 }
 
 // Takes the next complete data set of all stations into receiveData and sends sendData for the next round. Returns 0
@@ -106,27 +106,27 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
     u32 res;
     u32 off;
     int apiResult = WMi_CheckStateEx(2, 9, 10);
-    if (apiResult != 0) {
+    if (apiResult != WIRELESS_RESULT_SUCCEEDED) {
         return apiResult;
     }
     if (dsInfo == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (sendData == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (receiveData == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     aid = WM_GetAID();
     if (aid == 0) {
         bm = WM_GetConnectedAIDs();
     }
     if (dsInfo->mStatus == 5) {
-        return 1;
+        return WIRELESS_RESULT_REFUSED;
     }
     if (dsInfo->mStatus != 1 && dsInfo->mStatus != 4) {
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     res = 5;
     if (aid == 0) {
@@ -138,12 +138,12 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
             apiResult = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo,
                                              (u8 *) dsInfo + (idx << 9), dsInfo->mDataSetLength,
                                              dsInfo->mMemberMask & bm, dsInfo->mPort, 1);
-            if (apiResult == 7) {
+            if (apiResult == WIRELESS_RESULT_NO_REMOTE) {
                 dsInfo->mSeqNum[idx] = WIRELESS_SEQ_NO_NONE;
                 dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
-            } else if (apiResult != 0 && apiResult != 2) {
+            } else if (apiResult != WIRELESS_RESULT_SUCCEEDED && apiResult != WIRELESS_CALL_QUEUED) {
                 dsInfo->mStatus = 5;
-                return 1;
+                return WIRELESS_RESULT_REFUSED;
             }
         }
         if (dsInfo->mReadIndex != dsInfo->mSendIndex) {
@@ -191,7 +191,7 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
                 WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo, sendSlot + 0x20,
                                      dsInfo->mMemberDataSize, dsInfo->mMemberMask, dsInfo->mPort, 1);
             dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
-            if (apiResult != 2 && apiResult != 0) {
+            if (apiResult != WIRELESS_CALL_QUEUED && apiResult != WIRELESS_RESULT_SUCCEEDED) {
                 dsInfo->mStatus = 5;
                 res = 1;
             }
@@ -388,12 +388,12 @@ void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed) {
         result = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo,
                                       (u8 *) dsInfo + (cur * 0x200), dsInfo->mDataSetLength,
                                       dsInfo->mMemberMask & ready, dsInfo->mPort, 1);
-        if (result == 7) {
+        if (result == WIRELESS_RESULT_NO_REMOTE) {
             dsInfo->mSeqNum[cur] = WIRELESS_SEQ_NO_NONE;
             dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & WIRELESS_DATA_SHARING_RING_LAST_INDEX;
             return;
         }
-        if (result != 0 && result != 2) {
+        if (result != WIRELESS_RESULT_SUCCEEDED && result != WIRELESS_CALL_QUEUED) {
             dsInfo->mStatus = 5;
         }
     } else {

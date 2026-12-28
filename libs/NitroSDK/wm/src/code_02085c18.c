@@ -9,28 +9,28 @@ s32 WM_StartScanEx(WirelessMessageCallback callback, ScanExParam *param) {
     struct StartScanExRequest request;
 
     result = WMi_CheckStateEx(3, 2, 3, 5);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     if (param == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (param->mScanBuf == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (param->mScanBufSize > WIRELESS_SCAN_BUFFER_MAX_SIZE) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (param->mSsidLength > WIRELESS_SSID_MAX_LENGTH) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     scanType = param->mScanType;
     if (scanType != 0 && scanType != 1 && scanType != 2 && scanType != 3) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if ((u16) (scanType + 0xfffe) <= 1) {
         if (param->mSsidMatchLength > WIRELESS_SSID_MAX_LENGTH) {
-            return 6;
+            return WIRELESS_RESULT_BAD_INPUT;
         }
     }
     WMi_SetCallbackTable(0x26, callback);

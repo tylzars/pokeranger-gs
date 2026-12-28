@@ -17,8 +17,8 @@ s32 SendWmEnableRequest(s32 (*callback)(...), s32 flags) {
     WMi_SetCallbackTable(3, (WirelessMessageCallback) callback);
     work = GetSystemWork();
     result = WMi_SendCommand(3, 4, work->mWM7, work->st, work->mMessageArea, flags);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }

@@ -8,7 +8,7 @@ int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *send
     u16 ok = 1;
     WMStatus *st = GetSystemWork()->st;
     int result = WMi_CheckStateEx(2, 9, 10);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     DC_InvalidateRange(&st->mOwnMemberIndex, 2);
@@ -18,25 +18,25 @@ int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *send
         DC_InvalidateRange(&st->mMpReadyBitmap, 2);
     }
     if (sendData == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (ok == 0) {
-        return 7;
+        return WIRELESS_RESULT_NO_REMOTE;
     }
     DC_InvalidateRange(&st->mMpSendData, 2);
     if (sendData == st->mMpSendData) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (size > 0x200) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (size == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     DC_StoreRange(sendData, size);
     result = WMi_SendCommand(0xf, 7, sendData, size, destBitmap, port, prio, callback, arg);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }

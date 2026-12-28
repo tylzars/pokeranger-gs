@@ -9,22 +9,22 @@ u8 tmpUserGameInfoBuf[0x80];
 // Sets the WEP mode (0 to 3) and key (command 20). Needs state 2 or later; the key is required for a mode above 0.
 int WM_SetWEPKey(WirelessMessageCallback callback, u32 wepmode, void *wepkey) {
     int result = WMi_CheckIdle();
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     if (wepmode > 3) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (wepmode != 0) {
         if (wepkey == 0) {
-            return 6;
+            return WIRELESS_RESULT_BAD_INPUT;
         }
         DC_StoreRange(wepkey, 0x50);
     }
     WMi_SetCallbackTable(0x14, callback);
     result = WMi_SendCommand(0x14, 2, wepmode, wepkey);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -34,22 +34,22 @@ int WM_SetWEPKeyEx(WirelessMessageCallback callback, u16 wepmode, u16 wepkeyid, 
     int result;
 
     result = WMi_CheckIdle();
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     if (wepmode > 3) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (wepmode != 0) {
         if (wepkey == 0) {
-            return 6;
+            return WIRELESS_RESULT_BAD_INPUT;
         }
         DC_StoreRange(wepkey, 0x50);
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_SET_CIPHER_KEY, callback);
     result = WMi_SendCommand(WIRELESS_REQUEST_SET_CIPHER_KEY, 3, wepmode, wepkey, wepkeyid);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -59,22 +59,22 @@ int WM_SetGameInfo(WirelessMessageCallback callback, const void *userGameInfo, u
     int result;
 
     result = WMi_CheckStateEx(2, 7, 9);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     if (userGameInfo == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (userGameInfoSize > WIRELESS_PARENT_GAME_INFO_MAX_LENGTH) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     MIi_CpuCopy16(userGameInfo, tmpUserGameInfoBuf, userGameInfoSize);
     DC_StoreRange(tmpUserGameInfoBuf, userGameInfoSize);
     WMi_SetCallbackTable(WIRELESS_REQUEST_SET_HOST_ADVERT, callback);
     result =
         WMi_SendCommand(WIRELESS_REQUEST_SET_HOST_ADVERT, 5, tmpUserGameInfoBuf, userGameInfoSize, ggid, tgid, attr);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -84,16 +84,16 @@ int WM_SetBeaconIndication(WirelessMessageCallback callback, u16 flag) {
     int result;
 
     result = WMi_CheckIdle();
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     if (flag != 0 && flag != 1) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_WATCH_BEACONS, callback);
     result = WMi_SendCommand(WIRELESS_REQUEST_WATCH_BEACONS, 1, flag);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -104,13 +104,13 @@ int WM_SetLifeTime(WirelessMessageCallback callback, u32 tableNumber, u32 camLif
     int result;
 
     result = WMi_CheckIdle();
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_SET_TIMEOUT, callback);
     result = WMi_SendCommand(WIRELESS_REQUEST_SET_TIMEOUT, 4, tableNumber, camLifeTime, frameLifeTime, mpLifeTime);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }

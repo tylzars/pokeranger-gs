@@ -17,7 +17,7 @@ s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     s32 result;
 
     result = InitWirelessCore(wmSysBuf, dmaNo, 0xf00);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     wmInitialized.work->mScanOnlyFlag = 0;
@@ -38,24 +38,24 @@ s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size) {
     enabled = OS_DisableInterrupts();
     if (wmInitialized.init != 0) {
         OS_RestoreInterrupts(enabled);
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     if (wmSysBuf == 0) {
         OS_RestoreInterrupts(enabled);
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (dmaNo > 3) {
         OS_RestoreInterrupts(enabled);
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (((u32) wmSysBuf & 0x1f) != 0) {
         OS_RestoreInterrupts(enabled);
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     PXI_Init();
     if (PXI_IsCallbackReady(0xa, 1) == 0) {
         OS_RestoreInterrupts(enabled);
-        return 4;
+        return WIRELESS_RESULT_SWITCHED_OFF;
     }
     DC_InvalidateRange(wmSysBuf, size);
     MI_DmaFill32(dmaNo, wmSysBuf, 0, size);
@@ -81,7 +81,7 @@ s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size) {
     PXI_SetFifoRecvCallback(0xa, ReceiveWirelessFifo);
     wmInitialized.init = 1;
     OS_RestoreInterrupts(enabled);
-    return 0;
+    return WIRELESS_RESULT_SUCCEEDED;
 }
 
 s32 WM_Finish(void) {
@@ -89,12 +89,12 @@ s32 WM_Finish(void) {
     s32 result;
 
     savedInterrupts = OS_DisableInterrupts();
-    if (WMi_CheckInitialized() != 0) {
+    if (WMi_CheckInitialized() != WIRELESS_RESULT_SUCCEEDED) {
         OS_RestoreInterrupts(savedInterrupts);
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     result = WMi_CheckStateEx(1, 0);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     WmClearFifoRecvFlag();
@@ -169,18 +169,18 @@ s32 WMi_CheckInitialized(void) {
     if (wmInitialized.init != 0) {
         return 0;
     }
-    return 3;
+    return WIRELESS_RESULT_BAD_PHASE;
 }
 
 // Returns 3 when the library is not set up or the state is 0 or 1, otherwise 0.
 int WMi_CheckIdle(void) {
     int result = WMi_CheckInitialized();
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     DC_InvalidateRange(wmInitialized.work->st, 2);
     if (wmInitialized.work->st->mState <= 1) {
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     return 0;
 }
@@ -190,7 +190,7 @@ int WMi_CheckStateEx(int paramNum, ...) {
     int result = WMi_CheckInitialized();
     va_list args;
     u32 st;
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     DC_InvalidateRange(wmInitialized.work->st, 2);
@@ -198,7 +198,7 @@ int WMi_CheckStateEx(int paramNum, ...) {
     va_start(args, paramNum);
     result = 3;
     if (paramNum == 0) {
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     do {
         if (*(u32 *) ((args += 4) - 4) == st) {
@@ -357,5 +357,5 @@ void WmClearFifoRecvFlag(void) {
 }
 
 WMStatus *WMi_GetStatusAddress(void) {
-    return WMi_CheckInitialized() != 0 ? 0 : wmInitialized.work->st;
+    return WMi_CheckInitialized() != WIRELESS_RESULT_SUCCEEDED ? 0 : wmInitialized.work->st;
 }

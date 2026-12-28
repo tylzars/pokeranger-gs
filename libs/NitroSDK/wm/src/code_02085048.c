@@ -13,13 +13,13 @@ s32 WM_SetIndCallback(WirelessMessageCallback callback) {
 
     enabled = OS_DisableInterrupts();
     result = WMi_CheckInitialized();
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         OS_RestoreInterrupts(enabled);
         return result;
     }
     GetSystemWork()->mIndicationCallback = callback;
     OS_RestoreInterrupts(enabled);
-    return 0;
+    return WIRELESS_RESULT_SUCCEEDED;
 }
 
 int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg) {
@@ -43,7 +43,7 @@ int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg) {
     }
     savedInterrupts = OS_DisableInterrupts();
     result = WMi_CheckInitialized();
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         OS_RestoreInterrupts(savedInterrupts);
         return result;
     }
@@ -56,22 +56,22 @@ int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg) {
         callback((struct WirelessMessage *) &enabled);
     }
     OS_RestoreInterrupts(savedInterrupts);
-    return 0;
+    return WIRELESS_RESULT_SUCCEEDED;
 }
 
 // Copies the status area into statusBuf.
 int WM_ReadStatus(void *statusBuf) {
     WMArm9Buf *work = GetSystemWork();
     int result = WMi_CheckInitialized();
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     if (statusBuf == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     DC_InvalidateRange(work->st, 2000);
     MIi_CpuCopyFast(work->st, statusBuf, 2000);
-    return 0;
+    return WIRELESS_RESULT_SUCCEEDED;
 }
 
 int WM_GetMPSendBufferSize(void) {

@@ -24,6 +24,9 @@ typedef enum WirelessResult {
     WIRELESS_RESULT_STORAGE_ERROR = 19
 } WirelessResult;
 
+// What a wireless function returns when its command is on the way; the answer comes to the callback.
+#define WIRELESS_CALL_QUEUED 2
+
 // Values of WirelessMessage.mReplyState / mState that the scan, connect, MP and multiboot callbacks tell apart.
 typedef enum WirelessState {
     WIRELESS_STATE_SESSION_START = 0x0,

@@ -27,8 +27,8 @@ s32 SendWmInitializeRequest(void *wmSysBuf, s32 (*callback)(...), u16 dmaNo, s32
     WMi_SetCallbackTable(0, (WirelessMessageCallback) callback);
     work = GetSystemWork();
     result = WMi_SendCommand(0, 4, work->mWM7, work->st, work->mMessageArea, flags);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }

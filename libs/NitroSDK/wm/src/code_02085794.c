@@ -6,13 +6,13 @@ s32 WM_Disable(WirelessMessageCallback callback) {
     s32 result;
 
     result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_ENABLED);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_DEACTIVATE, callback);
     result = WMi_SendCommand(WIRELESS_REQUEST_DEACTIVATE, 0);
-    if (result == 0) {
-        return 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        return WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -22,13 +22,13 @@ s32 WM_PowerOn(WirelessMessageCallback callback) {
     s32 result;
 
     result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_ENABLED);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_RADIO_ON, callback);
     result = WMi_SendCommand(WIRELESS_REQUEST_RADIO_ON, 0);
-    if (result == 0) {
-        return 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        return WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -38,13 +38,13 @@ s32 WM_PowerOff(WirelessMessageCallback callback) {
     s32 result;
 
     result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_POWERED_ON);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_RADIO_OFF, callback);
     result = WMi_SendCommand(WIRELESS_REQUEST_RADIO_OFF, 0);
-    if (result == 0) {
-        return 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        return WIRELESS_CALL_QUEUED;
     }
     return result;
 }

@@ -65,7 +65,7 @@ BOOL SetWhParentParameter(void) {
 
     SetWhState(WH_STATE_BUSY);
     result = WM_SetParentParameter(SetWhParentParameterCallback, &gWhMovWork->mParentParameter);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -106,7 +106,7 @@ BOOL SetWhWepKey(void) {
     SetWhState(WH_STATE_BUSY);
     wepMode = gWhMovWork->mWepKeyCallback(gWhMovWork->mWepKey, gWhMovWork);
     result = WM_SetWEPKey(SetWhWepKeyCallback, wepMode, gWhMovWork->mWepKey);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -138,7 +138,7 @@ BOOL StartWhParent(void) {
         return TRUE;
     }
     result = WM_StartParent(StartWhParentCallback);
-    if (result != WIRELESS_RESULT_OCCUPIED) {
+    if (result != WIRELESS_CALL_QUEUED) {
         SetWhErrorCode(result);
         return FALSE;
     }
@@ -180,7 +180,7 @@ void StartWhParentCallback(WirelessMessage *event) {
             connectCallback = gWhMovWork->mConnectCallback;
             if (connectCallback != NULL && connectCallback(event) == 0) {
                 result = WM_Disconnect(NULL, event->mLength);
-                if (result == WIRELESS_RESULT_OCCUPIED) {
+                if (result == WIRELESS_CALL_QUEUED) {
                     return;
                 }
                 SetWhErrorCode(result);
@@ -225,7 +225,7 @@ BOOL StartWhMP(void) {
     work = gWhMovWork;
     result = WM_StartMP(StartWhMPCallback, (u32) work->mReceiveBuffer, (u16) work->mReceiveBufferSize,
                         (u32) work->mSendBuffer, work->mSendBufferSize, 1);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -293,7 +293,7 @@ BOOL StartWhKeySharing(void) {
 
     SetWhState(WH_STATE_KEY_SHARING);
     result = WM_StartKeySharing(&gWhMovWork->mKeySharingInfo, 0xd);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -304,7 +304,7 @@ BOOL EndWhKeySharing(void) {
     s32 result;
 
     result = WM_EndKeySharing(&gWhMovWork->mKeySharingInfo);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -316,7 +316,7 @@ BOOL EndWhMP(void) {
 
     SetWhState(WH_STATE_BUSY);
     result = WM_EndMP(EndWhMPCallback);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -339,7 +339,7 @@ BOOL EndWhParent(void) {
     s32 result;
 
     result = WM_EndParent(EndWhParentCallback);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -365,7 +365,7 @@ BOOL EndActiveWhKeySharing(void) {
     }
     SetWhState(WH_STATE_BUSY);
     result = WM_EndKeySharing(&gWhMovWork->mKeySharingInfo);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -377,7 +377,7 @@ BOOL EndWhMPBeforeDisconnect(void) {
 
     SetWhState(WH_STATE_BUSY);
     result = WM_EndMP(EndWhMPBeforeDisconnectCallback);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -406,7 +406,7 @@ BOOL DisconnectWh(void) {
 
     SetWhState(WH_STATE_BUSY);
     result = WM_Disconnect(DisconnectWhCallback, 0);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -430,7 +430,7 @@ BOOL StartWhReset(void) {
 
     SetWhState(WH_STATE_BUSY);
     result = WM_Reset(StartWhResetCallback);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -495,7 +495,7 @@ BOOL StartWhChannelSearch(void) {
         SetWhState(WH_STATE_ERROR);
         return FALSE;
     }
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -560,7 +560,7 @@ void StartWhMeasureChannelCallback(WirelessMessage *event) {
         SetWhState(WH_STATE_MEASURE_CHANNEL);
         return;
     }
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return;
     }
     SetWhState(WH_STATE_ERROR);
@@ -645,7 +645,7 @@ BOOL StartWhInitialize(void) {
 
     SetWhState(WH_STATE_BUSY);
     result = WM_Initialize(gWhMovWork->mWmSystemBuffer, StartWhInitializeCallback, 2);
-    if (result == WIRELESS_RESULT_OCCUPIED) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhErrorCode(result);
@@ -812,7 +812,7 @@ BOOL EndWh(void) {
         OS_Terminate();
     }
     SetWhState(WH_STATE_BUSY);
-    if (WM_End(EndWhCallback) == WIRELESS_RESULT_OCCUPIED) {
+    if (WM_End(EndWhCallback) == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     SetWhState(WH_STATE_ERROR);

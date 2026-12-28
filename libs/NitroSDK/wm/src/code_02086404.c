@@ -11,18 +11,18 @@ s32 WM_StartDCF(WirelessMessageCallback callback, void *recvBuf, u32 recvBufSize
 
     work = GetSystemWork();
     result = WMi_CheckStateEx(1, 8);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     DC_InvalidateRange(&work->st->mDcfFlag, 4);
     if (work->st->mDcfFlag == 1) {
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     if (recvBufSize < 0x10) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (recvBuf == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     DC_StoreRange(recvBuf, recvBufSize);
     WMi_SetCallbackTable(0x11, callback);
@@ -41,15 +41,15 @@ s32 WM_SetDCFData(WirelessMessageCallback callback, const void *destAdr, void *s
 
     work = GetSystemWork();
     result = WMi_CheckStateEx(1, 0xb);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     DC_InvalidateRange(&work->st->mDcfFlag, 4);
     if (work->st->mDcfFlag == 0) {
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     if (sendDataSize > 0x5e4) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     DC_StoreRange(sendData, sendDataSize);
     WMi_SetCallbackTable(0x12, callback);
@@ -68,12 +68,12 @@ s32 WM_EndDCF(WirelessMessageCallback callback) {
 
     work = GetSystemWork();
     result = WMi_CheckStateEx(1, 0xb);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     DC_InvalidateRange(&work->st->mDcfFlag, 4);
     if (work->st->mDcfFlag == 0) {
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     WMi_SetCallbackTable(0x13, callback);
     sendResult = WMi_SendCommand(0x13, 0);

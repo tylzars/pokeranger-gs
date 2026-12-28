@@ -6,17 +6,17 @@
 int WM_EndMP(WirelessMessageCallback callback) {
     WMArm9Buf *work = GetSystemWork();
     int result = WMi_CheckStateEx(2, 9, 10);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     DC_InvalidateRange(&work->st->mMpFlag, 4);
     if (work->st->mMpFlag == 0) {
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     WMi_SetCallbackTable(16, callback);
     result = WMi_SendCommand(16, 0);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }

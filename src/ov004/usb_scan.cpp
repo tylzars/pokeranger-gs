@@ -26,7 +26,7 @@ BOOL InitUsbScan(void (*callback)(u32)) {
     gUsbScan->mResultCallback = callback;
     gUsbScan->mStartTick = OS_GetTick();
     if (WM_Initialize(*(struct UsbScan *volatile *) &gUsbScan, (WirelessMessageCallback) UsbScanCallback, 3) ==
-        WIRELESS_RESULT_OCCUPIED) {
+        WIRELESS_CALL_QUEUED) {
         do {
             WM_ReadStatus(&gUsbScan->mWmStatus);
         } while (gUsbScan->mWmStatus != WIRELESS_UNIT_STATE_POWERED_ON);
@@ -47,7 +47,7 @@ BOOL InitUsbScan(void (*callback)(u32)) {
 }
 
 BOOL StartUsbScan(void) {
-    return WM_StartScanEx((WirelessMessageCallback) UsbScanCallback, &gUsbScan->mScanParam) == WIRELESS_RESULT_OCCUPIED;
+    return WM_StartScanEx((WirelessMessageCallback) UsbScanCallback, &gUsbScan->mScanParam) == WIRELESS_CALL_QUEUED;
 }
 
 BOOL ReleaseUsbScan(void) {
@@ -57,14 +57,14 @@ BOOL ReleaseUsbScan(void) {
     gUsbScan->mReleaseProgress = USB_SCAN_RELEASE_STARTED;
     WM_ReadStatus(&gUsbScan->mWmStatus);
     if (gUsbScan->mWmStatus != WIRELESS_UNIT_STATE_POWERED_ON) {
-        if (WM_Reset((WirelessMessageCallback) UsbScanCallback) != WIRELESS_RESULT_OCCUPIED) {
+        if (WM_Reset((WirelessMessageCallback) UsbScanCallback) != WIRELESS_CALL_QUEUED) {
             return FALSE;
         }
         do {
             WM_ReadStatus(&gUsbScan->mWmStatus);
         } while (gUsbScan->mWmStatus != WIRELESS_UNIT_STATE_POWERED_ON);
     }
-    if (WM_End((WirelessMessageCallback) UsbScanCallback) != WIRELESS_RESULT_OCCUPIED) {
+    if (WM_End((WirelessMessageCallback) UsbScanCallback) != WIRELESS_CALL_QUEUED) {
         return FALSE;
     }
     reportTask = gUsbScan->mReportTask;

@@ -8,13 +8,13 @@ s32 WM_EndScan(WirelessMessageCallback callback) {
     s32 result;
 
     result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_SCANNING);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_STOP_SEARCH, callback);
     result = WMi_SendCommand(WIRELESS_REQUEST_STOP_SEARCH, 0);
-    if (result == 0) {
-        return 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        return WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -24,11 +24,11 @@ int WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, 
     WMConnectMsg request;
     int result = WMi_CheckStateEx(1, 2);
     WMArm9Buf *work;
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     if (pInfo == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     DC_StoreRange(pInfo, pInfo[0] * 2);
     work = GetSystemWork();
@@ -45,8 +45,8 @@ int WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, 
     request.mPowerSave = powerSave;
     request.mAuthMode = authMode;
     result = WMi_SendCommandDirect(&request, 0x28);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -55,24 +55,24 @@ int WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, 
 int WM_Disconnect(WirelessMessageCallback callback, u32 aid) {
     WMArm9Buf *work = GetSystemWork();
     int result = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     if (work->st->mState == 7 || work->st->mState == 9) {
         if (aid < 1 || aid > 15) {
-            return 6;
+            return WIRELESS_RESULT_BAD_INPUT;
         }
         DC_InvalidateRange(&work->st->mConnectedChildren, 2);
         if (!(work->st->mConnectedChildren & (1 << aid))) {
-            return 7;
+            return WIRELESS_RESULT_NO_REMOTE;
         }
     } else if (aid != 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     WMi_SetCallbackTable(13, callback);
     result = WMi_SendCommand(13, 1, 1 << aid);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }

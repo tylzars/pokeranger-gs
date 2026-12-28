@@ -36,7 +36,7 @@ void ReleaseApScan(void) {
 
 BOOL InitApScan(void) {
     MIi_CpuClear16(0, gApScan->mEntries, sizeof(gApScan->mEntries));
-    if (WM_Initialize(gApScan, ApScanCallback, 3) != WIRELESS_RESULT_OCCUPIED) {
+    if (WM_Initialize(gApScan, ApScanCallback, 3) != WIRELESS_CALL_QUEUED) {
         return FALSE;
     }
     do {
@@ -51,7 +51,7 @@ BOOL InitApScan(void) {
 BOOL StartApScan(void) {
     int startResult;
     startResult = WM_StartScanEx(ApScanCallback, &gApScan->mScanParam);
-    if (startResult == WIRELESS_RESULT_OCCUPIED) {
+    if (startResult == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }
     return FALSE;
@@ -64,14 +64,14 @@ BOOL StopApScan(void) {
     gApScan->mStopRequested = TRUE;
     WM_ReadStatus(&gApScan->mStatus);
     if (gApScan->mStatus.mState != WIRELESS_UNIT_STATE_POWERED_ON) {
-        if (WM_Reset(ApScanCallback) != WIRELESS_RESULT_OCCUPIED) {
+        if (WM_Reset(ApScanCallback) != WIRELESS_CALL_QUEUED) {
             return FALSE;
         }
         do {
             WM_ReadStatus(&gApScan->mStatus);
         } while (gApScan->mStatus.mState != WIRELESS_UNIT_STATE_POWERED_ON);
     }
-    if (WM_End(ApScanCallback) != WIRELESS_RESULT_OCCUPIED) {
+    if (WM_End(ApScanCallback) != WIRELESS_CALL_QUEUED) {
         return FALSE;
     }
     return TRUE;

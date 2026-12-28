@@ -5,13 +5,13 @@
 // Resets the wireless state back to idle (command 1). Needs state 2 or later.
 int WM_Reset(WirelessMessageCallback callback) {
     int result = WMi_CheckIdle();
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     WMi_SetCallbackTable(1, callback);
     result = WMi_SendCommand(1, 0);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -19,13 +19,13 @@ int WM_Reset(WirelessMessageCallback callback) {
 // Shuts the wireless hardware down (command 2). Needs state 2.
 int WM_End(WirelessMessageCallback callback) {
     int result = WMi_CheckStateEx(1, 2);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     WMi_SetCallbackTable(2, callback);
     result = WMi_SendCommand(2, 0);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -35,20 +35,20 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
     s32 result;
 
     result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_POWERED_ON);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     if (pparaBuf == 0) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (pparaBuf->mUserGameInfoLength != 0) {
         if (pparaBuf->mUserGameInfo == 0) {
-            return 6;
+            return WIRELESS_RESULT_BAD_INPUT;
         }
     }
     if (pparaBuf->mParentMaxSize + (pparaBuf->mKsFlag != 0 ? 0x2a : 0) > 0x200 ||
         pparaBuf->mChildMaxSize + (pparaBuf->mKsFlag != 0 ? 6 : 0) > 0x200) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     WmCheckParentParameter(pparaBuf);
     WMi_SetCallbackTable(WIRELESS_REQUEST_CONFIGURE_HOST, callback);
@@ -57,8 +57,8 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
         DC_StoreRange(pparaBuf->mUserGameInfo, pparaBuf->mUserGameInfoLength);
     }
     result = WMi_SendCommand(WIRELESS_REQUEST_CONFIGURE_HOST, 1, pparaBuf);
-    if (result == 0) {
-        return 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        return WIRELESS_CALL_QUEUED;
     }
     return result;
 }
@@ -80,7 +80,7 @@ u32 WmCheckParentParameter(const ParentParameter *param) {
 int WMi_StartParentEx(WirelessMessageCallback callback, BOOL powerSave) {
     int result = WMi_CheckStateEx(1, 2);
     WMArm9Buf *work;
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     work = GetSystemWork();
@@ -88,8 +88,8 @@ int WMi_StartParentEx(WirelessMessageCallback callback, BOOL powerSave) {
     work->bitmap = 0;
     WMi_SetCallbackTable(8, callback);
     result = WMi_SendCommand(8, 1, powerSave);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }

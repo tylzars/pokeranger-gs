@@ -14,31 +14,31 @@ int WMi_StartMP(WirelessMessageCallback cb, u32 recvBuf, int recvBufSize, u32 se
         u32 mUnk_04[15];
     } buf;
     int result = WMi_CheckStateEx(2, 7, 8);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     DC_InvalidateRange(&st->mOwnMemberIndex, 2);
     DC_InvalidateRange(&st->mPwrMgtMode, 2);
     if (st->mOwnMemberIndex != 0 && st->mPwrMgtMode != 1) {
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     DC_InvalidateRange(&st->mMpFlag, 4);
     if (st->mMpFlag == 1) {
-        return 3;
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     if (recvBufSize & 0x3f) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     if (sendBufSize & 0x1f) {
-        return 6;
+        return WIRELESS_RESULT_BAD_INPUT;
     }
     DC_InvalidateRange(&st->mSkipSizeCheck, 2);
     if (st->mSkipSizeCheck == 0) {
         if (recvBufSize < WM_GetMPReceiveBufferSize()) {
-            return 6;
+            return WIRELESS_RESULT_BAD_INPUT;
         }
         if (sendBufSize < WM_GetMPSendBufferSize()) {
-            return 6;
+            return WIRELESS_RESULT_BAD_INPUT;
         }
     }
     WMi_SetCallbackTable(0xe, cb);
@@ -51,8 +51,8 @@ int WMi_StartMP(WirelessMessageCallback cb, u32 recvBuf, int recvBufSize, u32 se
     MIi_CpuClear32(0, &buf.mUnk_04[4], 0x1c);
     MIi_CpuCopy32(param, &buf.mUnk_04[11], 0x10);
     result = WMi_SendCommandDirect(&buf, 0x40);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }

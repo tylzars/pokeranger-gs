@@ -5,8 +5,6 @@
 #include "code_022ab20c.h"
 #include "wireless_connection_manager.h"
 
-#define WIRELESS_CALL_QUEUED 2
-
 // The result of a wireless scan: the error code, state, channel list, the count of found devices and the found devices
 // with their link levels.
 typedef struct WMStartScanExCallback {

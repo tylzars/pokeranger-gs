@@ -7,7 +7,7 @@ s32 WM_MeasureChannel(WirelessMessageCallback callback, s32 ccaMode, s32 edThres
 
     GetSystemWork();
     result = WMi_CheckStateEx(1, 2);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     WMi_SetCallbackTable(30, callback);
@@ -17,8 +17,8 @@ s32 WM_MeasureChannel(WirelessMessageCallback callback, s32 ccaMode, s32 edThres
     request.mChannel = channel;
     request.mMeasureTime = measureTime;
     result = WMi_SendCommandDirect(&request, 10);
-    if (result == 0) {
-        result = 2;
+    if (result == WIRELESS_RESULT_SUCCEEDED) {
+        result = WIRELESS_CALL_QUEUED;
     }
     return result;
 }

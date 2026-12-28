@@ -9,12 +9,12 @@ s32 WM_DisconnectChildren(WirelessMessageCallback callback, s32 aidBitmap) {
 
     work = GetSystemWork();
     result = WMi_CheckStateEx(2, 7, 9);
-    if (result != 0) {
+    if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
     DC_InvalidateRange(&work->st->mConnectedChildren, 2);
     if ((work->st->mConnectedChildren & aidBitmap & 0xfffe) == 0) {
-        return 7;
+        return WIRELESS_RESULT_NO_REMOTE;
     }
     WMi_SetCallbackTable(0xd, callback);
     sendResult = WMi_SendCommand(0xd, 1, aidBitmap);
