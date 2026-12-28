@@ -152,7 +152,7 @@ DemoScriptPlayer::~DemoScriptPlayer() {
 void DemoScriptPlayer::Load(s32 fileId) {
     CBinaryFileLoadManage *fileLoadManage;
 
-    fileLoadManage = *&gBinaryFileLoadManage;
+    fileLoadManage = gBinaryFileLoadManage;
     fileLoadManage->Load(this, fileId, NULL, 0);
 }
 

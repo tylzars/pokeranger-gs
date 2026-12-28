@@ -710,7 +710,7 @@ class CCommuDataManager;
 BOOL CMultiPlayQuestResultScene::HasTrade() {
     CCommuDataManager *commuDataManager;
 
-    commuDataManager = (*&gCommuDataManager);
+    commuDataManager = gCommuDataManager;
     if (mMemberCount > 1 && mCaptureInfo.HasCatches() != FALSE && commuDataManager &&
         gCommuData.mExitKind == COMMU_EXIT_KIND_NONE) {
         return TRUE;

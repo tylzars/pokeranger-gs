@@ -64,7 +64,7 @@ s32 gSkyToFieldIndex;
 
 #include "main/scene_ids.h"
 s32 CSkyToFieldScene::Update() {
-    const struct SkyToFieldEntry *entry = &gSkyToFieldTable[*&gSkyToFieldIndex];
+    const struct SkyToFieldEntry *entry = &gSkyToFieldTable[gSkyToFieldIndex];
     gSaveData.GetBlock()->mMapId = entry->mMapId;
     Vec2 position;
     position.mX = entry->mX << 0xc;

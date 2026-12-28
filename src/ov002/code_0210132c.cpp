@@ -1337,7 +1337,7 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
             }
             Vec2 offset;
             SetVec2RefValues(offset, 0, -GetCurrentHeight(mPlayer->mHeightMotion));
-            context->mCamera.SetGoalOffset(*&offset, 0x200000);
+            context->mCamera.SetGoalOffset(offset, 0x200000);
             return;
         }
         case PLAYER_JUMP_STEP_DROP_WAIT:
@@ -1366,7 +1366,7 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
                 }
                 Vec2 fallOffset;
                 SetVec2RefValues(fallOffset, 0, -GetCurrentHeight(mPlayer->mHeightMotion));
-                context->mCamera.SetGoalOffset(*&fallOffset, 0x200000);
+                context->mCamera.SetGoalOffset(fallOffset, 0x200000);
                 return;
             }
         }

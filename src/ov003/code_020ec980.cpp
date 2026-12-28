@@ -14,7 +14,7 @@ CActor *FindNearestPokemonActor(CapturePartyAssistManage *unused, CapturePartyAs
     s32 bestDistance;
     ActorIterator iterator;
 
-    iterator.Init((*&gCapturePokemonManage));
+    iterator.Init(gCapturePokemonManage);
     nearest = NULL;
     bestDistance = 0x400000;
     for (actor = iterator.Next(); actor; actor = iterator.Next()) {

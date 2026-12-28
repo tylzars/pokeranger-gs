@@ -46,12 +46,12 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
     }
     switch (mState) {
         case COMMU_EVENT_STATE_RESET_CAMERA: {
-            Vec2 cameraOffset = *&commuContext->mCamera.mOffset;
+            Vec2 cameraOffset = commuContext->mCamera.mOffset;
             if (cameraOffset.mX != 0 || cameraOffset.mY != 0) {
                 Vec2 zeroOffset;
                 zeroOffset.mX = 0;
                 zeroOffset.mY = 0;
-                commuContext->mCamera.SetGoalOffset(*&zeroOffset, 0x4000);
+                commuContext->mCamera.SetGoalOffset(zeroOffset, 0x4000);
                 return;
             }
             if (gScreenFaders.IsFading(0)) {

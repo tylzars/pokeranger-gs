@@ -186,7 +186,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                 gFieldPartyManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
                 gFieldPartyNpcManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
                 gSaveData.GetBlock()->mRideKind = PLAYER_RIDE_NONE;
-                *&context->GetPlayer(-1)->mRideKind = PLAYER_RIDE_NONE;
+                context->GetPlayer(-1)->mRideKind = PLAYER_RIDE_NONE;
             }
             context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
             return;
@@ -244,7 +244,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
         }
         case AUTHORING_STATE_LOAD_ACTORS: {
             s32 isLoadStarted = 0;
-            if (gScreenFaders.IsFadedOut(0) == TRUE && !HasQueuedLoad((*&gBinaryFileLoadManage))) {
+            if (gScreenFaders.IsFadedOut(0) == TRUE && !HasQueuedLoad(gBinaryFileLoadManage)) {
                 CBinaryFileLoadManage *loadManager = gBinaryFileLoadManage;
                 s32 wasAsync = loadManager->mIsAsync;
                 loadManager->SetAsync(FALSE, "BinaryFileLoadManage.h", 0x18a, "");
@@ -573,7 +573,7 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     if ((gSaveData.GetSaveValue(SAVE_VALUE_FIRST_SIGN_MASK) != 0 ||
          gSaveData.GetSaveValue(SAVE_VALUE_THIRD_SIGN_MASK) != 0 ||
          gSaveData.GetSaveValue(SAVE_VALUE_FOURTH_SIGN_MASK) != 0) &&
-        !gSaveData.GetBlock()->mIsLeftButtonLocked && *&context->mMapKind == MAP_KIND_OUTDOORS &&
+        !gSaveData.GetBlock()->mIsLeftButtonLocked && context->mMapKind == MAP_KIND_OUTDOORS &&
         !gSaveData.GetBlock()->mIsJumpPointNoButton) {
         context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {

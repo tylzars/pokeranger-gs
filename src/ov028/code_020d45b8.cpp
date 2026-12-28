@@ -120,9 +120,9 @@ static inline s32 GetOffsetLength(Vec2 offset) {
 void CDemoObject::UpdateMoveBySpeed() {
     Vec2 pos = *GetPosition();
     Vec2 offset;
-    offset = GetOffsetBetween(*&mMoveGoal, pos);
+    offset = GetOffsetBetween(mMoveGoal, pos);
     if (GetOffsetLength(offset) <= mSpeed) {
-        pos = *&mMoveGoal;
+        pos = mMoveGoal;
         mState = DEMO_OBJECT_STATE_IDLE;
     } else {
         s32 index = FX_Atan2Idx(offset.mY, offset.mX) >> 4 << 1;

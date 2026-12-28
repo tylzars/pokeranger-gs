@@ -175,7 +175,7 @@ void CopyApEntryToWorkCopy(s32 entryIndex) {
     ApStore *store = gApStore;
     ApEntry *entry = &store->mPages[entryIndex].mEntry;
 
-    *&store->mWorkCopy.mEntry = *entry;
+    store->mWorkCopy.mEntry = *entry;
     store->mWorkCopy.mEntryIndex = entryIndex;
     if (memcmp(entry->mIp, gAddressNone, 4)) {
         gApStore->mWorkCopy.mIpNone = FALSE;

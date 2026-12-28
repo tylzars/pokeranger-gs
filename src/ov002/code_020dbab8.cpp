@@ -250,7 +250,7 @@ void CFieldTargetClearState::Leave(CFieldContext *context) {
     mUsesShadow = TRUE;
     ClearSelection();
     context->mUpdateFlags |= FIELD_UPDATE_TOUCH | FIELD_UPDATE_WORLD;
-    *&context->mEventListener = NULL;
+    context->mEventListener = NULL;
     mNoDragFrames = 0;
     mTargetObject = NULL;
     mLineHandle.ClearActors();

@@ -97,10 +97,10 @@ void CCapturePlayer::Init(s32 isFullInit) {
     mLevelUpValues.mShownPowerGain = 0;
     mLevelUpValues.mShownGaugeMaxGain = 0;
     mEarnedPoints = mLevelUpValues.mIsSkipRequested = mLevelUpValues.mIsResultDone = FALSE;
-    mGauge = (*&gPlayerGauge);
+    mGauge = gPlayerGauge;
     mAssistState = CAPTURE_ASSIST_NONE;
     mIsGaugeEmpty = FALSE;
-    mPlayerManage = (*&gCapturePlayerManage);
+    mPlayerManage = gCapturePlayerManage;
     mCommandManage = gCaptureCommandManage;
     number = new NumberActors;
     mDamageNumber = number;
@@ -1629,7 +1629,7 @@ s32 CCapturePlayer::CheckAssistButton() {
     if (gCapturePokemonManage->HasPokemonLeft() == FALSE) {
         return 0;
     }
-    if ((*&gCurrentCaptureContext)->mState != CAPTURE_STATE_NORMAL) {
+    if (gCurrentCaptureContext->mState != CAPTURE_STATE_NORMAL) {
         return 0;
     }
     if (mContext->mIsInputEnabled == FALSE) {
@@ -2801,7 +2801,7 @@ s32 CCapturePlayer::HitPokemonInDelta() {
     hitCount = 0;
     hitBits = 0;
     commandManage = gCaptureCommandManage;
-    iterator.Init((*&gCapturePokemonManage));
+    iterator.Init(gCapturePokemonManage);
     for (pokemon = CCapturePokemonManage::Next(&iterator); pokemon; pokemon = CCapturePokemonManage::Next(&iterator)) {
         isInside = pokemon->mPoints != 0;
         if (isInside != FALSE) {

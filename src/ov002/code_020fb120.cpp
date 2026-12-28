@@ -1223,7 +1223,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             }
             mHeightMotion.mBaseHeight = height;
             TryKnockBackPlayer(0, mPokeParam->mAttackDamage);
-            Vec2WithConstructors fromCamera = GetOffsetBetween(*GetPosition(), *&gFieldContext->mCamera.mCenter);
+            Vec2WithConstructors fromCamera = GetOffsetBetween(*GetPosition(), gFieldContext->mCamera.mCenter);
             if (fromCamera.mX >= -0xa0000 && fromCamera.mX <= 0xa0000 && fromCamera.mY >= -0x80000 &&
                 fromCamera.mX <= 0x80000) {
                 break;

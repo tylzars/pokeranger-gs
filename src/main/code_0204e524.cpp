@@ -176,7 +176,7 @@ void CommuMessageBar::UpdateStatusText() {
     mFlags = mFlags & ~COMMU_MESSAGE_BAR_ALERT;
     messageIndex = -1;
     remaining = 0;
-    isTargetReached = (*&status->mFlags & 0x1000000000000ULL) != 0;
+    isTargetReached = (status->mFlags & 0x1000000000000ULL) != 0;
     if (isTargetReached == FALSE) {
         quest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
         remaining = quest->mTargetCount - gCommuData.mQuestCatchCount;

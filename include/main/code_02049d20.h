@@ -14,6 +14,7 @@
 #define WH_SYSSTATE_FATAL 0xa
 // Error codes of the WH layer (WH_ERRCODE_NO_RADIO in gWhErrorCodeNames).
 #define WH_ERRCODE_NO_RADIO 0x16
+#define WH_ERRCODE_NO_MORE_CHANNEL 0x18
 // Connect modes of WhConnectAsParentTwin (even) and WhConnectAsChild (odd), kept in gWhConnectMode.
 #define WH_CONNECT_MODE_PARENT 0
 #define WH_CONNECT_MODE_CHILD 1

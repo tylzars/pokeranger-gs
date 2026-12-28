@@ -71,7 +71,7 @@ s32 SetDoubleScreenToFieldIndexSyscall(s32 *args) {
 
     index = *args;
     gDoubleScreenContextObject.mSceneControl.mExitSceneId = SCENE_ID_SKY_TO_FIELD;
-    (*&gSkyToFieldIndex) = index;
+    gSkyToFieldIndex = index;
     return 0;
 }
 

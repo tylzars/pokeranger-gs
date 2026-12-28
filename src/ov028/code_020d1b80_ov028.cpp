@@ -181,12 +181,12 @@ void CDemoScene::DrawDemoGraphics() {
     G3X_Reset();
     renderer->Reset();
     renderer->SetCamera(&context->mCamera.mView);
-    Vec2 saved = *&context->mCamera.mView.mPos;
+    Vec2 saved = context->mCamera.mView.mPos;
     Vec2 pos = saved;
     if (IsDemoDualScreenCapture(mContext) == TRUE && mContext->mShowsLowerHalf == FALSE) {
         pos.mY += 0xc0000;
     }
-    *&context->mCamera.mView.mPos = pos;
+    context->mCamera.mView.mPos = pos;
     renderer->SetupMatrices();
     context->Draw();
     CDemoState *state = mState;
@@ -194,7 +194,7 @@ void CDemoScene::DrawDemoGraphics() {
         state->Draw();
     }
     renderer->Draw();
-    *&context->mCamera.mView.mPos = saved;
+    context->mCamera.mView.mPos = saved;
     reg_G3_SWAP_BUFFERS = 1;
 }
 

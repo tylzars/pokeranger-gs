@@ -181,7 +181,7 @@ void StartCaptureIntrusionIcon(CaptureIntrusionIcon *icon, s32 aid) {
     CCommuDataManager *dataManager;
 
     icon->mAid = aid;
-    dataManager = (*&gCommuDataManager);
+    dataManager = gCommuDataManager;
     ownAid = dataManager->GetAid();
     memberAid = icon->mAid;
     if (GetPlayerWrapper(memberAid)->mPlayerSex == 0) {
@@ -288,11 +288,11 @@ BOOL CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
     switch (state) {
         case CAPTURE_DATA_CHANGE_STATE_WAIT_FADE:
             if (mChangeFrames >= 7) {
-                loadManage = (*&gBinaryFileLoadManage);
+                loadManage = gBinaryFileLoadManage;
                 isLoading = loadManage->mQueueReadIndex != loadManage->mQueueWriteIndex;
                 if (isLoading == FALSE) {
                     context->ResetCapture();
-                    if (context->IsSinglePlay() && (*&gCapturePlayerManage)) {
+                    if (context->IsSinglePlay() && gCapturePlayerManage) {
                         gCapturePlayerManage->mPlayers[0]->ResetCombo();
                         gCapturePlayerManage->DisablePichuSupport();
                     }
@@ -302,7 +302,7 @@ BOOL CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
                     soundManager->LoadGroup(GRP_ACT_JUMP_01);
                     soundManager->LoadGroup(GRP_ACT_BREAK_01);
                     soundManager->LoadGroup(GRP_ACT_WARP_02);
-                    if (context->IsSinglePlay() && (*&gCapturePlayerManage) &&
+                    if (context->IsSinglePlay() && gCapturePlayerManage &&
                         gCapturePlayerManage->mPlayers[0]->mPichuSupport != NULL) {
                         soundManager->LoadGroup(GRP_CAP_PARTNER);
                         soundManager->LoadGroup(GRP_ASS_PICHU);
@@ -320,7 +320,7 @@ BOOL CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
             }
             break;
         case CAPTURE_DATA_CHANGE_STATE_WAIT_LOAD:
-            endLoadManage = (*&gBinaryFileLoadManage);
+            endLoadManage = gBinaryFileLoadManage;
             isStillLoading = endLoadManage->mQueueReadIndex != endLoadManage->mQueueWriteIndex;
             if (isStillLoading == FALSE) {
                 gSoundManager.SaveSeventhHeapStateWrapper();

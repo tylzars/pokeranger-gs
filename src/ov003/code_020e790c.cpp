@@ -539,7 +539,7 @@ void CaptureDeltaManage::CloseChain() {
         CCaptureDeltaLine *line = &mLines[index];
         InitCaptureDeltaLine(&mLines[index]);
         mLines[index].mIsClosed = TRUE;
-        points[mSideCount] = *&line->mStart;
+        points[mSideCount] = line->mStart;
         total += styler->mPower;
         index = mNextPlayers[index];
         mSideCount++;

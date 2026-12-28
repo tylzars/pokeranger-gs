@@ -547,7 +547,7 @@ void CDemoObjectManage::UpdateActors(s32 frames) {
             }
         }
         CDemoContext *context = gCurrentDemoContext;
-        Vec2 pos = *&context->mCamera.mView.mPos;
+        Vec2 pos = context->mCamera.mView.mPos;
         s32 limit = pos.mY - 0x60000;
         for (u32 slot = DEMO_OBJECT_SINGLE_COUNT; slot < DEMO_OBJECT_COUNT; slot += DEMO_RISING_GROUP_SIZE) {
             CActor *head = (mActors)[slot];
@@ -589,7 +589,7 @@ void CDemoObjectManage::Draw() {
     }
     context = (gCurrentDemoContext);
     capacity = mCapacity;
-    struct Vec2 cameraPos = *&context->mCamera.mView.mPos;
+    struct Vec2 cameraPos = context->mCamera.mView.mPos;
     for (i = 0; i < mCapacity; i++) {
         actor = (mActors)[i];
         if (actor && actor->mEnabled && AbsValue(cameraPos.mX - actor->GetPosition()->mX) < 0xc0000) {

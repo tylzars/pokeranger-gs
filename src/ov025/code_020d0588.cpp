@@ -14,7 +14,7 @@ void CDoubleScreenContext::Init() {
     CDoubleScreenObjectManage *objectManage;
 
     mSceneControl.mObjectManage = &gDoubleScreenObjectManage;
-    (*&gCurrentDoubleScreenContext) = this;
+    gCurrentDoubleScreenContext = this;
     mActorDataManage.Init(0x40);
     objectManage = mSceneControl.mObjectManage;
     objectManage->InitActors(0x80);

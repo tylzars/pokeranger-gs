@@ -206,7 +206,7 @@ DoubleScreenScriptPlayer::~DoubleScreenScriptPlayer() {
 void LoadBinaryFileTwin(void *file, s32 fileId) {
     CBinaryFileLoadManage *loadManage;
 
-    loadManage = *&gBinaryFileLoadManage;
+    loadManage = gBinaryFileLoadManage;
     loadManage->Load(file, fileId, NULL, 0);
 }
 

@@ -1014,8 +1014,8 @@ BOOL WhStartChannelSearch(void) {
     gWhLowestBusyRatio = 0x65;
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     result = WhMeasureNextChannel(1);
-    if (result == 0x18) {
-        WhSetErrorTwin(0x18);
+    if (result == WH_ERRCODE_NO_MORE_CHANNEL) {
+        WhSetErrorTwin(WH_ERRCODE_NO_MORE_CHANNEL);
         WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return FALSE;
     }
@@ -1041,12 +1041,12 @@ s32 WhMeasureNextChannel(s32 channel) {
     if (allowedChannels == 0) {
         WhSetErrorTwin(WH_ERRCODE_NO_RADIO);
         WhSetSysStateTwin(WH_SYSSTATE_ERROR);
-        return 0x18;
+        return WH_ERRCODE_NO_MORE_CHANNEL;
     }
     while ((allowedChannels & (1 << nextChannel - 1)) == 0) {
         nextChannel = (u16) (nextChannel + 1);
         if (nextChannel > 0x10) {
-            return 0x18;
+            return WH_ERRCODE_NO_MORE_CHANNEL;
         }
     }
     return (u16) WhStartMeasureChannelTwin(WhMeasureChannelCallback, nextChannel);
@@ -1080,7 +1080,7 @@ void WhMeasureChannelCallback(WirelessMessage *message) {
         gWhLowestBusyChannelMask = gWhLowestBusyChannelMask | (1 << measuredChannel - 1);
     }
     result = WhMeasureNextChannel((u16) (measuredChannel + 1));
-    if (result == 0x18) {
+    if (result == WH_ERRCODE_NO_MORE_CHANNEL) {
         WhSetSysStateTwin(WH_SYSSTATE_MEASURECHANNEL);
         return;
     }

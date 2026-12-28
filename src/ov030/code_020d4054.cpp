@@ -184,7 +184,7 @@ void CSignMemoOverwriteState::PrintResultTexts() {
     text->InitBoxes(1);
     text->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, FONT_FILE_15, 0);
     signMessage = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO,
-                                           gSignMemoParamTable.GetMessageIndex((*&gSignMemoContextObject).mSignIndex));
+                                           gSignMemoParamTable.GetMessageIndex(gSignMemoContextObject.mSignIndex));
     text->PrintText(0, 0x80, 0, TEXT_COLOR_WHITE, signMessage, 1);
     text->InitBox(0, 0x10, 2, 0x10, 5, 0x41, -1, 0, 0xe, FONT_FILE_15, 0);
     newCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, MSG_SIGN_MEMO_NEW_ONE);

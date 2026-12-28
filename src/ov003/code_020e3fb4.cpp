@@ -101,7 +101,7 @@ BOOL CCapturePlayer::ExecAssistCommand(CaptureAssistHitArgs *command) {
 
     if (IsCaptureHost()) {
         skillId = command->mSkillIndex;
-        commands = (*&gCaptureCommandManage);
+        commands = gCaptureCommandManage;
         pokemonManage = gCapturePokemonManage;
         skillData = gPokemonSkillTable.GetEntry(skillId);
         statusKind = skillData->mStatusKind;
@@ -174,11 +174,11 @@ BOOL CCapturePlayer::ExecPichuSupportCommand(CaptureSupportHitArgs *command) {
     ActorIterator iterator;
 
     if (IsCaptureHost()) {
-        commands = (*&gCaptureCommandManage);
+        commands = gCaptureCommandManage;
         statusBits = command->mStatusBits;
         duration = command->mStatusDuration;
         damage = command->mDamage;
-        iterator.Init((*&gCapturePokemonManage));
+        iterator.Init(gCapturePokemonManage);
         pokemon = iterator.Next();
         if (pokemon) {
             shortDamage = damage;

@@ -1090,7 +1090,7 @@ void CCommuContext::UpdateQuestProgress() {
     if (!HasAnyBitLongAt(&status->mFlags, 1ULL << 48)) {
         targetCount = quest->mTargetCount;
         if (catchCount >= targetCount) {
-            *&status->mFlags |= 1ULL << 48;
+            status->mFlags |= 1ULL << 48;
         }
     }
     exit = warpPointManage->GetActor(commuData->mAreaMap.mLockedExitIndex);

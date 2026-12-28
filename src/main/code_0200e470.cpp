@@ -181,7 +181,7 @@ struct ActorData *LoadNewData(CActorDataManage *manage, s32 fileId, s32 kindMask
     CBinaryFileLoadManage *loader;
     struct ActorData *data;
 
-    loader = (*&gBinaryFileLoadManage);
+    loader = gBinaryFileLoadManage;
     CBinaryFile file;
     gBinaryFileLoadManage->SetAsync(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
     loader->Load(&file, fileId, NULL, 1);
@@ -287,7 +287,7 @@ BOOL CActorDataManage::UpdateRequests() {
     request = &mRequests[mRequestIndex];
     switch (state) {
         case 0:
-            loader = (*&gBinaryFileLoadManage);
+            loader = gBinaryFileLoadManage;
             loader->Load(&mFile, request->mFileId, NULL, 1);
             mState = 1;
             break;
@@ -306,7 +306,7 @@ BOOL CActorDataManage::UpdateRequests() {
                     mRequestIndex = 0;
                     mState = 0;
                 } else {
-                    nextLoader = (*&gBinaryFileLoadManage);
+                    nextLoader = gBinaryFileLoadManage;
                     nextLoader->Load(&mFile, mRequests[nextIndex].mFileId, NULL, 1);
                     mState = 1;
                 }

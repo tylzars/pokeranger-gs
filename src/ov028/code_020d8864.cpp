@@ -62,7 +62,7 @@ void CDemoSignState::Proc(CDemoContext *contextParam, s32 frames) {
 
     CTutorialManage *tutorial = &gTutorialManage;
     tutorial->UpdateActors(frames);
-    if (((*&gTutorialManage).mFlags & TUTORIAL_FLAG_EMULATING) != 0) {
+    if ((gTutorialManage.mFlags & TUTORIAL_FLAG_EMULATING) != 0) {
         mLine.Update(frames);
     }
     state = mState;

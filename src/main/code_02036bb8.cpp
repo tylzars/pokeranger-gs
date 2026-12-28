@@ -614,7 +614,7 @@ void CEnvEffMassEmitter::AdvanceOrbitParticle(struct MassEmitterParticle *partic
     radiusY = particle->mRadius;
     particle->mOffset.mY = FX_Mul(radiusY, cosValue);
     hasLapped = FALSE;
-    SetOrbitPosition(&sprite->mPosition, particle, *&particle->mOffset, particle->mTiltDegrees);
+    SetOrbitPosition(&sprite->mPosition, particle, particle->mOffset, particle->mTiltDegrees);
     particle->mAngle = particle->mAngle + particle->mAnglePerCall;
     endAngle = particle->mEndAngle;
     angle = particle->mAngle;
@@ -680,7 +680,7 @@ void CEnvEffMassEmitter::AdvanceFastOrbitParticle(struct MassEmitterParticle *pa
     radiusY = particle->mRadius;
     particle->mOffset.mY = FX_Mul(radiusY, cosValue);
     hasLapped = FALSE;
-    SetOrbitPosition(&sprite->mPosition, particle, *&particle->mOffset, particle->mTiltDegrees);
+    SetOrbitPosition(&sprite->mPosition, particle, particle->mOffset, particle->mTiltDegrees);
     particle->mAngle = particle->mAngle + particle->mAnglePerCall;
     endAngle = particle->mEndAngle;
     angle = particle->mAngle;
@@ -721,7 +721,7 @@ void CEnvEffMassEmitter::AdvanceGrowingOrbitParticle(struct MassEmitterParticle 
     particle->mOffset.mX = FX_Mul(radius, sinValue);
     radiusY = particle->mRadius;
     particle->mOffset.mY = FX_Mul(radiusY, cosValue);
-    SetOrbitPosition(&sprite->mPosition, particle, *&particle->mOffset, particle->mTiltDegrees);
+    SetOrbitPosition(&sprite->mPosition, particle, particle->mOffset, particle->mTiltDegrees);
     particle->mAngle = particle->mAngle + particle->mAnglePerCall;
     endAngle = particle->mEndAngle;
     angle = particle->mAngle;
@@ -769,7 +769,7 @@ void CEnvEffMassEmitter::AdvanceSpinningParticle(struct MassEmitterParticle *par
         particle->mOffset.mX = FX_Mul(radius, sinValue);
         radiusY = particle->mRadius;
         particle->mOffset.mY = FX_Mul(radiusY, cosValue);
-        SetOrbitPosition(&sprite->mPosition, particle, *&particle->mOffset, particle->mTiltDegrees);
+        SetOrbitPosition(&sprite->mPosition, particle, particle->mOffset, particle->mTiltDegrees);
         sprite->mSin = FX_SinIdx(particle->mSpinAngle);
         sprite->mCos = FX_CosIdx(particle->mSpinAngle);
         particle->mPositionX += particle->mVelocityX;
@@ -838,7 +838,7 @@ void CEnvEffMassEmitter::AdvanceAreaParticle(struct MassEmitterParticle *particl
                 Vec2 position __attribute__((aligned(4)));
                 position.mX = particle->mPositionX + particle->mOffset.mX;
                 position.mY = particle->mPositionY + particle->mOffset.mY;
-                *&sprite->mPosition = position;
+                sprite->mPosition = position;
                 s32 part = RandFromContext16S32(&gRandContext, 4);
                 mParamRecords[part]->InitTexAnim(&sprite->mTexAnim);
                 mParamRecords[part]->InitFade(&sprite->mFade, 0);
@@ -940,7 +940,7 @@ void CEnvEffMassEmitter::AdvanceFallingParticle(struct MassEmitterParticle *part
     struct Vec3 source;
 
     if (particle->mTimer != 0) {
-        struct Vec2 pos = *&particle->mDriftOffset;
+        struct Vec2 pos = particle->mDriftOffset;
         source.x = pos.mX;
         source.y = 0;
         source.z = pos.mY;
@@ -1001,7 +1001,7 @@ void CEnvEffMassEmitter::AdvanceSlowConvergeParticle(struct MassEmitterParticle 
         particle->mOffset.mX += particle->mVelocityX;
         particle->mOffset.mY += particle->mVelocityY;
 
-        struct Vec2 pos = *&particle->mOffset;
+        struct Vec2 pos = particle->mOffset;
         MtxFx43 mtx;
         struct Vec3 dst;
         struct Vec3 src;
@@ -1041,7 +1041,7 @@ void CEnvEffMassEmitter::AdvanceSlowConvergeParticle(struct MassEmitterParticle 
         particle->mOffset.mX = FX_Mul(particle->mRadius, FX_SinCosTable_[idx]);
         particle->mOffset.mY = FX_Mul(particle->mRadius, FX_SinCosTable_[idx + 1]);
 
-        struct Vec2 pos = *&particle->mOffset;
+        struct Vec2 pos = particle->mOffset;
         MtxFx43 mtx;
         struct Vec3 dst;
         struct Vec3 src;
@@ -1080,7 +1080,7 @@ void CEnvEffMassEmitter::AdvanceFastConvergeParticle(struct MassEmitterParticle 
         particle->mOffset.mX += particle->mVelocityX;
         particle->mOffset.mY += particle->mVelocityY;
 
-        struct Vec2 pos = *&particle->mOffset;
+        struct Vec2 pos = particle->mOffset;
         MtxFx43 mtx;
         struct Vec3 dst;
         struct Vec3 src;
@@ -1122,7 +1122,7 @@ void CEnvEffMassEmitter::AdvanceFastConvergeParticle(struct MassEmitterParticle 
         particle->mOffset.mX = FX_Mul(particle->mRadius, FX_SinCosTable_[idx]);
         particle->mOffset.mY = FX_Mul(particle->mRadius, FX_SinCosTable_[idx + 1]);
 
-        struct Vec2 pos = *&particle->mOffset;
+        struct Vec2 pos = particle->mOffset;
         MtxFx43 mtx;
         struct Vec3 dst;
         struct Vec3 src;
@@ -1169,7 +1169,7 @@ void CEnvEffMassEmitter::AdvanceFaintConvergeParticle(struct MassEmitterParticle
     if (particle->mTimer != 0) {
         particle->mOffset.mX = particle->mOffset.mX + particle->mVelocityX;
         particle->mOffset.mY = particle->mOffset.mY + particle->mVelocityY;
-        SetOrbitPosition(&sprite->mPosition, particle, *&particle->mOffset, particle->mTiltDegrees);
+        SetOrbitPosition(&sprite->mPosition, particle, particle->mOffset, particle->mTiltDegrees);
         timer = particle->mTimer;
         if (timer == 1) {
             if (sprite->mFade.Advance(0) == 1) {
@@ -1200,7 +1200,7 @@ void CEnvEffMassEmitter::AdvanceFaintConvergeParticle(struct MassEmitterParticle
         radiusY = particle->mRadius;
         cosValue = FX_SinCosTable_[index + 1];
         particle->mOffset.mY = FX_Mul(radiusY, cosValue);
-        SetOrbitPosition(&sprite->mPosition, particle, *&particle->mOffset, particle->mTiltDegrees);
+        SetOrbitPosition(&sprite->mPosition, particle, particle->mOffset, particle->mTiltDegrees);
         offsetX = particle->mOffset.mX;
         duration = particle->mTimer + 8 << 0xc;
         particle->mVelocityX = -(s32) ((((s64) offsetX << 0xc) / duration));
@@ -1352,9 +1352,9 @@ void CEnvEffMassEmitter::AdvanceFlashingOrbitParticle(struct MassEmitterParticle
     particle->mOffset.mX = FX_Mul(particle->mRadius, sin);
     particle->mOffset.mY = FX_Mul(particle->mRadius, cos);
 
-    Vec2WithConstructors rotated __attribute__((aligned(4))) = TiltVector(*&particle->mOffset, particle->mTiltDegrees);
+    Vec2WithConstructors rotated __attribute__((aligned(4))) = TiltVector(particle->mOffset, particle->mTiltDegrees);
     Vec2WithConstructors position = AddVectors(*(Vec2 *) particle, rotated);
-    *&sprite->mPosition = position;
+    sprite->mPosition = position;
     if (particle->mIsFading == FALSE) {
         particle->mAngle += particle->mAnglePerCall;
         u16 endLimit = particle->mEndAngle + particle->mAnglePerCall;
@@ -1411,7 +1411,7 @@ void CEnvEffMassEmitter::AdvanceGrowingFlashingOrbitParticle(struct MassEmitterP
     particle->mOffset.mX = FX_Mul(radius, sinValue);
     radiusY = particle->mRadius;
     particle->mOffset.mY = MUL_FIXED12_ROUNDED(radiusY, cosValue);
-    SetOrbitPosition(&sprite->mPosition, particle, *&particle->mOffset, particle->mTiltDegrees);
+    SetOrbitPosition(&sprite->mPosition, particle, particle->mOffset, particle->mTiltDegrees);
     particle->mAngle = particle->mAngle + particle->mAnglePerCall;
     endAngle = particle->mEndAngle;
     angle = particle->mAngle;
@@ -1469,7 +1469,7 @@ void CEnvEffMassEmitter::AdvanceRadialParticle(struct MassEmitterParticle *parti
     particle->mOffset.mX = FX_Mul(particle->mRadius, sin);
     particle->mOffset.mY = FX_Mul(particle->mRadius, cos);
 
-    struct Vec2 pos = *&particle->mOffset;
+    struct Vec2 pos = particle->mOffset;
     MtxFx43 mtx;
     struct Vec3 dst;
     struct Vec3 src;
@@ -1535,7 +1535,7 @@ void CEnvEffMassEmitter::AdvanceFadingRadialParticle(struct MassEmitterParticle 
     particle->mOffset.mX = FX_Mul(particle->mRadius, sin);
     particle->mOffset.mY = FX_Mul(particle->mRadius, cos);
 
-    struct Vec2 pos = *&particle->mOffset;
+    struct Vec2 pos = particle->mOffset;
     MtxFx43 mtx;
     struct Vec3 dst;
     struct Vec3 src;

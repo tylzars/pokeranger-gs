@@ -241,7 +241,7 @@ void CSkyContext::Init(CScene *scene) {
     mShotObjectManage = &gSkyShotObjectManage;
     mAreaTriggers = &gSkyAreaTriggerList;
     ClearUnusedString();
-    (*&gCurrentSkyContext) = this;
+    gCurrentSkyContext = this;
     mActorDataManage.Init(0x80);
     envEffects = mEnvEffectManage;
     envEffects->InitActors(0x80);

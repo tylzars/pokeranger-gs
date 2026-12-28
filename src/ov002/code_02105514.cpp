@@ -230,7 +230,7 @@ s32 FieldEventRectManage::SetRect(s32 left, s32 top, s32 width, s32 height, s32 
 s32 FieldMapScript::Load(s32 fileId) {
     CBinaryFileLoadManage *loadManage;
 
-    loadManage = *&gBinaryFileLoadManage;
+    loadManage = gBinaryFileLoadManage;
     loadManage->Load(this, fileId, NULL, 0);
     return 1;
 }

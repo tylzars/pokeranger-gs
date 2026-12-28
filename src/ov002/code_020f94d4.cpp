@@ -213,7 +213,7 @@ void CFieldPokemon::Update(s32 elapsedFrames) {
     }
     if (mIsPartnerShown != 0) {
         context = gFieldContext;
-        Vec2 cameraCenter = *&context->mCamera.mCenter;
+        Vec2 cameraCenter = context->mCamera.mCenter;
         if (AbsValue(cameraCenter.mX - GetPosition()->mX) < 0xc0000 &&
             AbsValue(cameraCenter.mY - GetPosition()->mY) < 0xa0000) {
             gFieldTouchManage.Add(&mTouchable, TRUE);
@@ -247,7 +247,7 @@ static inline BOOL IsPointInRect(const RectS32 &rect, const struct Vec2 &point) 
 }
 
 BOOL CFieldPokemon::IsTouchHit(s32 x, s32 y) {
-    RectS32 touchRect = *&mTouchRect;
+    RectS32 touchRect = mTouchRect;
     s32 height;
 
     touchRect.mX += GetPosition()->mX;
@@ -409,7 +409,7 @@ static inline void MeasureDistance(const Vec2 &from, Vec2 to) {
 }
 
 void CFieldPokemon::UpdateFadeMove(s32 elapsedFrames) {
-    Vec2 cur = *&mShownPosition;
+    Vec2 cur = mShownPosition;
     Vec2 target = mMover.mPosition;
     CFieldPlayer *player = gFieldContext->GetPlayer(0);
     MeasureDistance(target, *player->GetPosition());
@@ -458,7 +458,7 @@ void CFieldPokemon::UpdateFadeMove(s32 elapsedFrames) {
 }
 
 void CFieldPokemon::UpdateStretchMove(s32 elapsedFrames) {
-    Vec2 cur = *&mShownPosition;
+    Vec2 cur = mShownPosition;
     Vec2 target = mMover.mPosition;
     CFieldPlayer *player = gFieldContext->GetPlayer(0);
     MeasureDistance(target, *player->GetPosition());
@@ -528,7 +528,7 @@ static inline void MeasureDistanceTwin(const Vec2 &from, const Vec2 &to) {
 }
 void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
     CFieldContext *context = gFieldContext;
-    Vec2 cur = *&mShownPosition;
+    Vec2 cur = mShownPosition;
     Vec2 dst = mMover.mPosition;
     CFieldPlayer *player = context->GetPlayer(0);
     Vec2 pos = *(player->GetPosition());
@@ -552,7 +552,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
             }
             break;
         case SHOWN_MOVE_SWITCH:
-            *&mShownPosition = mMover.mPosition;
+            mShownPosition = mMover.mPosition;
             mFieldFlags = mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
             CActor::SetAnim(POKEMON_ANIM_APPEAR, 1);
             mShownMoveState = SHOWN_MOVE_IN;
@@ -609,7 +609,7 @@ void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
             mShownMoveFrames -= elapsedFrames;
             mHopPosition.mX += mHopXPerFrame * elapsedFrames;
             mHopPosition.mY += mHopYPerFrame * elapsedFrames;
-            *&mShownPosition = *&mHopPosition;
+            mShownPosition = mHopPosition;
             if (mShownMoveFrames > 0) {
                 return;
             }

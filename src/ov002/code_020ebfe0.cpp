@@ -33,7 +33,7 @@ void CFieldFollowTrail::ComputeNextPosition(struct Vec2 *position, struct Vec2 *
         if (y == 0 && diffY != 0) {
             y = diffY;
         }
-        *&nextPoint = Vec2WithConstructors(position->mX + x, position->mY + y);
+        nextPoint = Vec2WithConstructors(position->mX + x, position->mY + y);
     }
     if (keepsGap == TRUE &&
         ComputeApproxLength(nextPoint.mX - followedPosition->mX, nextPoint.mY - followedPosition->mY) < minGap) {

@@ -6,7 +6,6 @@
 struct WirelessHelperWork;
 
 // Errors of the wireless helper that follow WH_ERRCODE_NO_RADIO (WirelessHelperWork.mError, BeaconDownload.mErrorCode)
-#define WH_ERRCODE_NO_MORE_CHANNEL 0x18
 #define WH_ERRCODE_PIPE_ERROR 0x19
 // The work block of the wireless connection helper.
 struct WirelessHelperWork {

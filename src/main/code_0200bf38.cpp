@@ -277,7 +277,7 @@ void TexturePool::Init(s32 banks) {
     charData.mMappingType = 0;
     charData.mCharacterFmt = 0;
     charData.mH = 2;
-    (*&gRampTexture) = CreateTexture(&charData, 1, 1);
+    gRampTexture = CreateTexture(&charData, 1, 1);
 }
 
 TexturePoolBlock::TexturePoolBlock() {

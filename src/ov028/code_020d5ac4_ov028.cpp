@@ -633,7 +633,7 @@ s32 CDemoLargeBmpMapLayerPlane::SetupDraw(s32 depth, struct Vec2 *position) {
     struct Camera *view = (struct Camera *) position;
     u8 rotation[48];
 
-    Vec2 offset = *&view->mPos;
+    Vec2 offset = view->mPos;
     offset.mX -= 0x80000;
     offset.mY -= 0x60000;
     MTX_Identity43_(&mMatrix);

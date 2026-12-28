@@ -112,7 +112,7 @@ void CDoubleScreenObject::UpdateMoveBySpeed() {
     delta.mX = mGoal.mX - position.mX;
     delta.mY = mGoal.mY - position.mY;
     if (GetVectorLength(delta) <= mSpeed) {
-        position = *&mGoal;
+        position = mGoal;
         mState = DOUBLE_SCREEN_STATE_IDLE;
     } else {
         s32 angleIndex = FX_Atan2Idx(delta.mY, delta.mX) >> 4 << 1;

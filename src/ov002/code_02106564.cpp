@@ -212,7 +212,7 @@ BOOL CFieldUpper::LoadNextScreen(BOOL isBlocking) {
     CUpperScreenBase *doneScreen;
 
     screenKind = mNextScreenKind;
-    loadManage = (*&gBinaryFileLoadManage);
+    loadManage = gBinaryFileLoadManage;
     if (mScreenKind == screenKind) {
         sameScreen = mScreen;
         if (sameScreen->mCanReload != FALSE) {

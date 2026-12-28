@@ -268,7 +268,7 @@ s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams
 s32 LoadBinaryFile(void *file, s32 fileId) {
     CBinaryFileLoadManage *loadManage;
 
-    loadManage = (*&gBinaryFileLoadManage);
+    loadManage = gBinaryFileLoadManage;
     return loadManage->Load(file, fileId, NULL, 0);
 }
 

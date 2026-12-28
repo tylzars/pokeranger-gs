@@ -305,7 +305,7 @@ void CSignMemoListState::LoadBackgrounds() {
     mBgFiles.mBg = bgNo;
     LoadBgFiles(&mBgFiles, FILE_SIGN_MEMO_LIST_BG_CHARS, FILE_SIGN_MEMO_LIST_BG_PALETTE, FILE_SIGN_MEMO_LIST_BG_SCREEN);
     UploadBgFiles(&mBgFiles);
-    canEdit = ((*&gCurrentSignMemoContext)->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
+    canEdit = (gCurrentSignMemoContext->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
     if (canEdit == FALSE) {
         QueueScreenRect(VRAM_TRANSFER_MAIN_BG3_SCREEN, 0, 0x1b, 0xa, 0x14, 0xc, 3);
     }
@@ -313,7 +313,7 @@ void CSignMemoListState::LoadBackgrounds() {
     bgFiles.mBg = 1;
     bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_SIGN_MEMO_LIST_SLOTS_SCREEN, NULL);
     DC_StoreAll();
-    canEditAgain = ((*&gCurrentSignMemoContext)->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
+    canEditAgain = (gCurrentSignMemoContext->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
     if (canEditAgain == TRUE) {
         count = mSignCount;
         tileX = (count & 3) * 6 + 3;
@@ -535,7 +535,7 @@ void CSignMemoListState::SetupPreviewLine() {
     }
     window = &mWindows[index];
     slot = window->mSignIndex;
-    Vec2 pos = *&window->mCenterOffset;
+    Vec2 pos = window->mCenterOffset;
     mPreviewLine.mCenterOffset = pos;
     LoadMemoImage(&mPreviewLine, gSaveData.GetBlock(), slot, pos);
 }

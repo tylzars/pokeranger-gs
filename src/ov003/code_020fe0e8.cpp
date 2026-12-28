@@ -95,7 +95,7 @@ s32 SetCaptureScriptValueSyscall(s32 *args) {
 }
 
 s32 GetCaptureScriptValueSyscall(void) {
-    return *&gCurrentCaptureContext->mScriptValue;
+    return gCurrentCaptureContext->mScriptValue;
 }
 
 static inline CCapturePlayer *GetOwnCapturePlayer(void) {

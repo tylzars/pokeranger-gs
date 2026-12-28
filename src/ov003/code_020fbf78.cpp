@@ -266,7 +266,7 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
             }
             break;
         case CAPTURE_RECOVERY_STEP_GAUGE:
-            if ((((*&gPlayerGauge)))->IsValueEffectPlaying() == FALSE) {
+            if (((gPlayerGauge))->IsValueEffectPlaying() == FALSE) {
                 frames = mReleaseFrames + 1;
                 mReleaseFrames = frames;
                 if (frames == 3) {
@@ -275,7 +275,7 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
                     recoveryActor = mRecoveryActor;
                     recoveryActor->Disable();
                     gSoundManager.StopSeqArc(SE_ACT_ELECTRIC_04, 0);
-                    gauge = (*&gPlayerGauge);
+                    gauge = gPlayerGauge;
                     if (gauge->IsValueEffectPlaying() == FALSE) {
                         gauge->mStateFrames = 0;
                         gauge->SetState(PLAYER_GAUGE_STATE_HIDING);

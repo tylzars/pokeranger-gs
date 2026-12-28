@@ -44,7 +44,7 @@ s32 MoveCameraToTargetSyscall(struct MoveCameraToTargetSyscallArgs *args) {
 
     position.mX = targetPosition.mX + (offsetX << 0xc);
     position.mY = targetPosition.mY + (offsetY << 0xc);
-    gFieldContext->mCamera.MoveTo(*&position, frames);
+    gFieldContext->mCamera.MoveTo(position, frames);
     return 0;
 }
 
@@ -96,7 +96,7 @@ s32 MoveCameraToClearPokemonSyscall(struct MoveCameraToClearPokemonSyscallArgs *
 
     position.mX = pokemonPosition.mX + (offsetX << 0xc);
     position.mY = pokemonPosition.mY + (offsetY << 0xc);
-    gFieldContext->mCamera.MoveTo(*&position, frames);
+    gFieldContext->mCamera.MoveTo(position, frames);
     return 0;
 }
 

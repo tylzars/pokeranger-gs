@@ -1368,7 +1368,7 @@ s32 MoveCameraBySpeedSyscall(struct SpeedPositionSyscallArgs *args) {
     speed = args->mSpeed;
     target.mX = pointX << 0xc;
     target.mY = pointY << 0xc;
-    context->mCamera.MoveTo(*&target, (GetVectorLength(SubVectors(*&target, *&context->mCamera.mCenter)) / speed));
+    context->mCamera.MoveTo(target, (GetVectorLength(SubVectors(target, context->mCamera.mCenter)) / speed));
     return 0;
 }
 
@@ -1902,7 +1902,7 @@ s32 WaitPartyLoadSyscall(void) {
     CFieldPlayer *playerNow;
 
     isLoading = gFieldContext->IsPartyLoading();
-    if (isLoading == FALSE && (*&gIsRidePartyLoadPending) != FALSE) {
+    if (isLoading == FALSE && gIsRidePartyLoadPending != FALSE) {
         context = gFieldContext;
         player = context->GetPlayer(-1);
         gFieldPartyManage.PlaceAt(player->GetPosition());
@@ -1912,7 +1912,7 @@ s32 WaitPartyLoadSyscall(void) {
             playerNow = context->GetPlayer(-1);
             partner->SetPosition(playerNow->GetPosition());
         }
-        (*&gIsRidePartyLoadPending) = FALSE;
+        gIsRidePartyLoadPending = FALSE;
     }
     return isLoading;
 }

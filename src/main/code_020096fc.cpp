@@ -108,7 +108,7 @@ void UploadBgExtPltt(s32 screen, void *src, s32 offset, s32 size) {
 }
 
 void DisplaySystem::Init() {
-    (*&GXi_DmaId) = 3;
+    GXi_DmaId = 3;
     GX_Init();
     G3X_Init();
     GXx_SetMasterBrightness_((vu16 *) 0x400006c, 0x10);

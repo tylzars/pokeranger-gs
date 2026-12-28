@@ -176,7 +176,7 @@ s32 SetDemoToFieldSceneSyscall(s32 *args) {
 
     index = *args;
     gCurrentDemoContext->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
-    *&gSkyToFieldIndex = index;
+    gSkyToFieldIndex = index;
     return 0;
 }
 

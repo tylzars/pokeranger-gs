@@ -519,7 +519,7 @@ void CPokemonSkill::CreateShadows(struct ActorData *actorData, s32 polygonId, s3
         mShadows[i].SetAnim(1, 0);
         mShadows[i].mAlpha = 0x10;
         mShadows[i].mSortOffsetY = -0x120;
-        *&mShadows[i].mDrawImp.mPolygonId = polygonId;
+        mShadows[i].mDrawImp.mPolygonId = polygonId;
     }
 }
 
@@ -1231,7 +1231,7 @@ void CPokemonSkill::LaunchEffectAtTarget(s32 angle) {
     effect = (CActorEffectPokemonSkill *) ((u8 *) effects + offset);
     effect->SetPositionXY(point.mX, point.mY);
     skillData = mSkillData;
-    SetMoveState(this, skillData->mSpeed, *&point, *&mTargetPos, skillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
+    SetMoveState(this, skillData->mSpeed, point, mTargetPos, skillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
     SetEffectParams((CActorEffectPokemonSkill *) ((u8 *) effects + offset));
     dataAgain = mSkillData;
     launched = (CActorEffectPokemonSkill *) ((u8 *) effects + offset);
