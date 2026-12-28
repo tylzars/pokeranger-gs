@@ -15,7 +15,7 @@ CActorDataManage::~CActorDataManage() {
 }
 
 void CActorDataManage::Init(s32 count) {
-    struct ActorData **oldData __attribute__((aligned(4)));
+    struct ActorData **oldData;
     struct ActorData **newData;
     struct ActorDataRequest *oldRequests;
     struct ActorDataRequest *newRequests;

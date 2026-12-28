@@ -337,7 +337,7 @@ static const s32 gSignMemoLineColors[8][3] = {
 };
 
 void CSignMemoInputState::UpdateLineColor(s32 mode) {
-    s32 whiteCount __attribute__((aligned(4)));
+    s32 whiteCount;
     s32 whiteStep;
     s32 whiteLevel;
     s32 cycleCount;

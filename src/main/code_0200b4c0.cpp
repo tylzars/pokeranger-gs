@@ -211,7 +211,7 @@ void OamBuffer::Reset() {
 }
 
 void OamBuffer::Clear(s32 clearReserved) {
-    s32 count __attribute__((aligned(4)));
+    s32 count;
     s32 i;
 
     count = 0x80;

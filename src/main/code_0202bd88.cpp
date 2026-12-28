@@ -103,7 +103,7 @@ void CEnvEffectLenzFlare::InitParticles(s32 unused) {
 void CEnvEffectLenzFlare::Setup(void *setupData) {
     struct EnvParticleSetup *setup = (struct EnvParticleSetup *) setupData;
     s32 i;
-    struct EnvEffectParamRecord *record __attribute__((aligned(4)));
+    struct EnvEffectParamRecord *record;
 
     mSourcePoint.x = 0x100000;
     mSourcePoint.z = 0;

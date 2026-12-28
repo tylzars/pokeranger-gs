@@ -74,7 +74,7 @@ void NNS_SndHandleReleaseSeq(NNSSndHandle *handle) {
 }
 
 s32 CountSeqPlayersBySeqNo(s32 seqNo) {
-    s32 count __attribute__((aligned(4)));
+    s32 count;
     s32 player;
     s32 seqType;
     s32 playerSeqNo;

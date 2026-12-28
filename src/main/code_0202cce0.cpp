@@ -14,7 +14,7 @@ CEnvEffectRain::CEnvEffectRain() {
 }
 
 void CEnvEffectRain::Reset() {
-    s32 part __attribute__((aligned(4)));
+    s32 part;
 
     CEnvEffectBase::Reset();
     part = 0;

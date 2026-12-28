@@ -602,7 +602,7 @@ void CDemoLargeBmpMap::AddDrawablesAt(struct Vec2 *center) {
 void CDemoLargeBmpMap::AddDrawables(s32 x, s32 y, s32 unused) {
     s32 index;
     s32 layer;
-    struct DemoLargeBmpMapObject *object __attribute__((aligned(4)));
+    struct DemoLargeBmpMapObject *object;
     CDemoLargeBmpMap *map;
 
     object = mObjects;

@@ -2245,7 +2245,7 @@ s32 AbsorbPartySyscall(s32 *args) {
     s32 absorbMask;
     SaveBlock *block;
     s32 mask;
-    SaveData *saveData __attribute__((aligned(4)));
+    SaveData *saveData;
 
     saveData = &gSaveData;
     mask = *args;
@@ -2275,7 +2275,7 @@ s32 AbsorbPartySyscall(s32 *args) {
 }
 
 s32 AbsorbWholePartySyscall(void) {
-    SaveData *saveData __attribute__((aligned(4)));
+    SaveData *saveData;
     CFieldAuthoringEventState *state;
     s32 mask;
 
@@ -2302,7 +2302,7 @@ void IsAbsorbChangePendingSyscall(void) {
 }
 
 s32 ReleaseAbsorbedPartySyscall(s32 *args) {
-    SaveData *saveData __attribute__((aligned(4)));
+    SaveData *saveData;
     s32 releaseMask;
     CFieldAuthoringEventState *state;
 

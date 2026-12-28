@@ -539,7 +539,7 @@ void CMultiPlayLevelUpScene::RefreshValues() {
 }
 
 void CMultiPlayLevelUpScene::InitRowRects() {
-    s32 i __attribute__((aligned(4)));
+    s32 i;
     s32 y;
 
     i = 0;

@@ -31,7 +31,7 @@ void CEnvEffectEventSign::Reset() {
 
 void CEnvEffectEventSign::Setup(void *data) {
     struct EnvParticleSetup *setup = (struct EnvParticleSetup *) data;
-    s32 i __attribute__((aligned(4)));
+    s32 i;
 
     mUnused100 = setup->mUnused28;
     i = 0;

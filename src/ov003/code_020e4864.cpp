@@ -511,7 +511,7 @@ BOOL DoSegmentBoundsOverlap(Segment first, Segment second) {
     s32 firstEndY;
     s32 secondEndX;
     s32 firstStartX;
-    s32 firstEndX __attribute__((aligned(4)));
+    s32 firstEndX;
 
     firstEndX = first.mEnd.mX;
     firstStartX = first.mStart.mX;
@@ -944,7 +944,7 @@ BOOL CCaptureStylerLine::FindLinkedCrossing(struct Segment *segment, s32 otherCo
 }
 
 void CCaptureStylerLine::TakeLoopSegments(Segment *outSegments) {
-    s32 count __attribute__((aligned(4)));
+    s32 count;
     s32 startIndex;
     u32 capacity;
     s32 firstCount;

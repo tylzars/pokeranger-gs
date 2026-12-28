@@ -228,7 +228,7 @@ void SkyCamera::StartPitchChange(s32 goalPitch, s32 frameCount) {
 }
 
 void CSkyContext::Init(CScene *scene) {
-    CSkyEnvEffectManage *envEffects __attribute__((aligned(4)));
+    CSkyEnvEffectManage *envEffects;
     CSkyEnemyObjectManage *enemies;
     CSkyShotObjectManage *shots;
     u32 index;

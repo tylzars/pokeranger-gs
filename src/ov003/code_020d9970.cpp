@@ -35,7 +35,7 @@ s32 CCaptureUpperPokemonScreen::LoadScreen() {
 }
 
 void CCaptureUpperPokemonScreen::ReleaseScreen() {
-    s32 index __attribute__((aligned(4)));
+    s32 index;
 
     gMessageFiles.Unload(MESSAGE_FILE_POKEMON_NAMES);
     gMessageFiles.Unload(MESSAGE_FILE_ASSIST_KINDS);

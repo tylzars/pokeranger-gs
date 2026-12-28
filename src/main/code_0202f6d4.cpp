@@ -15,7 +15,7 @@ CEnvEfParamPrim::CEnvEfParamPrim() {
 }
 
 void CEnvEfParamPrim::Reset() {
-    s32 zero __attribute__((aligned(4)));
+    s32 zero;
 
     zero = 0;
     mDrawSortKey = zero;

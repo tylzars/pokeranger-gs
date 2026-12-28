@@ -844,7 +844,7 @@ s32 gSoloQuestId = -1;
 
 // non-matching: order
 void CCommuScene::OpenFirstScene() {
-    s32 questId __attribute__((aligned(4)));
+    s32 questId;
     CCommuDataManager *commuDataManager;
     CCommuFieldUpper *releasedUpper;
     CCommuFieldUpper *initedUpper;

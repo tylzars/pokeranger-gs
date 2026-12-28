@@ -17,7 +17,7 @@ const DemoMenuLine gDemoSaveMenuLines[6] = {
     {0, 0xa9, MSG_NEW_GAME_TOUCH_HEADING, TEXT_COLOR_WHITE}, {0x80, 0x2d, -1, TEXT_COLOR_BLACK}};
 
 void DemoMenu::PrintTexts() {
-    CBGText *text __attribute__((aligned(4)));
+    CBGText *text;
     s32 index;
     const RectS16 *rect;
     s32 charOffset;

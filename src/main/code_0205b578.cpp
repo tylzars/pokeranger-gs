@@ -80,7 +80,7 @@ void CPlayerMapLocation::SubmitDraw(IDrawableListener *listener) {
 }
 
 void CPlayerMapLocation::AddFrame(struct CommandListWriter *writer) {
-    s16 x __attribute__((aligned(4)));
+    s16 x;
     s16 y;
     s32 left;
     s32 bottom;

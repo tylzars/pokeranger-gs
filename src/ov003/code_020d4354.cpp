@@ -22,7 +22,7 @@ CaptureComboCounter::~CaptureComboCounter() {}
 
 void CaptureComboCounter::Init() {
     CActorDataManage *dataManage = &gCaptureActorDataManage;
-    s32 index __attribute__((aligned(4)));
+    s32 index;
     NumberActors *numbers;
     ActorData *actorData;
     class CActor *symbolActor;
