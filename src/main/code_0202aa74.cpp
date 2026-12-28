@@ -7,6 +7,7 @@
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
 #include "main/alloc_memory.h"
+#include "env_effect_ids.h"
 
 const struct StormSmokeScalePreset gStormAnimRows[1] = {{2, 0x18, 0, 0}};
 const struct ScaleLimits gStormScaleLimits[1] = {{0x1000, 0x1000, 0x1000, 0x399}};
@@ -144,7 +145,7 @@ void CEnvEffectStorm::Setup(void *setupData) {
         }
         group++;
     }
-    SetEffectId(0xf0);
+    SetEffectId(ENV_EFFECT_STORM);
     BuildSpiralPoints();
     mIsTimerStarted = FALSE;
 }
@@ -174,15 +175,15 @@ void CEnvEffectStorm::Update(u32 elapsed) {
     }
     timerForSmoke = mTimer;
     if (timerForSmoke % 0x3c == 0x1e) {
-        gEnvEffectManage.AddEffect(0xff);
+        gEnvEffectManage.AddEffect(ENV_EFFECT_STORM_SMOKE_BIG);
     }
     timerForSecondSmoke = mTimer;
     if (timerForSecondSmoke % 0x3c == 0x3b) {
-        gEnvEffectManage.AddEffect(0x101);
+        gEnvEffectManage.AddEffect(ENV_EFFECT_STORM_SMOKE_SMALL);
     }
     timerForEdge = mTimer;
     if (timerForEdge % 0x14 == 0x13) {
-        gEnvEffectManage.AddEffect(0x100);
+        gEnvEffectManage.AddEffect(ENV_EFFECT_STORM_EDGE);
     }
     timer = mTimer;
     if (timer != 0) {

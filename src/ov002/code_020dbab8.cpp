@@ -15,6 +15,7 @@
 #include "sound_ids.h"
 #include "mi_memory.h"
 #include "message_files.h"
+#include "env_effect_ids.h"
 
 CFieldTargetClearState gFieldTargetClearState;
 
@@ -853,7 +854,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
                 gScreenFaders.StartFadeOut(0, 0x10, 1);
                 mUsesSingleScreenFade = TRUE;
             } else {
-                gEnvEffectManage.AddEffect(0x102);
+                gEnvEffectManage.AddEffect(ENV_EFFECT_BLACK_FILTER);
                 gEnvEffectManage.mIsFadeOutRequested = TRUE;
                 *(s32 *) &gEnvEffectManage.mFadeRequestValue = 0x10;
                 mFadeSortOffsetY = 0x901;
@@ -870,7 +871,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
             if (fadeKind == 0) {
                 gScreenFaders.StartFadeOut(0, 0x10, 1);
             } else {
-                gEnvEffectManage.AddEffect(0x102);
+                gEnvEffectManage.AddEffect(ENV_EFFECT_BLACK_FILTER);
                 gEnvEffectManage.mIsFadeOutRequested = TRUE;
                 *(s32 *) &gEnvEffectManage.mFadeRequestValue = 0x10;
                 mFadeSortOffsetY = 0x901;
@@ -897,7 +898,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
                 gScreenFaders.StartFadeIn(0, 0x10, 1);
                 mIsOthersSwitchPending = TRUE;
             } else {
-                gEnvEffectManage.StopEffect(0x102, -1);
+                gEnvEffectManage.StopEffect(ENV_EFFECT_BLACK_FILTER, -1);
                 gEnvEffectManage.mIsFadeInRequested = TRUE;
                 *(s32 *) &gEnvEffectManage.mFadeRequestValue = 0x20;
             }
@@ -906,7 +907,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
             if (fadeKind == 0) {
                 gScreenFaders.StartFadeIn(0, 0x10, 1);
             } else {
-                gEnvEffectManage.StopEffect(0x102, -1);
+                gEnvEffectManage.StopEffect(ENV_EFFECT_BLACK_FILTER, -1);
                 gEnvEffectManage.mIsFadeInRequested = TRUE;
                 *(s32 *) &gEnvEffectManage.mFadeRequestValue = 0x20;
             }
@@ -930,7 +931,7 @@ void CFieldTargetClearState::ResetWork() {
     MIi_CpuClear16(0, &mWork, 0x224);
     MIi_CpuClear16(0, &mIsPokemonInfoRequested, 0x10);
     for (j = 0; j < 4; j++) {
-        mWork.mEffects.mPointEffects[j].mEffectId = 0xc2;
+        mWork.mEffects.mPointEffects[j].mEffectId = ENV_EFFECT_POINT_EFFECT_NONE;
     }
     mTargetObject = NULL;
     mIsPokemonTouched = FALSE;
@@ -1377,7 +1378,7 @@ void CFieldTargetClearState::CreateLineActors() {
     CActor *actor;
     EnvEffectManage *manager = &gEnvEffectManage;
 
-    data = (ActorData *) manager->GetEffectActorData(0x10d);
+    data = (ActorData *) manager->GetEffectActorData(ENV_EFFECT_LINE_ACTOR_DATA);
     sortKey = 0x1000;
     for (i = 0; i < 0x11; i++) {
         actor = manager->mCache.TakeActor();
@@ -1915,9 +1916,9 @@ void CFieldTargetClearState::SpawnClearEffect(s32 effectId, struct Vec2 position
         case 0xb8:
         case 0xb9:
             if ((GetPokemonSide() & 2) == 0) {
-                params.mEffectId = 0xe6;
+                params.mEffectId = ENV_EFFECT_CLEAR_FROM_ABOVE;
             } else {
-                params.mEffectId = 0xe4;
+                params.mEffectId = ENV_EFFECT_CLEAR_FROM_BELOW;
             }
             break;
     }

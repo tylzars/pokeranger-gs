@@ -1,6 +1,7 @@
 #include "ov003/code_02102428.h"
 #include "ov003/code_0211a6a8.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 CSkyNormalState gSkyNormalState;
 
@@ -44,9 +45,9 @@ void CSkyNormalState::Proc(CSkyContext *context, s32 frames) {
     mPlayerControl.Update(skyContext);
 
     struct Vec3 angles = gSkyCameras[0].mAngles;
-    gEnvEffectManage.SetEffectAngleX(5, (u16) angles.x, -1);
-    gEnvEffectManage.SetEffectAngleY(5, (u16) angles.y, -1);
-    gEnvEffectManage.SetEffectAngleZ(5, (u16) angles.z, -1);
+    gEnvEffectManage.SetEffectAngleX(ENV_EFFECT_SKY_GROUP, (u16) angles.x, -1);
+    gEnvEffectManage.SetEffectAngleY(ENV_EFFECT_SKY_GROUP, (u16) angles.y, -1);
+    gEnvEffectManage.SetEffectAngleZ(ENV_EFFECT_SKY_GROUP, (u16) angles.z, -1);
 }
 
 void CSkyNormalState::Leave(CSkyContext *context) {}

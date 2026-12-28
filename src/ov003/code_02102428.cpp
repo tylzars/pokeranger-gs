@@ -6,6 +6,7 @@
 #include "fx_mtx44.h"
 #include "main/scene_ids.h"
 #include "ov003/code_0211a6a8.h"
+#include "env_effect_ids.h"
 
 // Syscall page 7 of the sky scene script.
 ScriptSyscallFunc gSkySyscalls[241] = {
@@ -407,9 +408,9 @@ s32 FadeSkyCaptionSyscall(FadeSkyCaptionSyscallArgs *args) {
 
 s32 SwitchSkyFlyBoostSyscall(s32 *args) {
     if (*args != 0) {
-        gEnvEffectManage.StartEffect(0xef, -1);
+        gEnvEffectManage.StartEffect(ENV_EFFECT_FLY_BOOST, -1);
     } else {
-        gEnvEffectManage.StopEffect(0xef, -1);
+        gEnvEffectManage.StopEffect(ENV_EFFECT_FLY_BOOST, -1);
     }
     return 0;
 }
@@ -545,9 +546,9 @@ s32 AddSkyEncounterEffectAtOrderSyscall(AddSkyEncounterEffectAtOrderSyscallArgs 
     position.mY = y;
     drawOrder = args->mDrawOrder;
     if (kind == 0) {
-        slot = gEnvEffectManage.AddEffect(0xf3);
-        gEnvEffectManage.SetSlotPosition(0xf3, slot, &position);
-        gEnvEffectManage.SetSlotDrawOrder(0xf3, slot, drawOrder);
+        slot = gEnvEffectManage.AddEffect(ENV_EFFECT_ENCOUNTER_APPEAR);
+        gEnvEffectManage.SetSlotPosition(ENV_EFFECT_ENCOUNTER_APPEAR, slot, &position);
+        gEnvEffectManage.SetSlotDrawOrder(ENV_EFFECT_ENCOUNTER_APPEAR, slot, drawOrder);
     }
     return 0;
 }

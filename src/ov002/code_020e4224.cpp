@@ -6,6 +6,7 @@
 #include "main/code_0201c000.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "env_effect_ids.h"
 
 CFieldTeleportState gFieldTeleportState;
 
@@ -87,7 +88,7 @@ void CFieldTeleportState::Leave(CFieldContext *context) {
     gFieldEventActorManage.RemoveAllActors();
     context->mStateDataManage.DeleteAllData();
     if (mFreesEffectTexture != FALSE) {
-        gEnvEffectManage.FreeEffectTexture(0x7e);
+        gEnvEffectManage.FreeEffectTexture(ENV_EFFECT_POKEMON_TELEPORT);
         mFreesEffectTexture = FALSE;
     }
     context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
@@ -169,7 +170,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             break;
         case TELEPORT_STATE_LOAD:
             SetPartyAbsorbing(TRUE);
-            gEnvEffectManage.SetupEffectTexture(0x7e, 1);
+            gEnvEffectManage.SetupEffectTexture(ENV_EFFECT_POKEMON_TELEPORT, 1);
             ResetActorDataLoader(&mActorDataLoader);
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0,
                                            0) != FALSE) {
@@ -255,7 +256,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             } else {
                 mActor->SetFacingAngle(0x6000);
             }
-            if (FinishEffectFileLoads(gEnvEffectManage.LoadEffectTextureAsync(0x7e)) != 1) {
+            if (FinishEffectFileLoads(gEnvEffectManage.LoadEffectTextureAsync(ENV_EFFECT_POKEMON_TELEPORT)) != 1) {
                 return;
             }
             mActor->SetAnim(8, 0);
@@ -277,9 +278,10 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             break;
         case TELEPORT_STATE_FLASH:
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, context->GetPlayer(-1)->GetPosition()->mX >> 12,
+            gEnvEffectManage.AddEffectAtWrapper(ENV_EFFECT_POKEMON_TELEPORT,
+                                                context->GetPlayer(-1)->GetPosition()->mX >> 12,
                                                 context->GetPlayer(-1)->GetPosition()->mY >> 12, 0);
-            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
+            gEnvEffectManage.SetEffectDrawOrder(ENV_EFFECT_POKEMON_TELEPORT, 0x802, 0);
             mWaitFrames = 0;
             mState = TELEPORT_STATE_FLASH_DELAY;
             break;
@@ -301,7 +303,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             if (screenFaders->IsFading(1) != 0) {
                 return;
             }
-            gEnvEffectManage.StopEffect(0x7e, 0);
+            gEnvEffectManage.StopEffect(ENV_EFFECT_POKEMON_TELEPORT, 0);
             mState = TELEPORT_STATE_JUMP_MAP;
             break;
         case TELEPORT_STATE_JUMP_MAP: {
@@ -360,13 +362,14 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             }
             mActor->SetPosition(&startPosition);
             mActor->Enable();
-            if (gEnvEffectManage.IsEffectTextureLoaded(0x7e) == 0) {
-                gEnvEffectManage.SetupEffectTexture(0x7e, 0);
+            if (gEnvEffectManage.IsEffectTextureLoaded(ENV_EFFECT_POKEMON_TELEPORT) == 0) {
+                gEnvEffectManage.SetupEffectTexture(ENV_EFFECT_POKEMON_TELEPORT, 0);
                 mFreesEffectTexture = TRUE;
             }
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, context->GetPlayer(-1)->GetPosition()->mX >> 12,
+            gEnvEffectManage.AddEffectAtWrapper(ENV_EFFECT_POKEMON_TELEPORT,
+                                                context->GetPlayer(-1)->GetPosition()->mX >> 12,
                                                 context->GetPlayer(-1)->GetPosition()->mY >> 12, 0);
-            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
+            gEnvEffectManage.SetEffectDrawOrder(ENV_EFFECT_POKEMON_TELEPORT, 0x802, 0);
             gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
             gBinaryFileLoadManage->SetAsync(1, "FieldTeleportState.cpp", 0x251, __FUNCTION__);
             mWaitFrames = 0;
@@ -386,7 +389,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             if (screenFaders->IsFading(0) != 0) {
                 return;
             }
-            gEnvEffectManage.StopEffect(0x7e, 0);
+            gEnvEffectManage.StopEffect(ENV_EFFECT_POKEMON_TELEPORT, 0);
             context->mUpper->mUsesFade = TRUE;
             mWaitFrames = 0;
             mState = TELEPORT_STATE_ARRIVED_DELAY;

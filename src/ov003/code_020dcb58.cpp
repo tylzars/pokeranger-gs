@@ -22,6 +22,7 @@
 #include "main/code_02001000.h"
 #include "sound_ids.h"
 #include "game_files.h"
+#include "env_effect_ids.h"
 
 struct CapturePokemonParam;
 
@@ -2153,7 +2154,7 @@ void CCapturePlayer::StartChargeEnvEffect() {
     touchX = mTouchPos.mX;
     pos.mY = mTouchPos.mY << 0xc;
     pos.mX = (touchX << 0xc);
-    effectId = mStylerLine.mChargeLevel == 0 ? 0xa2 : 0xa3;
+    effectId = mStylerLine.mChargeLevel == 0 ? ENV_EFFECT_CAPTURE_CHARGE : ENV_EFFECT_CAPTURE_CHARGE_HIGH;
     mChargeEnvEffectId = effectId;
     mChargeEnvEffectSlot = gEnvEffectManage.AddEffect(effectId);
     gEnvEffectManage.SetSlotPosition(mChargeEnvEffectId, mChargeEnvEffectSlot, &pos);

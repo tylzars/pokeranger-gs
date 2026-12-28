@@ -15,6 +15,7 @@
 #include "main/code_02096684.h"
 #include "main/scene_ids.h"
 #include "main/code_0201c000.h"
+#include "env_effect_ids.h"
 
 ScriptSyscallFunc gFieldSyscalls[296] = {
     (ScriptSyscallFunc) RequestEventActorSyscall,
@@ -2598,12 +2599,12 @@ s32 EndPartyAbsorbSyscall(void) {
 }
 
 s32 StartAvalancheSyscall(void) {
-    gEnvEffectManage.StartEffect(0x32, -1);
+    gEnvEffectManage.StartEffect(ENV_EFFECT_AVALANCHE, -1);
     return 0;
 }
 
 s32 StopAvalancheSyscall(void) {
-    gEnvEffectManage.StopEffect(0x32, -1);
+    gEnvEffectManage.StopEffect(ENV_EFFECT_AVALANCHE, -1);
     return 0;
 }
 
@@ -2622,10 +2623,10 @@ s32 SetEffectPairParamsSyscall(struct SetEffectPairParamsSyscallArgs *args) {
     EnvEffectParams params;
     params.mPosition.mX = posX << 0xc;
     params.mPosition.mY = posY << 0xc;
-    gEnvEffectManage.SetEffectParams(0x2f, instanceIndex, &params);
+    gEnvEffectManage.SetEffectParams(ENV_EFFECT_MAP_PAIR_UNSTRETCHED, instanceIndex, &params);
     params.mHeight = height;
     params.mAngle = angle + 0x4000;
-    gEnvEffectManage.SetEffectParams(0x2e, instanceIndex, &params);
+    gEnvEffectManage.SetEffectParams(ENV_EFFECT_MAP_PAIR_STRETCHED, instanceIndex, &params);
     return 0;
 }
 
@@ -2634,11 +2635,11 @@ s32 SwitchEffectPairSyscall(struct SwitchEffectPairSyscallArgs *args) {
 
     instanceIndex = args->mInstanceIndex;
     if (args->mStops == 0) {
-        gEnvEffectManage.StartEffect(0x2e, instanceIndex);
-        gEnvEffectManage.StartEffect(0x2f, instanceIndex);
+        gEnvEffectManage.StartEffect(ENV_EFFECT_MAP_PAIR_STRETCHED, instanceIndex);
+        gEnvEffectManage.StartEffect(ENV_EFFECT_MAP_PAIR_UNSTRETCHED, instanceIndex);
     } else {
-        gEnvEffectManage.StopEffect(0x2e, instanceIndex);
-        gEnvEffectManage.StopEffect(0x2f, instanceIndex);
+        gEnvEffectManage.StopEffect(ENV_EFFECT_MAP_PAIR_STRETCHED, instanceIndex);
+        gEnvEffectManage.StopEffect(ENV_EFFECT_MAP_PAIR_UNSTRETCHED, instanceIndex);
     }
     return 0;
 }
@@ -2654,7 +2655,7 @@ s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args) {
     posY = args->mY;
     delay = args->mDelay;
     EnvEffectParams params;
-    params.mEffectId = 0x33;
+    params.mEffectId = ENV_EFFECT_THUNDER_BOLT;
     params.mPosition.mX = (posX << 0xc);
     params.mPosition.mY = posY - 0xff << 0xc;
     params.mStartDelay = delay;
@@ -2663,7 +2664,7 @@ s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args) {
     gEnvEffectManage.SpawnEffect(&params);
     params.Init();
     params.mPosition.mX = (posX << 0xc);
-    params.mEffectId = 0x34;
+    params.mEffectId = ENV_EFFECT_THUNDER_STRIKE;
     params.mPosition.mY = posY + 4 << 0xc;
     params.mStartDelay = delay + 5;
     params.mSortsByY = 0;
@@ -2671,7 +2672,7 @@ s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args) {
     gEnvEffectManage.SpawnEffect(&params);
     i = 0;
     while (i < 3) {
-        params.mEffectId = 0x35;
+        params.mEffectId = ENV_EFFECT_THUNDER_UNDERLAY;
         params.mPosition.mX = (posX << 0xc);
         params.mPosition.mY = posY - 7 << 0xc;
         params.mStartDelay = delay + 7 + (i << 3);
@@ -2681,7 +2682,7 @@ s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args) {
         i++;
     }
     rightSpread = RandGlobal16(8) + 4;
-    params.mEffectId = 0x36;
+    params.mEffectId = ENV_EFFECT_THUNDER_SPARK;
     params.mPosition.mX = posX + 4 + rightSpread << 0xc;
     params.mPosition.mY = posY + 1 << 0xc;
     params.mStartDelay = delay + rightSpread;
@@ -2691,7 +2692,7 @@ s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args) {
     params.mSpeed = 0x2000;
     gEnvEffectManage.SpawnEffect(&params);
     s32 leftSpread = RandGlobal16(8) + 4;
-    params.mEffectId = 0x36;
+    params.mEffectId = ENV_EFFECT_THUNDER_SPARK;
     params.mPosition.mX = posX - 4 - leftSpread << 0xc;
     params.mPosition.mY = posY + 1 << 0xc;
     params.mStartDelay = delay + leftSpread;
@@ -2705,9 +2706,9 @@ s32 SpawnEffectGroupSyscall(struct SpawnEffectGroupSyscallArgs *args) {
 }
 
 s32 StartEffectGroupSyscall(void) {
-    gEnvEffectManage.StartEffect(0x33, -1);
-    gEnvEffectManage.StartEffect(0x34, -1);
-    gEnvEffectManage.StartEffect(0x35, -1);
+    gEnvEffectManage.StartEffect(ENV_EFFECT_THUNDER_BOLT, -1);
+    gEnvEffectManage.StartEffect(ENV_EFFECT_THUNDER_STRIKE, -1);
+    gEnvEffectManage.StartEffect(ENV_EFFECT_THUNDER_UNDERLAY, -1);
     return 0;
 }
 

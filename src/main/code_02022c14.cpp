@@ -21,6 +21,7 @@
 #include "sound_ids.h"
 #include "mi_memory.h"
 #include "game_files.h"
+#include "env_effect_ids.h"
 
 struct MapEffectCount {
     /* 0 */ u16 mMapId;
@@ -89,7 +90,7 @@ void EnvEffectManage::LoadMapEffects(FieldMapParams *mapData) {
     ReleaseAll();
     createActors = mapData && mapData->mMapLetterIndex == 1;
     mCache.Setup(TRUE, createActors);
-    LoadEffectFiles(0x10e);
+    LoadEffectFiles(ENV_EFFECT_MAP_FILES);
     mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_PARAM_TABLE);
     mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(FILE_ENV_EFFECT_ANIM_TABLE);
     mEmitterTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_EMITTER_TABLE);
@@ -122,36 +123,36 @@ void EnvEffectManage::LoadMapEffects(FieldMapParams *mapData) {
 void EnvEffectManage::LoadWeatherEffects(s32 weather, s32 drawOrder) {
     ReleaseAll();
     mCache.Setup(TRUE, FALSE);
-    LoadEffectFiles(0x10f);
+    LoadEffectFiles(ENV_EFFECT_WEATHER_FILES);
     mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_PARAM_TABLE);
     mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(FILE_ENV_EFFECT_ANIM_TABLE);
     mEmitterTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_EMITTER_TABLE);
     gEnvEffectManage.AddWeather(weather, drawOrder, 0);
-    SetupEffectTexture(0xa2, 0);
-    SetupEffectTexture(0xa4, 0);
+    SetupEffectTexture(ENV_EFFECT_CAPTURE_CHARGE, 0);
+    SetupEffectTexture(ENV_EFFECT_CAPTURE_BOSS_CAUGHT, 0);
 }
 
 void EnvEffectManage::LoadBaseEffects() {
     ReleaseAll();
     mCache.Setup(TRUE, FALSE);
-    LoadEffectFiles(0x110);
+    LoadEffectFiles(ENV_EFFECT_BASE_FILES);
     mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_PARAM_TABLE);
     mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(FILE_ENV_EFFECT_ANIM_TABLE);
     mEmitterTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_EMITTER_TABLE);
     InitPools();
-    SetupEffectTexture(0xa2, 0);
-    SetupEffectTexture(0xa4, 0);
+    SetupEffectTexture(ENV_EFFECT_CAPTURE_CHARGE, 0);
+    SetupEffectTexture(ENV_EFFECT_CAPTURE_BOSS_CAUGHT, 0);
 }
 
 void EnvEffectManage::LoadWaterEffects() {
     ReleaseAll();
     mCache.Setup(TRUE, FALSE);
-    LoadEffectFiles(0x10f);
-    LoadEffectFiles(0x111);
+    LoadEffectFiles(ENV_EFFECT_WEATHER_FILES);
+    LoadEffectFiles(ENV_EFFECT_WATER_FILES);
     mParamTable = (struct EnvEffectParamFile *) mCache.GetFileData(FILE_ENV_EFFECT_PARAM_TABLE);
     mAnimTable = (struct EnvEffectAnimFile *) mCache.GetFileData(FILE_ENV_EFFECT_ANIM_TABLE);
     InitPools();
-    AddEffectInstance(0x1e, 0);
+    AddEffectInstance(ENV_EFFECT_WATER_GAME, 0);
 }
 
 void EnvEffectParamsBase::Init() {
@@ -178,7 +179,7 @@ void EnvEffectParamsBase::Init() {
     mInstanceIndex = 0;
     mColor = 0x7fff;
     mActor = NULL;
-    mEffectId = 3;
+    mEffectId = ENV_EFFECT_DEFAULT_PRIM;
 }
 
 EnvEffectManage gEnvEffectManage;
@@ -378,7 +379,7 @@ void EnvEffectManage::AddDrawables() {
 }
 
 s32 EnvEffectManage::AddEffectWrapper(s32 effectId, s32 unused) {
-    if (effectId == 0xef && FindEffectSlot(effectId, 0, 0) != -1) {
+    if (effectId == ENV_EFFECT_FLY_BOOST && FindEffectSlot(effectId, 0, 0) != -1) {
         return -1;
     }
     return AddEffect(effectId);
@@ -393,19 +394,19 @@ s32 EnvEffectManage::AddEffect(s32 effectId) {
     s32 freeCount;
     s32 j;
 
-    if (effectId == 4) {
+    if (effectId == ENV_EFFECT_DARK_GROUP) {
         partCount = 2;
         parts = gEffectParts04;
-    } else if (effectId == 5) {
+    } else if (effectId == ENV_EFFECT_SKY_GROUP) {
         partCount = 6;
         parts = gEffectParts05;
-    } else if (effectId == 7) {
+    } else if (effectId == ENV_EFFECT_SKY_BOOST_GROUP) {
         partCount = 2;
         parts = gEffectParts07;
-    } else if (effectId == 6) {
+    } else if (effectId == ENV_EFFECT_STORM_GROUP) {
         partCount = 1;
         parts = gEffectParts06;
-    } else if (effectId == 0xb) {
+    } else if (effectId == ENV_EFFECT_SKY_RAY_GROUP) {
         partCount = 3;
         parts = gEffectParts0B;
     } else {
@@ -436,7 +437,7 @@ s32 EnvEffectManage::AddEffect(s32 effectId) {
     for (i = 0; i < partCount; i++) {
         for (j = 0; j < parts[i].mCount; j++) {
             LoadEffectFiles(parts[i].mEffectId);
-            if (parts[i].mEffectId != 0xf1) {
+            if (parts[i].mEffectId != ENV_EFFECT_FOLLOWER) {
                 AddEffectInstance(parts[i].mEffectId, j);
             }
         }
@@ -524,9 +525,9 @@ s32 EnvEffectManage::AddParamPrim(EnvEffectParams *params, s32 returnsIndex) {
         if (*ids == 0) {
             CEnvEffectBase *paramPrim;
 
-            if (params->mEffectId == 0) {
+            if (params->mEffectId == ENV_EFFECT_NONE) {
                 *ids = 3;
-            } else if (params->mEffectId == 0x28) {
+            } else if (params->mEffectId == ENV_EFFECT_SPOUT_SILENT) {
                 *ids = 0x10b;
             } else {
                 *ids = params->mEffectId;
@@ -564,7 +565,7 @@ BOOL EnvEffectManage::AddEmitterForEffect(EnvEffectParams *params) {
     s32 slot;
 
     effectId = params->mEffectId;
-    if (effectId == 0x2c || (emitsParticles = mEmitsParticles) == 0) {
+    if (effectId == ENV_EFFECT_ELECTRIC_FLOOR_WARN || (emitsParticles = mEmitsParticles) == 0) {
         return 0;
     }
     slot = -1;
@@ -599,7 +600,7 @@ s32 EnvEffectManage::AddMapParamPrim(EnvEffectParams *params) {
         if (*ids == 0) {
             CEnvEffectBase *paramPrim;
 
-            *ids = params->mEffectId == 0 ? 3 : params->mEffectId;
+            *ids = params->mEffectId == ENV_EFFECT_NONE ? 3 : params->mEffectId;
             paramPrim = mParamPrims[i];
             paramPrim->Reset();
             paramPrim->Setup(&block);
@@ -677,7 +678,8 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
                 emitter->Setup(&emitterSetup);
                 emitter->mInstanceIndex = params->mInstanceIndex;
                 s32 effectId = params->mEffectId;
-                if (effectId == 0x2a || effectId == 0x28 || effectId == 0x2d || effectId == 0x27) {
+                if (effectId == ENV_EFFECT_SPOUT_STEAM_STRONG || effectId == ENV_EFFECT_SPOUT_SILENT ||
+                    effectId == ENV_EFFECT_ELECTRIC_FLOOR || effectId == ENV_EFFECT_SPOUT_STEAM) {
                     mEmitterIds[slot] = 0x10c;
                 } else {
                     mEmitterIds[slot] = effectId;
@@ -708,49 +710,49 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
     CEnvEffectBase *effect = 0;
 
     switch (effectId) {
-        case 0xe3:
-        case 0xe5:
+        case ENV_EFFECT_CLEAR_FROM_BELOW_FLIPPED:
+        case ENV_EFFECT_CLEAR_FROM_ABOVE_FLIPPED:
             params->mFlipFlags = ENV_QUAD_FLIP_S;
             isHandled = TRUE;
             break;
-        case 0xd6:
+        case ENV_EFFECT_RISING_SLOWEST:
             params->mAngle = 0xc000;
             params->mSpeed = 0x600;
             isHandled = TRUE;
             break;
-        case 0xd7:
+        case ENV_EFFECT_RISING_SLOW:
             params->mAngle = 0xc000;
             params->mSpeed = 0x800;
             isHandled = TRUE;
             break;
-        case 0xd8:
+        case ENV_EFFECT_RISING_FAST:
             params->mAngle = 0xc000;
             params->mSpeed = 0x1000;
             isHandled = TRUE;
             break;
-        case 0xd9:
+        case ENV_EFFECT_RISING_FASTEST:
             params->mAngle = 0xc000;
             params->mSpeed = 0x1400;
             isHandled = TRUE;
             break;
-        case 0xc7:
-        case 0xc8:
+        case ENV_EFFECT_RISING_A:
+        case ENV_EFFECT_RISING_B:
             params->mAngle = 0xc000;
             params->mSpeed = 0xa00;
             isHandled = TRUE;
             break;
-        case 0x190:
-        case 0x191:
-        case 0x192:
+        case ENV_EFFECT_FOOTSTEP_0:
+        case ENV_EFFECT_FOOTSTEP_1:
+        case ENV_EFFECT_FOOTSTEP_2:
             isHandled = TRUE;
             break;
-        case 0x194:
-        case 0x195:
+        case ENV_EFFECT_RIDE_FOOTSTEP_0:
+        case ENV_EFFECT_RIDE_FOOTSTEP_1:
             params->mAngle -= 0x8000;
             params->mSpeed = ((s64) params->mEmitSpeed << 12) / 0x8000;
             isHandled = TRUE;
             break;
-        case 0x196:
+        case ENV_EFFECT_RIDE_FOOTSTEP_2:
             if (partIndex != 0) {
                 params->mAngle -= 0x8000;
                 params->mSpeed = ((s64) params->mEmitSpeed << 12) / 0x8000;
@@ -758,7 +760,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             }
             isHandled = TRUE;
             break;
-        case 0x91: {
+        case ENV_EFFECT_LANDING_SPLASH_DROPS: {
             struct EnvEffectPoint spawnOffset;
             if (partIndex == 1) {
                 spawnOffset.mX = (8 - RandGlobalBelowTwin(4)) << 12;
@@ -770,10 +772,10 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             AddToPoint(&params->mPosition, &spawnOffset);
             break;
         }
-        case 0x8f:
+        case ENV_EFFECT_DIVE_SPLASH:
             gSoundManager.StartSeqArc(SE_EVE_POKEDIVE_01);
             break;
-        case 0x90: {
+        case ENV_EFFECT_LANDING_SPLASH: {
             struct EnvEffectPoint secondSpawnOffset;
             if (partIndex == 1) {
                 secondSpawnOffset.mX = (12 - RandGlobalBelowTwin(4)) << 12;
@@ -789,7 +791,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             AddToPoint(&params->mPosition, &secondSpawnOffset);
             break;
         }
-        case 0x193: {
+        case ENV_EFFECT_FOOTSTEP_3: {
             EnvEffectParams emitterParams;
             emitterParams.mParamIndex = 10;
             emitterParams.mEffectId = params->mEffectId;
@@ -799,7 +801,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             isHandled = TRUE;
             break;
         }
-        case 0xe: {
+        case ENV_EFFECT_ROAR: {
             struct EnvParticleSetup roarSetup;
             FillEffectSetup(effectId, &roarSetup);
             roarSetup.mX = params->mPosition.mX >> 12;
@@ -810,17 +812,17 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             effect->mDrawSortKey = 0x809;
             break;
         }
-        case 0x34:
+        case ENV_EFFECT_THUNDER_STRIKE:
             gSoundManager.StartSeqArc(SE_FLD_THUNDER_01);
             break;
-        case 0x33:
+        case ENV_EFFECT_THUNDER_BOLT:
             params->mRepeatMode = 2;
             break;
     }
     switch (effectId) {
-        case 0x7e:
-        case 0x7f:
-        case 0x80: {
+        case ENV_EFFECT_POKEMON_TELEPORT:
+        case ENV_EFFECT_POKEMON_TELEPORT_ALT:
+        case ENV_EFFECT_POKEMON_TELEPORT_BIG: {
             struct EnvParticleSetup teleportSetup;
             FillEffectSetup(effectId, &teleportSetup);
             teleportSetup.mX = params->mPosition.mX >> 12;
@@ -837,11 +839,11 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             params->mDuration = 0xb4;
             AddEmitterForEffect(params);
             break;
-        case 0x9c:
+        case ENV_EFFECT_CHAPTER_9_LOOP_EMITTER:
             params->mDuration = 0;
             AddEmitterForEffect(params);
             break;
-        case 0x8a:
+        case ENV_EFFECT_CHAPTER_29_COLOR_BURST:
             params->mSortsByY = FALSE;
             params->mDrawOrder = 0x400;
             params->mDuration = 1;
@@ -851,12 +853,12 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             params->mDuration = 1;
             AddEmitterForEffect(params);
             break;
-        case 0x8e:
+        case ENV_EFFECT_LANDING_FLOOR_ONE:
             params->mDuration = 8;
             AddEmitterForEffect(params);
             break;
-        case 0xf3:
-        case 0xf5: {
+        case ENV_EFFECT_ENCOUNTER_APPEAR:
+        case ENV_EFFECT_ENCOUNTER_SINGLE: {
             struct EncounterSetup encounterSetup;
             encounterSetup.mEffectId = effectId;
             encounterSetup.mX = params->mPosition.mX >> 12;
@@ -875,8 +877,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             effect->mDrawSortKey = 0x100a;
             break;
         }
-        case 0xf6:
-        case 0xf7: {
+        case ENV_EFFECT_ENCOUNTER_WIDE:
+        case ENV_EFFECT_ENCOUNTER_DROP: {
             struct EncounterSetup secondEncounterSetup;
             secondEncounterSetup.mEffectId = effectId;
             secondEncounterSetup.mX = params->mPosition.mX >> 12;
@@ -895,42 +897,42 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             effect->mDrawSortKey = 0x816;
             break;
         }
-        case 0x8d:
+        case ENV_EFFECT_LANDING_DUST:
             params->mUnused6A = 0x10;
             params->mDuration = 1;
             params->mColor = 0x229b;
-            params->mEffectId = 0x94;
+            params->mEffectId = ENV_EFFECT_LANDING_DUST_EMITTER;
             AddEmitterForEffect(params);
             break;
         case 0x92:
         case 0x93:
-        case 0x94:
+        case ENV_EFFECT_LANDING_DUST_EMITTER:
             params->mDuration = 1;
             params->mUnused6A = 0x10;
             AddEmitterForEffect(params);
             break;
-        case 0x108:
+        case ENV_EFFECT_RECOLLECTION:
             effect = CreateFilter(effectId);
             break;
-        case 0x5a:
+        case ENV_EFFECT_TRAVEL_EMITTER_WIDE:
         case 0x5c:
-        case 0x5d:
+        case ENV_EFFECT_CHAPTER_34_TRAVEL_EMITTER:
             params->mParamIndex = 0x18;
             AddEmitter(effectId, params);
             return effect;
-        case 0x59:
+        case ENV_EFFECT_TRAVEL_EMITTER_TALL:
         case 0x5b:
             params->mParamIndex = 0x19;
             AddEmitter(effectId, params);
             return effect;
     }
     switch (effectId) {
-        case 0x13:
-        case 0x14:
-        case 0x19:
-        case 0x1a:
-        case 0x1b:
-        case 0x1c: {
+        case ENV_EFFECT_SNOW:
+        case ENV_EFFECT_SNOW_SLANTED_HEAVIEST:
+        case ENV_EFFECT_SNOW_SPARSE:
+        case ENV_EFFECT_SNOW_SLANTED_LIGHT:
+        case ENV_EFFECT_SNOW_SLANTED_MEDIUM:
+        case ENV_EFFECT_SNOW_SLANTED_HEAVY: {
             struct EnvParticleSetup snowSetup;
             FillEffectSetup(effectId, &snowSetup);
             effect = new CEnvEffectSnow();
@@ -940,7 +942,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             effect->mDrawSortKey = params->mDrawOrder;
             break;
         }
-        case 0x18: {
+        case ENV_EFFECT_VOLCANO_ALT: {
             struct EnvParticleSetup volcanoSetup;
             FillEffectSetup(effectId, &volcanoSetup);
             effect = new CEnvEffectVolcano();
@@ -950,8 +952,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             effect->mDrawSortKey = params->mDrawOrder;
             break;
         }
-        case 0x15:
-        case 0x17: {
+        case ENV_EFFECT_VOLCANO:
+        case ENV_EFFECT_VOLCANO_ALT_DELAYED: {
             struct EnvParticleSetup secondVolcanoSetup;
             FillEffectSetup(effectId, &secondVolcanoSetup);
             secondVolcanoSetup.mWeather = params->mWeather;
@@ -962,7 +964,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             effect->mDrawSortKey = 0x1000;
             break;
         }
-        case 0x12: {
+        case ENV_EFFECT_RAIN: {
             struct EnvParticleSetup rainSetup;
             FillEffectSetup(effectId, &rainSetup);
             effect = new CEnvEffectRain();
@@ -971,12 +973,12 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             effect->mDrawSortKey = params->mDrawOrder;
             break;
         }
-        case 0x16: {
+        case ENV_EFFECT_UNDERSEA: {
             struct EnvParticleSetup secondSnowSetup;
             FillEffectSetup(effectId, &secondSnowSetup);
             CEnvEffectSnow *snow = new CEnvEffectSnow();
             snow->Reset();
-            snow->SetEffectId(0x16);
+            snow->SetEffectId(ENV_EFFECT_UNDERSEA);
             snow->Setup(&secondSnowSetup);
             snow->mDrawSortKey = params->mDrawOrder;
             effect = snow;
@@ -1029,13 +1031,14 @@ s32 EnvEffectManage::AddEffectInstance(s32 effectId, s32 instanceIndex) {
                 if (instanceIndex != -1) {
                     mEffects[slot]->mInstanceIndex = instanceIndex;
                 }
-                if (effectId != 0xe9 && effectId != 0x104 && effectId != (baseId = 0x105) &&
-                    effectId != (nextId = baseId + 1) && effectId != (nextId = baseId + 2) && effectId != 0xf0) {
+                if (effectId != ENV_EFFECT_DARK_FILTER && effectId != ENV_EFFECT_VOLCANO_FILTER &&
+                    effectId != (baseId = 0x105) && effectId != (nextId = baseId + 1) &&
+                    effectId != (nextId = baseId + 2) && effectId != ENV_EFFECT_STORM) {
                     hiddenEffect = mEffects[slot];
                     hiddenEffect->SetVisible(FALSE, -1);
                 }
                 addedSlot = slot;
-                mFollowerEffect = effectId == 0xf1 ? mEffects[slot] : 0;
+                mFollowerEffect = effectId == ENV_EFFECT_FOLLOWER ? mEffects[slot] : 0;
             }
             break;
         }
@@ -1047,7 +1050,7 @@ void *EnvEffectManage::GetEffectActorData(s32 effectId) {
     s32 fileId;
 
     fileId = -1;
-    if (effectId == 0x10c - fileId) {
+    if (effectId == ENV_EFFECT_HAZARD_PARTICLE_EMITTER - fileId) {
         fileId = 0x2125;
     }
     return mCache.GetActorData(fileId);
@@ -1060,7 +1063,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
     EnvEffectParams params;
 
     switch (effectId) {
-        case 0xe8: {
+        case ENV_EFFECT_PLAYER_SPOT: {
             SpotSetup spotSetup;
             spotSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_SPOT_CHARS);
             spotSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_SPOT_PALETTE);
@@ -1076,7 +1079,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             effect->mDrawSortKey = 0x80c;
             break;
         }
-        case 0xf2: {
+        case ENV_EFFECT_ENCOUNTER_ENTER: {
             EncounterSetup encounterSetup;
             encounterSetup.mEffectId = effectId;
             encounterSetup.mX = 128;
@@ -1095,8 +1098,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             effect->mDrawSortKey = 0x1080;
             break;
         }
-        case 0xf3:
-        case 0xf4: {
+        case ENV_EFFECT_ENCOUNTER_APPEAR:
+        case ENV_EFFECT_ENCOUNTER_APPEAR_SECOND: {
             EncounterSetup secondEncounterSetup;
             secondEncounterSetup.mEffectId = effectId;
             secondEncounterSetup.mX = 128;
@@ -1115,8 +1118,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             effect->mDrawSortKey = 0x816;
             break;
         }
-        case 0xf6:
-        case 0xf7: {
+        case ENV_EFFECT_ENCOUNTER_WIDE:
+        case ENV_EFFECT_ENCOUNTER_DROP: {
             EncounterSetup thirdEncounterSetup;
             thirdEncounterSetup.mEffectId = effectId;
             thirdEncounterSetup.mX = 128;
@@ -1135,13 +1138,13 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             effect->mDrawSortKey = 0x816;
             break;
         }
-        case 0xef: {
+        case ENV_EFFECT_FLY_BOOST: {
             CEnvEffectFlyBoost *flyBoost = new CEnvEffectFlyBoost();
             effect = flyBoost;
             flyBoost->ResetWithEffectId(0xef);
             break;
         }
-        case 0xf0: {
+        case ENV_EFFECT_STORM: {
             StormSetup stormSetup;
             stormSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_STORM_CHARS);
             stormSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_STORM_PALETTE);
@@ -1160,8 +1163,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             effect->mDrawSortKey = 0x80d;
             break;
         }
-        case 0xff:
-        case 0x101: {
+        case ENV_EFFECT_STORM_SMOKE_BIG:
+        case ENV_EFFECT_STORM_SMOKE_SMALL: {
             StormSmokeSetup smokeSetup;
             smokeSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_STORM_SMOKE_CHARS);
             smokeSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_STORM_SMOKE_PALETTE);
@@ -1179,7 +1182,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             effect->mDrawSortKey = -224;
             break;
         }
-        case 0x100: {
+        case ENV_EFFECT_STORM_EDGE: {
             StormEdgeSetup edgeSetup;
             edgeSetup.mTexture = mCache.GetTexture(FILE_ENV_EFFECT_STORM_EDGE_CHARS);
             edgeSetup.mTexturePalette = mCache.GetPalette(FILE_ENV_EFFECT_STORM_EDGE_PALETTE);
@@ -1194,8 +1197,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             effect->SetVisible(TRUE, -1);
             break;
         }
-        case 0xea:
-        case 0xeb: {
+        case ENV_EFFECT_LENS_FLARE_SINGLE:
+        case ENV_EFFECT_LENS_FLARE: {
             EnvParticleSetup flareSetup;
             FillEffectSetup(effectId, &flareSetup);
             flareSetup.mEffectId = effectId;
@@ -1205,11 +1208,11 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             effect->mDrawSortKey = flareSetup.mDrawOrder;
             break;
         }
-        case 0xf8:
-        case 0xf9:
+        case ENV_EFFECT_FLARE_GLOW:
+        case ENV_EFFECT_FLARE_GLOW_SPINNING:
             params.Init();
             params.mEffectId = effectId;
-            if (effectId == 0xf8) {
+            if (effectId == ENV_EFFECT_FLARE_GLOW) {
                 params.mParamIndex = 175;
             } else {
                 params.mParamIndex = 176;
@@ -1222,7 +1225,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             break;
     }
     switch (effectId) {
-        case 55: {
+        case ENV_EFFECT_GIMICK_STORM: {
             EnvParticleSetup gimmickSetup;
             FillEffectSetup(effectId, &gimmickSetup);
             effect = new CEnvEffectGimickStorm();
@@ -1231,8 +1234,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             effect->mDrawSortKey = 0x809;
             break;
         }
-        case 46:
-        case 47: {
+        case ENV_EFFECT_MAP_PAIR_STRETCHED:
+        case ENV_EFFECT_MAP_PAIR_UNSTRETCHED: {
             s32 primSlot = AddPresetParamPrim(effectId, &params, 0, 1);
             if (primSlot != -1) {
                 CEnvEffectBase *primEffect = mParamPrims[primSlot];
@@ -1242,7 +1245,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             }
             break;
         }
-        case 50: {
+        case ENV_EFFECT_AVALANCHE: {
             AvalancheSetup avalancheSetup;
             s32 recordIndex;
             s32 textureIndex;
@@ -1268,7 +1271,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         }
     }
     switch (effectId) {
-        case 67: {
+        case ENV_EFFECT_CHAPTER_28_PRIM_LOWER: {
             EnvEffectParams emitterParams;
             s32 addedSlot;
             emitterParams.mEffectId = effectId;
@@ -1283,7 +1286,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             }
             break;
         }
-        case 68: {
+        case ENV_EFFECT_CHAPTER_28_PRIM_UPPER: {
             EnvEffectParams secondParams;
             s32 secondSlot;
             secondParams.mEffectId = effectId;
@@ -1298,28 +1301,28 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         }
     }
     switch (effectId) {
-        case 29:
-        case 30:
-        case 33:
-        case 125:
-        case 233:
-        case 258:
-        case 260:
-        case 261:
-        case 262:
-        case 263:
+        case ENV_EFFECT_RUIN_THUNDER_FILTER:
+        case ENV_EFFECT_WATER_GAME:
+        case ENV_EFFECT_RED_PULSE_FILTER:
+        case ENV_EFFECT_EVENT_SIGN_FILTER:
+        case ENV_EFFECT_DARK_FILTER:
+        case ENV_EFFECT_BLACK_FILTER:
+        case ENV_EFFECT_VOLCANO_FILTER:
+        case ENV_EFFECT_VOLCANO_FILTER_STRONG:
+        case ENV_EFFECT_SNOW_FILTER:
+        case ENV_EFFECT_SNOW_FILTER_FAINT:
             effect = CreateFilter(effectId);
             break;
-        case 95:
-        case 98:
-        case 101:
-        case 104:
-        case 107:
-        case 110:
-        case 113:
-        case 116:
-        case 119:
-        case 122: {
+        case ENV_EFFECT_EVENT_SIGN_A:
+        case ENV_EFFECT_EVENT_SIGN_B:
+        case ENV_EFFECT_EVENT_SIGN_C:
+        case ENV_EFFECT_EVENT_SIGN_D:
+        case ENV_EFFECT_EVENT_SIGN_E:
+        case ENV_EFFECT_EVENT_SIGN_F:
+        case ENV_EFFECT_EVENT_SIGN_G:
+        case ENV_EFFECT_EVENT_SIGN_H:
+        case ENV_EFFECT_EVENT_SIGN_I:
+        case ENV_EFFECT_EVENT_SIGN_J: {
             EnvParticleSetup signSetup;
             FillEffectSetup(effectId, &signSetup);
             effect = new CEnvEffectEventSign();
@@ -1335,30 +1338,30 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
 
 s32 EnvEffectManage::LoadEffectFiles(s32 effectId) {
     switch (effectId) {
-        case 0xe9:
+        case ENV_EFFECT_DARK_FILTER:
             mCache.LoadTexture(FILE_ENV_EFFECT_FILTER_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_FILTER_PALETTE);
             break;
-        case 0xe8:
+        case ENV_EFFECT_PLAYER_SPOT:
             mCache.LoadTexture(FILE_ENV_EFFECT_SPOT_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_SPOT_PALETTE);
             mCache.LoadTexture(FILE_ENV_EFFECT_SPOT_PULSE_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_SPOT_PULSE_PALETTE);
             break;
-        case 0xf1:
+        case ENV_EFFECT_FOLLOWER:
             mCache.LoadTexture(FILE_ENV_EFFECT_ENCOUNTER_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_ENCOUNTER_PALETTE);
             mCache.LoadTexture(FILE_ENV_EFFECT_ENCOUNTER_WIDE_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_ENCOUNTER_WIDE_PALETTE);
             mCache.LoadBinaryFile(FILE_ENV_EFFECT_STORM_EDGE_POINTS);
             break;
-        case 0x24:
-        case 0x25:
-        case 0x26:
+        case ENV_EFFECT_SKY_RAY_SMALL:
+        case ENV_EFFECT_SKY_RAY_MEDIUM:
+        case ENV_EFFECT_SKY_RAY_LARGE:
             mCache.LoadTexture(FILE_ENV_EFFECT_SKY_RAY_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_SKY_RAY_PALETTE);
             break;
-        case 0xef:
+        case ENV_EFFECT_FLY_BOOST:
             mCache.LoadTexture(FILE_ENV_EFFECT_ENCOUNTER_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_ENCOUNTER_PALETTE);
             mCache.LoadTexture(FILE_ENV_EFFECT_STORM_SMOKE_CHARS);
@@ -1374,14 +1377,14 @@ s32 EnvEffectManage::LoadEffectFiles(s32 effectId) {
             break;
     }
     switch (effectId) {
-        case 0x10f:
-        case 0x110:
+        case ENV_EFFECT_WEATHER_FILES:
+        case ENV_EFFECT_BASE_FILES:
             mCache.LoadBinaryFile(FILE_ENV_EFFECT_PARAM_TABLE);
             mCache.LoadBinaryFile(FILE_ENV_EFFECT_ANIM_TABLE);
             mCache.LoadBinaryFile(FILE_ENV_EFFECT_EMITTER_TABLE);
             mCache.LoadBinaryFile(FILE_ENV_EFFECT_MODEL_TABLE);
             break;
-        case 0x10e:
+        case ENV_EFFECT_MAP_FILES:
             mCache.LoadActorData(FILE_ENV_EFFECT_LINE_ACTOR);
             mCache.LoadBinaryFile(FILE_ENV_EFFECT_PARAM_TABLE);
             mCache.LoadBinaryFile(FILE_ENV_EFFECT_ANIM_TABLE);
@@ -1412,7 +1415,7 @@ s32 EnvEffectManage::LoadEffectFiles(s32 effectId) {
             mCache.LoadTexture(0x1fee);
             mCache.LoadPalette(0x1fef);
             break;
-        case 0x111:
+        case ENV_EFFECT_WATER_FILES:
             mCache.LoadTexture(FILE_ENV_EFFECT_ROAR_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_ROAR_PALETTE);
             mCache.LoadTexture(0x207b);
@@ -1633,7 +1636,7 @@ void CEnvEffectEmitterBase::SetDrawOrder(s32 drawOrder) {}
 void EnvEffectManage::SetEffectVisible(s32 effectId, s32 visible, s32 instanceIndex) {
     s32 slot;
 
-    if (effectId == 0xef) {
+    if (effectId == ENV_EFFECT_FLY_BOOST) {
         instanceIndex = 0;
     }
     for (slot = 0; slot < 0x20; slot++) {
@@ -1687,7 +1690,7 @@ void EnvEffectManage::SetEffectAxisAngle(s32 axis, s32 effectId, s32 angle, s32 
     if (searchId != 0xea) {
         return;
     }
-    flareSlot = FindEffectSlot(0xf8, 0, 1);
+    flareSlot = FindEffectSlot(ENV_EFFECT_FLARE_GLOW, 0, 1);
     if (flareSlot != -1) {
         if (axis == 0) {
             flareEffectX = mEffects[flareSlot];
@@ -1700,7 +1703,7 @@ void EnvEffectManage::SetEffectAxisAngle(s32 axis, s32 effectId, s32 angle, s32 
             flareEffectZ->SetAngleZ(angle);
         }
     }
-    secondSlot = FindEffectSlot(0xf9, 0, 1);
+    secondSlot = FindEffectSlot(ENV_EFFECT_FLARE_GLOW_SPINNING, 0, 1);
     if (secondSlot == -1) {
         return;
     }
@@ -1750,7 +1753,7 @@ void EnvEffectManage::SetEffectRunning(s32 running, s32 effectId, s32 instanceIn
     s32 instance;
     s32 slot;
 
-    if (effectId == 0x9c) {
+    if (effectId == ENV_EFFECT_CHAPTER_9_LOOP_EMITTER) {
         for (emitterSlot = 0; emitterSlot < 0x14; emitterSlot++) {
             if (effectId == mEmitterIds[emitterSlot]) {
                 if (instanceIndex == mEmitters[emitterSlot]->GetInstanceIndex()) {
@@ -1782,7 +1785,7 @@ void EnvEffectManage::SetEffectRunning(s32 running, s32 effectId, s32 instanceIn
     } else {
         SetParamPrimRunning(effectId, instanceIndex, running);
     }
-    if (effectId >= 0xa5 && effectId <= 0xb7) {
+    if (effectId >= ENV_EFFECT_MAP_PLACED_FIRST && effectId <= ENV_EFFECT_MAP_PLACED_LAST) {
         for (effectSlot = 0; effectSlot < 0x20; effectSlot++) {
             effect = mEffects[effectSlot];
             if (effect && effectId == effect->GetEffectId()) {
@@ -1830,18 +1833,18 @@ void CEnvEffectEmitterBase::Stop() {
 void CEnvEffectBase::Stop() {}
 
 void EnvEffectManage::StartEffect(s32 effectId, s32 instanceIndex) {
-    if (effectId == 5) {
-        effectId = 0xeb;
+    if (effectId == ENV_EFFECT_SKY_GROUP) {
+        effectId = ENV_EFFECT_LENS_FLARE;
     }
     SetEffectRunning(1, effectId, instanceIndex);
 }
 
 void EnvEffectManage::StopEffect(s32 effectId, s32 instanceIndex) {
-    if (effectId == 5) {
-        effectId = 0xeb;
+    if (effectId == ENV_EFFECT_SKY_GROUP) {
+        effectId = ENV_EFFECT_LENS_FLARE;
     }
-    if (effectId == 0x22) {
-        effectId = 0x21;
+    if (effectId == ENV_EFFECT_RED_PULSE_FILTER_ALIAS) {
+        effectId = ENV_EFFECT_RED_PULSE_FILTER;
     }
     SetEffectRunning(0, effectId, instanceIndex);
 }
@@ -2055,57 +2058,57 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
         case 0xf:
             mCache.LoadTexture(FILE_ENV_EFFECT_WEATHER_FILTER_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_WEATHER_FILTER_PALETTE);
-            AddEffectInstance(0x106, -1);
+            AddEffectInstance(ENV_EFFECT_SNOW_FILTER, -1);
             if (weather == 3) {
-                params.mEffectId = 0x14;
+                params.mEffectId = ENV_EFFECT_SNOW_SLANTED_HEAVIEST;
             } else if (weather == 0xf) {
-                params.mEffectId = 0x1a;
+                params.mEffectId = ENV_EFFECT_SNOW_SLANTED_LIGHT;
             } else if (weather == 0xa) {
-                params.mEffectId = 0x1b;
+                params.mEffectId = ENV_EFFECT_SNOW_SLANTED_MEDIUM;
             } else if (weather == 0xb) {
-                params.mEffectId = 0x1c;
+                params.mEffectId = ENV_EFFECT_SNOW_SLANTED_HEAVY;
             }
             break;
         case 9:
-            params.mEffectId = 0x17;
+            params.mEffectId = ENV_EFFECT_VOLCANO_ALT_DELAYED;
             break;
         case 0xe:
-            params.mEffectId = 0x19;
+            params.mEffectId = ENV_EFFECT_SNOW_SPARSE;
             break;
         case WEATHER_SNOW:
-            params.mEffectId = 0x13;
+            params.mEffectId = ENV_EFFECT_SNOW;
             break;
         case WEATHER_RECOLLECTION:
             mCache.LoadTexture(FILE_ENV_EFFECT_RECOLLECTION_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_RECOLLECTION_PALETTE);
             mCache.LoadTexture(FILE_ENV_EFFECT_RECOLLECTION_SECOND_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_RECOLLECTION_SECOND_PALETTE);
-            params.mEffectId = 0x108;
+            params.mEffectId = ENV_EFFECT_RECOLLECTION;
             break;
         case WEATHER_RAIN:
-            params.mEffectId = 0x12;
+            params.mEffectId = ENV_EFFECT_RAIN;
             break;
         case WEATHER_VOLCANO:
         case 0xc:
             mCache.LoadTexture(FILE_ENV_EFFECT_WEATHER_FILTER_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_WEATHER_FILTER_PALETTE);
             if (weather == 0xc) {
-                AddEffectInstance(0x105, -1);
+                AddEffectInstance(ENV_EFFECT_VOLCANO_FILTER_STRONG, -1);
             }
-            params.mEffectId = 0x15;
+            params.mEffectId = ENV_EFFECT_VOLCANO;
             params.mWeather = weather;
             break;
         case 0xd:
             mCache.LoadTexture(FILE_ENV_EFFECT_WEATHER_FILTER_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_WEATHER_FILTER_PALETTE);
-            params.mEffectId = 0x15;
-            AddEffectInstance(0x104, -1);
+            params.mEffectId = ENV_EFFECT_VOLCANO;
+            AddEffectInstance(ENV_EFFECT_VOLCANO_FILTER, -1);
             break;
         case WEATHER_UNDERSEA:
-            params.mEffectId = 0x16;
+            params.mEffectId = ENV_EFFECT_UNDERSEA;
             break;
         case 7:
-            params.mEffectId = 0x16;
+            params.mEffectId = ENV_EFFECT_UNDERSEA;
             break;
     }
     if (drawOrder == 0) {
@@ -2215,49 +2218,135 @@ s32 EnvEffectManage::AddPresetParamPrim(s32 effectId, EnvEffectParams *params, s
 }
 
 const struct EffectTextureRow gEffectTextureRows[129] = {
-    {87, 0x19, 1, 48, 0, {0, 0}},     {88, 0x18, 1, 48, 0, {0, 0}},     {89, 0x19, 1, 48, 0, {0, 0}},
-    {90, 0x18, 1, 48, 0, {0, 0}},     {59, 0x10, 1, 48, 0, {0, 0}},     {60, 0x4c, 1, 48, 0, {0, 0}},
-    {61, 0x4e, 1, 48, 0, {0, 0}},     {38, 0x2d, 1, 63, 1024, {0, 0}},  {65, 0x50, 1, 48, 0, {0, 0}},
-    {66, 0x52, 1, 48, 0, {0, 0}},     {69, 0x40, 3, 48, 0, {0, 0}},     {70, 0x40, 3, 48, 0, {0, 0}},
-    {95, 0x6a, 3, 48, 1904, {0, 0}},  {98, 0x6d, 3, 48, 1904, {0, 0}},  {101, 0x70, 3, 48, 1904, {0, 0}},
-    {104, 0x73, 3, 48, 1904, {0, 0}}, {107, 0xee, 3, 48, 1904, {0, 0}}, {110, 0xf1, 3, 48, 1904, {0, 0}},
-    {94, 0x7e, 3, 48, 1024, {0, 0}},  {20, 0x7, 3, 48, 0, {0, 0}},      {19, 0x7, 3, 48, 0, {0, 0}},
-    {21, 0x14, 3, 48, 0, {0, 0}},     {18, 0x36, 2, 48, 0, {0, 0}},     {22, 0x5, 1, 48, 0, {0, 0}},
-    {55, 0x1d, 1, 48, 0, {0, 0}},     {51, 0xe1, 1, 48, 0, {0, 0}},     {52, 0xe2, 1, 48, 0, {0, 0}},
-    {53, 0xe3, 1, 48, 0, {0, 0}},     {67, 0x3c, 1, 48, 0, {0, 0}},     {68, 0x3d, 1, 48, 0, {0, 0}},
-    {23, 0x76, 3, 63, 0, {0, 0}},     {126, 0x79, 3, 63, 0, {0, 0}},    {129, 0x81, 1, 63, 0, {0, 0}},
-    {130, 0x83, 1, 62, 1024, {0, 0}}, {136, 0x84, 1, 63, 1024, {0, 0}}, {137, 0x81, 1, 63, 1024, {0, 0}},
-    {131, 0x82, 1, 62, 1024, {0, 0}}, {132, 0x89, 1, 63, 1024, {0, 0}}, {133, 0x8a, 1, 63, 1024, {0, 0}},
-    {134, 0x8b, 1, 63, 3072, {0, 0}}, {135, 0x8b, 1, 63, 3072, {0, 0}}, {184, 0x5c, 1, 48, 0, {0, 0}},
-    {185, 0x5d, 1, 48, 0, {0, 0}},    {186, 0x5e, 1, 48, 0, {0, 0}},    {187, 0x5f, 1, 48, 0, {0, 0}},
-    {195, 0x1, 1, 48, 0, {0, 0}},     {14, 0x1a, 2, 53, 1024, {0, 0}},  {234, 0x94, 1, 63, -256, {0, 0}},
-    {235, 0x9b, 4, 48, 4224, {0, 0}}, {248, 0xae, 1, 62, 3008, {0, 0}}, {249, 0xaf, 1, 63, 3008, {0, 0}},
-    {127, 0xb0, 2, 63, 0, {0, 0}},    {128, 0xb2, 2, 63, 0, {0, 0}},    {143, 0x29, 1, 48, 0, {0, 0}},
-    {144, 0x2a, 1, 48, 0, {0, 0}},    {150, 0xa9, 1, 48, 3264, {0, 0}}, {151, 0xaa, 1, 49, 3264, {0, 0}},
-    {152, 0xab, 1, 50, 3264, {0, 0}}, {24, 0x76, 3, 63, 0, {0, 0}},     {153, 0xa8, 1, 51, 3264, {0, 0}},
-    {155, 0xb4, 1, 63, 16, {0, 0}},   {210, 0xbd, 1, 63, 16, {0, 0}},   {211, 0xb6, 1, 63, 16, {0, 0}},
-    {206, 0xb7, 1, 63, 16, {0, 0}},   {207, 0xb8, 1, 63, 16, {0, 0}},   {208, 0xb9, 1, 63, 16, {0, 0}},
-    {209, 0xba, 1, 63, 16, {0, 0}},   {157, 0xbc, 1, 63, 0, {0, 0}},    {251, 0xae, 1, 62, 3008, {0, 0}},
-    {252, 0xaf, 1, 63, 3008, {0, 0}}, {254, 0x1a, 1, 53, 3584, {0, 0}}, {236, 0xa9, 1, 57, 3584, {0, 0}},
-    {237, 0xaa, 1, 58, 3584, {0, 0}}, {238, 0xab, 1, 59, 3584, {0, 0}}, {162, 0xc2, 1, 63, 1024, {0, 0}},
-    {164, 0xc3, 1, 63, 0, {0, 0}},    {212, 0xc8, 1, 63, 16, {0, 0}},   {213, 0xc8, 1, 63, 16, {0, 0}},
-    {214, 0xc9, 1, 48, 0, {0, 0}},    {215, 0xca, 1, 48, 0, {0, 0}},    {216, 0xcb, 1, 48, 0, {0, 0}},
-    {217, 0xcc, 1, 48, 0, {0, 0}},    {218, 0x1, 1, 48, 0, {0, 0}},     {219, 0x1, 1, 48, 0, {0, 0}},
-    {220, 0x1, 1, 48, 0, {0, 0}},     {221, 0x1, 1, 48, 0, {0, 0}},     {73, 0x43, 1, 48, 0, {0, 0}},
-    {74, 0x43, 1, 49, 0, {0, 0}},     {75, 0xe7, 4, 50, 0, {0, 0}},     {78, 0xec, 1, 51, 0, {0, 0}},
-    {79, 0xec, 1, 52, 0, {0, 0}},     {80, 0xdf, 2, 53, 0, {0, 0}},     {81, 0xe0, 1, 53, 0, {0, 0}},
-    {82, 0x44, 1, 54, 0, {0, 0}},     {158, 0xcd, 1, 63, 16, {0, 0}},   {159, 0xce, 1, 62, 32, {0, 0}},
-    {227, 0x5c, 1, 48, 0, {0, 0}},    {228, 0x5c, 1, 48, 0, {0, 0}},    {229, 0x5d, 1, 48, 0, {0, 0}},
-    {230, 0x5d, 1, 48, 0, {0, 0}},    {91, 0xd5, 1, 48, 0, {0, 0}},     {92, 0xd4, 1, 48, 0, {0, 0}},
-    {93, 0xd6, 1, 48, 0, {0, 0}},     {25, 0x7, 3, 48, 0, {0, 0}},      {160, 0xdd, 1, 63, 1024, {0, 0}},
-    {54, 0xe4, 1, 48, 0, {0, 0}},     {95, 0x6c, 1, 50, 1920, {0, 0}},  {98, 0x6f, 1, 50, 1920, {0, 0}},
-    {101, 0x72, 1, 50, 1920, {0, 0}}, {104, 0x75, 1, 50, 1920, {0, 0}}, {107, 0xf0, 1, 50, 1920, {0, 0}},
-    {110, 0xf3, 1, 50, 1920, {0, 0}}, {26, 0x7, 3, 48, 0, {0, 0}},      {27, 0x7, 3, 48, 0, {0, 0}},
-    {28, 0x7, 3, 48, 0, {0, 0}},      {83, 0xe5, 1, 48, 128, {0, 0}},   {76, 0xe6, 1, 48, 0, {0, 0}},
-    {77, 0xe6, 1, 49, 0, {0, 0}},     {84, 0xeb, 1, 49, 0, {0, 0}},     {85, 0xe0, 1, 53, 0, {0, 0}},
-    {86, 0xe0, 1, 53, 0, {0, 0}},     {113, 0xf4, 3, 48, 1904, {0, 0}}, {116, 0xf7, 3, 48, 1904, {0, 0}},
-    {119, 0xfa, 3, 48, 1904, {0, 0}}, {122, 0xfd, 3, 48, 1904, {0, 0}}, {113, 0xf6, 1, 50, 1920, {0, 0}},
-    {116, 0xf9, 1, 50, 1920, {0, 0}}, {119, 0xfc, 1, 50, 1920, {0, 0}}, {122, 0xff, 1, 50, 1920, {0, 0}},
+    {87, 0x19, 1, 48, 0, {0, 0}},
+    {88, 0x18, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_TRAVEL_EMITTER_TALL, 0x19, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_TRAVEL_EMITTER_WIDE, 0x18, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_24_SCALING_ORBIT_FRONT, 0x10, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_24_SCALING_ORBIT_BACK, 0x4c, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_24_RISING_SPIRAL, 0x4e, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_SKY_RAY_LARGE, 0x2d, 1, 63, 1024, {0, 0}},
+    {ENV_EFFECT_CHAPTER_28_AREA_LOWER, 0x50, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_28_AREA_UPPER, 0x52, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_28_POINTS_LOWER, 0x40, 3, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_28_POINTS_UPPER, 0x40, 3, 48, 0, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_A, 0x6a, 3, 48, 1904, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_B, 0x6d, 3, 48, 1904, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_C, 0x70, 3, 48, 1904, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_D, 0x73, 3, 48, 1904, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_E, 0xee, 3, 48, 1904, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_F, 0xf1, 3, 48, 1904, {0, 0}},
+    {ENV_EFFECT_ACTOR_EMITTER_PARTICLE, 0x7e, 3, 48, 1024, {0, 0}},
+    {ENV_EFFECT_SNOW_SLANTED_HEAVIEST, 0x7, 3, 48, 0, {0, 0}},
+    {ENV_EFFECT_SNOW, 0x7, 3, 48, 0, {0, 0}},
+    {ENV_EFFECT_VOLCANO, 0x14, 3, 48, 0, {0, 0}},
+    {ENV_EFFECT_RAIN, 0x36, 2, 48, 0, {0, 0}},
+    {ENV_EFFECT_UNDERSEA, 0x5, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_GIMICK_STORM, 0x1d, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_THUNDER_BOLT, 0xe1, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_THUNDER_STRIKE, 0xe2, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_THUNDER_UNDERLAY, 0xe3, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_28_PRIM_LOWER, 0x3c, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_28_PRIM_UPPER, 0x3d, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_VOLCANO_ALT_DELAYED, 0x76, 3, 63, 0, {0, 0}},
+    {ENV_EFFECT_POKEMON_TELEPORT, 0x79, 3, 63, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_38_CONVERGE, 0x81, 1, 63, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_38_BURST, 0x83, 1, 62, 1024, {0, 0}},
+    {ENV_EFFECT_CHAPTER_38_GROWING_PRIM, 0x84, 1, 63, 1024, {0, 0}},
+    {137, 0x81, 1, 63, 1024, {0, 0}},
+    {ENV_EFFECT_CHAPTER_38_PULSING_PRIM, 0x82, 1, 62, 1024, {0, 0}},
+    {ENV_EFFECT_SKY_RAY_GROUP_SECOND, 0x89, 1, 63, 1024, {0, 0}},
+    {ENV_EFFECT_SKY_RAY_GROUP_THIRD, 0x8a, 1, 63, 1024, {0, 0}},
+    {ENV_EFFECT_ACTOR_CONE_GROWING, 0x8b, 1, 63, 3072, {0, 0}},
+    {ENV_EFFECT_ACTOR_CONE, 0x8b, 1, 63, 3072, {0, 0}},
+    {ENV_EFFECT_CLEAR_BY_SIDE_BELOW, 0x5c, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CLEAR_BY_SIDE_ABOVE, 0x5d, 1, 48, 0, {0, 0}},
+    {186, 0x5e, 1, 48, 0, {0, 0}},
+    {187, 0x5f, 1, 48, 0, {0, 0}},
+    {195, 0x1, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_ROAR, 0x1a, 2, 53, 1024, {0, 0}},
+    {ENV_EFFECT_LENS_FLARE_SINGLE, 0x94, 1, 63, -256, {0, 0}},
+    {ENV_EFFECT_LENS_FLARE, 0x9b, 4, 48, 4224, {0, 0}},
+    {ENV_EFFECT_FLARE_GLOW, 0xae, 1, 62, 3008, {0, 0}},
+    {ENV_EFFECT_FLARE_GLOW_SPINNING, 0xaf, 1, 63, 3008, {0, 0}},
+    {ENV_EFFECT_POKEMON_TELEPORT_ALT, 0xb0, 2, 63, 0, {0, 0}},
+    {ENV_EFFECT_POKEMON_TELEPORT_BIG, 0xb2, 2, 63, 0, {0, 0}},
+    {ENV_EFFECT_DIVE_SPLASH, 0x29, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_LANDING_SPLASH, 0x2a, 1, 48, 0, {0, 0}},
+    {150, 0xa9, 1, 48, 3264, {0, 0}},
+    {151, 0xaa, 1, 49, 3264, {0, 0}},
+    {152, 0xab, 1, 50, 3264, {0, 0}},
+    {ENV_EFFECT_VOLCANO_ALT, 0x76, 3, 63, 0, {0, 0}},
+    {ENV_EFFECT_SKY_EVENT_10_ACTOR_PRIM, 0xa8, 1, 51, 3264, {0, 0}},
+    {155, 0xb4, 1, 63, 16, {0, 0}},
+    {210, 0xbd, 1, 63, 16, {0, 0}},
+    {211, 0xb6, 1, 63, 16, {0, 0}},
+    {206, 0xb7, 1, 63, 16, {0, 0}},
+    {207, 0xb8, 1, 63, 16, {0, 0}},
+    {208, 0xb9, 1, 63, 16, {0, 0}},
+    {209, 0xba, 1, 63, 16, {0, 0}},
+    {157, 0xbc, 1, 63, 0, {0, 0}},
+    {ENV_EFFECT_SKY_ENEMY_GLOW, 0xae, 1, 62, 3008, {0, 0}},
+    {ENV_EFFECT_SKY_ENEMY_GLOW_SPINNING, 0xaf, 1, 63, 3008, {0, 0}},
+    {254, 0x1a, 1, 53, 3584, {0, 0}},
+    {236, 0xa9, 1, 57, 3584, {0, 0}},
+    {237, 0xaa, 1, 58, 3584, {0, 0}},
+    {238, 0xab, 1, 59, 3584, {0, 0}},
+    {ENV_EFFECT_CAPTURE_CHARGE, 0xc2, 1, 63, 1024, {0, 0}},
+    {ENV_EFFECT_CAPTURE_BOSS_CAUGHT, 0xc3, 1, 63, 0, {0, 0}},
+    {212, 0xc8, 1, 63, 16, {0, 0}},
+    {213, 0xc8, 1, 63, 16, {0, 0}},
+    {ENV_EFFECT_RISING_SLOWEST, 0xc9, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_RISING_SLOW, 0xca, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_RISING_FAST, 0xcb, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_RISING_FASTEST, 0xcc, 1, 48, 0, {0, 0}},
+    {218, 0x1, 1, 48, 0, {0, 0}},
+    {219, 0x1, 1, 48, 0, {0, 0}},
+    {220, 0x1, 1, 48, 0, {0, 0}},
+    {221, 0x1, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_FLASHING_ORBIT_FRONT, 0x43, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_FLASHING_ORBIT_BACK, 0x43, 1, 49, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_AREA, 0xe7, 4, 50, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_RADIAL_UP_LEFT, 0xec, 1, 51, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_RADIAL_UP_RIGHT, 0xec, 1, 52, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_RADIAL_FRONT, 0xdf, 2, 53, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_RADIAL_BACK, 0xe0, 1, 53, 0, {0, 0}},
+    {82, 0x44, 1, 54, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_38_SMALL_PRIM, 0xcd, 1, 63, 16, {0, 0}},
+    {ENV_EFFECT_CHAPTER_38_WIDE_PRIM, 0xce, 1, 62, 32, {0, 0}},
+    {ENV_EFFECT_CLEAR_FROM_BELOW_FLIPPED, 0x5c, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CLEAR_FROM_BELOW, 0x5c, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CLEAR_FROM_ABOVE_FLIPPED, 0x5d, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CLEAR_FROM_ABOVE, 0x5d, 1, 48, 0, {0, 0}},
+    {91, 0xd5, 1, 48, 0, {0, 0}},
+    {92, 0xd4, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_TRAVEL_EMITTER, 0xd6, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_SNOW_SPARSE, 0x7, 3, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_38_GROWING_PRIM_ALT, 0xdd, 1, 63, 1024, {0, 0}},
+    {ENV_EFFECT_THUNDER_SPARK, 0xe4, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_A, 0x6c, 1, 50, 1920, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_B, 0x6f, 1, 50, 1920, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_C, 0x72, 1, 50, 1920, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_D, 0x75, 1, 50, 1920, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_E, 0xf0, 1, 50, 1920, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_F, 0xf3, 1, 50, 1920, {0, 0}},
+    {ENV_EFFECT_SNOW_SLANTED_LIGHT, 0x7, 3, 48, 0, {0, 0}},
+    {ENV_EFFECT_SNOW_SLANTED_MEDIUM, 0x7, 3, 48, 0, {0, 0}},
+    {ENV_EFFECT_SNOW_SLANTED_HEAVY, 0x7, 3, 48, 0, {0, 0}},
+    {83, 0xe5, 1, 48, 128, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_DIMMABLE_ORBIT_FRONT, 0xe6, 1, 48, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_DIMMABLE_ORBIT_BACK, 0xe6, 1, 49, 0, {0, 0}},
+    {ENV_EFFECT_MASS_EMITTER_PARTICLE, 0xeb, 1, 49, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_RADIAL_SIDE_RIGHT, 0xe0, 1, 53, 0, {0, 0}},
+    {ENV_EFFECT_CHAPTER_34_RADIAL_SIDE_LEFT, 0xe0, 1, 53, 0, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_G, 0xf4, 3, 48, 1904, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_H, 0xf7, 3, 48, 1904, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_I, 0xfa, 3, 48, 1904, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_J, 0xfd, 3, 48, 1904, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_G, 0xf6, 1, 50, 1920, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_H, 0xf9, 1, 50, 1920, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_I, 0xfc, 1, 50, 1920, {0, 0}},
+    {ENV_EFFECT_EVENT_SIGN_J, 0xff, 1, 50, 1920, {0, 0}},
 };
 
 const struct ParamPrimPreset gParamPrimPresets[130] = {
@@ -3271,7 +3360,7 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
     emitter = new CEnvEffectEmitterMap;
     emitter->Setup(&emitterSetup);
     emitter->SetupFromMapParams(&params, &block);
-    if (placement->mEffectId != 0xa5) {
+    if (placement->mEffectId != ENV_EFFECT_MAP_PLACED_FIRST) {
         emitter->SetEffectId(placement->mEffectId);
     }
     mMapEmitters[slot] = emitter;
@@ -3328,7 +3417,7 @@ CEnvEffectBase *EnvEffectManage::CreateFilter(s32 effectId) {
     struct FilterSetup setup;
 
     MIi_CpuClear16(0, &setup, 0x40);
-    if (effectId == 0x21) {
+    if (effectId == ENV_EFFECT_RED_PULSE_FILTER) {
         setup.mHeight = 0x200;
         setup.mWidth = 0x200;
         setup.mY = -0x80;
@@ -3357,11 +3446,11 @@ CEnvEffectBase *EnvEffectManage::CreateFilter(s32 effectId) {
         filter = new CEnvEffectSnowFilter;
     } else if ((u32) (effectId - 0x104) <= 1) {
         filter = new CEnvEffectVolcanoFilter;
-    } else if (effectId == 0x108) {
+    } else if (effectId == ENV_EFFECT_RECOLLECTION) {
         filter = new CEnvEvRecollection;
-    } else if (effectId == 0x1d) {
+    } else if (effectId == ENV_EFFECT_RUIN_THUNDER_FILTER) {
         filter = new CEnvEffectRuinThunderFilter;
-    } else if (effectId == 0x1e) {
+    } else if (effectId == ENV_EFFECT_WATER_GAME) {
         filter = new CEnvEffectWaterGameFilter;
     } else {
         filter = new CEnvEffectFilter;
@@ -3494,7 +3583,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
         paramCount = row->mParamCount;
     }
     switch (effectId) {
-        case 0x3d:
+        case ENV_EFFECT_CHAPTER_24_RISING_SPIRAL:
             setup.mStartDelay = 0x10;
             setup.mRadiusPerCall = 0x800;
             setup.mVelocityAngle = 0xc000;
@@ -3503,7 +3592,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             setup.mDelayMin = 8;
             setup.mDelayRange = 0x34;
             break;
-        case 0x41:
+        case ENV_EFFECT_CHAPTER_28_AREA_LOWER:
             firstParamIndex = 0x50;
             paramCount = 4;
             setup.mPartParticleCount = 0xc;
@@ -3518,7 +3607,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             setup.mDelayMin = 0x1c;
             setup.mDelayRange = 0x28;
             break;
-        case 0x42:
+        case ENV_EFFECT_CHAPTER_28_AREA_UPPER:
             firstParamIndex = 0x50;
             paramCount = 4;
             setup.mPartParticleCount = 0xc;
@@ -3534,7 +3623,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             setup.mDelayMin = 0x20;
             setup.mDelayRange = 0x28;
             break;
-        case 0x45:
+        case ENV_EFFECT_CHAPTER_28_POINTS_LOWER:
             setup.mTiltDegrees = 0x3c;
             setup.mX = 0xec;
             setup.mY = 0xb0;
@@ -3545,7 +3634,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             setup.mPartParticleCount = 0x18;
             setup.mPartCapacity = 0x1c;
             break;
-        case 0x46:
+        case ENV_EFFECT_CHAPTER_28_POINTS_UPPER:
             setup.mTiltDegrees = 0x3c;
             setup.mX = 0xf8;
             setup.mY = 0x8c;
@@ -3556,14 +3645,14 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             setup.mPartParticleCount = 0x14;
             setup.mPartCapacity = 0x16;
             break;
-        case 0x81:
+        case ENV_EFFECT_CHAPTER_38_CONVERGE:
             setup.mRadiusPerCall = 0;
             setup.mLifeFrameCount = 0x30;
             setup.mStartDelay = 0x10;
             setup.mDelayMin = 4;
             setup.mDelayRange = 0x20;
             break;
-        case 0x82:
+        case ENV_EFFECT_CHAPTER_38_BURST:
             setup.mRadiusPerCall = 0;
             setup.mSpeed = 0x1400;
             setup.mLifeFrameCount = 0x10;
@@ -3571,22 +3660,22 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             setup.mDelayMin = 0x30;
             setup.mDelayRange = 0x40;
             break;
-        case 0xa4:
+        case ENV_EFFECT_CAPTURE_BOSS_CAUGHT:
             setup.mRadiusPerCall = 0;
             setup.mLifeFrameCount = 0x10;
             setup.mStartDelay = 0x10;
             setup.mDelayMin = 4;
             setup.mDelayRange = 0x20;
             break;
-        case 0xa2:
-        case 0xa3:
+        case ENV_EFFECT_CAPTURE_CHARGE:
+        case ENV_EFFECT_CAPTURE_CHARGE_HIGH:
             setup.mRadiusPerCall = 0;
             setup.mLifeFrameCount = 8;
             setup.mStartDelay = 8;
             setup.mDelayMin = 4;
             setup.mDelayRange = 0xc;
             break;
-        case 0x4b:
+        case ENV_EFFECT_CHAPTER_34_AREA:
             firstParamIndex = 0xe7;
             paramCount = 4;
             setup.mPartParticleCount = 6;
@@ -3602,11 +3691,11 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             setup.mDelayMin = 0x30;
             setup.mDelayRange = 0x40;
             break;
-        case 0x4e:
+        case ENV_EFFECT_CHAPTER_34_RADIAL_UP_LEFT:
             setup.mDelayMin = 0x10;
             setup.mDelayRange = 0x20;
             break;
-        case 0x4f:
+        case ENV_EFFECT_CHAPTER_34_RADIAL_UP_RIGHT:
             setup.mDelayMin = 0xc;
             setup.mDelayRange = 0x18;
             break;
@@ -3630,12 +3719,12 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
     CEnvEffMassEmitter *emitter = new CEnvEffMassEmitter();
     emitter->Reset();
     emitter->Setup(&setup);
-    emitter->mDrawSortKey = row != NULL        ? row->mDrawOrder
-                            : effectId == 0x41 ? 0x100
-                            : effectId == 0x42 ? 0x8c
-                            : effectId == 0x45 ? 0x100
-                            : effectId == 0x46 ? 0x8c
-                                               : 0x800;
+    emitter->mDrawSortKey = row != NULL                                      ? row->mDrawOrder
+                            : effectId == ENV_EFFECT_CHAPTER_28_AREA_LOWER   ? 0x100
+                            : effectId == ENV_EFFECT_CHAPTER_28_AREA_UPPER   ? 0x8c
+                            : effectId == ENV_EFFECT_CHAPTER_28_POINTS_LOWER ? 0x100
+                            : effectId == ENV_EFFECT_CHAPTER_28_POINTS_UPPER ? 0x8c
+                                                                             : 0x800;
     mEffects[slot] = emitter;
     if (emitter != NULL) {
         mEffectIds[slot] = effectId;
@@ -3704,7 +3793,7 @@ void EnvEffectManage::SpawnWithParams(s32 effectId, s32 frames) {
     if (mSpawnParams.mDuration == 0xffff) {
         mSpawnParams.mDuration = travelFrames;
     }
-    if (effectId == 0x26) {
+    if (effectId == ENV_EFFECT_SKY_RAY_LARGE) {
         mSpawnParams.mSortsByY = FALSE;
         mSpawnParams.mDrawOrder = 0x800;
     }
@@ -3788,7 +3877,7 @@ void EnvEffectManage::UpdateActorEmitter(s32 recordIndex) {
         return;
     }
     EnvEffectParams params;
-    params.mEffectId = 0x5e;
+    params.mEffectId = ENV_EFFECT_ACTOR_EMITTER_PARTICLE;
     for (pointBit = 1, i = 0; i < 4; pointBit <<= 1, i++) {
         CellAnimPlayer *animPlayer = &actor->mAnimPlayer;
         if (pointBit & animPlayer->mNewPointMask) {
@@ -3818,7 +3907,7 @@ void EnvEffectManage::SetLensFlareKind(s32 kind, s32 value) {
 
     s32 i __attribute__((aligned(4))) = 0;
     while (i < 2) {
-        slot = FindEffectSlot(0xeb, i, 0);
+        slot = FindEffectSlot(ENV_EFFECT_LENS_FLARE, i, 0);
         if (slot != -1) {
             effect = mEffects[slot];
             effect->SetLensFlareKind((u16) kind, (u16) value);
@@ -3834,22 +3923,36 @@ void EnvEffectManage::AddEffectAt(s32 effectId, s32 screenX, s32 screenY, CSkyAc
     s32 fxY;
     s32 fxX;
 
-    if (effectId == 0x3b || effectId == 0x3e || effectId == 0x3c || effectId == 0x81 || effectId == 0x82 ||
-        effectId == 0x84 || effectId == 0x41 || effectId == 0x42 || effectId == 0x45 || effectId == 0x46 ||
-        effectId == 0x49 || effectId == 0x4a || effectId == 0x4b || effectId == 0x4c || effectId == 0x4d ||
-        effectId == 0x4e || effectId == 0x4f || effectId == 0x50 || effectId == 0x51 || effectId == 0x55 ||
-        effectId == 0x56 || effectId == 0x3d) {
+    if (effectId == ENV_EFFECT_CHAPTER_24_SCALING_ORBIT_FRONT || effectId == ENV_EFFECT_CHAPTER_24_ORBIT_FRONT ||
+        effectId == ENV_EFFECT_CHAPTER_24_SCALING_ORBIT_BACK || effectId == ENV_EFFECT_CHAPTER_38_CONVERGE ||
+        effectId == ENV_EFFECT_CHAPTER_38_BURST || effectId == ENV_EFFECT_SKY_RAY_GROUP_SECOND ||
+        effectId == ENV_EFFECT_CHAPTER_28_AREA_LOWER || effectId == ENV_EFFECT_CHAPTER_28_AREA_UPPER ||
+        effectId == ENV_EFFECT_CHAPTER_28_POINTS_LOWER || effectId == ENV_EFFECT_CHAPTER_28_POINTS_UPPER ||
+        effectId == ENV_EFFECT_CHAPTER_34_FLASHING_ORBIT_FRONT ||
+        effectId == ENV_EFFECT_CHAPTER_34_FLASHING_ORBIT_BACK || effectId == ENV_EFFECT_CHAPTER_34_AREA ||
+        effectId == ENV_EFFECT_CHAPTER_34_DIMMABLE_ORBIT_FRONT ||
+        effectId == ENV_EFFECT_CHAPTER_34_DIMMABLE_ORBIT_BACK || effectId == ENV_EFFECT_CHAPTER_34_RADIAL_UP_LEFT ||
+        effectId == ENV_EFFECT_CHAPTER_34_RADIAL_UP_RIGHT || effectId == ENV_EFFECT_CHAPTER_34_RADIAL_FRONT ||
+        effectId == ENV_EFFECT_CHAPTER_34_RADIAL_BACK || effectId == ENV_EFFECT_CHAPTER_34_RADIAL_SIDE_RIGHT ||
+        effectId == ENV_EFFECT_CHAPTER_34_RADIAL_SIDE_LEFT || effectId == ENV_EFFECT_CHAPTER_24_RISING_SPIRAL) {
         AddMassEmitter(effectId, screenX, screenY);
         return;
     }
-    if (effectId == 0x26 || effectId == 0x83 || effectId == 0x87 || effectId == 0x86 || effectId == 0xf8 ||
-        effectId == 0xf9 || effectId == 0xfb || effectId == 0xfc || effectId == 0x17 || effectId == 0x88 ||
-        effectId == 0xa0 || effectId == 0x8a || effectId == 0x8b || effectId == 0x9c || effectId == 0x95 ||
-        effectId == 0x92 || effectId == 0x93 || effectId == 0x94 || effectId == 0x52 || effectId == 0x9e ||
-        effectId == 0x9f || effectId == 0x5b || effectId == 0x5c || effectId == 0x5d || effectId == 0x53 ||
-        effectId == 0x54 || effectId == 0x8f || effectId == 0x9b || effectId == 0xe || effectId == 0x96 ||
-        effectId == 0x97 || effectId == 0x98 || effectId == 0x99 || effectId == 0x7f || effectId == 0x80 ||
-        effectId == 0x85 || effectId == 0x7e) {
+    if (effectId == ENV_EFFECT_SKY_RAY_LARGE || effectId == ENV_EFFECT_CHAPTER_38_PULSING_PRIM ||
+        effectId == ENV_EFFECT_ACTOR_CONE || effectId == ENV_EFFECT_ACTOR_CONE_GROWING ||
+        effectId == ENV_EFFECT_FLARE_GLOW || effectId == ENV_EFFECT_FLARE_GLOW_SPINNING ||
+        effectId == ENV_EFFECT_SKY_ENEMY_GLOW || effectId == ENV_EFFECT_SKY_ENEMY_GLOW_SPINNING ||
+        effectId == ENV_EFFECT_VOLCANO_ALT_DELAYED || effectId == ENV_EFFECT_CHAPTER_38_GROWING_PRIM ||
+        effectId == ENV_EFFECT_CHAPTER_38_GROWING_PRIM_ALT || effectId == ENV_EFFECT_CHAPTER_29_COLOR_BURST ||
+        effectId == 0x8b || effectId == ENV_EFFECT_CHAPTER_9_LOOP_EMITTER || effectId == 0x95 || effectId == 0x92 ||
+        effectId == 0x93 || effectId == ENV_EFFECT_LANDING_DUST_EMITTER || effectId == 0x52 ||
+        effectId == ENV_EFFECT_CHAPTER_38_SMALL_PRIM || effectId == ENV_EFFECT_CHAPTER_38_WIDE_PRIM ||
+        effectId == 0x5b || effectId == 0x5c || effectId == ENV_EFFECT_CHAPTER_34_TRAVEL_EMITTER || effectId == 0x53 ||
+        effectId == ENV_EFFECT_MASS_EMITTER_PARTICLE || effectId == ENV_EFFECT_DIVE_SPLASH || effectId == 0x9b ||
+        effectId == ENV_EFFECT_ROAR || effectId == 0x96 || effectId == 0x97 || effectId == 0x98 ||
+        effectId == ENV_EFFECT_SKY_EVENT_10_ACTOR_PRIM || effectId == ENV_EFFECT_POKEMON_TELEPORT_ALT ||
+        effectId == ENV_EFFECT_POKEMON_TELEPORT_BIG || effectId == ENV_EFFECT_SKY_RAY_GROUP_THIRD ||
+        effectId == ENV_EFFECT_POKEMON_TELEPORT) {
         EnvEffectParams params;
 
         fxX = screenX << 0xc;

@@ -9,6 +9,7 @@
 #include "main/scene_ids.h"
 #include "main/code_02044f34.h"
 #include "ov002/code_020d6408.h"
+#include "env_effect_ids.h"
 
 ScriptSyscallFunc gSyscallPage4[78] = {
     (ScriptSyscallFunc) RunScriptFunctionSyscall,
@@ -469,13 +470,13 @@ s32 StartGimickStormSyscall(s32 *args) {
     s32 angle;
 
     angle = *args;
-    gEnvEffectManage.StartEffect(0x37, -1);
-    gEnvEffectManage.SetEffectAngleY(0x37, angle, -1);
+    gEnvEffectManage.StartEffect(ENV_EFFECT_GIMICK_STORM, -1);
+    gEnvEffectManage.SetEffectAngleY(ENV_EFFECT_GIMICK_STORM, angle, -1);
     return 0;
 }
 
 s32 StopGimickStormSyscall(void) {
-    gEnvEffectManage.StopEffect(0x37, -1);
+    gEnvEffectManage.StopEffect(ENV_EFFECT_GIMICK_STORM, -1);
     return 0;
 }
 

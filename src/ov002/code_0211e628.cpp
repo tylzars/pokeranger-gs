@@ -9,6 +9,7 @@
 #include "main/code_02003060.h"
 #include "ov002/code_0211f2f8.h"
 #include "main/code_0201c000.h"
+#include "env_effect_ids.h"
 
 ScriptSyscallFunc gTargetClearSyscalls[57] = {
     (ScriptSyscallFunc) NopTargetClearSyscall0,
@@ -524,7 +525,7 @@ s32 SpawnTargetClearEffectSyscall(struct SpawnTargetClearEffectSyscallArgs *args
 
     position.mX = targetPosition->mX;
     position.mY = targetPosition->mY;
-    if (effectId == 0xb8 || effectId == 0xb9) {
+    if (effectId == ENV_EFFECT_CLEAR_BY_SIDE_BELOW || effectId == ENV_EFFECT_CLEAR_BY_SIDE_ABOVE) {
         if (offsetX != 0 || offsetY != 0) {
             x = offsetX << 0xc;
             y = offsetY << 0xc;

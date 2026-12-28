@@ -5,6 +5,7 @@
 #include "main/code_0200ce30.h"
 #include "code_020727d4.h"
 #include "fx_mtx44.h"
+#include "env_effect_ids.h"
 
 CEnvEffectEmitPrim::CEnvEffectEmitPrim() {
     mCounter = 0;
@@ -163,7 +164,7 @@ void CEnvEffectEmitPrim::Update(u32 frameCount) {
             case ENV_PRIM_RUNNING:
                 hitLimit = mScaleAnim.AdvanceUniform(flag);
                 mFade.Advance(FALSE);
-                if (mEffectId == 0x28 && hitLimit == TRUE) {
+                if (mEffectId == ENV_EFFECT_SPOUT_SILENT && hitLimit == TRUE) {
                     if (mAnimRecord != mExtraAnimRecords[3]) {
                         mAnimRecord = mExtraAnimRecords[3];
                         mAnimRecord->InitScaleAnim(&mScaleAnim);
@@ -218,10 +219,10 @@ void CEnvEffectEmitPrim::Update(u32 frameCount) {
             if (sortsByY == TRUE) {
                 sortY = mY;
                 if (sortsByY == TRUE) {
-                    if (mEffectId == 0x2e) {
+                    if (mEffectId == ENV_EFFECT_MAP_PAIR_STRETCHED) {
                         sortY += 0x1f;
                     }
-                    if (mEffectId == 0x2f) {
+                    if (mEffectId == ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
                         sortY += 0x1d;
                     }
                     mDrawSortKey = sortY;
@@ -313,7 +314,7 @@ void CEnvEffectEmitPrim::Stop() {
     CEnvEffectBase::SetVisible(FALSE, -1);
     mIsStopped = TRUE;
     effectId = mEffectId;
-    if (effectId != 0x2e && effectId != 0x2f) {
+    if (effectId != ENV_EFFECT_MAP_PAIR_STRETCHED && effectId != ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
         mIsDone = TRUE;
     }
 }

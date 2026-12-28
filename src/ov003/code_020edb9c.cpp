@@ -8,6 +8,7 @@
 #include "sound_ids.h"
 #include "ov003/code_020feb94.h"
 #include "game_files.h"
+#include "env_effect_ids.h"
 
 struct CapturePokemonParam;
 
@@ -400,7 +401,7 @@ void CCapturePokemon::UpdateCaptured(s32 frames) {
             if (isDone == FALSE) {
                 return;
             }
-            gEnvEffectManage.StopEffect(0xa4, -1);
+            gEnvEffectManage.StopEffect(ENV_EFFECT_CAPTURE_BOSS_CAUGHT, -1);
             mCapturedEffect.Finish();
             SpawnCaptureParticles();
             shadow = &mShadowActor;
@@ -1253,9 +1254,9 @@ void CCapturePokemon::StartCapture() {
         y = GetPosition()->mY;
         position.mX = GetPosition()->mX;
         position.mY = y;
-        effectSlot = gEnvEffectManage.AddEffect(0xa4);
-        gEnvEffectManage.SetSlotPosition(0xa4, effectSlot, &position);
-        gEnvEffectManage.SetSlotDrawOrder(0xa4, effectSlot, 0x845);
+        effectSlot = gEnvEffectManage.AddEffect(ENV_EFFECT_CAPTURE_BOSS_CAUGHT);
+        gEnvEffectManage.SetSlotPosition(ENV_EFFECT_CAPTURE_BOSS_CAUGHT, effectSlot, &position);
+        gEnvEffectManage.SetSlotDrawOrder(ENV_EFFECT_CAPTURE_BOSS_CAUGHT, effectSlot, 0x845);
         if (gCurrentCaptureContext->IsSinglePlay() == 0) {
             GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
             gCommuData.mIsTimerRunning = FALSE;

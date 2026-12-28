@@ -1,5 +1,6 @@
 #include "main/code_0202d984.h"
 #include "main/code_02026a44.h"
+#include "env_effect_ids.h"
 
 CEnvEffectEmitter::CEnvEffectEmitter() {}
 
@@ -145,7 +146,7 @@ void CEnvEffectEmitter::UpdateFrame() {
                     params.mPosition.mX = mPositionX + offsetX;
                     params.mPosition.mY = mPositionY + offsetY;
                     if (params.mParamIndex == 0x20) {
-                        params.mEffectId = 45;
+                        params.mEffectId = ENV_EFFECT_ELECTRIC_FLOOR;
                         params.mDuration = mTimer + 2;
                         params.mDrawOrder = (params.mPosition.mY >> 12) - 33;
                         params.mSortsByY = FALSE;
@@ -155,10 +156,11 @@ void CEnvEffectEmitter::UpdateFrame() {
                         params.mTravelFrames = params.mDuration = mTimer;
                     }
                     if (params.mParamIndex == 0x59) {
-                        params.mEffectId = 0x28;
+                        params.mEffectId = ENV_EFFECT_SPOUT_SILENT;
                     }
-                    if (mEffectId == 0x2a || mEffectId == 0x2d || mEffectId == 0x27) {
-                        params.mEffectId = 0x10b;
+                    if (mEffectId == ENV_EFFECT_SPOUT_STEAM_STRONG || mEffectId == ENV_EFFECT_ELECTRIC_FLOOR ||
+                        mEffectId == ENV_EFFECT_SPOUT_STEAM) {
+                        params.mEffectId = ENV_EFFECT_HAZARD_PARTICLE_PRIM;
                     }
                     params.mColor = mColor;
                     gEnvEffectManage.AddParamPrim(&params, 0);

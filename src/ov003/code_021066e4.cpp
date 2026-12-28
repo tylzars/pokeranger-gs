@@ -10,6 +10,7 @@
 #include "ov003/code_0211a6a8.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "env_effect_ids.h"
 
 struct CapturePokemonParam;
 
@@ -197,7 +198,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 AddFirstGroupPokemon(context);
                 context->mEnableFlags = 0x3000c3;
                 RestoreCapturedSkyEnemies(context->mEnemyObjectManage);
-                gEnvEffectManage.StopEffect(5, -1);
+                gEnvEffectManage.StopEffect(ENV_EFFECT_SKY_GROUP, -1);
                 mStateFrames = 0;
                 mState = SKY_BEFORE_STATE_START_FADE_IN;
             }

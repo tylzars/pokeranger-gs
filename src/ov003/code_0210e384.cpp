@@ -2,6 +2,7 @@
 #include "main/scene_ids.h"
 #include "ov003/code_02102428.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 void CSkyPlayerControl::Update(CSkyContext *context) {
     s32 moveState;
@@ -30,7 +31,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
          context->mPlayer.mMoveState == SKY_PLAYER_MOVE_BOOST) &&
         mPlayer->mTargetEnemy != NULL) {
         if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
-            gEnvEffectManage.StopEffect(0xef, -1);
+            gEnvEffectManage.StopEffect(ENV_EFFECT_FLY_BOOST, -1);
         }
         gSoundManager.StartSeqArc(SE_FLD_SKY_ACCEL_01);
         mPlayer->mDrawBlur.StopAfterimages();
@@ -44,7 +45,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
             mPlayer->mDrawBlur.StartAfterimages(0x10, 5, 0x7fff);
             mBoostBlurTimer = 0x5a;
             gSoundManager.StartSeqArc(SE_FLD_SKY_ACCEL_01);
-            gEnvEffectManage.StartEffect(0xef, -1);
+            gEnvEffectManage.StartEffect(ENV_EFFECT_FLY_BOOST, -1);
         } else if (mBoostBlurTimer != 0) {
             mBoostBlurTimer--;
             if (mBoostBlurTimer <= 0) {
@@ -54,7 +55,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
         }
     } else if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
         controls->mFlags &= ~SKY_CONTROL_BOOSTING;
-        gEnvEffectManage.StopEffect(0xef, -1);
+        gEnvEffectManage.StopEffect(ENV_EFFECT_FLY_BOOST, -1);
         gSoundManager.StopSeqArc(SE_FLD_SKY_ACCEL_01, 0xa);
         mSpeedMax = mNormalSpeedMax;
         mPlayer->mDrawBlur.StopAfterimages();
@@ -200,7 +201,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
     if (HasSkyControlFlag(controls, SKY_CONTROL_DESCEND) == TRUE) {
         if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
             controls->mFlags &= ~SKY_CONTROL_BOOSTING;
-            gEnvEffectManage.StopEffect(0xef, -1);
+            gEnvEffectManage.StopEffect(ENV_EFFECT_FLY_BOOST, -1);
             gSoundManager.StopSeqArc(SE_FLD_SKY_ACCEL_01, 0xa);
         }
         mPlayer->mSpeed = 0;
@@ -215,7 +216,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
     } else if (HasSkyControlFlag(controls, SKY_CONTROL_MENU) == TRUE) {
         if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
             controls->mFlags &= ~SKY_CONTROL_BOOSTING;
-            gEnvEffectManage.StopEffect(0xef, -1);
+            gEnvEffectManage.StopEffect(ENV_EFFECT_FLY_BOOST, -1);
             gSoundManager.StopSeqArc(SE_FLD_SKY_ACCEL_01, 0xa);
         }
         mSpeedMax = mNormalSpeedMax;

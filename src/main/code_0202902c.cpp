@@ -7,6 +7,7 @@
 #include "main/alloc_memory.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0207638c.h"
+#include "env_effect_ids.h"
 
 CEnvEffectBase::CEnvEffectBase() {
     s32 i;
@@ -22,7 +23,7 @@ CEnvEffectBase::CEnvEffectBase() {
     mMaterialListSize = 0;
     mUnused54 = 1;
     mDepthCount = 1;
-    mEffectId = 0x109;
+    mEffectId = ENV_EFFECT_UNSET;
     mMaxAlpha = mAlpha = 0x1f;
     mCornerOffsets = NULL;
 }

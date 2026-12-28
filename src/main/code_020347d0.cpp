@@ -5,6 +5,7 @@
 #include "g3_inlines.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/alloc_memory.h"
+#include "env_effect_ids.h"
 
 CEnvEffectSnow::CEnvEffectSnow() {
     mSways = NULL;
@@ -58,13 +59,13 @@ void CEnvEffectSnow::Setup(void *data) {
     mWrapCheckFrames = 1;
     mAnimRecord->InitScaleAnim(&mScaleAnim);
     effectId = mEffectId;
-    if (effectId == 0x14) {
+    if (effectId == ENV_EFFECT_SNOW_SLANTED_HEAVIEST) {
         mScaleAnim.mValues.mScaleX = 0x1400;
         mScaleAnim.mValues.mScaleY = 0x2000;
-    } else if (effectId == 0x1b) {
+    } else if (effectId == ENV_EFFECT_SNOW_SLANTED_MEDIUM) {
         mScaleAnim.mValues.mScaleX = 0x1000;
         mScaleAnim.mValues.mScaleY = 0x1400;
-    } else if (effectId == 0x1c) {
+    } else if (effectId == ENV_EFFECT_SNOW_SLANTED_HEAVY) {
         mScaleAnim.mValues.mScaleX = 0x1400;
         mScaleAnim.mValues.mScaleY = 0x1800;
     }
@@ -117,9 +118,9 @@ void CEnvEffectSnow::Advance() {
     for (s32 k = 0; k < mSwayCount; k++, sway++) {
         sway->mAngle = sway->mAngle + sway->mAnglePerCall;
         s32 effectId = mEffectId;
-        if (!(effectId != 0x14 && (u32) (effectId - 0x1a) > 2)) {
+        if (!(effectId != ENV_EFFECT_SNOW_SLANTED_HEAVIEST && (u32) (effectId - 0x1a) > 2)) {
             sway->mOffsetX = FX_SinCosTable_[(sway->mAngle >> 4) * 2];
-        } else if (effectId == 0x13) {
+        } else if (effectId == ENV_EFFECT_SNOW) {
             sway->mOffsetX = (((s64) FX_SinCosTable_[(sway->mAngle >> 4) * 2] << 0xc) / (k + 2 << 0xc));
         }
     }
@@ -238,8 +239,9 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
     }
     struct SnowParticle *particle = mSnowParticles;
     for (s32 i = 0; i < mParticleCount; i++, particle++) {
-        if (mEffectId == 0x13 || mEffectId == 0x19 || mEffectId == 0x1a || mEffectId == 0x1b || mEffectId == 0x1c ||
-            mEffectId == 0x14) {
+        if (mEffectId == ENV_EFFECT_SNOW || mEffectId == ENV_EFFECT_SNOW_SPARSE ||
+            mEffectId == ENV_EFFECT_SNOW_SLANTED_LIGHT || mEffectId == ENV_EFFECT_SNOW_SLANTED_MEDIUM ||
+            mEffectId == ENV_EFFECT_SNOW_SLANTED_HEAVY || mEffectId == ENV_EFFECT_SNOW_SLANTED_HEAVIEST) {
             mMaxAlpha = 0x1f;
             mParamRecords[RandGlobal16(3)]->InitTexAnim(&particle->mTexAnim);
             particle->mSwayIndex = i % 8;
@@ -249,7 +251,7 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
         particle->mAlpha = mMaxAlpha;
         particle->mColor = 0x7fff;
         particle->mScreenX = i % 16 * 0x12 + ((RandGlobal16(0) & 0x7fff) % 16 - 8);
-        if (mEffectId == 0x13 || mEffectId == 0x19) {
+        if (mEffectId == ENV_EFFECT_SNOW || mEffectId == ENV_EFFECT_SNOW_SPARSE) {
             particle->mScreenY = ((i & 0xfff0) >> 4) * 0x28;
         } else {
             particle->mScreenY = ((i & 0xfff0) >> 4) * 0x18;
@@ -257,15 +259,15 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
         particle->mX = (particle->mScreenX + mViewX) << 0xc;
         particle->mY = (particle->mScreenY + mViewY) << 0xc;
         s32 speed;
-        if (mEffectId == 0x14) {
+        if (mEffectId == ENV_EFFECT_SNOW_SLANTED_HEAVIEST) {
             speed = (RandGlobal16(0) & 0x7fff) % 16 * 0x800 + 0x4000;
-        } else if (mEffectId == 0x1a) {
+        } else if (mEffectId == ENV_EFFECT_SNOW_SLANTED_LIGHT) {
             speed = (RandGlobal16(0) & 0x7fff) % 16 * 0x800 + 0x1c00;
-        } else if (mEffectId == 0x1b) {
+        } else if (mEffectId == ENV_EFFECT_SNOW_SLANTED_MEDIUM) {
             speed = (RandGlobal16(0) & 0x7fff) % 16 * 0x800 + 0x2800;
-        } else if (mEffectId == 0x1c) {
+        } else if (mEffectId == ENV_EFFECT_SNOW_SLANTED_HEAVY) {
             speed = (RandGlobal16(0) & 0x7fff) % 16 * 0x800 + 0x3400;
-        } else if (mEffectId == 0x13 || mEffectId == 0x19) {
+        } else if (mEffectId == ENV_EFFECT_SNOW || mEffectId == ENV_EFFECT_SNOW_SPARSE) {
             speed = (RandGlobal16(0) & 0x7fff) % 16 * 0x100 + 0x400;
         } else {
             speed = (RandGlobal16(0) & 0x7fff) % 7 * 0x40 + 0x10;
@@ -313,9 +315,9 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
     struct SnowSway *sway = mSways;
     for (s32 i = 0; i < mSwayCount; i++, sway++) {
         sway->mAngle = RandGlobal16(0x40) * 0x3ff;
-        if (mEffectId == 0x14) {
+        if (mEffectId == ENV_EFFECT_SNOW_SLANTED_HEAVIEST) {
             sway->mAnglePerCall = 0x100;
-        } else if (mEffectId == 0x13 || mEffectId == 0x19) {
+        } else if (mEffectId == ENV_EFFECT_SNOW || mEffectId == ENV_EFFECT_SNOW_SPARSE) {
             sway->mAnglePerCall = 0x200;
         } else {
             sway->mAnglePerCall = 0;

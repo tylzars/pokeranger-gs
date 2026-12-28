@@ -2,6 +2,7 @@
 #include "ov002/code_020d6408.h"
 #include "main/code_0205c000.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 CFieldTargetObjectElectricFloor::CFieldTargetObjectElectricFloor() {}
 
@@ -33,14 +34,14 @@ void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
                 return;
             }
             mCycleStartFrame = mapFrames;
-            AddEffect(0x2c, 0x1e);
+            AddEffect(ENV_EFFECT_ELECTRIC_FLOOR_WARN, 0x1e);
             SetState(ELECTRIC_FLOOR_STATE_WARN, -1);
             break;
         case ELECTRIC_FLOOR_STATE_WARN:
             if ((u32) GetCycleFrames() < 0x1e) {
                 return;
             }
-            AddEffect(0x2d, mPlacementValue2);
+            AddEffect(ENV_EFFECT_ELECTRIC_FLOOR, mPlacementValue2);
             SetState(ELECTRIC_FLOOR_STATE_HURT, -1);
             break;
         case ELECTRIC_FLOOR_STATE_HURT:
@@ -58,7 +59,7 @@ void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
                 return;
             }
             mCycleStartFrame = gSaveData.GetBlock()->mMapFrames;
-            AddEffect(0x2c, 0x1e);
+            AddEffect(ENV_EFFECT_ELECTRIC_FLOOR_WARN, 0x1e);
             SetState(ELECTRIC_FLOOR_STATE_WARN, -1);
             break;
     }
@@ -153,13 +154,13 @@ void CFieldTargetObjectElectricFloor::SyncCycle() {
         cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;
         mCycleStartFrame = mapFrames - cycleFrame;
         if (cycleFrame < 0x1e) {
-            AddEffect(0x2c, 0x1e - cycleFrame);
+            AddEffect(ENV_EFFECT_ELECTRIC_FLOOR_WARN, 0x1e - cycleFrame);
             SetState(ELECTRIC_FLOOR_STATE_WARN, -1);
             return;
         }
         hurtEndFrame = mHurtEndFrame;
         if (cycleFrame < hurtEndFrame) {
-            AddEffect(0x2d, hurtEndFrame - cycleFrame);
+            AddEffect(ENV_EFFECT_ELECTRIC_FLOOR, hurtEndFrame - cycleFrame);
             SetState(ELECTRIC_FLOOR_STATE_HURT, -1);
             return;
         }

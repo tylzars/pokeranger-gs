@@ -7,6 +7,7 @@
 #include "g3_inlines.h"
 #include "main/alloc_memory.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 #pragma explicit_zero_data on
 const ZeroVector gZeroVector;
@@ -26,7 +27,7 @@ void CEnvEffectAvalanche::Reset() {
 
     CEnvEffectBase::Reset();
     i = 0;
-    mEffectId = 0x32;
+    mEffectId = ENV_EFFECT_AVALANCHE;
     mInstanceIndex = i;
     mUnused108 = i;
     for (; i < 4; i++) {

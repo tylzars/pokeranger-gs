@@ -6,6 +6,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "env_effect_ids.h"
 
 void CStaffrollContext::Term() {
     s32 index;
@@ -126,8 +127,8 @@ void CStaffrollContext::InitBase(CScene *scene) {
         planes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         GXS_SetVisiblePlane(planes | 1);
     }
-    gEnvEffectManage.AddEffect(7);
-    gEnvEffectManage.AddEffect(0xb);
+    gEnvEffectManage.AddEffect(ENV_EFFECT_SKY_BOOST_GROUP);
+    gEnvEffectManage.AddEffect(ENV_EFFECT_SKY_RAY_GROUP);
     actorDataManage->FindOrLoadData(FILE_SKY_SHADOW_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
     gBinaryFileLoadManage->SetAsync(TRUE, "StaffrollContext.cpp", 0x106, __FUNCTION__);
     for (index = 0; index <= 0xa; index++) {

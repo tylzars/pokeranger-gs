@@ -4,6 +4,7 @@
 #include "ov003/code_02102428.h"
 #include "sound_ids.h"
 #include "mi_memory.h"
+#include "env_effect_ids.h"
 
 CSkyShotObjectManage::CSkyShotObjectManage() {
     MIi_CpuClear32(0, mShotParams, 0x100);
@@ -159,7 +160,7 @@ void CSkyShotObjectManage::SetShotParams(s32 shotKind, s32 actorDataId, s32 extr
 void CSkyShotObjectManage::SpawnChargeEffect(struct Vec2 position, s32 frames, s32 drawOrder) {
     EnvEffectParams params;
 
-    params.mEffectId = 0x23;
+    params.mEffectId = ENV_EFFECT_SKY_SHOT_CHARGE;
     params.mPosition.mX = position.mX;
     params.mPosition.mY = position.mY;
     params.mSortsByY = FALSE;
@@ -187,15 +188,15 @@ void CSkyShotObjectManage::FireRay(s32 rayKind, struct Vec2 start, struct Vec2 g
     EnvEffectParams params;
     switch (rayKind) {
         case 0:
-            params.mEffectId = 0x24;
+            params.mEffectId = ENV_EFFECT_SKY_RAY_SMALL;
             shot->mHitRadius = 0x60000;
             break;
         case 1:
-            params.mEffectId = 0x25;
+            params.mEffectId = ENV_EFFECT_SKY_RAY_MEDIUM;
             shot->mHitRadius = 0x68000;
             break;
         case 2:
-            params.mEffectId = 0x26;
+            params.mEffectId = ENV_EFFECT_SKY_RAY_LARGE;
             shot->mHitRadius = 0x70000;
             break;
     }

@@ -7,6 +7,7 @@
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020e8a64.h"
 #include "ov002/code_020f88ac.h"
+#include "env_effect_ids.h"
 
 BOOL FieldMapCollision::SweepCircleToPoint(struct Vec2 *point, struct Vec2 *center, s32 radius, struct Vec2 *movement,
                                            s32 *outFraction, struct Vec2 *outNormal) {
@@ -748,13 +749,13 @@ void CFieldPokemon::SpawnFloorEffect() {
     switch (floorAttribute) {
         case 2:
         case 5:
-            effectParams.mEffectId = 0x90;
+            effectParams.mEffectId = ENV_EFFECT_LANDING_SPLASH;
             gEnvEffectManage.SpawnEffect((&effectParams));
-            effectParams.mEffectId = 0x91;
+            effectParams.mEffectId = ENV_EFFECT_LANDING_SPLASH_DROPS;
             gEnvEffectManage.SpawnEffect((&effectParams));
             break;
         case 1:
-            effectParams.mEffectId = 0x8e;
+            effectParams.mEffectId = ENV_EFFECT_LANDING_FLOOR_ONE;
             gEnvEffectManage.SpawnEffect((&effectParams));
             break;
         case 0:
@@ -763,7 +764,7 @@ void CFieldPokemon::SpawnFloorEffect() {
         case 8:
         case 9:
         case 0xb:
-            effectParams.mEffectId = 0x8d;
+            effectParams.mEffectId = ENV_EFFECT_LANDING_DUST;
             gEnvEffectManage.SpawnEffect((&effectParams));
             break;
         case 6:

@@ -27,6 +27,7 @@
 #include "ov003/code_02114a34_ov003.h"
 #include "cache_flush_and_invalidate.h"
 #include "game_files.h"
+#include "env_effect_ids.h"
 
 CSkyContext *gCurrentSkyContext;
 CSkyContext gSkyContextObject;
@@ -470,11 +471,11 @@ void CSkyContext::InitBase(CScene *scene) {
         mAreaMessage.SetupActor(&mActorDataManage);
         mControls.ResetWrapper();
         mControls.Load(SKY_CONTROL_PARTS_ALL, &mActorDataManage);
-        gEnvEffectManage.AddEffect(5);
-        gEnvEffectManage.StartEffect(5, -1);
-        gEnvEffectManage.SetEffectAngleX(5, 0, -1);
-        gEnvEffectManage.SetEffectAngleY(5, 0, -1);
-        gEnvEffectManage.SetEffectAngleZ(5, 0, -1);
+        gEnvEffectManage.AddEffect(ENV_EFFECT_SKY_GROUP);
+        gEnvEffectManage.StartEffect(ENV_EFFECT_SKY_GROUP, -1);
+        gEnvEffectManage.SetEffectAngleX(ENV_EFFECT_SKY_GROUP, 0, -1);
+        gEnvEffectManage.SetEffectAngleY(ENV_EFFECT_SKY_GROUP, 0, -1);
+        gEnvEffectManage.SetEffectAngleZ(ENV_EFFECT_SKY_GROUP, 0, -1);
         mAreaTriggers->Init(0x40);
         mScriptPlayer.Load(gSkyStartParams.mScriptIndex + FILE_SKY_FREE_FLIGHT_SCRIPT_FIRST);
         mScriptPlayer.Start();
@@ -507,8 +508,8 @@ void CSkyContext::InitBase(CScene *scene) {
         } else {
             mUpper.StartScreenWithoutFade(SKY_UPPER_SCREEN_EVENT_FLIGHT);
         }
-        gEnvEffectManage.AddEffect(7);
-        gEnvEffectManage.AddEffect(0xb);
+        gEnvEffectManage.AddEffect(ENV_EFFECT_SKY_BOOST_GROUP);
+        gEnvEffectManage.AddEffect(ENV_EFFECT_SKY_RAY_GROUP);
     }
     mBackground.Load();
     gBinaryFileLoadManage->SetAsync(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);

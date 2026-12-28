@@ -4,6 +4,7 @@
 #include "ov003/code_02103d64.h"
 #include "ov003/code_02116654.h"
 #include "ov003/code_0211a6a8.h"
+#include "env_effect_ids.h"
 
 CSkyCaptureAfterState::CSkyCaptureAfterState() {
     mUnused08 = 0;
@@ -84,7 +85,7 @@ void CSkyCaptureAfterState::Proc(CSkyContext *context, s32 frames) {
     currentState = mState;
     switch (currentState) {
         case SKY_CAPTURE_AFTER_STATE_START:
-            gEnvEffectManage.StartEffect(5, -1);
+            gEnvEffectManage.StartEffect(ENV_EFFECT_SKY_GROUP, -1);
             gauge = gPlayerGauge;
             gauge->mStateFrames = 0;
             gauge->SetState(PLAYER_GAUGE_STATE_SHOWN);

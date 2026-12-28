@@ -1,6 +1,7 @@
 #include "ov003/code_02116654.h"
 #include "main/code_02053fac.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 void CSkyCapturePokemon::Update(s32 frames) {
     struct ActorData *data;
@@ -22,13 +23,13 @@ void CSkyCapturePokemon::Update(s32 frames) {
             return;
         }
         if (mEnterFrames == 0) {
-            effectSlot = gEnvEffectManage.AddEffect(0xf2);
+            effectSlot = gEnvEffectManage.AddEffect(ENV_EFFECT_ENCOUNTER_ENTER);
             Vec2 *pos = GetPosition();
             Vec2 from = *pos;
             from.mX -= 0x100000;
             from.mY += 0x18000;
-            gEnvEffectManage.SetSlotPosition(0xf2, effectSlot, &from);
-            gEnvEffectManage.SetSlotDrawOrder(0xf2, effectSlot, 0x800);
+            gEnvEffectManage.SetSlotPosition(ENV_EFFECT_ENCOUNTER_ENTER, effectSlot, &from);
+            gEnvEffectManage.SetSlotDrawOrder(ENV_EFFECT_ENCOUNTER_ENTER, effectSlot, 0x800);
         }
         enterFrames = mEnterFrames + 1;
         mEnterFrames = enterFrames;

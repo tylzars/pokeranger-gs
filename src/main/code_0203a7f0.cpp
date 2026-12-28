@@ -4,6 +4,7 @@
 #include "g3_inlines.h"
 #include "main/code_0203a9c8.h"
 #include "main/alloc_memory.h"
+#include "env_effect_ids.h"
 // CEnvEffectEventSign.mState
 #define EVENT_SIGN_STATE_START 0
 #define EVENT_SIGN_STATE_SHOWN 1
@@ -89,7 +90,7 @@ void CEnvEffectEventSign::Advance() {
     }
     state = mState;
     if (state == EVENT_SIGN_STATE_START) {
-        gEnvEffectManage.AddEffect(0x7d);
+        gEnvEffectManage.AddEffect(ENV_EFFECT_EVENT_SIGN_FILTER);
         mState = EVENT_SIGN_STATE_SHOWN;
         mUpdateFrames = 0;
     } else if (state == EVENT_SIGN_STATE_SHOWN) {
@@ -181,7 +182,7 @@ void CEnvEffectEventSign::SubmitDraw(IDrawableListener *listener) {
 }
 
 void CEnvEffectEventSign::Stop() {
-    gEnvEffectManage.StopEffect(0x7d, -1);
+    gEnvEffectManage.StopEffect(ENV_EFFECT_EVENT_SIGN_FILTER, -1);
     gEnvEffectManage.StopEffect(GetEffectId() + 1, -1);
     gEnvEffectManage.StopEffect(GetEffectId() + 2, -1);
     this->CEnvEffectBase::SetVisible(FALSE, -1);

@@ -4,6 +4,7 @@
 #include "code_02070dfc.h"
 #include "fx_mtx44.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 CFieldTargetObjectSpout::CFieldTargetObjectSpout() {}
 
@@ -158,15 +159,15 @@ void CFieldTargetObjectSpout::AddEffect(s32 duration) {
     switch (variant) {
         case 0:
             mSeqArcIndex = 0x1e2;
-            params.mEffectId = 0x27;
+            params.mEffectId = ENV_EFFECT_SPOUT_STEAM;
             break;
         case 1:
             mSeqArcIndex = -1;
-            params.mEffectId = 0x28;
+            params.mEffectId = ENV_EFFECT_SPOUT_SILENT;
             break;
         case 2:
             mSeqArcIndex = 0x1e2;
-            params.mEffectId = 0x2a;
+            params.mEffectId = ENV_EFFECT_SPOUT_STEAM_STRONG;
             break;
     }
     position = GetPosition();

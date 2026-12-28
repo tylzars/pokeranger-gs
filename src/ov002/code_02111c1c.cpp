@@ -3,6 +3,7 @@
 #include "ov002/code_0210b420.h"
 #include "main/code_02001000.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 CCommuFieldTargetClearState::CCommuFieldTargetClearState() {}
 
@@ -314,7 +315,7 @@ void CCommuFieldTargetClearState::CreateLineActors() {
     CActor *actor;
 
     effects = &gEnvEffectManage;
-    data = (ActorData *) effects->GetEffectActorData(0x10d);
+    data = (ActorData *) effects->GetEffectActorData(ENV_EFFECT_LINE_ACTOR_DATA);
     sortKey = 0xf00;
     for (i = 0; i < 0x11; i++) {
         actor = effects->mCache.TakeActor();

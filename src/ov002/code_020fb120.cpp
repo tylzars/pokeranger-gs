@@ -7,6 +7,7 @@
 #include "main/code_0205c000.h"
 #include "ov002/code_020d6408.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 CFieldWildPokemon::CFieldWildPokemon() {
     Reset();
@@ -482,7 +483,7 @@ void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
             mStepTimer = mPokeParam->mStartFrameCount;
             if (mPokeParam->mSecondBehavior == 5) {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
-                effectParams.mEffectId = 0xf;
+                effectParams.mEffectId = ENV_EFFECT_POKEMON_JUMP_SPLASH;
                 Vec2 *position = GetPosition();
                 effectParams.mPosition.mX = position->mX;
                 effectParams.mPosition.mY = position->mY;
@@ -584,7 +585,7 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             mStepTimer = mPokeParam->mEndFrameCount;
             if (mPokeParam->mSecondBehavior == 5) {
                 EnvEffectParams effectParams;
-                effectParams.mEffectId = 0xf;
+                effectParams.mEffectId = ENV_EFFECT_POKEMON_JUMP_SPLASH;
                 Vec2 *position = GetPosition();
                 effectParams.mPosition.mX = position->mX;
                 effectParams.mPosition.mY = position->mY;
@@ -604,7 +605,7 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             mStepTimer = mPokeParam->mEndFrameCount;
             if (mPokeParam->mSecondBehavior == 5) {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
-                effectParams.mEffectId = 0xf;
+                effectParams.mEffectId = ENV_EFFECT_POKEMON_JUMP_SPLASH;
                 Vec2 *landPosition = GetPosition();
                 effectParams.mPosition.mX = landPosition->mX;
                 effectParams.mPosition.mY = landPosition->mY;
@@ -1184,7 +1185,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
 
-                effectParams.mEffectId = 0x10;
+                effectParams.mEffectId = ENV_EFFECT_FLY_BY_ATTACK_START;
                 *(Vec2 *) &effectParams.mPosition = *GetPosition();
                 gEnvEffectManage.SpawnEffect(&effectParams);
             }

@@ -5,6 +5,7 @@
 #include "g3_inlines.h"
 #include "main/code_0203271c.h"
 #include "main/alloc_memory.h"
+#include "env_effect_ids.h"
 
 CEnvEffectGimickStorm::CEnvEffectGimickStorm() {
     mParticleSprites = NULL;
@@ -20,7 +21,7 @@ void CEnvEffectGimickStorm::Reset() {
 
     CEnvEffectBase::Reset();
     i = 0;
-    mEffectId = 0x37;
+    mEffectId = ENV_EFFECT_GIMICK_STORM;
     mInstanceIndex = i;
     mUnusedFC = i;
     do {

@@ -7,6 +7,7 @@
 #include "main/code_0203f8f4.h"
 #include "main/code_0204058c.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 static inline void SubVec2Into(Vec2 &result, const Vec2 &left, const Vec2 &right) {
     result.mX = left.mX - right.mX;
@@ -1418,7 +1419,7 @@ void CFieldPlayerControl::UpdateRideAction(CFieldContext *context) {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
                 s16 *animPoint;
 
-                effectParams.mEffectId = 0xe;
+                effectParams.mEffectId = ENV_EFFECT_ROAR;
                 *(Vec2 *) &effectParams.mPosition = *mPlayer->GetPosition();
                 animPoint = (s16 *) mPlayer->mAnimPlayer.GetPoint(1);
                 if (animPoint) {

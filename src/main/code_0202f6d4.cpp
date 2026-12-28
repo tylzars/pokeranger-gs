@@ -5,6 +5,7 @@
 #include "main/code_0203068c.h"
 #include "code_020727d4.h"
 #include "fx_mtx44.h"
+#include "env_effect_ids.h"
 
 CEnvEfParamPrim::CEnvEfParamPrim() {
     mCounter = 0;
@@ -129,10 +130,10 @@ const struct EnvEffectCorners gNarrowTopCorners[1] = {{0x38, 0, 0, 0, 0, 0, -0x3
 
 static inline void SetPrimSortKey(CEnvEfParamPrim *prim, s32 sortY, s32 otherKey) {
     if (prim->mSortsByY == TRUE) {
-        if (prim->mEffectId == 0x2e) {
+        if (prim->mEffectId == ENV_EFFECT_MAP_PAIR_STRETCHED) {
             sortY += 0x1f;
         }
-        if (prim->mEffectId == 0x2f) {
+        if (prim->mEffectId == ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
             sortY += 0x1d;
         }
         prim->mDrawSortKey = sortY;
@@ -154,29 +155,31 @@ void CEnvEfParamPrim::Update(u32 elapsed) {
         if (elapsed == i) {
             return;
         }
-        if (mEffectId == 0x2e) {
+        if (mEffectId == ENV_EFFECT_MAP_PAIR_STRETCHED) {
             copiesX = 0;
         }
         if (mStartDelayTimer != 0) {
             CEnvEffectBase::SetVisible(FALSE, -1);
             mStartDelayTimer--;
-            if (mStartDelayTimer == 0 && mEffectId == 0x34) {
-                gEnvEffectManage.StartEffect(0x1d, -1);
-                gEnvEffectManage.StartEffect(0xb5, -1);
-                gEnvEffectManage.StartEffect(0xb6, -1);
+            if (mStartDelayTimer == 0 && mEffectId == ENV_EFFECT_THUNDER_STRIKE) {
+                gEnvEffectManage.StartEffect(ENV_EFFECT_RUIN_THUNDER_FILTER, -1);
+                gEnvEffectManage.StartEffect(ENV_EFFECT_RUIN_THUNDER_MODEL_MAP_122, -1);
+                gEnvEffectManage.StartEffect(ENV_EFFECT_RUIN_THUNDER_MODEL_MAP_123, -1);
             }
             return;
         }
         switch (mState) {
             case ENV_PRIM_RUNNING: {
                 s32 reachedLimit;
-                if (mEffectId == 0x88 || mEffectId == 0xa0 || mEffectId == 0x90 || mEffectId == 0x86) {
+                if (mEffectId == ENV_EFFECT_CHAPTER_38_GROWING_PRIM ||
+                    mEffectId == ENV_EFFECT_CHAPTER_38_GROWING_PRIM_ALT || mEffectId == ENV_EFFECT_LANDING_SPLASH ||
+                    mEffectId == ENV_EFFECT_ACTOR_CONE_GROWING) {
                     reachedLimit = mScaleAnim.AdvanceBoth();
                 } else {
                     reachedLimit = mScaleAnim.AdvanceUniform(copiesX);
                 }
                 mFade.Advance(0);
-                if (mEffectId == 0x28 && reachedLimit == 1) {
+                if (mEffectId == ENV_EFFECT_SPOUT_SILENT && reachedLimit == 1) {
                     if (mAnimRecord != mExtraAnimRecords[3]) {
                         mAnimRecord = mExtraAnimRecords[3];
                         mAnimRecord->InitScaleAnim(&mScaleAnim);
@@ -195,7 +198,8 @@ void CEnvEfParamPrim::Update(u32 elapsed) {
                 break;
             }
             case ENV_PRIM_FADE_OUT:
-                if (mEffectId == 0x86 || mEffectId == 0x90 || mEffectId == 0x33) {
+                if (mEffectId == ENV_EFFECT_ACTOR_CONE_GROWING || mEffectId == ENV_EFFECT_LANDING_SPLASH ||
+                    mEffectId == ENV_EFFECT_THUNDER_BOLT) {
                     mScaleAnim.AdvanceBoth();
                 } else {
                     mScaleAnim.AdvanceUniform(copiesX);
@@ -252,7 +256,7 @@ void CEnvEfParamPrim::Update(u32 elapsed) {
             }
             mX = mPositionX >> 0xc;
             mY = mPositionY >> 0xc;
-            if (mEffectId == 0x2e || mEffectId == 0x2f) {
+            if (mEffectId == ENV_EFFECT_MAP_PAIR_STRETCHED || mEffectId == ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
                 SetPrimSortKey(this, mY, mY - 0x18);
             } else if (mSortsByY == TRUE) {
                 SetPrimSortKey(this, mY, mY);
@@ -274,20 +278,20 @@ void CEnvEfParamPrim::Update(u32 elapsed) {
             BuildQuad(&mQuad, 0);
             mDrawScaleX = FX_Mul(mScaleAnim.mValues.mScaleX, mScaleX);
             mDrawScaleY = FX_Mul(mScaleAnim.mValues.mScaleY, mScaleY);
-            if (mEffectId == 0x33 && (mCounter & 2) != 0) {
+            if (mEffectId == ENV_EFFECT_THUNDER_BOLT && (mCounter & 2) != 0) {
                 mTexOffsetT -= 0x200000;
             }
-            if (mEffectId == 0x34 || mEffectId == 0x35) {
+            if (mEffectId == ENV_EFFECT_THUNDER_STRIKE || mEffectId == ENV_EFFECT_THUNDER_UNDERLAY) {
                 mQuad.mFlipFlags = mCounter & 2;
             }
         }
-        if (mEffectId != 0x2e && mEffectId != 0x2f) {
+        if (mEffectId != ENV_EFFECT_MAP_PAIR_STRETCHED && mEffectId != ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
             CEnvEffectBase::SetVisible(isShown, -1);
         }
         if (mIsRotated == TRUE) {
             mRotationAngle = mRotationAngle + mRotationPerFrame;
         }
-        if (mEffectId == 0xf9 || mEffectId == 0xfc) {
+        if (mEffectId == ENV_EFFECT_FLARE_GLOW_SPINNING || mEffectId == ENV_EFFECT_SKY_ENEMY_GLOW_SPINNING) {
             mQuad.mFlipFlags = mCounter & 6;
         }
         mCounter++;
@@ -358,10 +362,10 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
     switch (mSortsByY) {
         case 1:
             value = mY;
-            if (mEffectId == 0x2e) {
+            if (mEffectId == ENV_EFFECT_MAP_PAIR_STRETCHED) {
                 value += 31;
             }
-            if (mEffectId == 0x2f) {
+            if (mEffectId == ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
                 value += 29;
             }
             mDrawSortKey = value;
@@ -398,43 +402,47 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
     if (params->mStartDelay != 0xffff) {
         mStartDelayTimer = params->mStartDelay;
     }
-    if (mEffectId != 0x33 && mEffectId != 0x34 && mEffectId != 0x35) {
+    if (mEffectId != ENV_EFFECT_THUNDER_BOLT && mEffectId != ENV_EFFECT_THUNDER_STRIKE &&
+        mEffectId != ENV_EFFECT_THUNDER_UNDERLAY) {
         mIsStopped = FALSE;
     } else {
         CEnvEffectBase::SetVisible(FALSE, -1);
         mIsStopped = TRUE;
     }
-    if (mEffectId == 0x2e || mEffectId == 0x2f) {
+    if (mEffectId == ENV_EFFECT_MAP_PAIR_STRETCHED || mEffectId == ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
         CEnvEffectBase::SetVisible(FALSE, -1);
-        if (mEffectId == 0x2f) {
+        if (mEffectId == ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
             mMaterial.mPolygonFlags = 0x800;
         }
     }
-    if (mEffectId == 0x83) {
+    if (mEffectId == ENV_EFFECT_CHAPTER_38_PULSING_PRIM) {
         mMaterial.mPolygonFlags = 0x800;
     }
-    if (mEffectId == 0x23 || mEffectId == 0x85 || mEffectId == 0x83) {
+    if (mEffectId == ENV_EFFECT_SKY_SHOT_CHARGE || mEffectId == ENV_EFFECT_SKY_RAY_GROUP_THIRD ||
+        mEffectId == ENV_EFFECT_CHAPTER_38_PULSING_PRIM) {
         mScaleAnim.mValues.mIsPingPong = TRUE;
     }
-    if (mEffectId == 0x86 || mEffectId == 0xf8 || mEffectId == 0xf9 || mEffectId == 0x99 || mEffectId == 0x87) {
+    if (mEffectId == ENV_EFFECT_ACTOR_CONE_GROWING || mEffectId == ENV_EFFECT_FLARE_GLOW ||
+        mEffectId == ENV_EFFECT_FLARE_GLOW_SPINNING || mEffectId == ENV_EFFECT_SKY_EVENT_10_ACTOR_PRIM ||
+        mEffectId == ENV_EFFECT_ACTOR_CONE) {
         mFollowsActor = TRUE;
     }
-    if (mEffectId == 0xf9 || mEffectId == 0xfc) {
+    if (mEffectId == ENV_EFFECT_FLARE_GLOW_SPINNING || mEffectId == ENV_EFFECT_SKY_ENEMY_GLOW_SPINNING) {
         mIsRotated = TRUE;
         mRotationPerFrame = 4;
     }
-    if (mEffectId == 0x86 || mEffectId == 0x87) {
+    if (mEffectId == ENV_EFFECT_ACTOR_CONE_GROWING || mEffectId == ENV_EFFECT_ACTOR_CONE) {
         mCornerOffsets = gNarrowTopCorners;
     }
-    if (mEffectId == 0x8e) {
+    if (mEffectId == ENV_EFFECT_LANDING_FLOOR_ONE) {
         mHasArc = TRUE;
         InitArcMotion(&mArc, (struct Vec2 *) &params->mPosition, (struct Vec2 *) &params->mPosition, 8, 194);
     }
-    if (mEffectId == 0x90) {
+    if (mEffectId == ENV_EFFECT_LANDING_SPLASH) {
         mHasArc = TRUE;
         InitArcMotion(&mArc, (struct Vec2 *) &params->mPosition, (struct Vec2 *) &params->mPosition, 16, 20);
     }
-    if (mEffectId == 0x91) {
+    if (mEffectId == ENV_EFFECT_LANDING_SPLASH_DROPS) {
         mHasArc = TRUE;
         InitArcMotion(&mArc, (struct Vec2 *) &params->mPosition, (struct Vec2 *) &params->mPosition, 10, 337);
     }
@@ -477,7 +485,7 @@ void CEnvEfParamPrim::Stop() {
     CEnvEffectBase::SetVisible(FALSE, -1);
     mIsStopped = TRUE;
     effectId = mEffectId;
-    if (effectId != 0x2e && effectId != 0x2f) {
+    if (effectId != ENV_EFFECT_MAP_PAIR_STRETCHED && effectId != ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
         mIsDone = TRUE;
     }
 }

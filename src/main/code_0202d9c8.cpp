@@ -10,6 +10,7 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_0200ce30.h"
 #include "main/alloc_memory.h"
+#include "env_effect_ids.h"
 
 const struct StormSmokeScalePreset gStormSmokeScalePresets[2] = {{0, 0x50, 0, 0}, {0, 0x28, 1, 1}};
 const struct AlphaRampPreset gStormSmokeRampPresets[2] = {{1, {0, 0}, 0, 0x80, 0xaaa}, {2, {0, 0}, 0xaaa, -0x200, 0}};
@@ -59,7 +60,7 @@ void CEnvEffectStormSmoke::InitPuff(struct SmokePuff *puff) {
     puff->mAccelerationY = 0x80;
     puff->mVelocityY = presetIndex;
     puff->mShrinkInterval = presetIndex;
-    if (mSetupEffectId == 0xff) {
+    if (mSetupEffectId == ENV_EFFECT_STORM_SMOKE_BIG) {
         presetIndex = 1;
     }
     InitPuffScaleAnim(presetIndex, &puff->mScaleAnim, 1);
@@ -130,7 +131,7 @@ void CEnvEffectStormSmoke::Setup(void *setupData) {
     quad.mTextureWidth = mTextureWidth;
     quad.mTextureHeight = mTextureHeight;
     InitQuad(&quad, 0);
-    if (mSetupEffectId == 0xff) {
+    if (mSetupEffectId == ENV_EFFECT_STORM_SMOKE_BIG) {
         mRingCount = 1;
         mPuffsPerRing = 8;
     } else {
@@ -148,7 +149,7 @@ void CEnvEffectStormSmoke::Setup(void *setupData) {
         startAngle = RandGlobal16(0x10) << 0xc;
         for (; j < ring->mPuffCount; j++) {
             InitPuff(&ring->mPuffs[j]);
-            if (mSetupEffectId == 0xff) {
+            if (mSetupEffectId == ENV_EFFECT_STORM_SMOKE_BIG) {
                 ring->mPuffs[j].mAngle = startAngle - 0x10000 / ring->mPuffCount * j;
                 ring->mPuffs[j].mAnglePerCall = 0x100;
                 ring->mPuffs[j].mMinRadius = (i * 0xc + 0x10) << 0xc;
@@ -168,7 +169,7 @@ void CEnvEffectStormSmoke::Setup(void *setupData) {
         }
         ring++;
     }
-    SetEffectId(0xf0);
+    SetEffectId(ENV_EFFECT_STORM);
     mIsStarted = FALSE;
 }
 
@@ -205,13 +206,13 @@ void CEnvEffectStormSmoke::Update(u32 elapsed) {
                 puff->mDelayTimer--;
                 continue;
             }
-            if (mSetupEffectId == 0xff) {
+            if (mSetupEffectId == ENV_EFFECT_STORM_SMOKE_BIG) {
                 AdvanceScaleAnim(&puff->mScaleAnim);
             }
             u32 shrinkFrames = puff->mShrinkFrames;
             if (puff->mShrinkInterval <= shrinkFrames) {
                 u32 maxAnglePerCall;
-                if (mSetupEffectId == 0xff) {
+                if (mSetupEffectId == ENV_EFFECT_STORM_SMOKE_BIG) {
                     puff->mRadius -= 0x1400;
                     if (puff->mRadius < puff->mMinRadius) {
                         puff->mRadius = puff->mMinRadius;

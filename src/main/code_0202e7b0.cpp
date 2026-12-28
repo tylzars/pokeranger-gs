@@ -8,6 +8,7 @@
 #include "main/code_0200ce30.h"
 #include "main/alloc_memory.h"
 #include "code_0207638c.h"
+#include "env_effect_ids.h"
 
 const struct AlphaRampPreset gStormEdgeRampPresets[2] = {{1, {0, 0}, 0, 0x80, 0x1000}, {2, {0, 0}, 0x1000, -0x40, 0}};
 
@@ -51,7 +52,7 @@ void CEnvEffectStormEdge::Setup(void *setupData) {
     mTimer = 0x5a;
     mScale = 0x1800;
     InitLevelRamp(0, &mFade);
-    SetEffectId(0xf0);
+    SetEffectId(ENV_EFFECT_STORM);
 }
 
 void CEnvEffectStormEdge::TransformPoint(s32 pointX, s32 pointY, s16 *outX, s16 *outY) {

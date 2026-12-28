@@ -22,6 +22,7 @@
 #include "code_02079c48.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "env_effect_ids.h"
 
 void CFieldContext::SetFieldContext() {
     gFieldContext = this;
@@ -531,8 +532,8 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         Vec2WithConstructors spotScale(GetPlayerSpotSize() << 12, GetPlayerSpotSize() << 12);
 
         spotPosition.mY -= 0xc000;
-        gEnvEffectManage.SetEffectPosition(0xe8, &spotPosition, 0);
-        gEnvEffectManage.SetEffectScale(0xe8, &spotScale, 0);
+        gEnvEffectManage.SetEffectPosition(ENV_EFFECT_PLAYER_SPOT, &spotPosition, 0);
+        gEnvEffectManage.SetEffectScale(ENV_EFFECT_PLAYER_SPOT, &spotScale, 0);
     }
     if ((mUpdateFlags & FIELD_UPDATE_WORLD) && mNextStateId == FIELD_STATE_NONE && mStateId == FIELD_STATE_NORMAL &&
         GetGauge(-1) && mContactPokemon) {
@@ -1088,8 +1089,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     mCamera.Update(0);
     mPlayerGauge->SetPosition(mCamera.mCamera.mPos.mX - 0x80000, mCamera.mCamera.mPos.mY - 0x60000);
     if (params->mWeather == WEATHER_DARK) {
-        gEnvEffectManage.AddEffectWrapper(4, 0);
-        gEnvEffectManage.SetEffectVisible(0xe8, 1, 0);
+        gEnvEffectManage.AddEffectWrapper(ENV_EFFECT_DARK_GROUP, 0);
+        gEnvEffectManage.SetEffectVisible(ENV_EFFECT_PLAYER_SPOT, 1, 0);
         mEffectDataManage.FindOrLoadData(FILE_FIELD_OUTSIDE_SPOT_ACTOR, 1, 5, 0, 0, 0, 0, 0, 0);
     }
     loadManage = gBinaryFileLoadManage;

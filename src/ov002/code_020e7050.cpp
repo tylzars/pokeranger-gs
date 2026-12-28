@@ -6,6 +6,7 @@
 #include "main/code_0204e55c.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "env_effect_ids.h"
 
 void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
     SaveData *saveData;
@@ -56,7 +57,7 @@ static inline s32 ToShadowScale(s32 paramScale) {
 }
 
 static inline BOOL LoadAndFinishEffectFiles() {
-    s32 dataId = gEnvEffectManage.LoadEffectTextureAsync(0x7e);
+    s32 dataId = gEnvEffectManage.LoadEffectTextureAsync(ENV_EFFECT_POKEMON_TELEPORT);
     return gEnvEffectManage.mCache.FinishTextureLoad(dataId) == TRUE &&
            gEnvEffectManage.mCache.FinishPaletteLoad(dataId + 1) == TRUE;
 }
@@ -273,8 +274,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->SetFacingMode(1, NULL);
             mSecondActor->SetUniformShadowScale(ToShadowScale(secondParam->mShadowScale));
             mSecondActor->ShowShadow();
-            if (!gEnvEffectManage.IsEffectTextureLoaded(0x7e)) {
-                gEnvEffectManage.SetupEffectTexture(0x7e, 1);
+            if (!gEnvEffectManage.IsEffectTextureLoaded(ENV_EFFECT_POKEMON_TELEPORT)) {
+                gEnvEffectManage.SetupEffectTexture(ENV_EFFECT_POKEMON_TELEPORT, 1);
                 mFreesEffectTexture = TRUE;
                 mState = PARTNER_ADD_STATE_WAIT_EFFECT;
                 return;
@@ -315,8 +316,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
         case PARTNER_ADD_STATE_IN_PARTY_FLASH:
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
-            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
+            gEnvEffectManage.AddEffectAtWrapper(ENV_EFFECT_POKEMON_TELEPORT, mEffectPosition.mX >> 12,
+                                                mEffectPosition.mY >> 12, 0);
+            gEnvEffectManage.SetEffectDrawOrder(ENV_EFFECT_POKEMON_TELEPORT, 0x802, 0);
             mState = PARTNER_ADD_STATE_IN_PARTY_LAND;
         case PARTNER_ADD_STATE_IN_PARTY_LAND:
             if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
@@ -335,7 +337,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             context->GetPlayer(-1)->SetAnim(1, 0);
-            gEnvEffectManage.StopEffect(0x7e, 0);
+            gEnvEffectManage.StopEffect(ENV_EFFECT_POKEMON_TELEPORT, 0);
             gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
             mSecondActor->ShowShadow();
             mWaitFrames = 0;
@@ -379,8 +381,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             return;
         case PARTNER_ADD_STATE_REFUSE_FLASH:
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
-            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
+            gEnvEffectManage.AddEffectAtWrapper(ENV_EFFECT_POKEMON_TELEPORT, mEffectPosition.mX >> 12,
+                                                mEffectPosition.mY >> 12, 0);
+            gEnvEffectManage.SetEffectDrawOrder(ENV_EFFECT_POKEMON_TELEPORT, 0x802, 0);
             mState = PARTNER_ADD_STATE_REFUSE_LAND;
             return;
         case PARTNER_ADD_STATE_REFUSE_LAND:
@@ -404,7 +407,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             context->GetPlayer(-1)->SetAnim(1, 0);
-            gEnvEffectManage.StopEffect(0x7e, 0);
+            gEnvEffectManage.StopEffect(ENV_EFFECT_POKEMON_TELEPORT, 0);
             gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
             mPartnerActor->ShowShadow();
             mSecondActor->ShowShadow();
@@ -430,8 +433,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             messageWindow->CloseMessageWindow();
             gSoundManager.StartStreamTwin(secondParam->mBrowserNumber, 0x40);
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
-            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
+            gEnvEffectManage.AddEffectAtWrapper(ENV_EFFECT_POKEMON_TELEPORT, mEffectPosition.mX >> 12,
+                                                mEffectPosition.mY >> 12, 0);
+            gEnvEffectManage.SetEffectDrawOrder(ENV_EFFECT_POKEMON_TELEPORT, 0x802, 0);
             mWaitFrames = 0;
             mState = PARTNER_ADD_STATE_REFUSE_FADE_AWAY;
             return;
@@ -448,7 +452,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             return;
         case PARTNER_ADD_STATE_REFUSE_FLASH_END:
             if (mWaitFrames++ > 30) {
-                gEnvEffectManage.StopEffect(0x7e, 0);
+                gEnvEffectManage.StopEffect(ENV_EFFECT_POKEMON_TELEPORT, 0);
                 gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
                 mWaitFrames = 0;
                 mState = PARTNER_ADD_STATE_REFUSE_WAIT_END;
@@ -463,8 +467,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             return;
         case PARTNER_ADD_STATE_JOIN_FLASH:
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
-            gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
-            gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
+            gEnvEffectManage.AddEffectAtWrapper(ENV_EFFECT_POKEMON_TELEPORT, mEffectPosition.mX >> 12,
+                                                mEffectPosition.mY >> 12, 0);
+            gEnvEffectManage.SetEffectDrawOrder(ENV_EFFECT_POKEMON_TELEPORT, 0x802, 0);
             mState = PARTNER_ADD_STATE_JOIN_LAND;
             return;
         case PARTNER_ADD_STATE_JOIN_LAND:
@@ -488,7 +493,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             context->GetPlayer(-1)->SetAnim(1, 0);
-            gEnvEffectManage.StopEffect(0x7e, 0);
+            gEnvEffectManage.StopEffect(ENV_EFFECT_POKEMON_TELEPORT, 0);
             gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
             mPartnerActor->ShowShadow();
             mSecondActor->ShowShadow();
@@ -551,7 +556,7 @@ void CMultiPlayPartnerAddFieldPartyState::Leave(CFieldContext *context) {
     gFieldEventActorManage.RemoveAllActors();
     context->mStateDataManage.DeleteAllData();
     if (mFreesEffectTexture != FALSE) {
-        gEnvEffectManage.FreeEffectTexture(0x7e);
+        gEnvEffectManage.FreeEffectTexture(ENV_EFFECT_POKEMON_TELEPORT);
         mFreesEffectTexture = FALSE;
     }
     context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);

@@ -3,6 +3,7 @@
 #include "ov003/code_021018e4.h"
 #include "ov003/code_02103d64.h"
 #include "fx_mtx44.h"
+#include "env_effect_ids.h"
 
 CActor *CSkyEnemyObjectManage::CreateActor() {
     return new CSkyEnemyObject;
@@ -182,9 +183,9 @@ void RestoreCapturedSkyEnemies(CSkyEnemyObjectManage *manage) {
             enemy->Enable();
         }
         if ((enemy->mFlags & SKY_ENEMY_EFFECTS_ATTACHED) != 0) {
-            gEnvEffectManage.SetEffectAlpha(0xfb, 0, 0);
-            gEnvEffectManage.SetEffectAlpha(0xfc, 0, 0);
-            gEnvEffectManage.SetEffectAlpha(0xfa, 0, 0);
+            gEnvEffectManage.SetEffectAlpha(ENV_EFFECT_SKY_ENEMY_GLOW, 0, 0);
+            gEnvEffectManage.SetEffectAlpha(ENV_EFFECT_SKY_ENEMY_GLOW_SPINNING, 0, 0);
+            gEnvEffectManage.SetEffectAlpha(ENV_EFFECT_SKY_ENEMY_UNUSED, 0, 0);
         }
         index++;
     } while (index < manage->mCapacity);

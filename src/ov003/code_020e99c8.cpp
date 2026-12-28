@@ -4,6 +4,7 @@
 #include "main/code_02028e3c.h"
 #include "main/code_02053fac.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 void CCapturePokeAssistMaelstrom::Setup() {}
 
@@ -31,7 +32,7 @@ s32 CCapturePokeAssistMaelstrom::Update(s32 frames) {
 void CCapturePokeAssistMaelstrom::Draw() {}
 
 void CCapturePokeAssistMaelstrom::Start() {
-    gEnvEffectManage.SetSlotDrawOrder(0xf0, gEnvEffectManage.AddEffect(0xf0), -2);
+    gEnvEffectManage.SetSlotDrawOrder(ENV_EFFECT_STORM, gEnvEffectManage.AddEffect(ENV_EFFECT_STORM), -2);
     gSoundManager.StartSeqArc(SE_ASS_HIKOU01);
 }
 
@@ -55,7 +56,7 @@ void CCapturePokeAssistMaelstrom::Stop() {
             pokemon = (SkyCapturePokemonView *) iteratorPtr->Next();
         } while (pokemon);
     }
-    gEnvEffectManage.StopEffect(0xf0, -1);
+    gEnvEffectManage.StopEffect(ENV_EFFECT_STORM, -1);
     gSoundManager.StopSeqArc(SE_ASS_HIKOU01, 0xb4);
 }
 

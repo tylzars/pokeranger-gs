@@ -5,6 +5,7 @@
 #include "fx_mtx44.h"
 #include "sound_ids.h"
 #include "game_files.h"
+#include "env_effect_ids.h"
 
 CWaterPlayer::CWaterPlayer() : mMoveState(WATER_PLAYER_MOVE_CONTROL) {
     mStateFrames = 0;
@@ -66,7 +67,7 @@ void CWaterPlayer::Update(s32 frames) {
     }
     if (mFlags & WATER_PLAYER_GAUGE_EFFECT) {
         Vec2 position = *GetPosition();
-        gEnvEffectManage.SetSlotPosition(0x1e, mGaugeEffectSlot, &position);
+        gEnvEffectManage.SetSlotPosition(ENV_EFFECT_WATER_GAME, mGaugeEffectSlot, &position);
     }
 }
 
@@ -387,7 +388,7 @@ void CWaterPlayer::StartGaugeEffect() {
     gauge->mFlags |= WATER_GAUGE_EFFECT_COLOR;
     mFlags |= WATER_PLAYER_GAUGE_EFFECT;
     EnvEffectParams params;
-    params.mEffectId = 0x1e;
+    params.mEffectId = ENV_EFFECT_WATER_GAME;
     position = (GetPosition());
     params.mPosition.mX = position->mX;
     params.mPosition.mY = position->mY;

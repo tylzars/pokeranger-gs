@@ -4,6 +4,7 @@
 #include "ov023/code_020d26bc.h"
 #include "ov023/code_020d4d3c.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 CWaterNormalState gWaterNormalState;
 
@@ -437,15 +438,15 @@ s32 ClearWaterPlayerSolidColorSyscall(void) {
 
 s32 StartWaterPlayerBlurSyscall(void) {
     StartWaterAfterimages(&gWaterContextObject.mPlayer.mDrawBlur, 5, 0x10, 0x7fff);
-    gEnvEffectManage.StartEffect(0x1e, -1);
-    gEnvEffectManage.StartEffect(0x1f, -1);
+    gEnvEffectManage.StartEffect(ENV_EFFECT_WATER_GAME, -1);
+    gEnvEffectManage.StartEffect(ENV_EFFECT_WATER_BLUR_SECOND, -1);
     return 0;
 }
 
 s32 StopWaterPlayerBlurSyscall(s32 args) {
     StopWaterAfterimages(&gWaterContextObject.mPlayer.mDrawBlur);
-    gEnvEffectManage.StopEffect(0x1e, -1);
-    gEnvEffectManage.StopEffect(0x1f, -1);
+    gEnvEffectManage.StopEffect(ENV_EFFECT_WATER_GAME, -1);
+    gEnvEffectManage.StopEffect(ENV_EFFECT_WATER_BLUR_SECOND, -1);
     return 0;
 }
 

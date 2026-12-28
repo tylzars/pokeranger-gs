@@ -16,6 +16,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "env_effect_ids.h"
 
 struct CapturePokemonParam;
 
@@ -253,12 +254,12 @@ void CCaptureContext::LoadGraphics() {
         gEnvEffectManage.mIsFadeOutRequested = TRUE;
         gEnvEffectManage.mFadeRequestValue = NULL;
     }
-    gEnvEffectManage.AddEffect(0xa4);
-    gEnvEffectManage.StopEffect(0xa4, -1);
-    gEnvEffectManage.AddEffect(0xa2);
-    gEnvEffectManage.StopEffect(0xa2, -1);
-    gEnvEffectManage.AddEffect(0xa3);
-    gEnvEffectManage.StopEffect(0xa3, -1);
+    gEnvEffectManage.AddEffect(ENV_EFFECT_CAPTURE_BOSS_CAUGHT);
+    gEnvEffectManage.StopEffect(ENV_EFFECT_CAPTURE_BOSS_CAUGHT, -1);
+    gEnvEffectManage.AddEffect(ENV_EFFECT_CAPTURE_CHARGE);
+    gEnvEffectManage.StopEffect(ENV_EFFECT_CAPTURE_CHARGE, -1);
+    gEnvEffectManage.AddEffect(ENV_EFFECT_CAPTURE_CHARGE_HIGH);
+    gEnvEffectManage.StopEffect(ENV_EFFECT_CAPTURE_CHARGE_HIGH, -1);
     {
         CActorDataManage *actorDataManage = &gCaptureActorDataManage;
 

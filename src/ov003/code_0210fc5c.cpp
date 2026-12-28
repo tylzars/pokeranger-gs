@@ -7,6 +7,7 @@
 #include "code_0208d024.h"
 #include "ov003/code_0211a6a8.h"
 #include "sound_ids.h"
+#include "env_effect_ids.h"
 
 CSkyEnemyObject::CSkyEnemyObject() {}
 
@@ -209,12 +210,12 @@ void CSkyEnemyObject::UpdateAppearOnAdd() {
 
     if (mAppearFrames == 0) {
         UpdateDepthDisplay();
-        slot = gEnvEffectManage.AddEffect(0xf3);
+        slot = gEnvEffectManage.AddEffect(ENV_EFFECT_ENCOUNTER_APPEAR);
         screenPos = (GetPosition());
         Vec2 effectPos = *screenPos;
         effectPos.mY += 0x18000;
-        gEnvEffectManage.SetSlotPosition(0xf3, slot, &effectPos);
-        gEnvEffectManage.SetSlotDrawOrder(0xf3, slot, GetSortKey() + 1);
+        gEnvEffectManage.SetSlotPosition(ENV_EFFECT_ENCOUNTER_APPEAR, slot, &effectPos);
+        gEnvEffectManage.SetSlotDrawOrder(ENV_EFFECT_ENCOUNTER_APPEAR, slot, GetSortKey() + 1);
     }
     frames = mAppearFrames + 1;
     mAppearFrames = frames;
@@ -352,7 +353,7 @@ void CSkyEnemyObject::UpdateDropAway() {
         mWorldPosition.y = positionY;
         if (positionY < -0x20000) {
             if (mEffectSlot < 0) {
-                mEffectSlot = gEnvEffectManage.AddEffect(0xf7);
+                mEffectSlot = gEnvEffectManage.AddEffect(ENV_EFFECT_ENCOUNTER_DROP);
             }
             mFlags = mFlags & ~(SKY_ACTOR_HAS_SHADOW | (SKY_ENEMY_ICON_SHOWN | SKY_ENEMY_DEPTH_DISPLAY));
             mFixedSortKey = (mCamera->GetViewDepth(&mWorldPosition) >> 0xc) - 0x400;
@@ -363,14 +364,14 @@ void CSkyEnemyObject::UpdateDropAway() {
         return;
     }
     effects = &gEnvEffectManage;
-    if (effects->IsSlotDone(0xf7, slot) == 0) {
+    if (effects->IsSlotDone(ENV_EFFECT_ENCOUNTER_DROP, slot) == 0) {
         mCamera->ProjectToScreen(&mDropEffectPos, &screenX, &screenY);
         screenYFixed = screenY << 0xc;
         effectPos.mX = screenX << 0xc;
         effectPos.mY = screenYFixed;
-        effects->SetSlotPosition(0xf7, mEffectSlot, &effectPos);
+        effects->SetSlotPosition(ENV_EFFECT_ENCOUNTER_DROP, mEffectSlot, &effectPos);
         effectScale = GetPerspectiveScale(&mDropEffectPos);
-        effects->SetSlotScale(0xf7, mEffectSlot, effectScale, effectScale);
+        effects->SetSlotScale(ENV_EFFECT_ENCOUNTER_DROP, mEffectSlot, effectScale, effectScale);
         depth = GetFlatDepthFromTarget(&mDropEffectPos);
         if (depth < 0) {
             drawOrder = 0xc00 - (depth >> 0xc);
@@ -396,8 +397,8 @@ void CSkyEnemyObject::UpdateDropAway() {
         if (effectScale > 0x4000 || effectScale <= 0) {
             alpha = 0;
         }
-        effects->SetSlotAlpha(0xf7, mEffectSlot, (u16) alpha);
-        effects->SetSlotDrawOrder(0xf7, mEffectSlot, drawOrder + 0xa);
+        effects->SetSlotAlpha(ENV_EFFECT_ENCOUNTER_DROP, mEffectSlot, (u16) alpha);
+        effects->SetSlotDrawOrder(ENV_EFFECT_ENCOUNTER_DROP, mEffectSlot, drawOrder + 0xa);
         return;
     }
     mEffectSlot = -1;
@@ -410,20 +411,20 @@ void CSkyEnemyObject::StartAppear() {
     s32 screenX;
     struct Vec2 effectPos;
 
-    mEffectSlot = gEnvEffectManage.AddEffect(0xf3);
+    mEffectSlot = gEnvEffectManage.AddEffect(ENV_EFFECT_ENCOUNTER_APPEAR);
     screenPos = (GetPosition());
     screenX = screenPos->mX;
     effectPos.mY = screenPos->mY + 0x18000;
     effectPos.mX = screenX;
-    gEnvEffectManage.SetSlotPosition(0xf3, mEffectSlot, &effectPos);
-    gEnvEffectManage.SetSlotDrawOrder(0xf3, mEffectSlot, GetSortKey() + 0xa);
+    gEnvEffectManage.SetSlotPosition(ENV_EFFECT_ENCOUNTER_APPEAR, mEffectSlot, &effectPos);
+    gEnvEffectManage.SetSlotDrawOrder(ENV_EFFECT_ENCOUNTER_APPEAR, mEffectSlot, GetSortKey() + 0xa);
     mAppearFrames = 0;
     mFlags = mFlags & ~SKY_ENEMY_PLAYER_CHECKS_ON;
     mState = SKY_ENEMY_STATE_APPEAR;
 }
 
 void CSkyEnemyObject::UpdateAppear() {
-    gEnvEffectManage.SetSlotDrawOrder(0xf3, mEffectSlot, GetSortKey() + 0xa);
+    gEnvEffectManage.SetSlotDrawOrder(ENV_EFFECT_ENCOUNTER_APPEAR, mEffectSlot, GetSortKey() + 0xa);
     mAppearFrames += 1;
     if (mAppearFrames == 0xf) {
         gSoundManager.StartSeqArc(SE_FLD_SKY_APPEAR_01);
@@ -701,23 +702,23 @@ void CSkyEnemyObject::UpdateDepthDisplay() {
             screenY = screenPos->mY;
             effectPos.mX = screenPos->mX;
             effectPos.mY = screenY;
-            gEnvEffectManage.SetEffectPosition(0xfb, &effectPos, 0);
-            gEnvEffectManage.SetEffectPosition(0xfc, &effectPos, 0);
-            gEnvEffectManage.SetEffectPosition(0xfa, &effectPos, 0);
+            gEnvEffectManage.SetEffectPosition(ENV_EFFECT_SKY_ENEMY_GLOW, &effectPos, 0);
+            gEnvEffectManage.SetEffectPosition(ENV_EFFECT_SKY_ENEMY_GLOW_SPINNING, &effectPos, 0);
+            gEnvEffectManage.SetEffectPosition(ENV_EFFECT_SKY_ENEMY_UNUSED, &effectPos, 0);
             scale = GetPerspectiveScale(&mWorldPosition);
             effectScale.mX = scale;
             effectScale.mY = scale;
-            gEnvEffectManage.SetEffectScale(0xfb, &effectScale, 0);
-            gEnvEffectManage.SetEffectScale(0xfc, &effectScale, 0);
-            gEnvEffectManage.SetEffectScale(0xfa, &effectScale, 0);
+            gEnvEffectManage.SetEffectScale(ENV_EFFECT_SKY_ENEMY_GLOW, &effectScale, 0);
+            gEnvEffectManage.SetEffectScale(ENV_EFFECT_SKY_ENEMY_GLOW_SPINNING, &effectScale, 0);
+            gEnvEffectManage.SetEffectScale(ENV_EFFECT_SKY_ENEMY_UNUSED, &effectScale, 0);
             alpha = mAlpha;
-            gEnvEffectManage.SetEffectAlpha(0xfb, alpha, 0);
-            gEnvEffectManage.SetEffectAlpha(0xfc, alpha, 0);
-            gEnvEffectManage.SetEffectAlpha(0xfa, alpha, 0);
+            gEnvEffectManage.SetEffectAlpha(ENV_EFFECT_SKY_ENEMY_GLOW, alpha, 0);
+            gEnvEffectManage.SetEffectAlpha(ENV_EFFECT_SKY_ENEMY_GLOW_SPINNING, alpha, 0);
+            gEnvEffectManage.SetEffectAlpha(ENV_EFFECT_SKY_ENEMY_UNUSED, alpha, 0);
             sortKey = GetSortKey();
-            gEnvEffectManage.SetEffectDrawOrder(0xfb, sortKey + 1, 0);
-            gEnvEffectManage.SetEffectDrawOrder(0xfc, sortKey + 1, 0);
-            gEnvEffectManage.SetEffectDrawOrder(0xfa, sortKey + 1, 0);
+            gEnvEffectManage.SetEffectDrawOrder(ENV_EFFECT_SKY_ENEMY_GLOW, sortKey + 1, 0);
+            gEnvEffectManage.SetEffectDrawOrder(ENV_EFFECT_SKY_ENEMY_GLOW_SPINNING, sortKey + 1, 0);
+            gEnvEffectManage.SetEffectDrawOrder(ENV_EFFECT_SKY_ENEMY_UNUSED, sortKey + 1, 0);
         }
     } else {
         mFixedSortKey = 0xc00 - (mFlatDepthFromTarget >> 0xc);

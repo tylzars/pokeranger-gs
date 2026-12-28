@@ -9,6 +9,7 @@
 #include "fixed_vector_operations.h"
 #include "fx_vec.h"
 #include "main/alloc_memory.h"
+#include "env_effect_ids.h"
 
 CEnvEffectLenzFlare::CEnvEffectLenzFlare() {
     mTextureWidth = 0;
@@ -110,7 +111,7 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
     mSourceYaw = 0;
     mSourceRoll = 0;
     mWork = (struct LenzFlareWork *) AllocMemory(sizeof(*mWork), 4);
-    if (setup->mEffectId == 0xea) {
+    if (setup->mEffectId == ENV_EFFECT_LENS_FLARE_SINGLE) {
         mIsSingle = TRUE;
         mFlareCount = 1;
         mSpread = 0x33;
@@ -123,7 +124,7 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
         mUnused3E8 = 0x28;
         mFlareAlpha = 1;
     }
-    SetEffectId(0xeb);
+    SetEffectId(ENV_EFFECT_LENS_FLARE);
     mViewDot = 0xe66;
     mPrevViewDot = 0xe66;
     mParamRecord = setup->mParamRecord;

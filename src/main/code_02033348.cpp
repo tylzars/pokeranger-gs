@@ -9,6 +9,7 @@
 #include "g3_inlines.h"
 #include "main/alloc_memory.h"
 #include "code_0207638c.h"
+#include "env_effect_ids.h"
 
 const struct AlphaRampPreset gPrimTriFadeOutRamp = {2, {0, 0}, 0x1000, -0x100, 0};
 const u16 gTextureSizeShifts[7] = {3, 4, 5, 6, 7, 8, 0};
@@ -199,7 +200,8 @@ void CEnvEffectPrimTri::Stop() {
     s32 effectId;
 
     effectId = self->GetEffectId();
-    if (effectId == 0xb0 || effectId == 0xb1 || effectId == 0xb2 || effectId == 0xa6) {
+    if (effectId == ENV_EFFECT_FADING_MODEL_TARGET_CLEAR_10 || effectId == ENV_EFFECT_FADING_MODEL_TARGET_CLEAR_08 ||
+        effectId == ENV_EFFECT_FADING_MODEL_CHAPTER_26 || effectId == ENV_EFFECT_FADING_MODEL_TARGET_CLEAR_15) {
         if (self->mState != PRIM_TRI_STATE_STOP) {
             self->mState = PRIM_TRI_STATE_STOP;
             return;

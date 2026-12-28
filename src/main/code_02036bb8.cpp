@@ -9,6 +9,7 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "fx_mtx44.h"
 #include "main/alloc_memory.h"
+#include "env_effect_ids.h"
 
 // MassEmitterParticle.mState
 #define MASS_PARTICLE_STATE_ORBIT 0
@@ -1362,7 +1363,7 @@ void CEnvEffMassEmitter::AdvanceFlashingOrbitParticle(struct MassEmitterParticle
     }
     if (particle->mDelayTimer == 1) {
         EnvEffectParams params;
-        params.mEffectId = 0x54;
+        params.mEffectId = ENV_EFFECT_MASS_EMITTER_PARTICLE;
         params.mPosition.mX = sprite->mPosition.mX;
         params.mPosition.mY = sprite->mPosition.mY;
         gEnvEffectManage.SpawnEffect(&params);

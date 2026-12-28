@@ -6,6 +6,7 @@
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
 #include "main/alloc_memory.h"
+#include "env_effect_ids.h"
 
 const struct AlphaRampPreset gEncounterAlphaRamps[3] = {
     {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};
@@ -34,13 +35,13 @@ void CEnvEffectEncounter::InitParticle(struct EncounterParticle *particle) {
     particle->mAlpha = 0x1f;
     particle->mDelayTimer = (u16) (RandGlobal16(4) << 1);
     effectId = mEncounterEffectId;
-    if (effectId == 0xf2 || (u32) (effectId - 0xf5) <= 1) {
+    if (effectId == ENV_EFFECT_ENCOUNTER_ENTER || (u32) (effectId - 0xf5) <= 1) {
         row = 2;
     }
     InitScaleAnimFromPreset(&gEncounterScaleAnims[row], &particle->mScaleAnim);
     InitAlphaRamp(&gEncounterAlphaRamps[row], &particle->mFade);
     animEffectId = mEncounterEffectId;
-    if (animEffectId == 0xf7) {
+    if (animEffectId == ENV_EFFECT_ENCOUNTER_DROP) {
         particle->mScaleAnim.mMaxSpeedY = 0x800;
         particle->mScaleAnim.mMaxSpeed = 0x800;
         particle->mScaleAnim.mValues.mCountLimit = 0xc;
@@ -50,7 +51,7 @@ void CEnvEffectEncounter::InitParticle(struct EncounterParticle *particle) {
         particle->mDriftSpeed = 0x33;
         return;
     }
-    if (animEffectId == 0xf2 || animEffectId == 0xf6) {
+    if (animEffectId == ENV_EFFECT_ENCOUNTER_ENTER || animEffectId == ENV_EFFECT_ENCOUNTER_WIDE) {
         particle->mScaleAnim.mMaxSpeedY = 0x800;
         particle->mScaleAnim.mMaxSpeed = 0x800;
         particle->mScaleAnim.mValues.mCountLimit = 0xc;
@@ -118,10 +119,11 @@ void CEnvEffectEncounter::Setup(void *setupData) {
     quad.mTextureHeight = mTextureHeight;
     InitQuad(&quad, 0);
     effectId = mEncounterEffectId;
-    if (effectId == 0xf2 || effectId == 0xf5 || effectId == 0xf6) {
+    if (effectId == ENV_EFFECT_ENCOUNTER_ENTER || effectId == ENV_EFFECT_ENCOUNTER_SINGLE ||
+        effectId == ENV_EFFECT_ENCOUNTER_WIDE) {
         mGroupCount = 1;
         mParticleCount = 3;
-    } else if (effectId == 0xf7) {
+    } else if (effectId == ENV_EFFECT_ENCOUNTER_DROP) {
         mGroupCount = 3;
         mParticleCount = 3;
     } else {
@@ -227,7 +229,7 @@ void CEnvEffectEncounter::Update(u32 elapsed) {
                             particle->mOffsetY = particle->mOffsetY + particle->mVelocityY;
                             particle->mVelocityY = particle->mVelocityY + particle->mAccelerationY;
                             particle->mAccelerationY = particle->mAccelerationY + particle->mAccelerationYStep;
-                            if (mEncounterEffectId != 0xf7) {
+                            if (mEncounterEffectId != ENV_EFFECT_ENCOUNTER_DROP) {
                                 sine = FX_SinCosTable_[(particle->mAngle >> 4) * 2];
                                 drift = particle->mDriftSpeed;
                                 particle->mOffsetX = particle->mOffsetX + FX_Mul(sine, drift);
@@ -338,12 +340,13 @@ void CEnvEffectEncounter::SetPosition(struct Vec2 *position, s32 unused) {
             for (s32 j = 0; j < mParticleCount; j++) {
                 s32 offsetX;
                 InitParticle(&row->mParticles[j]);
-                if (mEncounterEffectId == 0xf2) {
+                if (mEncounterEffectId == ENV_EFFECT_ENCOUNTER_ENTER) {
                     row->mParticles[j].mX = mX + j * 0x10;
                     offsetX = (mParticleCount * 0x10 + 0xe) / 2;
                     row->mParticles[j].mY = mY - i * 8;
                     row->mParticles[j].mY = mY - 0x18 - RandGlobal16(8);
-                } else if (mEncounterEffectId == 0xf6 || mEncounterEffectId == 0xf7) {
+                } else if (mEncounterEffectId == ENV_EFFECT_ENCOUNTER_WIDE ||
+                           mEncounterEffectId == ENV_EFFECT_ENCOUNTER_DROP) {
                     row->mParticles[j].mX = mX;
                     offsetX = mPivotX + (4 - RandGlobal16(8));
                     row->mParticles[j].mY = mY - 0x18 - RandGlobal16(8);
@@ -353,7 +356,7 @@ void CEnvEffectEncounter::SetPosition(struct Vec2 *position, s32 unused) {
                     offsetX = (rowWidth + mWidth) / 2;
                     row->mParticles[j].mY = mY + 0x18 - i * 8 - RandGlobal16(0x10);
                 }
-                if (mEncounterEffectId == 0xf7) {
+                if (mEncounterEffectId == ENV_EFFECT_ENCOUNTER_DROP) {
                     offsetX = 0;
                 } else {
                     offsetX -= mPivotX;

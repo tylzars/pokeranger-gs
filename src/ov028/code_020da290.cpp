@@ -3,6 +3,7 @@
 #include "ov028/code_020d1b80_ov028.h"
 #include "mi_memory.h"
 #include "game_files.h"
+#include "env_effect_ids.h"
 
 const s32 gDemoSceneryActorDataIds[2] = {0x2576, 0x257b};
 const s32 gDemoSceneryTextureIds[2] = {0x257f, 0x257d};
@@ -59,12 +60,12 @@ void DemoScenery::Load() {
     mCloud.mTextureData = context->mTextureDataManage.FindData(FILE_DEMO_CLOUD_CHARS);
     hasEffect = (mFlags & DEMO_SCENERY_HAS_EFFECT) != 0;
     if (hasEffect == TRUE) {
-        gEnvEffectManage.SetSlotDrawOrder(5, gEnvEffectManage.AddEffect(5), 0);
-        gEnvEffectManage.StartEffect(5, -1);
-        gEnvEffectManage.StopEffect(0xeb, 0);
-        gEnvEffectManage.SetEffectAngleX(5, 0, -1);
-        gEnvEffectManage.SetEffectAngleY(5, 0, -1);
-        gEnvEffectManage.SetEffectAngleZ(5, 0, -1);
+        gEnvEffectManage.SetSlotDrawOrder(ENV_EFFECT_SKY_GROUP, gEnvEffectManage.AddEffect(ENV_EFFECT_SKY_GROUP), 0);
+        gEnvEffectManage.StartEffect(ENV_EFFECT_SKY_GROUP, -1);
+        gEnvEffectManage.StopEffect(ENV_EFFECT_LENS_FLARE, 0);
+        gEnvEffectManage.SetEffectAngleX(ENV_EFFECT_SKY_GROUP, 0, -1);
+        gEnvEffectManage.SetEffectAngleY(ENV_EFFECT_SKY_GROUP, 0, -1);
+        gEnvEffectManage.SetEffectAngleZ(ENV_EFFECT_SKY_GROUP, 0, -1);
         return;
     }
     for (preloadIndex = 0; preloadIndex < 0xa; preloadIndex++) {
@@ -89,7 +90,7 @@ s32 DemoScenery::Update(s32 frames) {
     if (hasEffect != TRUE) {
         return hasEffect;
     }
-    gEnvEffectManage.SetEffectAngleY(5, (u16) self->mEffectAngle, -1);
+    gEnvEffectManage.SetEffectAngleY(ENV_EFFECT_SKY_GROUP, (u16) self->mEffectAngle, -1);
     gEnvEffectManage.Update(frames);
 }
 
