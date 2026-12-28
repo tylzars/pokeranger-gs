@@ -624,6 +624,7 @@ src/main/code_020305c4.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0203068c.cpp:
+    complete
     .text       start:0x0203068c end:0x0203135c
     .rodata     start:0x0209c01c end:0x0209c0bc
     .bss        start:0x020b6d0c end:0x020b6d10

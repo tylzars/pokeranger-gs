@@ -21,15 +21,6 @@ inline u32 GetMaxDequeSize() {
     return maxSize;
 }
 
-inline s32 *NewDequeBlock() {
-    s32 *block = (s32 *) operator new(0x400);
-    if (!block) {
-        printf("Memory allocation failure");
-        abort();
-    }
-    return block;
-}
-
 inline u32 GetMaxBlockCountTwin() {
     static u32 maxCount = GetMaxU32() / 4 - 1;
     return maxCount;

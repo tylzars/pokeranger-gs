@@ -1954,12 +1954,29 @@ void Deque::PushBack(struct Vec2 *value, struct DequeTag tag) {
     mSize = mSize + 1;
 }
 
-static inline void PrependAllButLast(CircularDeque *deque, const CircularDeque *source) {
-    deque->Insert(deque->Begin(), MakeMoveIteratorWrapper(source->Begin()),
-                  MakeMoveIteratorWrapper(source->End().GetAdvancedTwin(-1)), DequeTag());
+inline void AbortIfNoDequeBlock(s32 *block) {
+    if (!block) {
+        printf("Memory allocation failure");
+        abort();
+    }
 }
 
-// non-matching: frame, regs, order
+static inline void PrependMovedRange(CircularDeque *deque, CircularDequeIterator position, CircularDequeIterator first,
+                                     CircularDequeIterator last) {
+    CircularDequeIterator rangeLast = last;
+    CircularDequeIterator rangeFirst = first;
+    deque->Insert(position, MakeMoveIteratorWrapper(rangeFirst), MakeMoveIteratorWrapper(rangeLast), DequeTag());
+}
+
+static inline void PrependUpToLast(CircularDeque *deque, const CircularDeque *source) {
+    PrependMovedRange(deque, deque->Begin(), source->Begin(), source->End().GetAdvancedTwin(-1));
+}
+
+static inline void PrependAllButLast(CircularDeque *deque, const CircularDeque *source) {
+    PrependUpToLast(deque, source);
+}
+
+// non-matching: regs, order
 void Deque::ReserveBack(u32 elementCount) {
     u32 blockCount = elementCount / 0x100 + (elementCount % 0x100 ? 1 : 0);
 
@@ -1979,18 +1996,21 @@ void Deque::ReserveBack(u32 elementCount) {
     u32 capacity = mBlocks.GetCapacity();
     if (blockCount + mBlocks.mCount <= capacity) {
         for (; blockCount != 0; --blockCount) {
-            s32 *newBlock = NewDequeBlock();
+            s32 *newBlock = (s32 *) operator new(0x400);
+            AbortIfNoDequeBlock(newBlock);
             mBlocks.GetLastElement() = newBlock;
             mBlocks.PushBack(NULL);
         }
         return;
     }
     Deque grown;
+    s32 *newBlock;
     CircularDeque &grownBlocks = grown.mBlocks;
     grownBlocks.Reserve(MaxValue(mBlocks.GetCapacity() * 2, blockCount + mBlocks.mCount + 1));
     grownBlocks.PushBack(NULL);
     for (; blockCount != 0; --blockCount) {
-        s32 *newBlock = NewDequeBlock();
+        newBlock = (s32 *) operator new(0x400);
+        AbortIfNoDequeBlock(newBlock);
         grownBlocks.GetLastElement() = newBlock;
         grownBlocks.PushBack(NULL);
     }

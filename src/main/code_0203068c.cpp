@@ -237,25 +237,21 @@ void SetAlphaRampLevel(s32 level, struct AlphaRamp *ramp) {
     ramp->mAlpha = FX_Mul(level, 0x1f000) >> 12;
 }
 
-static inline s32 AlphaToRampLevel(s32 alpha) {
-    return DivFixed(alpha << 0xc, 0x1f000);
-}
-// non-matching: regs
 void EnvEffectParamRecord::InitFade(struct AlphaRamp *ramp, s32 isFadeIn) {
-    s32 alpha;
+    s32 level __attribute__((aligned(4)));
     s32 fadeKind;
     const struct AlphaFadePreset *presets;
 
     if (isFadeIn == 1) {
-        alpha = mAlpha;
+        level = mAlpha << 0xc;
         fadeKind = mFadeInKind;
         presets = gFadeInPresets;
     } else {
-        alpha = mFadeOutAlpha;
+        level = mFadeOutAlpha << 0xc;
         fadeKind = mFadeOutKind;
         presets = gFadeOutPresets;
     }
-    s32 level = AlphaToRampLevel(alpha);
+    level = DivFixed(level, 0x1f000);
     if (fadeKind == 0) {
         ramp->mMode = ALPHA_RAMP_HOLD;
     } else {

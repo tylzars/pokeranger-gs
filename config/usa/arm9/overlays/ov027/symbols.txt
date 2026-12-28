@@ -780,19 +780,19 @@ _ZZ20GetMaxBlockCountTwinvE8maxCount kind:data(any) addr:0x020eaaa4 weak
 _ZZ15GetMaxDequeSizevE7maxSize kind:data(any) addr:0x020eaaa8 weak
 _ZTI15CRangerNetScene kind:data(any) addr:0x020eaaac weak
 _ZTS15CRangerNetScene kind:data(byte[18]) addr:0x020eaab8 weak
-_ZZ13NewDequeBlockvEs kind:data(byte[26]) addr:0x020eaacc weak
+_ZZ19AbortIfNoDequeBlockPiEs kind:data(byte[26]) addr:0x020eaacc weak
 _ZZ13NewBlockArrayjEs kind:data(byte[26]) addr:0x020eaae8 weak
 _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
-@10123 kind:data(byte[21]) addr:0x020eab7c local
-@10318 kind:data(any) addr:0x020eab94 local
+@10201 kind:data(byte[21]) addr:0x020eab7c local
+@10396 kind:data(any) addr:0x020eab94 local
 @4445 kind:data(byte[13]) addr:0x020eaba8 local
 @3810 kind:data(byte[13]) addr:0x020eabb8 local
 @3811 kind:data(byte[2]) addr:0x020eabc8 local
 @3816 kind:data(byte[6]) addr:0x020eabcc local
 @3830 kind:data(any) addr:0x020eabd4 local
 gCommandDequeMaxSize kind:data(any) addr:0x020eabdc
-_ZZ15NewCommandBlockvEs kind:data(byte[26]) addr:0x020eabe0 weak
-@4429 kind:data(byte[21]) addr:0x020eabfc local
+_ZZ21AbortIfNoCommandBlockPiEs kind:data(byte[26]) addr:0x020eabe0 weak
+@4507 kind:data(byte[21]) addr:0x020eabfc local
 @6431 kind:data(byte[14]) addr:0x020eac14 local
 @6432 kind:data(byte[2]) addr:0x020eac24 local
 @6437 kind:data(byte[6]) addr:0x020eac28 local
