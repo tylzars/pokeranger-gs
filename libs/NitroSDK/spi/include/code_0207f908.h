@@ -44,6 +44,11 @@ void WaitPowerLockWithIrqOffOrIrqMode(void);
 }
 #endif
 
+// The command of a power management message on the FIFO
+#define PM_PXI_COMMAND_SYNC 0x60
+#define PM_PXI_COMMAND_UTILITY 0x61
+#define PM_PXI_COMMAND_SLEEP_START 0x62
+#define PM_PXI_COMMAND_SLEEP_END 0x63
 #define PM_PXI_TAG 8
 
 // Words in shared memory: a frame counter the other processor advances, and a status word.

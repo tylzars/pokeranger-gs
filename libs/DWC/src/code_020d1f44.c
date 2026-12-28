@@ -56,7 +56,7 @@ void StartShare(void *context, s32 mode) {
 }
 
 void SendShareData(void *data, s32 size) {
-    QueueParentCommand(0x16, data, size);
+    QueueParentCommand(SESSION_COMMAND_USER_FIRST, data, size);
 }
 
 void ReceiveShareData(s32 aid) {

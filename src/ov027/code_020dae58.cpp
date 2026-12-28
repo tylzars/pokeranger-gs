@@ -1400,12 +1400,12 @@ void CRangerNetScene::SetGraphicsModes() {
 void CRangerNetScene::SetupVram() {
     gDisplaySystem.InitTexturePool(1);
     gDisplaySystem.InitPalettePool(0x60);
-    GX_SetBankForBG(2);
-    GX_SetBankForOBJ(0x10);
-    GX_SetBankForLCDC(0);
+    GX_SetBankForBG(VRAM_BANK_B);
+    GX_SetBankForOBJ(VRAM_BANK_E);
+    GX_SetBankForLCDC(VRAM_BANK_NONE);
     GX_SetOBJVRamModeChar(0x10);
-    GX_SetBankForSubBG(0x180);
-    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
+    GX_SetBankForSubOBJ(VRAM_BANK_D);
     GXS_SetOBJVRamModeChar(0x10);
 }
 

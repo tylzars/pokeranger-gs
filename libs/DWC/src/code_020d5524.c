@@ -22,14 +22,14 @@ void ReceiveSyncRequest(s32 aid, s32 size, u8 *data) {
     }
     message[0] = aid;
     message[1] = syncValue;
-    QueueFixedParentCommand(0x12, message);
+    QueueFixedParentCommand(SESSION_COMMAND_AID_SYNC_VALUE, message);
     gSyncWork->mAidSyncValue[aid] = syncValue;
     for (i = 0; i < 8; i++) {
         if (IsAidConnected(i) != 0 && syncValue != gSyncWork->mAidSyncValue[i]) {
             return;
         }
     }
-    QueueFixedParentCommand(0x11, &syncValue);
+    QueueFixedParentCommand(SESSION_COMMAND_SYNCED_VALUE, &syncValue);
 }
 
 void ReceiveAidSyncValue(s32 aid, s32 size, u8 *data) {
@@ -49,7 +49,7 @@ void SendPendingSync(void) {
     if (gSyncWork == 0 || gSyncWork->mSyncPending == 0) {
         return;
     }
-    if (QueueFixedCommand(0x10, &gSyncWork->mSyncValue) == 0) {
+    if (QueueFixedCommand(SESSION_COMMAND_SYNC_REQUEST, &gSyncWork->mSyncValue) == 0) {
         return;
     }
     gSyncWork->mSyncPending = 0;

@@ -26,33 +26,33 @@ s32 CARD_IdentifyBackup(s32 type) {
     }
     CARD_CheckEnabled();
     interruptState = OS_DisableInterrupts();
-    while ((common->mFlag & 4) != 0) {
+    while ((common->mFlag & ACCESS_FLAG_BUSY) != 0) {
         OS_SleepThread(&common->mBusyQ);
     }
-    common->mFlag = common->mFlag | 4;
+    common->mFlag = common->mFlag | ACCESS_FLAG_BUSY;
     common->mCallback = 0;
     common->mCallbackArg = 0;
     OS_RestoreInterrupts(interruptState);
     CARDi_IdentifyBackupCore(type);
     gAccessState.mCurTh = OSi_ThreadInfo.mCurrentThread;
-    CARDi_Request(common, 2, 1);
+    CARDi_Request(common, CARD_REQUEST_IDENTIFY, 1);
     common->mCmd->mTransferSrc = 0;
     common->mCmd->mTransferDst = common->mBackupCachePageBuf;
     common->mCmd->mLength = 1;
-    CARDi_Request(common, 6, 1);
+    CARDi_Request(common, CARD_REQUEST_READ_BACKUP, 1);
     callback = (s32(*)()) common->mCallback;
     callbackArg = (s32) common->mCallbackArg;
     restoreState = OS_DisableInterrupts();
-    common->mFlag = common->mFlag & ~0x4c;
+    common->mFlag = common->mFlag & ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING | ACCESS_FLAG_STOP_REQUESTED);
     OS_WakeupThread(&common->mBusyQ);
-    if ((common->mFlag & 0x10) != 0) {
+    if ((common->mFlag & ACCESS_FLAG_WAKE_WORKER) != 0) {
         OS_WakeupThreadDirect(&common->mThread);
     }
     OS_RestoreInterrupts(restoreState);
     if (callback != 0) {
         callback(callbackArg);
     }
-    return common->mCmd->mResult == 0;
+    return common->mCmd->mResult == ACCESS_RESULT_OK;
 }
 
 int CARD_WaitBackupAsync(void) {

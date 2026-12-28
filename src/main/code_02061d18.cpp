@@ -77,14 +77,14 @@ void CMultiPlayMenuScene::SetGraphicsModes() {
 }
 
 void CMultiPlayMenuScene::SetupVram() {
-    GX_SetBankForTex(0);
-    GX_SetBankForTexPltt(0);
-    GX_SetBankForBG(3);
-    GX_SetBankForOBJ(0x70);
-    GX_SetBankForLCDC(0);
+    GX_SetBankForTex(VRAM_BANK_NONE);
+    GX_SetBankForTexPltt(VRAM_BANK_NONE);
+    GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
+    GX_SetBankForOBJ(VRAM_BANK_E | VRAM_BANK_F | VRAM_BANK_G);
+    GX_SetBankForLCDC(VRAM_BANK_NONE);
     GX_SetOBJVRamModeChar(0x10);
-    GX_SetBankForSubBG(0x180);
-    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
+    GX_SetBankForSubOBJ(VRAM_BANK_D);
     GXS_SetOBJVRamModeChar(0x10);
 }
 

@@ -94,7 +94,7 @@ s32 DisConnectAP(void) {
             WCM_TerminateAsync();
             break;
         case WIFI_LINK_PHASE_FAILED:
-            DWCi_AC_SetError(0);
+            DWCi_AC_SetError(AC_ERROR_LINK_FAILED);
             return -1;
     }
     return 0;

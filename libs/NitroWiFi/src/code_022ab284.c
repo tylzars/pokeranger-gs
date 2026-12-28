@@ -12,6 +12,7 @@
 #include "code_022ab1b0.h"
 #include "set_bit_count.h"
 #include "code_022ab1a8.h"
+#include "code_0226d6a4.h"
 
 void WcmWmcbCommon(struct WirelessMessage *callback) {
     s32 result;
@@ -21,39 +22,39 @@ void WcmWmcbCommon(struct WirelessMessage *callback) {
 
     result = 0x14;
     switch (callback->mResultCode) {
-        case 0:
+        case WIRELESS_RESULT_SUCCEEDED:
             switch (callback->mCommand) {
-                case 3:
+                case WIRELESS_REQUEST_ACTIVATE:
                     result = WM_PowerOn(WcmWmcbCommon);
                     break;
-                case 4:
+                case WIRELESS_REQUEST_DEACTIVATE:
                     switch (WM_Finish()) {
-                        case 0:
-                            WcmSetPhase(1);
-                            WcmNotify(0, 0, 0, 0x663);
+                        case WIRELESS_RESULT_SUCCEEDED:
+                            WcmSetPhase(WIFI_LINK_PHASE_STOPPED);
+                            WcmNotify(WIFI_REPORT_SUCCEEDED, 0, 0, 0x663);
                             return;
-                        case 4:
+                        case WIRELESS_RESULT_SWITCHED_OFF:
                         default:
-                            WcmSetPhase(0xb);
-                            WcmNotify(7, 0, 0, 0x66c);
+                            WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+                            WcmNotify(WIFI_REPORT_UNRECOVERABLE, 0, 0, 0x66c);
                             return;
                     }
                     break;
-                case 5:
-                    WcmSetPhase(3);
-                    WcmNotify(0, 0, 0, 0x673);
+                case WIRELESS_REQUEST_RADIO_ON:
+                    WcmSetPhase(WIFI_LINK_PHASE_READY);
+                    WcmNotify(WIFI_REPORT_SUCCEEDED, 0, 0, 0x673);
                     return;
-                case 6:
+                case WIRELESS_REQUEST_RADIO_OFF:
                     result = WM_Disable(WcmWmcbCommon);
                     break;
-                case 0x1d:
+                case WIRELESS_REQUEST_SET_TIMEOUT:
                     result = WM_SetBeaconIndication(WcmWmcbCommon, 0);
                     break;
-                case 0x19:
+                case WIRELESS_REQUEST_WATCH_BEACONS:
                     work = gWcmWork;
                     result = WM_SetWEPKeyEx(WcmWmcbCommon, work->mWepMode, work->mWepKeyId, work->mWepKey);
                     break;
-                case 0x27:
+                case WIRELESS_REQUEST_SET_CIPHER_KEY:
                     connectWork = gWcmWork;
                     option = connectWork->mOption;
                     {
@@ -64,29 +65,33 @@ void WcmWmcbCommon(struct WirelessMessage *callback) {
                     }
                     break;
             }
-            if (result == 2) {
+            if (result == WIRELESS_CALL_QUEUED) {
                 return;
             }
-            if (result != 3 && result == 8) {
-                WcmSetPhase(0xc);
-                WcmNotify(1, gWcmWork->mNotifyId == 5 ? &gWcmWork->mBssDesc : 0, 0, 0x6af);
+            if (result != WIRELESS_RESULT_BAD_PHASE && result == WIRELESS_RESULT_PIPE_ERROR) {
+                WcmSetPhase(WIFI_LINK_PHASE_ABORT_PENDING);
+                WcmNotify(WIFI_REPORT_DECLINED,
+                          gWcmWork->mNotifyId == WIFI_NOTIFY_CONNECT_REQUEST ? &gWcmWork->mBssDesc : 0, 0, 0x6af);
                 return;
             }
-            WcmSetPhase(0xb);
-            WcmNotify(7, gWcmWork->mNotifyId == 5 ? &gWcmWork->mBssDesc : 0, 0, 0x6b8);
+            WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+            WcmNotify(WIFI_REPORT_UNRECOVERABLE,
+                      gWcmWork->mNotifyId == WIFI_NOTIFY_CONNECT_REQUEST ? &gWcmWork->mBssDesc : 0, 0, 0x6b8);
             return;
-        case 1:
-            WcmSetPhase(0xc);
-            WcmNotify(1, gWcmWork->mNotifyId == 5 ? &gWcmWork->mBssDesc : 0, 0, 0x6de);
+        case WIRELESS_RESULT_REFUSED:
+            WcmSetPhase(WIFI_LINK_PHASE_ABORT_PENDING);
+            WcmNotify(WIFI_REPORT_DECLINED,
+                      gWcmWork->mNotifyId == WIFI_NOTIFY_CONNECT_REQUEST ? &gWcmWork->mBssDesc : 0, 0, 0x6de);
             return;
-        case 2:
-        case 3:
-        case 4:
+        case WIRELESS_RESULT_OCCUPIED:
+        case WIRELESS_RESULT_BAD_PHASE:
+        case WIRELESS_RESULT_SWITCHED_OFF:
         default:
             break;
     }
-    WcmSetPhase(0xb);
-    WcmNotify(7, gWcmWork->mNotifyId == 5 ? &gWcmWork->mBssDesc : 0, 0, 0x6e8);
+    WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+    WcmNotify(WIFI_REPORT_UNRECOVERABLE, gWcmWork->mNotifyId == WIFI_NOTIFY_CONNECT_REQUEST ? &gWcmWork->mBssDesc : 0,
+              0, 0x6e8);
 }
 
 void WcmWmcbScanEx(WMStartScanExCallback *callback) {
@@ -105,22 +110,23 @@ void WcmWmcbScanEx(WMStartScanExCallback *callback) {
     errcode = callback->mErrcode;
     result = 0x14;
     switch (errcode) {
-        case 0:
-            if (gWcmWork->mPhase == 5) {
-                WcmSetPhase(6);
-                WcmNotify(0, 0, 0, 0x704);
+        case WIRELESS_RESULT_SUCCEEDED:
+            if (gWcmWork->mPhase == WIFI_LINK_PHASE_SEARCH_STARTING) {
+                WcmSetPhase(WIFI_LINK_PHASE_SEARCHING);
+                WcmNotify(WIFI_REPORT_SUCCEEDED, 0, 0, 0x704);
             }
             work = gWcmWork;
             phase = work->mPhase;
             switch (phase) {
-                case 6:
-                    work->mNotifyId = 7;
-                    if (callback->mState == 5) {
+                case WIFI_LINK_PHASE_SEARCHING:
+                    work->mNotifyId = WIFI_NOTIFY_SEARCH_FOUND;
+                    if (callback->mState == WIRELESS_STATE_HOST_SIGHTED) {
                         scanWork = gWcmWork;
                         DC_InvalidateRange(scanWork->mScanExParam.mScanBuf, scanWork->mScanExParam.mScanBufSize);
                         for (index = 0; index < callback->mBssDescCount; index++) {
                             WCMi_EntryApList(callback->mBssDesc[index], callback->mLinkLevel[index]);
-                            WcmNotifyEx(7, 0, callback->mBssDesc[index], (u32) callback, 0x71a);
+                            WcmNotifyEx(WIFI_NOTIFY_SEARCH_FOUND, WIFI_REPORT_SUCCEEDED, callback->mBssDesc[index],
+                                        (u32) callback, 0x71a);
                         }
                     }
                     option = gWcmWork->mOption;
@@ -128,7 +134,7 @@ void WcmWmcbScanEx(WMStartScanExCallback *callback) {
                         (channelCount = CountChannelBits(option & 0x3ffe, option)) != 0) {
                         scanCount = gWcmWork->mScanCount;
                         if (scanCount % channelCount == 0) {
-                            WcmNotifyEx(8, 0, (void *) scanCount, 0, 0x728);
+                            WcmNotifyEx(WIFI_NOTIFY_SCAN_ROUND, WIFI_REPORT_SUCCEEDED, (void *) scanCount, 0, 0x728);
                         }
                     }
                     gWcmWork->mScanExParam.mChannelList =
@@ -139,37 +145,37 @@ void WcmWmcbScanEx(WMStartScanExCallback *callback) {
                     countWork->mScanCount = countWork->mScanCount + 1;
                     result = WM_StartScanEx((WirelessMessageCallback) WcmWmcbScanEx, &gWcmWork->mScanExParam);
                     break;
-                case 7:
+                case WIFI_LINK_PHASE_SEARCH_STOPPING:
                     result = WM_EndScan(WcmWmcbEndScan);
                     break;
-                case 0xd:
+                case WIFI_LINK_PHASE_TERMINATING:
                     WcmWmReset();
                     return;
             }
             switch (result) {
-                case 2:
+                case WIRELESS_CALL_QUEUED:
                     return;
-                case 8:
-                    WcmSetPhase(0xc);
-                    WcmNotify(1, 0, 0, 0x753);
+                case WIRELESS_RESULT_PIPE_ERROR:
+                    WcmSetPhase(WIFI_LINK_PHASE_ABORT_PENDING);
+                    WcmNotify(WIFI_REPORT_DECLINED, 0, 0, 0x753);
                     return;
-                case 3:
+                case WIRELESS_RESULT_BAD_PHASE:
                 default:
-                    WcmSetPhase(0xb);
-                    WcmNotify(7, 0, 0, 0x75c);
+                    WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+                    WcmNotify(WIFI_REPORT_UNRECOVERABLE, 0, 0, 0x75c);
                     return;
             }
-        case 1:
+        case WIRELESS_RESULT_REFUSED:
             WcmWmReset();
             return;
-        case 2:
-        case 3:
-        case 4:
+        case WIRELESS_RESULT_OCCUPIED:
+        case WIRELESS_RESULT_BAD_PHASE:
+        case WIRELESS_RESULT_SWITCHED_OFF:
         default:
             break;
     }
-    WcmSetPhase(0xb);
-    WcmNotify(7, 0, 0, 0x76d);
+    WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+    WcmNotify(WIFI_REPORT_UNRECOVERABLE, 0, 0, 0x76d);
 }
 
 void WcmWmcbEndScan(struct WirelessMessage *callback) {
@@ -177,21 +183,21 @@ void WcmWmcbEndScan(struct WirelessMessage *callback) {
 
     resultCode = callback->mResultCode;
     switch (resultCode) {
-        case 0:
-            WcmSetPhase(3);
-            WcmNotify(0, 0, 0, 0x783);
+        case WIRELESS_RESULT_SUCCEEDED:
+            WcmSetPhase(WIFI_LINK_PHASE_READY);
+            WcmNotify(WIFI_REPORT_SUCCEEDED, 0, 0, 0x783);
             return;
-        case 1:
+        case WIRELESS_RESULT_REFUSED:
             WcmWmReset();
             return;
-        case 2:
-        case 3:
-        case 4:
+        case WIRELESS_RESULT_OCCUPIED:
+        case WIRELESS_RESULT_BAD_PHASE:
+        case WIRELESS_RESULT_SWITCHED_OFF:
         default:
             break;
     }
-    WcmSetPhase(0xb);
-    WcmNotify(7, 0, 0, 0x793);
+    WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+    WcmNotify(WIFI_REPORT_UNRECOVERABLE, 0, 0, 0x793);
 }
 
 void WcmWmcbConnect(struct WirelessMessage *callback) {
@@ -205,33 +211,33 @@ void WcmWmcbConnect(struct WirelessMessage *callback) {
 
     resultCode = callback->mResultCode;
     switch (resultCode) {
-        case 0:
+        case WIRELESS_RESULT_SUCCEEDED:
             replyState = callback->mReplyState;
             switch (replyState) {
-                case 8:
-                case 9:
+                case WIRELESS_STATE_CHILD_NO_ACTION:
+                case WIRELESS_STATE_UNLINKED:
                     phaseWork = gWcmWork;
-                    phaseOffset = phaseWork->mPhase - 8;
+                    phaseOffset = phaseWork->mPhase - WIFI_LINK_PHASE_CONNECTING;
                     switch (phaseOffset) {
-                        case 2:
+                        case WIFI_LINK_PHASE_DISCONNECTING - WIFI_LINK_PHASE_CONNECTING:
                             phaseWork->mAuthId = 0;
-                        case 0:
-                            WcmSetPhase(0xc);
+                        case WIFI_LINK_PHASE_CONNECTING - WIFI_LINK_PHASE_CONNECTING:
+                            WcmSetPhase(WIFI_LINK_PHASE_ABORT_PENDING);
                             return;
-                        case 1:
+                        case WIFI_LINK_PHASE_CONNECTED - WIFI_LINK_PHASE_CONNECTING:
                             phaseWork->mAuthId = 0;
-                            gWcmWork->mNotifyId = 6;
-                        case 4:
+                            gWcmWork->mNotifyId = WIFI_NOTIFY_DISCONNECT_REQUEST;
+                        case WIFI_LINK_PHASE_ABORT_PENDING - WIFI_LINK_PHASE_CONNECTING:
                             WcmWmReset();
                             break;
                     }
                     break;
-                case 6:
+                case WIRELESS_STATE_CHILD_SESSION_START:
                     break;
-                case 7:
+                case WIRELESS_STATE_LINKED:
                     work = gWcmWork;
-                    if (work->mPhase == 0xc) {
-                        WcmSetPhase(8);
+                    if (work->mPhase == WIFI_LINK_PHASE_ABORT_PENDING) {
+                        WcmSetPhase(WIFI_LINK_PHASE_CONNECTING);
                         WcmWmReset();
                         return;
                     }
@@ -240,48 +246,48 @@ void WcmWmcbConnect(struct WirelessMessage *callback) {
                         work->mAuthId = authId;
                         result = WM_StartDCF(WcmWmcbStartDCF, gWcmWork->mRecvBuf, 0x620);
                         switch (result) {
-                            case 2:
+                            case WIRELESS_CALL_QUEUED:
                                 return;
-                            case 8:
-                                WcmSetPhase(0xc);
-                                WcmNotify(1, &gWcmWork->mBssDesc, 0, 0x7ed);
+                            case WIRELESS_RESULT_PIPE_ERROR:
+                                WcmSetPhase(WIFI_LINK_PHASE_ABORT_PENDING);
+                                WcmNotify(WIFI_REPORT_DECLINED, &gWcmWork->mBssDesc, 0, 0x7ed);
                                 return;
-                            case 3:
+                            case WIRELESS_RESULT_BAD_PHASE:
                             default:
-                                WcmSetPhase(0xb);
-                                WcmNotify(7, &gWcmWork->mBssDesc, 0, 0x7f6);
+                                WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+                                WcmNotify(WIFI_REPORT_UNRECOVERABLE, &gWcmWork->mBssDesc, 0, 0x7f6);
                                 return;
                         }
                     }
                     WcmWmReset();
                     return;
-                case 0x1a:
+                case WIRELESS_STATE_SELF_DISCONNECTED:
                     break;
                 default:
-                    WcmSetPhase(0xb);
-                    WcmNotify(7, &gWcmWork->mBssDesc, callback->mReplyState, 0x804);
+                    WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+                    WcmNotify(WIFI_REPORT_UNRECOVERABLE, &gWcmWork->mBssDesc, callback->mReplyState, 0x804);
                     return;
             }
             break;
-        case 1:
+        case WIRELESS_RESULT_REFUSED:
             gWcmWork->mWlStatusOnConnectFail = callback->mReplyHalves[3];
-        case 6:
-        case 0xb:
-        case 0xc:
-            WcmSetPhase(8);
+        case WIRELESS_RESULT_BAD_INPUT:
+        case WIRELESS_RESULT_NOT_LISTED:
+        case WIRELESS_RESULT_LIST_FULL:
+            WcmSetPhase(WIFI_LINK_PHASE_CONNECTING);
             WcmWmReset();
             return;
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
+        case WIRELESS_RESULT_OCCUPIED:
+        case WIRELESS_RESULT_BAD_PHASE:
+        case WIRELESS_RESULT_SWITCHED_OFF:
+        case WIRELESS_RESULT_NOT_SET_UP:
+        case WIRELESS_RESULT_NO_REMOTE:
+        case WIRELESS_RESULT_PIPE_ERROR:
+        case WIRELESS_RESULT_NO_ANSWER:
+        case WIRELESS_RESULT_SEND_BACKLOG:
         default:
-            WcmSetPhase(0xb);
-            WcmNotify(7, &gWcmWork->mBssDesc, 0, 0x81b);
+            WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+            WcmNotify(WIFI_REPORT_UNRECOVERABLE, &gWcmWork->mBssDesc, 0, 0x81b);
             return;
     }
 }
@@ -292,27 +298,27 @@ void WcmWmcbDisconnect(struct WirelessMessage *callback) {
 
     resultCode = callback->mResultCode;
     switch (resultCode) {
-        case 0:
+        case WIRELESS_RESULT_SUCCEEDED:
             work = gWcmWork;
-            if (work->mPhase == 0xc) {
-                WcmSetPhase(0xa);
+            if (work->mPhase == WIFI_LINK_PHASE_ABORT_PENDING) {
+                WcmSetPhase(WIFI_LINK_PHASE_DISCONNECTING);
                 WcmWmReset();
                 return;
             }
             work->mAuthId = 0;
-            WcmSetPhase(3);
-            WcmNotify(0, &gWcmWork->mBssDesc, 0, 0x83d);
+            WcmSetPhase(WIFI_LINK_PHASE_READY);
+            WcmNotify(WIFI_REPORT_SUCCEEDED, &gWcmWork->mBssDesc, 0, 0x83d);
             return;
-        case 1:
-        case 3:
-            WcmSetPhase(0xa);
+        case WIRELESS_RESULT_REFUSED:
+        case WIRELESS_RESULT_BAD_PHASE:
+            WcmSetPhase(WIFI_LINK_PHASE_DISCONNECTING);
             WcmWmReset();
             return;
-        case 2:
-        case 4:
+        case WIRELESS_RESULT_OCCUPIED:
+        case WIRELESS_RESULT_SWITCHED_OFF:
         default:
-            WcmSetPhase(0xb);
-            WcmNotify(7, &gWcmWork->mBssDesc, 0, 0x84f);
+            WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+            WcmNotify(WIFI_REPORT_UNRECOVERABLE, &gWcmWork->mBssDesc, 0, 0x84f);
             return;
     }
 }
@@ -323,19 +329,19 @@ void WcmWmcbStartDCF(struct WirelessMessage *callback) {
 
     resultCode = callback->mResultCode;
     switch (resultCode) {
-        case 0:
+        case WIRELESS_RESULT_SUCCEEDED:
             state = callback->mState;
             switch (state) {
-                case 0xe:
-                    if (gWcmWork->mPhase == 0xc) {
-                        WcmSetPhase(8);
+                case WIRELESS_STATE_DCF_RUNNING:
+                    if (gWcmWork->mPhase == WIFI_LINK_PHASE_ABORT_PENDING) {
+                        WcmSetPhase(WIFI_LINK_PHASE_CONNECTING);
                         WcmWmReset();
                         return;
                     }
-                    WcmSetPhase(9);
-                    WcmNotify(0, &gWcmWork->mBssDesc, 0, 0x872);
+                    WcmSetPhase(WIFI_LINK_PHASE_CONNECTED);
+                    WcmNotify(WIFI_REPORT_SUCCEEDED, &gWcmWork->mBssDesc, 0, 0x872);
                     return;
-                case 0xf: {
+                case WIRELESS_STATE_DCF_FRAME_RECEIVED: {
                     WMDcfRecvBuf *recvBuf = callback->mRecvBuf;
 
                     WCMi_ShelterRssi((recvBuf->mRssiWord >> 8) & 0xff);
@@ -344,15 +350,15 @@ void WcmWmcbStartDCF(struct WirelessMessage *callback) {
                     return;
                 }
                 default:
-                    WcmSetPhase(0xb);
-                    WcmNotify(7, &gWcmWork->mBssDesc, callback->mState, 0x881);
+                    WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+                    WcmNotify(WIFI_REPORT_UNRECOVERABLE, &gWcmWork->mBssDesc, callback->mState, 0x881);
                     return;
             }
             break;
-        case 4:
+        case WIRELESS_RESULT_SWITCHED_OFF:
         default:
-            WcmSetPhase(0xb);
-            WcmNotify(7, &gWcmWork->mBssDesc, 0, 0x88c);
+            WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+            WcmNotify(WIFI_REPORT_UNRECOVERABLE, &gWcmWork->mBssDesc, 0, 0x88c);
             break;
     }
 }
@@ -363,39 +369,39 @@ void WcmWmcbEndDCF(struct WirelessMessage *callback) {
 
     resultCode = callback->mResultCode;
     switch (resultCode) {
-        case 0:
-            if (gWcmWork->mPhase == 0xc) {
-                WcmSetPhase(0xa);
+        case WIRELESS_RESULT_SUCCEEDED:
+            if (gWcmWork->mPhase == WIFI_LINK_PHASE_ABORT_PENDING) {
+                WcmSetPhase(WIFI_LINK_PHASE_DISCONNECTING);
                 WcmWmReset();
                 return;
             }
             result = WM_Disconnect(WcmWmcbDisconnect, 0);
             switch (result) {
-                case 2:
+                case WIRELESS_CALL_QUEUED:
                     return;
-                case 8:
-                    WcmSetPhase(0xc);
-                    WcmNotify(1, &gWcmWork->mBssDesc, 0, 0x8b4);
+                case WIRELESS_RESULT_PIPE_ERROR:
+                    WcmSetPhase(WIFI_LINK_PHASE_ABORT_PENDING);
+                    WcmNotify(WIFI_REPORT_DECLINED, &gWcmWork->mBssDesc, 0, 0x8b4);
                     return;
-                case 3:
-                    WcmSetPhase(0xa);
+                case WIRELESS_RESULT_BAD_PHASE:
+                    WcmSetPhase(WIFI_LINK_PHASE_DISCONNECTING);
                     WcmWmReset();
                     return;
                 default:
-                    WcmSetPhase(0xb);
-                    WcmNotify(7, &gWcmWork->mBssDesc, 0, 0x8c0);
+                    WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+                    WcmNotify(WIFI_REPORT_UNRECOVERABLE, &gWcmWork->mBssDesc, 0, 0x8c0);
                     return;
             }
-        case 1:
-        case 3:
-            WcmSetPhase(0xa);
+        case WIRELESS_RESULT_REFUSED:
+        case WIRELESS_RESULT_BAD_PHASE:
+            WcmSetPhase(WIFI_LINK_PHASE_DISCONNECTING);
             WcmWmReset();
             return;
-        case 2:
-        case 4:
+        case WIRELESS_RESULT_OCCUPIED:
+        case WIRELESS_RESULT_SWITCHED_OFF:
         default:
-            WcmSetPhase(0xb);
-            WcmNotify(7, &gWcmWork->mBssDesc, 0, 0x8d3);
+            WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+            WcmNotify(WIFI_REPORT_UNRECOVERABLE, &gWcmWork->mBssDesc, 0, 0x8d3);
             return;
     }
 }
@@ -419,22 +425,23 @@ void WcmWmcbReset(struct WirelessMessage *callback) {
         work = gWcmWork;
         phase = work->mPhase;
         switch (phase) {
-            case 5:
-            case 6:
-                WcmSetPhase(3);
-                WcmNotify(1, 0, 0, 0x8f5);
+            case WIFI_LINK_PHASE_SEARCH_STARTING:
+            case WIFI_LINK_PHASE_SEARCHING:
+                WcmSetPhase(WIFI_LINK_PHASE_READY);
+                WcmNotify(WIFI_REPORT_DECLINED, 0, 0, 0x8f5);
                 return;
-            case 7:
-                WcmSetPhase(3);
-                WcmNotify(0, 0, 0, 0x8fb);
+            case WIFI_LINK_PHASE_SEARCH_STOPPING:
+                WcmSetPhase(WIFI_LINK_PHASE_READY);
+                WcmNotify(WIFI_REPORT_SUCCEEDED, 0, 0, 0x8fb);
                 return;
-            case 8:
+            case WIFI_LINK_PHASE_CONNECTING:
                 failStatus = work->mWlStatusOnConnectFail;
                 work->mWlStatusOnConnectFail = 0;
                 if (failStatus == 0x12) {
                     rateWork = gWcmWork;
-                    if ((rateWork->mBssDesc.mRateSet.mSupport & 0x24) != 0x24) {
-                        rateWork->mBssDesc.mRateSet.mSupport |= 0x24;
+                    if ((rateWork->mBssDesc.mRateSet.mSupport & WIRELESS_RETRY_SUPPORT_RATES) !=
+                        WIRELESS_RETRY_SUPPORT_RATES) {
+                        rateWork->mBssDesc.mRateSet.mSupport |= WIRELESS_RETRY_SUPPORT_RATES;
                         connectWork = gWcmWork;
                         option = connectWork->mOption;
                         authModeValue = 0;
@@ -445,49 +452,49 @@ void WcmWmcbReset(struct WirelessMessage *callback) {
                         powerSave = (option & 0x30000) != 0x30000;
                         result =
                             WM_StartConnectEx(WcmWmcbConnect, &connectWork->mBssDesc.mLength, 0, powerSave, authMode);
-                        if (result == 2) {
+                        if (result == WIRELESS_CALL_QUEUED) {
                             return;
                         }
-                        if (result != 3 && result == 8) {
-                            WcmSetPhase(0xc);
-                            WcmNotify(1, &gWcmWork->mBssDesc, failStatus, 0x91c);
+                        if (result != WIRELESS_RESULT_BAD_PHASE && result == WIRELESS_RESULT_PIPE_ERROR) {
+                            WcmSetPhase(WIFI_LINK_PHASE_ABORT_PENDING);
+                            WcmNotify(WIFI_REPORT_DECLINED, &gWcmWork->mBssDesc, failStatus, 0x91c);
                             return;
                         }
-                        WcmSetPhase(0xb);
-                        WcmNotify(7, &gWcmWork->mBssDesc, failStatus, 0x925);
+                        WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+                        WcmNotify(WIFI_REPORT_UNRECOVERABLE, &gWcmWork->mBssDesc, failStatus, 0x925);
                         return;
                     }
                 }
-                WcmSetPhase(3);
-                WcmNotify(1, &gWcmWork->mBssDesc, failStatus, 0x92d);
+                WcmSetPhase(WIFI_LINK_PHASE_READY);
+                WcmNotify(WIFI_REPORT_DECLINED, &gWcmWork->mBssDesc, failStatus, 0x92d);
                 return;
-            case 9:
-            case 0xc:
-                WcmSetPhase(3);
-                WcmNotify(0, &gWcmWork->mBssDesc, 1, 0x935);
+            case WIFI_LINK_PHASE_CONNECTED:
+            case WIFI_LINK_PHASE_ABORT_PENDING:
+                WcmSetPhase(WIFI_LINK_PHASE_READY);
+                WcmNotify(WIFI_REPORT_SUCCEEDED, &gWcmWork->mBssDesc, 1, 0x935);
                 return;
-            case 0xa:
-                WcmSetPhase(3);
-                WcmNotify(0, &gWcmWork->mBssDesc, 0, 0x93c);
+            case WIFI_LINK_PHASE_DISCONNECTING:
+                WcmSetPhase(WIFI_LINK_PHASE_READY);
+                WcmNotify(WIFI_REPORT_SUCCEEDED, &gWcmWork->mBssDesc, 0, 0x93c);
                 return;
-            case 0xd:
+            case WIFI_LINK_PHASE_TERMINATING:
                 powerOffResult = WM_PowerOff(WcmWmcbCommon);
-                if (powerOffResult == 2) {
+                if (powerOffResult == WIRELESS_CALL_QUEUED) {
                     return;
                 }
-                if (powerOffResult != 3 && powerOffResult == 8) {
-                    WcmSetPhase(0xc);
-                    WcmNotify(1, 0, 0, 0x94a);
+                if (powerOffResult != WIRELESS_RESULT_BAD_PHASE && powerOffResult == WIRELESS_RESULT_PIPE_ERROR) {
+                    WcmSetPhase(WIFI_LINK_PHASE_ABORT_PENDING);
+                    WcmNotify(WIFI_REPORT_DECLINED, 0, 0, 0x94a);
                     return;
                 }
-                WcmSetPhase(0xb);
-                WcmNotify(7, 0, 0, 0x953);
+                WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+                WcmNotify(WIFI_REPORT_UNRECOVERABLE, 0, 0, 0x953);
                 return;
         }
-        WcmSetPhase(0xb);
-        WcmNotify(7, 0, gWcmWork->mPhase, 0x959);
+        WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+        WcmNotify(WIFI_REPORT_UNRECOVERABLE, 0, gWcmWork->mPhase, 0x959);
         return;
     }
-    WcmSetPhase(0xb);
-    WcmNotify(7, 0, 0, 0x960);
+    WcmSetPhase(WIFI_LINK_PHASE_FAILED);
+    WcmNotify(WIFI_REPORT_UNRECOVERABLE, 0, 0, 0x960);
 }

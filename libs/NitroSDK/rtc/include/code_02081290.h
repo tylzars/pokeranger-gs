@@ -45,6 +45,11 @@ struct PrototypeEntry {
     /* 16 */ u16 mStrokeCount;
 };
 
+// InputPatternParam.mResampleMethod: how the strokes are resampled before they are compared
+#define STROKE_RESAMPLE_NONE 0
+#define STROKE_RESAMPLE_BY_DISTANCE 1
+#define STROKE_RESAMPLE_BY_ANGLE 2
+#define STROKE_RESAMPLE_BY_SPLITTING 3
 struct InputPatternParam {
     /* 0 */ s32 mNormalizeSize;
     /* 4 */ s32 mResampleMethod;

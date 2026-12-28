@@ -6,6 +6,10 @@
 
 struct SessionControlWork;
 
+// SessionControlWork.mParentReply: what the parent answered to a join request
+#define PARENT_REPLY_NONE 0
+#define PARENT_REPLY_ACCEPTED 1
+#define PARENT_REPLY_FULL 2
 struct SessionControlWork {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ MATHRandContext32 mRand;

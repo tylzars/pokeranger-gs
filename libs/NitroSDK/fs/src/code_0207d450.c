@@ -1,6 +1,7 @@
 #include "code_0207d19c.h"
 #include "code_0207d490.h"
 #include "code_0207bba0.h"
+#include "code_0207d4d8.h"
 
 BOOL FS_ConvertPathToFileID(FSFileID *fileID, const char *path) {
     FSFile file;
@@ -17,6 +18,6 @@ s32 FS_OpenFileDirect(FSFile *file, FSArchive *archive, s32 imageTop, s32 imageB
     if (FSi_SendCommand(file, ARCHIVE_COMMAND_OPEN_BY_RANGE) == 0) {
         return 0;
     }
-    file->mStat = (file->mStat | 0x10) & ~0x20;
+    file->mStat = (file->mStat | FILE_STAT_IS_FILE) & ~FILE_STAT_IS_DIRECTORY;
     return 1;
 }

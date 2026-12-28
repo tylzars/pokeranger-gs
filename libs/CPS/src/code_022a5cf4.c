@@ -9,6 +9,7 @@
 #include "ov004/code_020808dc.h"
 #include "code_022a5324.h"
 #include "code_022a5cf4.h"
+#include "code_022a7a88.h"
 
 s32 CompareTextWithWildcard(s8 *text, s8 *pattern) {
     s32 textPartLength;
@@ -53,14 +54,14 @@ void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor) {
     httpsState->mCurrentDate = date.day + (((date.year + 0x7d0) << 0x10) + (date.month << 8));
     httpsState->mCommaSeparatedText[0] = 0;
     httpsState->mFirstValueLength = httpsState->mSecondValueLength = 0;
-    parseMode = 0;
+    parseMode = ITEM_PARSE_FIRST_CERTIFICATE;
     itemIndex = parseMode;
     for (;;) {
         itemLength = (((cursor[0] << 8) + cursor[1]) << 8) + cursor[2];
         cursor += 3;
         remainingLength -= itemLength + 3;
         httpsState->mDigestKind = -1;
-        httpsState->mCaptureValues = 0;
+        httpsState->mCaptureValues = ITEM_PREFIX_NONE;
         httpsState->mDatesSeen = 0;
         httpsState->mDateInRange = 0;
         httpsState->mCommaSeparatedText[0] = 0;
@@ -70,7 +71,7 @@ void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor) {
         httpsState->mItemLength = itemLength;
         if (ParseTaggedItem(httpsState, &cursor, 0, 0, parseMode) != 0 || httpsState->mFirstValueLength < 0x33 ||
             httpsState->mSecondValueLength == 0) {
-            httpsState->mSetupState = 9;
+            httpsState->mSetupState = HTTPS_SETUP_FAILED;
             return;
         }
         flags = ComputeParsedItemCheckFlags(httpsState);
@@ -81,9 +82,9 @@ void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor) {
         resultCode = flags & 0xff;
         if (resultCode == 1 && remainingLength != 0) {
             nextItem = cursor + 3;
-            httpsState->mCaptureValues = 0;
-            if (ParseTaggedItem(httpsState, &nextItem, 0, 0, 2) != FALSE) {
-                httpsState->mSetupState = 9;
+            httpsState->mCaptureValues = ITEM_PREFIX_NONE;
+            if (ParseTaggedItem(httpsState, &nextItem, 0, 0, ITEM_PARSE_ISSUER_KEY) != FALSE) {
+                httpsState->mSetupState = HTTPS_SETUP_FAILED;
                 return;
             }
             flags = (flags & ~0xff) | CheckTransformedBytesHoldPaddedDigest(httpsState, &httpsState->mItemRecord);
@@ -93,15 +94,15 @@ void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor) {
         }
         itemIndex++;
         if (resultCode != 0 && flags == 0 && remainingLength != 0) {
-            parseMode = 1;
+            parseMode = ITEM_PARSE_NEXT_CERTIFICATE;
             continue;
         }
         break;
     }
     if (flags == 0) {
-        httpsState->mSetupState = 3;
+        httpsState->mSetupState = HTTPS_SETUP_ITEM_LIST_CHECKED;
     } else {
-        httpsState->mSetupState = 9;
+        httpsState->mSetupState = HTTPS_SETUP_FAILED;
     }
 }
 
@@ -131,5 +132,5 @@ void ParseAnswerMessage(HttpsState *httpsState, u8 *cursor) {
     }
     fieldCursor = cursor + idLength;
     httpsState->mCommonValue = (fieldCursor[0] << 8) + fieldCursor[1];
-    httpsState->mSetupState = 2;
+    httpsState->mSetupState = HTTPS_SETUP_ANSWER_RECEIVED;
 }

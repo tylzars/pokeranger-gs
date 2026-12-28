@@ -29,9 +29,9 @@ void CDemoContinueState::Enter(CDemoContext *contextParam) {
     CDemoColorFilter *colorFilter;
 
     GX_ResetBankForTex();
-    GX_SetBankForTex(1);
+    GX_SetBankForTex(VRAM_BANK_A);
     GX_ResetBankForOBJ();
-    GX_SetBankForOBJ(2);
+    GX_SetBankForOBJ(VRAM_BANK_B);
     colorFilter = &context->mColorFilter;
     colorFilter->mDraws[1].mColor = colorFilter->mDraws[0].mColor = 0;
     colorFilter->StartFade(0, 0, 0, 0x10000);

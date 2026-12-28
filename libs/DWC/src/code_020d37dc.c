@@ -14,16 +14,17 @@
 #include "code_020d2934.h"
 #include "code_020d0ddc.h"
 #include "code_020d17f0.h"
+#include "main/code_02049d20.h"
 
 s32 GetRelayState(void) {
     s32 relayState;
 
     relayState = gTransferState.mWork->mRelayState;
-    if (relayState == 2) {
-        return 1;
+    if (relayState == RELAY_STATE_TURNING_OFF) {
+        return RELAY_STATE_ON;
     }
-    if (relayState == 3) {
-        relayState = 0;
+    if (relayState == RELAY_STATE_TURNING_ON) {
+        relayState = RELAY_STATE_OFF;
     }
     return relayState;
 }
@@ -101,7 +102,7 @@ s32 UpdateCommunication(void) {
             gTransferState.mUpdated = 0;
             UpdateRelayState();
             UpdateChildSend();
-            gTransferState.mWork->mSendKeys &= 0x8000;
+            gTransferState.mWork->mSendKeys &= SESSION_KEYS_ENABLED;
             if (GetRelayState() == 0) {
                 ReadParentRecvRing();
             }
@@ -134,12 +135,12 @@ void UpdateChildSend(void) {
         if (GetSessionMode() >= 0x13) {
             return;
         }
-        if ((WhGetSysState() != 4 || IsAidConnected(GetOwnAid()) == 0) && IsAlone() == 0) {
+        if ((WhGetSysState() != WH_SYSSTATE_CONNECTED || IsAidConnected(GetOwnAid()) == 0) && IsAlone() == 0) {
             return;
         }
-        gSendStates.mSendState = 0;
+        gSendStates.mSendState = SEND_STATE_FIRST_PENDING;
         SendChildData();
-        if (gSendStates.mSendState == 0) {
+        if (gSendStates.mSendState == SEND_STATE_FIRST_PENDING) {
             return;
         }
         gTransferState.mWork->mFirstSend = 0;
@@ -148,10 +149,10 @@ void UpdateChildSend(void) {
     if (GetSessionMode() >= 0x13) {
         return;
     }
-    if ((WhGetSysState() != 4 || IsAidConnected(GetOwnAid()) == 0) && IsAlone() == 0) {
+    if ((WhGetSysState() != WH_SYSSTATE_CONNECTED || IsAidConnected(GetOwnAid()) == 0) && IsAlone() == 0) {
         return;
     }
-    if (gSendStates.mSendState != 4) {
+    if (gSendStates.mSendState != SEND_STATE_DONE) {
         return;
     }
     work = gTransferState.mWork;
@@ -161,7 +162,7 @@ void UpdateChildSend(void) {
     BuildChildPacket(work->mSendBuf[work->mSendBufIndex]);
     secondWork = gTransferState.mWork;
     BuildChildPacket(secondWork->mSendBuf[1 - secondWork->mSendBufIndex]);
-    gSendStates.mSendState = 0;
+    gSendStates.mSendState = SEND_STATE_FIRST_PENDING;
     SendChildData();
 }
 
@@ -205,20 +206,22 @@ void SendParentData(void) {
     }
     childDataSize = GetChildDataSize(GetSessionMode());
     playerCount = GetModeMaxEntry(GetSessionMode()) + 1;
-    if (gSendStates.mParentSendState != 2 && gSendStates.mParentSendState != 0) {
+    if (gSendStates.mParentSendState != SEND_STATE_SECOND_PENDING &&
+        gSendStates.mParentSendState != SEND_STATE_FIRST_PENDING) {
         return;
     }
     gSendStates.mParentSendState++;
-    if (GetRelayState() == 1) {
+    if (GetRelayState() == RELAY_STATE_ON) {
         BuildRelayParentPacket(gTransferState.mWork->mParentSendBufIndex);
     }
-    if (WhGetSysState() == 4 && !IsAlone()) {
+    if (WhGetSysState() == WH_SYSSTATE_CONNECTED && !IsAlone()) {
         if (WhSendDataWrapper(gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex],
                               (s32) 0xc0, (s32) 0xe, ParentSendDoneCallback) == 0) {
             gSendStates.mParentSendState--;
         }
     }
-    if (gSendStates.mParentSendState == 1 || gSendStates.mParentSendState == 3) {
+    if (gSendStates.mParentSendState == SEND_STATE_FIRST_SENDING ||
+        gSendStates.mParentSendState == SEND_STATE_SECOND_SENDING) {
         for (i = 0; i < playerCount; i++) {
             if (IsAidConnected((u16) i) != 0) {
                 gTransferState.mWork->mUnansweredParentSendCount[i]++;
@@ -230,11 +233,11 @@ void SendParentData(void) {
         gTransferState.mWork->mParentSendBufIndex = 1 - gTransferState.mWork->mParentSendBufIndex;
     }
     for (i = 0; i < playerCount; i++) {
-        if (IsAidConnected((u16) i) == 0 && GetRelayState() == 1) {
+        if (IsAidConnected((u16) i) == 0 && GetRelayState() == RELAY_STATE_ON) {
             gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex][i * childDataSize] = 0xff;
         }
     }
-    if (WhGetSysState() != 4 || IsAlone()) {
+    if (WhGetSysState() != WH_SYSSTATE_CONNECTED || IsAlone()) {
         gSendStates.mParentSendState++;
     }
 }
@@ -242,17 +245,17 @@ void SendParentData(void) {
 void UpdateParentSend(void) {
     s32 i;
 
-    if (gTransferState.mWork->mFirstSend != 0 && (WhGetSysState() == 4 || IsAlone())) {
+    if (gTransferState.mWork->mFirstSend != 0 && (WhGetSysState() == WH_SYSSTATE_CONNECTED || IsAlone())) {
         SendParentData();
-        if (gSendStates.mParentSendState == 2) {
+        if (gSendStates.mParentSendState == SEND_STATE_SECOND_PENDING) {
             gTransferState.mWork->mFirstSend = 0;
             return;
         }
     }
-    if (WhGetSysState() != 4 && !IsAlone()) {
+    if (WhGetSysState() != WH_SYSSTATE_CONNECTED && !IsAlone()) {
         return;
     }
-    if (gSendStates.mParentSendState != 4) {
+    if (gSendStates.mParentSendState != SEND_STATE_DONE) {
         return;
     }
     for (i = 1; i < 8; i++) {
@@ -272,7 +275,7 @@ void UpdateParentSend(void) {
         BuildParentPacket((struct ParentPacket *)
                               gTransferState.mWork->mParentSendBuf[1 - gTransferState.mWork->mParentSendBufIndex]);
     }
-    gSendStates.mParentSendState = 0;
+    gSendStates.mParentSendState = SEND_STATE_FIRST_PENDING;
     SendParentData();
 }
 
@@ -296,7 +299,7 @@ void ReceiveParentData(s32 aid, u8 *data, s32 size) {
         return;
     }
     work = gTransferState.mWork;
-    if (work->mAwaitingParentStart != 0 && (*data & 1) != 0) {
+    if (work->mAwaitingParentStart != 0 && (*data & PACKET_HEADER_SPLIT) != 0) {
         return;
     }
     work->mAwaitingParentStart = 0;
@@ -315,7 +318,7 @@ void ReceiveParentData(s32 aid, u8 *data, s32 size) {
                 data += dataSize;
             } else {
                 ringWork = gTransferState.mWork;
-                if (ringWork->mAwaitingStart[player] != 0 && (*data & 1) != 0) {
+                if (ringWork->mAwaitingStart[player] != 0 && (*data & PACKET_HEADER_SPLIT) != 0) {
                     data += dataSize;
                 } else {
                     data++;
@@ -354,14 +357,14 @@ void ReceiveChildData(s32 aid, u8 *data, s32 size) {
         return;
     }
     isAwaitingStart = gTransferState.mWork->mAwaitingStart;
-    if (isAwaitingStart[aid] != 0 && (*data & 1) != 0) {
+    if (isAwaitingStart[aid] != 0 && (*data & PACKET_HEADER_SPLIT) != 0) {
         return;
     }
     isAwaitingStart[aid] = 0;
     if (GetRelayState() == 1) {
         dataSize = GetChildDataSize(GetSessionMode());
         GetModeMaxEntry(GetSessionMode());
-        if ((*data & 2) == 0) {
+        if ((*data & PACKET_HEADER_NO_DATA) == 0) {
             WriteRingBuffer(&gTransferState.mWork->mRelayRing[aid], data, dataSize, 0x65e);
         }
         recvCounters = gTransferState.mWork->mRecvCount;
@@ -369,7 +372,7 @@ void ReceiveChildData(s32 aid, u8 *data, s32 size) {
         return;
     }
     ReadPacketHeaderBits(data, aid);
-    if ((*data & 2) != 0) {
+    if ((*data & PACKET_HEADER_NO_DATA) != 0) {
         return;
     }
     if (GetRingFreeSize(&gTransferState.mWork->mRecvRing[aid]) < 0xb) {
@@ -407,7 +410,7 @@ void SendChildData(void) {
     dataSize = GetChildDataSize(GetSessionMode());
     GetModeMaxEntry(GetSessionMode());
     if (IsAlone() != 0) {
-        if (gSendStates.mSendState == 2 || gSendStates.mSendState == 0) {
+        if (gSendStates.mSendState == SEND_STATE_SECOND_PENDING || gSendStates.mSendState == SEND_STATE_FIRST_PENDING) {
             gSendStates.mSendState++;
             ChildSendDoneCallback(1);
             sendWork = gTransferState.mWork;
@@ -419,14 +422,14 @@ void SendChildData(void) {
             return;
         }
     }
-    if (WhGetSysState() != 4) {
+    if (WhGetSysState() != WH_SYSSTATE_CONNECTED) {
         return;
     }
     if (IsAidConnected(GetOwnAid()) == 0) {
         GetOwnAid();
         return;
     }
-    if (gSendStates.mSendState != 2 && gSendStates.mSendState != 0) {
+    if (gSendStates.mSendState != SEND_STATE_SECOND_PENDING && gSendStates.mSendState != SEND_STATE_FIRST_PENDING) {
         return;
     }
     if (GetOwnAid() != 0) {
@@ -462,7 +465,7 @@ s32 ReadPacketHeaderBits(u8 *data, s32 aid) {
 
     gTransferState.mWork->mRecvKeys[aid] = 0;
     header = *data;
-    if ((header & 0x10) == 0x10) {
+    if ((header & PACKET_HEADER_HAS_KEY) == PACKET_HEADER_HAS_KEY) {
         keyCode = (u8) (header & 0xc);
         if (keyCode == 0) {
             gTransferState.mWork->mRecvKeys[aid] |= 0x40;
@@ -496,16 +499,16 @@ s32 WritePacketHeaderBits(u8 *header) {
     }
     keys = gTransferState.mWork->mSendKeys;
     if ((keys & 0x40) != 0) {
-        header[0] = header[0] | 0x10;
+        header[0] = header[0] | PACKET_HEADER_HAS_KEY;
         gTransferState.mWork->mKeySendTimer = 8;
     } else if ((keys & 0x80) != 0) {
-        header[0] = header[0] | 0x14;
+        header[0] = header[0] | (PACKET_HEADER_HAS_KEY | 4);
         gTransferState.mWork->mKeySendTimer = 8;
     } else if ((keys & 0x20) != 0) {
-        header[0] = header[0] | 0x18;
+        header[0] = header[0] | (PACKET_HEADER_HAS_KEY | 8);
         gTransferState.mWork->mKeySendTimer = 8;
     } else if ((keys & 0x10) != 0) {
-        header[0] = header[0] | 0x1c;
+        header[0] = header[0] | (PACKET_HEADER_HAS_KEY | 0xc);
         gTransferState.mWork->mKeySendTimer = 8;
     }
     header[0] = header[0] | (gTransferState.mWork->mSendKeyTag << 5) & 0xff;

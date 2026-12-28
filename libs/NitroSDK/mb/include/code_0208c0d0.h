@@ -3,6 +3,11 @@
 #include "types.h"
 #include "multiboot_cache_and_task_info.h"
 
+// ChildMessage.mKind
+#define MULTIBOOT_CHILD_MESSAGE_FILE_REQUEST 7
+#define MULTIBOOT_CHILD_MESSAGE_READY 8
+#define MULTIBOOT_CHILD_MESSAGE_CONTINUE 9
+#define MULTIBOOT_CHILD_MESSAGE_FINISHED 10
 struct ChildMessage {
     /* 00 */ u8 mKind;
     union {

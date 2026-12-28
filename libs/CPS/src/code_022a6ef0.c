@@ -11,6 +11,7 @@
 #include "code_022a61bc.h"
 #include "code_022a6498.h"
 #include "code_022a679c.h"
+#include "code_022a7a88.h"
 
 u8 gRandomByteState[SHA1_DIGEST_SIZE];
 
@@ -27,15 +28,16 @@ void ProcessHttpsRecord(HttpsState *httpsState, u8 *recordArg) {
     u8 messageType;
     s32 messageLength;
 
-    if (httpsState->mSetupState == 9) {
+    if (httpsState->mSetupState == HTTPS_SETUP_FAILED) {
         CPSiFree(record);
         return;
     }
     length = ((record[3] << 8) + record[4]) + 5;
     recordType = record[0];
-    if (((u8) (httpsState->mSetupState + 0xf9) <= 1 && recordType != 0x15) || (recordType == 0x15 && length > 7)) {
+    if (((u8) (httpsState->mSetupState + 0xf9) <= 1 && recordType != SSL_RECORD_ALERT) ||
+        (recordType == SSL_RECORD_ALERT && length > 7)) {
         length = XorReceivedRecordWithKeyStreamAndCheckDigest(httpsState, record);
-        if (httpsState->mSetupState == 9) {
+        if (httpsState->mSetupState == HTTPS_SETUP_FAILED) {
             CPSiFree(record);
             return;
         }
@@ -43,51 +45,51 @@ void ProcessHttpsRecord(HttpsState *httpsState, u8 *recordArg) {
     body = record + 5;
     length -= 5;
     switch (recordType) {
-        case 0x14:
+        case SSL_RECORD_CHANGE_CIPHER_SPEC:
             if (httpsState->mReceiveDigestBytes == 0) {
-                httpsState->mSetupState = 9;
+                httpsState->mSetupState = HTTPS_SETUP_FAILED;
                 break;
             }
             MI_CpuFill8(httpsState->mReceiveRecordCount, 0, 8);
-            httpsState->mSetupState = 7;
+            httpsState->mSetupState = HTTPS_SETUP_CIPHER_RECORD_RECEIVED;
             break;
-        case 0x15:
-            if (body[0] == 2) {
-                httpsState->mSetupState = 9;
+        case SSL_RECORD_ALERT:
+            if (body[0] == SSL_ALERT_LEVEL_FATAL) {
+                httpsState->mSetupState = HTTPS_SETUP_FAILED;
             }
             break;
-        case 0x16:
+        case SSL_RECORD_HANDSHAKE:
             do {
                 messageType = body[0];
                 messageLength = body[3] + ((body[1] << 16) + (body[2] << 8));
                 body += 4;
                 switch (messageType) {
-                    case 1:
-                        if (httpsState->mReceivesOfferRecord != 0 && httpsState->mSetupState == 0) {
+                    case SSL_HANDSHAKE_CLIENT_HELLO:
+                        if (httpsState->mReceivesOfferRecord != 0 && httpsState->mSetupState == HTTPS_SETUP_START) {
                             ParseOfferMessage(httpsState, body);
                         }
                         break;
-                    case 0x10:
+                    case SSL_HANDSHAKE_CLIENT_KEY_EXCHANGE:
                         rcv_client_key_exchange(httpsState, body);
                         break;
-                    case 2:
+                    case SSL_HANDSHAKE_SERVER_HELLO:
                         ParseAnswerMessage(httpsState, body);
                         break;
-                    case 0xb:
+                    case SSL_HANDSHAKE_CERTIFICATE:
                         ParseAndCheckItemListMessage(httpsState, body);
                         httpsState->mDatesSeen = 0;
                         break;
-                    case 0xd:
+                    case SSL_HANDSHAKE_CERTIFICATE_REQUEST:
                         httpsState->mDatesSeen = 1;
                         break;
-                    case 0xe:
-                        httpsState->mSetupState = 4;
+                    case SSL_HANDSHAKE_SERVER_HELLO_DONE:
+                        httpsState->mSetupState = HTTPS_SETUP_ANSWER_END_RECEIVED;
                         break;
-                    case 0x14:
+                    case SSL_HANDSHAKE_FINISHED:
                         CheckMessageDigestsAndSetState(httpsState, body);
                         break;
                     default:
-                        httpsState->mSetupState = 9;
+                        httpsState->mSetupState = HTTPS_SETUP_FAILED;
                         break;
                 }
                 UpdateMessageHashes(httpsState, body - 4, messageLength + 4);
@@ -96,16 +98,16 @@ void ProcessHttpsRecord(HttpsState *httpsState, u8 *recordArg) {
                 if (length == 0) {
                     break;
                 }
-            } while (httpsState->mSetupState != 9);
+            } while (httpsState->mSetupState != HTTPS_SETUP_FAILED);
             break;
-        case 0x17:
+        case SSL_RECORD_APPLICATION_DATA:
             httpsState->mReceivedBlock = recordArg;
             httpsState->mReceivedBlockOffset = 5;
             httpsState->mReceivedBlockEnd = length + 5;
             httpsState->mReceivedBlockReady = 1;
             return;
         default:
-            httpsState->mSetupState = 9;
+            httpsState->mSetupState = HTTPS_SETUP_FAILED;
             break;
     }
     CPSiFree(record);
@@ -120,43 +122,43 @@ u8 ReadHttpsRecordAndSetState(CPSSoc *connection) {
     do {
         header = CPSi_TcpReadRaw(&length, connection);
         if (length == 0) {
-            httpsState->mSetupState = 9;
+            httpsState->mSetupState = HTTPS_SETUP_FAILED;
             return httpsState->mSetupState;
         }
     } while (length < 5);
-    if (header[0] == 0x80) {
-        if (httpsState->mReceivesOfferRecord != 0 && httpsState->mSetupState == 0) {
+    if (header[0] == SSL_THREE_BYTE_OFFER_HEADER) {
+        if (httpsState->mReceivesOfferRecord != 0 && httpsState->mSetupState == HTTPS_SETUP_START) {
             length = header[1];
             CPSi_SocConsumeRaw(2, connection);
             record = CPSiAlloc(length);
             if (record == NULL) {
-                httpsState->mSetupState = 9;
+                httpsState->mSetupState = HTTPS_SETUP_FAILED;
                 return httpsState->mSetupState;
             }
-            if (ReadExactReceivedBytes(record, length, connection) == 0 && record[0] == 1) {
+            if (ReadExactReceivedBytes(record, length, connection) == 0 && record[0] == SSL_HANDSHAKE_CLIENT_HELLO) {
                 ParseOfferMessageWithThreeByteValues(httpsState, record + 1);
             } else {
-                httpsState->mSetupState = 9;
+                httpsState->mSetupState = HTTPS_SETUP_FAILED;
             }
             UpdateMessageHashes(httpsState, record, length);
             CPSiFree(record);
         } else {
-            httpsState->mSetupState = 9;
+            httpsState->mSetupState = HTTPS_SETUP_FAILED;
         }
     } else {
         length = ((header[3] << 8) + header[4]) + 5;
         if (length > 0x4805) {
-            httpsState->mSetupState = 9;
+            httpsState->mSetupState = HTTPS_SETUP_FAILED;
             return httpsState->mSetupState;
         }
         record = CPSiAlloc(length);
         if (record == NULL) {
-            httpsState->mSetupState = 9;
+            httpsState->mSetupState = HTTPS_SETUP_FAILED;
             return httpsState->mSetupState;
         }
         if (ReadExactReceivedBytes(record, length, connection) != 0) {
             CPSiFree(record);
-            httpsState->mSetupState = 9;
+            httpsState->mSetupState = HTTPS_SETUP_FAILED;
             return httpsState->mSetupState;
         }
         ProcessHttpsRecord(httpsState, record);

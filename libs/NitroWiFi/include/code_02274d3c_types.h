@@ -12,6 +12,20 @@ typedef struct SOCLSocket SOCLSocket;
 
 typedef struct SOCLiSocketUdpData SOCLiSocketUdpData;
 
+// HttpsState.mCaptureValues, mDigestKind, mCopyNextText, mTaggedItemPrefixIndex: indexes into gTaggedItemPrefixes
+#define ITEM_PREFIX_NONE 0
+#define ITEM_PREFIX_KEY_VALUES_LONG 1
+#define ITEM_PREFIX_KEY_VALUES_SHORT 2
+#define ITEM_PREFIX_MD5_DIGEST 3
+#define ITEM_PREFIX_SHA1_DIGEST 4
+#define ITEM_PREFIX_HOST_PATTERN 5
+// ParseTaggedItem's mode: the first certificate of the list, a later one, or one read only for the key of the issuer
+#define ITEM_PARSE_FIRST_CERTIFICATE 0
+#define ITEM_PARSE_NEXT_CERTIFICATE 1
+#define ITEM_PARSE_ISSUER_KEY 2
+// HttpsState.mCommonValue and SslSettings.mOfferedValues: the cipher suites, both RSA with RC4
+#define CIPHER_SUITE_RSA_RC4_MD5 4
+#define CIPHER_SUITE_RSA_RC4_SHA 5
 #define SHA1_DIGEST_SIZE 0x14
 
 typedef struct CPSPrivateKey CPSPrivateKey;
@@ -240,6 +254,14 @@ enum {
     SOCKET_MODE_REGISTER_ONLY = 3,
     SOCKET_MODE_STREAM_READ_COMMAND = 4,
 };
+// SOCLSocket.mFlagBlock and SOCLiCommandPacket.mFlagBlock: how a command is sent; bit 0 makes the sender wait for room
+// in the queue
+#define SOCKET_COMMAND_NO_WAIT 0
+#define SOCKET_COMMAND_WAIT_REPLY 1
+#define SOCKET_COMMAND_WAIT_QUEUE 3
+// Bits of the flags argument of SOCL_ReadFrom and SOCL_WriteTo
+#define SOCKET_FLAG_PEEK 2
+#define SOCKET_FLAG_NO_WAIT 4
 
 static inline s32 SOCL_SocketIsTCP(SOCLSocket *socket) {
     BOOL isTcp = TRUE;

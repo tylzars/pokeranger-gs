@@ -155,8 +155,8 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     struct BgControlParams bgParams;
 
     GXS_SetGraphicsMode(0);
-    GX_SetBankForSubBG(0x80);
-    GX_SetBankForSubOBJ(0x100);
+    GX_SetBankForSubBG(VRAM_BANK_H);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(4);
     bgParams.SetDefaults();

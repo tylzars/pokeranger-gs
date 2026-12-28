@@ -7,7 +7,7 @@ int WM_StartMP(WirelessMessageCallback cb, u32 recvBuf, u32 recvBufSize, u32 sen
                u16 mpFrequency) {
     struct MpStartParam param;
     MIi_CpuClear32(0, &param, sizeof(param));
-    param.mMask = 3;
+    param.mMask = WIRELESS_MP_PARAM_FREQUENCIES;
     param.mMinMpFrequency = mpFrequency;
     param.mMpFrequency = mpFrequency;
     return WMi_StartMP(cb, recvBuf, recvBufSize, sendBuf, sendBufSize, &param);

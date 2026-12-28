@@ -4,42 +4,44 @@
 #include "code_020d56fc.h"
 #include "code_020d5d4c.h"
 #include "ov027/code_020d57fc.h"
+#include "main/code_02049d20.h"
 
 void WhShutDownOrFail(void) {
-    if (gWirelessHelperGlobals.mWork->mSysState == 2) {
+    if (gWirelessHelperGlobals.mWork->mSysState == WH_SYSSTATE_SCANNING) {
         for (;;) {
         }
     }
     if (WhStartShutDown() != 0) {
         return;
     }
-    WhSetSysState(0xa);
+    WhSetSysState(WH_SYSSTATE_FATAL);
 }
 
 void WhFinalize(void) {
-    if (gWirelessHelperGlobals.mWork->mSysState == 1) {
+    if (gWirelessHelperGlobals.mWork->mSysState == WH_SYSSTATE_IDLE) {
         return;
     }
-    if (gWirelessHelperGlobals.mWork->mSysState != 6 && gWirelessHelperGlobals.mWork->mSysState != 5 &&
-        gWirelessHelperGlobals.mWork->mSysState != 4) {
-        WhSetSysState(3);
+    if (gWirelessHelperGlobals.mWork->mSysState != WH_SYSSTATE_KEYSHARING &&
+        gWirelessHelperGlobals.mWork->mSysState != WH_SYSSTATE_DATASHARING &&
+        gWirelessHelperGlobals.mWork->mSysState != WH_SYSSTATE_CONNECTED) {
+        WhSetSysState(WH_SYSSTATE_BUSY);
         WhShutDownOrFail();
         return;
     }
-    WhSetSysState(3);
+    WhSetSysState(WH_SYSSTATE_BUSY);
     switch (gWirelessHelperGlobals.mWork->mConnectMode) {
-        case 3:
+        case WH_CONNECT_MODE_CHILD_KEYSHARING:
             break;
-        case 2:
+        case WH_CONNECT_MODE_PARENT_KEYSHARING:
             break;
-        case 1:
-        case 5:
+        case WH_CONNECT_MODE_CHILD:
+        case WH_CONNECT_MODE_CHILD_DATASHARING:
             if (WhEndChildMp() == 0) {
                 WhShutDownOrFail();
             }
             break;
-        case 0:
-        case 4:
+        case WH_CONNECT_MODE_PARENT:
+        case WH_CONNECT_MODE_PARENT_DATASHARING:
             if (WhEndParentMp() == 0) {
                 WhShutDownOrFail();
             }
@@ -48,11 +50,11 @@ void WhFinalize(void) {
 }
 
 s32 WhEnd(void) {
-    WhSetSysState(3);
-    if (WM_End(WhEndCallback) == 2) {
+    WhSetSysState(WH_SYSSTATE_BUSY);
+    if (WM_End(WhEndCallback) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
-    WhSetSysState(9);
+    WhSetSysState(WH_SYSSTATE_ERROR);
     return 0;
 }
 
@@ -61,15 +63,15 @@ s32 WhGetAid(void) {
 }
 
 s32 WhIsIdle(void) {
-    return gWirelessHelperGlobals.mWork->mSysState == 1;
+    return gWirelessHelperGlobals.mWork->mSysState == WH_SYSSTATE_IDLE;
 }
 
 s32 WhIsBusy(void) {
-    return gWirelessHelperGlobals.mWork->mSysState == 3;
+    return gWirelessHelperGlobals.mWork->mSysState == WH_SYSSTATE_BUSY;
 }
 
 s32 WhIsError(void) {
-    return gWirelessHelperGlobals.mWork->mSysState == 9;
+    return gWirelessHelperGlobals.mWork->mSysState == WH_SYSSTATE_ERROR;
 }
 
 s32 WhIsScanning(void) {
@@ -77,13 +79,13 @@ s32 WhIsScanning(void) {
 
     work = gWirelessHelperGlobals.mWork;
     if (work != 0) {
-        return work->mSysState == 2;
+        return work->mSysState == WH_SYSSTATE_SCANNING;
     }
     return 0;
 }
 
 void WhSetGameInfo(void *userGameInfo, s32 userGameInfoSize, s32 ggid, s32 tgid) {
-    if (gWirelessHelperGlobals.mWork->mSysState != 4) {
+    if (gWirelessHelperGlobals.mWork->mSysState != WH_SYSSTATE_CONNECTED) {
         return;
     }
     WM_SetGameInfo(0, userGameInfo, userGameInfoSize, ggid, tgid, 1);

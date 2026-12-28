@@ -42,9 +42,9 @@ void CDemoErrorState::Enter(CDemoContext *context) {
     context->mBlinkingMessage.mFlags &= ~(DEMO_MESSAGE_KEEP_PLANES | 1);
     context->mBlinkingMessage.mFlags &= ~DEMO_MESSAGE_SHOWN;
     GX_ResetBankForTex();
-    GX_SetBankForTex(1);
+    GX_SetBankForTex(VRAM_BANK_A);
     GX_ResetBankForOBJ();
-    GX_SetBankForOBJ(2);
+    GX_SetBankForOBJ(VRAM_BANK_B);
     context->mShowsLowerHalf = FALSE;
     context->mFlags = context->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
     context->LoadMessageFile(0x100010e);

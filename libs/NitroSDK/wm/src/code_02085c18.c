@@ -8,7 +8,8 @@ s32 WM_StartScanEx(WirelessMessageCallback callback, ScanExParam *param) {
     s32 sendResult;
     struct StartScanExRequest request;
 
-    result = WMi_CheckStateEx(3, 2, 3, 5);
+    result = WMi_CheckStateEx(3, WIRELESS_UNIT_STATE_POWERED_ON, WIRELESS_UNIT_STATE_SCAN_START_EXTRA,
+                              WIRELESS_UNIT_STATE_SCANNING);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
@@ -33,8 +34,8 @@ s32 WM_StartScanEx(WirelessMessageCallback callback, ScanExParam *param) {
             return WIRELESS_RESULT_BAD_INPUT;
         }
     }
-    WMi_SetCallbackTable(0x26, callback);
-    request.mApiid = 0x26;
+    WMi_SetCallbackTable(WIRELESS_REQUEST_BEGIN_SEARCH_CHANNELS, callback);
+    request.mApiid = WIRELESS_REQUEST_BEGIN_SEARCH_CHANNELS;
     request.mChannelList = param->mChannelList;
     request.mScanBuf = param->mScanBuf;
     request.mScanBufSize = param->mScanBufSize;

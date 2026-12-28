@@ -47,16 +47,16 @@ u32 SearchEndCheck(ACWORK *work, u32 phase) {
     findIndex = 0;
     findListNum = work->mFindListNum;
     for (; findIndex < findListNum; findIndex++) {
-        if (work->mFindList[findIndex].mState == 0) {
+        if (work->mFindList[findIndex].mState == AUTO_CONNECT_FIND_UNTRIED) {
             break;
         }
     }
     if (phase == AC_PHASE_SEARCH_DONE) {
         if (findListNum == findIndex) {
             if (findIndex == 0) {
-                DWCi_AC_SetError(5);
+                DWCi_AC_SetError(AC_ERROR_NO_ACCESS_POINT);
             } else {
-                DWCi_AC_SetError(6);
+                DWCi_AC_SetError(AC_ERROR_NONE_CONNECTED);
             }
             return AC_PHASE_ERROR;
         }

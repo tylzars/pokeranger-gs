@@ -55,7 +55,7 @@ s32 DWC_Http_Create(struct Http *http, struct DWCHttpParam *param) {
     }
     http->mResult = DWCi_Http_WriteBasicHeader(http);
     if (http->mResult == DWC_HTTP_RESULT_READY) {
-        http->mInitFlag = 0xff;
+        http->mInitFlag = DWC_HTTP_INIT_DONE;
     }
     return http->mResult;
 }
@@ -94,7 +94,7 @@ void DWC_Http_StartThread(struct Http *http, s32 priority) {
 }
 
 void DWC_Http_Abort(struct Http *http) {
-    if (http->mInitFlag != 0xff) {
+    if (http->mInitFlag != DWC_HTTP_INIT_DONE) {
         return;
     }
     OS_LockMutex(&http->mAbortMutex);
@@ -468,7 +468,7 @@ s32 DWCi_Http_SetHostinfo(struct Http *http, const char *url) {
     if (found != NULL) {
         http->mHost = http->mUrl + 7;
         http->mUseHttps = 0;
-        http->mPort = 0x50;
+        http->mPort = DWC_HTTP_PORT;
     } else {
         found = strstr(http->mUrl, "https://");
         if (found == NULL) {
@@ -476,7 +476,7 @@ s32 DWCi_Http_SetHostinfo(struct Http *http, const char *url) {
         }
         http->mHost = found + 8;
         http->mUseHttps = 1;
-        http->mPort = 0x1bb;
+        http->mPort = DWC_HTTPS_PORT;
     }
     found = strstr(http->mHost, ":");
     if (found != NULL) {

@@ -4,13 +4,14 @@
 #include "ov027/code_020d57fc.h"
 #include "code_02085d68.h"
 #include "code_020d6668.h"
+#include "main/code_02049d20.h"
 
 s32 WhEndChildMp(void) {
     s32 result;
 
-    WhSetSysState(3);
+    WhSetSysState(WH_SYSSTATE_BUSY);
     result = WM_EndMP(WhEndChildMpCallback);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     WhSetError(result);
@@ -24,16 +25,16 @@ void WhEndChildMpCallback(struct WirelessMessage *message) {
         return;
     }
     if (WhEndChild() == 0) {
-        WhSetSysState(9);
+        WhSetSysState(WH_SYSSTATE_ERROR);
     }
 }
 
 s32 WhEndChild(void) {
     s32 result;
 
-    WhSetSysState(3);
+    WhSetSysState(WH_SYSSTATE_BUSY);
     result = WM_Disconnect(WhEndChildCallback, 0);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     WhSetError(result);
@@ -46,15 +47,15 @@ void WhEndChildCallback(struct WirelessMessage *message) {
         WhSetError(message->mResultCode);
         return;
     }
-    WhSetSysState(1);
+    WhSetSysState(WH_SYSSTATE_IDLE);
 }
 
 s32 WhStartShutDown(void) {
     s32 result;
 
-    WhSetSysState(3);
+    WhSetSysState(WH_SYSSTATE_BUSY);
     result = WM_Reset(WhShutDownCallback);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     WhSetError(result);
@@ -63,9 +64,9 @@ s32 WhStartShutDown(void) {
 
 void WhShutDownCallback(struct WirelessMessage *message) {
     if (message->mResultCode != 0) {
-        WhSetSysState(9);
+        WhSetSysState(WH_SYSSTATE_ERROR);
         WhSetError(message->mResultCode);
         return;
     }
-    WhSetSysState(1);
+    WhSetSysState(WH_SYSSTATE_IDLE);
 }

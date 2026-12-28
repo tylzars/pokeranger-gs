@@ -7,6 +7,7 @@
 #include "code_020778f0.h"
 #include "code_0208bd44.h"
 #include "code_0208bdc4.h"
+#include "code_0208bb18.h"
 
 s32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount) {
     s32 result;
@@ -17,7 +18,7 @@ s32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 by
     result = 0;
     savedInterrupts = OS_DisableInterrupts();
     for (range = table->mList; range < table->mList + 4; range++) {
-        if (range->mState >= 2) {
+        if (range->mState >= MULTIBOOT_CACHE_LOADED) {
             rangeOffset = offset - range->mSrc;
             if (rangeOffset >= 0 && rangeOffset + byteCount <= range->mLen) {
                 MI_CpuCopy8(range->mPtr + rangeOffset, destination, byteCount);

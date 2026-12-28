@@ -157,7 +157,7 @@ void DoubleScreenBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
     bgFiles.mBg = bgPlane | (screen << 2);
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);
-    if (idOrColorMode == 1 && GetBgExtPlttVramBanks() != 0) {
+    if (idOrColorMode == 1 && GetBgExtPlttVramBanks() != VRAM_BANK_NONE) {
         UploadBgFilesExtPalette((struct BgFilesView *) &bgFiles, 0, 0);
     } else {
         bgFiles.UploadPalette(0, 0, 0);

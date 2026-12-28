@@ -83,6 +83,16 @@ typedef struct MBUserInfo {
     /* 02 */ u16 mName[MULTIBOOT_USER_NAME_LENGTH];
 } MBUserInfo;
 
+// MBCommPWork.mReq2child: what the parent asked to have done for a child
+#define MULTIBOOT_CHILD_REQUEST_NONE 0
+#define MULTIBOOT_CHILD_REQUEST_SEND 2
+#define MULTIBOOT_CHILD_REQUEST_ACCEPT 3
+#define MULTIBOOT_CHILD_REQUEST_REFUSE 4
+#define MULTIBOOT_CHILD_REQUEST_BOOT 5
+// What a beacon carries (mDataAttr)
+#define MULTIBOOT_GAME_INFO_FIXED_WITH_ICON 0
+#define MULTIBOOT_GAME_INFO_FIXED_NO_ICON 1
+#define MULTIBOOT_GAME_INFO_VOLATILE 2
 // Called with the child index, the new MBCommPState value and a pointer that is the wireless message, the child's user
 // info, an error code (u16) or NULL, depending on the value.
 typedef void (*MBParentStateCallback)(u32 child, u32 code, void *data);

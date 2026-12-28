@@ -3,16 +3,17 @@
 #include "code_02085854.h"
 #include "code_020d00c0.h"
 #include "code_020d070c.h"
+#include "main/code_02049d20.h"
 
 s32 InitBeaconRadio(void) {
     s32 result;
 
-    SetBeaconState(3);
+    SetBeaconState(WH_SYSSTATE_BUSY);
     result = InitializeWmWithFlags(gBeaconDownloadControl.mBeaconDownload, ReceiveBeaconInitReply, 2, 0);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     SetBeaconError(result);
-    SetBeaconState(0xa);
+    SetBeaconState(WH_SYSSTATE_FATAL);
     return 0;
 }

@@ -123,8 +123,8 @@ static inline void SetVisibleWindowMask(s32 windowMask) {
 
 s32 InitGraphics(void) {
     GX_VBlankIntr(0);
-    GX_SetBankForBG(1);
-    GX_SetBankForOBJ(2);
+    GX_SetBankForBG(VRAM_BANK_A);
+    GX_SetBankForOBJ(VRAM_BANK_B);
     GX_SetGraphicsMode(1, 0, 0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     SetVisibleWindowMask(0);
@@ -139,8 +139,8 @@ s32 InitGraphics(void) {
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, 0x10);
-    GX_SetBankForSubBG(0x80);
-    GX_SetBankForSubOBJ(0x100);
+    GX_SetBankForSubBG(VRAM_BANK_H);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;

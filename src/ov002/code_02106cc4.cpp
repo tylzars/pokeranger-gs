@@ -56,8 +56,8 @@ struct Vec2 gPlayerIconPosition = {0x42, 0xad};
 
 void CFieldUpperNormal::InitSubScreen() {
     GXS_SetGraphicsMode(0);
-    GX_SetBankForSubBG(0x80);
-    GX_SetBankForSubOBJ(0x100);
+    GX_SetBankForSubBG(VRAM_BANK_H);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
     u32 dispcnt = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = dispcnt | 0x10;
     BgControl bgControl;

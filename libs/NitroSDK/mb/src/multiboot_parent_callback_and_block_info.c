@@ -11,20 +11,20 @@ s32 MB_CommResponseRequest(s32 child, s32 pairIndex) {
     intr = OS_DisableInterrupts();
     switch (pairIndex) {
         case 0:
-            expectedState = 0xa;
-            newRequest = 4;
+            expectedState = MULTIBOOT_PARENT_CHILD_REQUESTED;
+            newRequest = MULTIBOOT_CHILD_REQUEST_REFUSE;
             break;
         case 1:
-            expectedState = 0xa;
-            newRequest = 3;
+            expectedState = MULTIBOOT_PARENT_CHILD_REQUESTED;
+            newRequest = MULTIBOOT_CHILD_REQUEST_ACCEPT;
             break;
         case 2:
-            expectedState = 0xe;
-            newRequest = 2;
+            expectedState = MULTIBOOT_PARENT_CHILD_WAITING;
+            newRequest = MULTIBOOT_CHILD_REQUEST_SEND;
             break;
         case 3:
-            expectedState = 7;
-            newRequest = 5;
+            expectedState = MULTIBOOT_PARENT_DOWNLOAD_DONE;
+            newRequest = MULTIBOOT_CHILD_REQUEST_BOOT;
             break;
         default:
             OS_RestoreInterrupts(intr);

@@ -50,8 +50,8 @@ void CStaffrollScene::InitGraphics() {
     GX_SetGraphicsMode(1, 0, 1);
     gDisplaySystem.InitTexturePool(3);
     gDisplaySystem.InitPalettePool(0x20);
-    GX_SetBankForBG(8);
-    GX_SetBankForOBJ(0x10);
+    GX_SetBankForBG(VRAM_BANK_D);
+    GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
@@ -59,9 +59,9 @@ void CStaffrollScene::InitGraphics() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     GX_SetVisiblePlane(0x15);
     GXS_SetGraphicsMode(0);
-    GX_SetBankForSubOBJ(0x100);
-    GX_SetBankForSubBG(4);
-    GX_SetBankForSubBGExtPltt(0x80);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
+    GX_SetBankForSubBG(VRAM_BANK_C);
+    GX_SetBankForSubBGExtPltt(VRAM_BANK_H);
     GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x294;

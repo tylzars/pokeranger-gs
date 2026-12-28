@@ -6,12 +6,12 @@ s32 WM_MeasureChannel(WirelessMessageCallback callback, s32 ccaMode, s32 edThres
     s32 result;
 
     GetSystemWork();
-    result = WMi_CheckStateEx(1, 2);
+    result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_POWERED_ON);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
-    WMi_SetCallbackTable(30, callback);
-    request.mApiid = 30;
+    WMi_SetCallbackTable(WIRELESS_REQUEST_MEASURE_CHANNEL, callback);
+    request.mApiid = WIRELESS_REQUEST_MEASURE_CHANNEL;
     request.mCcaMode = ccaMode;
     request.mEdThreshold = edThreshold;
     request.mChannel = channel;

@@ -25,6 +25,10 @@ struct PlayerEntry {
     /* 63 */ u8 pad_63[0x5];
 };
 
+// PlayerTable.mPlayerState
+#define PLAYER_STATE_EMPTY 0
+#define PLAYER_STATE_JOINED 1
+#define PLAYER_STATE_OWN 3
 // The entries of all players and their states.
 struct PlayerTable {
     /* 000 */ struct PlayerEntry mPlayers[8];

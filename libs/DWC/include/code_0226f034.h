@@ -53,6 +53,24 @@ struct UsbApRecord {
     /* 6e */ u16 mCrc;
 };
 
+// UsbApScanWork.mState
+#define USB_AP_SCAN_STATE_INITIALIZED 0
+#define USB_AP_SCAN_STATE_SCANNING 1
+#define USB_AP_SCAN_STATE_STOPPED 2
+#define USB_AP_SCAN_STATE_ENDED 3
+// The steps of the USB access point search (UsbApSearchGlobals.mState)
+#define USB_AP_SEARCH_STEP_START 0
+#define USB_AP_SEARCH_STEP_WAIT_INIT 1
+#define USB_AP_SEARCH_STEP_START_SCAN 2
+#define USB_AP_SEARCH_STEP_WAIT_SCAN 3
+#define USB_AP_SEARCH_STEP_SCAN_DONE 4
+#define USB_AP_SEARCH_STEP_STOP_SCAN 5
+#define USB_AP_SEARCH_STEP_STOPPING_SCAN 6
+#define USB_AP_SEARCH_STEP_CHOOSE 7
+#define USB_AP_SEARCH_STEP_ENDING 8
+#define USB_AP_SEARCH_STEP_ENDED 9
+#define USB_AP_SEARCH_STEP_END_ON_ERROR 0xa
+#define USB_AP_SEARCH_STEP_FAILED 0xb
 struct UsbApScanWork {
     /* 0000 */ u8 pad_00[0xf00];
     /* 0f00 */ u8 mScanBuf[0x400];

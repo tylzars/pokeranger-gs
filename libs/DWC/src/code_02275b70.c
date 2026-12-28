@@ -5,13 +5,13 @@ void DWC_SetAuthServer(s32 type) {
     switch (type) {
         default:
             return;
-        case 0:
+        case DWC_AUTH_SERVER_TEST:
             DWC_Auth_SetCustomNas("https://nas.test.nintendowifi.net/ac");
             return;
-        case 1:
+        case DWC_AUTH_SERVER_DEV:
             DWC_Auth_SetCustomNas("https://nas.dev.nintendowifi.net/ac");
             return;
-        case 2:
+        case DWC_AUTH_SERVER_PRODUCTION:
             DWC_Auth_SetCustomNas("https://nas.nintendowifi.net/ac");
             return;
     }

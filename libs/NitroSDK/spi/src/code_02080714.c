@@ -76,16 +76,16 @@ s32 RTC_GetDateAsync(RTCDate *date, s32 (*callback)(...), s32 arg) {
     interruptState = OS_DisableInterrupts();
     if (gClockRequest.busy != 0) {
         OS_RestoreInterrupts(interruptState);
-        return 1;
+        return RTC_RESULT_BUSY;
     }
     gClockRequest.busy = 1;
     OS_RestoreInterrupts(interruptState);
-    gClockRequest.command = 0;
+    gClockRequest.command = RTC_COMMAND_GET_DATE;
     gClockRequest.index = 0;
     gClockRequest.buffer = date;
     gClockRequest.cb = (RTCCallback) callback;
     gClockRequest.arg = arg;
-    return RTCi_ReadRawDateAsync() != 0 ? 0 : 3;
+    return RTCi_ReadRawDateAsync() != 0 ? RTC_RESULT_SUCCESS : RTC_RESULT_SEND_ERROR;
 }
 
 RTCResult RTC_GetDate(RTCDate *date) {
@@ -105,16 +105,16 @@ s32 RTC_GetTimeAsync(RTCTime *time, s32 (*callback)(...), s32 arg) {
     interruptState = OS_DisableInterrupts();
     if (gClockRequest.busy != 0) {
         OS_RestoreInterrupts(interruptState);
-        return 1;
+        return RTC_RESULT_BUSY;
     }
     gClockRequest.busy = 1;
     OS_RestoreInterrupts(interruptState);
-    gClockRequest.command = 1;
+    gClockRequest.command = RTC_COMMAND_GET_TIME;
     gClockRequest.index = 0;
     gClockRequest.buffer = time;
     gClockRequest.cb = (RTCCallback) callback;
     gClockRequest.arg = arg;
-    return RTCi_ReadRawTimeAsync() != 0 ? 0 : 3;
+    return RTCi_ReadRawTimeAsync() != 0 ? RTC_RESULT_SUCCESS : RTC_RESULT_SEND_ERROR;
 }
 
 RTCResult RTC_GetTime(RTCTime *time) {

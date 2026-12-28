@@ -1,4 +1,5 @@
 #include "code_0226dd24.h"
+#include "code_0226d0e0.h"
 
 u8 MarkSkipSearchEntries(ACWORK *work) {
     int i;
@@ -6,7 +7,8 @@ u8 MarkSkipSearchEntries(ACWORK *work) {
 
     count = 0;
     for (i = 0; i < work->mFindListNum; i++) {
-        if (work->mFindList[i].mState == 0 && work->mBssDesc[i].mChannel - 1 != work->mFindList[i].mChannel) {
+        if (work->mFindList[i].mState == AUTO_CONNECT_FIND_UNTRIED &&
+            work->mBssDesc[i].mChannel - 1 != work->mFindList[i].mChannel) {
             work->mFindList[i].mSkipSearch = 0;
             count++;
         } else {

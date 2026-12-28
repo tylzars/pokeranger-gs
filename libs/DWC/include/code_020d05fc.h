@@ -5,6 +5,18 @@
 #include "code_02085794.h"
 #include "main/code_02067d74.h"
 
+// The events that the beacon download gives its callback
+#define BEACON_DOWNLOAD_EVENT_SCANNING 0
+#define BEACON_DOWNLOAD_EVENT_FOUND 1
+#define BEACON_DOWNLOAD_EVENT_RECEIVED 2
+#define BEACON_DOWNLOAD_EVENT_ENDED 3
+#define BEACON_DOWNLOAD_EVENT_FAILED 4
+#define BEACON_DOWNLOAD_EVENT_RESTARTED 5
+// BeaconDownload.mReceiveState
+#define BEACON_RECEIVE_STARTED 1
+#define BEACON_RECEIVE_SEARCHING 2
+#define BEACON_RECEIVE_COLLECTING 3
+#define BEACON_RECEIVE_COMPLETE 4
 // The download of the data that a parent sends in its beacons, in chunks of 0x68 bytes.
 struct BeaconDownload {
     /* 0000 */ u8 pad_0000[0xf00];

@@ -12,6 +12,7 @@
 #include "ov004/application.h"
 #include "main/alloc_memory.h"
 #include "code_0226e88c.h"
+#include "access_point_manager.h"
 
 struct AutoConnectMemoryBlocks gAutoConnectMemoryBlocks;
 
@@ -19,23 +20,23 @@ s32 UpdateInetConnect(struct InetConnect *work) {
     struct ApInfo apInfo;
 
     switch (work->mState) {
-        case 0:
+        case INET_CONNECT_STEP_START:
             if (InitDwcAndHeap(work) == 3) {
                 return 1;
             }
             DWC_InitInet(&work->mInetControl);
-            DWC_SetAuthServer(2);
+            DWC_SetAuthServer(DWC_AUTH_SERVER_PRODUCTION);
             DWC_ConnectInetAsync();
-            work->mState = 1;
+            work->mState = INET_CONNECT_STEP_CONNECTING;
             break;
-        case 1:
+        case INET_CONNECT_STEP_CONNECTING:
             DWC_ProcessInet();
             DWC_GetInetStatus();
             if (DWC_CheckInet() == 0) {
                 break;
             }
-            work->mState = 2;
-        case 2:
+            work->mState = INET_CONNECT_STEP_CHECK_STATUS;
+        case INET_CONNECT_STEP_CHECK_STATUS:
             switch (DWC_GetInetStatus()) {
                 case INET_STATE_ERROR:
                     return 2;
@@ -90,13 +91,13 @@ s32 DWC_AC_Create(struct DWCACConfig *config) {
     hold = gAutoConnectMemoryBlocks.mHold;
     hold->mAlloc = config->mAlloc;
     hold->mFree = config->mFree;
-    hold->mPhase = 1;
-    hold->mEndSequence = 1;
-    hold->mAllocState = 1;
-    gAutoConnectMemoryBlocks.mWork = DWCi_AC_Alloc(0x10, 0xd18);
-    gAutoConnectMemoryBlocks.mWcmBuffer = DWCi_AC_Alloc(2, 0x2300);
-    gAutoConnectMemoryBlocks.mSocConfig = DWCi_AC_Alloc(4, 0x58);
-    gAutoConnectMemoryBlocks.mNetcheckParam = DWCi_AC_Alloc(8, 0xc);
+    hold->mPhase = AC_PHASE_START;
+    hold->mEndSequence = AC_PHASE_START;
+    hold->mAllocState = AC_MEM_HOLD;
+    gAutoConnectMemoryBlocks.mWork = DWCi_AC_Alloc(AC_MEM_WORK, 0xd18);
+    gAutoConnectMemoryBlocks.mWcmBuffer = DWCi_AC_Alloc(AC_MEM_WCM_BUFFER, 0x2300);
+    gAutoConnectMemoryBlocks.mSocConfig = DWCi_AC_Alloc(AC_MEM_SOC_CONFIG, 0x58);
+    gAutoConnectMemoryBlocks.mNetcheckParam = DWCi_AC_Alloc(AC_MEM_NETCHECK, 0xc);
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mWork, sizeof(*gAutoConnectMemoryBlocks.mWork));
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mWcmBuffer, sizeof(*gAutoConnectMemoryBlocks.mWcmBuffer));
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mSocConfig, sizeof(*gAutoConnectMemoryBlocks.mSocConfig));

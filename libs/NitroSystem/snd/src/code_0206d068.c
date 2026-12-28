@@ -94,7 +94,7 @@ void InsertPrioList(NNSSndSeqPlayer *seq) {
 }
 
 void ForceStopSeq(NNSSndSeqPlayer *seq) {
-    if (seq->mStatus == 2) {
+    if (seq->mStatus == SEQ_PLAYER_FADING_OUT) {
         SND_SetPlayerVolume(seq->mPlayerNo, -723);
     }
     SND_StopSeq(seq->mPlayerNo);

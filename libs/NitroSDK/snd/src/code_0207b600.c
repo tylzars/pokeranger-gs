@@ -22,7 +22,7 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
                 inst->mReleaseAndPan = simple->mReleaseAndPan;
                 pos->mPrgNo++;
                 return 1;
-            case 16:
+            case SND_INST_DRUM_SET:
                 drumTable = (InstDrumSet *) ((u8 *) bank + entry);
                 while (pos->mIndex < drumTable->mMax - drumTable->mMin + 1) {
                     *inst = drumTable->mInstOffset[pos->mIndex];
@@ -30,7 +30,7 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
                     return 1;
                 }
                 break;
-            case 17:
+            case SND_INST_KEY_SPLIT:
                 keyTable = (InstKeySplit *) ((u8 *) bank + entry);
                 while (pos->mIndex < KEY_SPLIT_ENTRY_COUNT) {
                     if (keyTable->mKey[pos->mIndex] == 0) {

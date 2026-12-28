@@ -6,9 +6,10 @@
 #include "code_020d6668.h"
 #include "code_020d64b4.h"
 #include "code_020d61e4.h"
+#include "main/code_02049d20.h"
 
 void LinkWmIndicationCallback(struct WirelessMessage *message) {
-    if (message->mState == 0x10 && gLinkState.mWork != 0) {
+    if (message->mState == WIRELESS_STATE_EVENT_FORWARD_FIRST && gLinkState.mWork != 0) {
         gLinkState.mWork->mIndicationStatus = 2;
     }
 }
@@ -28,9 +29,9 @@ void ResetLinkFlags(void) {
     gLinkState.mWork->mUnusedD8c = 0;
     gLinkState.mWork->mIsLinkBroken = 0;
     gLinkState.mWork->mBreaksWhenAlone = 0;
-    gLinkState.mWork->mEndState = 0;
+    gLinkState.mWork->mEndState = LINK_END_NONE;
     gLinkState.mWork->mEndRequested = 0;
-    gLinkState.mWork->mShutDownStep = 0;
+    gLinkState.mWork->mShutDownStep = LINK_SHUT_DOWN_STEP_CHECK;
     gLinkState.mWork->mPortCallbackSet = 0;
 }
 
@@ -43,7 +44,7 @@ s32 StartLinkConnection(s32 allocate, s32 isTgidCounted, s32 entryFlag) {
         gLinkState.mWork->mPortCallbackSet = 1;
     }
     gLinkState.mWork->mEntryFlag = (u8) entryFlag;
-    if (WhGetSysState() == 1 && TryStartChannelMeasure() != 0) {
+    if (WhGetSysState() == WH_SYSSTATE_IDLE && TryStartChannelMeasure() != 0) {
         return 1;
     }
     return 0;

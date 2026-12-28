@@ -68,7 +68,7 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
         if (remaining < 0x88) {
             remaining = 0;
         } else {
-            FS_SeekFile(file, basePosition + romSize, 0);
+            FS_SeekFile(file, basePosition + romSize, FS_SEEK_FROM_START);
             FS_ReadFile(file, writePos, 0x88);
             writePos += 0x88;
             remaining -= 0x88;
@@ -108,12 +108,12 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
         if (remaining >= buffer->mMainRamRange[1] + buffer->mSubRamRange[1]) {
             u32 fileStart = file->mProp.w.mUnk_04;
 
-            FS_SeekFile(file, offsetTable[1] - fileStart, 0);
+            FS_SeekFile(file, offsetTable[1] - fileStart, FS_SEEK_FROM_START);
             FS_ReadFile(file, writePos, buffer->mMainRamRange[1]);
             MBi_AttachCacheBuffer(rangeTable, offsetTable[1], buffer->mMainRamRange[1], writePos,
                                   MULTIBOOT_CACHE_FIXED);
             writePos += buffer->mMainRamRange[1];
-            FS_SeekFile(file, offsetTable[2] - fileStart, 0);
+            FS_SeekFile(file, offsetTable[2] - fileStart, FS_SEEK_FROM_START);
             FS_ReadFile(file, writePos, buffer->mSubRamRange[1]);
             MBi_AttachCacheBuffer(rangeTable, offsetTable[2], buffer->mSubRamRange[1], writePos, MULTIBOOT_CACHE_FIXED);
             result = TRUE;
@@ -123,22 +123,22 @@ BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
 
             fileStart = file->mProp.w.mUnk_04;
             mainOffset = offsetTable[1];
-            FS_SeekFile(file, mainOffset - fileStart, 0);
+            FS_SeekFile(file, mainOffset - fileStart, FS_SEEK_FROM_START);
             FS_ReadFile(file, writePos, 0x4400);
             MBi_AttachCacheBuffer(rangeTable, mainOffset, 0x4400, writePos, MULTIBOOT_CACHE_FIXED);
             mainOffset += 0x4400;
             writePos += 0x4400;
-            FS_SeekFile(file, mainOffset - fileStart, 0);
+            FS_SeekFile(file, mainOffset - fileStart, FS_SEEK_FROM_START);
             FS_ReadFile(file, writePos, 0x4400);
             MBi_AttachCacheBuffer(rangeTable, mainOffset, 0x4400, writePos, MULTIBOOT_CACHE_LOADED);
             mainOffset += 0x4400;
             writePos += 0x4400;
-            FS_SeekFile(file, mainOffset - fileStart, 0);
+            FS_SeekFile(file, mainOffset - fileStart, FS_SEEK_FROM_START);
             FS_ReadFile(file, writePos, 0x4400);
             MBi_AttachCacheBuffer(rangeTable, mainOffset, 0x4400, writePos, MULTIBOOT_CACHE_LOADED);
             result = TRUE;
         }
-        FS_SeekFile(file, basePosition, 0);
+        FS_SeekFile(file, basePosition, FS_SEEK_FROM_START);
         if (openedHere) {
             FS_CloseFile(&openedFile);
             if (result) {
@@ -248,7 +248,7 @@ s32 MB_RegisterFile(MBGameRegistry *registry, SegmentBuffer *source) {
     mbc->mFiles[fileNo].mCacheList = &source->mCacheList;
     mbc->mFiles[fileNo].mCardMapping = source->mCardMapping;
     gNextSeqNoFixed = nextSeqNo;
-    if (mbc->mFiles[fileNo].mCacheList->mList[3].mState != 0 && MBi_IsTaskAvailable() == 0) {
+    if (mbc->mFiles[fileNo].mCacheList->mList[3].mState != MULTIBOOT_CACHE_EMPTY && MBi_IsTaskAvailable() == 0) {
         MBi_InitTaskInfo(&mbc->mCurTask);
         MBi_InitTaskThread(&mbc->mTaskWork, 0x800);
     }

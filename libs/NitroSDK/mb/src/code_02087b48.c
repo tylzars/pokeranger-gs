@@ -20,7 +20,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     payload = MBi_SetRecvBufferFromChild(childData + 10, &message, child);
     childState = mbc->mPCommState[child - 1];
     switch (message.mKind) {
-        case 7: {
+        case MULTIBOOT_CHILD_MESSAGE_FILE_REQUEST: {
             u8 fileId;
             struct MBCommRequestData payloadCopy __attribute__((aligned(4)));
             if (childState == MULTIBOOT_PARENT_CHILD_CONNECTED) {
@@ -41,7 +41,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             playerCount = 0;
             if (fileId >= 16 || mbc->mFiles[fileId].mEntryUsed == 0 ||
                 mbc->mChildggid[child - 1] != mbc->mFiles[fileId].mGameReg->mGgid) {
-                mbc->mReq2child[child - 1] = 4;
+                mbc->mReq2child[child - 1] = MULTIBOOT_CHILD_REQUEST_REFUSE;
             } else {
                 for (i = 0; i < 16; i++) {
                     if (mbc->mFiles[fileId].mGameinfoChildBmp & (1 << i)) {
@@ -49,13 +49,13 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
                     }
                 }
                 if (playerCount >= mbc->mFiles[fileId].mGameReg->mMaxPlayerNum) {
-                    mbc->mReq2child[child - 1] = 0;
+                    mbc->mReq2child[child - 1] = MULTIBOOT_CHILD_REQUEST_NONE;
                     MBi_CommChangeParentState(child, MULTIBOOT_PARENT_ENTRY_FULL, 0);
                     return;
                 }
             }
             switch (mbc->mReq2child[child - 1]) {
-                case 3:
+                case MULTIBOOT_CHILD_REQUEST_ACCEPT:
                     if (mbc->mChildEntryBmp & (1 << child)) {
                         return;
                     }
@@ -64,17 +64,17 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
                     mbc->mChildEntryIndex[child - 1] = fileId;
                     mbc->mFiles[fileId].mGameinfoChildBmp |= 1 << child;
                     mbc->mFiles[fileId].mGameinfoChangedBmp |= 1 << child;
-                    mbc->mReq2child[child - 1] = 0;
+                    mbc->mReq2child[child - 1] = MULTIBOOT_CHILD_REQUEST_NONE;
                     MBi_CommChangeParentState(child, MULTIBOOT_PARENT_CHILD_ENTERED, 0);
                     break;
-                case 4:
-                    mbc->mReq2child[child - 1] = 0;
+                case MULTIBOOT_CHILD_REQUEST_REFUSE:
+                    mbc->mReq2child[child - 1] = MULTIBOOT_CHILD_REQUEST_NONE;
                     MBi_CommChangeParentState(child, MULTIBOOT_PARENT_CHILD_REFUSED, 0);
                     break;
             }
             break;
         }
-        case 8: {
+        case MULTIBOOT_CHILD_MESSAGE_READY: {
             u8 fileId;
             if (childState == MULTIBOOT_PARENT_CHILD_ENTERED) {
                 MBi_CommChangeParentState(child, MULTIBOOT_PARENT_CHILD_WAITING, 0);
@@ -83,17 +83,17 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             if (childState != MULTIBOOT_PARENT_CHILD_WAITING) {
                 return;
             }
-            if (mbc->mReq2child[child - 1] != 2) {
+            if (mbc->mReq2child[child - 1] != MULTIBOOT_CHILD_REQUEST_SEND) {
                 return;
             }
             fileId = mbc->mChildEntryIndex[child - 1];
             mbc->mFiles[fileId].mPollbmp |= 1 << child;
             mbc->mFiles[fileId].mCurrentb = 0;
-            mbc->mReq2child[child - 1] = 0;
+            mbc->mReq2child[child - 1] = MULTIBOOT_CHILD_REQUEST_NONE;
             MBi_CommChangeParentState(child, MULTIBOOT_PARENT_DOWNLOAD_STARTED, 0);
             break;
         }
-        case 9: {
+        case MULTIBOOT_CHILD_MESSAGE_CONTINUE: {
             u8 fileId;
             if (childState != MULTIBOOT_PARENT_DOWNLOAD_STARTED) {
                 return;
@@ -106,7 +106,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             gNextSendBlockSetMask |= 1 << fileId;
             break;
         }
-        case 10: {
+        case MULTIBOOT_CHILD_MESSAGE_FINISHED: {
             u8 fileId;
             if (childState == MULTIBOOT_PARENT_DOWNLOAD_STARTED) {
                 fileId = mbc->mChildEntryIndex[child - 1];
@@ -120,10 +120,10 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             if (childState != MULTIBOOT_PARENT_DOWNLOAD_DONE) {
                 return;
             }
-            if (mbc->mReq2child[child - 1] != 5) {
+            if (mbc->mReq2child[child - 1] != MULTIBOOT_CHILD_REQUEST_BOOT) {
                 return;
             }
-            mbc->mReq2child[child - 1] = 0;
+            mbc->mReq2child[child - 1] = MULTIBOOT_CHILD_REQUEST_NONE;
             MBi_CommChangeParentState(child, MULTIBOOT_PARENT_BOOT_ACKED, 0);
             break;
         }

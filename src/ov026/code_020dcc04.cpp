@@ -134,9 +134,9 @@ void CMultiPlayQuestStartScene::SetGraphicsModes() {
 void CMultiPlayQuestStartScene::SetupVram() {
     gDisplaySystem.InitTexturePool(1);
     gDisplaySystem.InitPalettePool(0x60);
-    GX_SetBankForBG(2);
-    GX_SetBankForOBJ(0x10);
-    GX_SetBankForLCDC(0);
+    GX_SetBankForBG(VRAM_BANK_B);
+    GX_SetBankForOBJ(VRAM_BANK_E);
+    GX_SetBankForLCDC(VRAM_BANK_NONE);
     GX_SetOBJVRamModeChar(0x10);
 }
 

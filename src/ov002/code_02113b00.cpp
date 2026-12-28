@@ -49,8 +49,8 @@ void CCommuWaitingRoom::InitGraphics() {
     GX_SetGraphicsMode(1, 0, 1);
     gDisplaySystem.InitTexturePool(0xb);
     gDisplaySystem.InitPalettePool(0x40);
-    GX_SetBankForBG(0x20);
-    GX_SetBankForOBJ(0x10);
+    GX_SetBankForBG(VRAM_BANK_F);
+    GX_SetBankForOBJ(VRAM_BANK_E);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     GX_SetVisiblePlane(0x1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);

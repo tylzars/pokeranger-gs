@@ -58,7 +58,7 @@ void StopSeqPlayersBySeqNoAndArc(s32 seqArcNo, s32 index, u32 fadeSteps) {
 
     for (i = 0; i < 16; i++) {
         seq = &sSeqPlayer[i];
-        if (seq->mStatus != 0 && seq->mSeqType == SOUND_SEQ_TYPE_ARCHIVE && seq->mSeqNo == seqArcNo &&
+        if (seq->mStatus != SEQ_PLAYER_FREE && seq->mSeqType == SOUND_SEQ_TYPE_ARCHIVE && seq->mSeqNo == seqArcNo &&
             seq->mSeqArcIndex == index) {
             NNSi_SndPlayerStopSeq(seq, fadeSteps);
         }
@@ -134,7 +134,7 @@ void NNS_SndPlayerSetInitialVolume(NNSSndHandle *handle, s32 volume) {
 }
 
 void NNS_SndPlayerMoveVolume(NNSSndSeqPlayer **handle, s32 target, s32 steps) {
-    if (!IsSeqHandleValid(handle) || (*handle)->mStatus == 2) {
+    if (!IsSeqHandleValid(handle) || (*handle)->mStatus == SEQ_PLAYER_FADING_OUT) {
         return;
     }
     NNSi_SndFaderSet(&(*handle)->mFader, target << 8, steps);

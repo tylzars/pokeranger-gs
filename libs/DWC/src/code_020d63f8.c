@@ -1,10 +1,11 @@
 #include "code_020d63f8.h"
 #include "code_020d56fc.h"
+#include "main/code_02049d20.h"
 
 void WhWmIndicationCallback(struct WirelessMessage *message) {
-    if (message->mResultCode != 8) {
+    if (message->mResultCode != WIRELESS_RESULT_PIPE_ERROR) {
         return;
     }
-    WhSetSysState(9);
-    WhSetError(0x19);
+    WhSetSysState(WH_SYSSTATE_ERROR);
+    WhSetError(WH_ERRCODE_PIPE_ERROR);
 }

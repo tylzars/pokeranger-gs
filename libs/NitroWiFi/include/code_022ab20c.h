@@ -72,6 +72,8 @@ typedef struct WCMWork {
     /* 22f8 */ u16 mWlStatusOnConnectFail;
     /* 22fa */ u8 mUnk_22fa[6];
 } WCMWork;
+// Bits added to the rate set before a connection is tried again after status 0x12
+#define WIRELESS_RETRY_SUPPORT_RATES 0x24
 
 #ifdef __cplusplus
 extern "C" {

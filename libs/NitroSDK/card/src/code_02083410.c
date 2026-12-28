@@ -133,7 +133,7 @@ void CARDi_IdentifyBackupCore(s32 id) {
     }
 fail:
     commandArg->mTotalSize = commandArg->mType = 0;
-    gAccessState.mCmd->mResult = 3;
+    gAccessState.mCmd->mResult = ROM_ACCESS_UNSUPPORTED_TYPE;
 }
 
 void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
@@ -151,9 +151,9 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     retry = common->mReqRetry;
     chunk = 0x100;
     OSi_ReferSymbol(BuildInfo.mBackup);
-    if (cmd == 0xb) {
+    if (cmd == CARD_REQUEST_BY_SECTOR) {
         chunk = CARD_GetBackupSectorSize();
-    } else if (cmd == 0xf) {
+    } else if (cmd == CARD_REQUEST_BY_PAGE) {
         chunk = ((CARDiCommon *) (u8 *) &gAccessState)->mCmd->mPageSize;
     }
     buf = common->mBackupCachePageBuf;
@@ -165,24 +165,24 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
         common->mCmd->mLength = len;
         if (common->mFlag & ACCESS_FLAG_STOP_REQUESTED) {
             common->mFlag &= ~ACCESS_FLAG_STOP_REQUESTED;
-            common->mCmd->mResult = 7;
+            common->mCmd->mResult = ACCESS_RESULT_STOPPED;
             break;
         }
         switch (mode) {
-            case 0:
+            case CARD_STREAM_READ:
                 DC_InvalidateRange((void *) buf, len);
                 common->mCmd->mTransferSrc = (u8 *) common->mSrc;
                 common->mCmd->mTransferDst = buf;
                 break;
-            case 1:
-            case 2:
+            case CARD_STREAM_WRITE:
+            case CARD_STREAM_WRITE_VERIFY:
                 MI_CpuCopy8((void *) common->mSrc, (void *) buf, len);
                 DC_FlushRange((void *) buf, len);
                 DC_WaitWriteBufferEmpty();
                 common->mCmd->mTransferSrc = buf;
                 common->mCmd->mTransferDst = common->mDst;
                 break;
-            case 3:
+            case CARD_STREAM_DIRECT:
                 common->mCmd->mTransferSrc = (u8 *) common->mSrc;
                 common->mCmd->mTransferDst = common->mDst;
                 break;
@@ -190,11 +190,11 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
         if (!CARDi_Request(common, cmd, retry)) {
             break;
         }
-        if (mode == 2) {
-            if (!CARDi_Request(common, 9, 1)) {
+        if (mode == CARD_STREAM_WRITE_VERIFY) {
+            if (!CARDi_Request(common, CARD_REQUEST_VERIFY_BACKUP, 1)) {
                 break;
             }
-        } else if (mode == 0) {
+        } else if (mode == CARD_STREAM_READ) {
             MI_CpuCopy8((void *) buf, (void *) common->mDst, len);
         }
         common->mSrc += len;

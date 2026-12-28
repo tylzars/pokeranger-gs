@@ -1,18 +1,19 @@
 #include "code_020d5a2c.h"
 #include "code_020861fc.h"
+#include "main/code_02049d20.h"
 
 s32 WhStartParentMp(void) {
     struct WirelessHelperWork *work;
     s32 result;
 
-    if ((u32) (gWirelessHelperGlobals.mWork->mSysState - 4) <= 2) {
+    if ((u32) (gWirelessHelperGlobals.mWork->mSysState - WH_SYSSTATE_CONNECTED) <= 2) {
         return 1;
     }
-    WhSetSysState(4);
+    WhSetSysState(WH_SYSSTATE_CONNECTED);
     work = gWirelessHelperGlobals.mWork;
     result = WM_StartMP(WhStartParentMpCallback, (u32) work->mReceiveBuffer, (u16) work->mReceiveBufferSize,
                         (u32) work->mSendBuffer, (u16) work->mSendBufferSize, 1);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     WhSetError(result);
@@ -22,20 +23,21 @@ s32 WhStartParentMp(void) {
 void WhStartParentMpCallback(struct WirelessMessage *message) {
     if (message->mResultCode != 0) {
         WhSetError(message->mResultCode);
-        WhSetSysState(9);
+        WhSetSysState(WH_SYSSTATE_ERROR);
         return;
     }
     switch (message->mState) {
-        case 0xa:
-            if (gWirelessHelperGlobals.mWork->mConnectMode == 2 && gWirelessHelperGlobals.mWork->mSysState != 4 &&
-                gWirelessHelperGlobals.mWork->mSysState == 6) {
+        case WIRELESS_STATE_EXCHANGE_BEGUN:
+            if (gWirelessHelperGlobals.mWork->mConnectMode == WH_CONNECT_MODE_PARENT_KEYSHARING &&
+                gWirelessHelperGlobals.mWork->mSysState != WH_SYSSTATE_CONNECTED &&
+                gWirelessHelperGlobals.mWork->mSysState == WH_SYSSTATE_KEYSHARING) {
                 return;
             }
-            WhSetSysState(4);
+            WhSetSysState(WH_SYSSTATE_CONNECTED);
             break;
-        case 0xb:
-        case 0xc:
-        case 0xd:
+        case WIRELESS_STATE_EXCHANGE_PASS_RECV_BUFFER:
+        case WIRELESS_STATE_EXCHANGE_IGNORED_FIRST:
+        case WIRELESS_STATE_EXCHANGE_IGNORED_SECOND:
             break;
     }
 }

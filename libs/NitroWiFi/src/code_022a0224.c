@@ -8,6 +8,7 @@
 #include "code_0229ddb4.h"
 #include "code_02077ebc.h"
 #include "code_022a7bd8.h"
+#include "code_0229e1f4.h"
 
 s32 SOC_Poll(struct SOCPollFD *entries, u32 entryCount, s64 ticksLeft) {
     struct SOCPollFD *entry;
@@ -52,20 +53,20 @@ s32 SetSocketSsl(s32 socketHandle, struct HttpsState *httpsState) {
     }
     flagMode = sockObj->mFlagMode;
     isTcp = 1;
-    if (flagMode != 0 && flagMode != 4) {
+    if (flagMode != SOCKET_MODE_STREAM && flagMode != SOCKET_MODE_STREAM_READ_COMMAND) {
         isTcp = 0;
     }
     if (isTcp == 0) {
         return -0x1c;
     }
     isCreated = 0;
-    if (sockObj && (sockObj->mStatusFlags & 1) != 0) {
+    if (sockObj && (sockObj->mStatusFlags & SOCKET_STATUS_CREATED) != 0) {
         isCreated = 1;
     }
     if (isCreated == 0) {
         return -0x27;
     }
-    if ((sockObj->mStatusFlags & 2) != 0) {
+    if ((sockObj->mStatusFlags & SOCKET_STATUS_CONNECTING) != 0) {
         return -0x1c;
     }
     return ExecSetSocketSslCommand(sockObj, httpsState);
@@ -81,7 +82,8 @@ s32 RunSetSocketSslCommand();
 s32 ExecSetSocketSslCommand(s32 socket, s32 httpsState) {
     struct SslCommandArgs *command;
 
-    command = (struct SslCommandArgs *) SOCLi_CreateCommandPacket(RunSetSocketSslCommand, (SOCLSocket *) socket, 1);
+    command = (struct SslCommandArgs *) SOCLi_CreateCommandPacket(RunSetSocketSslCommand, (SOCLSocket *) socket,
+                                                                  SOCKET_COMMAND_WAIT_REPLY);
     if (!command) {
         return -0x21;
     }
@@ -129,9 +131,9 @@ s32 RunSetSocketSslCommand(struct SslCommandPacket *packet) {
     if (httpsState != 0) {
         soc->mHttpsState = httpsState;
         CPS_SetSsl(1);
-        sockObj->mFlagMode = 4;
+        sockObj->mFlagMode = SOCKET_MODE_STREAM_READ_COMMAND;
     } else {
-        sockObj->mFlagMode = 0;
+        sockObj->mFlagMode = SOCKET_MODE_STREAM;
         CPS_SetSsl(0);
         soc->mHttpsState = 0;
     }

@@ -21,8 +21,8 @@ int WM_SetWEPKey(WirelessMessageCallback callback, u32 wepmode, void *wepkey) {
         }
         DC_StoreRange(wepkey, 0x50);
     }
-    WMi_SetCallbackTable(0x14, callback);
-    result = WMi_SendCommand(0x14, 2, wepmode, wepkey);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_SET_BASIC_CIPHER_KEY, callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_SET_BASIC_CIPHER_KEY, 2, wepmode, wepkey);
     if (result == WIRELESS_RESULT_SUCCEEDED) {
         result = WIRELESS_CALL_QUEUED;
     }
@@ -58,7 +58,7 @@ int WM_SetGameInfo(WirelessMessageCallback callback, const void *userGameInfo, u
                    u8 attr) {
     int result;
 
-    result = WMi_CheckStateEx(2, 7, 9);
+    result = WMi_CheckStateEx(2, WIRELESS_UNIT_STATE_PARENT_STARTED, WIRELESS_UNIT_STATE_PARENT_WITH_MP);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }

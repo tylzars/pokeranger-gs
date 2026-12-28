@@ -11,13 +11,13 @@ u32 WM_GetLinkLevel(void) {
     }
     DC_InvalidateRange(work->st, 2);
     switch (work->st->mState) {
-        case 9:
+        case WIRELESS_UNIT_STATE_PARENT_WITH_MP:
             DC_InvalidateRange(&work->st->mConnectedChildren, 2);
             if (work->st->mConnectedChildren == 0) {
                 return 0;
             }
-        case 10:
-        case 11:
+        case WIRELESS_UNIT_STATE_CHILD_WITH_MP:
+        case WIRELESS_UNIT_STATE_CHILD_WITH_DCF:
             DC_InvalidateRange(&work->st->mLinkLevel, 2);
             return work->st->mLinkLevel;
         default:

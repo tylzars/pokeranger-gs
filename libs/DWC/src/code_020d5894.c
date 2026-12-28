@@ -4,6 +4,7 @@
 #include "code_020d2c04.h"
 #include "code_020d5a2c.h"
 #include "code_020d5d4c.h"
+#include "main/code_02049d20.h"
 
 void WhStartParentCallbackTwin(struct WirelessMessage *message) {
     s32 resultCode;
@@ -15,29 +16,29 @@ void WhStartParentCallbackTwin(struct WirelessMessage *message) {
     aidBit = 1 << message->mLength;
     if (resultCode != 0) {
         WhSetError(resultCode);
-        WhSetSysState(9);
+        WhSetSysState(WH_SYSSTATE_ERROR);
         return;
     }
     switch (message->mReplyState) {
-        case 2:
+        case WIRELESS_STATE_FORWARD_UNLESS_RESETTING:
             gWirelessHelperGlobals.mWork->mBeaconSentCount++;
             return;
-        case 7:
+        case WIRELESS_STATE_LINKED:
             if (gWirelessHelperGlobals.mWork->mRefusesChildren == 1 ||
                 gWirelessHelperGlobals.mWork->mIsEntryClosed == 1 ||
                 WhCountAids() >= gWirelessHelperGlobals.mWork->mMaxAidCount ||
                 message->mPeerBytes[0] != GetSessionMode() || memcmp("DP", &message->mPeerBytes[1], 3) != 0) {
                 result = WM_Disconnect(0, message->mLength);
-                if (result == 2) {
+                if (result == WIRELESS_CALL_QUEUED) {
                     return;
                 }
                 WhSetError(result);
-                WhSetSysState(9);
+                WhSetSysState(WH_SYSSTATE_ERROR);
                 return;
             }
             gWirelessHelperGlobals.mWork->mAidBits |= aidBit;
             return;
-        case 9:
+        case WIRELESS_STATE_UNLINKED:
             gWirelessHelperGlobals.mWork->mAidBits &= ~(aidBit);
             disconnectedFunc = gWirelessHelperGlobals.mWork->mChildDisconnectedFunc;
             if (disconnectedFunc == 0) {
@@ -45,13 +46,13 @@ void WhStartParentCallbackTwin(struct WirelessMessage *message) {
             }
             disconnectedFunc(message->mLength);
             return;
-        case 0:
+        case WIRELESS_STATE_SESSION_START:
             if (WhStartParentMp() != 0) {
                 return;
             }
-            WhSetSysState(9);
+            WhSetSysState(WH_SYSSTATE_ERROR);
             return;
-        case 0x1a:
+        case WIRELESS_STATE_SELF_DISCONNECTED:
             break;
     }
 }

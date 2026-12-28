@@ -20,13 +20,13 @@ u32 DWCi_AC_GetResult(void) {
     int error;
     hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     error = DWCi_AC_GetError();
-    if (error < 4) {
+    if (error < AC_ERROR_LINK_ABORTED) {
         return GetProgramaError(error);
     }
-    if (error < 5) {
+    if (error < AC_ERROR_NO_ACCESS_POINT) {
         return GetIrregularError();
     }
-    if (error == 5) {
+    if (error == AC_ERROR_NO_ACCESS_POINT) {
         return GetNotFoundAP(hold);
     }
     return GetNotFoundInet(hold);
@@ -34,13 +34,13 @@ u32 DWCi_AC_GetResult(void) {
 
 s32 GetProgramaError(u32 error) {
     switch (error) {
-        case 1:
+        case AC_ERROR_LINK_STARTUP:
             return -9;
-        case 0:
+        case AC_ERROR_LINK_FAILED:
             return -10;
-        case 2:
+        case AC_ERROR_SOCKET_STARTUP:
             return -8;
-        case 3:
+        case AC_ERROR_NETCHECK_CREATE:
             return -7;
     }
     return 0;

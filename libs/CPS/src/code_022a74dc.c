@@ -8,8 +8,10 @@
 #include "code_022a9900.h"
 #include "code_022a74dc.h"
 #include "tcp_ip_stack.h"
+#include "code_022a7a88.h"
 
-const u8 gNoCertificateAlert[8] = {0x15, 3, 0, 0, 2, 1, 0x29, 0};
+const u8 gNoCertificateAlert[8] = {SSL_RECORD_ALERT,        SSL_VERSION_MAJOR,        0, 0, 2,
+                                   SSL_ALERT_LEVEL_WARNING, SSL_ALERT_NO_CERTIFICATE, 0};
 
 void SendOneByteRecordAndMessageDigests(CPSSoc *connection) {
     HttpsState *httpsState = connection->mHttpsState;
@@ -17,22 +19,22 @@ void SendOneByteRecordAndMessageDigests(CPSSoc *connection) {
 
     message = CPSiAlloc(0x83);
     if (message == NULL) {
-        httpsState->mSetupState = 9;
+        httpsState->mSetupState = HTTPS_SETUP_FAILED;
         return;
     }
-    message[0] = 0x14;
-    message[1] = 3;
+    message[0] = SSL_RECORD_CHANGE_CIPHER_SPEC;
+    message[1] = SSL_VERSION_MAJOR;
     message[2] = 0;
     message[3] = 0;
     message[4] = 1;
     message[5] = 1;
     MI_CpuFill8(httpsState->mSendRecordCount, 0, sizeof(httpsState->mSendRecordCount));
-    message[6] = 0x16;
-    message[7] = 3;
+    message[6] = SSL_RECORD_HANDSHAKE;
+    message[7] = SSL_VERSION_MAJOR;
     message[8] = 0;
     message[9] = 0;
     message[10] = 0x28;
-    message[11] = 0x14;
+    message[11] = SSL_HANDSHAKE_FINISHED;
     message[12] = 0;
     message[13] = 0;
     message[14] = 0x24;
@@ -59,11 +61,11 @@ void SendOfferRecord(CPSSoc *connection) {
 
     message = CPSiAlloc(0x98);
     if (message == NULL) {
-        httpsState->mSetupState = 9;
+        httpsState->mSetupState = HTTPS_SETUP_FAILED;
         return;
     }
     cursor = message + 9;
-    message[9] = 3;
+    message[9] = SSL_VERSION_MAJOR;
     cursor[1] = 0;
     seconds = GetRtcSecondsPlusFixedOffset();
     httpsState->mOfferBlock[0] = seconds >> 24;
@@ -97,12 +99,12 @@ void SendOfferRecord(CPSSoc *connection) {
     cursor[1] = 0;
     byteCursor = cursor + 2;
     payloadLength = byteCursor - message - 5;
-    message[0] = 0x16;
-    message[1] = 3;
+    message[0] = SSL_RECORD_HANDSHAKE;
+    message[1] = SSL_VERSION_MAJOR;
     message[2] = 0;
     message[3] = payloadLength >> 8;
     message[4] = payloadLength;
-    message[5] = 1;
+    message[5] = SSL_HANDSHAKE_CLIENT_HELLO;
     message[6] = (payloadLength - 4) >> 16;
     message[7] = (payloadLength - 4) >> 8;
     message[8] = payloadLength - 4;
@@ -129,14 +131,14 @@ void send_client_key_exchange(CPSSoc *connection) {
     if (httpsState->mDatesSeen != 0) {
         CPSi_TcpWrite2Raw(gNoCertificateAlert, 7, 0, 0, connection);
     }
-    httpsState->mMasterSecret[0] = 3;
+    httpsState->mMasterSecret[0] = SSL_VERSION_MAJOR;
     httpsState->mMasterSecret[1] = 0;
     FillNonzeroRandomBytes(&httpsState->mMasterSecret[2], 0x2e);
     modulusLength = httpsState->mFirstValueLength;
     digitCount = (modulusLength * 2) / 2;
     paddedSecret = CPSiAlloc(modulusLength);
     if (paddedSecret == NULL) {
-        httpsState->mSetupState = 9;
+        httpsState->mSetupState = HTTPS_SETUP_FAILED;
         return;
     }
     paddedSecret[0] = 0;
@@ -147,7 +149,7 @@ void send_client_key_exchange(CPSSoc *connection) {
     result = CPSiAlloc(digitCount * 8);
     if (result == NULL) {
         CPSiFree(paddedSecret);
-        httpsState->mSetupState = 9;
+        httpsState->mSetupState = HTTPS_SETUP_FAILED;
         return;
     }
     base = result + digitCount;
@@ -163,15 +165,15 @@ void send_client_key_exchange(CPSSoc *connection) {
     if (record == NULL) {
         CPSiFree(paddedSecret);
         CPSiFree(result);
-        httpsState->mSetupState = 9;
+        httpsState->mSetupState = HTTPS_SETUP_FAILED;
         return;
     }
-    record[0] = 0x16;
-    record[1] = 3;
+    record[0] = SSL_RECORD_HANDSHAKE;
+    record[1] = SSL_VERSION_MAJOR;
     record[2] = 0;
     record[3] = (modulusLength + 4) >> 8;
     record[4] = modulusLength + 4;
-    record[5] = 0x10;
+    record[5] = SSL_HANDSHAKE_CLIENT_KEY_EXCHANGE;
     record[6] = modulusLength >> 16;
     record[7] = modulusLength >> 8;
     writePtr = record + 9;

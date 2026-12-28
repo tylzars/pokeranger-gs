@@ -11,6 +11,19 @@ struct SessionOpenData {
     /* 10 */ s32 mUnk_10;
 };
 
+// ConnectionWork.mShutDownStep
+#define LINK_SHUT_DOWN_STEP_CHECK 0
+#define LINK_SHUT_DOWN_STEP_WAIT_BUSY 1
+#define LINK_SHUT_DOWN_STEP_WAIT_IDLE 2
+// ConnectionWork.mEndState: whether the link is ending, and whether its work block is released then
+#define LINK_END_NONE 0
+#define LINK_END_AND_RELEASE 1
+#define LINK_END_AND_KEEP 2
+#define LINK_END_DONE_KEPT 3
+// ConnectionGlobals.mWvrState
+#define LINK_WVR_STOPPED 0
+#define LINK_WVR_STARTING 1
+#define LINK_WVR_STARTED 2
 // The work block of the wireless connection.
 struct ConnectionWork {
     /* 000 */ s32 mUnk_00;

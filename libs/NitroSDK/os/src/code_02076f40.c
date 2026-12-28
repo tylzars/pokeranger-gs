@@ -202,7 +202,7 @@ void OS_InitThread(void) {
     gThreadSystem.pCurrent = &gThreadSystem.ti.mCurrentThread;
     gThreadSystem.mMainThread.mPriority = 0x10;
     gThreadSystem.mMainThread.mId = 0;
-    gThreadSystem.mMainThread.mState = 1;
+    gThreadSystem.mMainThread.mState = THREAD_STATE_RUNNABLE;
     gThreadSystem.mMainThread.mNext = 0;
     gThreadSystem.mMainThread.mProfiler = 0;
     gThreadSystem.ti.mListHead = &gThreadSystem.mMainThread;
@@ -227,7 +227,7 @@ void OS_InitThread(void) {
                     gThreadSystem.mIdleStack + sizeof(gThreadSystem.mIdleStack), sizeof(gThreadSystem.mIdleStack),
                     0x1f);
     gThreadSystem.ti.mIdleThread.mPriority = 0x20;
-    gThreadSystem.ti.mIdleThread.mState = 1;
+    gThreadSystem.ti.mIdleThread.mState = THREAD_STATE_RUNNABLE;
 }
 
 s32 OS_IsThreadAvailable(void) {
@@ -275,7 +275,7 @@ void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg) {
     if (gThreadSystem.exitStack != 0) {
         OS_InitContext(thread, (u32) OSi_ExitThread, gThreadSystem.exitStack);
         thread->mR0 = (u32) arg;
-        thread->mCpsr |= 0x80;
+        thread->mCpsr |= CPSR_IRQ_DISABLE;
         thread->mState = THREAD_STATE_RUNNABLE;
         OS_LoadContext(thread);
     } else {
@@ -350,7 +350,7 @@ void KillThreadWithPriority(OSThread *thread, void *arg, u32 priority) {
     }
     OS_InitContext(thread, (u32) OSi_ExitThread, stack);
     thread->mR0 = (u32) arg;
-    thread->mCpsr |= 0x80;
+    thread->mCpsr |= CPSR_IRQ_DISABLE;
     thread->mState = THREAD_STATE_RUNNABLE;
     OS_DisableScheduler();
     OS_SetThreadPriority(thread, priority);
@@ -379,7 +379,7 @@ void OS_JoinThread(OSThread *thread) {
 }
 
 s32 OS_IsThreadTerminated(OSThread *thread) {
-    return thread->mState == 2;
+    return thread->mState == THREAD_STATE_FINISHED;
 }
 
 void OS_SleepThread(OSThreadQueue *queue) {

@@ -54,9 +54,9 @@ void CCaptureScene::InitGraphics() {
 
 void CCaptureScene::InitDisplay() {
     GX_SetGraphicsMode(1, 0, 1);
-    ((s32(*)(...)) GX_SetBankForOBJ)(0x10);
+    ((s32(*)(...)) GX_SetBankForOBJ)(VRAM_BANK_E);
     GX_SetOBJVRamModeChar(0x10);
-    GX_SetBankForBG(0x20);
+    GX_SetBankForBG(VRAM_BANK_F);
     BgControl bgControl;
     struct BgControlParams bgParams;
 

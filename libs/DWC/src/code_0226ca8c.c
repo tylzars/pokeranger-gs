@@ -6,10 +6,11 @@
 #include "code_0226cde0.h"
 #include "code_0226c980.h"
 #include "code_0226ca8c.h"
+#include "access_point_manager.h"
 
 void FreeDisused(void) {
-    DWCi_AC_Free(8, gAutoConnectMemoryBlocks.mNetcheckParam, 0xc);
-    DWCi_AC_Free(0x10, gAutoConnectMemoryBlocks.mWork, 0xd18);
+    DWCi_AC_Free(AC_MEM_NETCHECK, gAutoConnectMemoryBlocks.mNetcheckParam, 0xc);
+    DWCi_AC_Free(AC_MEM_WORK, gAutoConnectMemoryBlocks.mWork, 0xd18);
 }
 
 s32 CheckDuplicate(void) {
@@ -49,7 +50,7 @@ void DWCi_AC_GetBeacon(WMBssDesc *bssdesc) {
     hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     hold->mBeaconReceived = 1;
     switch (DWCi_AC_GetPhase()) {
-        case 3:
+        case AC_PHASE_SEARCH_AROUND:
             channel = work->mSearchChannel;
             if (bssdesc->mSsidLength == 0 || bssdesc->mSsid[0] == 0) {
                 DWCi_AC_SetStealthChannel(bssdesc->mChannel);
@@ -60,14 +61,14 @@ void DWCi_AC_GetBeacon(WMBssDesc *bssdesc) {
                 type = CompareList(bssdesc, work->mSearchListNum, work->mSearchList);
             }
             break;
-        case 4:
+        case AC_PHASE_SEARCH_DIFFER_CHANNEL:
             channel = work->mBssDesc[work->mSearchListNo].mChannel - 1;
             type = FindApTypeBySsid(bssdesc, work);
             if (type >= 0) {
                 work->mFindList[work->mSearchListNo].mSkipSearch = 1;
             }
             break;
-        case 5:
+        case AC_PHASE_SEARCH_STEALTH:
             channel = work->mSearchChannel;
             type = CompareList(bssdesc, 1, work->mSearchList + work->mSearchListNo);
             if (type >= 0) {

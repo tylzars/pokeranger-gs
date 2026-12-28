@@ -18,7 +18,7 @@ u32 GetIPAddress(ACWORK *work) {
         return AC_PHASE_TEST_CREATE;
     }
     if ((OS_GetTick() - work->mTimeOut) * 64 / 0x1ff6210 >= 10) {
-        work->mFindList[work->mConnectNo].mState = 1;
+        work->mFindList[work->mConnectNo].mState = AUTO_CONNECT_FIND_FAILED;
         return AC_PHASE_TEST_RETRY;
     }
     return AC_PHASE_TEST_GET_IP;
@@ -28,7 +28,7 @@ u32 ConnectTestCreate(void) {
     int result;
     result = DWC_Netcheck_Create(DWCi_AC_GetMemPtr(AC_MEM_NETCHECK));
     if (result != 0) {
-        DWCi_AC_SetError(3);
+        DWCi_AC_SetError(AC_ERROR_NETCHECK_CREATE);
         return AC_PHASE_ERROR;
     }
     return AC_PHASE_TEST_PROCESS;

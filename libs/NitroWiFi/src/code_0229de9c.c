@@ -12,7 +12,7 @@ s32 SOCL_CreateSocket(SOCLSocketParam *param) {
     if (sockObj == NULL) {
         return -0x31;
     }
-    cmdPacket = SOCLi_CreateCommandPacket(SOCLi_CreateSocketCallBack, sockObj, 1);
+    cmdPacket = SOCLi_CreateCommandPacket(SOCLi_CreateSocketCallBack, sockObj, SOCKET_COMMAND_WAIT_REPLY);
     SOCLi_ExecCommandPacketInCtrlPipe(sockObj, cmdPacket);
     return (s32) sockObj;
 }

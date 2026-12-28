@@ -80,6 +80,16 @@ typedef struct ACWORK {
     /* d16 */ u16 mStealthChannel;
 } ACWORK;
 
+// ACHOLD.mError: what made the automatic connect fail
+#define AC_ERROR_LINK_FAILED 0
+#define AC_ERROR_LINK_STARTUP 1
+#define AC_ERROR_SOCKET_STARTUP 2
+#define AC_ERROR_NETCHECK_CREATE 3
+#define AC_ERROR_LINK_ABORTED 4
+#define AC_ERROR_NO_ACCESS_POINT 5
+#define AC_ERROR_NONE_CONNECTED 6
+// ACHOLD.mPhase before the automatic connect starts
+#define AC_PHASE_NONE 0
 // Names of the memory blocks of the automatic connect (bits of ACHOLD.mAllocState, the argument of DWCi_AC_GetMemPtr
 // and the first argument of DWCi_AC_Alloc and of the free function).
 enum {

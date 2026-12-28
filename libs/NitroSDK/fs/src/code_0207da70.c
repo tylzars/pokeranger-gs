@@ -145,7 +145,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
     binarySize = FSi_GetOverlayBinarySize(info);
     if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_TYPE_MULTIBOOT) {
         isValid = 0;
-        if (info->mCompressedSizeAndFlags.f.mFlag & 2) {
+        if (info->mCompressedSizeAndFlags.f.mFlag & OVERLAY_FLAG_HAS_DIGEST) {
             if (info->mId < (gOverlayDigestsEnd - gOverlayDigests)) {
                 isValid = FSi_CompareDigest(&gOverlayDigests[info->mId], info->mRamAddress, binarySize);
             }
@@ -156,7 +156,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
             return;
         }
     }
-    if (info->mCompressedSizeAndFlags.f.mFlag & 1) {
+    if (info->mCompressedSizeAndFlags.f.mFlag & OVERLAY_FLAG_COMPRESSED) {
         MIi_UncompressBackward(info->mRamAddress + binarySize);
     }
     DC_FlushRange(info->mRamAddress, info->mRamSize);

@@ -11,6 +11,8 @@
 #include "code_022a8074.h"
 #include "https_session_upkeep.h"
 #include "card_rom_backup_access.h"
+#include "code_022a7a88.h"
+#include "code_0229f9f4.h"
 
 u8 *ReadHttpsRecordsUntilBytesReceived(s32 *unreadCount, CPSSoc *connection) {
     HttpsState *httpsState;
@@ -33,7 +35,7 @@ u8 *ReadHttpsRecordsUntilBytesReceived(s32 *unreadCount, CPSSoc *connection) {
         }
     }
     while (httpsState->mReceivedBlock == 0) {
-        if (ReadHttpsRecordAndSetState(connection) == 9) {
+        if (ReadHttpsRecordAndSetState(connection) == HTTPS_SETUP_FAILED) {
             *unreadCount = 0;
             return 0;
         }
@@ -72,12 +74,12 @@ void ReadBufferedHttpsRecord(CPSSoc *connection) {
         chunk = CPSi_TcpReadRaw(&length, connection);
         length = (chunk[3] << 8) + chunk[4] + 5;
         if (length > 0x4805) {
-            httpsState->mSetupState = 9;
+            httpsState->mSetupState = HTTPS_SETUP_FAILED;
             return;
         }
         httpsState->mReceivedBlock = CPSiAlloc(length);
         if (httpsState->mReceivedBlock == 0) {
-            httpsState->mSetupState = 9;
+            httpsState->mSetupState = HTTPS_SETUP_FAILED;
             return;
         }
         httpsState->mReceivedBlockEnd = length;
@@ -117,7 +119,8 @@ s32 ReadHttpsRecordIfBufferedAndGetUnreadByteCount(CPSSoc *connection) {
     if (receivedBlock && httpsState->mReceivedBlockReady != 0) {
         return httpsState->mReceivedBlockEnd - httpsState->mReceivedBlockOffset;
     }
-    if (!receivedBlock && (connection->mState != 4 || httpsState->mSetupState == 9)) {
+    if (!receivedBlock &&
+        (connection->mState != SOCKET_STATE_ESTABLISHED || httpsState->mSetupState == HTTPS_SETUP_FAILED)) {
         return -1;
     }
     return 0;
@@ -156,8 +159,8 @@ s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *seco
         firstBytes += firstOrRecordLength;
         firstLength -= (u32) firstOrRecordLength;
         MI_CpuCopy8(secondBytes, record + 5 + firstOrRecordLength, secondChunkLength);
-        record[0] = 0x17;
-        record[1] = 3;
+        record[0] = SSL_RECORD_APPLICATION_DATA;
+        record[1] = SSL_VERSION_MAJOR;
         record[2] = 0;
         record[3] = chunkLength >> 8;
         secondBytes += secondChunkLength;
@@ -178,18 +181,18 @@ void CPSi_SslShutdown(CPSSoc *connection) {
     u8 alertRecord[0x1c];
 
     httpsState = connection->mHttpsState;
-    if (httpsState->mSetupState == 8) {
-        alertRecord[0] = 0x15;
-        alertRecord[1] = 3;
+    if (httpsState->mSetupState == HTTPS_SETUP_COMPLETE) {
+        alertRecord[0] = SSL_RECORD_ALERT;
+        alertRecord[1] = SSL_VERSION_MAJOR;
         alertRecord[2] = 0;
         alertRecord[3] = 0;
         alertRecord[4] = 2;
-        alertRecord[5] = 1;
-        alertRecord[6] = 0;
+        alertRecord[5] = SSL_ALERT_LEVEL_WARNING;
+        alertRecord[6] = SSL_ALERT_CLOSE_NOTIFY;
         CPSi_TcpWrite2Raw(alertRecord, AppendDigestAndXorSentRecordWithKeyStream(httpsState, alertRecord), 0, 0,
                           connection);
     }
-    httpsState->mSetupState = 0;
+    httpsState->mSetupState = HTTPS_SETUP_START;
 }
 
 s32 ResetHttpsState(CPSSoc *connection) {
@@ -197,7 +200,7 @@ s32 ResetHttpsState(CPSSoc *connection) {
     u8 *receivedBlock;
 
     httpsState = connection->mHttpsState;
-    httpsState->mSetupState = 0;
+    httpsState->mSetupState = HTTPS_SETUP_START;
     receivedBlock = httpsState->mReceivedBlock;
     if (receivedBlock) {
         CPSiFree(receivedBlock);
@@ -246,10 +249,11 @@ void CPSi_SslPeriodical(s32 now) {
             socketThread = socket->mThread;
             if (socketThread != 0) {
                 useHttps = socket->mUseHttps;
-                if (useHttps != 0 && socket->mState == 4 && socket->mHttpsState->mSetupState < 8 &&
-                    (s32) (now - socket->mHandshakeStartTime) > 0xef && socket->mBlockType == 2) {
-                    socket->mState = 0;
-                    socket->mBlockType = 0;
+                if (useHttps != 0 && socket->mState == SOCKET_STATE_ESTABLISHED &&
+                    socket->mHttpsState->mSetupState < HTTPS_SETUP_COMPLETE &&
+                    (s32) (now - socket->mHandshakeStartTime) > 0xef && socket->mBlockType == SOCKET_BLOCK_TCP_DATA) {
+                    socket->mState = SOCKET_STATE_CLOSED;
+                    socket->mBlockType = SOCKET_BLOCK_NONE;
                     OS_WakeupThreadDirect(socket->mThread);
                 }
             }

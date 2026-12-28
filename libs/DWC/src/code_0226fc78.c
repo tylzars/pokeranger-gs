@@ -55,7 +55,7 @@ s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http) {
     gAuthGlobals.mAuth->mHttp = http;
     gAuthGlobals.mAuthState = 0;
     MI_CpuFill8(&gAuthGlobals.mAuth->mReturncode, 0, 0x1c4);
-    gAuthGlobals.mAuth->mReturncode = 0x4e84;
+    gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
     auth = gAuthGlobals.mAuth;
     auth->mCreateParams = *createParams;
     auth->mCreateParams.mIngamesnTerminator = 0;
@@ -132,10 +132,10 @@ void DWC_Auth_GetResult(s32 *result) {
     }
     MI_CpuCopy8(&gAuthGlobals.mAuth->mReturncode, result, 0x1c4);
     returnCode = *result;
-    if (returnCode < 20000 || returnCode >= 30000) {
+    if (returnCode < DWC_AUTH_RETURNCODE_BASE || returnCode >= DWC_AUTH_RETURNCODE_END) {
         *result = 0x5206;
     }
-    if (*result >= 0x4e84) {
+    if (*result >= DWC_AUTH_RETURNCODE_FIRST_FAILURE) {
         *result = -*result;
     }
 }
@@ -182,7 +182,7 @@ void DWCi_Auth_Thread(void *authAddress) {
     while (1) {
         JoinHttpThread(gAuthGlobals.mAuth->mHttp);
         if (gAuthGlobals.mAuth->mHttp->mResult != DWC_HTTP_RESULT_SUCCEEDED) {
-            gAuthGlobals.mAuth->mReturncode = 0x4e84;
+            gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
             result = gAuthGlobals.mAuth->mHttp->mResult;
             if (result == DWC_HTTP_RESULT_ABORTED) {
                 DWCi_Auth_SetError(DWC_AUTH_ERROR_ABORTED);
@@ -233,7 +233,7 @@ void DWCi_Auth_Thread(void *authAddress) {
         while ((OS_GetTick() - startTick) * 64 / 0x82ea < 5000) {
             OS_LockMutex(&gAuthGlobals.mAuth->mMutex);
             if (gAuthGlobals.mAuth->mAbort == 1) {
-                gAuthGlobals.mAuth->mReturncode = 0x4e84;
+                gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
                 OS_UnlockMutex(&gAuthGlobals.mAuth->mMutex);
                 DWCi_Auth_SetError(DWC_AUTH_ERROR_ABORTED);
                 return;
@@ -245,7 +245,7 @@ void DWCi_Auth_Thread(void *authAddress) {
         OS_LockMutex(&gAuthGlobals.mAuth->mMutex);
         gAuthGlobals.mAuth->mError = DWCi_Auth_Start(getWiFiInfoFromFlash);
         if (gAuthGlobals.mAuth->mError != DWC_AUTH_ERROR_NONE) {
-            gAuthGlobals.mAuth->mReturncode = 0x4e84;
+            gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
             OS_UnlockMutex(&gAuthGlobals.mAuth->mMutex);
             return;
         }
@@ -259,22 +259,22 @@ s32 ParseAuthHttpResult(void) {
     void *bmworkBlock;
 
     if (DWC_Http_ParseResult(gAuthGlobals.mAuth->mHttp, 0) != 1) {
-        gAuthGlobals.mAuth->mReturncode = 0x4e84;
+        gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
         return DWC_AUTH_ERROR_PARSE_FAILED;
     }
     if (DWCi_Auth_FillResult() != DWC_AUTH_ERROR_NONE) {
         return DWC_AUTH_ERROR_PARSE_FAILED;
     }
-    if (gAuthGlobals.mAuth->mReturncode < 0x4e84) {
-        if (gAuthGlobals.mAuth->mReturncode == 0x4e22) {
+    if (gAuthGlobals.mAuth->mReturncode < DWC_AUTH_RETURNCODE_FIRST_FAILURE) {
+        if (gAuthGlobals.mAuth->mReturncode == DWC_AUTH_RETURNCODE_WIFI_ID_UPDATE) {
             bmworkBlock = alloc("ALLOC bmwork", 0x71f);
             if (bmworkBlock == NULL) {
-                gAuthGlobals.mAuth->mReturncode = 0x4e84;
+                gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
                 return DWC_AUTH_ERROR_ALLOC;
             }
             if (DWCi_AUTH_UpDateWiFiID(&gAuthGlobals.mWiFiInfo, (u8 *) (((u32) bmworkBlock + 31) & ~31)) != 1) {
                 freeFunc("FREE bmwork", bmworkBlock, 0);
-                gAuthGlobals.mAuth->mReturncode = 0x4e84;
+                gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_FIRST_FAILURE;
                 return DWC_AUTH_ERROR_WIFI_ID_UPDATE_FAILED;
             }
             freeFunc("FREE bmwork", bmworkBlock, 0);
@@ -282,19 +282,19 @@ s32 ParseAuthHttpResult(void) {
         return DWC_AUTH_ERROR_SUCCEEDED;
     } else {
         switch (gAuthGlobals.mAuth->mReturncode) {
-            case 0x4e88:
+            case DWC_AUTH_RETURNCODE_REMAKE_ID:
                 DWCi_AUTH_RemakeWiFiID(&gAuthGlobals.mWiFiInfo);
-                gAuthGlobals.mAuth->mReturncode = 0x4e88;
+                gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_REMAKE_ID;
                 return DWC_AUTH_ERROR_REMAKE_ID;
-            case 0x4e8c:
+            case DWC_AUTH_RETURNCODE_WIFI_INFO_RESET:
                 bmworkBlock = alloc("ALLOC bmwork", 0x700);
                 if (bmworkBlock == NULL) {
-                    gAuthGlobals.mAuth->mReturncode = 0x4e8c;
+                    gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_WIFI_INFO_RESET;
                     return DWC_AUTH_ERROR_WIFI_INFO_RESET;
                 }
                 WriteNewWiFiInfoToNvram((void *) (((u32) bmworkBlock + 31) & ~31));
                 freeFunc("FREE bmwork", bmworkBlock, 0);
-                gAuthGlobals.mAuth->mReturncode = 0x4e8c;
+                gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_WIFI_INFO_RESET;
                 return DWC_AUTH_ERROR_WIFI_INFO_RESET;
         }
     }
@@ -313,23 +313,23 @@ s32 DWCi_Auth_FillResult(void) {
     gLibErrorCode = 0;
     resultCode = StrtolBase10(DWC_Http_GetResult(gAuthGlobals.mAuth->mHttp, "httpresult"));
     if (gLibErrorCode == 0x22) {
-        gAuthGlobals.mAuth->mReturncode = 0x4e85;
+        gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_BAD_ANSWER;
         return DWC_AUTH_ERROR_BAD_RESPONSE;
     }
     if (resultCode != DWC_HTTP_STATUS_OK) {
-        gAuthGlobals.mAuth->mReturncode = resultCode + 23000;
+        gAuthGlobals.mAuth->mReturncode = resultCode + DWC_AUTH_RETURNCODE_HTTP_BASE;
         return DWC_AUTH_ERROR_SERVER_ERROR;
     }
     if (DWC_Http_GetBase64DecodedResult(gAuthGlobals.mAuth->mHttp, "returncd", gAuthGlobals.mAuth->mRetcode, 4) <= 0) {
-        gAuthGlobals.mAuth->mReturncode = 0x4e85;
+        gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_BAD_ANSWER;
         return DWC_AUTH_ERROR_PARSE_FAILED;
     }
     resultCode = strtol(gAuthGlobals.mAuth->mRetcode, &text, 10);
     if (text != gAuthGlobals.mAuth->mRetcode + strlen(gAuthGlobals.mAuth->mRetcode)) {
-        gAuthGlobals.mAuth->mReturncode = 0x4e85;
+        gAuthGlobals.mAuth->mReturncode = DWC_AUTH_RETURNCODE_BAD_ANSWER;
         return DWC_AUTH_ERROR_BAD_RESPONSE;
     }
-    gAuthGlobals.mAuth->mReturncode = resultCode + 20000;
+    gAuthGlobals.mAuth->mReturncode = resultCode + DWC_AUTH_RETURNCODE_BASE;
     if (resultCode < 100) {
         gAuthGlobals.mAuth->mToken[0] = 0;
         gAuthGlobals.mAuth->mLocator[0] = 0;

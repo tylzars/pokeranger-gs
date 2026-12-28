@@ -80,6 +80,11 @@ struct HttpBuffer {
 #define DWC_HTTP_RESULT_ABORTED 7
 #define DWC_HTTP_RESULT_SUCCEEDED 8
 // the httpresult field of a server reply
+// The default ports of the two protocols
+#define DWC_HTTP_PORT 0x50
+#define DWC_HTTPS_PORT 0x1bb
+// Http.mInitFlag once the request has been set up
+#define DWC_HTTP_INIT_DONE 0xff
 #define DWC_HTTP_STATUS_OK 200
 #define DWC_HTTP_STATUS_REDIRECT 302
 

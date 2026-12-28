@@ -66,9 +66,9 @@ void CReleaseScene::InitGraphics() {
     GX_SetGraphicsMode(1, 3, 1);
     gDisplaySystem.InitTexturePool(7);
     gDisplaySystem.InitPalettePool(0x40);
-    GX_SetBankForBG(8);
+    GX_SetBankForBG(VRAM_BANK_D);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x600;
-    GX_SetBankForOBJ(0x10);
+    GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetOBJVRamModeChar(0x10);
     GX_SetVisiblePlane(0x3);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);

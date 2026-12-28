@@ -10,13 +10,13 @@ void ParseExceptionFrameRecord(ThrowState *throwState, UnwindInfo *info) {
 
     header = info->mFrameHeader;
     flags = *header;
-    hasFramePointer = flags & 0x40;
+    hasFramePointer = flags & UNWIND_FRAME_HAS_POINTER;
     throwState->mFrame.mHasFramePointer = hasFramePointer != 0;
-    throwState->mFrame.mHasSavedArgs = (flags & 0x20) != 0;
-    isLowRegister = flags & 0x80;
+    throwState->mFrame.mHasSavedArgs = (flags & UNWIND_FRAME_SAVED_ARGS) != 0;
+    isLowRegister = flags & UNWIND_FRAME_LOW_REGISTER_IS_POINTER;
     throwState->mFrame.mFrameInLowRegister = isLowRegister != 0;
     throwState->mFrame.mSavedRegisters = header[1] << 4;
-    throwState->mFrame.mSavedRegisters |= 0x4000;
+    throwState->mFrame.mSavedRegisters |= UNWIND_SAVED_LINK_REGISTER;
     cursor = ReadUnsignedVariableLengthValue(header + 2, &throwState->mFrame.mFrameSize);
     if (hasFramePointer != 0) {
         ReadUnsignedVariableLengthValue(cursor, &throwState->mFrame.mFramePointerOffset);

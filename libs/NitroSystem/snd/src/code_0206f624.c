@@ -200,7 +200,7 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 
         return FALSE;
     }
     player->mPlayPosition = (u64) player->mSampleRate * offsetMs / 1000;
-    if (player->mPlayPosition != 0 && player->mSampleFormat == 2) {
+    if (player->mPlayPosition != 0 && player->mSampleFormat == SND_WAVE_FORMAT_ENCODED) {
         player->mSkipPending = 1;
     } else {
         player->mSkipPending = 0;
@@ -223,12 +223,12 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 
     NNSi_SndFaderInit(&player->mFader);
     NNSi_SndFaderSet(&player->mFader, 0x7f00, 1);
     switch (player->mSampleFormat) {
-        case 0:
-            format = 0;
+        case SND_WAVE_FORMAT_PCM8:
+            format = SND_WAVE_FORMAT_PCM8;
             break;
-        case 1:
-        case 2:
-            format = 1;
+        case SND_WAVE_FORMAT_PCM16:
+        case SND_WAVE_FORMAT_ENCODED:
+            format = SND_WAVE_FORMAT_PCM16;
             break;
     }
     channelCount = player->mChannelCount;

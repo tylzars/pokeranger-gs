@@ -7,7 +7,7 @@ u8 *MBi_SetRecvBufferFromChild(u8 *bytes, struct ChildMessage *message, u32 chil
 
     message->mKind = bytes[0];
     switch (message->mKind) {
-        case 7:
+        case MULTIBOOT_CHILD_MESSAGE_FILE_REQUEST:
             if (IsGetAllRequestData(child) != 0) {
                 return gPieceState.mPieceBuffer->mDataBuf + (child - 1) * 32;
             }
@@ -18,12 +18,12 @@ u8 *MBi_SetRecvBufferFromChild(u8 *bytes, struct ChildMessage *message, u32 chil
             MI_CpuCopy8(bytes + 2, message->mPieceData, gPieceState.mPieceSize);
             result = MBi_ReceiveRequestDataPiece(message, child);
             break;
-        case 8:
+        case MULTIBOOT_CHILD_MESSAGE_READY:
             result = bytes + 3;
             message->mPieceRequest = bytes[1];
             message->mPieceRequest = message->mPieceRequest | ((bytes[2] << 8) & 0xff00);
             break;
-        case 9:
+        case MULTIBOOT_CHILD_MESSAGE_CONTINUE:
             result = bytes + 3;
             message->mPieceRequest = bytes[1];
             message->mPieceRequest = message->mPieceRequest | ((bytes[2] << 8) & 0xff00);

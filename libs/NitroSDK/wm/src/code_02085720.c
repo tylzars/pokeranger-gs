@@ -10,13 +10,13 @@ s32 SendWmEnableRequest(s32 (*callback)(...), s32 flags) {
     WMArm9Buf *work;
     s32 result;
 
-    state = WMi_CheckStateEx(1, 0);
+    state = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_DISABLED);
     if (state != 0) {
         return state;
     }
-    WMi_SetCallbackTable(3, (WirelessMessageCallback) callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ACTIVATE, (WirelessMessageCallback) callback);
     work = GetSystemWork();
-    result = WMi_SendCommand(3, 4, work->mWM7, work->st, work->mMessageArea, flags);
+    result = WMi_SendCommand(WIRELESS_REQUEST_ACTIVATE, 4, work->mWM7, work->st, work->mMessageArea, flags);
     if (result == WIRELESS_RESULT_SUCCEEDED) {
         result = WIRELESS_CALL_QUEUED;
     }

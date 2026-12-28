@@ -541,7 +541,7 @@ void SignRecognizer::RecognitionLoop(s32 unused) {
     StrokePointList strokes;
 
     normalizeSize = mPatternSet.mNormalizeSize;
-    param.mResampleMethod = 3;
+    param.mResampleMethod = STROKE_RESAMPLE_BY_SPLITTING;
     param.mResampleThreshold = 2;
     param.mNormalizeSize = normalizeSize;
     while (TRUE) {

@@ -8,8 +8,8 @@ int WM_Reset(WirelessMessageCallback callback) {
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
-    WMi_SetCallbackTable(1, callback);
-    result = WMi_SendCommand(1, 0);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_RESTART, callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_RESTART, 0);
     if (result == WIRELESS_RESULT_SUCCEEDED) {
         result = WIRELESS_CALL_QUEUED;
     }
@@ -18,12 +18,12 @@ int WM_Reset(WirelessMessageCallback callback) {
 
 // Shuts the wireless hardware down (command 2). Needs state 2.
 int WM_End(WirelessMessageCallback callback) {
-    int result = WMi_CheckStateEx(1, 2);
+    int result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_POWERED_ON);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
-    WMi_SetCallbackTable(2, callback);
-    result = WMi_SendCommand(2, 0);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_CLOSE_STACK, callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_CLOSE_STACK, 0);
     if (result == WIRELESS_RESULT_SUCCEEDED) {
         result = WIRELESS_CALL_QUEUED;
     }
@@ -78,7 +78,7 @@ u32 WmCheckParentParameter(const ParentParameter *param) {
 
 // Starts the parent (command 8). Needs state 2.
 int WMi_StartParentEx(WirelessMessageCallback callback, BOOL powerSave) {
-    int result = WMi_CheckStateEx(1, 2);
+    int result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_POWERED_ON);
     WMArm9Buf *work;
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
@@ -86,8 +86,8 @@ int WMi_StartParentEx(WirelessMessageCallback callback, BOOL powerSave) {
     work = GetSystemWork();
     work->mMyAid = 0;
     work->bitmap = 0;
-    WMi_SetCallbackTable(8, callback);
-    result = WMi_SendCommand(8, 1, powerSave);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_OPEN_HOST, callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_OPEN_HOST, 1, powerSave);
     if (result == WIRELESS_RESULT_SUCCEEDED) {
         result = WIRELESS_CALL_QUEUED;
     }

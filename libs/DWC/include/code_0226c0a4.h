@@ -3,6 +3,10 @@
 #include "types.h"
 #include "internet_connection.h"
 
+// InetConnect.mState: the step of the connection
+#define INET_CONNECT_STEP_START 0
+#define INET_CONNECT_STEP_CONNECTING 1
+#define INET_CONNECT_STEP_CHECK_STATUS 2
 // The automatic connection to the Internet: its state, the DWC control and the DWC work block.
 struct InetConnect {
 #ifdef __cplusplus

@@ -3,6 +3,7 @@
 #include "code_0229f3d4.h"
 #include "code_0229fcb8.h"
 #include "code_0229dc6c.h"
+#include "code_0229e1f4.h"
 
 s32 SOCL_Shutdown(SOCLSocket *socketHandle) {
     SOCLSocket *exeSocket;
@@ -21,10 +22,11 @@ s32 SOCL_Shutdown(SOCLSocket *socketHandle) {
     if (isCreated == FALSE) {
         return -0x27;
     }
-    if ((volatileSocket->mStatusFlags & 4) == 0 || (volatileSocket->mStatusFlags & 8) != 0) {
+    if ((volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECTED) == 0 ||
+        (volatileSocket->mStatusFlags & SOCKET_STATUS_CLOSING) != 0) {
         return -0x38;
     }
-    volatileSocket->mStatusFlags |= 8;
+    volatileSocket->mStatusFlags |= SOCKET_STATUS_CLOSING;
     outPipe = socketHandle->mSendBlock;
     if (outPipe) {
         exeSocket = outPipe->mExeSocket;

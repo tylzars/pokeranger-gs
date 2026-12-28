@@ -16,6 +16,7 @@
 #include "code_0208bb94.h"
 #include "code_0208be0c.h"
 #include "code_02087b48.h"
+#include "code_0208bb18.h"
 
 u8 prev_fid = 0xff;
 
@@ -33,7 +34,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     childMask = 0;
     MI_CpuFill8(requestCounts, 0, sizeof(requestCounts));
     for (aid = 1; aid <= MULTIBOOT_MAX_CHILDREN; aid++) {
-        if (mbc->mPCommState[aid - 1] == 5) {
+        if (mbc->mPCommState[aid - 1] == MULTIBOOT_PARENT_CHILD_ENTERED) {
             requestCounts[mbc->mChildEntryIndex[aid - 1]]++;
         }
     }
@@ -52,13 +53,13 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     }
     prev_fid = candidateFile;
     for (aid = 1; aid <= MULTIBOOT_MAX_CHILDREN; aid++) {
-        if (mbc->mPCommState[aid - 1] == 5) {
+        if (mbc->mPCommState[aid - 1] == MULTIBOOT_PARENT_CHILD_ENTERED) {
             if (candidateFile == mbc->mChildEntryIndex[aid - 1]) {
                 childMask |= 1 << aid;
             }
         }
     }
-    message.mKind = 3;
+    message.mKind = PARENT_MESSAGE_WELCOMED;
     message.mFid = candidateFile;
     sendBlock = MBi_MakeParentSendBuffer(&message, mbc->mSendBuffer);
     if (sendBlock != 0) {
@@ -87,15 +88,15 @@ void MBi_ReloadCache(DataRangeLoadJob *job) {
     start = range->mSrc;
     if (FS_OpenFileDirect((FSFile *) fileStorage, archive, start, start + range->mLen, -1) != 0) {
         if (range->mLen == FS_ReadFile((FSFile *) fileStorage, range->mPtr, range->mLen)) {
-            range->mState = 2;
+            range->mState = MULTIBOOT_CACHE_LOADED;
         }
         FS_CloseFile((FSFile *) fileStorage);
     }
-    if (range->mState == 2) {
+    if (range->mState == MULTIBOOT_CACHE_LOADED) {
         return;
     }
     range->mSrc = 0;
-    range->mState = 2;
+    range->mState = MULTIBOOT_CACHE_LOADED;
 }
 
 s32 MBi_CommParentSendBlock(void) {
@@ -148,7 +149,7 @@ s32 MBi_CommParentSendBlock(void) {
                 ranges = rangeTable->mList;
                 best = 0;
                 for (k = 0; k < 4; k++) {
-                    if (ranges[k].mState == 2) {
+                    if (ranges[k].mState == MULTIBOOT_CACHE_LOADED) {
                         if (best == 0 || best->mSrc > ranges[k].mSrc) {
                             best = &ranges[k];
                         }
@@ -158,7 +159,7 @@ s32 MBi_CommParentSendBlock(void) {
                     OS_Terminate();
                 }
                 rangeTable->mLifetime = 2;
-                best->mState = 1;
+                best->mState = MULTIBOOT_CACHE_LOADING;
                 best->mSrc = addr & ~31;
                 loadJob->mDataRange = best;
                 loadJob->mDataRangeTable = rangeTable;
@@ -180,31 +181,31 @@ s32 MBi_CommParentSendData(void) {
     work = mbc;
     for (childNo = 1; childNo <= MULTIBOOT_MAX_CHILDREN; childNo++) {
         switch (work->mPCommState[childNo - 1]) {
-            case 2:
+            case MULTIBOOT_PARENT_CHILD_CONNECTED:
                 childMasks[0] |= 1 << childNo;
                 break;
-            case 5:
+            case MULTIBOOT_PARENT_CHILD_ENTERED:
                 childMasks[1] |= 1 << childNo;
                 break;
-            case 4:
+            case MULTIBOOT_PARENT_CHILD_REFUSED:
                 childMasks[2] |= 1 << childNo;
                 break;
-            case 8:
+            case MULTIBOOT_PARENT_BOOT_ACKED:
                 childMasks[3] |= 1 << childNo;
                 break;
-            case 11:
+            case MULTIBOOT_PARENT_ENTRY_FULL:
                 childMasks[4] |= 1 << childNo;
                 break;
         }
     }
     if (childMasks[3] != 0) {
-        result = MBi_CommParentSendMsg(5, childMasks[3]);
+        result = MBi_CommParentSendMsg(PARENT_MESSAGE_SEND_FINISHED, childMasks[3]);
     } else if (childMasks[0] != 0) {
-        result = MBi_CommParentSendMsg(1, childMasks[0]);
+        result = MBi_CommParentSendMsg(PARENT_MESSAGE_LISTENING, childMasks[0]);
     } else if (childMasks[4] != 0) {
-        result = MBi_CommParentSendMsg(6, childMasks[4]);
+        result = MBi_CommParentSendMsg(PARENT_MESSAGE_GAVE_UP, childMasks[4]);
     } else if (childMasks[2] != 0) {
-        result = MBi_CommParentSendMsg(2, childMasks[2]);
+        result = MBi_CommParentSendMsg(PARENT_MESSAGE_TURNED_DOWN, childMasks[2]);
     } else if (childMasks[1] != 0) {
         result = MBi_CommParentSendDLFileInfo();
     } else {
@@ -213,7 +214,7 @@ s32 MBi_CommParentSendData(void) {
     if (result != 0x15) {
         return result;
     }
-    return MBi_CommParentSendMsg(0, 0xffff);
+    return MBi_CommParentSendMsg(PARENT_MESSAGE_NONE, 0xffff);
 }
 
 void MBi_calc_sendblock(u32 entryIndex) {

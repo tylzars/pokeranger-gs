@@ -2,6 +2,7 @@
 #include "code_02079d64.h"
 #include "code_020d57c4.h"
 #include "code_020d5524.h"
+#include "main/code_02049d20.h"
 
 void ReceiveSyncPlayerData(s32 aid, s32 size, u8 *data) {
     gSyncWork->mHasPlayerData[aid] = 1;
@@ -21,7 +22,7 @@ s32 WhSetError(s32 error) {
     struct WirelessHelperWork *work;
 
     work = gWirelessHelperGlobals.mWork;
-    if ((u32) (work->mSysState - 9) > 1) {
+    if ((u32) (work->mSysState - WH_SYSSTATE_ERROR) > 1) {
         work->mError = error;
     }
     return error;
@@ -30,14 +31,14 @@ s32 WhSetError(s32 error) {
 s32 WhSetParentParam(void) {
     s32 result;
 
-    WhSetSysState(3);
+    WhSetSysState(WH_SYSSTATE_BUSY);
     result = WM_SetParentParameter((void (*)(struct WirelessMessage *)) WhSetParentParamCallback,
                                    &gWirelessHelperGlobals.mWork->mParentParam);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     WhSetError(result);
-    WhSetSysState(9);
+    WhSetSysState(WH_SYSSTATE_ERROR);
     return 0;
 }
 

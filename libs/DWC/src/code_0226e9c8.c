@@ -7,6 +7,7 @@
 #include "address_convert.h"
 #include "code_0226eb0c.h"
 #include "code_0229f8c8.h"
+#include "code_0226ccd0.h"
 
 s32 ConnectTestRetry(void) {
     s32 result;
@@ -43,7 +44,7 @@ void MakeSOCConfig(const ACHOLD *hold, ACWORK *work, SOCConfig *config) {
     MI_CpuCopy8(&gDefaultSocConfig, config, sizeof(*config));
     config->mAlloc = hold->mAlloc;
     config->mFree = hold->mFree;
-    if (work->mConnectApType >= 6) {
+    if (work->mConnectApType >= AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID) {
         return;
     }
     info = &work->mUserInfo[DWCi_ConvConnectAPType(work->mConnectApType)];

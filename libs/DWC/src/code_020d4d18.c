@@ -11,10 +11,11 @@
 #include "code_020d6668.h"
 #include "ov027/code_020d0d58.h"
 #include "code_020d5524.h"
+#include "main/code_02049d20.h"
 
 void FinishRecvCommand(s32 aid, s32 command, s32 size, void *data, struct RecvCommand *recvCommand) {
     RunCommandHandler(aid, command, size, data);
-    recvCommand->mCommand = 0xee;
+    recvCommand->mCommand = SESSION_COMMAND_NONE;
     recvCommand->mSize = 0xffff;
     recvCommand->mBuf = 0;
     recvCommand->mReceivedSize = 0;
@@ -32,7 +33,7 @@ void ReadRecvCommands(struct RingBuffer *ring, s32 aid, void *buf, s32 unused, s
     }
     do {
         command = recvCommand->mCommand;
-        if (command != 0xee || (command = ReadRingByte(ring)) != 0xee) {
+        if (command != SESSION_COMMAND_NONE || (command = ReadRingByte(ring)) != SESSION_COMMAND_NONE) {
             readPos = ring->mReadPos;
             recvCommand->mCommand = command;
             size = recvCommand->mSize;
@@ -133,7 +134,7 @@ s32 IsAidConnected(s32 aid) {
     if (IsLinkActive() == 0) {
         return 0;
     }
-    if (WhGetSysState() != 4) {
+    if (WhGetSysState() != WH_SYSSTATE_CONNECTED) {
         return 0;
     }
     if (aid == GetOwnAid()) {
@@ -176,7 +177,7 @@ s32 IsKeySendEnabled(void) {
     if (!work) {
         return 1;
     }
-    return work->mSendKeys & 0x8000;
+    return work->mSendKeys & SESSION_KEYS_ENABLED;
 }
 
 void UpdateRelayRequest(void) {
@@ -192,21 +193,23 @@ void UpdateRelayRequest(void) {
     switch (requestState) {
         default:
             return;
-        case 1:
-            isSent = GetRelayState() == 1
-                         ? (s32) QueueFixedCommand(0xb, (u8 *) &gTransferState.mWork->mRequestedRelayMode)
-                         : QueueParentCommandCopy(0xb, &gTransferState.mWork->mRequestedRelayMode, 1);
+        case RELAY_REQUEST_SEND_ORDER:
+            isSent = GetRelayState() == RELAY_STATE_ON
+                         ? (s32) QueueFixedCommand(SESSION_COMMAND_RELAY_ORDER,
+                                                   (u8 *) &gTransferState.mWork->mRequestedRelayMode)
+                         : QueueParentCommandCopy(SESSION_COMMAND_RELAY_ORDER,
+                                                  &gTransferState.mWork->mRequestedRelayMode, 1);
             if (!isSent) {
                 return;
             }
-            gTransferState.mWork->mRelayRequestState = 2;
+            gTransferState.mWork->mRelayRequestState = RELAY_REQUEST_WAIT_REPLY;
             return;
-        case 3:
-            if (!QueueFixedCommand(0xc, &work->mRequestedRelayMode)) {
+        case RELAY_REQUEST_SEND_REPLY:
+            if (!QueueFixedCommand(SESSION_COMMAND_RELAY_REPLY, &work->mRequestedRelayMode)) {
                 return;
             }
             RequestRelayMode(gTransferState.mWork->mRequestedRelayMode);
-            gTransferState.mWork->mRelayRequestState = 0;
+            gTransferState.mWork->mRelayRequestState = RELAY_REQUEST_NONE;
             return;
     }
 }
@@ -215,7 +218,7 @@ void ReceiveRelayRequest(s32 aid, s32 size, u8 *data) {
     if (GetOwnAid() != 0) {
         return;
     }
-    gTransferState.mWork->mRelayRequestState = 1;
+    gTransferState.mWork->mRelayRequestState = RELAY_REQUEST_SEND_ORDER;
     gTransferState.mWork->mRequestedRelayMode = *data;
 }
 
@@ -224,18 +227,18 @@ void ReceiveRelayOrder(s32 aid, s32 size, u8 *data) {
         return;
     }
     gTransferState.mWork->mRequestedRelayMode = *data;
-    gTransferState.mWork->mRelayRequestState = 3;
+    gTransferState.mWork->mRelayRequestState = RELAY_REQUEST_SEND_REPLY;
 }
 
 void ReceiveRelayReply(s32 aid, s32 size, u8 *data) {
     if (GetOwnAid() != 0) {
         return;
     }
-    if (gTransferState.mWork->mRelayRequestState != 2) {
+    if (gTransferState.mWork->mRelayRequestState != RELAY_REQUEST_WAIT_REPLY) {
         return;
     }
     RequestRelayMode(*data);
-    gTransferState.mWork->mRelayRequestState = 0;
+    gTransferState.mWork->mRelayRequestState = RELAY_REQUEST_NONE;
 }
 
 s32 GetOwnAid(void) {

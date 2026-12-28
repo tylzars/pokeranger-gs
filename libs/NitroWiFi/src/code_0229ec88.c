@@ -38,7 +38,7 @@ s32 SOCL_WriteTo(u32 socketHandle, void *buffer, u32 length, u16 remotePort, u32
         }
     }
     outPipe = sockObj->mSendBlock;
-    if ((flags & 4) != 0 || sockObj->mFlagBlock == 0) {
+    if ((flags & SOCKET_FLAG_NO_WAIT) != 0 || sockObj->mFlagBlock == SOCKET_COMMAND_NO_WAIT) {
         if (OS_TryLockMutex(&outPipe->mCommandPipe.mInUse) == 0) {
             return -6;
         }
@@ -142,9 +142,9 @@ s32 SOCLi_ExecWriteCommand(SOCLSocket *socket, u8 *buffer, s32 length, s32 ringI
         return -33;
     }
     if ((isBlocking & 1) != 0 && socket->mFlagMode != SOCKET_MODE_DATAGRAM_RECEIVE) {
-        writePacket->mFlagBlock = 3;
+        writePacket->mFlagBlock = SOCKET_COMMAND_WAIT_QUEUE;
     } else {
-        writePacket->mFlagBlock = 0;
+        writePacket->mFlagBlock = SOCKET_COMMAND_NO_WAIT;
     }
     ringStart = outPipe->mBufferArea.mStart;
     ringSize = outPipe->mBufferArea.mSize;
@@ -192,7 +192,7 @@ s32 SOCLi_ExecWriteCommand(SOCLSocket *socket, u8 *buffer, s32 length, s32 ringI
 
 static inline s32 IsWriteSocketTCP(SOCLSocket *socket) {
     BOOL isTcp = TRUE;
-    if (socket->mFlagMode != 0 && socket->mFlagMode != 4) {
+    if (socket->mFlagMode != SOCKET_MODE_STREAM && socket->mFlagMode != SOCKET_MODE_STREAM_READ_COMMAND) {
         isTcp = FALSE;
     }
     return isTcp;
@@ -207,7 +207,7 @@ s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {
     s32 written = 0;
     s32 sendCapacity;
     s32 chunkLength;
-    if (IsWriteSocketTCP(sockObj) == 0 || (sockObj->mStatusFlags & 4) != 0) {
+    if (IsWriteSocketTCP(sockObj) == 0 || (sockObj->mStatusFlags & SOCKET_STATUS_CONNECTED) != 0) {
         if (command->mRemoteIp != 0) {
             CPS_SocBind(command->mLocalPort, command->mRemotePort, command->mRemoteIp);
         }
@@ -217,7 +217,7 @@ s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {
             headerSize = 0x2a;
         }
         sendBuffer = sockObj->mCps.mSendBuffer.mStart + headerSize;
-        if (sockObj->mFlagMode == 0 || sockObj->mFlagMode == 4) {
+        if (sockObj->mFlagMode == SOCKET_MODE_STREAM || sockObj->mFlagMode == SOCKET_MODE_STREAM_READ_COMMAND) {
             sendCapacity = RoundSendSizeToMss(sockObj->mCps.mSendBuffer.mSize - headerSize);
         } else {
             sendCapacity = sockObj->mCps.mSendBuffer.mSize - headerSize;
@@ -230,8 +230,9 @@ s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {
             chunkLength = CPS_SocWrite(sendBuffer, chunkLength);
             if (chunkLength <= 0) {
                 if (IsWriteSocketTCP(sockObj) != 0) {
-                    sockObj->mStatusFlags &= ~0xe;
-                    sockObj->mStatusFlags |= 0x80;
+                    sockObj->mStatusFlags &=
+                        ~(SOCKET_STATUS_CONNECTING | SOCKET_STATUS_CONNECTED | SOCKET_STATUS_CLOSING);
+                    sockObj->mStatusFlags |= SOCKET_STATUS_WRITE_FAILED;
                     CPS_TcpClose();
                 }
                 written = -76;

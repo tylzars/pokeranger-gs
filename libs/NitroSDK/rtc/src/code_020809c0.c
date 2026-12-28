@@ -6,6 +6,7 @@
 #include "rtc.h"
 #include "code_020781a8.h"
 #include "mic.h"
+#include "code_02085554.h"
 
 s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*callback)(...), s32 callbackArg) {
     s32 interruptState;
@@ -13,17 +14,17 @@ s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*callback)(...), s32 
     interruptState = OS_DisableInterrupts();
     if (gClockRequest.busy != 0) {
         OS_RestoreInterrupts(interruptState);
-        return 1;
+        return RTC_RESULT_BUSY;
     }
     gClockRequest.busy = 1;
     OS_RestoreInterrupts(interruptState);
-    gClockRequest.command = 2;
+    gClockRequest.command = RTC_COMMAND_GET_DATE_TIME;
     gClockRequest.index = 0;
     gClockRequest.buffer = date;
     gClockRequest.secondBuffer = time;
     gClockRequest.cb = (RTCCallback) callback;
     gClockRequest.arg = callbackArg;
-    return SendReadDateTimeCommand() != 0 ? 0 : 3;
+    return SendReadDateTimeCommand() != 0 ? RTC_RESULT_SUCCESS : RTC_RESULT_SEND_ERROR;
 }
 
 s32 GetDateAndTime(RTCDate *date, RTCTime *time) {
@@ -50,7 +51,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
         if (gClockRequest.cb) {
             RTCCallback cb = gClockRequest.cb;
             gClockRequest.cb = 0;
-            cb(6, gClockRequest.arg);
+            cb(RTC_RESULT_FATAL_ERROR, gClockRequest.arg);
         }
         return;
     }
@@ -62,10 +63,10 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
         }
         return;
     }
-    if (err == 0) {
-        res = 0;
+    if (err == RTC_REPLY_SUCCEEDED) {
+        res = RTC_RESULT_SUCCESS;
         switch (gClockRequest.command) {
-            case 0: {
+            case RTC_COMMAND_GET_DATE: {
                 RTCDate *date = gClockRequest.buffer;
                 date->year = RtcBCD2HEX(RAW_DATE->mYear);
                 date->month = RtcBCD2HEX(RAW_DATE->mMonth);
@@ -73,14 +74,14 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                 date->week = RTC_GetDayOfWeek(date);
                 break;
             }
-            case 1: {
+            case RTC_COMMAND_GET_TIME: {
                 RTCTime *time = gClockRequest.buffer;
                 time->mHour = RtcBCD2HEX(RAW_TIME->mHour);
                 time->mMinute = RtcBCD2HEX(RAW_TIME->mMinute);
                 time->mSecond = RtcBCD2HEX(RAW_TIME->mSecond);
                 break;
             }
-            case 2: {
+            case RTC_COMMAND_GET_DATE_TIME: {
                 RTCDate *date = gClockRequest.buffer;
                 RTCTime *time;
                 date->year = RtcBCD2HEX((u8) * (vu32 *) 0x027ffde8);
@@ -93,7 +94,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                 time->mSecond = RtcBCD2HEX(RAW_TIME->mSecond);
                 break;
             }
-            case 6: {
+            case RTC_COMMAND_GET_ALARM1_STATUS: {
                 s32 *alarmStatus = gClockRequest.buffer;
                 switch (RAW_STAT->mIntrMode) {
                     case CLOCK_ALARM_INTR_MODE_ALARM1:
@@ -105,7 +106,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                 }
                 break;
             }
-            case 7: {
+            case RTC_COMMAND_GET_ALARM2_STATUS: {
                 s32 *alarmStatus = gClockRequest.buffer;
                 if (RAW_STAT->mIntr2Mode) {
                     *alarmStatus = 1;
@@ -114,7 +115,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                 }
                 break;
             }
-            case 8: {
+            case RTC_COMMAND_GET_ALARM_PARAM: {
                 s32 *alarm = gClockRequest.buffer;
                 alarm[0] = RAW_ALARM->mWeek;
                 alarm[1] = RtcBCD2HEX(RAW_ALARM->mHour);
@@ -131,7 +132,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                 }
                 break;
             }
-            case 9: {
+            case RTC_COMMAND_SET_ALARM1_STATUS: {
                 u32 i = gClockRequest.index;
                 if (i == 0) {
                     if (*(s32 *) gClockRequest.buffer == 1) {
@@ -142,7 +143,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                         RAW_STAT->mIntrMode = CLOCK_ALARM_INTR_MODE_ALARM1;
                         if (!RTCi_WriteRawStatus2Async()) {
                             gClockRequest.index = 0;
-                            res = 3;
+                            res = RTC_RESULT_SEND_ERROR;
                         }
                     } else {
                         if (RAW_STAT->mIntrMode == CLOCK_ALARM_INTR_MODE_NONE) {
@@ -152,7 +153,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                         RAW_STAT->mIntrMode = CLOCK_ALARM_INTR_MODE_NONE;
                         if (!RTCi_WriteRawStatus2Async()) {
                             gClockRequest.index = 0;
-                            res = 3;
+                            res = RTC_RESULT_SEND_ERROR;
                         }
                     }
                 } else {
@@ -160,7 +161,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                 }
                 break;
             }
-            case 10: {
+            case RTC_COMMAND_SET_ALARM2_STATUS: {
                 u32 i = gClockRequest.index;
                 if (i == 0) {
                     if (*(s32 *) gClockRequest.buffer == 1) {
@@ -171,7 +172,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                         RAW_STAT->mIntr2Mode = 1;
                         if (!RTCi_WriteRawStatus2Async()) {
                             gClockRequest.index = 0;
-                            res = 3;
+                            res = RTC_RESULT_SEND_ERROR;
                         }
                     } else {
                         if (!RAW_STAT->mIntr2Mode) {
@@ -181,7 +182,7 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                         RAW_STAT->mIntr2Mode = 0;
                         if (!RTCi_WriteRawStatus2Async()) {
                             gClockRequest.index = 0;
-                            res = 3;
+                            res = RTC_RESULT_SEND_ERROR;
                         }
                     }
                 } else {
@@ -200,25 +201,25 @@ void RtcCommonCallback(int tag, u32 data, BOOL err) {
                 break;
             default:
                 gClockRequest.index = 0;
-                res = 4;
+                res = RTC_RESULT_INVALID_COMMAND;
                 break;
         }
     } else {
         gClockRequest.index = 0;
         switch (err) {
-            case 1:
-                res = 4;
+            case RTC_REPLY_BAD_COMMAND:
+                res = RTC_RESULT_INVALID_COMMAND;
                 break;
-            case 2:
-                res = 5;
+            case RTC_REPLY_BAD_STATUS:
+                res = RTC_RESULT_ILLEGAL_STATUS;
                 break;
-            case 3:
-                res = 1;
+            case RTC_REPLY_BUSY:
+                res = RTC_RESULT_BUSY;
                 break;
-            case 0:
-            case 4:
+            case RTC_REPLY_SUCCEEDED:
+            case RTC_REPLY_FAILED:
             default:
-                res = 6;
+                res = RTC_RESULT_FATAL_ERROR;
                 break;
         }
     }

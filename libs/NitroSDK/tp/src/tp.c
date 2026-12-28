@@ -44,7 +44,7 @@ void TPi_TpCallback(int tag, u32 data, BOOL err) {
         switch (res) {
             case 0:
                 switch (tpCommand) {
-                    case 0: {
+                    case TOUCH_COMMAND_SAMPLING: {
                         TPRawUnion packed;
                         packed.halves[0] = TP_SHARED[0];
                         packed.halves[1] = TP_SHARED[1];
@@ -52,14 +52,14 @@ void TPi_TpCallback(int tag, u32 data, BOOL err) {
                         gTouchPanelState.raw.y = packed.bits.y;
                         gTouchPanelState.raw.touch = (u8) packed.bits.touch;
                         gTouchPanelState.raw.validity = (u8) packed.bits.validity;
-                        gTouchPanelState.state = 0;
+                        gTouchPanelState.state = TOUCH_STATE_READY;
                         break;
                     }
-                    case 1:
-                        gTouchPanelState.state = 2;
+                    case TOUCH_COMMAND_AUTO_ON:
+                        gTouchPanelState.state = TOUCH_STATE_AUTO_SAMPLING;
                         break;
-                    case 2:
-                        gTouchPanelState.state = 0;
+                    case TOUCH_COMMAND_AUTO_OFF:
+                        gTouchPanelState.state = TOUCH_STATE_READY;
                         break;
                 }
                 gTouchPanelState.busy &= ~(1 << tpCommand);
@@ -100,7 +100,7 @@ void TP_Init(void) {
     gTouchPanelState.index = 0;
     gTouchPanelState.callback = NULL;
     gTouchPanelState.buf = NULL;
-    gTouchPanelState.state = 0;
+    gTouchPanelState.state = TOUCH_STATE_READY;
     gTouchPanelState.calibrate = 0;
     gTouchPanelState.busy = 0;
     gTouchPanelState.err = 0;

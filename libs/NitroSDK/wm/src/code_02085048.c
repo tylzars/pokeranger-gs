@@ -6,6 +6,7 @@
 #include "wm_api.h"
 #include "code_02079d64.h"
 #include "code_02079c48.h"
+#include "code_020865dc.h"
 
 s32 WM_SetIndCallback(WirelessMessageCallback callback) {
     u32 enabled;
@@ -29,14 +30,14 @@ int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg) {
     WMArm9Buf *work;
     if (callback != 0) {
         MI_CpuFill8(&enabled, 0, sizeof(enabled));
-        enabled.id = 0x82;
+        enabled.id = WIRELESS_REQUEST_PORT_DATA;
         enabled.mResultCode = 0;
-        enabled.mState = 0x19;
+        enabled.mState = WIRELESS_STATE_PORT_INIT;
         enabled.mPort = port;
         enabled.mRecvBuf = 0;
         enabled.mData = 0;
         enabled.mLength = 0;
-        enabled.mSeqNo = 0xffff;
+        enabled.mSeqNo = WIRELESS_SEQ_NO_NONE;
         enabled.mArg = arg;
         enabled.mAid = 0;
         OS_GetMacAddress(enabled.mac);
@@ -76,7 +77,7 @@ int WM_ReadStatus(void *statusBuf) {
 
 int WM_GetMPSendBufferSize(void) {
     WMArm9Buf *work = GetSystemWork();
-    if (WMi_CheckStateEx(2, 7, 8) != 0) {
+    if (WMi_CheckStateEx(2, WIRELESS_UNIT_STATE_PARENT_STARTED, WIRELESS_UNIT_STATE_CHILD_CONNECTED) != 0) {
         return 0;
     }
     DC_InvalidateRange(&work->st->mMpFlag, 4);
@@ -90,7 +91,7 @@ int WM_GetMPSendBufferSize(void) {
 int WM_GetMPReceiveBufferSize(void) {
     WMArm9Buf *work = GetSystemWork();
     u32 isParent, recvSize;
-    if (WMi_CheckStateEx(2, 7, 8) != 0) {
+    if (WMi_CheckStateEx(2, WIRELESS_UNIT_STATE_PARENT_STARTED, WIRELESS_UNIT_STATE_CHILD_CONNECTED) != 0) {
         return 0;
     }
     DC_InvalidateRange(&work->st->mMpFlag, 4);

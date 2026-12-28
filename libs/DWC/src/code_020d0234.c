@@ -9,6 +9,7 @@
 #include "code_020d0234.h"
 #include "code_020d0848.h"
 #include "code_020d0d4c.h"
+#include "main/code_02049d20.h"
 
 #pragma push
 #pragma optimization_level 2
@@ -22,7 +23,7 @@ s32 StartBeaconScan(void) {
     s32 channelOrResult;
     s32 i;
 
-    if (gBeaconDownloadControl.mBeaconDownload->mState != 2) {
+    if (gBeaconDownloadControl.mBeaconDownload->mState != WH_SYSSTATE_SCANNING) {
         OS_Terminate();
         {
             u8 z = 0;
@@ -33,11 +34,11 @@ s32 StartBeaconScan(void) {
     }
     allowed = WM_GetAllowedChannel();
     if (allowed == 0x8000) {
-        SetBeaconError(3);
+        SetBeaconError(WIRELESS_RESULT_BAD_PHASE);
         return 0;
     }
     if (allowed == 0) {
-        SetBeaconError(0x16);
+        SetBeaconError(WH_ERRCODE_NO_RADIO);
         return 0;
     }
     if (gBeaconDownloadControl.mBeaconDownload->mChannelCursor >= 0x10) {
@@ -56,7 +57,7 @@ s32 StartBeaconScan(void) {
     }
     gBeaconDownloadControl.mBeaconDownload->mScanParam.mMaxChannelTime = 0xdc;
     gBeaconDownloadControl.mBeaconDownload->mScanParam.mScanBuf = gBeaconDownloadControl.mBeaconDownload->mBeaconBuffer;
-    if (gBeaconDownloadControl.mBeaconDownload->mReceiveState == 3) {
+    if (gBeaconDownloadControl.mBeaconDownload->mReceiveState == BEACON_RECEIVE_COLLECTING) {
         s32 j;
 
         for (j = 0; j < 6; j++) {
@@ -65,7 +66,7 @@ s32 StartBeaconScan(void) {
         }
     }
     channelOrResult = WM_StartScan(ReceiveBeaconScanReply, &gBeaconDownloadControl.mBeaconDownload->mScanParam);
-    if (channelOrResult == 2) {
+    if (channelOrResult == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     SetBeaconError(channelOrResult);
@@ -79,29 +80,29 @@ void ReceiveBeaconScanReply(struct WirelessMessage *message) {
 
     if (message->mResultCode != 0) {
         SetBeaconError(message->mResultCode);
-        SetBeaconState(9);
+        SetBeaconState(WH_SYSSTATE_ERROR);
         if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != 0) {
-            gBeaconDownloadControl.mBeaconDownload->mEventCallback(4);
+            gBeaconDownloadControl.mBeaconDownload->mEventCallback(BEACON_DOWNLOAD_EVENT_FAILED);
         }
         return;
     }
-    if (gBeaconDownloadControl.mBeaconDownload->mState != 2) {
+    if (gBeaconDownloadControl.mBeaconDownload->mState != WH_SYSSTATE_SCANNING) {
         if (StopBeaconScan() != 0) {
             return;
         }
-        SetBeaconState(9);
+        SetBeaconState(WH_SYSSTATE_ERROR);
         if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != 0) {
-            gBeaconDownloadControl.mBeaconDownload->mEventCallback(4);
+            gBeaconDownloadControl.mBeaconDownload->mEventCallback(BEACON_DOWNLOAD_EVENT_FAILED);
         }
         return;
     }
     switch (message->mReplyHalves[0]) {
-        case 3:
+        case WIRELESS_STATE_SEARCH_NO_ACTION:
             return;
-        case 4:
+        case WIRELESS_STATE_SEARCH_EMPTY:
             gBeaconDownloadControl.mBeaconDownload->mLinkLevel = 0;
             break;
-        case 5:
+        case WIRELESS_STATE_HOST_SIGHTED:
             DC_InvalidateRange(gBeaconDownloadControl.mBeaconDownload->mBeaconBuffer, 0xc0);
             ggid = GetBeaconGgid();
             if (message->mGameInfoLength < 8 || message->mGameInfo.mGgid != ggid) {
@@ -111,18 +112,18 @@ void ReceiveBeaconScanReply(struct WirelessMessage *message) {
                 break;
             }
             gBeaconDownloadControl.mBeaconDownload->mLinkLevel = message->mLinkLevel;
-            if (gBeaconDownloadControl.mBeaconDownload->mReceiveState == 2) {
+            if (gBeaconDownloadControl.mBeaconDownload->mReceiveState == BEACON_RECEIVE_SEARCHING) {
                 ResetBeaconDownload(&message->mGameInfo.mUserGameInfo);
                 for (i = 0; i < 6; i++) {
                     gBeaconDownloadControl.mBeaconDownload->mParentMacAddress[i] = message->mMacAddress[i];
                 }
                 gBeaconDownloadControl.mBeaconDownload->mChannelCursor -= 0xf;
                 if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != 0) {
-                    gBeaconDownloadControl.mBeaconDownload->mEventCallback(1);
+                    gBeaconDownloadControl.mBeaconDownload->mEventCallback(BEACON_DOWNLOAD_EVENT_FOUND);
                 }
             }
             if (StoreBeaconChunk(&message->mGameInfo.mUserGameInfo) != 0) {
-                gBeaconDownloadControl.mBeaconDownload->mReceiveState = 4;
+                gBeaconDownloadControl.mBeaconDownload->mReceiveState = BEACON_RECEIVE_COMPLETE;
                 return;
             }
             break;
@@ -130,9 +131,9 @@ void ReceiveBeaconScanReply(struct WirelessMessage *message) {
     if (StartBeaconScan() != 0) {
         return;
     }
-    SetBeaconState(9);
+    SetBeaconState(WH_SYSSTATE_ERROR);
     if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != 0) {
-        gBeaconDownloadControl.mBeaconDownload->mEventCallback(4);
+        gBeaconDownloadControl.mBeaconDownload->mEventCallback(BEACON_DOWNLOAD_EVENT_FAILED);
     }
 }
 
@@ -140,7 +141,7 @@ s32 StopBeaconScan(void) {
     s32 result;
 
     result = WM_EndScan(ReceiveBeaconScanEndReply);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     SetBeaconError(result);
@@ -152,5 +153,5 @@ void ReceiveBeaconScanEndReply(struct WirelessMessage *message) {
         SetBeaconError(message->mResultCode);
         return;
     }
-    SetBeaconState(1);
+    SetBeaconState(WH_SYSSTATE_IDLE);
 }

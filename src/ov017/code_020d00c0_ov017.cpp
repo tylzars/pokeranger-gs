@@ -36,11 +36,11 @@ void CPlayerStatusScene::InitGraphics() {
     gBinaryFileLoadManage->SetAsync(0, "PlayerStatusScene.cpp", 0x40, __FUNCTION__);
     gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 0, 0);
-    GX_SetBankForTex(0);
-    GX_SetBankForTexPltt(0);
-    GX_SetBankForBG(3);
-    GX_SetBankForOBJ(0x10);
-    GX_SetBankForLCDC(8);
+    GX_SetBankForTex(VRAM_BANK_NONE);
+    GX_SetBankForTexPltt(VRAM_BANK_NONE);
+    GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
+    GX_SetBankForOBJ(VRAM_BANK_E);
+    GX_SetBankForLCDC(VRAM_BANK_D);
     GX_SetOBJVRamModeChar(0x10);
     BgControl bgControl;
     struct BgControlParams bgParams;
@@ -84,8 +84,8 @@ void CPlayerStatusScene::InitGraphics() {
     GX_SetVisiblePlane(0x1f);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GXS_SetGraphicsMode(0);
-    GX_SetBankForSubBG(0x80);
-    GX_SetBankForSubOBJ(0x100);
+    GX_SetBankForSubBG(VRAM_BANK_H);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(4);
     bgParams.SetDefaults();

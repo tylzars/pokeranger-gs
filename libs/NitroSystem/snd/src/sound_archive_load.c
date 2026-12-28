@@ -10,7 +10,7 @@
 s32 NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
     s32 bytesRead;
 
-    if (FS_SeekFile(&arc->mFile, 0, 0) == FALSE) {
+    if (FS_SeekFile(&arc->mFile, 0, FS_SEEK_FROM_START) == FALSE) {
         return 0;
     }
     if (FS_ReadFile(&arc->mFile, arc, 0x30) != 0x30) {
@@ -21,7 +21,7 @@ s32 NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
         if (arc->mInfo == 0) {
             return 0;
         }
-        if (FS_SeekFile(&arc->mFile, arc->mHeader.mInfoOffset, 0) == FALSE) {
+        if (FS_SeekFile(&arc->mFile, arc->mHeader.mInfoOffset, FS_SEEK_FROM_START) == FALSE) {
             return 0;
         }
         bytesRead = FS_ReadFile(&arc->mFile, arc->mInfo, arc->mHeader.mInfoSize);
@@ -32,7 +32,7 @@ s32 NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
         if (arc->mFat == 0) {
             return 0;
         }
-        if (FS_SeekFile(&arc->mFile, arc->mHeader.mFatOffset, 0) == FALSE) {
+        if (FS_SeekFile(&arc->mFile, arc->mHeader.mFatOffset, FS_SEEK_FROM_START) == FALSE) {
             return 0;
         }
         bytesRead = FS_ReadFile(&arc->mFile, arc->mFat, arc->mHeader.mFatSize);
@@ -44,7 +44,7 @@ s32 NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
             if (arc->mSymbol == 0) {
                 return 0;
             }
-            if (FS_SeekFile(&arc->mFile, arc->mHeader.mSymbolDataOffset, 0) == FALSE) {
+            if (FS_SeekFile(&arc->mFile, arc->mHeader.mSymbolDataOffset, FS_SEEK_FROM_START) == FALSE) {
                 return 0;
             }
             bytesRead = FS_ReadFile(&arc->mFile, arc->mSymbol, arc->mHeader.mSymbolDataSize);

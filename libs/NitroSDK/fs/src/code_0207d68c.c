@@ -9,9 +9,9 @@ void FS_CancelFile(FSFile *file) {
     s32 isBusy;
 
     savedInterrupts = OS_DisableInterrupts();
-    isBusy = (file->mStat & 1) != 0;
+    isBusy = (file->mStat & FILE_STAT_BUSY) != 0;
     if (isBusy != 0) {
-        file->mStat |= 2;
+        file->mStat |= FS_FILE_CANCEL_REQUESTED;
         file->mArc->mFlag |= ARCHIVE_FLAG_CANCEL_PENDING;
     }
     OS_RestoreInterrupts(savedInterrupts);

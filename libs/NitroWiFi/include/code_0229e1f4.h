@@ -10,6 +10,8 @@
 #define SOCKET_STATUS_CONNECTED 0x0004
 
 #define SOCKET_STATUS_CONNECT_FAILED 0x0040
+// SOCLSocket.mStatusFlags: set when a write to the connection failed
+#define SOCKET_STATUS_WRITE_FAILED 0x80
 
 #ifdef __cplusplus
 extern "C" {

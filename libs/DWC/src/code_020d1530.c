@@ -22,7 +22,7 @@ void StartWvrCallback(s32 arg, s32 result) {
     if (result != 0) {
         OS_Terminate();
     }
-    gLinkState.mWvrState = 2;
+    gLinkState.mWvrState = LINK_WVR_STARTED;
 }
 
 struct ConnectionGlobals gLinkState;

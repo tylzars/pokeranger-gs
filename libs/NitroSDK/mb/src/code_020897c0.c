@@ -72,7 +72,7 @@ void MB_AddGameInfo(GameInfoEntry *newEntry) {
 void MB_InitSendGameInfoStatus(void) {
     mbss.mFirst = 0;
     mbss.mCurrent = 0;
-    mbss.mState = 1;
+    mbss.mState = MULTIBOOT_BEACON_STATE_NEXT_GAME;
     mbss.mSendVolatCallback = 0;
     MBi_ClearSendStatus();
 }
@@ -88,25 +88,25 @@ void MBi_ClearSendStatus(void) {
 void MB_SendGameInfoBeacon(u32 ggid, u16 tgid, u8 attr) {
     while (TRUE) {
         switch (mbss.mState) {
-            case 0:
-            case 1:
+            case MULTIBOOT_BEACON_STATE_UNSET:
+            case MULTIBOOT_BEACON_STATE_NEXT_GAME:
                 if (MBi_ReadyBeaconSendStatus() == 0) {
                     return;
                 }
                 break;
-            case 2:
+            case MULTIBOOT_BEACON_STATE_FIXED_START:
                 MBi_InitSendFixedBeacon();
                 break;
-            case 3:
+            case MULTIBOOT_BEACON_STATE_FIXED_SEND:
                 MBi_SendFixedBeacon(ggid, tgid, attr);
                 return;
-            case 4:
+            case MULTIBOOT_BEACON_STATE_VOLATILE_START:
                 MBi_InitSendVolatBeacon();
                 break;
-            case 5:
+            case MULTIBOOT_BEACON_STATE_VOLATILE_SEND:
                 MBi_SendVolatBeacon(ggid, tgid, attr);
                 return;
-            case 6:
+            case MULTIBOOT_BEACON_STATE_WAIT:
                 continue;
             default:
                 break;
@@ -132,25 +132,25 @@ s32 MBi_ReadyBeaconSendStatus(void) {
     mbss.mCurrent = entry;
     MBi_ClearSendStatus();
     mbss.mSeqNoVolat = mbss.mCurrent->mSeqNoVolat;
-    mbss.mState = 2;
+    mbss.mState = MULTIBOOT_BEACON_STATE_FIXED_START;
     return 1;
 }
 
 void MBi_InitSendFixedBeacon(void) {
     GameInfoEntry *entry;
 
-    if (mbss.mState != 2) {
+    if (mbss.mState != MULTIBOOT_BEACON_STATE_FIXED_START) {
         return;
     }
     entry = mbss.mCurrent;
-    if (entry->mDataAttr == 0) {
+    if (entry->mDataAttr == MULTIBOOT_GAME_INFO_FIXED_WITH_ICON) {
         mbss.mFlagmentMaxNum = MULTIBOOT_FIXED_BLOCK_COUNT_WITH_ICON;
         mbss.mSrcp = (u8 *) entry;
     } else {
         mbss.mFlagmentMaxNum = MULTIBOOT_FIXED_BLOCK_COUNT_NO_ICON;
         mbss.mSrcp = (u8 *) &entry->mParent;
     }
-    mbss.mState = 3;
+    mbss.mState = MULTIBOOT_BEACON_STATE_FIXED_SEND;
 }
 
 void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u8 attr) {
@@ -181,7 +181,7 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u8 attr) {
     if (mbss.mFlagmentNo < mbss.mFlagmentMaxNum) {
         mbss.mSrcp = mbss.mSrcp + MULTIBOOT_GAME_INFO_BLOCK_SIZE;
     } else {
-        mbss.mState = 4;
+        mbss.mState = MULTIBOOT_BEACON_STATE_VOLATILE_START;
     }
     WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, tgid,
                    attr | (WIRELESS_ATTRIBUTE_ENTRY | WIRELESS_ATTRIBUTE_MULTIBOOT));
@@ -190,7 +190,7 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u8 attr) {
 void MBi_InitSendVolatBeacon(void) {
     mbss.mCurrent->mBroadcastedPlayerFlag = 1;
     mbss.mSeqNoVolat = mbss.mCurrent->mSeqNoVolat;
-    mbss.mState = 5;
+    mbss.mState = MULTIBOOT_BEACON_STATE_VOLATILE_SEND;
 }
 
 void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u8 attr) {
@@ -201,7 +201,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u8 attr) {
     if (mbss.mSeqNoVolat != mbss.mCurrent->mSeqNoVolat) {
         MBi_InitSendVolatBeacon();
     }
-    gGameInfoBlock.mDataAttr = 2;
+    gGameInfoBlock.mDataAttr = MULTIBOOT_GAME_INFO_VOLATILE;
     gGameInfoBlock.mSeqNoFixed = mbss.mCurrent->mSeqNoFixed;
     gGameInfoBlock.mSeqNoVolat = mbss.mSeqNoVolat;
     gGameInfoBlock.mGgid = mbss.mCurrent->mGgid;
@@ -235,7 +235,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u8 attr) {
     gGameInfoBlock.mChecksum = 0;
     gGameInfoBlock.mChecksum = MBi_calc_cksum(&gGameInfoBlock.mChecksum, 0x68);
     if (mbss.mCurrent->mBroadcastedPlayerFlag == mbss.mCurrent->mNowPlayerFlag) {
-        mbss.mState = 1;
+        mbss.mState = MULTIBOOT_BEACON_STATE_NEXT_GAME;
     }
     WM_SetGameInfo(NULL, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, tgid,
                    attr | (WIRELESS_ATTRIBUTE_ENTRY | WIRELESS_ATTRIBUTE_MULTIBOOT));

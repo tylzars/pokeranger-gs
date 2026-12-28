@@ -12,6 +12,7 @@
 #include "mi_memory.h"
 #include "code_02084f80.h"
 #include "code_02085048.h"
+#include "code_020865dc.h"
 
 s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     s32 result;
@@ -93,7 +94,7 @@ s32 WM_Finish(void) {
         OS_RestoreInterrupts(savedInterrupts);
         return WIRELESS_RESULT_BAD_PHASE;
     }
-    result = WMi_CheckStateEx(1, 0);
+    result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_DISABLED);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
@@ -179,7 +180,7 @@ int WMi_CheckIdle(void) {
         return result;
     }
     DC_InvalidateRange(wmInitialized.work->st, 2);
-    if (wmInitialized.work->st->mState <= 1) {
+    if (wmInitialized.work->st->mState <= WIRELESS_UNIT_STATE_ENABLED) {
         return WIRELESS_RESULT_BAD_PHASE;
     }
     return 0;
@@ -235,15 +236,15 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
     }
     commandOrPort = message->mCommand;
     if (commandOrPort >= 0x2c) {
-        if (commandOrPort == 0x80) {
-            if (message->mResultCode == 0x13) {
+        if (commandOrPort == WIRELESS_REQUEST_EVENT_REPORT) {
+            if (message->mResultCode == WIRELESS_RESULT_STORAGE_ERROR) {
                 OS_Terminate();
             }
             callback = work->mIndicationCallback;
             if (callback != 0) {
                 callback(message);
             }
-        } else if (commandOrPort == 0x82) {
+        } else if (commandOrPort == WIRELESS_REQUEST_PORT_DATA) {
             indication = (WMInd *) message;
             if (work->indCb[message->mPort] != 0) {
                 indication->mArg = work->indArg[message->mPort];
@@ -251,15 +252,15 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
                 DC_InvalidateRange(message->mRecvBuf, work->st->mMpRecvBufEntrySize);
                 work->indCb[message->mPort](message);
             }
-        } else if (commandOrPort == 0x81) {
+        } else if (commandOrPort == WIRELESS_REQUEST_PORT_SENT) {
             indication = (WMInd *) message;
-            message->mCommand = 0xf;
+            message->mCommand = WIRELESS_REQUEST_QUEUE_EXCHANGE_DATA;
             if (indication->mArg != 0) {
                 ((WirelessMessageCallback) indication->mArg)(message);
             }
         }
     } else {
-        if (commandOrPort == 14) {
+        if (commandOrPort == WIRELESS_REQUEST_BEGIN_EXCHANGE) {
             if ((u16) (message->mState + 0xfff5) <= 1) {
                 if (message->mResultCode == 0) {
                     DC_InvalidateRange(message->mRecvBuf, work->st->mMpRecvBufEntrySize);
@@ -267,7 +268,7 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
             }
         }
         commandOrPort = message->mCommand;
-        if (commandOrPort == 2 && message->mResultCode == 0) {
+        if (commandOrPort == WIRELESS_REQUEST_CLOSE_STACK && message->mResultCode == 0) {
             callback = work->cbTable[commandOrPort];
             WM_Finish();
             if (callback == 0) {
@@ -284,8 +285,8 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
             }
         }
         commandOrPort = message->mCommand;
-        if (commandOrPort == 8 || commandOrPort == 12) {
-            if (commandOrPort == 8) {
+        if (commandOrPort == WIRELESS_REQUEST_OPEN_HOST || commandOrPort == WIRELESS_REQUEST_ENTER_HOST) {
+            if (commandOrPort == WIRELESS_REQUEST_OPEN_HOST) {
                 peerMac = message->mMacAddress;
                 state = message->mReplyState;
                 aid = message->mLength;
@@ -294,7 +295,7 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
                 ownAid = 0;
                 parentDataSize = message->mSsidHalves[4];
                 childDataSize = message->mSsidHalves[5];
-            } else if (commandOrPort == 12) {
+            } else if (commandOrPort == WIRELESS_REQUEST_ENTER_HOST) {
                 state = message->mReplyState;
                 ownAid = message->mBusyRatio;
                 k = message->mReplyHalves[2];
@@ -304,15 +305,16 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
                 parentDataSize = message->mPeerHalves[1];
                 childDataSize = message->mPeerHalves[2];
             }
-            if (state == 7 || state == 9 || state == 0x1a) {
-                if (state == 7) {
+            if (state == WIRELESS_STATE_LINKED || state == WIRELESS_STATE_UNLINKED ||
+                state == WIRELESS_STATE_SELF_DISCONNECTED) {
+                if (state == WIRELESS_STATE_LINKED) {
                     work->bitmap |= 1 << aid;
                 } else {
                     work->bitmap &= ~(1 << aid);
                 }
                 work->mMyAid = ownAid;
                 MI_CpuFill8(&gWirelessPortEvent, 0, sizeof(gWirelessPortEvent));
-                gWirelessPortEvent.id = 0x82;
+                gWirelessPortEvent.id = WIRELESS_REQUEST_PORT_DATA;
                 gWirelessPortEvent.mResultCode = 0;
                 gWirelessPortEvent.mState = state;
                 gWirelessPortEvent.mRecvBuf = 0;
@@ -321,7 +323,7 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
                 gWirelessPortEvent.mAid = aid;
                 gWirelessPortEvent.mOwnIndex = ownAid;
                 gWirelessPortEvent.mConnectedBitmap = work->bitmap;
-                gWirelessPortEvent.mSeqNo = 0xffff;
+                gWirelessPortEvent.mSeqNo = WIRELESS_SEQ_NO_NONE;
                 gWirelessPortEvent.mUnk_3c = k;
                 MI_CpuCopy8(peerMac, gWirelessPortEvent.mac, 6);
                 if (peerSsid != 0) {

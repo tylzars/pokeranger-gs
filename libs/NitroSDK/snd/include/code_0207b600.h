@@ -4,6 +4,9 @@
 #include "code_0206d068.h"
 #include "code_0206f00c.h"
 
+// SNDInstData.mType: what kind of instrument a sound bank entry is
+#define SND_INST_DRUM_SET 16
+#define SND_INST_KEY_SPLIT 17
 // A simple instrument: mWave, mKeyAndEnvelope and mReleaseAndPan, copied unchanged.
 typedef struct InstSimple {
     /* 00 */ UnsignedHalfwordPair mWave;

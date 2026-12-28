@@ -22,15 +22,15 @@ s32 BuildChildPacket(u8 *sendBuf) {
     if (gTransferState.mWork->mSendSplit == 0) {
         *sendBuf = 0;
     } else {
-        *sendBuf = 1;
+        *sendBuf = PACKET_HEADER_SPLIT;
     }
-    if (GetRelayState() == 0) {
+    if (GetRelayState() == RELAY_STATE_OFF) {
         WritePacketHeaderBits(sendBuf);
     }
     gTransferState.mWork->mSendSplit = 0;
     if (IsQueueEmpty(&gTransferState.mWork->mSendQueue) != 0) {
-        *sendBuf |= 2;
-        if (*sendBuf == 2) {
+        *sendBuf |= PACKET_HEADER_NO_DATA;
+        if (*sendBuf == PACKET_HEADER_NO_DATA) {
             return 0;
         }
     } else {
@@ -41,7 +41,7 @@ s32 BuildChildPacket(u8 *sendBuf) {
         if (FillPacketFromQueue(sendQueue, &writer, 1) == 0) {
             gTransferState.mWork->mSendSplit = 1;
         }
-        if (GetRelayState() == 1) {
+        if (GetRelayState() == RELAY_STATE_ON) {
             gTransferState.mWork->mSendCount++;
             *sendBuf |= (gTransferState.mWork->mSendCount << 4) & 0xf0;
         }

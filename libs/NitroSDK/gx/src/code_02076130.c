@@ -142,32 +142,32 @@ void GX_BeginLoadClearImage(void) {
     bankMask = GX_ResetBankForClearImage();
     gTexLoadState->mClearImageLoadBankMask = bankMask;
     switch (bankMask) {
-        case 0:
+        case VRAM_BANK_NONE:
             break;
-        case 5:
+        case VRAM_BANK_A | VRAM_BANK_C:
             break;
-        case 6:
+        case VRAM_BANK_B | VRAM_BANK_C:
             break;
-        case 7:
+        case VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C:
             break;
-        case 9:
+        case VRAM_BANK_A | VRAM_BANK_D:
             break;
-        case 0xa:
+        case VRAM_BANK_B | VRAM_BANK_D:
             break;
-        case 0xb:
+        case VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_D:
             break;
-        case 2:
-        case 3:
+        case VRAM_BANK_B:
+        case VRAM_BANK_A | VRAM_BANK_B:
             gTexLoadState->mClearImageLoadBase = HW_LCDC_VRAM_A;
             break;
-        case 8:
-        case 0xc:
+        case VRAM_BANK_D:
+        case VRAM_BANK_C | VRAM_BANK_D:
             gTexLoadState->mClearImageLoadBase = 0x6840000;
             break;
-        case 1:
+        case VRAM_BANK_A:
             gTexLoadState->mClearImageLoadBase = 0x67e0000;
             break;
-        case 4:
+        case VRAM_BANK_C:
             gTexLoadState->mClearImageLoadBase = 0x6820000;
             break;
     }

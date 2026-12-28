@@ -7,6 +7,7 @@
 #include "tcp_ip_stack.h"
 #include "code_022a6498.h"
 #include "code_022a6ef0.h"
+#include "code_0229f9f4.h"
 
 s32 RunSetupBySendingOfferRecord(CPSSoc *connection) {
     HttpsState *httpsState;
@@ -16,10 +17,10 @@ s32 RunSetupBySendingOfferRecord(CPSSoc *connection) {
     SendOfferRecord(connection);
     do {
         state = ReadHttpsRecordAndSetState(connection);
-        if (state == 9) {
+        if (state == HTTPS_SETUP_FAILED) {
             return 1;
         }
-    } while (state != 4 && httpsState->mAnswerMatchedEntry == 0);
+    } while (state != HTTPS_SETUP_ANSWER_END_RECEIVED && httpsState->mAnswerMatchedEntry == 0);
     if (httpsState->mAnswerMatchedEntry != 0) {
         DeriveBytesAndInitKeyStreamStates(httpsState);
         if (ReadRecordsExpectingStates7And6(connection) != 0) {
@@ -38,7 +39,7 @@ s32 RunSetupBySendingOfferRecord(CPSSoc *connection) {
             return 1;
         }
     }
-    httpsState->mSetupState = 8;
+    httpsState->mSetupState = HTTPS_SETUP_COMPLETE;
     return 0;
 }
 
@@ -46,10 +47,10 @@ s32 CPSi_SslConnect(CPSSoc *connection) {
     HttpsState *httpsState;
 
     httpsState = connection->mHttpsState;
-    if (connection->mState != 4 && CPSi_TcpConnectRaw(connection) != 0) {
+    if (connection->mState != SOCKET_STATE_ESTABLISHED && CPSi_TcpConnectRaw(connection) != 0) {
         return 1;
     }
-    httpsState->mSetupState = 0;
+    httpsState->mSetupState = HTTPS_SETUP_START;
     httpsState->mReceiveDigestBytes = 0;
     httpsState->mReceivesOfferRecord = 0;
     CPSi_sha1_init(&httpsState->mMessageHash20);

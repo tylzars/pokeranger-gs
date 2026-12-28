@@ -49,7 +49,7 @@ s32 SOCL_Connect(SOCLSocket *socket, u16 remotePort, u32 peerAddr) {
     }
     if (condition != FALSE) {
         if (volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECTED) {
-            if (socket->mFlagBlock == 1) {
+            if (socket->mFlagBlock == SOCKET_COMMAND_WAIT_REPLY) {
                 return -30;
             }
             return 0;
@@ -63,7 +63,7 @@ s32 SOCL_Connect(SOCLSocket *socket, u16 remotePort, u32 peerAddr) {
         socket->mRemotePort = remotePort;
         socket->mRemoteIp = peerAddr;
         result = SOCLi_ExecBindCommand(socket);
-        if (socket->mFlagBlock == 1) {
+        if (socket->mFlagBlock == SOCKET_COMMAND_WAIT_REPLY) {
             return result;
         }
         return -26;

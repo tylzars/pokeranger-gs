@@ -18,7 +18,7 @@ s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *pa
     s32 sendFlags;
     s32 result;
 
-    sendFlags = !packet || (packet->mFlagBlock & 1) != 0;
+    sendFlags = !packet || (packet->mFlagBlock & SOCKET_COMMAND_WAIT_REPLY) != 0;
     result = OS_SendMessage(&pipe->mQueue, packet, sendFlags);
     if (result == 0) {
         SOCLi_FreeCommandPacket(packet);
@@ -35,7 +35,7 @@ s32 SOCLi_ExecCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *pa
     OSMessage reply;
     OSMessageQueue replyQueue;
 
-    if (packet->mFlagBlock == 1) {
+    if (packet->mFlagBlock == SOCKET_COMMAND_WAIT_REPLY) {
         OS_InitMessageQueue(&replyQueue, &reply, 1);
         packet->mResponse = &replyQueue;
         SOCLi_SendCommandPacket(pipe, packet);

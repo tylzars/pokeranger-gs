@@ -10,7 +10,7 @@ s32 WM_StartDCF(WirelessMessageCallback callback, void *recvBuf, u32 recvBufSize
     s32 sendResult;
 
     work = GetSystemWork();
-    result = WMi_CheckStateEx(1, 8);
+    result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_CHILD_CONNECTED);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
@@ -25,8 +25,8 @@ s32 WM_StartDCF(WirelessMessageCallback callback, void *recvBuf, u32 recvBufSize
         return WIRELESS_RESULT_BAD_INPUT;
     }
     DC_StoreRange(recvBuf, recvBufSize);
-    WMi_SetCallbackTable(0x11, callback);
-    sendResult = WMi_SendCommand(0x11, 2, (s32) recvBuf, recvBufSize);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_BEGIN_FRAME_MODE, callback);
+    sendResult = WMi_SendCommand(WIRELESS_REQUEST_BEGIN_FRAME_MODE, 2, (s32) recvBuf, recvBufSize);
     if (sendResult == 0) {
         sendResult = 2;
     }
@@ -40,7 +40,7 @@ s32 WM_SetDCFData(WirelessMessageCallback callback, const void *destAdr, void *s
     u32 address[2];
 
     work = GetSystemWork();
-    result = WMi_CheckStateEx(1, 0xb);
+    result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_CHILD_WITH_DCF);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
@@ -52,9 +52,9 @@ s32 WM_SetDCFData(WirelessMessageCallback callback, const void *destAdr, void *s
         return WIRELESS_RESULT_BAD_INPUT;
     }
     DC_StoreRange(sendData, sendDataSize);
-    WMi_SetCallbackTable(0x12, callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_QUEUE_FRAME_DATA, callback);
     MI_CpuCopy8(destAdr, address, 6);
-    sendResult = WMi_SendCommand(0x12, 4, address[0], address[1], sendData, sendDataSize);
+    sendResult = WMi_SendCommand(WIRELESS_REQUEST_QUEUE_FRAME_DATA, 4, address[0], address[1], sendData, sendDataSize);
     if (sendResult == 0) {
         sendResult = 2;
     }
@@ -67,7 +67,7 @@ s32 WM_EndDCF(WirelessMessageCallback callback) {
     s32 sendResult;
 
     work = GetSystemWork();
-    result = WMi_CheckStateEx(1, 0xb);
+    result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_CHILD_WITH_DCF);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
@@ -75,8 +75,8 @@ s32 WM_EndDCF(WirelessMessageCallback callback) {
     if (work->st->mDcfFlag == 0) {
         return WIRELESS_RESULT_BAD_PHASE;
     }
-    WMi_SetCallbackTable(0x13, callback);
-    sendResult = WMi_SendCommand(0x13, 0);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_STOP_FRAME_MODE, callback);
+    sendResult = WMi_SendCommand(WIRELESS_REQUEST_STOP_FRAME_MODE, 0);
     if (sendResult == 0) {
         sendResult = 2;
     }

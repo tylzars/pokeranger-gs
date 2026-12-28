@@ -33,11 +33,11 @@ void GX_BeginLoadOBJExtPltt(void) {
 
     bankMask = GX_ResetBankForOBJExtPltt();
     gSubBgExtPaletteLoadBankMask.mObjExtPaletteLoadBankMask = bankMask;
-    if (bankMask == 0) {
+    if (bankMask == VRAM_BANK_NONE) {
         return;
     }
-    if (bankMask != 0x20) {
-        if (bankMask == 0x40) {
+    if (bankMask != VRAM_BANK_F) {
+        if (bankMask == VRAM_BANK_G) {
             gSubBgExtPaletteLoadBankMask.mObjExtPaletteLoadBase = 0x6894000;
         }
         return;

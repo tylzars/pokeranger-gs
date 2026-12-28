@@ -11,11 +11,11 @@ void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record
     u32 paletteFailed;
 
     MIi_CpuClear16(0, entry, 0x4c0);
-    entry->mDataAttr = 0;
+    entry->mDataAttr = MULTIBOOT_GAME_INFO_FIXED_WITH_ICON;
     charFailed = MBi_ReadIconInfo(params->mIconCharPathp, entry, 1) == 0;
     paletteFailed = MBi_ReadIconInfo(params->mIconPalettePathp, entry, 0) == 0;
     if (charFailed | paletteFailed) {
-        entry->mDataAttr = 1;
+        entry->mDataAttr = MULTIBOOT_GAME_INFO_FIXED_NO_ICON;
         MIi_CpuClearFast(0, entry, 0x220);
     }
     entry->mGgid = params->mGgid;

@@ -47,9 +47,9 @@ s32 MBi_IsSendEnabled(void) {
 }
 
 void MBi_OnInitializeDone(void) {
-    MBi_CheckWmErrcode(0x80, WM_SetIndCallback(MBi_ParentCallback));
-    MBi_CheckWmErrcode(
-        0x1d, WM_SetLifeTime(MBi_ParentCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
+    MBi_CheckWmErrcode(WIRELESS_REQUEST_EVENT_REPORT, WM_SetIndCallback(MBi_ParentCallback));
+    MBi_CheckWmErrcode(WIRELESS_REQUEST_SET_TIMEOUT, WM_SetLifeTime(MBi_ParentCallback, mbi_life_table_no, mbi_life_cam,
+                                                                    mbi_life_frame, mbi_life_mp));
 }
 
 void ReportMbEnded(void *eventArg) {
@@ -61,7 +61,7 @@ void ReportMbEnded(void *eventArg) {
     if (callback == 0) {
         return;
     }
-    callback(0x11, eventArg);
+    callback(MULTIBOOT_EVENT_ENDED, eventArg);
 }
 
 void MBi_ParentCallback(struct WirelessMessage *message) {
@@ -87,60 +87,62 @@ void MBi_ParentCallback(struct WirelessMessage *message) {
 
     command = message->mCommand;
     switch (command) {
-        case 0:
+        case WIRELESS_REQUEST_POWER_UP_STACK:
             if (message->mResultCode != 0) {
-                gWirelessWork->mCallback(0x100, message);
+                gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
                 return;
             }
             MBi_OnInitializeDone();
             return;
-        case 0x1d:
+        case WIRELESS_REQUEST_SET_TIMEOUT:
             if (message->mResultCode != 0) {
-                gWirelessWork->mCallback(0x100, message);
+                gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
                 return;
             }
-            MBi_CheckWmErrcode(7, WM_SetParentParameter(MBi_ParentCallback, &gWirelessWork->mParentParameter));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_CONFIGURE_HOST,
+                               WM_SetParentParameter(MBi_ParentCallback, &gWirelessWork->mParentParameter));
             return;
-        case 7:
-            gWirelessWork->mCallback(0x15, message);
-            MBi_CheckWmErrcode(0x19, WM_SetBeaconIndication(MBi_ParentCallback, 1));
+        case WIRELESS_REQUEST_CONFIGURE_HOST:
+            gWirelessWork->mCallback(MULTIBOOT_EVENT_STARTED, message);
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_WATCH_BEACONS, WM_SetBeaconIndication(MBi_ParentCallback, 1));
             return;
-        case 0x19:
+        case WIRELESS_REQUEST_WATCH_BEACONS:
             if (gWirelessWork->mEndStarted == 0) {
                 if (message->mResultCode != 0) {
-                    gWirelessWork->mCallback(0x100, message);
+                    gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
                     return;
                 }
-                MBi_CheckWmErrcode(8, WMi_StartParentEx(MBi_ParentCallback, mbi_power_save_mode));
+                MBi_CheckWmErrcode(WIRELESS_REQUEST_OPEN_HOST,
+                                   WMi_StartParentEx(MBi_ParentCallback, mbi_power_save_mode));
                 return;
             }
             if (message->mResultCode != 0) {
                 gWirelessWork->mEndStarted = 0;
-                gWirelessWork->mCallback(0x100, message);
+                gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
                 return;
             }
             ReportMbEnded(message);
             return;
-        case 8:
+        case WIRELESS_REQUEST_OPEN_HOST:
             if (message->mResultCode != 0) {
-                gWirelessWork->mCallback(0x100, message);
+                gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
                 return;
             }
             replyState = message->mReplyHalves[0];
             switch (replyState) {
-                case 0x1a:
+                case WIRELESS_STATE_SELF_DISCONNECTED:
                     break;
-                case 0:
+                case WIRELESS_STATE_SESSION_START:
                     gWirelessWork->mConnectedAids = 0;
                     gWirelessWork->mMPStarted = 0;
                     return;
-                case 7:
+                case WIRELESS_STATE_LINKED:
                     linkedWork = gWirelessWork;
                     if (linkedWork->mEndStarted == 1) {
                         return;
                     }
                     linkedWork->mConnectedAids = linkedWork->mConnectedAids | (1 << message->mLength);
-                    gWirelessWork->mCallback(0, message);
+                    gWirelessWork->mCallback(MULTIBOOT_EVENT_CHILD_CONNECTED, message);
                     if (gWirelessWork->mMPStarted == 0) {
                         commWork = mbc;
                         if (commWork->mStartMpBusy == 0) {
@@ -150,7 +152,7 @@ void MBi_ParentCallback(struct WirelessMessage *message) {
                                 mpFreq = 0;
                             }
                             startMpWork = gWirelessWork;
-                            MBi_CheckWmErrcode(0xe,
+                            MBi_CheckWmErrcode(WIRELESS_REQUEST_BEGIN_EXCHANGE,
                                                WM_StartMPEx(MBi_ParentCallback, startMpWork->mReceiveBuffer,
                                                             startMpWork->mReceiveBufferSize, startMpWork->mSendBuffer,
                                                             startMpWork->mSendBufferSize, mpFreq, 0, 0, 0, 1, 1));
@@ -160,51 +162,51 @@ void MBi_ParentCallback(struct WirelessMessage *message) {
                     if (MBi_IsSendEnabled() == 0) {
                         return;
                     }
-                    gWirelessWork->mCallback(0x19, 0);
+                    gWirelessWork->mCallback(MULTIBOOT_EVENT_SEND_READY, 0);
                     return;
-                case 9:
+                case WIRELESS_STATE_UNLINKED:
                     unlinkedWork = gWirelessWork;
                     unlinkedWork->mConnectedAids = unlinkedWork->mConnectedAids & ~(1 << message->mLength);
-                    gWirelessWork->mCallback(1, message);
+                    gWirelessWork->mCallback(MULTIBOOT_EVENT_CHILD_DISCONNECTED, message);
                     return;
-                case 2:
+                case WIRELESS_STATE_FORWARD_UNLESS_RESETTING:
                     forwardWork = gWirelessWork;
                     if (forwardWork->mEndStarted == 1) {
                         return;
                     }
-                    forwardWork->mCallback(0x1c, message);
+                    forwardWork->mCallback(MULTIBOOT_EVENT_SEND_BEACON, message);
                     return;
                 default:
-                    gWirelessWork->mCallback(0x100, message);
+                    gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
                     return;
             }
             break;
-        case 0xe:
+        case WIRELESS_REQUEST_BEGIN_EXCHANGE:
             mbc->mStartMpBusy = 0;
             state = message->mState;
             switch (state) {
-                case 0xa:
+                case WIRELESS_STATE_EXCHANGE_BEGUN:
                     gWirelessWork->mMPStarted = 1;
                     mpStartedWork = gWirelessWork;
                     if (mpStartedWork->mEndStarted != 0) {
                         return;
                     }
-                    mpStartedWork->mCallback(0x19, 0);
+                    mpStartedWork->mCallback(MULTIBOOT_EVENT_SEND_READY, 0);
                     return;
-                case 0xb:
-                    gWirelessWork->mCallback(3, message->mRecvBuf);
+                case WIRELESS_STATE_EXCHANGE_PASS_RECV_BUFFER:
+                    gWirelessWork->mCallback(MULTIBOOT_EVENT_DATA_RECEIVED, message->mRecvBuf);
                     return;
                 default:
-                    gWirelessWork->mCallback(0x100, message);
+                    gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
                     return;
             }
             break;
-        case 0xf:
+        case WIRELESS_REQUEST_QUEUE_EXCHANGE_DATA:
             parentWork = mbc;
             if (parentWork->mUseWvrFlag != 0) {
                 activeCount = 0;
                 for (childIndex = 0; childIndex < MULTIBOOT_MAX_CHILDREN; childIndex++) {
-                    if (parentWork->mPCommState[childIndex] != 0) {
+                    if (parentWork->mPCommState[childIndex] != MULTIBOOT_PARENT_NONE) {
                         activeCount++;
                         if (activeCount >= 2) {
                             break;
@@ -218,62 +220,62 @@ void MBi_ParentCallback(struct WirelessMessage *message) {
             gWirelessWork->mDataQueued = 0;
             resultCode = message->mResultCode;
             if (resultCode == 0) {
-                gWirelessWork->mCallback(2, message);
+                gWirelessWork->mCallback(MULTIBOOT_EVENT_DATA_SENT, message);
                 queuedWork = gWirelessWork;
                 if (queuedWork->mEndStarted != 0) {
                     return;
                 }
-                queuedWork->mCallback(0x19, 0);
+                queuedWork->mCallback(MULTIBOOT_EVENT_SEND_READY, 0);
                 return;
             }
-            if (resultCode == 0xa) {
-                gWirelessWork->mCallback(0x2a, message);
+            if (resultCode == WIRELESS_RESULT_SEND_BACKLOG) {
+                gWirelessWork->mCallback(MULTIBOOT_EVENT_SEND_BACKLOG, message);
                 return;
             }
-            gWirelessWork->mCallback(0x13, message);
+            gWirelessWork->mCallback(MULTIBOOT_EVENT_SEND_FAILED, message);
             failedWork = gWirelessWork;
             if (failedWork->mEndStarted != 0) {
                 return;
             }
-            failedWork->mCallback(0x19, 0);
+            failedWork->mCallback(MULTIBOOT_EVENT_SEND_READY, 0);
             return;
-        case 1:
+        case WIRELESS_REQUEST_RESTART:
             if (mbc->mIsStartedEx == 0) {
                 if (message->mResultCode != 0) {
                     (restartWork = gWirelessWork)->mEndStarted = 0;
-                    gWirelessWork->mCallback(0x100, message);
+                    gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
                     return;
                 }
                 (restartWork = gWirelessWork)->mConnectedAids = 0;
                 gWirelessWork->mMPStarted = 0;
-                MBi_CheckWmErrcode(2, WM_End(MBi_ParentCallback));
+                MBi_CheckWmErrcode(WIRELESS_REQUEST_CLOSE_STACK, WM_End(MBi_ParentCallback));
                 return;
             }
             WM_SetPortCallback(1, 0, 0);
             WM_SetIndCallback(0);
             if (message->mResultCode != 0) {
                 gWirelessWork->mEndStarted = 0;
-                gWirelessWork->mCallback(0x100, message);
+                gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
                 return;
             }
-            MBi_CheckWmErrcode(0x19, WM_SetBeaconIndication(MBi_ParentCallback, 0));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_WATCH_BEACONS, WM_SetBeaconIndication(MBi_ParentCallback, 0));
             return;
-        case 2:
+        case WIRELESS_REQUEST_CLOSE_STACK:
             if (message->mResultCode != 0) {
                 gWirelessWork->mEndStarted = 0;
-                gWirelessWork->mCallback(0x100, message);
+                gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
                 return;
             }
             ReportMbEnded(message);
             return;
-        case 0xd:
+        case WIRELESS_REQUEST_LEAVE:
             if (message->mResultCode != 0) {
                 return;
             }
             leaveWork = gWirelessWork;
             leaveWork->mConnectedAids = leaveWork->mConnectedAids & ~message->mReplyHalves[1];
             return;
-        case 0x80:
+        case WIRELESS_REQUEST_EVENT_REPORT:
             indication = message->mState - 0x10;
             switch (indication) {
                 case 0:
@@ -299,7 +301,7 @@ void MBi_ParentCallback(struct WirelessMessage *message) {
             }
             break;
         default:
-            gWirelessWork->mCallback(0x100, message);
+            gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, message);
             return;
     }
 }
@@ -309,14 +311,14 @@ void ProcessMultiBootChildPortMessage(struct WirelessMessage *message) {
         return;
     }
     switch (message->mState) {
-        case 7:
-        case 9:
+        case WIRELESS_STATE_LINKED:
+        case WIRELESS_STATE_UNLINKED:
             break;
-        case 21:
-            gWirelessWork->mCallback(9, message);
+        case WIRELESS_STATE_PORT_DATA_ARRIVED:
+            gWirelessWork->mCallback(MULTIBOOT_EVENT_CHILD_DATA_RECEIVED, message);
             break;
-        case 25:
-        case 26:
+        case WIRELESS_STATE_PORT_INIT:
+        case WIRELESS_STATE_SELF_DISCONNECTED:
             break;
     }
 }
@@ -339,16 +341,16 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
     switch (result->mCommand) {
         case 0:
             if (result->mResultCode != 0) {
-                work->mCallback(0x100, result);
+                work->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, result);
                 return;
             }
-            work->mCallback(21, result);
-            MBi_CheckWmErrcode(
-                29, WM_SetLifeTime(MBi_ChildCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
+            work->mCallback(MULTIBOOT_EVENT_STARTED, result);
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_SET_TIMEOUT, WM_SetLifeTime(MBi_ChildCallback, mbi_life_table_no,
+                                                                            mbi_life_cam, mbi_life_frame, mbi_life_mp));
             return;
-        case 29:
+        case WIRELESS_REQUEST_SET_TIMEOUT:
             if (result->mResultCode != 0) {
-                work->mCallback(0x100, result);
+                work->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, result);
                 return;
             }
             gScanParams.mScanBuf = work->mScanBuffer;
@@ -366,17 +368,17 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
             gScanParams.mBssid[5] = 0xff;
             work->mRepeatScan = 1;
             work->mScanChannelFlag = 1;
-            MBi_CheckWmErrcode(10, WM_StartScan(MBi_ChildCallback, &gScanParams));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_BEGIN_SEARCH, WM_StartScan(MBi_ChildCallback, &gScanParams));
             return;
-        case 10:
+        case WIRELESS_REQUEST_BEGIN_SEARCH:
             if (result->mResultCode != 0) {
-                work->mCallback(0x100, result);
+                work->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, result);
                 return;
             }
             switch (result->mReplyState) {
-                case 3:
+                case WIRELESS_STATE_SEARCH_NO_ACTION:
                     return;
-                case 5:
+                case WIRELESS_STATE_HOST_SIGHTED:
                     entries = work->mScanEntries;
                     for (entryNo = 0; entryNo < work->mScanEntryCount; entryNo++) {
                         if (IsSameMacAddress(result->mMacAddress, entries[entryNo].mMessage.mMacAddress)) {
@@ -396,7 +398,7 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
                         work->mLastScanEntry = entryNo;
                     }
                 done:
-                    work->mCallback(4, result);
+                    work->mCallback(MULTIBOOT_EVENT_HOST_FOUND, result);
                     if (work->mRepeatScan == 0) {
                         return;
                     }
@@ -405,10 +407,10 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
                             MBi_CommEnd();
                         }
                     }
-                    MBi_CheckWmErrcode(10, WM_StartScan(MBi_ChildCallback, &gScanParams));
+                    MBi_CheckWmErrcode(WIRELESS_REQUEST_BEGIN_SEARCH, WM_StartScan(MBi_ChildCallback, &gScanParams));
                     return;
-                case 4:
-                    work->mCallback(5, result);
+                case WIRELESS_STATE_SEARCH_EMPTY:
+                    work->mCallback(MULTIBOOT_EVENT_HOST_NOT_FOUND, result);
                     if (work->mRepeatScan == 0) {
                         return;
                     }
@@ -417,119 +419,119 @@ void MBi_ChildCallback(struct WirelessMessage *result) {
                             MBi_CommEnd();
                         }
                     }
-                    MBi_CheckWmErrcode(10, WM_StartScan(MBi_ChildCallback, &gScanParams));
+                    MBi_CheckWmErrcode(WIRELESS_REQUEST_BEGIN_SEARCH, WM_StartScan(MBi_ChildCallback, &gScanParams));
                     return;
                 default:
-                    work->mCallback(0x100, result);
+                    work->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, result);
                     return;
             }
-        case 11:
+        case WIRELESS_REQUEST_STOP_SEARCH:
             if (result->mResultCode != 0) {
-                work->mCallback(0x100, result);
+                work->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, result);
                 return;
             }
-            MBi_CheckWmErrcode(12, StartConnect(MBi_ChildCallback, work->mPInfo, 0));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_ENTER_HOST, StartConnect(MBi_ChildCallback, work->mPInfo, 0));
             return;
-        case 12:
+        case WIRELESS_REQUEST_ENTER_HOST:
             if (result->mResultCode != 0) {
                 work->mScanEntryCount = 0;
-                work->mCallback(11, result);
+                work->mCallback(MULTIBOOT_EVENT_CONNECT_FAILED, result);
                 return;
             }
             switch (result->mReplyState) {
-                case 6:
+                case WIRELESS_STATE_CHILD_SESSION_START:
                     work->mConnectedAids = 0;
                     work->mMPStarted = 1;
                     return;
-                case 7:
+                case WIRELESS_STATE_LINKED:
                     work->mMyAid = result->mOwnAid;
-                    work->mCallback(6, result);
+                    work->mCallback(MULTIBOOT_EVENT_CONNECTED_TO_PARENT, result);
                     work->mConnectedAids = 1;
                     if (WM_SetPortCallback(1, ProcessMultiBootChildPortMessage, 0) != 0) {
                         return;
                     }
-                    MBi_CheckWmErrcode(14,
+                    MBi_CheckWmErrcode(WIRELESS_REQUEST_BEGIN_EXCHANGE,
                                        WM_StartMPEx(MBi_ChildCallback, work->mReceiveBuffer, work->mReceiveBufferSize,
                                                     work->mSendBuffer, work->mSendBufferSize,
                                                     work->mContSend != 0 ? 0 : 1, 0, 0, 0, 1, 1));
                     return;
-                case 9:
-                    work->mCallback(10, result);
+                case WIRELESS_STATE_UNLINKED:
+                    work->mCallback(MULTIBOOT_EVENT_PARENT_DISCONNECTED, result);
                     work->mConnectedAids = 0;
                     work->mMPStarted = 0;
                     return;
-                case 26:
+                case WIRELESS_STATE_SELF_DISCONNECTED:
                     return;
                 default:
-                    work->mCallback(0x100, result);
+                    work->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, result);
                     return;
             }
-        case 14:
+        case WIRELESS_REQUEST_BEGIN_EXCHANGE:
             switch (result->mState) {
-                case 10:
+                case WIRELESS_STATE_EXCHANGE_BEGUN:
                     work->mMPStarted = 1;
                     if (MBi_IsSendEnabled() == 0) {
                         return;
                     }
-                    work->mCallback(25, 0);
+                    work->mCallback(MULTIBOOT_EVENT_SEND_READY, 0);
                     return;
-                case 12:
+                case WIRELESS_STATE_EXCHANGE_IGNORED_FIRST:
                     return;
-                case 13:
+                case WIRELESS_STATE_EXCHANGE_IGNORED_SECOND:
                     return;
                 default:
-                    work->mCallback(0x100, result);
+                    work->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, result);
                     return;
             }
-        case 15:
+        case WIRELESS_REQUEST_QUEUE_EXCHANGE_DATA:
             work->mDataQueued = 0;
             if (result->mResultCode == 0) {
-                work->mCallback(8, result);
-            } else if (result->mResultCode == 9) {
-                work->mCallback(41, result);
+                work->mCallback(MULTIBOOT_EVENT_CHILD_DATA_SENT, result);
+            } else if (result->mResultCode == WIRELESS_RESULT_NO_ANSWER) {
+                work->mCallback(MULTIBOOT_EVENT_CHILD_SEND_UNANSWERED, result);
             } else {
-                work->mCallback(18, result);
+                work->mCallback(MULTIBOOT_EVENT_CHILD_SEND_FAILED, result);
             }
             if (gWirelessWork->mEndStarted != 0) {
                 return;
             }
-            work->mCallback(25, 0);
+            work->mCallback(MULTIBOOT_EVENT_SEND_READY, 0);
             return;
-        case 1:
+        case WIRELESS_REQUEST_RESTART:
             if (result->mResultCode != 0) {
                 work->mEndStarted = 0;
-                work->mCallback(0x100, result);
+                work->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, result);
                 return;
             }
             work->mConnectedAids = 0;
             gWirelessWork->mMPStarted = 0;
-            MBi_CheckWmErrcode(2, WM_End(MBi_ChildCallback));
+            MBi_CheckWmErrcode(WIRELESS_REQUEST_CLOSE_STACK, WM_End(MBi_ChildCallback));
             return;
-        case 2:
+        case WIRELESS_REQUEST_CLOSE_STACK:
             if (result->mResultCode != 0) {
                 work->mEndStarted = 0;
-                work->mCallback(0x100, result);
+                work->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, result);
                 return;
             }
             ReportMbEnded(result);
             return;
-        case 21:
+        case WIRELESS_REQUEST_BEGIN_KEY_SHARE:
             if (MBi_IsSendEnabled() == 0) {
                 return;
             }
-            work->mCallback(25, 0);
+            work->mCallback(MULTIBOOT_EVENT_SEND_READY, 0);
             return;
-        case 0x80:
+        case WIRELESS_REQUEST_EVENT_REPORT:
             switch (result->mState) {
-                case 22:
+                case WIRELESS_STATE_EVENT_FATAL:
                     OS_Terminate();
                     break;
-                case 23:
+                case WIRELESS_STATE_EVENT_IGNORED:
                     break;
             }
             return;
         default:
-            work->mCallback(0x100, result);
+            work->mCallback(MULTIBOOT_EVENT_REQUEST_FAILED, result);
             return;
     }
 }
@@ -664,8 +666,8 @@ s32 MBi_StartCommon(void) {
     if (mbc->mIsStartedEx == 0) {
         do {
             result = WM_Initialize(gWMSysBuf, gWirelessWork->mWirelessCallback, gWirelessDmaNo);
-        } while (result == 4);
-        if (result != 2) {
+        } while (result == WIRELESS_RESULT_SWITCHED_OFF);
+        if (result != WIRELESS_CALL_QUEUED) {
             return 8;
         }
         WM_SetIndCallback(gWirelessWork->mWirelessCallback);
@@ -696,13 +698,13 @@ s32 MBi_StartParentCore(u16 channel) {
     MBi_SetChildMPMaxSize(gWirelessWork->mReceiveDataSize);
     MBi_SetParentPieceBuffer(&mbc->mReqDataBuf);
     for (i = 0; i < MULTIBOOT_MAX_CHILDREN; i++) {
-        mbc->mPCommState[i] = 0;
+        mbc->mPCommState[i] = MULTIBOOT_PARENT_NONE;
         mbc->mChildEntryIndex[i] = -1;
     }
     mbc->mEntryCount = 0;
     MIi_CpuClear16(0, mbc->mFiles, sizeof(mbc->mFiles));
     MI_CpuFill8(mbc->mReq2child, 0, MULTIBOOT_MAX_CHILDREN * 2);
-    gWirelessWork->mMode = 1;
+    gWirelessWork->mMode = MULTIBOOT_MODE_PARENT;
     gWirelessWork->mCallback = (void (*)(s32, void *)) MBi_CommParentCallback;
     gWirelessWork->mWirelessCallback = MBi_ParentCallback;
     gWirelessWork->mParentParameter.mParentMaxSize = gWirelessWork->mSendDataSize;
@@ -726,8 +728,8 @@ s32 MBi_CallReset(void) {
     s32 result;
 
     result = WM_Reset(gWirelessWork->mWirelessCallback);
-    MBi_CheckWmErrcode(1, result);
-    if (result == 2) {
+    MBi_CheckWmErrcode(WIRELESS_REQUEST_RESTART, result);
+    if (result == WIRELESS_CALL_QUEUED) {
         result = 0;
     }
     return result;
@@ -794,7 +796,7 @@ void MB_DisconnectChild(u32 childIndex) {
     MI_CpuFill8(&mbc->mChildggid[slot], 0, 4);
     MI_CpuFill8(&mbc->mChildUser[slot], 0, 22);
     MBi_ClearParentPieceBuffer(childIndex);
-    mbc->mReq2child[slot] = 0;
+    mbc->mReq2child[slot] = MULTIBOOT_CHILD_REQUEST_NONE;
     entryIndex = mbc->mChildEntryIndex[slot];
     if (entryIndex != -1) {
         GetEntryWork((u8) entryIndex)->mFiles[0].mGameinfoChildBmp &= ~(1 << childIndex);
@@ -807,7 +809,7 @@ void MB_DisconnectChild(u32 childIndex) {
         mbc->mChildNum--;
         mbc->mChildEntryBmp &= ~childBit;
     }
-    mbc->mPCommState[slot] = 0;
+    mbc->mPCommState[slot] = MULTIBOOT_PARENT_NONE;
 }
 
 void MBi_SetMaxScanTime(s32 maxChannelTime) {
@@ -818,7 +820,7 @@ s32 MBi_SetMPData(WMCallback callback, void *data, u16 dataSize, u16 unusedValue
     s32 result;
 
     result = WM_SetMPDataToPortEx(callback, 0, data, dataSize, childMask, 1, 3);
-    MBi_CheckWmErrcode(0xf, result);
+    MBi_CheckWmErrcode(WIRELESS_REQUEST_QUEUE_EXCHANGE_DATA, result);
     return result;
 }
 
@@ -833,19 +835,19 @@ int MBi_SendMP(void *data, u32 size, u32 childMask) {
         return 1;
     }
     switch (work->mMode) {
-        case 1:
+        case MULTIBOOT_MODE_PARENT:
             result = MBi_SetMPData(work->mWirelessCallback, data, sizeHalfword, work->mContSend == 0 ? 1000 : 0,
                                    childMaskHalfword);
-            if (result == 2) {
+            if (result == WIRELESS_CALL_QUEUED) {
                 gWirelessWork->mDataQueued = 1;
             }
-            return result == 2 ? 0 : result;
-        case 2:
+            return result == WIRELESS_CALL_QUEUED ? 0 : result;
+        case MULTIBOOT_MODE_CHILD:
             result = MBi_SetMPData(MBi_ChildCallback, data, sizeHalfword, 0, childMaskHalfword);
-            if (result == 2) {
+            if (result == WIRELESS_CALL_QUEUED) {
                 gWirelessWork->mDataQueued = 1;
             }
-            return result == 2 ? 0 : result;
+            return result == WIRELESS_CALL_QUEUED ? 0 : result;
     }
     return 1;
 }
@@ -896,10 +898,10 @@ s32 MBi_IsStarted(void) {
 void MBi_CheckWmErrcode(s32 command, s32 resultCode) {
     struct MBiErrorReport report;
 
-    if (resultCode == 2 || resultCode == 0) {
+    if (resultCode == WIRELESS_CALL_QUEUED || resultCode == 0) {
         return;
     }
     report.mCommand = command;
     report.mResultCode = resultCode;
-    gWirelessWork->mCallback(0xff, &report);
+    gWirelessWork->mCallback(MULTIBOOT_EVENT_REQUEST_REFUSED, &report);
 }

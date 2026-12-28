@@ -176,11 +176,12 @@ s32 CBackupBase::TryReadByte() {
     CARD_LockBackup((u16) mLockId);
     isType1 = (GetCardCommandType() & 0xff) == 1;
     if (isType1 != FALSE) {
-        result = CARDi_RequestStreamCommand(0, byte, 1, NULL, NULL, 0, 6, 1, 0);
+        result = CARDi_RequestStreamCommand(0, byte, 1, NULL, NULL, 0, CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
     } else {
         isType2 = (GetCardCommandType() & 0xff) == 2;
         if (isType2 != FALSE) {
-            result = CARDi_RequestStreamCommand(0, byte, 1, NULL, NULL, 0, 6, 1, 0);
+            result =
+                CARDi_RequestStreamCommand(0, byte, 1, NULL, NULL, 0, CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
         }
     }
     mResultCode = CARD_GetResultCode();

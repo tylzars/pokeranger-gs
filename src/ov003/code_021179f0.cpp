@@ -41,9 +41,9 @@ void CSkyGameScene::InitGraphics() {
     GX_SetGraphicsMode(1, 0, 1);
     gDisplaySystem.InitTexturePool(7);
     gDisplaySystem.InitPalettePool(0x20);
-    GX_SetBankForBG(8);
-    GX_SetBankForBGExtPltt(0x40);
-    GX_SetBankForOBJ(0x10);
+    GX_SetBankForBG(VRAM_BANK_D);
+    GX_SetBankForBGExtPltt(VRAM_BANK_G);
+    GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x400;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x500;
@@ -52,8 +52,8 @@ void CSkyGameScene::InitGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     GX_SetVisiblePlane(0x15);
-    GX_SetBankForSubOBJ(0x100);
-    GX_SetBankForSubBG(0x80);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
+    GX_SetBankForSubBG(VRAM_BANK_H);
     GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;

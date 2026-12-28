@@ -65,14 +65,14 @@ CCommuScene::~CCommuScene() {
 void CCommuScene::InitGraphics() {
     gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 3, 0);
-    GX_SetBankForTex(0);
-    GX_SetBankForTexPltt(0);
-    GX_SetBankForBG(4);
+    GX_SetBankForTex(VRAM_BANK_NONE);
+    GX_SetBankForTexPltt(VRAM_BANK_NONE);
+    GX_SetBankForBG(VRAM_BANK_C);
     GX_DisableBankForBG();
-    GX_SetBankForBG(3);
-    GX_SetBankForOBJ(0x10);
-    GX_SetBankForSubBG(0x180);
-    GX_SetBankForSubOBJ(0);
+    GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
+    GX_SetBankForOBJ(VRAM_BANK_E);
+    GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
+    GX_SetBankForSubOBJ(VRAM_BANK_NONE);
     GX_SetOBJVRamModeChar(0x10);
     BgControl bgControl;
     struct BgControlParams bgParams;

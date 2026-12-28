@@ -54,7 +54,7 @@ void InitTransferBuffers(void) {
         gTransferState.mWork->mAwaitingStart[i] = 1;
         gTransferState.mWork->mSkipFirst[i] = 1;
         gTransferState.mWork->mRecvKeys[i] = 0;
-        gTransferState.mWork->mRecvCommand[i].mCommand = 0xee;
+        gTransferState.mWork->mRecvCommand[i].mCommand = SESSION_COMMAND_NONE;
         gTransferState.mWork->mRecvCommand[i].mSize = 0xffff;
         gTransferState.mWork->mRecvCommand[i].mBuf = 0;
         gTransferState.mWork->mRecvCommand[i].mReceivedSize = 0;
@@ -62,14 +62,14 @@ void InitTransferBuffers(void) {
     }
     gTransferState.mWork->mUnansweredSendCount = 0;
     gTransferState.mWork->mUnused62c = 1;
-    gTransferState.mWork->mParentRecvCommand.mCommand = 0xee;
+    gTransferState.mWork->mParentRecvCommand.mCommand = SESSION_COMMAND_NONE;
     gTransferState.mWork->mParentRecvCommand.mSize = 0xffff;
     gTransferState.mWork->mParentRecvCommand.mBuf = 0;
     gTransferState.mWork->mParentRecvCommand.mReceivedSize = 0;
     gTransferState.mWork->mAwaitingParentStart = 1;
     gTransferState.mWork->mFirstSend = 1;
-    gSendStates.mParentSendState = 4;
-    gSendStates.mSendState = 4;
+    gSendStates.mParentSendState = SEND_STATE_DONE;
+    gSendStates.mSendState = SEND_STATE_DONE;
     ClearCommandQueue(&gTransferState.mWork->mSendQueue);
     ClearCommandQueue(&gTransferState.mWork->mParentSendQueue);
     gTransferState.mWork->mUnused684 = 0;
@@ -120,13 +120,13 @@ void ResetTransferBuffers(void) {
         gTransferState.mWork->mAwaitingStart[i] = 1;
         gTransferState.mWork->mSkipFirst[i] = 1;
         gTransferState.mWork->mRecvKeys[i] = 0;
-        gTransferState.mWork->mRecvCommand[i].mCommand = 0xee;
+        gTransferState.mWork->mRecvCommand[i].mCommand = SESSION_COMMAND_NONE;
         gTransferState.mWork->mRecvCommand[i].mSize = 0xffff;
         gTransferState.mWork->mRecvCommand[i].mBuf = 0;
         gTransferState.mWork->mRecvCommand[i].mReceivedSize = 0;
     }
     gTransferState.mWork->mUnused62c = 1;
-    gTransferState.mWork->mParentRecvCommand.mCommand = 0xee;
+    gTransferState.mWork->mParentRecvCommand.mCommand = SESSION_COMMAND_NONE;
     gTransferState.mWork->mParentRecvCommand.mSize = 0xffff;
     gTransferState.mWork->mParentRecvCommand.mBuf = 0;
     gTransferState.mWork->mParentRecvCommand.mReceivedSize = 0;
@@ -148,7 +148,7 @@ void ResetTransferAid(s32 aid) {
     InitRingBuffer(&gTransferState.mWork->mRecvRing[aid],
                    gTransferState.mWork->mRecvRingData + aid * gTransferState.mWork->mRingSize,
                    gTransferState.mWork->mRingSize);
-    gTransferState.mWork->mRecvCommand[aid].mCommand = 0xee;
+    gTransferState.mWork->mRecvCommand[aid].mCommand = SESSION_COMMAND_NONE;
     gTransferState.mWork->mRecvCommand[aid].mSize = 0xffff;
     gTransferState.mWork->mRecvCommand[aid].mBuf = 0;
     gTransferState.mWork->mRecvCommand[aid].mReceivedSize = 0;
@@ -183,19 +183,19 @@ void UpdateRelayState(void) {
 
     isChanged = 0;
     if (GetOwnAid() == 0) {
-        if (gSendStates.mParentSendState != 4) {
+        if (gSendStates.mParentSendState != SEND_STATE_DONE) {
             return;
         }
     } else {
-        if (gSendStates.mSendState != 4) {
+        if (gSendStates.mSendState != SEND_STATE_DONE) {
             return;
         }
     }
-    if (gTransferState.mWork->mRelayState == 2) {
-        gTransferState.mWork->mRelayState = 0;
+    if (gTransferState.mWork->mRelayState == RELAY_STATE_TURNING_OFF) {
+        gTransferState.mWork->mRelayState = RELAY_STATE_OFF;
         isChanged = 1;
     }
-    if (gTransferState.mWork->mRelayState == 3) {
+    if (gTransferState.mWork->mRelayState == RELAY_STATE_TURNING_ON) {
         isChanged = 1;
         gTransferState.mWork->mRelayState = isChanged;
     }
@@ -207,11 +207,11 @@ void UpdateRelayState(void) {
 
 void RequestRelayMode(s32 requestedMode) {
     u8 relayState = gTransferState.mWork->mRelayState;
-    if (relayState == 0 && requestedMode == 1) {
-        gTransferState.mWork->mRelayState = 3;
-    } else if (relayState == 1 && requestedMode == 0) {
-        gTransferState.mWork->mRelayState = 2;
+    if (relayState == RELAY_STATE_OFF && requestedMode == RELAY_STATE_ON) {
+        gTransferState.mWork->mRelayState = RELAY_STATE_TURNING_ON;
+    } else if (relayState == RELAY_STATE_ON && requestedMode == RELAY_STATE_OFF) {
+        gTransferState.mWork->mRelayState = RELAY_STATE_TURNING_OFF;
     }
 }
 
-struct SendStates gSendStates = {4, 4};
+struct SendStates gSendStates = {SEND_STATE_DONE, SEND_STATE_DONE};

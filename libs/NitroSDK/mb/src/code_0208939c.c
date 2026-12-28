@@ -1,19 +1,20 @@
 #include "code_0208939c.h"
 #include "code_020888b0.h"
+#include "multiboot_file_register.h"
 
 s32 MBi_IsAbleToRecv(s32 rangeIndex, u32 address, u32 size) {
     switch (MBi_defaultLoadSegList[rangeIndex]) {
-        case 2:
+        case MULTIBOOT_SEGMENT_HEADER_AREA:
             if (address >= 0x27ffe00 && address + size <= 0x27fff60) {
                 return 1;
             }
             break;
-        case 0:
+        case MULTIBOOT_SEGMENT_MAIN_RAM:
             if (address >= 0x2000000 && address + size <= 0x22c0000) {
                 return 1;
             }
             break;
-        case 1:
+        case MULTIBOOT_SEGMENT_SUB_RAM:
             if (address >= 0x22c0000 && address + size <= 0x2300000) {
                 return 1;
             }
@@ -31,10 +32,10 @@ s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size) {
     u32 end;
 
     switch (MBi_defaultLoadSegList[rangeIndex]) {
-        case 0:
-        case 2:
+        case MULTIBOOT_SEGMENT_MAIN_RAM:
+        case MULTIBOOT_SEGMENT_HEADER_AREA:
             return MBi_IsAbleToRecv(rangeIndex, address, size);
-        case 1:
+        case MULTIBOOT_SEGMENT_SUB_RAM:
             if (address >= 0x2000000 && address < 0x23fe800) {
                 end = address + size;
                 if (address < 0x2300000) {

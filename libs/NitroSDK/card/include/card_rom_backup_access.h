@@ -5,6 +5,20 @@
 // Callback of a card or backup transfer; it is called with the argument stored beside it.
 typedef void (*CARDCallback)(void *arg);
 
+// The request types of the card requests (CARDiCommon.mReqType and the reqType argument)
+#define CARD_REQUEST_INIT 0
+#define CARD_REQUEST_IDENTIFY 2
+#define CARD_REQUEST_READ_BACKUP 6
+#define CARD_REQUEST_WRITE_BACKUP_TYPE_2 7
+#define CARD_REQUEST_WRITE_BACKUP_TYPE_1 8
+#define CARD_REQUEST_VERIFY_BACKUP 9
+#define CARD_REQUEST_BY_SECTOR 0xb
+#define CARD_REQUEST_BY_PAGE 0xf
+// CARDiCommon.mReqMode: how CARDi_RequestStreamCommandCore moves the data
+#define CARD_STREAM_READ 0
+#define CARD_STREAM_WRITE 1
+#define CARD_STREAM_WRITE_VERIFY 2
+#define CARD_STREAM_DIRECT 3
 typedef enum RomAccessResult {
     ACCESS_RESULT_OK = 0,
     ACCESS_RESULT_1,

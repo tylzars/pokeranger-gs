@@ -29,7 +29,7 @@ void SendOwnPlayerRecord(void) {
 
     aid = GetOwnAid();
     OS_GetMacAddress(gPlayerTable->mPlayers[aid].mMacAddress);
-    QueueCommandCopy(3, gPlayerTable->mPlayers[aid].pad_00, sizeof(struct PlayerEntry));
+    QueueCommandCopy(SESSION_COMMAND_PLAYER_RECORD, gPlayerTable->mPlayers[aid].pad_00, sizeof(struct PlayerEntry));
 }
 
 s32 GetPlayerRecordSize(void) {
@@ -53,9 +53,9 @@ void ReceivePlayerRecordForAid(s32 aid, s32 size, struct PlayerEntry *player) {
     MI_CpuCopy8(player, &gPlayerTable->mPlayers[player->mAid], sizeof(struct PlayerEntry));
     gPlayerTable->mLastAid = player->mAid;
     if (gPlayerTable->mPlayerState[gPlayerTable->mLastAid] < 2) {
-        gPlayerTable->mPlayerState[gPlayerTable->mLastAid] = 1;
+        gPlayerTable->mPlayerState[gPlayerTable->mLastAid] = PLAYER_STATE_JOINED;
         if (gPlayerTable->mLastAid == GetOwnAid()) {
-            gPlayerTable->mPlayerState[gPlayerTable->mLastAid] = 3;
+            gPlayerTable->mPlayerState[gPlayerTable->mLastAid] = PLAYER_STATE_OWN;
         }
     }
 }
@@ -70,9 +70,9 @@ void ReceivePlayerRecord(s32 aid, s32 size, struct PlayerEntry *player) {
     }
     MI_CpuCopy8(player, &gPlayerTable->mPlayers[aid], sizeof(struct PlayerEntry));
     SetLinkMacAddress(gPlayerTable->mPlayers[aid].mMacAddress, aid);
-    gPlayerTable->mPlayerState[aid] = 1;
+    gPlayerTable->mPlayerState[aid] = PLAYER_STATE_JOINED;
     if (aid == GetOwnAid()) {
-        gPlayerTable->mPlayerState[aid] = 3;
+        gPlayerTable->mPlayerState[aid] = PLAYER_STATE_OWN;
     } else {
         gPlayerTable->mHasOtherPlayer = 1;
     }
@@ -80,7 +80,7 @@ void ReceivePlayerRecord(s32 aid, s32 size, struct PlayerEntry *player) {
 
 void ResetPlayerSlot(s32 aid) {
     InitPlayerData(gPlayerTable->mPlayerData[aid]);
-    gPlayerTable->mPlayerState[aid] = 0;
+    gPlayerTable->mPlayerState[aid] = PLAYER_STATE_EMPTY;
 }
 
 void ResetDisconnectedPlayerSlots(void) {
@@ -88,7 +88,8 @@ void ResetDisconnectedPlayerSlots(void) {
 
     if (gPlayerTable != 0 && CountConnectedAids() != 0) {
         for (i = 0; i < 8; i++) {
-            if (IsAidConnected(i) == 0 && (i != 0 || IsAlone() == 0) && gPlayerTable->mPlayerState[i] != 0) {
+            if (IsAidConnected(i) == 0 && (i != 0 || IsAlone() == 0) &&
+                gPlayerTable->mPlayerState[i] != PLAYER_STATE_EMPTY) {
                 ResetPlayerSlot(i);
             }
         }

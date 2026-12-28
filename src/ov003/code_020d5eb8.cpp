@@ -40,8 +40,8 @@ void CCaptureUpperNormalScreen::InitDisplay() {
     struct BgControlParams params;
 
     GXS_SetGraphicsMode(1);
-    GX_SetBankForSubBG(0x80);
-    GX_SetBankForSubOBJ(0x100);
+    GX_SetBankForSubBG(VRAM_BANK_H);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(5);
     params.SetDefaults();
@@ -215,8 +215,8 @@ void CCaptureUpperNormalScreen::ReleaseScreen() {
     gMessageFiles.Unload(0x10000ea);
     gMessageFiles.Unload(0x100010c);
     GXS_SetGraphicsMode(0);
-    GX_SetBankForSubBG(0x80);
-    GX_SetBankForSubOBJ(0x100);
+    GX_SetBankForSubBG(VRAM_BANK_H);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetVisiblePlane(0x1);
 }
 

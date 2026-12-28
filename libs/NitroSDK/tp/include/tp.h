@@ -26,6 +26,13 @@ typedef struct {
     /* 06 */ s16 yDotSize;
 } TPCalibrateParam;
 
+// The touch panel requests; bit 1 << command of TOUCH_FLAG_* and of the busy and error flags stands for each
+#define TOUCH_COMMAND_SAMPLING 0
+#define TOUCH_COMMAND_AUTO_ON 1
+#define TOUCH_COMMAND_AUTO_OFF 2
+// The state of the touch panel
+#define TOUCH_STATE_READY 0
+#define TOUCH_STATE_AUTO_SAMPLING 2
 #define TP_PXI_TAG 6
 
 // Touch sample as the other processor writes it into shared memory.

@@ -69,8 +69,8 @@ void CSignMemoListState::Enter(CSignMemoContext *context) {
 
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
-    GX_SetBankForBG(2);
-    GX_SetBankForOBJ(0x10);
+    GX_SetBankForBG(VRAM_BANK_B);
+    GX_SetBankForOBJ(VRAM_BANK_E);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;

@@ -13,13 +13,14 @@
 #include "code_022ac924.h"
 #include "code_022ac5a0.h"
 #include "code_0226d6a4.h"
+#include "code_022a9fb4.h"
 
 WCMCpsifWork gWcmCpsifWork;
 
 void WCMi_InitCpsif(void) {
     if (gWcmCpsifWork.mInitialized == 0) {
         gWcmCpsifWork.mInitialized = 1;
-        gWcmCpsifWork.mSendResult = 0;
+        gWcmCpsifWork.mSendResult = WIRELESS_RESULT_SUCCEEDED;
         gWcmCpsifWork.mSendQ.mTail = 0;
         gWcmCpsifWork.mSendQ.mHead = 0;
         OS_InitMutex(&gWcmCpsifWork.mSendMutex);
@@ -43,7 +44,7 @@ void WCMi_CpsifSendNullPacket(void) {
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED && work->mResetting != 1) {
         if (WcmCpsifTryLockMutexInIRQ(&gWcmCpsifWork.mSendMutex) != 0) {
             if (WM_SetDCFData((void (*)(struct WirelessMessage *)) WcmCpsifKACallback, work->mBssDesc.mBssid,
-                              work->mSendBuf, 0) != 2) {
+                              work->mSendBuf, 0) != WIRELESS_CALL_QUEUED) {
                 WcmCpsifUnlockMutexInIRQ(&gWcmCpsifWork.mSendMutex);
             }
         }
@@ -108,7 +109,7 @@ s32 SendDcfDataParts(s32 destMac, s32 header, s32 headerLength, s32 body, s32 bo
         OS_RestoreInterrupts(interruptState);
         return -1;
     }
-    if (work->mPhase != 9 || work->mResetting == 1) {
+    if (work->mPhase != WIFI_LINK_PHASE_CONNECTED || work->mResetting == 1) {
         OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
         OS_RestoreInterrupts(interruptState);
         return -4;
@@ -120,27 +121,27 @@ s32 SendDcfDataParts(s32 destMac, s32 header, s32 headerLength, s32 body, s32 bo
     totalLength = headerLength + bodyLength;
     result = WM_SetDCFData(WcmCpsifWmCallback, destMac, work->mSendBuf, (u16) totalLength);
     switch (result) {
-        case 0:
-        case 1:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
+        case WIRELESS_RESULT_SUCCEEDED:
+        case WIRELESS_RESULT_REFUSED:
+        case WIRELESS_RESULT_BAD_PHASE:
+        case WIRELESS_RESULT_SWITCHED_OFF:
+        case WIRELESS_RESULT_NOT_SET_UP:
+        case WIRELESS_RESULT_BAD_INPUT:
+        case WIRELESS_RESULT_NO_REMOTE:
+        case WIRELESS_RESULT_PIPE_ERROR:
         default:
             OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
             OS_RestoreInterrupts(interruptState);
             return -5;
-        case 2:
+        case WIRELESS_CALL_QUEUED:
             OS_SleepThread(&gWcmCpsifWork.mSendQ);
             switch (gWcmCpsifWork.mSendResult) {
-                case 1:
+                case WIRELESS_RESULT_REFUSED:
                 default:
                     OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
                     OS_RestoreInterrupts(interruptState);
                     return -5;
-                case 0:
+                case WIRELESS_RESULT_SUCCEEDED:
                     OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
                     OS_RestoreInterrupts(interruptState);
                     return totalLength;

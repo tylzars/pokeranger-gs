@@ -11,6 +11,8 @@
 #include "code_0229e60c.h"
 #include "tcp_ip_stack.h"
 #include "socket_runtime.h"
+#include "code_0229f9f4.h"
+#include "code_0229e1f4.h"
 
 s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet) {
     SOCLiCommandRead *command = (SOCLiCommandRead *) packet;
@@ -34,16 +36,16 @@ s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet) {
         if (cpsLength - consumed > 0) {
             break;
         }
-        if (SOCL_SocketIsTCP(sockObj) != 0 && sockObj->mCps.mState != 4) {
+        if (SOCL_SocketIsTCP(sockObj) != 0 && sockObj->mCps.mState != SOCKET_STATE_ESTABLISHED) {
             cpsData = 0;
             break;
         }
         OS_Sleep(10);
     }
-    if ((sockObj->mStatusFlags & 0x80) != 0) {
+    if ((sockObj->mStatusFlags & SOCKET_STATUS_WRITE_FAILED) != 0) {
         return -0xf;
     }
-    if (sockObj->mFlagMode == 4) {
+    if (sockObj->mFlagMode == SOCKET_MODE_STREAM_READ_COMMAND) {
         if (cpsData == 0) {
             return 0;
         }
@@ -80,7 +82,7 @@ s32 SOCLi_ConsumeBuffer(SOCLSocket *socket) {
     if (consumed < consumedMin) {
         return 0;
     }
-    cmdPacket = SOCLi_CreateCommandPacket((SOCLiCommandHandler) SOCLi_ConsumeCallBack, socket, 0);
+    cmdPacket = SOCLi_CreateCommandPacket((SOCLiCommandHandler) SOCLi_ConsumeCallBack, socket, SOCKET_COMMAND_NO_WAIT);
     if (!cmdPacket) {
         return -0x21;
     }

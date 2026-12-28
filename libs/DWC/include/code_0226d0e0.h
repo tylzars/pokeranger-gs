@@ -19,6 +19,8 @@ typedef struct WifiReportArgument {
     /* 08 */ s32 mReportCode;
 } WifiReportArgument;
 
+// ACFL.mState of an access point that has not been tried
+#define AUTO_CONNECT_FIND_UNTRIED 0
 enum {
     AUTO_CONNECT_FIND_FAILED = 1,
     AUTO_CONNECT_FIND_TEST_LINK_DOWN = 2,

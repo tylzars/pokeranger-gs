@@ -31,7 +31,7 @@ CSignMemoOverwriteState::CSignMemoOverwriteState() {}
 void CSignMemoOverwriteState::Enter(CSignMemoContext *context) {
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
-    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubOBJ(VRAM_BANK_D);
     GXS_SetVisiblePlane(0x10);
     CSignMemoInputState::Enter(context);
     mCaptureBank = 2;
@@ -66,7 +66,7 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             PrintResultTexts();
             GX_SetVisiblePlane(0x7);
             GX_ResetBankForSubBG();
-            GX_SetBankForLCDC(4);
+            GX_SetBankForLCDC(VRAM_BANK_C);
             mCaptureFlags |= 1;
             mState = SIGN_MEMO_STEP_CAPTURE;
             break;
@@ -75,7 +75,7 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             if (isCapturing != FALSE) {
                 return;
             }
-            GX_SetBankForSubBG(4);
+            GX_SetBankForSubBG(VRAM_BANK_C);
             (mActorManage.GetActor(1))->Disable();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x4);

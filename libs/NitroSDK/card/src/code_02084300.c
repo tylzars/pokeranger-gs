@@ -6,6 +6,7 @@
 #include "code_0207b834.h"
 #include "code_02084568.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "card_rom_backup_access.h"
 
 CardPullout gCardPullout;
 
@@ -46,7 +47,7 @@ int CARDi_Request(CARDiCommon *common, u32 reqType, int tries) {
                 OS_SpinWait(100);
             } while (!PXI_IsCallbackReady(CARD_PXI_TAG, 1));
         }
-        CARDi_Request(common, 0, 1);
+        CARDi_Request(common, CARD_REQUEST_INIT, 1);
     }
     DC_FlushRange(common->mCmd, 0x60);
     DC_WaitWriteBufferEmpty();
@@ -66,14 +67,14 @@ int CARDi_Request(CARDiCommon *common, u32 reqType, int tries) {
         }
         OS_RestoreInterrupts(enabled);
         DC_InvalidateRange(common->mCmd, 0x60);
-        if (common->mCmd->mResult != 4) {
+        if (common->mCmd->mResult != ACCESS_RESULT_AGAIN) {
             break;
         }
         if (--tries <= 0) {
             break;
         }
     }
-    return common->mCmd->mResult == 0;
+    return common->mCmd->mResult == ACCESS_RESULT_OK;
 }
 
 // Installs CARDi_PulledOutCallback on tag 14 and clears the user callback.

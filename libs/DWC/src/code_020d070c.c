@@ -5,35 +5,36 @@
 #include "code_020d00c0.h"
 #include "code_020d0164.h"
 #include "ov027/code_020d00c0_ov027.h"
+#include "main/code_02049d20.h"
 
 void ReceiveBeaconInitReply(struct WirelessMessage *message) {
     s32 result;
 
     if (message->mResultCode != 0) {
         SetBeaconError(message->mResultCode);
-        SetBeaconState(0xa);
+        SetBeaconState(WH_SYSSTATE_FATAL);
         return;
     }
     result = WM_SetIndCallback(ReceiveBeaconIndication);
     if (result != 0) {
         SetBeaconError(result);
-        SetBeaconState(0xa);
+        SetBeaconState(WH_SYSSTATE_FATAL);
         return;
     }
-    SetBeaconState(1);
+    SetBeaconState(WH_SYSSTATE_IDLE);
     gBeaconDownloadControl.mRadioInitialized = 1;
     StartBeaconSearch();
 }
 
 s32 StopBeaconRadio(void) {
-    if (gBeaconDownloadControl.mBeaconDownload->mState != 1) {
+    if (gBeaconDownloadControl.mBeaconDownload->mState != WH_SYSSTATE_IDLE) {
         OS_Terminate();
     }
-    SetBeaconState(3);
-    if (WM_End(ReceiveBeaconEndReply) != 2) {
-        SetBeaconState(9);
+    SetBeaconState(WH_SYSSTATE_BUSY);
+    if (WM_End(ReceiveBeaconEndReply) != WIRELESS_CALL_QUEUED) {
+        SetBeaconState(WH_SYSSTATE_ERROR);
         if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != NULL) {
-            gBeaconDownloadControl.mBeaconDownload->mEventCallback(4);
+            gBeaconDownloadControl.mBeaconDownload->mEventCallback(BEACON_DOWNLOAD_EVENT_FAILED);
         }
         return 0;
     }
@@ -41,7 +42,7 @@ s32 StopBeaconRadio(void) {
 }
 
 s32 StopBeaconDownload(void) {
-    if (gBeaconDownloadControl.mBeaconDownload->mState == 1) {
+    if (gBeaconDownloadControl.mBeaconDownload->mState == WH_SYSSTATE_IDLE) {
         return StopBeaconRadio();
     }
     return ResetBeaconRadio();

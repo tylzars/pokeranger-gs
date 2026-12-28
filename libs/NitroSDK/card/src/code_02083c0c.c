@@ -13,6 +13,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02079d64.h"
 #include "memory_protection.h"
+#include "card_rom_backup_access.h"
 
 u8 gRomBaseOffset[0x20];
 CARDRomStat gRomReadState __attribute__((aligned(32)));
@@ -80,7 +81,7 @@ void CARDi_OnReadCard(void) {
         OS_ResetRequestIrqMask(CARD_IRQ_MASK);
         common = (CARDiCommon *) (u8 *) &gAccessState;
         CARDi_CheckPulledOutCore(CARDi_ReadRomIDCore());
-        common->mCmd->mResult = 0;
+        common->mCmd->mResult = ACCESS_RESULT_OK;
         fn = common->mCallback;
         callbackArg = common->mCallbackArg;
         enabled = OS_DisableInterrupts();
@@ -231,7 +232,7 @@ void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
     }
     common = &gAccessState;
     CARDi_CheckPulledOutCore(CARDi_ReadRomIDCore());
-    common->mCmd->mResult = 0;
+    common->mCmd->mResult = ACCESS_RESULT_OK;
     fn = common->mCallback;
     arg = common->mCallbackArg;
     enabled = OS_DisableInterrupts();

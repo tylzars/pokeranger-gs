@@ -126,7 +126,7 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
                     case NVRAM_STATE_WRITE_ENABLE:
                         nv_state = NVRAM_STATE_CHECK_WRITE_ENABLED;
                         break;
-                    case 3:
+                    case NVRAM_STATE_PAGE_WRITE:
                         nv_state = NVRAM_STATE_WAIT_WRITE_DONE;
                         break;
                     case NVRAM_STATE_CHECK_WRITE_ENABLED:

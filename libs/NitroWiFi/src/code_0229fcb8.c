@@ -5,12 +5,13 @@
 
 SOCLSocket *SOCLiSocketList;
 SOCLSocket *SOCLiSocketListTrash;
-SOCLSocketParam gUdpSendSocketParam = {2, 0, 0, 0, 0x5ea, 0, 0, 0x6eb, 0, {0, 0, 0}, {0x800, 0xd, 0x20}};
+SOCLSocketParam gUdpSendSocketParam = {
+    SOCKET_MODE_DATAGRAM_SEND, SOCKET_COMMAND_NO_WAIT, 0, 0, 0x5ea, 0, 0, 0x6eb, 0, {0, 0, 0}, {0x800, 0xd, 0x20}};
 SOCLSocketParam SOCLSocketParamTCP = {
-    SOCKET_MODE_STREAM, 1, 0, 0, 0x466, 0, 0, 0x861, 0, {0x800, 0xc, 0x20}, {0x800, 0xd, 0x20},
+    SOCKET_MODE_STREAM, SOCKET_COMMAND_WAIT_REPLY, 0, 0, 0x466, 0, 0, 0x861, 0, {0x800, 0xc, 0x20}, {0x800, 0xd, 0x20},
 };
 SOCLSocketParam SOCLSocketParamUDP = {
-    SOCKET_MODE_DATAGRAM_RECEIVE, 1, 0x5c0, 1, 0, 0, 0, 0, 0x800, {0x800, 0xc, 0x20}, {0, 0, 0},
+    SOCKET_MODE_DATAGRAM_RECEIVE, SOCKET_COMMAND_WAIT_REPLY, 0x5c0, 1, 0, 0, 0, 0, 0x800, {0x800, 0xc, 0x20}, {0, 0, 0},
 };
 
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket) {

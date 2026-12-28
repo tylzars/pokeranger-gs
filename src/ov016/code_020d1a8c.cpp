@@ -39,8 +39,8 @@ void CFieldMenuSuspendScene::InitGraphics() {
     GX_SetGraphicsMode(1, 0, 1);
     gDisplaySystem.InitTexturePool(0xf);
     gDisplaySystem.InitPalettePool(0x40);
-    GX_SetBankForOBJ(0x10);
-    GX_SetBankForBG(0x20);
+    GX_SetBankForOBJ(VRAM_BANK_E);
+    GX_SetBankForBG(VRAM_BANK_F);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     InitPartyListSubScreen(&mPartyList);
     GX_SetVisiblePlane(0x12);

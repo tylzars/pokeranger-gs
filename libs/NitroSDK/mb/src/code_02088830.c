@@ -16,7 +16,7 @@ u32 MB_GetSegmentLength(FSFile *file) {
         if ((u32) FS_ReadFile(file, &buf, 96) >= 96) {
             hdr = &buf;
         }
-        FS_SeekFile(file, off, 0);
+        FS_SeekFile(file, off, FS_SEEK_FROM_START);
     } else {
         hdr = (RomHeaderStart *) 0x027ffe00;
     }

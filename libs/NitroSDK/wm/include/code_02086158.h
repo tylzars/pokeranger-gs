@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_02085794.h"
 
+// MpStartParam.mMask: the fields that the request sets
+#define WIRELESS_MP_PARAM_FREQUENCIES 3
+#define WIRELESS_MP_PARAM_FIXED_FREQUENCY 4
+#define WIRELESS_MP_PARAM_MODE_OPTIONS 0x1e00
 // The options block of WM_StartMPEx.
 struct MpStartParam {
     /* 0 */ s32 mMask;

@@ -3,17 +3,18 @@
 #include "code_020d63f8.h"
 #include "code_02085854.h"
 #include "ov027/code_020d57fc.h"
+#include "main/code_02049d20.h"
 
 s32 WhStartInitialize(void) {
     s32 result;
 
-    WhSetSysState(3);
+    WhSetSysState(WH_SYSSTATE_BUSY);
     result = WM_Initialize(gWirelessHelperGlobals.mWork, WhStartInitializeCallback, 2);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     WhSetError(result);
-    WhSetSysState(0xa);
+    WhSetSysState(WH_SYSSTATE_FATAL);
     return 0;
 }
 
@@ -22,14 +23,14 @@ void WhStartInitializeCallback(struct WirelessMessage *message) {
 
     if (message->mResultCode != 0) {
         WhSetError(message->mResultCode);
-        WhSetSysState(0xa);
+        WhSetSysState(WH_SYSSTATE_FATAL);
         return;
     }
     result = WM_SetIndCallback(WhWmIndicationCallback);
     if (result != 0) {
         WhSetError(result);
-        WhSetSysState(0xa);
+        WhSetSysState(WH_SYSSTATE_FATAL);
         return;
     }
-    WhSetSysState(1);
+    WhSetSysState(WH_SYSSTATE_IDLE);
 }

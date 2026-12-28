@@ -48,10 +48,10 @@ void CCaptureUpperResultScreen::InitDisplay() {
     struct BgControlParams params;
 
     GXS_SetGraphicsMode(0);
-    GX_SetBankForSubBG(0x80);
-    GX_SetBankForSubOBJ(0x100);
+    GX_SetBankForSubBG(VRAM_BANK_H);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(0x10);
-    GX_SetBankForOBJ(0x10);
+    GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetOBJVRamModeChar(0x10);
     bgControl.SetBg(5);
     params.mExtPlttSlot = 0;

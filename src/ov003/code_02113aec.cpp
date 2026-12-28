@@ -49,8 +49,8 @@ CSkyUpperFreeMap::~CSkyUpperFreeMap() {}
 
 void CSkyUpperFreeMap::InitDisplay() {
     GXS_SetGraphicsMode(0);
-    GX_SetBankForSubOBJ(0x100);
-    GX_SetBankForSubBG(0x80);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
+    GX_SetBankForSubBG(VRAM_BANK_H);
     GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xe00;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~3;

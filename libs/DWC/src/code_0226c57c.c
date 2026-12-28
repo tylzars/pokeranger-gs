@@ -13,7 +13,7 @@ BOOL DWC_AC_Destroy(void) {
     u8 phase;
 
     phase = DWCi_AC_GetPhase();
-    if (phase == 0 || phase == AC_PHASE_END) {
+    if (phase == AC_PHASE_NONE || phase == AC_PHASE_END) {
         DWCi_AC_FreeAll();
         return TRUE;
     }
@@ -86,7 +86,7 @@ void DWCi_AC_Free(s32 name, s32 ptr, s32 size) {
     ACHOLD *hold;
     s32 allocState;
 
-    hold = DWCi_AC_GetMemPtr(1);
+    hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     if (!hold) {
         return;
     }
@@ -96,7 +96,7 @@ void DWCi_AC_Free(s32 name, s32 ptr, s32 size) {
     }
     hold->mAllocState = allocState & ~name;
     hold->mFree(name, ptr, size);
-    if (name == 1) {
+    if (name == AC_MEM_HOLD) {
         gAutoConnectMemoryBlocks.mHold = 0;
     }
 }
@@ -109,51 +109,51 @@ void DWCi_AC_FreeAll(void) {
     void *wcmBuffer;
     s32 allocState;
 
-    hold = DWCi_AC_GetMemPtr(1);
+    hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     if (!hold) {
         return;
     }
-    if ((hold->mAllocState & 0x10) != 0) {
-        work = DWCi_AC_GetMemPtr(0x10);
-        hold->mAllocState = hold->mAllocState & ~0x10;
-        hold->mFree(0x10, work, 0xd18);
+    if ((hold->mAllocState & AC_MEM_WORK) != 0) {
+        work = DWCi_AC_GetMemPtr(AC_MEM_WORK);
+        hold->mAllocState = hold->mAllocState & ~AC_MEM_WORK;
+        hold->mFree(AC_MEM_WORK, work, 0xd18);
     }
-    if ((hold->mAllocState & 8) != 0) {
-        netcheck = DWCi_AC_GetMemPtr(8);
-        hold->mAllocState = hold->mAllocState & ~8;
-        hold->mFree(8, netcheck, 0xc);
+    if ((hold->mAllocState & AC_MEM_NETCHECK) != 0) {
+        netcheck = DWCi_AC_GetMemPtr(AC_MEM_NETCHECK);
+        hold->mAllocState = hold->mAllocState & ~AC_MEM_NETCHECK;
+        hold->mFree(AC_MEM_NETCHECK, netcheck, 0xc);
     }
-    if ((hold->mAllocState & 4) != 0) {
-        socConfig = DWCi_AC_GetMemPtr(4);
-        hold->mAllocState = hold->mAllocState & ~4;
-        hold->mFree(4, socConfig, 0x58);
+    if ((hold->mAllocState & AC_MEM_SOC_CONFIG) != 0) {
+        socConfig = DWCi_AC_GetMemPtr(AC_MEM_SOC_CONFIG);
+        hold->mAllocState = hold->mAllocState & ~AC_MEM_SOC_CONFIG;
+        hold->mFree(AC_MEM_SOC_CONFIG, socConfig, 0x58);
     }
-    if ((hold->mAllocState & 2) != 0) {
-        wcmBuffer = DWCi_AC_GetMemPtr(2);
-        hold->mAllocState = hold->mAllocState & ~2;
-        hold->mFree(2, wcmBuffer, 0x2300);
+    if ((hold->mAllocState & AC_MEM_WCM_BUFFER) != 0) {
+        wcmBuffer = DWCi_AC_GetMemPtr(AC_MEM_WCM_BUFFER);
+        hold->mAllocState = hold->mAllocState & ~AC_MEM_WCM_BUFFER;
+        hold->mFree(AC_MEM_WCM_BUFFER, wcmBuffer, 0x2300);
     }
     allocState = hold->mAllocState;
-    if ((allocState & 1) == 0) {
+    if ((allocState & AC_MEM_HOLD) == 0) {
         return;
     }
-    hold->mAllocState = allocState & ~1;
-    hold->mFree(1, hold, 0x24);
+    hold->mAllocState = allocState & ~AC_MEM_HOLD;
+    hold->mFree(AC_MEM_HOLD, hold, 0x24);
     gAutoConnectMemoryBlocks.mHold = 0;
 }
 
 void *DWCi_AC_GetMemPtr(u32 name) {
-    if (name & 1) {
+    if (name & AC_MEM_HOLD) {
         return gAutoConnectMemoryBlocks.mHold;
     }
-    if (name & 2) {
+    if (name & AC_MEM_WCM_BUFFER) {
         return gAutoConnectMemoryBlocks.mWcmBuffer;
     }
-    if (name & 4) {
+    if (name & AC_MEM_SOC_CONFIG) {
         return gAutoConnectMemoryBlocks.mSocConfig;
     }
-    if (name & 8) {
+    if (name & AC_MEM_NETCHECK) {
         return gAutoConnectMemoryBlocks.mNetcheckParam;
     }
-    return name & 0x10 ? gAutoConnectMemoryBlocks.mWork : 0;
+    return name & AC_MEM_WORK ? gAutoConnectMemoryBlocks.mWork : 0;
 }

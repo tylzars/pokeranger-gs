@@ -3,6 +3,8 @@
 #include "types.h"
 #include "code_020880d8.h"
 
+// ParentMessage.mKind of the message that says nothing
+#define PARENT_MESSAGE_NONE 0
 // ParentMessage.mKind.
 typedef enum ParentMessageKind {
     PARENT_MESSAGE_LISTENING = 1,

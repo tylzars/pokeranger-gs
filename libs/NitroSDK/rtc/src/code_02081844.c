@@ -50,7 +50,7 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
 
     if (!param) {
         normalizeSize = 0;
-        method = 3;
+        method = STROKE_RESAMPLE_BY_SPLITTING;
         threshold = 5;
     } else {
         normalizeSize = param->mNormalizeSize;
@@ -91,28 +91,29 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
     indices = pattern->mData.mLineSegmentAngles;
     isResampled = 0;
     sampleCount = 0;
-    if (method == 0) {
+    if (method == STROKE_RESAMPLE_NONE) {
         if (!ResampleStrokesNone(indices, &sampleCount, maxPointCount, maxStrokeCount, strokes, 0,
                                  pattern->mData.mPoints)) {
             sampleCount = 0;
         }
     } else {
-        if (normalizeSize > 0 && (method == 1 || method == 3) && threshold > 0) {
+        if (normalizeSize > 0 && (method == STROKE_RESAMPLE_BY_DISTANCE || method == STROKE_RESAMPLE_BY_SPLITTING) &&
+            threshold > 0) {
             threshold = threshold * extent / normalizeSize;
             if (threshold == 0) {
                 threshold = 1;
             }
         }
         switch (method) {
-            case 1:
+            case STROKE_RESAMPLE_BY_DISTANCE:
                 isResampled = ResampleStrokesByDistance(indices, &sampleCount, maxPointCount, maxStrokeCount, strokes,
                                                         threshold, pattern->mData.mPoints);
                 break;
-            case 2:
+            case STROKE_RESAMPLE_BY_ANGLE:
                 isResampled = ResampleStrokesByAngle(indices, &sampleCount, maxPointCount, maxStrokeCount, strokes,
                                                      threshold, pattern->mData.mPoints);
                 break;
-            case 3:
+            case STROKE_RESAMPLE_BY_SPLITTING:
                 isResampled = ResampleStrokesBySplitting(indices, &sampleCount, maxPointCount, maxStrokeCount, strokes,
                                                          threshold, pattern->mData.mPoints);
                 break;

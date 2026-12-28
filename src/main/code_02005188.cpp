@@ -199,13 +199,13 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     CARD_LockBackup((u16) mLockId);
     isType1 = (GetCardCommandType() & 0xff) == 1;
     if (isType1 != FALSE) {
-        CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1, 8,
-                                   0xa, 2);
+        CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1,
+                                   CARD_REQUEST_WRITE_BACKUP_TYPE_1, 0xa, CARD_STREAM_WRITE_VERIFY);
     } else {
         isType2 = (GetCardCommandType() & 0xff) == 2;
         if (isType2 != FALSE) {
             CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1,
-                                       7, 0xa, 2);
+                                       CARD_REQUEST_WRITE_BACKUP_TYPE_2, 0xa, CARD_STREAM_WRITE_VERIFY);
         }
     }
     resultCode = CARD_GetResultCode();
@@ -236,13 +236,13 @@ s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     CARD_LockBackup((u16) mLockId);
     isType1 = (GetCardCommandType() & 0xff) == 1;
     if (isType1 != FALSE) {
-        CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, (CARDCallback) FinishBackupRequest, this, 1, 6, 1,
-                                   0);
+        CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, (CARDCallback) FinishBackupRequest, this, 1,
+                                   CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
     } else {
         isType2 = (GetCardCommandType() & 0xff) == 2;
         if (isType2 != FALSE) {
-            CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, (CARDCallback) FinishBackupRequest, this, 1, 6,
-                                       1, 0);
+            CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, (CARDCallback) FinishBackupRequest, this, 1,
+                                       CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
         }
     }
     resultCode = CARD_GetResultCode();

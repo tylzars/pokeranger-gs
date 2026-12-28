@@ -19,7 +19,7 @@ u32 DWCi_AC_ConnectRetryAP(void) {
         case WIFI_LINK_PHASE_READY:
             nextPhase = work->mPhaseBak;
             if (work->mDuplicateFlag == 1) {
-                work->mFindList[work->mConnectNo].mState = 0;
+                work->mFindList[work->mConnectNo].mState = AUTO_CONNECT_FIND_UNTRIED;
                 nextPhase = AC_PHASE_CONNECT_START;
             } else if (nextPhase >= AC_PHASE_SEARCH_AROUND && nextPhase <= AC_PHASE_SEARCH_STEALTH) {
                 DWCi_AC_SearchReStart(nextPhase);
@@ -33,11 +33,11 @@ u32 DWCi_AC_ConnectRetryAP(void) {
             break;
         case WIFI_LINK_PHASE_ABORT_PENDING:
             WCM_TerminateAsync();
-            DWCi_AC_SetError(4);
+            DWCi_AC_SetError(AC_ERROR_LINK_ABORTED);
             nextPhase = AC_PHASE_ERROR;
             break;
         case WIFI_LINK_PHASE_FAILED:
-            DWCi_AC_SetError(0);
+            DWCi_AC_SetError(AC_ERROR_LINK_FAILED);
             nextPhase = AC_PHASE_ERROR;
             break;
     }

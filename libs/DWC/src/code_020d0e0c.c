@@ -37,15 +37,15 @@ void RunCommandHandler(s32 aid, s32 command, s32 size, void *data) {
     struct CommandDispatcher *lookupTable;
     struct CommandDispatcher *dispatcher;
 
-    if (command < 0x16) {
+    if (command < SESSION_COMMAND_USER_FIRST) {
         receive = gSystemCommands[command].mReceive;
     } else {
         lookupTable = gCommandTable;
-        if (command > lookupTable->mTableCount + 0x16) {
+        if (command > lookupTable->mTableCount + SESSION_COMMAND_USER_FIRST) {
             SetTransferError();
             return;
         }
-        receive = lookupTable->mTable[command - 0x16].mReceive;
+        receive = lookupTable->mTable[command - SESSION_COMMAND_USER_FIRST].mReceive;
     }
     if (receive == 0) {
         return;
@@ -64,7 +64,7 @@ s32 GetCommandSize(s32 command) {
     struct CommandDispatcher *dispatcher;
 
     size = 0;
-    if (command < 0x16) {
+    if (command < SESSION_COMMAND_USER_FIRST) {
         getSize = gSystemCommands[command].mGetSize;
     } else {
         dispatcher = gCommandTable;
@@ -72,11 +72,11 @@ s32 GetCommandSize(s32 command) {
             SetTransferError();
             return 0;
         }
-        if (command > dispatcher->mTableCount + 0x16) {
+        if (command > dispatcher->mTableCount + SESSION_COMMAND_USER_FIRST) {
             SetTransferError();
             return 0;
         }
-        getSize = dispatcher->mTable[command - 0x16].mGetSize;
+        getSize = dispatcher->mTable[command - SESSION_COMMAND_USER_FIRST].mGetSize;
     }
     if (getSize != 0) {
         size = getSize();
@@ -85,20 +85,20 @@ s32 GetCommandSize(s32 command) {
 }
 
 s32 HasCommandBuffer(s32 command) {
-    if (command < 0x16) {
+    if (command < SESSION_COMMAND_USER_FIRST) {
         return gSystemCommands[command].mGetBuffer != 0;
     }
-    return gCommandTable->mTable[command - 0x16].mGetBuffer != 0;
+    return gCommandTable->mTable[command - SESSION_COMMAND_USER_FIRST].mGetBuffer != 0;
 }
 
 u8 *GetCommandBuffer(s32 command, s32 aid, s32 size) {
     struct CommandDispatcher *dispatcher;
 
-    if (command < 0x16) {
+    if (command < SESSION_COMMAND_USER_FIRST) {
         return gSystemCommands[command].mGetBuffer(aid, 0, size);
     }
     dispatcher = gCommandTable;
-    return dispatcher->mTable[command - 0x16].mGetBuffer(aid, dispatcher->mContext, size);
+    return dispatcher->mTable[command - SESSION_COMMAND_USER_FIRST].mGetBuffer(aid, dispatcher->mContext, size);
 }
 
 s32 GetZeroCommandSize(void) {

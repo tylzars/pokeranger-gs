@@ -36,16 +36,16 @@ char *FormatLongLong(long long val, char *end, FmtSpec spec) {
             break;
         case 'o':
             base = 8;
-            spec.sign = 0;
+            spec.sign = FORMAT_SIGN_NONE;
             break;
         case 'u':
             base = 10;
-            spec.sign = 0;
+            spec.sign = FORMAT_SIGN_NONE;
             break;
         case 'x':
         case 'X':
             base = 16;
-            spec.sign = 0;
+            spec.sign = FORMAT_SIGN_NONE;
             break;
     }
     do {
@@ -68,9 +68,9 @@ char *FormatLongLong(long long val, char *end, FmtSpec spec) {
         *--cursor = '0';
         ++count;
     }
-    if (spec.justify == 2) {
+    if (spec.justify == FORMAT_JUSTIFY_ZERO_FILL) {
         spec.prec = spec.width;
-        if (neg || spec.sign != 0) {
+        if (neg || spec.sign != FORMAT_SIGN_NONE) {
             --spec.prec;
         }
         if (base == 16 && spec.alt) {
@@ -90,9 +90,9 @@ char *FormatLongLong(long long val, char *end, FmtSpec spec) {
     }
     if (neg) {
         *--cursor = '-';
-    } else if (spec.sign == 1) {
+    } else if (spec.sign == FORMAT_SIGN_PLUS) {
         *--cursor = '+';
-    } else if (spec.sign == 2) {
+    } else if (spec.sign == FORMAT_SIGN_SPACE) {
         *--cursor = ' ';
     }
     return cursor;
@@ -156,11 +156,11 @@ char *FormatHexFloat(double x, char *end, FmtSpec spec) {
         }
         return cursor;
     }
-    expSpec.justify = 1;
-    expSpec.sign = 1;
+    expSpec.justify = FORMAT_JUSTIFY_RIGHT;
+    expSpec.sign = FORMAT_SIGN_PLUS;
     expSpec.prec_set = 0;
     expSpec.alt = 0;
-    expSpec.len = 0;
+    expSpec.len = FORMAT_LENGTH_NONE;
     expSpec.width = 0;
     expSpec.prec = 1;
     expSpec.conv = 'd';
@@ -215,9 +215,9 @@ char *FormatHexFloat(double x, char *end, FmtSpec spec) {
     *--cursor = '0';
     if (digits.sign) {
         *--cursor = '-';
-    } else if (spec.sign == 1) {
+    } else if (spec.sign == FORMAT_SIGN_PLUS) {
         *--cursor = '+';
-    } else if (spec.sign == 2) {
+    } else if (spec.sign == FORMAT_SIGN_SPACE) {
         *--cursor = ' ';
     }
     return cursor;
@@ -519,26 +519,26 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
         switch (spec.conv) {
             case 'd':
             case 'i':
-                if (spec.len == 3) {
+                if (spec.len == FORMAT_LENGTH_LONG) {
                     value = *(int *) ((ap += 4) - 4);
-                } else if (spec.len == 4) {
+                } else if (spec.len == FORMAT_LENGTH_LONG_LONG) {
                     ll = *(long long *) ((ap += 8) - 8);
-                } else if (spec.len == 6) {
+                } else if (spec.len == FORMAT_LENGTH_INTMAX) {
                     ll = *(long long *) ((ap += 8) - 8);
-                } else if (spec.len == 7) {
+                } else if (spec.len == FORMAT_LENGTH_SIZE) {
                     value = *(unsigned *) ((ap += 4) - 4);
-                } else if (spec.len == 8) {
+                } else if (spec.len == FORMAT_LENGTH_PTRDIFF) {
                     value = *(long *) ((ap += 4) - 4);
                 } else {
                     value = *(int *) ((ap += 4) - 4);
                 }
-                if (spec.len == 2) {
+                if (spec.len == FORMAT_LENGTH_SHORT) {
                     value = (short) value;
                 }
-                if (spec.len == 1) {
+                if (spec.len == FORMAT_LENGTH_CHAR) {
                     value = (signed char) value;
                 }
-                if (spec.len == 4 || spec.len == 6) {
+                if (spec.len == FORMAT_LENGTH_LONG_LONG || spec.len == FORMAT_LENGTH_INTMAX) {
                     text = FormatLongLong(ll, buf + 512, spec);
                     if (text == 0) {
                         goto bad;
@@ -555,26 +555,26 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
             case 'u':
             case 'x':
             case 'X':
-                if (spec.len == 3) {
+                if (spec.len == FORMAT_LENGTH_LONG) {
                     value = *(int *) ((ap += 4) - 4);
-                } else if (spec.len == 4) {
+                } else if (spec.len == FORMAT_LENGTH_LONG_LONG) {
                     ll = *(long long *) ((ap += 8) - 8);
-                } else if (spec.len == 6) {
+                } else if (spec.len == FORMAT_LENGTH_INTMAX) {
                     ll = *(long long *) ((ap += 8) - 8);
-                } else if (spec.len == 7) {
+                } else if (spec.len == FORMAT_LENGTH_SIZE) {
                     value = *(unsigned *) ((ap += 4) - 4);
-                } else if (spec.len == 8) {
+                } else if (spec.len == FORMAT_LENGTH_PTRDIFF) {
                     value = *(long *) ((ap += 4) - 4);
                 } else {
                     value = *(int *) ((ap += 4) - 4);
                 }
-                if (spec.len == 2) {
+                if (spec.len == FORMAT_LENGTH_SHORT) {
                     value = (unsigned short) value;
                 }
-                if (spec.len == 1) {
+                if (spec.len == FORMAT_LENGTH_CHAR) {
                     value = (unsigned char) value;
                 }
-                if (spec.len == 4 || spec.len == 6) {
+                if (spec.len == FORMAT_LENGTH_LONG_LONG || spec.len == FORMAT_LENGTH_INTMAX) {
                     text = FormatLongLong(ll, buf + 512, spec);
                     if (text == 0) {
                         goto bad;
@@ -593,7 +593,7 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
             case 'F':
             case 'g':
             case 'G':
-                if (spec.len == 9) {
+                if (spec.len == FORMAT_LENGTH_LONG_DOUBLE) {
                     ap += 8;
                     floatValue = *(long double *) (ap - 8);
                 } else {
@@ -608,7 +608,7 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
                 break;
             case 'a':
             case 'A':
-                if (spec.len == 9) {
+                if (spec.len == FORMAT_LENGTH_LONG_DOUBLE) {
                     ap += 8;
                     floatValue = *(long double *) (ap - 8);
                 } else {
@@ -622,7 +622,7 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
                 len = (buf + 511) - text;
                 break;
             case 's':
-                if (spec.len == 5) {
+                if (spec.len == FORMAT_LENGTH_WIDE) {
                     const void *wideText = *(const void **) ((ap += 4) - 4);
                     if (wideText == 0) {
                         wideText = L"";
@@ -658,25 +658,25 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
             case 'n': {
                 void *countOut = *(void **) ((ap += 4) - 4);
                 switch (spec.len) {
-                    case 0:
+                    case FORMAT_LENGTH_NONE:
                         *(int *) countOut = total;
                         break;
-                    case 2:
+                    case FORMAT_LENGTH_SHORT:
                         *(short *) countOut = total;
                         break;
-                    case 3:
+                    case FORMAT_LENGTH_LONG:
                         *(int *) countOut = total;
                         break;
-                    case 6:
+                    case FORMAT_LENGTH_INTMAX:
                         *(long long *) countOut = total;
                         break;
-                    case 7:
+                    case FORMAT_LENGTH_SIZE:
                         *(int *) countOut = total;
                         break;
-                    case 8:
+                    case FORMAT_LENGTH_PTRDIFF:
                         *(int *) countOut = total;
                         break;
-                    case 4:
+                    case FORMAT_LENGTH_LONG_LONG:
                         *(long long *) countOut = total;
                         break;
                 }
@@ -704,8 +704,8 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
                 return total + runLength;
         }
         count = len;
-        if (spec.justify != 0) {
-            fill = (spec.justify == 2) ? '0' : ' ';
+        if (spec.justify != FORMAT_JUSTIFY_LEFT) {
+            fill = (spec.justify == FORMAT_JUSTIFY_ZERO_FILL) ? '0' : ' ';
             if ((*text == '+' || *text == '-' || *text == ' ') && fill == '0') {
                 if (!cb(arg, text, 1)) {
                     return -1;
@@ -726,7 +726,7 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
                 return -1;
             }
         }
-        if (spec.justify == 0 && count < spec.width) {
+        if (spec.justify == FORMAT_JUSTIFY_LEFT && count < spec.width) {
             do {
                 space = ' ';
                 if (!cb(arg, &space, 1)) {

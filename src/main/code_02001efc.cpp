@@ -123,7 +123,7 @@ BOOL CBinaryFileLoadManage::OpenArchive(u32 slot, char *path, s32 loadTable) {
     if (loadTable != 0) {
         tableSize = archive->mFileCount * GetEntrySize(slot);
         archive->mTable = AllocMemory(tableSize, 4);
-        FS_SeekFile(&archive->mFsFile, archive->mTableOffset, 0);
+        FS_SeekFile(&archive->mFsFile, archive->mTableOffset, FS_SEEK_FROM_START);
         FS_ReadFile(&archive->mFsFile, archive->mTable, tableSize);
     }
     archive->mIsOpen = TRUE;
@@ -187,7 +187,7 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
     if (table != NULL) {
         MIi_CpuCopyFast(table + index * entrySize, &entry, 0xc);
     } else {
-        FS_SeekFile(&archive->mFsFile, index * entrySize + archive->mTableOffset, 0);
+        FS_SeekFile(&archive->mFsFile, index * entrySize + archive->mTableOffset, FS_SEEK_FROM_START);
         FS_ReadFile(&archive->mFsFile, &entry, 0xc);
     }
     if (hasCompression == 0) {
@@ -197,7 +197,7 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
         if (data == NULL) {
             data = (flags & 1) != 0 ? AllocMemory(entry.mSize, -4) : AllocMemory(entry.mSize, 4);
         }
-        FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mOffset, 0);
+        FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mOffset, FS_SEEK_FROM_START);
         stream.Start(&archive->mFsFile, entry.mCompressedSize, data, 0x400);
         switch (stream.mCompressionType) {
             case COMPRESSION_TYPE_LZ:
@@ -224,7 +224,7 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
                 data = AllocMemory(entry.mSize, 4);
             }
         }
-        FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mOffset, 0);
+        FS_SeekFile(&archive->mFsFile, archive->mDataOffset + entry.mOffset, FS_SEEK_FROM_START);
         FS_ReadFile(&archive->mFsFile, data, entry.mSize);
     }
     file->SetData(data, entry.mSize, isExternal);
@@ -285,7 +285,7 @@ s32 CBinaryFileLoadManage::Load(void *object, s32 packedId, void *buffer, s32 fl
         if (table != NULL) {
             MIi_CpuCopyFast(table + index * entrySize, &entry, 0xc);
         } else {
-            FS_SeekFile(&archive->mFsFile, index * entrySize + archive->mTableOffset, 0);
+            FS_SeekFile(&archive->mFsFile, index * entrySize + archive->mTableOffset, FS_SEEK_FROM_START);
             FS_ReadFile(&archive->mFsFile, &entry, 0xc);
         }
         if (hasCompression == 0) {
@@ -426,13 +426,13 @@ BOOL CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
         case FILE_LOAD_QUEUED:
             MIi_CpuCopyFast(request->mEntry, &mEntryOffset, 0xc);
             if (mEntryCompression != 0) {
-                FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, 0);
+                FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, FS_SEEK_FROM_START);
                 mStream.Start(&request->mFsFile, mEntryCompression, file->mData, 0x80);
                 nextState = FILE_LOAD_UNCOMPRESSING;
             } else {
                 mReadRemaining = mEntrySize;
                 mReadDest = (u8 *) file->mData;
-                FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, 0);
+                FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, FS_SEEK_FROM_START);
                 nextState = FILE_LOAD_READING;
             }
             file->mFileLoadState = nextState;

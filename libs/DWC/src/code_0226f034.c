@@ -106,7 +106,7 @@ void UsbApScanCallback(WMStartScanExCallback *scanResult) {
     u32 i;
 
     DC_InvalidateRange(WORK->mScanBuf, sizeof(WORK->mScanBuf));
-    if (scanResult->mErrcode == 0 && scanResult->mState == 5) {
+    if (scanResult->mErrcode == 0 && scanResult->mState == WIRELESS_STATE_HOST_SIGHTED) {
         for (i = 0; i < scanResult->mBssDescCount; i++) {
             WMBssDesc *entry = scanResult->mBssDesc[i];
 
@@ -140,7 +140,7 @@ void UsbApScanCallback(WMStartScanExCallback *scanResult) {
             }
         }
     }
-    WORK->mState = 2;
+    WORK->mState = USB_AP_SCAN_STATE_STOPPED;
     if (WORK->mScanCallback != 0) {
         ((FN) WORK->mScanCallback)(scanResult);
     }
@@ -158,11 +158,11 @@ s32 StartUsbApScanWireless(struct UsbApScanWork *work, void (*callback)(), u16 d
     }
     WORK = work;
     MI_CpuFill8(WORK, 0, GetUsbApScanWorkSize());
-    WORK->mState = 0;
+    WORK->mState = USB_AP_SCAN_STATE_INITIALIZED;
     WORK->mCrcContext = 0;
     MATHi_CRC16InitTableRev(&WORK->mCrcTable, 0xa001);
     result = InitializeWmWithFlags(WORK, callback, dmaNo, omitFlag);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         result = 0;
     }
     return result;
@@ -174,10 +174,10 @@ s32 EndUsbApScanWireless(void (*callback)()) {
     if (callback == 0) {
         return -1;
     }
-    WORK->mState = 3;
+    WORK->mState = USB_AP_SCAN_STATE_ENDED;
     WORK = 0;
     result = WM_End(callback);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         result = 0;
     }
     return result;
@@ -196,9 +196,9 @@ s32 StartUsbApScan(void (*callback)()) {
     WORK->mScanExParam.mScanType = 1;
     MI_CpuFill8(WORK->mScanExParam.mBssid, 0xff, sizeof(WORK->mScanExParam.mBssid));
     WORK->mScanCallback = (s32(*)()) callback;
-    WORK->mState = 1;
+    WORK->mState = USB_AP_SCAN_STATE_SCANNING;
     result = WM_StartScanEx((WirelessMessageCallback) UsbApScanCallback, &WORK->mScanExParam);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         result = 0;
     }
     return result;
@@ -210,16 +210,16 @@ s32 StopUsbApScan(void (*callback)()) {
     if (callback == 0) {
         return -1;
     }
-    WORK->mState = 2;
+    WORK->mState = USB_AP_SCAN_STATE_STOPPED;
     result = WM_EndScan(callback);
-    if (result == 2) {
+    if (result == WIRELESS_CALL_QUEUED) {
         result = 0;
     }
     return result;
 }
 
 s32 GetUsbApEntry(s32 index, struct UsbApEntry *entry) {
-    if (WORK->mState != 2) {
+    if (WORK->mState != USB_AP_SCAN_STATE_STOPPED) {
         return -1;
     }
     if (index < 0 || index >= WORK->mRecordCount) {
@@ -235,7 +235,7 @@ s32 GetUsbApEntry(s32 index, struct UsbApEntry *entry) {
 s32 GetAllUsbApEntries(struct UsbApEntry *entries) {
     s32 i;
 
-    if (WORK->mState != 2) {
+    if (WORK->mState != USB_AP_SCAN_STATE_STOPPED) {
         return -1;
     }
     MI_CpuFill8(entries, 0, 0x780);
@@ -261,7 +261,7 @@ s32 InitUsbApSearch(struct UsbApResult *resultInfo, s32 omitFlag) {
     MI_CpuFill8(work, 0, sizeof(*work));
     gUsbApSearchGlobals.mWork->mResult = resultInfo;
     gUsbApSearchGlobals.mWork->mOmitFlag = omitFlag;
-    gUsbApSearchGlobals.mState = 0;
+    gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_START;
     return 1;
 }
 
@@ -283,40 +283,40 @@ s32 UpdateUsbApSearch(void) {
     state = gUsbApSearchGlobals.mState;
     status = USB_AP_SEARCH_STATE_SEARCHING;
     switch (state) {
-        case 0:
+        case USB_AP_SEARCH_STEP_START:
             gUsbApSearchGlobals.mState = status;
             if (StartUsbApScanWireless(scanWork, UsbApInitCallback, 0, work->mOmitFlag) != 0) {
-                gUsbApSearchGlobals.mState = 0xb;
+                gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_FAILED;
             }
             break;
-        case 2:
-            gUsbApSearchGlobals.mState = 3;
+        case USB_AP_SEARCH_STEP_START_SCAN:
+            gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_WAIT_SCAN;
             if (StartUsbApScan(UsbApScanResultCallback) == 0) {
                 if (gUsbApSearchGlobals.mWork->mStartTick == 0) {
                     startTick = OS_GetTick();
                     gUsbApSearchGlobals.mWork->mStartTick = startTick;
                 }
             } else {
-                gUsbApSearchGlobals.mState = 0xa;
+                gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_END_ON_ERROR;
             }
             break;
-        case 4:
+        case USB_AP_SEARCH_STEP_SCAN_DONE:
             now = OS_GetTick();
             if ((now - gUsbApSearchGlobals.mWork->mStartTick) * 64 / 0x82ea < 0xbb8) {
-                gUsbApSearchGlobals.mState = 2;
+                gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_START_SCAN;
             } else {
-                gUsbApSearchGlobals.mState = 5;
+                gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_STOP_SCAN;
             }
             break;
-        case 5:
-            gUsbApSearchGlobals.mState = 6;
+        case USB_AP_SEARCH_STEP_STOP_SCAN:
+            gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_STOPPING_SCAN;
             if (StopUsbApScan(UsbApScanStopCallback) != 0) {
-                gUsbApSearchGlobals.mState = 0xa;
+                gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_END_ON_ERROR;
             }
             break;
-        case 7:
+        case USB_AP_SEARCH_STEP_CHOOSE:
             if (GetAllUsbApEntries(work->mEntries) != 0) {
-                gUsbApSearchGlobals.mState = 0xa;
+                gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_END_ON_ERROR;
             }
             i = 0;
             bestLevel = 0;
@@ -332,15 +332,15 @@ s32 UpdateUsbApSearch(void) {
                     }
                 }
             }
-            gUsbApSearchGlobals.mState = 8;
+            gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_ENDING;
             if (EndUsbApScanWireless(UsbApEndCallback) != 0) {
-                gUsbApSearchGlobals.mState = 0xb;
+                gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_FAILED;
             }
             break;
-        case 9:
+        case USB_AP_SEARCH_STEP_ENDED:
             bestIndex = work->mBestIndex;
             if (bestIndex < 0) {
-                gUsbApSearchGlobals.mState = 0xb;
+                gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_FAILED;
             } else {
                 MI_CpuCopy8(work->mEntries[bestIndex].mRecord.mSsid, work->mResult->mSsid,
                             sizeof(work->mResult->mSsid));
@@ -356,13 +356,13 @@ s32 UpdateUsbApSearch(void) {
                 status = USB_AP_SEARCH_STATE_FOUND;
             }
             break;
-        case 0xa:
-            gUsbApSearchGlobals.mState = 8;
+        case USB_AP_SEARCH_STEP_END_ON_ERROR:
+            gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_ENDING;
             if (EndUsbApScanWireless(UsbApErrorEndCallback) != 0) {
-                gUsbApSearchGlobals.mState = 0xb;
+                gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_FAILED;
             }
             break;
-        case 0xb:
+        case USB_AP_SEARCH_STEP_FAILED:
             status = USB_AP_SEARCH_STATE_FAILED;
             break;
     }
@@ -370,8 +370,8 @@ s32 UpdateUsbApSearch(void) {
 }
 
 void FinishUsbApScanWait(void) {
-    if (gUsbApSearchGlobals.mState == 4) {
-        gUsbApSearchGlobals.mState = 5;
+    if (gUsbApSearchGlobals.mState == USB_AP_SEARCH_STEP_SCAN_DONE) {
+        gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_STOP_SCAN;
     }
 }
 
@@ -406,21 +406,21 @@ s32 IsPrintablePostalCode(u8 *postalCode) {
 }
 
 void UsbApInitCallback(void) {
-    gUsbApSearchGlobals.mState = 2;
+    gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_START_SCAN;
 }
 
 void UsbApScanResultCallback(void) {
-    gUsbApSearchGlobals.mState = 4;
+    gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_SCAN_DONE;
 }
 
 void UsbApScanStopCallback(void) {
-    gUsbApSearchGlobals.mState = 7;
+    gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_CHOOSE;
 }
 
 void UsbApEndCallback(void) {
-    gUsbApSearchGlobals.mState = 9;
+    gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_ENDED;
 }
 
 void UsbApErrorEndCallback(void) {
-    gUsbApSearchGlobals.mState = 0xb;
+    gUsbApSearchGlobals.mState = USB_AP_SEARCH_STEP_FAILED;
 }

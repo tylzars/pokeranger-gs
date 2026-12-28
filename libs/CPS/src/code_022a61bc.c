@@ -16,6 +16,7 @@
 #include "code_0208e2f0.h"
 #include "code_022a6084.h"
 #include "code_022a9d08.h"
+#include "code_022a7a88.h"
 
 void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
     u8 idLength;
@@ -35,7 +36,7 @@ void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
         offeredValue = FindOfferedValueInList(message + 2, ((message[0] << 8) + message[1]) / 2, 2);
         httpsState->mCommonValue = offeredValue;
         if (offeredValue != 0) {
-            httpsState->mSetupState = 1;
+            httpsState->mSetupState = HTTPS_SETUP_OFFER_RECEIVED;
         }
     }
 }
@@ -134,12 +135,12 @@ void DeriveBytesAndInitKeyStreamStates(HttpsState *httpsState) {
     CPSMd5Ctx *scratchHash16;
 
     switch (httpsState->mCommonValue) {
-        case 4:
+        case CIPHER_SUITE_RSA_RC4_MD5:
             digestLength = 0x10;
             keyStreamLength = 0x10;
             extraLength = 0;
             break;
-        case 5:
+        case CIPHER_SUITE_RSA_RC4_SHA:
             digestLength = 0x14;
             keyStreamLength = 0x10;
             extraLength = 0;
@@ -189,7 +190,7 @@ void rcv_client_key_exchange(HttpsState *httpsState, u8 *encryptedSecret) {
     DeriveMasterSecret(httpsState);
     AddEntryOrReplaceLongestUnused(httpsState, 0, 0);
     DeriveBytesAndInitKeyStreamStates(httpsState);
-    httpsState->mSetupState = 5;
+    httpsState->mSetupState = HTTPS_SETUP_KEYS_DERIVED;
 }
 
 void ComputeLabeledMessageDigest16(HttpsState *httpsState, u8 *digest, u32 fromOtherSide) {
@@ -239,16 +240,16 @@ void CheckMessageDigestsAndSetState(HttpsState *httpsState, u8 *receivedDigests)
     ComputeLabeledMessageDigest16(httpsState, computedDigest, 1);
     MI_CpuCopy8(&httpsState->mScratchHash16, &httpsState->mMessageHash16, sizeof(httpsState->mMessageHash16));
     if (memcmp(receivedDigests, computedDigest, 0x10) != 0) {
-        httpsState->mSetupState = 9;
+        httpsState->mSetupState = HTTPS_SETUP_FAILED;
         return;
     }
     MI_CpuCopy8(&httpsState->mMessageHash20, &httpsState->mScratchHash20, sizeof(httpsState->mScratchHash20));
     ComputeLabeledMessageDigest20(httpsState, computedDigest, 1);
     MI_CpuCopy8(&httpsState->mScratchHash20, &httpsState->mMessageHash20, sizeof(httpsState->mMessageHash20));
     if (memcmp(receivedDigests + 0x10, computedDigest, 0x14) != 0) {
-        httpsState->mSetupState = 9;
+        httpsState->mSetupState = HTTPS_SETUP_FAILED;
     } else {
-        httpsState->mSetupState = 6;
+        httpsState->mSetupState = HTTPS_SETUP_DIGESTS_MATCHED;
     }
 }
 
@@ -281,7 +282,7 @@ s32 XorReceivedRecordWithKeyStreamAndCheckDigest(HttpsState *httpsState, u8 *rec
 
     payloadLength = XorReceivedBytesWithKeyStream(httpsState, record + 5, (record[3] << 8) + record[4]);
     switch (httpsState->mCommonValue) {
-        case 4:
+        case CIPHER_SUITE_RSA_RC4_MD5:
             payloadLength -= 0x10;
             record[3] = payloadLength >> 8;
             record[4] = payloadLength;
@@ -301,7 +302,7 @@ s32 XorReceivedRecordWithKeyStreamAndCheckDigest(HttpsState *httpsState, u8 *rec
             CPSi_md5_result(&httpsState->mScratchHash16, computedDigest);
             digestLength = 0x10;
             break;
-        case 5:
+        case CIPHER_SUITE_RSA_RC4_SHA:
             payloadLength -= 0x14;
             record[3] = payloadLength >> 8;
             record[4] = payloadLength;
@@ -323,7 +324,7 @@ s32 XorReceivedRecordWithKeyStreamAndCheckDigest(HttpsState *httpsState, u8 *rec
             break;
     }
     if (memcmp(record + 5 + payloadLength, computedDigest, digestLength) != 0) {
-        httpsState->mSetupState = 9;
+        httpsState->mSetupState = HTTPS_SETUP_FAILED;
     }
     IncrementBigEndianBytes(httpsState->mReceiveRecordCount + sizeof(httpsState->mReceiveRecordCount));
     return payloadLength + 5;
@@ -337,7 +338,7 @@ s32 AppendDigestAndXorSentRecordWithKeyStream(HttpsState *httpsState, u8 *record
     payloadLength = (record[3] << 8) + record[4];
     payload = record + 5;
     switch (httpsState->mCommonValue) {
-        case 4:
+        case CIPHER_SUITE_RSA_RC4_MD5:
             CPSi_md5_init(&httpsState->mScratchHash16);
             CPSi_md5_calc(&httpsState->mScratchHash16, httpsState->mSendDigestBytes, 0x10);
             MI_CpuFill8(padBytes, 0x36, sizeof(padBytes));
@@ -354,7 +355,7 @@ s32 AppendDigestAndXorSentRecordWithKeyStream(HttpsState *httpsState, u8 *record
             CPSi_md5_result(&httpsState->mScratchHash16, payload + payloadLength);
             payloadLength += 0x10;
             break;
-        case 5:
+        case CIPHER_SUITE_RSA_RC4_SHA:
             CPSi_sha1_init(&httpsState->mScratchHash20);
             CPSi_sha1_calc(&httpsState->mScratchHash20, httpsState->mSendDigestBytes, 0x14);
             MI_CpuFill8(padBytes, 0x36, 0x28);

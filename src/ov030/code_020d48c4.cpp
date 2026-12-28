@@ -81,7 +81,7 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
             mLine.RefreshCenterOffset();
             GX_SetVisiblePlane(3);
             GX_ResetBankForSubOBJ();
-            GX_SetBankForLCDC(8);
+            GX_SetBankForLCDC(VRAM_BANK_D);
             newFlags = mCaptureFlags | 1;
             mCaptureFlags = newFlags;
             mState = SIGN_MEMO_STEP_CAPTURE;
@@ -91,7 +91,7 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
             if (isCapturing != FALSE) {
                 return;
             }
-            GX_SetBankForSubOBJ(8);
+            GX_SetBankForSubOBJ(VRAM_BANK_D);
             actor = mActorManage.GetActor(1);
             actor->Disable();
             ShowPokemonActor();

@@ -2,6 +2,7 @@
 #include "code_02079d64.h"
 #include "code_022a60e4.h"
 #include "code_022a6084.h"
+#include "code_022a7a88.h"
 
 void ParseOfferMessageWithThreeByteValues(HttpsState *httpsState, u8 *message) {
     s32 valueListLength;
@@ -24,7 +25,7 @@ void ParseOfferMessageWithThreeByteValues(HttpsState *httpsState, u8 *message) {
                 MI_CpuFill8(httpsState->mOfferBlock, 0, 0x20 - blockLength);
                 MI_CpuCopy8(message, httpsState->mAnswerBlock - blockLength, blockLength);
             }
-            httpsState->mSetupState = 1;
+            httpsState->mSetupState = HTTPS_SETUP_OFFER_RECEIVED;
         }
     }
 }

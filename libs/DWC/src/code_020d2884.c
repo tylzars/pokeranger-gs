@@ -24,7 +24,7 @@ void CreateSessionWork(s32 mode) {
     gSessionWork->mUnused37 = 1;
     gSessionWork->mOpenData = (struct SessionOpenData *) gDefaultSessionOpenData;
     gSessionWork->mUnused30 = 2;
-    gSessionWork->mParentReply = 0;
+    gSessionWork->mParentReply = PARENT_REPLY_NONE;
     gSessionWork->mIsJoinClosed = 0;
     gSessionWork->mMode = mode;
     SeedRandomFromClock(&gSessionWork->mRand);

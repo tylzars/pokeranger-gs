@@ -43,10 +43,10 @@ void CCommuField::InitGraphics() {
     InitRandom();
     gDisplaySystem.ResetDisplayPartial(0);
     GX_SetGraphicsMode(1, 0, 1);
-    GX_SetBankForBG(0x20);
+    GX_SetBankForBG(VRAM_BANK_F);
     gDisplaySystem.InitTexturePool(0xb);
     gDisplaySystem.InitPalettePool(0x40);
-    GX_SetBankForOBJ(0x10);
+    GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetVisiblePlane(1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);

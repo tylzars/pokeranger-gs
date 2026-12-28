@@ -28,16 +28,16 @@ char *FormatInt(int val, char *end, FmtSpec spec) {
             break;
         case 'o':
             base = 8;
-            spec.sign = 0;
+            spec.sign = FORMAT_SIGN_NONE;
             break;
         case 'u':
             base = 10;
-            spec.sign = 0;
+            spec.sign = FORMAT_SIGN_NONE;
             break;
         case 'x':
         case 'X':
             base = 16;
-            spec.sign = 0;
+            spec.sign = FORMAT_SIGN_NONE;
             break;
     }
     do {
@@ -60,9 +60,9 @@ char *FormatInt(int val, char *end, FmtSpec spec) {
         *--cursor = '0';
         ++count;
     }
-    if (spec.justify == 2) {
+    if (spec.justify == FORMAT_JUSTIFY_ZERO_FILL) {
         spec.prec = spec.width;
-        if (neg || spec.sign != 0) {
+        if (neg || spec.sign != FORMAT_SIGN_NONE) {
             --spec.prec;
         }
         if (base == 16 && spec.alt) {
@@ -82,9 +82,9 @@ char *FormatInt(int val, char *end, FmtSpec spec) {
     }
     if (neg) {
         *--cursor = '-';
-    } else if (spec.sign == 1) {
+    } else if (spec.sign == FORMAT_SIGN_PLUS) {
         *--cursor = '+';
-    } else if (spec.sign == 2) {
+    } else if (spec.sign == FORMAT_SIGN_SPACE) {
         *--cursor = ' ';
     }
     return cursor;

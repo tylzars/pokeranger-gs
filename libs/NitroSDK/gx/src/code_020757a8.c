@@ -175,18 +175,18 @@ void GX_BeginLoadBGExtPltt(void) {
     bankMask = GX_ResetBankForBGExtPltt();
     gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBankMask = bankMask;
     switch (bankMask) {
-        case 0:
+        case VRAM_BANK_NONE:
             break;
-        case 0x10:
+        case VRAM_BANK_E:
             gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase = HW_LCDC_VRAM_E;
             gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset = 0;
             break;
-        case 0x40:
+        case VRAM_BANK_G:
             gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase = 0x6894000;
             gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset = 0x4000;
             break;
-        case 0x20:
-        case 0x60:
+        case VRAM_BANK_F:
+        case VRAM_BANK_F | VRAM_BANK_G:
             gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase = 0x6890000;
             gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset = 0;
             break;

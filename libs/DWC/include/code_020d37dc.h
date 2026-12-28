@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+// The first byte of a packet of the session
+#define PACKET_HEADER_SPLIT 1
+#define PACKET_HEADER_NO_DATA 2
+#define PACKET_HEADER_HAS_KEY 0x10
 // The packet that the parent of a session sends to its children.
 struct ParentPacket {
     /* 0 */ u8 mKind;

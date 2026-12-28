@@ -7,6 +7,7 @@
 #include "code_0226da84.h"
 #include "code_0226dd24.h"
 #include "code_0226ccd0.h"
+#include "code_0226e114.h"
 
 s32 GetNotFoundInet(ACHOLD *hold) {
     s32 typeOffset __attribute__((aligned(4)));
@@ -62,15 +63,15 @@ u8 DWCi_AC_MakeSearchList(u32 type) {
 
     work = DWCi_AC_GetMemPtr(AC_MEM_WORK);
     switch (type) {
-        case 0:
+        case AC_SEARCH_LIST_AROUND:
             MIi_CpuClear32(0, work->mSearchList, 0x144);
             work->mSearchListNum = MakeAroundList(work);
             break;
-        case 1:
+        case AC_SEARCH_LIST_DIFFER_CHANNEL:
             work->mSearchListNum = MarkSkipSearchEntries(work);
             work->mSearchListNo = GetFirstSearchIndex(work);
             break;
-        case 2:
+        case AC_SEARCH_LIST_STEALTH:
             MIi_CpuClear32(0, work->mSearchList, 0x144);
             work->mSearchListNo = 0;
             work->mSearchListNum = MakeStealthList(work);

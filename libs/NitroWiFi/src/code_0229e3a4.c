@@ -10,6 +10,8 @@
 #include "socket_runtime.h"
 #include "code_0207f908.h"
 #include "code_0229e998.h"
+#include "code_0229f9f4.h"
+#include "code_0229e1f4.h"
 
 s32 SOCLi_BindCallBack(SOCLiCommandPacket *packet) {
     SOCLSocket *sockObj;
@@ -25,16 +27,16 @@ s32 SOCLi_BindCallBack(SOCLiCommandPacket *packet) {
     CPS_SocBind(packet->mLocalPort, packet->mRemotePort, packet->mRemoteIp);
     inPipe->mConsumed = connectResult;
     flagMode = packet->mFlagMode;
-    if (flagMode == 0 || flagMode == 4) {
+    if (flagMode == SOCKET_MODE_STREAM || flagMode == SOCKET_MODE_STREAM_READ_COMMAND) {
         connectResult = CPS_TcpConnect();
     }
     OS_UnlockMutex(&inPipe->mCommandPipe.mInUse);
     volatileSocket = sockObj;
     if (connectResult != 0) {
-        volatileSocket->mStatusFlags |= 0x40;
+        volatileSocket->mStatusFlags |= SOCKET_STATUS_CONNECT_FAILED;
         return -0x4c;
     }
-    volatileSocket->mStatusFlags |= 4;
+    volatileSocket->mStatusFlags |= SOCKET_STATUS_CONNECTED;
     return 0;
 }
 
@@ -52,8 +54,8 @@ s32 SOCL_ReadFrom(SOCLSocket *socketHandle, void *buffer, unsigned int length, u
     if (SOCL_SocketIsInvalid(socketHandle) != FALSE) {
         return -0x1c;
     }
-    if ((flags & 4) != 0 || socketHandle->mFlagBlock == 0) {
-        if (socketHandle->mFlagMode == 4) {
+    if ((flags & SOCKET_FLAG_NO_WAIT) != 0 || socketHandle->mFlagBlock == SOCKET_COMMAND_NO_WAIT) {
+        if (socketHandle->mFlagMode == SOCKET_MODE_STREAM_READ_COMMAND) {
             return -0x1c;
         }
         isBlocking = 0;
@@ -65,18 +67,19 @@ s32 SOCL_ReadFrom(SOCLSocket *socketHandle, void *buffer, unsigned int length, u
     }
     isCreated = 0;
     if (socketHandle) {
-        isCreated = (socketHandle->mStatusFlags & 1) != 0;
+        isCreated = (socketHandle->mStatusFlags & SOCKET_STATUS_CREATED) != 0;
     }
     if (isCreated == 0) {
         return -0x27;
     }
     flagMode = socketHandle->mFlagMode;
     isTcp = 1;
-    if (flagMode != 0 && flagMode != 4) {
+    if (flagMode != SOCKET_MODE_STREAM && flagMode != SOCKET_MODE_STREAM_READ_COMMAND) {
         isTcp = 0;
     }
     volatileSocket = socketHandle;
-    if (isTcp != 0 && ((volatileSocket->mStatusFlags & 4) == 0 || (volatileSocket->mStatusFlags & 8) != 0)) {
+    if (isTcp != 0 && ((volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECTED) == 0 ||
+                       (volatileSocket->mStatusFlags & SOCKET_STATUS_CLOSING) != 0)) {
         return -0x38;
     }
     inPipe = socketHandle->mReceiveBlock;
@@ -101,12 +104,12 @@ s32 SOCLi_ReadAndConsumeBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *
     s32 result;
 
     inPipe = socket->mReceiveBlock;
-    isPeek = (flags & 2) != 0 && inPipe;
+    isPeek = (flags & SOCKET_FLAG_PEEK) != 0 && inPipe;
     if (isPeek != 0) {
         savedNoConsume = inPipe->mNoConsume;
         inPipe->mNoConsume = 1;
     }
-    if (socket->mFlagMode == 1) {
+    if (socket->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
         result = SOCLi_ReadUdpBuffer(socket, buffer, length, remotePort, remoteIp, isBlocking);
     } else {
         result = SOCLi_ReadBuffer(socket, buffer, length, remotePort, remoteIp, isBlocking);
@@ -123,7 +126,7 @@ s32 SOCLi_ReadAndConsumeBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *
 s32 SOCLi_ReadBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remotePort, u32 *peerAddr, s32 isBlocking) {
     s32 result;
 
-    if (socket->mFlagMode == 4) {
+    if (socket->mFlagMode == SOCKET_MODE_STREAM_READ_COMMAND) {
         return SOCLi_ExecReadCommand(socket, buffer, length, remotePort, peerAddr);
     }
     result = SOCLi_CopyCPSBuffer(socket, buffer, length, remotePort, peerAddr);
@@ -171,7 +174,7 @@ s32 SOCLi_CopyCPSBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remoteP
         } else {
             result = -0x1c;
         }
-        socket->mStatusFlags &= ~6;
+        socket->mStatusFlags &= ~(SOCKET_STATUS_CONNECTING | SOCKET_STATUS_CONNECTED);
     }
     if (result >= 0) {
         if (remotePort != 0 && peerAddr != 0) {
@@ -201,7 +204,7 @@ void *SOCLi_ReadCPSBuffer(SOCLSocket *socket, s32 *lengthOut, u16 *localPortOut,
         *remotePortOut = cpsSocket->mRemotePort;
         *remoteIpOut = cpsSocket->mRemoteIp;
         *lengthOut = available;
-        if (available == 0 && cpsSocket->mState != 4) {
+        if (available == 0 && cpsSocket->mState != SOCKET_STATE_ESTABLISHED) {
             return 0;
         }
     } else {

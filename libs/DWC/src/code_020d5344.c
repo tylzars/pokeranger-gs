@@ -26,7 +26,7 @@ void ReceiveEndRequest(void) {
     u8 data[4];
 
     if (IsLinkWorkEndRequested() == 0 && GetOwnAid() == 0) {
-        QueueFixedParentCommand(2, data);
+        QueueFixedParentCommand(SESSION_COMMAND_END_REQUEST, data);
     }
     RequestLinkWorkEnd();
 }

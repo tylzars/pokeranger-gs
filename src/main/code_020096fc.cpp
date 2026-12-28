@@ -146,7 +146,8 @@ s32 DisplaySystem::ResetDisplay() {
     GX_ResetBankForSubBGExtPltt();
     GX_ResetBankForSubOBJExtPltt();
     SetArm7VramBanksToLcdc();
-    GX_SetBankForLCDC(0x1ff);
+    GX_SetBankForLCDC(VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C | VRAM_BANK_D | VRAM_BANK_E | VRAM_BANK_F | VRAM_BANK_G |
+                      VRAM_BANK_H | VRAM_BANK_I);
     MIi_CpuClearFast(0, (void *) 0x6800000, 0xa4000);
     GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (void *) 0x7000000, 0x400);
@@ -192,29 +193,29 @@ void DisplaySystem::ResetDisplayPartial(s32 resetSub) {
         GX_ResetBankForSubBGExtPltt();
         GX_ResetBankForSubOBJExtPltt();
     }
-    GX_SetBankForLCDC(1);
+    GX_SetBankForLCDC(VRAM_BANK_A);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
     GX_DisableBankForLCDC();
-    GX_SetBankForLCDC(2);
+    GX_SetBankForLCDC(VRAM_BANK_B);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
     GX_DisableBankForLCDC();
-    GX_SetBankForLCDC(8);
+    GX_SetBankForLCDC(VRAM_BANK_D);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
     GX_DisableBankForLCDC();
-    GX_SetBankForLCDC(0x10);
+    GX_SetBankForLCDC(VRAM_BANK_E);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
     GX_DisableBankForLCDC();
-    GX_SetBankForLCDC(0x20);
+    GX_SetBankForLCDC(VRAM_BANK_F);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
     GX_DisableBankForLCDC();
-    GX_SetBankForLCDC(0x40);
+    GX_SetBankForLCDC(VRAM_BANK_G);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
     GX_DisableBankForLCDC();
     if (resetSub != 0) {
-        GX_SetBankForLCDC(0x80);
+        GX_SetBankForLCDC(VRAM_BANK_H);
         MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
         GX_DisableBankForLCDC();
-        GX_SetBankForLCDC(0x100);
+        GX_SetBankForLCDC(VRAM_BANK_I);
         MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
         GX_DisableBankForLCDC();
         MIi_CpuClearFast(0xc0, (void *) HW_OAM, 0x400);

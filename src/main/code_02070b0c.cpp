@@ -45,7 +45,7 @@ void CloseFileStrm(NNSSndStrmPlayer *player) {
 }
 
 u32 ReadFileStrm(NNSSndStrmPlayer *player, void *dest, u32 size, u32 position) {
-    FS_SeekFile(&player->mFile, player->mFileStart + position, 0);
+    FS_SeekFile(&player->mFile, player->mFileStart + position, FS_SEEK_FROM_START);
     return FS_ReadFile(&player->mFile, dest, size);
 }
 

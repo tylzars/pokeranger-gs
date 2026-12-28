@@ -17,27 +17,27 @@ struct CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info) {
     walk.mState = *state;
     for (actionCode = GetCurrentCode(&walk);; actionCode = StepUnwindWalk(&walk)) {
         switch (actionCode) {
-            case 13:
+            case UNWIND_ACTION_ACTIVE_CATCH:
                 break;
-            case 0:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
+            case UNWIND_ACTION_NONE:
+            case UNWIND_ACTION_DESTROY_LOCAL:
+            case UNWIND_ACTION_DESTROY_LOCAL_IF:
+            case UNWIND_ACTION_DESTROY_POINTED:
+            case UNWIND_ACTION_DESTROY_LOCAL_ARRAY:
+            case UNWIND_ACTION_DESTROY_BASE:
+            case UNWIND_ACTION_DESTROY_MEMBER:
+            case UNWIND_ACTION_DESTROY_MEMBER_IF:
+            case UNWIND_ACTION_DESTROY_MEMBER_ARRAY:
+            case UNWIND_ACTION_DELETE_POINTED:
+            case UNWIND_ACTION_DELETE_POINTED_IF:
+            case UNWIND_ACTION_CATCH_BLOCK:
+            case UNWIND_ACTION_EXCEPTION_SPEC:
+            case UNWIND_ACTION_CALL_WITH_VALUE:
+            case UNWIND_ACTION_CALL_WITH_SOURCE:
+            case UNWIND_ACTION_DESTROY_SIZED_ARRAY:
                 continue;
-            case 1:
-            case 14:
+            case UNWIND_ACTION_BRANCH:
+            case UNWIND_ACTION_TERMINATE:
             default:
                 return NULL;
         }
@@ -92,7 +92,7 @@ u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset) {
     walk.mState = *state;
     for (actionCode = GetCurrentCode(&walk);; actionCode = StepUnwindWalk(&walk)) {
         switch (actionCode) {
-            case 12:
+            case UNWIND_ACTION_CATCH_BLOCK:
                 action = walk.mInfo.mAction;
                 clause.mTypeName = action[1] | (action[2] << 8) | (action[3] << 0x10) | (action[4] << 0x18);
                 ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(action + 5, &clause.mCodeOffset),
@@ -101,7 +101,7 @@ u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset) {
                     continue;
                 }
                 break;
-            case 15:
+            case UNWIND_ACTION_EXCEPTION_SPEC:
                 spec.mTypes = (struct PackedTypeName *) ReadSignedVariableLengthValue(
                     ReadUnsignedVariableLengthValue(
                         ReadUnsignedVariableLengthValue(walk.mInfo.mAction + 1, &spec.mTypeCount), &spec.mCodeOffset),
@@ -110,25 +110,25 @@ u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset) {
                     EnterUnexpectedBlock(state, info, &spec, walk.mInfo.mAction);
                 }
                 continue;
-            case 0:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 13:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
+            case UNWIND_ACTION_NONE:
+            case UNWIND_ACTION_DESTROY_LOCAL:
+            case UNWIND_ACTION_DESTROY_LOCAL_IF:
+            case UNWIND_ACTION_DESTROY_POINTED:
+            case UNWIND_ACTION_DESTROY_LOCAL_ARRAY:
+            case UNWIND_ACTION_DESTROY_BASE:
+            case UNWIND_ACTION_DESTROY_MEMBER:
+            case UNWIND_ACTION_DESTROY_MEMBER_IF:
+            case UNWIND_ACTION_DESTROY_MEMBER_ARRAY:
+            case UNWIND_ACTION_DELETE_POINTED:
+            case UNWIND_ACTION_DELETE_POINTED_IF:
+            case UNWIND_ACTION_ACTIVE_CATCH:
+            case UNWIND_ACTION_CALL_WITH_VALUE:
+            case UNWIND_ACTION_CALL_WITH_SOURCE:
+            case UNWIND_ACTION_DESTROY_SIZED_ARRAY:
+            case UNWIND_ACTION_SKIP_NUMBER:
                 continue;
-            case 1:
-            case 14:
+            case UNWIND_ACTION_BRANCH:
+            case UNWIND_ACTION_TERMINATE:
             default:
                 CallTerminateHandler();
                 break;

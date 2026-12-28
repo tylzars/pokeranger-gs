@@ -54,6 +54,9 @@ typedef enum WirelessState {
     WIRELESS_STATE_EVENT_FATAL = 0x16, // the multiboot callbacks end the program
     WIRELESS_STATE_EVENT_IGNORED = 0x17,
 } WirelessState;
+// WirelessMessage.mState and mReplyState values that the event list above does not have
+#define WIRELESS_STATE_PORT_INIT 0x19
+#define WIRELESS_STATE_SELF_DISCONNECTED 0x1a
 
 typedef struct WirelessMessage WirelessMessage;
 

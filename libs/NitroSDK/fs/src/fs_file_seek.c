@@ -4,13 +4,13 @@
 // other origin returns 0 and moves nothing.
 BOOL FS_SeekFile(FSFile *p_file, s32 offset, FSSeekFileMode origin) {
     switch (origin) {
-        case 0:
+        case FS_SEEK_FROM_START:
             offset += p_file->mProp.w.mUnk_04;
             break;
-        case 1:
+        case FS_SEEK_FROM_CURRENT:
             offset += p_file->mPosition;
             break;
-        case 2:
+        case FS_SEEK_FROM_END:
             offset += p_file->mProp.w.mUnk_08;
             break;
         default:

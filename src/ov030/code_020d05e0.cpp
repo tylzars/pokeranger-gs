@@ -89,16 +89,16 @@ void CSignMemoContext::UpdateAfterVBlank() {
     if (showsLowerHalf != 0) {
         GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
         GX_ResetBankForSubBG();
-        GX_SetBankForSubOBJ(8);
-        GX_SetBankForLCDC(4);
+        GX_SetBankForSubOBJ(VRAM_BANK_D);
+        GX_SetBankForLCDC(VRAM_BANK_C);
         reg_GX_DISPCAPCNT = 0x80320010;
         GXS_SetVisiblePlane(0x10);
         return;
     }
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     GX_ResetBankForSubOBJ();
-    GX_SetBankForSubBG(4);
-    GX_SetBankForLCDC(8);
+    GX_SetBankForSubBG(VRAM_BANK_C);
+    GX_SetBankForLCDC(VRAM_BANK_D);
     reg_GX_DISPCAPCNT = 0x80330010;
     GXS_SetVisiblePlane(0x4);
 }

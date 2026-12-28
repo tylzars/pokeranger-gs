@@ -25,10 +25,10 @@ void ReceiveJoinRequest(s32 aid, s32 size, u8 *data) {
     }
     if (IsSameSixBytes(gJoinRequestText, data) != 0 && gSessionWork->mIsJoinClosed == 0) {
         gJoinAcceptText[0] = aid;
-        QueueFixedParentCommand(7, gJoinAcceptText);
+        QueueFixedParentCommand(SESSION_COMMAND_JOIN_REPLY, gJoinAcceptText);
     } else {
         gJoinFullText[0] = aid;
-        QueueFixedParentCommand(7, gJoinFullText);
+        QueueFixedParentCommand(SESSION_COMMAND_JOIN_REPLY, gJoinFullText);
     }
 }
 
@@ -47,7 +47,7 @@ void ReceiveJoinReply(s32 aid, s32 size, u8 *data) {
     if (isMatch != 0) {
         targetAid = data[0];
         if (targetAid == GetOwnAid()) {
-            gSessionWork->mParentReply = 1;
+            gSessionWork->mParentReply = PARENT_REPLY_ACCEPTED;
         }
     } else {
         isMatch = 1;
@@ -60,7 +60,7 @@ void ReceiveJoinReply(s32 aid, s32 size, u8 *data) {
         if (isMatch != 0) {
             targetAid = data[0];
             if (targetAid == (u8) GetOwnAid()) {
-                gSessionWork->mParentReply = 2;
+                gSessionWork->mParentReply = PARENT_REPLY_FULL;
             }
         }
     }

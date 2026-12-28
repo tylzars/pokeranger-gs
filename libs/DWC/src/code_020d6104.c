@@ -1,5 +1,6 @@
 #include "code_020d6104.h"
 #include "ov027/code_020d57fc.h"
+#include "main/code_02049d20.h"
 
 void MeasureChannelCallback(struct WirelessMessage *message) {
     u16 channel;
@@ -9,7 +10,7 @@ void MeasureChannelCallback(struct WirelessMessage *message) {
 
     if (message->mResultCode != 0) {
         WhSetError(message->mResultCode);
-        WhSetSysState(9);
+        WhSetSysState(WH_SYSSTATE_ERROR);
         return;
     }
     ratio = message->mBusyRatio;
@@ -23,11 +24,11 @@ void MeasureChannelCallback(struct WirelessMessage *message) {
             gWirelessHelperGlobals.mWork->mLowestBusyChannelMask | (1 << (channel - 1));
     }
     result = MeasureNextChannel((u16) (channel + 1));
-    if (result == 0x18) {
-        WhSetSysState(7);
+    if (result == WH_ERRCODE_NO_MORE_CHANNEL) {
+        WhSetSysState(WH_SYSSTATE_MEASURECHANNEL);
         return;
     }
-    if (result != 2) {
-        WhSetSysState(9);
+    if (result != WIRELESS_CALL_QUEUED) {
+        WhSetSysState(WH_SYSSTATE_ERROR);
     }
 }

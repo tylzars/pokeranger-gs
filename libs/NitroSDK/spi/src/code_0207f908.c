@@ -30,7 +30,7 @@ void WaitPowerLockInIrqMode(void) {
         return;
     }
     do {
-        if (OS_GetProcMode() == 0x12) {
+        if (OS_GetProcMode() == OS_IRQ_MODE) {
             PXIi_HandlerRecvFifoNotEmpty();
         }
     } while (*lockPtr != 0);
@@ -43,7 +43,7 @@ void WaitPowerLockWithIrqOff(void) {
         return;
     }
     do {
-        if (OS_GetCpsrIrqBits() == 0x80 || reg_OS_IME == 0) {
+        if (OS_GetCpsrIrqBits() == CPSR_IRQ_DISABLE || reg_OS_IME == 0) {
             PXIi_HandlerRecvFifoNotEmpty();
         }
     } while (*lockPtr != 0);
@@ -56,7 +56,7 @@ void WaitPowerLockWithIrqOffOrIrqMode(void) {
         return;
     }
     do {
-        if (OS_GetCpsrIrqBits() == 0x80 || reg_OS_IME == 0 || OS_GetProcMode() == 0x12) {
+        if (OS_GetCpsrIrqBits() == CPSR_IRQ_DISABLE || reg_OS_IME == 0 || OS_GetProcMode() == OS_IRQ_MODE) {
             PXIi_HandlerRecvFifoNotEmpty();
         }
     } while (*lockPtr != 0);
@@ -110,8 +110,8 @@ void PMi_CommonCallback(int tag, u32 data, BOOL err) {
     u16 arg = data & 0xff;
     if (err) {
         switch (cmd) {
-            case 0x61:
-            case 0x62:
+            case PM_PXI_COMMAND_UTILITY:
+            case PM_PXI_COMMAND_SLEEP_START:
                 arg = 1;
                 break;
             default:
@@ -122,18 +122,18 @@ void PMi_CommonCallback(int tag, u32 data, BOOL err) {
         return;
     }
     switch (cmd) {
-        case 0x61:
+        case PM_PXI_COMMAND_UTILITY:
             if (gPowerCommand.resultPtr) {
                 *gPowerCommand.resultPtr = arg;
             }
             arg = 0;
             break;
-        case 0x60:
+        case PM_PXI_COMMAND_SYNC:
             arg = 0;
             break;
-        case 0x62:
+        case PM_PXI_COMMAND_SLEEP_START:
             break;
-        case 0x63:
+        case PM_PXI_COMMAND_SLEEP_END:
             gPowerCommand.mIsSleepEnded = 1;
             break;
     }
@@ -179,11 +179,11 @@ s32 SendPmPxiWordsAndWait(s32 *words, s32 count) {
 // then sends the sleep word (trigger) and the key word (keyIntrData). Returns 1 when busy.
 int PMi_SendSleepStart(u32 trigger, u32 keyIntrData) {
     u32 cmd[2];
-    cmd[0] = 0x3006000;
+    cmd[0] = 0x3000000 | (PM_PXI_COMMAND_SYNC << 8);
     SendPmPxiWordsAndWait(cmd, 1);
     while (PMi_SetLCDPower(POWER_SWITCH_OFF, 2, 0, 1) != 1) {
     }
-    cmd[0] = (trigger & 0xff) | 0x6200 | 0x2000000;
+    cmd[0] = (trigger & 0xff) | (PM_PXI_COMMAND_SLEEP_START << 8) | 0x2000000;
     cmd[1] = 0x1010000 | (u16) keyIntrData;
     SendPmPxiWordsAndWait(cmd, 2);
     return 0;
@@ -200,7 +200,7 @@ int SendPmCommandAsync(u32 command, u32 data, u16 *resultPtr, void (*callback)(u
     gPowerCommand.cb = (void (*)(u32, void *)) callback;
     gPowerCommand.cbArg = callbackArg;
     gPowerCommand.resultPtr = resultPtr;
-    PMi_SendPxiData((command & 0xff) | 0x6100 | 0x2000000);
+    PMi_SendPxiData((command & 0xff) | (PM_PXI_COMMAND_UTILITY << 8) | 0x2000000);
     PMi_SendPxiData(0x1010000 | (u16) data);
     OS_RestoreInterrupts(interruptState);
     return 0;

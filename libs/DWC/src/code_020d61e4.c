@@ -2,9 +2,10 @@
 #include "code_020d56fc.h"
 #include "ov027/code_020d57fc.h"
 #include "main/alloc_memory.h"
+#include "main/code_02049d20.h"
 
 s32 WhDecideChannel(void) {
-    WhSetSysState(1);
+    WhSetSysState(WH_SYSSTATE_IDLE);
     gWirelessHelperGlobals.mWork->mDecidedChannel =
         PickRandomChannel(gWirelessHelperGlobals.mWork->mLowestBusyChannelMask);
     return gWirelessHelperGlobals.mWork->mDecidedChannel;
@@ -51,7 +52,7 @@ s32 WhAllocWorkAndInitialize(void) {
     gWirelessHelperGlobals.mWork->mAid = 0;
     gWirelessHelperGlobals.mWork->mAidBits = 1;
     gWirelessHelperGlobals.mWork->mError = 0;
-    gWirelessHelperGlobals.mWork->mSysState = 0;
+    gWirelessHelperGlobals.mWork->mSysState = WH_SYSSTATE_STOP;
     gWirelessHelperGlobals.mWork->mParentParam.mUserGameInfo = 0;
     gWirelessHelperGlobals.mWork->mParentParam.mUserGameInfoLength = 0;
     gWirelessHelperGlobals.mWork->mUnused133c = 0;

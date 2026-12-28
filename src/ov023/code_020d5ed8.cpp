@@ -149,7 +149,7 @@ void WaterBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
     bgFiles.mBg = bgPlane | (screen << 2);
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);
-    if (firstFileId == 1 && GetBgExtPlttVramBanks() != 0) {
+    if (firstFileId == 1 && GetBgExtPlttVramBanks() != VRAM_BANK_NONE) {
         UploadBgFilesExtPalette((BgFilesView *) &bgFiles, 0, 0);
     } else {
         bgFiles.UploadPalette(0, 0, 0);

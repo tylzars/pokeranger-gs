@@ -3,12 +3,12 @@
 
 // Ends the parent (command 9). Needs state 7.
 int WM_EndParent(WirelessMessageCallback callback) {
-    int result = WMi_CheckStateEx(1, 7);
+    int result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_PARENT_STARTED);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
-    WMi_SetCallbackTable(9, callback);
-    result = WMi_SendCommand(9, 0);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_CLOSE_HOST, callback);
+    result = WMi_SendCommand(WIRELESS_REQUEST_CLOSE_HOST, 0);
     if (result == WIRELESS_RESULT_SUCCEEDED) {
         result = WIRELESS_CALL_QUEUED;
     }
@@ -19,7 +19,8 @@ s32 WM_StartScan(WirelessMessageCallback callback, ScanParam *param) {
     StartScanRequest request;
     s32 result;
 
-    result = WMi_CheckStateEx(3, 2, 3, 5);
+    result = WMi_CheckStateEx(3, WIRELESS_UNIT_STATE_POWERED_ON, WIRELESS_UNIT_STATE_SCAN_START_EXTRA,
+                              WIRELESS_UNIT_STATE_SCANNING);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }

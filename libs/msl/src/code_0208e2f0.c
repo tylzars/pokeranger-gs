@@ -97,11 +97,11 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
     int character = fmt[1];
     int more;
     int width;
-    spec.justify = 1;
-    spec.sign = 0;
+    spec.justify = FORMAT_JUSTIFY_RIGHT;
+    spec.sign = FORMAT_SIGN_NONE;
     spec.prec_set = 0;
     spec.alt = 0;
-    spec.len = 0;
+    spec.len = FORMAT_LENGTH_NONE;
     spec.width = 0;
     spec.prec = 0;
     if (character == '%') {
@@ -113,22 +113,22 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
         more = 1;
         switch (character) {
             case '-':
-                spec.justify = 0;
+                spec.justify = FORMAT_JUSTIFY_LEFT;
                 break;
             case '+':
-                spec.sign = 1;
+                spec.sign = FORMAT_SIGN_PLUS;
                 break;
             case ' ':
-                if (spec.sign != 1) {
-                    spec.sign = 2;
+                if (spec.sign != FORMAT_SIGN_PLUS) {
+                    spec.sign = FORMAT_SIGN_SPACE;
                 }
                 break;
             case '#':
                 spec.alt = 1;
                 break;
             case '0':
-                if (spec.justify != 0) {
-                    spec.justify = 2;
+                if (spec.justify != FORMAT_JUSTIFY_LEFT) {
+                    spec.justify = FORMAT_JUSTIFY_ZERO_FILL;
                 }
                 break;
             default:
@@ -144,7 +144,7 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
         width = *(int *) ((*ap += 4) - 4);
         spec.width = width;
         if (width < 0) {
-            spec.justify = 0;
+            spec.justify = FORMAT_JUSTIFY_LEFT;
             spec.width = -width;
         }
         character = *++cursor;
@@ -178,30 +178,30 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
     more = 1;
     switch (character) {
         case 'h':
-            spec.len = 2;
+            spec.len = FORMAT_LENGTH_SHORT;
             if (cursor[1] == 'h') {
-                spec.len = 1;
+                spec.len = FORMAT_LENGTH_CHAR;
                 character = *++cursor;
             }
             break;
         case 'l':
-            spec.len = 3;
+            spec.len = FORMAT_LENGTH_LONG;
             if (cursor[1] == 'l') {
-                spec.len = 4;
+                spec.len = FORMAT_LENGTH_LONG_LONG;
                 character = *++cursor;
             }
             break;
         case 'L':
-            spec.len = 9;
+            spec.len = FORMAT_LENGTH_LONG_DOUBLE;
             break;
         case 'j':
-            spec.len = 6;
+            spec.len = FORMAT_LENGTH_INTMAX;
             break;
         case 't':
-            spec.len = 8;
+            spec.len = FORMAT_LENGTH_PTRDIFF;
             break;
         case 'z':
-            spec.len = 7;
+            spec.len = FORMAT_LENGTH_SIZE;
             break;
         default:
             more = 0;
@@ -218,17 +218,18 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
         case 'u':
         case 'x':
         case 'X':
-            if (spec.len == 9) {
+            if (spec.len == FORMAT_LENGTH_LONG_DOUBLE) {
                 spec.conv = FORMAT_SPEC_INVALID;
             } else if (!spec.prec_set) {
                 spec.prec = 1;
-            } else if (spec.justify == 2) {
-                spec.justify = 1;
+            } else if (spec.justify == FORMAT_JUSTIFY_ZERO_FILL) {
+                spec.justify = FORMAT_JUSTIFY_RIGHT;
             }
             break;
         case 'f':
         case 'F':
-            if (spec.len == 2 || spec.len == 6 || spec.len == 7 || spec.len == 8 || spec.len == 4) {
+            if (spec.len == FORMAT_LENGTH_SHORT || spec.len == FORMAT_LENGTH_INTMAX || spec.len == FORMAT_LENGTH_SIZE ||
+                spec.len == FORMAT_LENGTH_PTRDIFF || spec.len == FORMAT_LENGTH_LONG_LONG) {
                 spec.conv = FORMAT_SPEC_INVALID;
             } else if (!spec.prec_set) {
                 spec.prec = FORMAT_FLOAT_DEFAULT_PRECISION;
@@ -239,7 +240,9 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
             if (!spec.prec_set) {
                 spec.prec = FORMAT_HEX_FLOAT_DEFAULT_PRECISION;
             }
-            if (spec.len == 2 || spec.len == 6 || spec.len == 7 || spec.len == 8 || spec.len == 4 || spec.len == 1) {
+            if (spec.len == FORMAT_LENGTH_SHORT || spec.len == FORMAT_LENGTH_INTMAX || spec.len == FORMAT_LENGTH_SIZE ||
+                spec.len == FORMAT_LENGTH_PTRDIFF || spec.len == FORMAT_LENGTH_LONG_LONG ||
+                spec.len == FORMAT_LENGTH_CHAR) {
                 spec.conv = FORMAT_SPEC_INVALID;
             }
             break;
@@ -251,7 +254,9 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
             /* fall through */
         case 'e':
         case 'E':
-            if (spec.len == 2 || spec.len == 6 || spec.len == 7 || spec.len == 8 || spec.len == 4 || spec.len == 1) {
+            if (spec.len == FORMAT_LENGTH_SHORT || spec.len == FORMAT_LENGTH_INTMAX || spec.len == FORMAT_LENGTH_SIZE ||
+                spec.len == FORMAT_LENGTH_PTRDIFF || spec.len == FORMAT_LENGTH_LONG_LONG ||
+                spec.len == FORMAT_LENGTH_CHAR) {
                 spec.conv = FORMAT_SPEC_INVALID;
             } else if (!spec.prec_set) {
                 spec.prec = FORMAT_FLOAT_DEFAULT_PRECISION;
@@ -260,25 +265,25 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
         case 'p':
             spec.conv = 'x';
             spec.alt = 1;
-            spec.len = 3;
+            spec.len = FORMAT_LENGTH_LONG;
             spec.prec = FORMAT_POINTER_DIGITS;
             break;
         case 'c':
-            if (spec.len == 3) {
-                spec.len = 5;
-            } else if (spec.prec_set != 0 || spec.len != 0) {
+            if (spec.len == FORMAT_LENGTH_LONG) {
+                spec.len = FORMAT_LENGTH_WIDE;
+            } else if (spec.prec_set != 0 || spec.len != FORMAT_LENGTH_NONE) {
                 spec.conv = FORMAT_SPEC_INVALID;
             }
             break;
         case 's':
-            if (spec.len == 3) {
-                spec.len = 5;
-            } else if (spec.len != 0) {
+            if (spec.len == FORMAT_LENGTH_LONG) {
+                spec.len = FORMAT_LENGTH_WIDE;
+            } else if (spec.len != FORMAT_LENGTH_NONE) {
                 spec.conv = FORMAT_SPEC_INVALID;
             }
             break;
         case 'n':
-            if (spec.len == 9) {
+            if (spec.len == FORMAT_LENGTH_LONG_DOUBLE) {
                 spec.conv = FORMAT_SPEC_INVALID;
             }
             break;

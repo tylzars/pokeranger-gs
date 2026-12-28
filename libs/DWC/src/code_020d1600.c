@@ -5,12 +5,12 @@
 #include "code_020d1530.h"
 
 void StartWvr(void) {
-    gLinkState.mWvrState = 1;
+    gLinkState.mWvrState = LINK_WVR_STARTING;
     if (WVR_StartUpAsync(4, (s32(*)()) StartWvrCallback, 0) != 1) {
         OS_Terminate();
     }
 }
 
 s32 IsWvrStarted(void) {
-    return gLinkState.mWvrState == 2;
+    return gLinkState.mWvrState == LINK_WVR_STARTED;
 }

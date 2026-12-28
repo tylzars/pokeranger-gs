@@ -15,7 +15,7 @@ void ReceiveCommandTableClearRequest(s32 aid) {
             return;
         }
     }
-    QueueParentCommandCopy(0xe, 0, 0);
+    QueueParentCommandCopy(SESSION_COMMAND_TABLE_CLEAR_ORDER, 0, 0);
 }
 
 void ReceiveCommandTableClearOrder(s32 aid, s32 size, u8 *data) {
@@ -23,7 +23,7 @@ void ReceiveCommandTableClearOrder(s32 aid, s32 size, u8 *data) {
     gCommandTable->mTableCount = 0;
     gCommandTable->mContext = 0;
     gCommandTable->mIsCleared = 1;
-    QueueFixedCommand(0xf, data);
+    QueueFixedCommand(SESSION_COMMAND_TABLE_CLEAR_REPLY, data);
 }
 
 void ReceiveCommandTableClearReply(s32 aid) {

@@ -1,6 +1,9 @@
 #pragma once
 
 #include "types.h"
+// The bits of the flags of an overlay (mCompressedSizeAndFlags.f.mFlag)
+#define OVERLAY_FLAG_COMPRESSED 1
+#define OVERLAY_FLAG_HAS_DIGEST 2
 #include "code_02068e10.h"
 
 // The info of one overlay: its id, RAM address and sizes, static initializers, file id, compressed size with its flags,

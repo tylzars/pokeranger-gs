@@ -2029,7 +2029,7 @@ WCM_Essid_Any kind:data(any) addr:0x022b00d8
 __sinit_code_0226c000.cpp kind:function(arm,size=0x50) addr:0x022b00f8 local
 .p__sinit_code_0226c000.cpp kind:data(word) addr:0x022b0148 local
 gNintendoUsbApSsid kind:data(byte[9]) addr:0x022b0160
-@190 kind:data(any) addr:0x022b016c local
+@196 kind:data(any) addr:0x022b016c local
 gAccessPointKeys kind:data(any) addr:0x022b0178
 gUsbWepFirstXorKey kind:data(any) addr:0x022b0188
 gUsbWepSecondXorKey kind:data(any) addr:0x022b0198
@@ -2515,11 +2515,11 @@ sPrefixKeyValuesShort kind:data(any) addr:0x022b308c
 sPrefixKeyValuesLong kind:data(any) addr:0x022b3094
 sPrefixMd5Digest kind:data(any) addr:0x022b30a0
 sPrefixSha1Digest kind:data(any) addr:0x022b30ac
-@716 kind:data(byte[2]) addr:0x022b30b8 local
-@717 kind:data(byte[3]) addr:0x022b30bc local
-@718 kind:data(any) addr:0x022b30c0 local
-@747 kind:data(byte[5]) addr:0x022b30c4 local
-@748 kind:data(byte[5]) addr:0x022b30cc local
+@717 kind:data(byte[2]) addr:0x022b30b8 local
+@718 kind:data(byte[3]) addr:0x022b30bc local
+@719 kind:data(any) addr:0x022b30c0 local
+@748 kind:data(byte[5]) addr:0x022b30c4 local
+@749 kind:data(byte[5]) addr:0x022b30cc local
 gMd5WordIndexes kind:data(any) addr:0x022b30d4
 gMd5PaddingBytes kind:data(any) addr:0x022b3114
 gMd5StepConstants kind:data(any) addr:0x022b3154

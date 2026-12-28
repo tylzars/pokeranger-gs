@@ -3,5 +3,5 @@
 #include "code_020d1600.h"
 
 void TerminateWvrCallback(void) {
-    gLinkState.mWvrState = 0;
+    gLinkState.mWvrState = LINK_WVR_STOPPED;
 }

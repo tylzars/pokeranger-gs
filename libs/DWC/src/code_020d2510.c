@@ -1,5 +1,6 @@
 #include "code_020d2510.h"
 #include "code_02079d64.h"
+#include "code_020d2f00.h"
 
 struct SendItem *GetNextQueueItem(struct SendQueue *queue) {
     if (queue->mUnfinishedItem != 0) {
@@ -46,7 +47,7 @@ s32 FillPacketFromQueue(struct SendQueue *queue, struct PacketCursor *writer, s3
         allowSplit = allowSplitNext;
     }
     for (i = 0; i < writer->mRemaining; i++) {
-        *writer->mCursor = 0xee;
+        *writer->mCursor = SESSION_COMMAND_NONE;
         writer->mCursor++;
     }
     return 1;

@@ -10,6 +10,11 @@
 #include "code_02085048.h"
 
 // Buffer of 0x820 bytes handed to the data-sharing calls: four 0x200-byte sets, then the session state.
+// WMDataSharing.mStatus; RESEND: the last data set found the send queue full and goes out again
+#define WIRELESS_DATA_SHARING_OFF 0
+#define WIRELESS_DATA_SHARING_RUNNING 1
+#define WIRELESS_DATA_SHARING_RESEND 4
+#define WIRELESS_DATA_SHARING_FAILED 5
 typedef struct {
     /* 00 */ u16 mAidBitmap;
     /* 02 */ u16 mArrivedMembers;

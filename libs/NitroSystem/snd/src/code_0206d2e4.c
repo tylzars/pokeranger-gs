@@ -19,5 +19,5 @@ void ShutdownPlayer(NNSSndSeqPlayer *seq) {
     }
     NNS_FndRemoveListObject(&sPrioList, seq);
     NNS_FndAppendListObject(&sFreeList, seq);
-    seq->mStatus = 0;
+    seq->mStatus = SEQ_PLAYER_FREE;
 }

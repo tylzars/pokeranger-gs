@@ -34,14 +34,14 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
         }
         u8 actionCode = *action;
         switch (actionCode & 0x1f) {
-            case 1: {
+            case UNWIND_ACTION_BRANCH: {
                 s32 branchOffset;
 
                 ReadSignedVariableLengthValue(action + 1, &branchOffset);
                 info->mAction += branchOffset;
                 break;
             }
-            case 2: {
+            case UNWIND_ACTION_DESTROY_LOCAL: {
                 s32 localOffset;
 
                 cursor = ReadSignedVariableLengthValue(action + 1, &localOffset);
@@ -49,10 +49,10 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = cursor + 4;
                 break;
             }
-            case 3: {
+            case UNWIND_ACTION_DESTROY_LOCAL_IF: {
                 s32 localOffset;
                 s32 conditionSlot;
-                isInRegister = info->mAction[0] & 0x40;
+                isInRegister = info->mAction[0] & UNWIND_ACTION_CONDITION_IN_REGISTER;
                 cursor = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(action + 1, &conditionSlot),
                                                        &localOffset);
                 handler = ReadUnalignedU32(cursor);
@@ -64,9 +64,9 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 4: {
+            case UNWIND_ACTION_DESTROY_POINTED: {
                 s32 pointerSlot;
-                isInRegister = info->mAction[0] & 0x20;
+                isInRegister = info->mAction[0] & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor = ReadSignedVariableLengthValue(action + 1, &pointerSlot);
                 handler = ReadUnalignedU32(cursor);
                 action = cursor + 4;
@@ -76,7 +76,7 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 5: {
+            case UNWIND_ACTION_DESTROY_LOCAL_ARRAY: {
                 u32 elementSize;
                 u32 elementCount;
                 s32 localOffset;
@@ -94,10 +94,10 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 6: {
+            case UNWIND_ACTION_DESTROY_BASE: {
                 s32 memberOffset;
                 s32 objectSlot;
-                isInRegister = info->mAction[0] & 0x20;
+                isInRegister = info->mAction[0] & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(action + 1, &objectSlot),
                                                        &memberOffset);
                 handler = ReadUnalignedU32(cursor);
@@ -108,10 +108,10 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 7: {
+            case UNWIND_ACTION_DESTROY_MEMBER: {
                 s32 memberOffset;
                 s32 objectSlot;
-                isInRegister = info->mAction[0] & 0x20;
+                isInRegister = info->mAction[0] & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(action + 1, &objectSlot),
                                                        &memberOffset);
                 handler = ReadUnalignedU32(cursor);
@@ -122,19 +122,20 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 8: {
+            case UNWIND_ACTION_DESTROY_MEMBER_IF: {
                 s32 memberOffset;
                 s32 objectSlot;
                 s32 conditionSlot;
-                isOperandInRegister = actionCode & 0x20;
+                isOperandInRegister = actionCode & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor = ReadSignedVariableLengthValue(
                     ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(action + 1, &conditionSlot),
                                                   &objectSlot),
                     &memberOffset);
                 handler = ReadUnalignedU32(cursor);
                 action = cursor + 4;
-                if (((actionCode & 0x40) ? (s16) throwState->mFrame.mRegisters[conditionSlot]
-                                         : *(s16 *) (throwState->mFramePointer + conditionSlot)) != 0) {
+                if (((actionCode & UNWIND_ACTION_CONDITION_IN_REGISTER)
+                         ? (s16) throwState->mFrame.mRegisters[conditionSlot]
+                         : *(s16 *) (throwState->mFramePointer + conditionSlot)) != 0) {
                     object = isOperandInRegister ? throwState->mFrame.mRegisters[objectSlot]
                                                  : *(u8 **) (throwState->mFramePointer + objectSlot);
                     ((void (*)(void *, s32)) handler)(object + memberOffset, -1);
@@ -142,13 +143,13 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 9: {
+            case UNWIND_ACTION_DESTROY_MEMBER_ARRAY: {
                 u8 *element;
                 u32 elementSize;
                 u32 elementCount;
                 s32 memberOffset;
                 s32 objectSlot;
-                isInRegister = info->mAction[0] & 0x20;
+                isInRegister = info->mAction[0] & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor = ReadUnsignedVariableLengthValue(
                     ReadUnsignedVariableLengthValue(
                         ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(action + 1, &objectSlot),
@@ -170,9 +171,9 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 10: {
+            case UNWIND_ACTION_DELETE_POINTED: {
                 s32 pointerSlot;
-                isInRegister = info->mAction[0] & 0x20;
+                isInRegister = info->mAction[0] & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor = ReadSignedVariableLengthValue(action + 1, &pointerSlot);
                 handler = ReadUnalignedU32(cursor);
                 action = cursor + 4;
@@ -181,17 +182,18 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 11: {
+            case UNWIND_ACTION_DELETE_POINTED_IF: {
                 BOOL isPointerInRegister;
                 s32 pointerSlot;
                 s32 conditionSlot;
-                isPointerInRegister = actionCode & 0x20;
+                isPointerInRegister = actionCode & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(action + 1, &conditionSlot),
                                                        &pointerSlot);
                 handler = ReadUnalignedU32(cursor);
                 action = cursor + 4;
-                if (((actionCode & 0x40) ? (u8) throwState->mFrame.mRegisters[conditionSlot]
-                                         : *(throwState->mFramePointer + conditionSlot)) != 0) {
+                if (((actionCode & UNWIND_ACTION_CONDITION_IN_REGISTER)
+                         ? (u8) throwState->mFrame.mRegisters[conditionSlot]
+                         : *(throwState->mFramePointer + conditionSlot)) != 0) {
                     ((void (*)(void *)) handler)(isPointerInRegister
                                                      ? throwState->mFrame.mRegisters[pointerSlot]
                                                      : *(void **) (throwState->mFramePointer + pointerSlot));
@@ -199,7 +201,7 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 12: {
+            case UNWIND_ACTION_CATCH_BLOCK: {
                 s32 recordOffset;
                 u32 codeOffset;
 
@@ -210,7 +212,7 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                                                               &recordOffset);
                 break;
             }
-            case 13: {
+            case UNWIND_ACTION_ACTIVE_CATCH: {
                 s32 recordOffset;
 
                 cursor = ReadSignedVariableLengthValue(action + 1, &recordOffset);
@@ -225,7 +227,7 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = cursor;
                 break;
             }
-            case 15: {
+            case UNWIND_ACTION_EXCEPTION_SPEC: {
                 s32 recordOffset;
                 u32 codeOffset;
                 u32 typeCount;
@@ -240,12 +242,12 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = cursor + typeCount * 4;
                 break;
             }
-            case 16: {
+            case UNWIND_ACTION_CALL_WITH_VALUE: {
                 volatile u32 argumentWord;
                 s32 argumentDelta;
                 s32 memberOffset;
                 s32 objectSlot;
-                isInRegister = info->mAction[0] & 0x20;
+                isInRegister = info->mAction[0] & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(action + 1, &objectSlot),
                                                        &memberOffset);
                 argumentWord = ReadUnalignedU32(cursor);
@@ -258,15 +260,15 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 17: {
+            case UNWIND_ACTION_CALL_WITH_SOURCE: {
                 s32 sourceOffset;
                 s32 memberOffset;
                 s32 sourceSlot;
                 s32 objectSlot;
-                isInRegister = info->mAction[0] & 0x20;
+                isInRegister = info->mAction[0] & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(action + 1, &objectSlot),
                                                        &memberOffset);
-                isOperandInRegister = *cursor++ & 0x20;
+                isOperandInRegister = *cursor++ & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor =
                     ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(cursor, &sourceSlot), &sourceOffset);
                 handler = ReadUnalignedU32(cursor);
@@ -279,14 +281,14 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 18: {
+            case UNWIND_ACTION_DESTROY_SIZED_ARRAY: {
                 u8 *arrayElement;
                 u32 elementSize;
                 s32 sizeSlot;
                 s32 arraySlot;
-                isInRegister = info->mAction[0] & 0x20;
+                isInRegister = info->mAction[0] & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor = ReadSignedVariableLengthValue(action + 1, &arraySlot);
-                isOperandInRegister = *cursor++ & 0x20;
+                isOperandInRegister = *cursor++ & UNWIND_ACTION_OPERAND_IN_REGISTER;
                 cursor =
                     ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(cursor, &sizeSlot), &elementSize);
                 handler = ReadUnalignedU32(cursor);
@@ -306,7 +308,7 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 info->mAction = action;
                 break;
             }
-            case 19: {
+            case UNWIND_ACTION_SKIP_NUMBER: {
                 s32 skippedValue;
 
                 info->mAction = ReadSignedVariableLengthValue(action + 1, &skippedValue);
@@ -316,7 +318,7 @@ void RunUnwindActions(ThrowState *throwState, UnwindInfo *info, u8 *stopAction) 
                 CallTerminateHandler();
                 break;
         }
-        if (actionCode & 0x80) {
+        if (actionCode & UNWIND_ACTION_IS_LAST) {
             info->mAction = NULL;
         }
     }

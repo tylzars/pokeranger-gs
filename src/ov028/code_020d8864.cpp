@@ -133,13 +133,13 @@ void CDemoSignState::UpdateAfterVBlank() {
     }
     mNeedsVramSetup = FALSE;
     GX_ResetBankForOBJ();
-    GX_SetBankForOBJ(0x40);
+    GX_SetBankForOBJ(VRAM_BANK_G);
     GX_ResetBankForTex();
-    GX_SetBankForTex(3);
+    GX_SetBankForTex(VRAM_BANK_A | VRAM_BANK_B);
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
-    GX_SetBankForSubBG(0x80);
-    GX_SetBankForSubOBJ(0x100);
+    GX_SetBankForSubBG(VRAM_BANK_H);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
     GX_SetVisiblePlane(0x1);
     GXS_SetVisiblePlane(0x11);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);

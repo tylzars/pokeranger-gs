@@ -217,7 +217,7 @@ void CCaptureBeforeState::Init(CCaptureContext *context) {
     mSavedObjBanks = GetObjVramBanks();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
-    GX_SetBankForBG(0x10);
+    GX_SetBankForBG(VRAM_BANK_E);
     LoadBackground(context);
     PrintCaptureMessage(context);
     SetupActors(context);

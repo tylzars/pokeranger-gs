@@ -2,6 +2,14 @@
 
 #include "types.h"
 
+// GameInfoList.mState: the step of sending the beacons of the registered games
+#define MULTIBOOT_BEACON_STATE_UNSET 0
+#define MULTIBOOT_BEACON_STATE_NEXT_GAME 1
+#define MULTIBOOT_BEACON_STATE_FIXED_START 2
+#define MULTIBOOT_BEACON_STATE_FIXED_SEND 3
+#define MULTIBOOT_BEACON_STATE_VOLATILE_START 4
+#define MULTIBOOT_BEACON_STATE_VOLATILE_SEND 5
+#define MULTIBOOT_BEACON_STATE_WAIT 6
 struct GameInfoEntry;
 
 #ifdef __cplusplus

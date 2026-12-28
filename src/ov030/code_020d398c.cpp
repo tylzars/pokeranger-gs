@@ -42,7 +42,7 @@ void CSignMemoNewState::Enter(CSignMemoContext *context) {
     CSignMemoNewState *self = this;
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
-    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubOBJ(VRAM_BANK_D);
     GXS_SetVisiblePlane(0x10);
     self->CSignMemoInputState::Enter(context);
     gSaveData.SetSaveValue(0xf, 0);
@@ -90,7 +90,7 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             self->PrintResultTexts();
             GX_SetVisiblePlane(0x7);
             GX_ResetBankForSubOBJ();
-            GX_SetBankForLCDC(8);
+            GX_SetBankForLCDC(VRAM_BANK_D);
             self->mCaptureFlags |= 1;
             self->mState = SIGN_MEMO_STEP_CAPTURE;
             return;
@@ -99,7 +99,7 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             if (isCapturing != FALSE) {
                 return;
             }
-            GX_SetBankForSubOBJ(8);
+            GX_SetBankForSubOBJ(VRAM_BANK_D);
             actor = self->mActorManage.GetActor(1);
             actor->Disable();
             self->ShowPokemonActor();

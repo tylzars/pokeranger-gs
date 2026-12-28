@@ -23,9 +23,9 @@ void CSignMemoScene::InitGraphics() {
     GX_SetGraphicsMode(1, 0, 1);
     gDisplaySystem.InitTexturePool(1);
     gDisplaySystem.InitPalettePool(0x20);
-    GX_SetBankForBG(2);
-    GX_SetBankForOBJ(0x10);
-    GX_SetBankForLCDC(8);
+    GX_SetBankForBG(VRAM_BANK_B);
+    GX_SetBankForOBJ(VRAM_BANK_E);
+    GX_SetBankForLCDC(VRAM_BANK_D);
     GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x318 | 0x400;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
@@ -34,8 +34,8 @@ void CSignMemoScene::InitGraphics() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     GX_SetVisiblePlane(0x1);
     GXS_SetGraphicsMode(5);
-    GX_SetBankForSubBG(4);
-    GX_SetBankForSubOBJ(0x100);
+    GX_SetBankForSubBG(VRAM_BANK_C);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | 0x4000;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;

@@ -47,8 +47,8 @@ void CPlayerSelectScene::InitGraphics() {
     GX_SetGraphicsMode(1, 0, 1);
     gDisplaySystem.InitTexturePool(3);
     gDisplaySystem.InitPalettePool(0x20);
-    GX_SetBankForBG(8);
-    GX_SetBankForOBJ(0x10);
+    GX_SetBankForBG(VRAM_BANK_D);
+    GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0x400;
@@ -62,8 +62,8 @@ void CPlayerSelectScene::InitGraphics() {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GX_SetBankForSubBG(0x80);
-    GX_SetBankForSubOBJ(0x100);
+    GX_SetBankForSubBG(VRAM_BANK_H);
+    GX_SetBankForSubOBJ(VRAM_BANK_I);
     GXS_SetVisiblePlane(2);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);

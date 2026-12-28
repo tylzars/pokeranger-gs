@@ -49,7 +49,7 @@ void NNSi_SndPlayerMain(void) {
             SND_SetPlayerVolume(seq->mPlayerNo, volume);
             seq->mVolume = volume;
         }
-        if (seq->mStatus == 2 && NNSi_SndFaderIsFinished(&seq->mFader) != 0) {
+        if (seq->mStatus == SEQ_PLAYER_FADING_OUT && NNSi_SndFaderIsFinished(&seq->mFader) != 0) {
             ForceStopSeq(seq);
         }
         if (seq->mPrepareFlag != 0) {

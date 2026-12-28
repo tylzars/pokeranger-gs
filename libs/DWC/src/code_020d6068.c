@@ -4,6 +4,7 @@
 #include "ov027/code_020d57fc.h"
 #include "code_020d61c4.h"
 #include "code_020d6104.h"
+#include "main/code_02049d20.h"
 
 s32 MeasureNextChannel(s32 channel) {
     u32 nextChannel;
@@ -12,19 +13,19 @@ s32 MeasureNextChannel(s32 channel) {
     nextChannel = channel;
     allowed = WM_GetAllowedChannel();
     if (allowed == 0x8000) {
-        WhSetError(3);
-        WhSetSysState(9);
-        return 3;
+        WhSetError(WIRELESS_RESULT_BAD_PHASE);
+        WhSetSysState(WH_SYSSTATE_ERROR);
+        return WIRELESS_RESULT_BAD_PHASE;
     }
     if (allowed == 0) {
-        WhSetError(0x16);
-        WhSetSysState(9);
-        return 0x18;
+        WhSetError(WH_ERRCODE_NO_RADIO);
+        WhSetSysState(WH_SYSSTATE_ERROR);
+        return WH_ERRCODE_NO_MORE_CHANNEL;
     }
     while ((allowed & (1 << nextChannel - 1)) == 0) {
         nextChannel = (u16) (nextChannel + 1);
         if (nextChannel > 0x10) {
-            return 0x18;
+            return WH_ERRCODE_NO_MORE_CHANNEL;
         }
     }
     return (u16) WhStartMeasureChannel((s32) MeasureChannelCallback, (s32) nextChannel);

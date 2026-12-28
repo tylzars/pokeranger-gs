@@ -210,6 +210,9 @@ enum {
     SEGMENT_FLAG_RST = 4,
     SEGMENT_FLAG_ACK = 0x10,
 };
+// The two other bits of TcpHeader.mFlags and of the flag argument of send_tcp
+#define SEGMENT_FLAG_PSH 8
+#define SEGMENT_FLAG_URG 0x20
 
 typedef struct TcpHeader {
     /* 00 */ u16 mSourcePort;
@@ -341,7 +344,72 @@ void dispatch_udp(IpHeader *ipHeader, UdpHeader *udpHeader, u32 length);
 #define FRAME_TYPE_IPV4 0x800
 
 #define FRAME_TYPE_ARP 0x806
+// The ARP frame type, the ARP field values and the operations
+#define FRAME_TYPE_ARP_SWAPPED 0x608
+#define ARP_HARDWARE_ETHERNET 1
+#define ARP_HARDWARE_ETHERNET_SWAPPED 0x100
+#define ARP_PROTOCOL_IPV4_SWAPPED 8
+#define ARP_ADDRESS_LENGTHS 0x406
+#define ARP_OPERATION_REQUEST 1
+#define ARP_OPERATION_REPLY 2
+#define ARP_OPERATION_REPLY_SWAPPED 0x200
+// IpHeader.mVersionIhl: version 4 with no options, and the bits of the header length in words
+#define IP_VERSION_IHL_PLAIN 0x45
+#define IP_IHL_MASK 0xf
+// IpHeader.mProtocol, and the protocol halfword of the pseudo header
+#define IP_PROTOCOL_ICMP 1
+#define IP_PROTOCOL_TCP 6
+#define IP_PROTOCOL_UDP 0x11
+#define IP_PROTOCOL_TCP_SWAPPED 0x600
+#define IP_PROTOCOL_UDP_SWAPPED 0x1100
+// IcmpHeader.mType, and the low byte of a ping's type and code halfword
+#define ICMP_TYPE_ECHO_REPLY 0
+#define ICMP_TYPE_ECHO_REQUEST 8
+// scavenger's dhcpState
+#define DHCP_STATE_DISCOVER 0
+#define DHCP_STATE_BOUND 1
+#define DHCP_STATE_REBINDING 2
+#define DHCP_STATE_FIXED_IP 3
+// The mode of dhcp_request_server and dhcp_send_request: what the address request follows
+#define DHCP_REQUEST_SELECTING 0
+#define DHCP_REQUEST_RENEWING 1
+#define DHCP_REQUEST_REBINDING 2
+// What dhcp_analyze_response found
+#define DHCP_REPLY_NONE 0
+#define DHCP_REPLY_OFFER 1
+#define DHCP_REPLY_ACK 2
+#define DHCP_REPLY_OTHER 3
+// DhcpRequestMessage.mOpAndHardwareType, DhcpMessage.mOp and the two halves of the magic number
+#define DHCP_OP_REQUEST_ETHERNET_SWAPPED 0x101
+#define DHCP_OP_REPLY 2
+#define DHCP_MAGIC_HIGH_SWAPPED 0x8263
+#define DHCP_MAGIC_LOW_SWAPPED 0x6353
+// The DHCP message types
+#define DHCP_MESSAGE_DISCOVER 1
+#define DHCP_MESSAGE_OFFER 2
+#define DHCP_MESSAGE_REQUEST 3
+#define DHCP_MESSAGE_ACK 5
+#define DHCP_MESSAGE_RELEASE 7
+// The DHCP option codes
+#define DHCP_OPTION_PAD 0
+#define DHCP_OPTION_SUBNET_MASK 1
+#define DHCP_OPTION_ROUTER 3
+#define DHCP_OPTION_DNS_SERVER 6
+#define DHCP_OPTION_HOST_NAME 0xc
+#define DHCP_OPTION_REQUESTED_ADDRESS 0x32
+#define DHCP_OPTION_LEASE_TIME 0x33
+#define DHCP_OPTION_MESSAGE_TYPE 0x35
+#define DHCP_OPTION_SERVER_ID 0x36
+#define DHCP_OPTION_PARAMETER_LIST 0x37
+#define DHCP_OPTION_CLIENT_ID 0x3d
+#define DHCP_OPTION_END 0xff
 
+// CPSNoIpReason and the argument of reset_network_vars: why there is no address
+#define CPS_NO_IP_NONE 0
+#define CPS_NO_IP_LINK_DOWN 1
+#define CPS_NO_IP_DHCP_SEARCHING 2
+#define CPS_NO_IP_LEASE_LOST 3
+#define CPS_NO_IP_ADDRESS_CONFLICT 4
 typedef struct ArpPacket {
     /* 00 */ u16 mHardwareType;
     /* 02 */ u16 mProtocolType;

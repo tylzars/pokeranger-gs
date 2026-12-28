@@ -12,6 +12,37 @@ struct SendStates;
 
 struct SessionCommGlobals;
 
+// The ids of the session commands: indexes into gSystemCommands, and from 0x16 on the commands of the game
+#define SESSION_COMMAND_END_REQUEST 2
+#define SESSION_COMMAND_PLAYER_RECORD 3
+#define SESSION_COMMAND_JOIN_REPLY 7
+#define SESSION_COMMAND_RELAY_ORDER 0xb
+#define SESSION_COMMAND_RELAY_REPLY 0xc
+#define SESSION_COMMAND_TABLE_CLEAR_ORDER 0xe
+#define SESSION_COMMAND_TABLE_CLEAR_REPLY 0xf
+#define SESSION_COMMAND_SYNC_REQUEST 0x10
+#define SESSION_COMMAND_SYNCED_VALUE 0x11
+#define SESSION_COMMAND_AID_SYNC_VALUE 0x12
+#define SESSION_COMMAND_USER_FIRST 0x16
+#define SESSION_COMMAND_NONE 0xee
+// SendStates.mSendState and mParentSendState: how far the two send buffers have gone
+#define SEND_STATE_FIRST_PENDING 0
+#define SEND_STATE_FIRST_SENDING 1
+#define SEND_STATE_SECOND_PENDING 2
+#define SEND_STATE_SECOND_SENDING 3
+#define SEND_STATE_DONE 4
+// SessionCommWork.mRelayState and mRequestedRelayMode
+#define RELAY_STATE_OFF 0
+#define RELAY_STATE_ON 1
+#define RELAY_STATE_TURNING_OFF 2
+#define RELAY_STATE_TURNING_ON 3
+// SessionCommWork.mRelayRequestState
+#define RELAY_REQUEST_NONE 0
+#define RELAY_REQUEST_SEND_ORDER 1
+#define RELAY_REQUEST_WAIT_REPLY 2
+#define RELAY_REQUEST_SEND_REPLY 3
+// SessionCommWork.mSendKeys: the bit kept apart from the keys themselves
+#define SESSION_KEYS_ENABLED 0x8000
 // A command that is being received.
 struct RecvCommand {
     /* 0 */ s32 mReceivedSize;

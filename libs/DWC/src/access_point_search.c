@@ -28,7 +28,7 @@ u8 DWCi_AC_Start(void) {
         DWCi_AC_MakeSearchList(AC_SEARCH_LIST_AROUND);
         result = WCM_StartupAsync(&config, (void (*)(WCMNotice *)) DWCi_AC_CallBackWCM);
         if (result == 1 || result >= 4) {
-            DWCi_AC_SetError(1);
+            DWCi_AC_SetError(AC_ERROR_LINK_STARTUP);
             return AC_PHASE_ERROR;
         }
     } else {
@@ -93,7 +93,7 @@ u32 ConnectTestStart(ACWORK *work) {
     SOCLiYieldWait = 4;
     result = SOC_Startup(config);
     if (result != 0) {
-        DWCi_AC_SetError(2);
+        DWCi_AC_SetError(AC_ERROR_SOCKET_STARTUP);
         return AC_PHASE_ERROR;
     }
     return AC_PHASE_TEST_GET_IP;

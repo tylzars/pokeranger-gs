@@ -3,24 +3,25 @@
 #include "code_020d00c0.h"
 #include "code_020d070c.h"
 #include "ov027/code_020d00c0_ov027.h"
+#include "main/code_02049d20.h"
 
 void ReceiveBeaconResetReply(struct WirelessMessage *message) {
     if (message->mResultCode != 0) {
-        SetBeaconState(9);
+        SetBeaconState(WH_SYSSTATE_ERROR);
         SetBeaconError(message->mResultCode);
         if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != NULL) {
-            gBeaconDownloadControl.mBeaconDownload->mEventCallback(4);
+            gBeaconDownloadControl.mBeaconDownload->mEventCallback(BEACON_DOWNLOAD_EVENT_FAILED);
         }
         return;
     }
-    SetBeaconState(1);
+    SetBeaconState(WH_SYSSTATE_IDLE);
     StopBeaconRadio();
 }
 
 s32 StartBeaconDownload(u8 *dataBuffer, void (*eventCallback)(s32), u32 workMemory) {
     gBeaconDownloadControl.mBeaconDownload = (struct BeaconDownload *) ((workMemory + 0x1f) & ~0x1f);
-    gBeaconDownloadControl.mBeaconDownload->mState = 0;
-    gBeaconDownloadControl.mBeaconDownload->mReceiveState = 1;
+    gBeaconDownloadControl.mBeaconDownload->mState = WH_SYSSTATE_STOP;
+    gBeaconDownloadControl.mBeaconDownload->mReceiveState = BEACON_RECEIVE_STARTED;
     gBeaconDownloadControl.mBeaconDownload->mDataBuffer = dataBuffer;
     gBeaconDownloadControl.mBeaconDownload->mChunkCount = 0;
     gBeaconDownloadControl.mBeaconDownload->mReceivedChunkCount = 0;
@@ -35,7 +36,7 @@ void ResetBeaconDownload(UserGameInfo *info) {
     s32 i;
 
     gBeaconDownloadControl.mBeaconDownload->mHasInfoChunk = 0;
-    gBeaconDownloadControl.mBeaconDownload->mReceiveState = 3;
+    gBeaconDownloadControl.mBeaconDownload->mReceiveState = BEACON_RECEIVE_COLLECTING;
     gBeaconDownloadControl.mBeaconDownload->mChecksum = info->mChecksum;
     gBeaconDownloadControl.mBeaconDownload->mDataSize = info->mDataSize;
     gBeaconDownloadControl.mBeaconDownload->mChunkCount =
@@ -53,7 +54,7 @@ s32 StoreBeaconChunk(UserGameInfo *info) {
         if (gBeaconDownloadControl.mBeaconDownload->mMismatchCount++ >= 0x10) {
             ResetBeaconDownload(info);
             if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != NULL) {
-                gBeaconDownloadControl.mBeaconDownload->mEventCallback(5);
+                gBeaconDownloadControl.mBeaconDownload->mEventCallback(BEACON_DOWNLOAD_EVENT_RESTARTED);
             }
         } else {
             return 0;
@@ -66,9 +67,9 @@ s32 StoreBeaconChunk(UserGameInfo *info) {
         gBeaconDownloadControl.mBeaconDownload->mChunkIndex = info->mChunkIndex;
         if (info->mChunkIndex >= gBeaconDownloadControl.mBeaconDownload->mChunkCount) {
             if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != NULL) {
-                gBeaconDownloadControl.mBeaconDownload->mEventCallback(4);
+                gBeaconDownloadControl.mBeaconDownload->mEventCallback(BEACON_DOWNLOAD_EVENT_FAILED);
             }
-            SetBeaconState(9);
+            SetBeaconState(WH_SYSSTATE_ERROR);
         }
         if (gBeaconDownloadControl.mBeaconDownload->mChunkReceived[info->mChunkIndex] == 0) {
             gBeaconDownloadControl.mBeaconDownload->mChunkReceived[info->mChunkIndex] = 1;
@@ -85,7 +86,7 @@ s32 StoreBeaconChunk(UserGameInfo *info) {
                     gBeaconDownloadControl.mBeaconDownload->mChunkCount &&
                 gBeaconDownloadControl.mBeaconDownload->mHasInfoChunk == 1) {
                 if (gBeaconDownloadControl.mBeaconDownload->mEventCallback != NULL) {
-                    gBeaconDownloadControl.mBeaconDownload->mEventCallback(2);
+                    gBeaconDownloadControl.mBeaconDownload->mEventCallback(BEACON_DOWNLOAD_EVENT_RECEIVED);
                 }
                 return 1;
             }

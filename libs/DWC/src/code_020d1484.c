@@ -7,9 +7,9 @@ struct PlayerProfile *GetPlayerData(s32 aid) {
         return 0;
     }
     switch (gPlayerTable->mPlayerState[aid]) {
-        case 1:
+        case PLAYER_STATE_JOINED:
         case 2:
-        case 3:
+        case PLAYER_STATE_OWN:
             return gPlayerTable->mPlayerData[aid];
     }
     return 0;

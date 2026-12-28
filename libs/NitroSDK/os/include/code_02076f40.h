@@ -42,6 +42,8 @@ extern OSThreadSys gThreadSystem;
 }
 #endif
 
+// The bit of OSThread.mCpsr that masks interrupts
+#define CPSR_IRQ_DISABLE 0x80
 #define THREAD_STATE_FINISHED 2
 
 #ifdef __cplusplus

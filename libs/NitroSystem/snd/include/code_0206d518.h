@@ -8,6 +8,10 @@
 // Status passed to a stream callback by the alarm and after sleep
 #define STRM_STATUS_INTERRUPT 1
 
+// The sample formats of a stream; the encoded one plays as 16-bit
+#define SND_WAVE_FORMAT_PCM8 0
+#define SND_WAVE_FORMAT_PCM16 1
+#define SND_WAVE_FORMAT_ENCODED 2
 #ifdef __cplusplus
 extern "C" {
 #endif

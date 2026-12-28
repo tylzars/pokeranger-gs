@@ -193,7 +193,7 @@ s32 NNS_SndArcReadFile(u32 fileId, void *buffer, s32 size, s32 offset) {
                 readSize = left;
             }
             if (readSize != 0) {
-                if (FS_SeekFile(&arc->mFile, info->mOffset + position, 0) == 0) {
+                if (FS_SeekFile(&arc->mFile, info->mOffset + position, FS_SEEK_FROM_START) == 0) {
                     return -1;
                 }
                 readResult = FS_ReadFile(&arc->mFile, (void *) dest, readSize);

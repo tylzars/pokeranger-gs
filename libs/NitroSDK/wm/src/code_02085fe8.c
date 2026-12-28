@@ -13,7 +13,7 @@ int WMi_StartMP(WirelessMessageCallback cb, u32 recvBuf, int recvBufSize, u32 se
         u16 pad_02;
         u32 mUnk_04[15];
     } buf;
-    int result = WMi_CheckStateEx(2, 7, 8);
+    int result = WMi_CheckStateEx(2, WIRELESS_UNIT_STATE_PARENT_STARTED, WIRELESS_UNIT_STATE_CHILD_CONNECTED);
     if (result != WIRELESS_RESULT_SUCCEEDED) {
         return result;
     }
@@ -41,7 +41,7 @@ int WMi_StartMP(WirelessMessageCallback cb, u32 recvBuf, int recvBufSize, u32 se
             return WIRELESS_RESULT_BAD_INPUT;
         }
     }
-    WMi_SetCallbackTable(0xe, cb);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_BEGIN_EXCHANGE, cb);
     MIi_CpuClear32(0, &buf, 0x40);
     buf.mUnk_00 = 0xe;
     buf.mUnk_04[0] = recvBuf;

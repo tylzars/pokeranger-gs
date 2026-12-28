@@ -1,5 +1,6 @@
 #include "code_020d00c0.h"
 #include "ov027/code_020d00c0_ov027.h"
+#include "main/code_02049d20.h"
 
 void SetBeaconState(s32 state) {
     if (gBeaconDownloadControl.mLog != NULL) {
@@ -13,7 +14,7 @@ void SetBeaconState(s32 state) {
 }
 
 void SetBeaconError(s32 errorCode) {
-    if ((u32) (gBeaconDownloadControl.mBeaconDownload->mState - 9) > 1) {
+    if ((u32) (gBeaconDownloadControl.mBeaconDownload->mState - WH_SYSSTATE_ERROR) > 1) {
         gBeaconDownloadControl.mBeaconDownload->mErrorCode = errorCode;
     }
 }

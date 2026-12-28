@@ -23,7 +23,7 @@ void WcmEditScanExParam(const void *bssid, const u8 *essid, u32 option) {
         scanTime = WM_GetDispersionScanPeriod();
     }
     gWcmWork->mScanExParam.mMaxChannelTime = scanTime;
-    gWcmWork->mScanExParam.mScanType = (gWcmWork->mOption & 0x300000) != 0x300000;
+    gWcmWork->mScanExParam.mScanType = (gWcmWork->mOption & 0x300000) != WIFI_LINK_OPTION_SCAN_TYPE_0;
     if (bssid == NULL) {
         MI_CpuCopy8(WCM_Bssid_Any, gWcmWork->mScanExParam.mBssid, 6);
     } else {

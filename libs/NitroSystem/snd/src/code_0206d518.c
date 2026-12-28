@@ -21,7 +21,7 @@ BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32
     tick *= interval;
     stream->mChBufLen = tick << 5;
     tick = stream->mChBufLen;
-    if (format == 1) {
+    if (format == SND_WAVE_FORMAT_PCM16) {
         tick >>= 1;
     }
     tick = timer * tick / interval;

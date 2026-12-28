@@ -13,6 +13,7 @@
 #include "code_020d1600.h"
 #include "code_020d190c.h"
 #include "code_020d2c04.h"
+#include "main/code_02049d20.h"
 
 void UpdateLinkState(u32 connectedBitmap) {
     s32 sysState;
@@ -46,38 +47,38 @@ void UpdateLinkState(u32 connectedBitmap) {
     if (dropWork->mBreaksOnPeerLoss && dropWork->mInitialConnectedBitmap > connectedBitmap) {
         dropWork->mIsLinkBroken = 1;
     }
-    if (WhGetError() == 0x19) {
+    if (WhGetError() == WH_ERRCODE_PIPE_ERROR) {
         LoopForever(0);
     }
     switch (sysState) {
-        case 0:
+        case WH_SYSSTATE_STOP:
             idleWork = gLinkState.mWork;
             endState = idleWork->mEndState;
-            if (endState == 1) {
+            if (endState == LINK_END_AND_RELEASE) {
                 ReleaseLinkWork();
                 break;
             }
-            if (endState == 2) {
-                idleWork->mEndState = 3;
+            if (endState == LINK_END_AND_KEEP) {
+                idleWork->mEndState = LINK_END_DONE_KEPT;
             }
             break;
-        case 1:
-            if (gLinkState.mWork->mEndState == 1 && WhEnd() != 0) {
+        case WH_SYSSTATE_IDLE:
+            if (gLinkState.mWork->mEndState == LINK_END_AND_RELEASE && WhEnd() != 0) {
                 break;
             }
-            if (gLinkState.mWork->mEndState == 2 && WhEnd() != 0) {
+            if (gLinkState.mWork->mEndState == LINK_END_AND_KEEP && WhEnd() != 0) {
                 break;
             }
             return;
-        case 8:
-        case 9:
+        case WH_SYSSTATE_CONNECT_FAIL:
+        case WH_SYSSTATE_ERROR:
             errorWork = gLinkState.mWork;
             if (!errorWork) {
                 break;
             }
             errorWork->mIsLinkBroken = 1;
             break;
-        case 7:
+        case WH_SYSSTATE_MEASURECHANNEL:
             decidedChannel = WhDecideChannel();
             timerWork = gLinkState.mWork;
             timer = timerWork->mChannelTimer;
@@ -94,15 +95,15 @@ void UpdateLinkState(u32 connectedBitmap) {
             }
             BuildLinkGameInfo();
             maxEntry = GetModeMaxEntry((u16) GetSessionMode());
-            WhConnectAsParent(0, gLinkState.mTgid, channel, maxEntry, GetBeaconPeriodForMode((u16) GetSessionMode()),
-                              gLinkState.mWork->mEntryFlag);
+            WhConnectAsParent(WH_CONNECT_MODE_PARENT, gLinkState.mTgid, channel, maxEntry,
+                              GetBeaconPeriodForMode((u16) GetSessionMode()), gLinkState.mWork->mEntryFlag);
             gLinkState.mWork->mConnectChannel = channel;
             break;
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
+        case WH_SYSSTATE_SCANNING:
+        case WH_SYSSTATE_BUSY:
+        case WH_SYSSTATE_CONNECTED:
+        case WH_SYSSTATE_DATASHARING:
+        case WH_SYSSTATE_KEYSHARING:
         default:
             break;
     }

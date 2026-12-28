@@ -66,14 +66,14 @@ void CMultiPlayQuestDictionaryScene::SetGraphicsModes() {
 }
 
 void CMultiPlayQuestDictionaryScene::SetupVram() {
-    GX_SetBankForTex(0);
-    GX_SetBankForTexPltt(0);
-    GX_SetBankForBG(3);
-    GX_SetBankForOBJ(0x70);
-    GX_SetBankForLCDC(0);
+    GX_SetBankForTex(VRAM_BANK_NONE);
+    GX_SetBankForTexPltt(VRAM_BANK_NONE);
+    GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
+    GX_SetBankForOBJ(VRAM_BANK_E | VRAM_BANK_F | VRAM_BANK_G);
+    GX_SetBankForLCDC(VRAM_BANK_NONE);
     GX_SetOBJVRamModeChar(0x10);
-    GX_SetBankForSubBG(4);
-    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBG(VRAM_BANK_C);
+    GX_SetBankForSubOBJ(VRAM_BANK_D);
     GXS_SetOBJVRamModeChar(0x10);
 }
 

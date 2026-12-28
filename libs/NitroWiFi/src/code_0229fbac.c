@@ -10,12 +10,12 @@ s32 SOCLi_GetReadBufferOccpiedSize(SOCLSocket *socket) {
     size = 0;
     if (inPipe) {
         flagMode = socket->mFlagMode;
-        if (flagMode == 1) {
+        if (flagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
             datagram = inPipe->mUdpDataOut;
             if (datagram) {
                 size = datagram->mSize;
             }
-        } else if (flagMode == 0 || flagMode == 4) {
+        } else if (flagMode == SOCKET_MODE_STREAM || flagMode == SOCKET_MODE_STREAM_READ_COMMAND) {
             size = socket->mCps.mReceiveBufferLength - inPipe->mConsumed;
         }
     }

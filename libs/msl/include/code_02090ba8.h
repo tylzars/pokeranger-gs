@@ -22,20 +22,24 @@ long StrtolBase10(const char *string);
 #endif
 
 #include "print_memory_multibyte_write.h"
+// FILE.mWideMode: whether a stream is used for bytes or for wide characters
+#define STREAM_ORIENTATION_NONE 0
+#define STREAM_ORIENTATION_BYTE 1
+#define STREAM_ORIENTATION_WIDE 2
 
 static inline s32 SetStreamWideMode(FILE *file, s32 mode) {
     switch (file->mWideMode) {
-        case 0:
+        case STREAM_ORIENTATION_NONE:
             if (mode > 0) {
-                file->mWideMode = 2;
+                file->mWideMode = STREAM_ORIENTATION_WIDE;
             } else if (mode < 0) {
-                file->mWideMode = 1;
+                file->mWideMode = STREAM_ORIENTATION_BYTE;
             }
             return mode;
-        case 1:
+        case STREAM_ORIENTATION_BYTE:
             mode = -1;
             break;
-        case 2:
+        case STREAM_ORIENTATION_WIDE:
             mode = 1;
             break;
     }

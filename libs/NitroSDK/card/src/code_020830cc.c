@@ -8,6 +8,7 @@
 #include "code_02079c48.h"
 #include "code_02084300.h"
 #include "code_02077350.h"
+#include "card_rom_backup_access.h"
 
 void CARDi_LockResource(u32 id, u32 target) {
     CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;
@@ -24,7 +25,7 @@ void CARDi_LockResource(u32 id, u32 target) {
         common->mLockTarget = target;
     }
     common->mLockRef++;
-    common->mCmd->mResult = 0;
+    common->mCmd->mResult = ACCESS_RESULT_OK;
     OS_RestoreInterrupts(enabled);
 }
 
@@ -51,7 +52,7 @@ void CARDi_UnlockResource(u32 id, u32 target) {
             OS_WakeupThread(&common->mLockQueue);
         }
     }
-    common->mCmd->mResult = 0;
+    common->mCmd->mResult = ACCESS_RESULT_OK;
     OS_RestoreInterrupts(enabled);
 }
 
@@ -107,5 +108,5 @@ int CARDi_WaitAsync(void) {
         OS_SleepThread(&common->mBusyQ);
     }
     OS_RestoreInterrupts(enabled);
-    return common->mCmd->mResult == 0;
+    return common->mCmd->mResult == ACCESS_RESULT_OK;
 }
