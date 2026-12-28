@@ -11,6 +11,21 @@
 #include "main/code_0205ea50.h"
 #include "code_02070dfc.h"
 #include "fx_mtx44.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022580.h"
+#include "main/code_02023f64.h"
+#include "main/code_0202f9c8.h"
+#include "main/code_02051c24.h"
+#include "main/code_02055f40.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "sound_ids.h"
+#include "code_02074a94.h"
 
 CFieldTargetObjectSpout::CFieldTargetObjectSpout() {}
 

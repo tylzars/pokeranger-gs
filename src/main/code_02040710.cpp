@@ -3,6 +3,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_0203f8f4.h"
 #include "code_02079d64.h"
+#include "ov002/code_020d6408_types.h"
 
 BOOL CMapPlacementDataLayerWallAttribute::LoadData(u8 *data) {
     CMapPlacementDataLayerWallAttribute *layer = this;

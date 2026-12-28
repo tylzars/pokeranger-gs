@@ -4,8 +4,6 @@ struct ObjFiles;
 #include "types.h"
 #include "upper_screen_base.h"
 #include "main/code_02013b3c.h"
-#include "main/code_02009e6c.h"
-#include "main/code_02060000.h"
 
 class CCaptureContext;
 struct LoadedMessageFile;
@@ -121,3 +119,4 @@ public:
 u16 *AddToScreenEntries(u16 *entries, s32 size, s32 lowValue, s32 highValue);
 
 #include "ov003/code_020d5974.h"
+#include "ov003/code_020eb170.h"

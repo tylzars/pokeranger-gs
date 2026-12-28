@@ -2,7 +2,6 @@
 
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
-#include "types.h"
 #include "main/code_0205aab0.h"
 
 struct NumberActors {

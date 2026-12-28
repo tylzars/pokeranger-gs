@@ -8,6 +8,17 @@
 #include "ov003/code_020fe0e8.h"
 #include "ov003/code_020fd768.h"
 #include "ov003/code_021198c8.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205f000.h"
+#include "ov003/code_020d4908_ov003.h"
+#include "ov003/code_020e91e8_ov003.h"
+#include "ov003/code_020edb9c.h"
+#include "code_02074a94.h"
+#include "code_0206ca58.h"
 
 ScriptSyscallFunc gCapturePokemonPlayerSyscalls[2] = {
     (ScriptSyscallFunc) RunCapturePokemonSyscall,

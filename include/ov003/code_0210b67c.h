@@ -1,18 +1,12 @@
 #pragma once
 
 #include "main/code_02013730.h"
-#include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_0200fbcc.h"
-#include "main/code_0204f000.h"
 #include "ov003/code_021030cc.h"
 #include "ov003/code_0210aa8c.h"
 #include "ov003/code_0210dc60.h"
-#include "main/code_02022580.h"
-#include "main/code_020228ec.h"
-#include "main/code_0202271c.h"
-#include "main/code_02009e6c.h"
 #include "main/code_02029ac4.h"
+#include "code_02079d64.h"
 
 class IDrawableListener;
 class CSkyDirectionActor;
@@ -78,7 +72,6 @@ struct SkyPlaceTable {
 #define SKY_PLAYER_MOVE_FLY_FORWARD 0xa
 // CSkyPlayer.mMoveState: the arc move
 #define SKY_PLAYER_MOVE_ARC 0xb
-// CSkyPlayer.mMoveState: controlled by the input in the game mode
 #define SKY_PLAYER_MOVE_GAME_CONTROL 0xc
 // CSkyPlayer flags (CSkyActor.mFlags): afterimages are on: kept up and drawn
 #define SKY_PLAYER_AFTERIMAGES 0x10

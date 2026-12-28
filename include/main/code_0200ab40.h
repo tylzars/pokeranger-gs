@@ -1,14 +1,10 @@
 #pragma once
 
 #include "code_02070e08.h"
-#include "unk_plain_types.h"
 struct ObjFiles;
-#include "types.h"
 #include "code_0206a700.h"
 #include "main/code_020023ac.h"
 #include "main/code_02009e6c.h"
-#include "screen_data_unpack.h"
-#include "code_02069ec0.h"
 
 struct CG2DCell;
 

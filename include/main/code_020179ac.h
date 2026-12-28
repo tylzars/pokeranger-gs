@@ -1,16 +1,11 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_0200ab40.h"
-#include "main/code_0200910c.h"
-#include "main/code_02009e6c.h"
 #include "main/code_0200da64.h"
-#include "main/code_0200e470.h"
-#include "main/code_0200df78.h"
 #include "main/code_02013b3c.h"
-#include "ov027/code_020df994.h"
 #include "main/code_0201ab68.h"
+#include "main/code_02009000.h"
 
 struct MenuChunk;
 struct ScreenCopy;

@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-class CCaptureUpperNormalScreen;
-
-class CCaptureUpperNormalScreen;
 struct CaptureUpperRowComponents;
 
 struct CaptureUpperRowComponents {

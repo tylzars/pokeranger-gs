@@ -2,7 +2,6 @@
 
 #include "ov004/messages.h"
 #include "ov004/oam_buffers.h"
-#include "types.h"
 
 // The units of the object character memory the ranges are cut from: the first one and the one after the last.
 #define OBJ_CHAR_RANGE_FIRST_UNIT 0x300

@@ -12,6 +12,11 @@
 #include "code_02070dfc.h"
 #include "main/code_02003060.h"
 #include "fx_mtx44.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200da64.h"
+#include "main/code_02010668.h"
+#include "code_02074a94.h"
 
 class ScriptRunner;
 

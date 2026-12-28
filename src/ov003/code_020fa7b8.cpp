@@ -10,12 +10,22 @@
 #include "ov003/code_020fa7c8.h"
 #include "ov003/code_020d9970.h"
 #include "ov003/code_020f06f8.h"
-#include "ov003/code_020deddc.h"
+#include "ov003/code_020ec980.h"
 #include "ov003/code_020dfa94.h"
 #include "ov003/code_020e4864.h"
 #include "ov003/code_02107b10.h"
 #include "ov003/code_020e1c74.h"
 #include "ov003/code_021198c8.h"
+#include "main/code_020023ac.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022580.h"
+#include "main/code_02053858.h"
+#include "main/oam_entry.h"
+#include "ov003/code_020d5974.h"
+#include "ov003/code_020e91e8_ov003.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
 
 CCaptureNormalState::CCaptureNormalState() {}
 

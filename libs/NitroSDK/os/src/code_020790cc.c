@@ -2,7 +2,6 @@
 #include "code_02079d64.h"
 #include "mi_memory.h"
 #include "code_020781a8.h"
-#include "code_02068e10.h"
 
 // Copies the 6-byte MAC address from the fixed system block into macAddress.
 void OS_GetMacAddress(void *macAddress) {

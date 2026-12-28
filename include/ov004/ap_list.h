@@ -3,9 +3,7 @@
 #include "main/oam_entry.h"
 #include "ov004/ap_scan.h"
 #include "ov004/code_022969a4.h"
-#include "ov004/edit_keyboard_create.h"
 #include "ov004/rect.h"
-#include "types.h"
 
 #ifdef __cplusplus
 extern "C" {

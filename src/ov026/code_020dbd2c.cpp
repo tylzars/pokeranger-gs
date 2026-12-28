@@ -1,4 +1,4 @@
-#include "ov026/code_020da52c.h"
+#include "types.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
 #include "main/code_0200da64.h"
@@ -7,10 +7,17 @@
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02056bc8.h"
-#include "main/code_02045bb4.h"
-#include "ov002/code_020d2f50.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0204ac88.h"
+#include "main/alloc_memory.h"
+#include "main/code_0200910c.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022000.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "code_02079c48.h"
 
 CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
     mListedQuestIds = NULL;

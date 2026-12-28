@@ -1,11 +1,13 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
-#include "main/code_02012314.h"
 #include "code_0206c0ec.h"
 #include "ov002/code_020d2f50.h"
 #include "main/code_020646d4.h"
+#include "geometry.h"
+#include "main/code_02012000.h"
+#include "main/code_02022580.h"
+#include "ov002/code_020d2f50_types.h"
 
 class IDrawableListener;
 struct CommuTextQuad;

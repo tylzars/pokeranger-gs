@@ -1,4 +1,4 @@
-#include "main/code_02057ec8.h"
+#include "unk_plain_types.h"
 #include "ov003/code_020d55cc.h"
 
 // Adds lowValue + (highValue << 12) to every halfword of a screen map; size is in bytes.

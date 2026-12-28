@@ -4,7 +4,6 @@
 #include "graphics_hardware_startup.h"
 #include "main/code_02009488.h"
 #include "main/code_020096fc.h"
-#include "main/code_02016094.h"
 #include "main/code_0205ea50.h"
 #include "main/code_0205f6dc.h"
 #include "gx_inlines.h"
@@ -14,9 +13,19 @@
 #include "main/code_0205c000.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02060010.h"
-#include "ov016/code_020d0b0c.h"
+#include "main/code_0200148c.h"
+#include "main/code_02001000.h"
+#include "main/code_02022000.h"
+#include "ov016/code_020d0b0c_types.h"
 #include "main/code_02022580.h"
 #include "main/scene_ids.h"
+#include "main/code_02006cf8.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_0201ab68.h"
+#include "main/code_020620e8.h"
+#include "main/oam_entry.h"
+#include "sound_ids.h"
 
 CFieldMenuScene::CFieldMenuScene() {
     SoundManager *sound = &gSoundManager;

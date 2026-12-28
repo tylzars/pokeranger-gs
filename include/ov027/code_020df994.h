@@ -1,8 +1,8 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "code_0208e290.h"
+#include "geometry.h"
 
 class CRangerNetScene;
 
@@ -69,7 +69,6 @@ struct CircularDequeConstIterator {
     /* c */ s32 **mBufferEnd;
 };
 
-struct CircularDequeIterator;
 struct DequeMoveIterator;
 struct CircularDeque {
     CircularDeque() : mBuffer(0), mHead(0), mCount(0), mSlotCount(0) {}

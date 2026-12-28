@@ -1,18 +1,11 @@
 #pragma once
 
 #include "main/code_020646d4.h"
-#include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02010000.h"
 #include "main/code_0200fbcc.h"
-#include "main/code_0204f000.h"
 #include "code_02079d64.h"
-#include "main/code_02012fcc.h"
 class CActorDLCell;
-class CWaterEnemyObjectManage;
-
 class IDrawableListener;
-class CSkyCapturePokemon;
 class CWaterEnemyObject;
 
 struct Vec2;

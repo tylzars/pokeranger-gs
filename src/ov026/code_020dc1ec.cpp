@@ -1,4 +1,4 @@
-#include "ov026/code_020da52c.h"
+#include "types.h"
 #include "main/code_02003ca0.h"
 #include "main/code_0200da64.h"
 #include "main/code_02016094.h"
@@ -6,13 +6,15 @@
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02056bc8.h"
-#include "main/code_02045bb4.h"
-#include "ov002/code_020d2f50.h"
 #include "gx_inlines.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0204ac88.h"
 #include "ov026/code_020dbe04.h"
 #include "code_02076ecc.h"
+#include "main/code_0200910c.h"
+#include "main/code_02022000.h"
+#include "main/code_020620e8.h"
+#include "sound_ids.h"
 
 // CMultiPlayQuestSelectMemberScene::mViewKind
 #define MEMBER_SELECT_VIEW_NO_HOSTS 0

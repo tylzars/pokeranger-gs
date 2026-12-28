@@ -2,10 +2,7 @@
 
 #include "code_02077c6c.h"
 #include "code_02081290.h"
-#include "code_02077c2c.h"
-#include "types.h"
 #include "main/code_02010000.h"
-#include "ov002/code_020d6408_types.h"
 
 struct ActorData;
 

@@ -3,6 +3,7 @@
 #include "itcm/code_01ff8000.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
+#include "code_02074a94.h"
 
 CActorDLCell::CActorDLCell(void *list, s32 listSize, u16 oamCount) {
     mCommandList.mBuffer = (u32 *) list;

@@ -1,7 +1,6 @@
 #include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020e91e8_ov003.h"
-#include "main/code_0201f814.h"
 #include "main/code_02051c24.h"
 #include "main/code_020528fc.h"
 #include "ov003/code_020d00c0_ov003.h"
@@ -12,6 +11,15 @@
 #include "ov003/code_020f81fc.h"
 #include "main/code_0205ea50.h"
 #include "main/code_020096fc.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/oam_entry.h"
+#include "ov003/code_020d4908_ov003.h"
+#include "ov003/code_020edb9c.h"
+#include "code_02074a94.h"
 
 s32 FindAssistSkillIndex(s32 pokemonId, s32 numberOverride) {
     struct PokeParam *pokemon;

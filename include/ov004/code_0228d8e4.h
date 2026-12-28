@@ -1,7 +1,6 @@
 #pragma once
 
 #include "ov004/rect.h"
-#include "types.h"
 
 struct WayState;
 // Values of gWayState.mSelectedIndex and mSavedIndex, the highlighted way.

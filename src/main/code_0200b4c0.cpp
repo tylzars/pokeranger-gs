@@ -8,6 +8,7 @@
 #include "code_02070dfc.h"
 #include "code_0206a11c.h"
 #include "code_0206a574.h"
+#include "cache_flush_and_invalidate.h"
 
 s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oamIndex, s32 oamLimit,
                                   struct Vec2 *position, s32 affineIndex) {

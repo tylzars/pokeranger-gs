@@ -1,7 +1,6 @@
 #pragma once
 
 #include "main/code_02010000.h"
-#include "types.h"
 
 class CActor;
 // The icon shown over an actor. Kinds 0 to 8 are pictures; from 100, 200 and 300 the kind shows a number in three

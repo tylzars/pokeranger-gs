@@ -1,9 +1,9 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "screen_data_unpack.h"
 #include "main/code_02010668.h"
+#include "geometry.h"
 
 struct AcfHeader;
 class CActorDataManage;
@@ -54,4 +54,3 @@ struct ActorData *RequestActorData(void *managePtr, s32 fileId, s32 kindMask, s3
 struct ActorData *ConstructActorData(struct ActorData *data, s32 charsCount, s32 cellBankCount, s32 animCount,
                                      s32 arrayBuffer, s32 ownsMemory);
 void FreeActorSourceData(struct ActorData *data);
-class CActorDataManage;

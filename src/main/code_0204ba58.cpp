@@ -1,6 +1,15 @@
 #include "main/code_0204b960.h"
 #include "main/code_0201071c.h"
 #include "main/code_0204e55c.h"
+#include "main/code_02000b98.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200ab40.h"
+#include "main/code_0200c14c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "main/code_020422a4.h"
+#include "code_02074a94.h"
+#include "code_02069ec0.h"
 
 CCommuIcon::CCommuIcon() {
     for (s32 i = 0; i < 4; i++) {

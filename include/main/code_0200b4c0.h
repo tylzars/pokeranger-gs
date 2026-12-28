@@ -2,18 +2,11 @@
 
 #include "unk_plain_types.h"
 #include "code_0206a008.h"
-#include "types.h"
-#include "code_02069ec0.h"
 #include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
-#include "code_020697b0.h"
-#include "cache_flush_and_invalidate.h"
 
 struct OamAffineEntry;
 struct OamBuffer;
 struct CG2DCell;
-struct TexturePool;
-
 struct OamAffineEntry {
     /* 00 */ u8 pad_00[0x6];
     /* 06 */ s16 mElement0;

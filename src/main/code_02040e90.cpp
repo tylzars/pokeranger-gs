@@ -1,12 +1,11 @@
 #include "main/code_02040e90.h"
 #include "main/code_0204058c.h"
 #include "main/code_02000b98.h"
-#include "main/code_0201ab68.h"
-#include "main/code_0200ce30.h"
 #include "code_020744a4.h"
 #include "main/code_020096fc.h"
-#include "main/code_0200fbcc.h"
 #include "code_02069274.h"
+#include "main/code_0200910c.h"
+#include "cache_flush_and_invalidate.h"
 
 CFieldUpperMap::CFieldUpperMap() {
     mIsViewCopied = FALSE;

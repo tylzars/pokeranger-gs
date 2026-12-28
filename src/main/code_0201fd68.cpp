@@ -15,6 +15,15 @@
 #include "code_02079d64.h"
 #include "code_02082198.h"
 #include "main/code_0201f814.h"
+#include "main/alloc_memory.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_020620e8.h"
+#include "sound_ids.h"
+#include "code_02074a94.h"
+#include "code_0206ca58.h"
 
 static inline void AddStrokePoint(StrokePointList *stroke, u16 x, u16 y) {
     stroke->mPoints[stroke->mCount].mX = x;

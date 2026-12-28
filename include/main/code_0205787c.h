@@ -6,8 +6,6 @@
 class CPlayerGauge;
 
 struct MessageSyscallArgs;
-struct CPlayerGauge;
-
 extern s32 gStubSaveFrames;
 extern struct CPlayerGauge *gPlayerGauge;
 

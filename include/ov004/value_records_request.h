@@ -1,7 +1,6 @@
 #pragma once
 
 #include "ov004/essid_packet_steps.h"
-#include "types.h"
 
 #ifdef __cplusplus
 extern "C" {

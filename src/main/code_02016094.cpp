@@ -5,6 +5,14 @@
 #include "main/code_020179ac.h"
 #include "main/code_020096fc.h"
 #include "code_0206bc8c.h"
+#include "main/code_02001000.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02008470.h"
+#include "main/code_0201ab68.h"
+#include "main/oam_entry.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02079c48.h"
 
 MenuManager::MenuManager() {
     s32 screen;

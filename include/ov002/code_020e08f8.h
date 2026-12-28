@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
-#include "ov002/code_020d2f50.h"
 // CFieldRidePokemonState::mState
 #define RIDE_POKEMON_STATE_START 0
 #define RIDE_POKEMON_STATE_LOAD_POKEMON 1

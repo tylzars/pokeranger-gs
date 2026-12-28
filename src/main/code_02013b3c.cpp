@@ -10,7 +10,6 @@
 #include "file_archive_access_7.h"
 #include "main/code_0200b4c0.h"
 #include "code_02076170.h"
-#include "ov028/code_020d5ac4_ov028.h"
 #include "main/code_02003060.h"
 #include "code_02069274.h"
 #include "code_02079fa8.h"
@@ -26,6 +25,20 @@
 #include "code_02074bb4.h"
 #include "code_02074c1c.h"
 #include "g3_inlines.h"
+#include "main/alloc_memory.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_0200ce30.h"
+#include "main/code_020179ac.h"
+#include "main/code_0201ab68.h"
+#include "main/code_0203e6e4.h"
+#include "ov003/code_020edb9c.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_0207638c.h"
+#include "code_02079c48.h"
+#include "code_0206c0ec.h"
+#include "code_020697b0.h"
+#include "code_02069b44.h"
 
 // HeightMotion kinds, the low bits of mFlags
 #define HEIGHT_MOTION_JUMP 0x1

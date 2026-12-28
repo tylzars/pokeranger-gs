@@ -1,13 +1,10 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_0205f000.h"
 #include "code_02085794.h"
-#include "code_02085554.h"
 #include "code_020865dc.h"
 #include "main/code_020422a4.h"
-#include "cache_flush_and_invalidate.h"
 
 class CommuAreaMap;
 struct CommuArea;

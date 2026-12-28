@@ -8,7 +8,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020776b4.h"
 #include "code_02083410.h"
-#include "code_02083c0c.h"
 
 void CARDi_IdentifyBackupCore(s32 id) {
     CardCommandArg *commandArg = gAccessState.mCmd;

@@ -1,7 +1,6 @@
 #include "unk_plain_types.h"
 #include "registers.h"
 #include "main/code_02006ae4.h"
-#include "main/code_0200b4c0.h"
 #include "main/code_0200da64.h"
 #include "main/code_0201d5ac.h"
 #include "main/code_0203e6e4.h"
@@ -13,6 +12,12 @@
 #include "code_02074f54.h"
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_02007794.h"
+#include "main/code_0200910c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "cache_flush_and_invalidate.h"
 
 CCommuErrorMessageScene::CCommuErrorMessageScene() {
     mState = COMMU_ERROR_STATE_START;

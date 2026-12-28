@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02010000.h"
 #include "ov003/code_020d00c0_ov003.h"
+#include "main/code_0205f000.h"
 
 struct CapturePokemonParam;
 

@@ -5,11 +5,14 @@
 #include "main/code_02051c24.h"
 #include "main/code_020528fc.h"
 #include "ov003/code_020d00c0_ov003.h"
-#include "ov003/code_020d0c58.h"
-#include "ov003/code_020d18d8.h"
 #include "main/code_020096fc.h"
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
+#include "main/code_02000b98.h"
+#include "main/code_020023ac.h"
+#include "ov003/code_020e6140.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_0207638c.h"
 
 struct ChargePointGraphics gChargePointGraphics;
 CNCGRFile gChargePointNcgr;

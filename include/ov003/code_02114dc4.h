@@ -1,11 +1,8 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02005e20.h"
-#include "main/code_020064ac.h"
 
-class SkyControls;
 struct SkyCaption;
 
 struct SkyCaption {

@@ -1,7 +1,6 @@
 #include "unk_plain_types.h"
 #include "code_02070e08.h"
 #include "ov023/code_020d33a0.h"
-#include "ov003/code_0210cff4.h"
 #include "ov023/code_020d1a58.h"
 #include "ov023/code_020d26bc.h"
 #include "ov023/code_020d4068.h"
@@ -9,6 +8,15 @@
 #include "code_02070dfc.h"
 #include "main/code_02003060.h"
 #include "fx_mtx44.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_0203e6e4.h"
+#include "main/code_02051c24.h"
+#include "ov003/code_020edb9c.h"
+#include "fx_sincos.h"
+#include "code_02074a94.h"
 
 CWaterEnemyObject::CWaterEnemyObject() : mSwayAngle(0), mSwayAnglePerCall(0), mScaleFrameCount(0), mAlphaFrameCount(0) {
     mIcon.Setup(&gCurrentWaterContext->mActorDataManage, this, 0, 0, 0x20000);

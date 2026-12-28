@@ -10,11 +10,22 @@
 #include "main/code_0201d5ac.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02056bc8.h"
-#include "ov002/code_020d2f50.h"
 #include "main/code_0205ea50.h"
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
 #include "main/code_02005188.h"
+#include "main/code_02007794.h"
+#include "main/code_0200910c.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_0202271c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "main/oam_entry.h"
+#include "cache_flush_and_invalidate.h"
 
 void CDownloadMissionRestartScene::LoadResource() {
     u32 chapter;

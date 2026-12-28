@@ -9,6 +9,20 @@
 #include "main/code_02055370.h"
 #include "main/code_02055f40.h"
 #include "main/code_02051c24.h"
+#include "main/code_02000b98.h"
+#include "main/code_020023ac.h"
+#include "main/code_02007794.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02053858.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "main/oam_entry.h"
+#include "code_02074a94.h"
 
 s32 RunSkillCommandSyscall(struct SkillCommand *args) {
     s32 command;

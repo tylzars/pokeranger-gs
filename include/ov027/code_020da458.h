@@ -3,10 +3,6 @@
 #include "types.h"
 #include "multiboot_communication.h"
 #include "ov027/code_020d8a60.h"
-#include "ov027/code_020d949c.h"
-#include "code_020da7bc.h"
-#include "code_020da510.h"
-#include "code_020da6f8.h"
 
 struct LinkChildWork;
 struct LinkParentWork;
@@ -14,8 +10,6 @@ struct LinkBssDesc;
 struct LinkTransfer;
 struct LinkPacket;
 struct WirelessLink;
-
-extern "C" s32 GetCRC16(s32 seed, u8 *data, s32 size);
 
 void EndWirelessLink(void);
 BOOL IsLinkEnded(void);

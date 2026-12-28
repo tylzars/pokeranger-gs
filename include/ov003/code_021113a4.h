@@ -1,18 +1,14 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
-#include "main/code_0200910c.h"
-#include "main/code_02012314.h"
+#include "main/code_02010000.h"
 
 class CSkyActor;
 
 class CSkyEnemyObject;
 class CSkyEnvEffectManage;
-class CSkyEnemyObject;
 struct Vec3;
 
-class CSkyShotObject;
 class CSkyShotObject;
 // One shot kind, filled by SetShotParams
 struct SkyShotParams {
@@ -54,8 +50,6 @@ struct Vec3Block {
 #include "ov003/code_020d55cc.h"
 #include "ov003/code_0210aa8c.h"
 
-class CSkyShotObject;
-class CSkyShotObjectManage;
 class CSkyUpper;
 struct SkyCamera;
 

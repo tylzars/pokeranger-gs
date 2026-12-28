@@ -3,9 +3,6 @@
 #include "types.h"
 #include "ov023/code_020d1a58.h"
 #include "main/code_02005e20.h"
-#include "main/code_020064ac.h"
-#include "main/code_02010000.h"
-#include "main/code_02012314.h"
 
 class CWaterInfoState;
 class CWaterContext;

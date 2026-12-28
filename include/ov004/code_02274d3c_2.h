@@ -1,9 +1,7 @@
 #pragma once
 
 #include "wifi_settings_nvram_backup.h"
-#include "types.h"
 #include "ov004/ap_scan_screen.h"
-#include "code_0227470c.h"
 
 struct NvramPages;
 

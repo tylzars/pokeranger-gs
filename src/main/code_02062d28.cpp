@@ -2,17 +2,19 @@
 #include "main/code_02062d28.h"
 #include "main/code_02001000.h"
 #include "main/code_0201071c.h"
-#include "main/code_0201cfa4.h"
 #include "main/code_02020bd4.h"
 #include "main/code_02022580.h"
-#include "main/code_02041f14.h"
 #include "main/code_02053fac.h"
 #include "code_02079d64.h"
 #include "main/code_0200da64.h"
 #include "code_0208d024.h"
-#include "main/code_02003060.h"
 #include "main/code_020096fc.h"
 #include "ov003/code_021018e4.h"
+#include "main/code_0200148c.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200910c.h"
+#include "main/code_02010668.h"
+#include "code_02074a94.h"
 
 CTutorialManage gTutorialManage;
 

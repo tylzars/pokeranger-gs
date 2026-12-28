@@ -1,13 +1,10 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
+#include "geometry.h"
 
-struct AcfHeader;
 struct AcfHeader;
 struct Vec2;
-struct Vec3;
-
 extern const s32 gShuffledBytes[];
 
 void *GetAcfFileData(struct AcfHeader **acf, s32 index);

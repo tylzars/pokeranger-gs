@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02010000.h"
 
 class CSkyEnvEffectManage;
@@ -9,16 +8,12 @@ class CSkyEnvEffectManage;
 class CActorDataManage;
 
 #include "main/code_0200fbcc.h"
-#include "main/code_02011414.h"
-#include "main/code_02012314.h"
 #include "ov003/code_020feb94.h"
-#include "main/code_02012fcc.h"
 
 class IDrawableListener;
 struct SkyCamera;
 struct ActorData;
 class CActorDLCell;
-class CSkyEnvEffectManage;
 class CSkyEnvEffect;
 // CSkyEnvEffect.mFlags: outside the sideways view, not drawn
 #define SKY_ENV_EFFECT_OUT_OF_VIEW 0x80000000

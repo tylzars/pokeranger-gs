@@ -2,9 +2,7 @@
 
 #include "types.h"
 #include "main/code_0203ed84.h"
-#include "main/code_0203f3b8.h"
 #include "ov002/code_020eb56c.h"
-#include "ov002/code_020d2f50_types.h"
 
 struct FieldCamera;
 class CActor;

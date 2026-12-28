@@ -1,6 +1,8 @@
 #include "g3_inlines.h"
 #include "main/code_0206149c.h"
 #include "ov028/code_020d1b80_ov028.h"
+#include "ov003/code_020edb9c.h"
+#include "ov028/code_020d2854.h"
 
 CDemoColorFilter::CDraw::CDraw() {}
 

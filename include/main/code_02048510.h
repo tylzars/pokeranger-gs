@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02041f14.h"
+#include "main/code_020422a4.h"
 
 // CCommuWireless.mConnectState, the switch of UpdateConnection; the values without a name are not reached.
 #define COMMU_CONNECT_STATE_NONE 0

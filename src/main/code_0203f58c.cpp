@@ -4,13 +4,15 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
-#include "main/code_02003ca0.h"
-#include "main/code_02004774.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0203f8f4.h"
 #include "code_02068cc8.h"
 #include "code_02068e38.h"
 #include "main/code_0204058c.h"
+#include "main/alloc_memory.h"
+#include "code_02079c48.h"
+#include "code_02079d64.h"
+#include "mi_memory.h"
 
 void CMapPlacementDataLayerActor::Release() {
     void *entries;

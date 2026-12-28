@@ -1,8 +1,4 @@
 #pragma once
-
-#include "unk_plain_types.h"
-#include "types.h"
-
-class CSignMemoListState;
+#include "geometry.h"
 
 extern const struct RectS16 gSignMemoTouchRects[];

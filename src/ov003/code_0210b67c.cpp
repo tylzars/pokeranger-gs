@@ -1,6 +1,11 @@
 #include "fx_mtx44.h"
-#include "ov003/code_0211a514.h"
 #include "ov003/code_0210b67c.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "ov003/code_020edb9c.h"
+#include "code_02074a94.h"
 
 CSkyDirectionActor::CSkyDirectionActor() {
     mScaleFrameCount = 0;

@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "main/code_02005e20.h"
-#include "main/code_020064ac.h"
 
 struct TextBox;
 struct ObjTextBox;

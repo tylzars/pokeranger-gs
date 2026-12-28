@@ -1,8 +1,20 @@
 #include "ov025/code_020d0d88.h"
 #include "ov025/code_020d00c0_ov025.h"
-#include "ov002/code_020e6f90.h"
 #include "main/code_0206149c.h"
 #include "main/scene_ids.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_02023f64.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "ov027/code_020db65c_types.h"
+#include "code_02074a94.h"
 
 CDoubleScreenObject *FindDoubleScreenObject(s32 objectIndex) {
     return (CDoubleScreenObject *) gDoubleScreenContextObject.mSceneControl.mObjectManage->FindActor(

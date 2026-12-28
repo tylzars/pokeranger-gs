@@ -1,10 +1,9 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "main/code_02012764.h"
-#include "types.h"
 
 class IDrawableListener;
+struct Vec2;
 
 class CDrawable {
 public:

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
+#include "geometry.h"
 
 class CFieldMapDataManage;
 class SaveData;

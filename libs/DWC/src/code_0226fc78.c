@@ -19,6 +19,9 @@
 #include "code_0226f034.h"
 #include "code_022756e0.h"
 #include "code_0226fc78.h"
+#include "code_022705fc.h"
+#include "code_022710d0.h"
+#include "code_022736a4.h"
 
 typedef s32 (*FN)();
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();

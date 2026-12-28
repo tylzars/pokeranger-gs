@@ -1,15 +1,10 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
-#include "main/code_0200910c.h"
 #include "ov003/code_020f3408.h"
 class CCapturePokemon;
 struct CaptureCommand;
 
-struct CapturePokemonParam;
-class CCapturePokemon;
-struct CaptureCommand;
 class CCaptureCommandManage;
 struct CapturePokemonScriptSlot;
 

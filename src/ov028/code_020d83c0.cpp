@@ -8,9 +8,19 @@
 #include "main/code_0200148c.h"
 #include "ov028/code_020d2854.h"
 #include "main/code_02022580.h"
-#include "ov028/code_020d5ac4_ov028.h"
 #include "gx_inlines.h"
 #include "main/code_02005188.h"
+#include "main/code_02001000.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200da64.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "ov003/code_020edb9c.h"
+#include "ov028/code_020d1b80_ov028.h"
+#include "ov028/code_020d4e70.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02074a94.h"
 
 CDemoLogoState::CDemoLogoState() {}
 

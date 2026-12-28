@@ -8,12 +8,8 @@ struct CaptureHitCircle;
 
 class CCapturePokemon;
 struct CaptureParentPokemon;
-class CCapturePokemon;
 class CSkyEnvEffectManage;
 struct CaptureCommand;
-class CCapturePokemon;
-class CCapturePokemon;
-
 class CCapturePokemonState;
 class CCapturePokemonManage : public CActorManage {
 public:

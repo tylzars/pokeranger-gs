@@ -1,15 +1,8 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "types.h"
-#include "main/code_0200ab40.h"
-#include "main/code_02001000.h"
 #include "main/code_02008470.h"
-#include "main/code_02009e6c.h"
-#include "main/code_02018650.h"
 
 class MenuManager;
-struct LoadedMessageFile;
 struct PaletteFiles;
 
 extern struct PaletteFiles gPaletteFiles;

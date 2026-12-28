@@ -90,9 +90,6 @@ BOOL IsMenuScreenMoving(CMultiPlayMenuScene *scene);
 
 #include "ov016/code_020d0b0c_types.h"
 
-class CQuintupleDigitCounter;
-struct TwoButtonPrompt;
-
 class CAnimatedDoubleDigitCounter : public CDoubleDigitCounter {
 public:
     void Update();

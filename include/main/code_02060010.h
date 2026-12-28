@@ -1,15 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200ab40.h"
-#include "main/code_02009e6c.h"
 
 class MenuManager;
-struct BrowserRow;
-struct PokeParam;
-
-extern class BrowserTable gBrowserTable;
-
 void ReleasePartyList(void *list);
 class PokemonDetail;
 void SetPokemonDetailMenuManager(PokemonDetail *detail, MenuManager *menuManager);

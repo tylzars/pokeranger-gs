@@ -6,6 +6,8 @@
 #include "main/code_020096fc.h"
 #include "code_02076170.h"
 #include "code_020792f0.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_020697b0.h"
 
 void CTextureBase::SetCharData(NNSG2dCharacterData *charData, s32 unused) {
     u8 *size;

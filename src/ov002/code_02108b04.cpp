@@ -2,14 +2,19 @@
 #include "ov002/code_02108724.h"
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
-#include "main/code_02060010.h"
 #include "main/code_020096fc.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
 #include "main/code_02009488.h"
-#include "main/code_02041f14.h"
 #include "main/code_0205ea50.h"
 #include "gx_inlines.h"
+#include "main/code_02005e20.h"
+#include "main/code_0200910c.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "code_0206c0ec.h"
 
 CFieldUpperTarget::CFieldUpperTarget() {}
 

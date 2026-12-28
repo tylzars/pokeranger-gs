@@ -1,10 +1,8 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "code_02085794.h"
 #include "multiboot_communication.h"
-#include "code_02085554.h"
 #include "code_020865dc.h"
 
 extern ScanParam gWhScanParam;

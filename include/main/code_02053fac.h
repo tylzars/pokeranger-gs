@@ -1,22 +1,11 @@
 #pragma once
 
 #include "main/code_020646d4.h"
-#include "main/code_02052d68.h"
 #include "main/code_02053858.h"
-#include "types.h"
-#include "main/code_0200910c.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02011414.h"
 #include "ov003/code_020edb9c.h"
 
-struct ActorSaveState;
-struct ScriptBlock;
-class CActorEffectPokemonSkill;
-class ScriptRunner;
 class SoundManager;
 class CPokemonSkill;
-class CSkyCapturePokemon;
-
 struct SkillEffectRecord;
 
 // bits of CSkyCapturePokemon.mSkyFlags

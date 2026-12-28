@@ -2,7 +2,6 @@
 
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/rect.h"
-#include "types.h"
 
 // A scroll bar: its screen object, step task, position, drag start, track length, size, thumb offset, state, event of
 // the last step and input flag.

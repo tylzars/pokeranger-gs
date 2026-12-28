@@ -13,6 +13,7 @@
 #include "ov004/code_02272790.h"
 #include "code_02275a28.h"
 #include "code_02090988.h"
+#include "code_022710d0.h"
 
 static s64 gServerOffset = 0;
 static s64 gLocalSecond = 0;

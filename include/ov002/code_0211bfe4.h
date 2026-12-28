@@ -1,10 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
-#include "ov002/code_020d6408_types.h"
-#include "ov002/code_020e457c.h"
 
 class CCapturePokemon;
 

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "main/code_020646d4.h"
-#include "types.h"
 #include "main/code_02012314.h"
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d6408.h"

@@ -5,11 +5,15 @@
 #include "main/code_02006ae4.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
-#include "main/code_0201c47c.h"
-#include "main/code_0201cfa4.h"
 #include "main/code_02056bc8.h"
 #include "main/code_0200da64.h"
 #include "main/code_0201071c.h"
+#include "main/code_020023ac.h"
+#include "main/code_02007794.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_02022000.h"
+#include "code_02074a94.h"
 
 s32 gStubSaveFrames;
 

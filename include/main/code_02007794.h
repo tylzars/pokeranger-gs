@@ -1,9 +1,8 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02005e20.h"
-#include "code_0206abb0.h"
+#include "geometry.h"
 
 struct NNSG2dCharCanvas;
 struct CG2DCell;
@@ -100,10 +99,6 @@ struct MessagePrinter {
     /* dc */ s32 mScrollFrames;
     /* e0 */ s32 mParams[10];
 };
-
-struct NNSG2dCharCanvas;
-
-struct NNSG2dCharCanvas;
 
 void PrintVerticalText(struct TextPrinter *printer, struct TextCanvas *textCanvas, s32 height, s32 left, s32 top,
                        s32 color, u8 *text, s32 centered);

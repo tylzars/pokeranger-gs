@@ -9,6 +9,22 @@
 #include "main/code_02003060.h"
 #include "main/code_0206149c.h"
 #include "ov003/code_020d9970.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_02008470.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02051c24.h"
+#include "main/code_02053858.h"
+#include "main/code_02055f40.h"
+#include "ov002/code_020d6408.h"
+#include "ov002/code_020d8404_ov002.h"
+#include "ov002/code_020f88ac.h"
+#include "sound_ids.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
+#include "code_0206ca58.h"
 
 s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL isFinal) {
     BOOL isInvincible;

@@ -9,6 +9,8 @@
 #include "code_020776b4.h"
 #include "code_020778d4.h"
 #include "code_02077350.h"
+#include "main/alloc_memory.h"
+#include "code_02079c48.h"
 
 s32 BinaryFileLoadThread(CBinaryFileLoadManage *manager) {
     BOOL hasRequests;

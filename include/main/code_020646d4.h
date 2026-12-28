@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
 #include "main/script_block.h"
 #include "print_memory_multibyte_write.h"
@@ -218,7 +217,6 @@ public:
     /* 20 */ s32 mWaitTimer;
 };
 
-class ScriptRunner;
 struct ReportedPrintArgs;
 
 static inline s32 GetCharCode(s8 character) {
@@ -301,8 +299,6 @@ void RelocateScriptBlock(s32 data, s32 unused, s32 extra, s32 secondExtra);
 s32 SetSyscallPage(s32 page, void *table);
 s32 ReportError(const char *format, ...);
 
-s32 ReportError(const char *format, ...);
-
 // one script instruction word; mOperand is its upper halfword
 union ScriptInstruction {
     s32 mWord;
@@ -312,5 +308,3 @@ union ScriptInstruction {
         /* 2 */ s16 mOperand;
     } mFields;
 };
-
-extern ScriptSyscallFunc *gSyscallPages[64];

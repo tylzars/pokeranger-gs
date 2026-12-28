@@ -12,6 +12,10 @@
 #include "main/code_02026a44.h"
 #include "main/code_0202d984.h"
 #include "fx_mtx44.h"
+#include "main/alloc_memory.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0202bfd0.h"
+#include "code_0207638c.h"
 // The state of CEnvEffectMorpthPrimTri; the NO_FADE pair runs when the effect does not fade
 #define MORPTH_STATE_FADING_IN 0
 #define MORPTH_STATE_SHOWN 1

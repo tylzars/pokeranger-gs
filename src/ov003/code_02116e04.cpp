@@ -17,6 +17,17 @@
 #include "ov002/code_0211ccb8.h"
 #include "main/code_0205ea50.h"
 #include "main/code_020096fc.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200910c.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02053858.h"
+#include "main/oam_entry.h"
+#include "ov003/code_020d5974.h"
+#include "ov003/code_020e91e8_ov003.h"
+#include "ov003/code_021159bc.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
 
 void CSkyCaptureContext::Init(CScene *scene) {
     SetSyscallPage(8, gCapturePokemonPlayerSyscalls);

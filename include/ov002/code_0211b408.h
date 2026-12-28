@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
 
 struct SignRegisterSyscallArgs;

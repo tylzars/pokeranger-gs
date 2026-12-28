@@ -1,10 +1,8 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02013730.h"
 #include "main/code_0203ed84.h"
-#include "main/code_0203f3b8.h"
 
 class CMapPlacementDataLayerActor;
 struct SpotOffset;

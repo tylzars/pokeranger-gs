@@ -2,6 +2,11 @@
 #include "main/code_02051c24.h"
 #include "main/code_0201071c.h"
 #include "main/code_02013b3c.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200c14c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "code_02074a94.h"
 
 CActorEffectManage::CActorEffectManage() {}
 

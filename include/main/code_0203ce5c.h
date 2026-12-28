@@ -4,7 +4,6 @@
 #include "main/code_02023108.h"
 
 struct EnvEmitterSetup;
-struct AlphaRampPreset;
 struct ZeroedEnvParticleSetup;
 
 class CEnvEffectEmitterMap : public CEnvEffectEmitterBase {
@@ -32,5 +31,3 @@ public:
     /* e0 */ s16 mIntervalSpread;
     /* e2 */ u8 pad_e2[0x2];
 };
-
-extern const struct AlphaRampPreset gMorpthPrimTriAlphaRamps[];

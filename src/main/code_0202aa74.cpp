@@ -12,6 +12,13 @@
 #include "ov002/code_020d6408.h"
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
+#include "main/alloc_memory.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02023108.h"
+#include "code_02074a94.h"
 
 const struct StormSmokeScalePreset gStormAnimRows[1] = {{2, 0x18, 0, 0}};
 const struct ScaleLimits gStormScaleLimits[1] = {{0x1000, 0x1000, 0x1000, 0x399}};

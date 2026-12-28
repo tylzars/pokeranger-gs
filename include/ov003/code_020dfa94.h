@@ -1,7 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "ov003/code_020deddc.h"
+#include "ov003/code_020ec980.h"
 
 class CCapturePlayer;
 struct PartyAssistMenu;

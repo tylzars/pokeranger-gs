@@ -1,12 +1,11 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_0201e2f0.h"
 #include "main/code_02006cf8.h"
 #include "main/code_02007794.h"
-#include "main/code_02009e6c.h"
 #include "main/code_0201e2f0.h"
+#include "main/code_02008470.h"
 
 // state of the two buttons, 0 when none is shown
 #define CHOICE_STATE_SLIDE_IN 1

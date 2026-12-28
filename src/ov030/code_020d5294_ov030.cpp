@@ -1,4 +1,4 @@
-#include "ov030/code_020d5294_ov030.h"
+#include "types.h"
 #include "code_02069274.h"
 #include "main/code_0200191c.h"
 #include "main/code_020023ac.h"
@@ -6,10 +6,19 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0203e6e4.h"
-#include "main/code_02041f14.h"
 #include "main/code_0205ea50.h"
 #include "ov030/code_020d00c0_ov030.h"
 #include "ov030/code_020d0b7c_ov030.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022000.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "sound_ids.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02074a94.h"
 
 void CSignMemoWindow::LoadIcon(s32 charOffset, s32 paletteNo, s32 signIndex) {
     s32 pokemonId;

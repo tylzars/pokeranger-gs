@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "unk_plain_types.h"
 
 extern "C" s32 FlushCodeRange(s32 start, s32 size);
 s32 GetInstructionKind(u32 instruction);

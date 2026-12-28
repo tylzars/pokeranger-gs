@@ -1,5 +1,6 @@
 #include "unk_plain_types.h"
 #include "main/code_02000b98.h"
+#include "main/alloc_memory.h"
 
 HeapSet gHeaps;
 

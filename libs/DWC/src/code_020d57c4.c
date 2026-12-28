@@ -5,6 +5,7 @@
 #include "code_02084f80.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02085adc.h"
+#include "code_020d5894.h"
 
 void WhSetParentParamCallback(struct WirelessMessage *message) {
     s32 resultCode;

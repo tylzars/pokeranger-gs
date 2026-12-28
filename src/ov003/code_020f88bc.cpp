@@ -1,11 +1,20 @@
 #include "unk_plain_types.h"
-#include "ov003/code_020e12f8.h"
+#include "ov003/code_020f88bc.h"
 #include "ov003/code_020f81fc.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_020528fc.h"
 #include "main/code_02053fac.h"
 #include "main/code_02003060.h"
 #include "fx_mtx44.h"
+#include "main/code_02000b98.h"
+#include "main/code_020023ac.h"
+#include "main/code_02003ca0.h"
+#include "main/code_0200c14c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "ov003/code_020eb170.h"
+#include "code_02074a94.h"
 
 CCaptureActor::CCaptureActor() {
     mIsHittable = TRUE;

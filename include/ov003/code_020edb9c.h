@@ -2,20 +2,16 @@
 
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
-#include "main/code_02012000.h"
 #include "main/code_02022000.h"
 #include "main/code_0204f000.h"
 #include "main/code_020646d4.h"
 #include "ov003/code_020d4908_ov003.h"
-#include "ov003/code_020d4fc0.h"
 #include "ov003/code_020f79e8.h"
 #include "ov003/code_020f88bc.h"
-#include "types.h"
 
 struct PokeParam;
 
 struct ScriptBlock;
-#include "main/code_02012fcc.h"
 
 class IDrawableListener;
 

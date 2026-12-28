@@ -1,17 +1,11 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
-#include "main/code_020228ec.h"
-#include "main/code_0202271c.h"
 #include "main/code_02025fc4.h"
-#include "code_020697b0.h"
-#include "cache_flush_and_invalidate.h"
 
 class IDrawableListener;
-class EnvEffectCache;
 class EnvEffectCache;
 struct FlyBoostRay;
 struct PaletteCrossFade;
@@ -148,7 +142,6 @@ public:
     /* b8 */ s32 mGoalOffsetY;
 };
 
-struct FlyBoostTriangle;
 struct EnvEffectMaterial;
 class CTexture;
 struct StormParticle;

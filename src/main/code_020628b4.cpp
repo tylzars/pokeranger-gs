@@ -7,8 +7,11 @@
 #include "code_0207d19c.h"
 #include "code_0207d4d8.h"
 #include "code_0207d6e4.h"
-#include "main/code_02004774.h"
 #include "main/code_02005188.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "ov027/code_020db65c_types.h"
+#include "code_02079d64.h"
 
 BackupSlotBuffer::BackupSlotBuffer() {
     mBackupManager = NULL;

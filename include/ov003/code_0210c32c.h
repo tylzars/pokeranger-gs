@@ -1,10 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 
-class CSkyPlayer;
-class CSkyEnemyObject;
 /* The anim sequences of the sky player, one per entry of the two tables below: a count and flags (1: a request waits
  * for the running anim to end or loop), then an anim bit and flags per entry (1: play through before the next, 2: face
  * angle 0) */

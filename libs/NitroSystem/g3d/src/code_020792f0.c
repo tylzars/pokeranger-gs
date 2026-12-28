@@ -2,7 +2,6 @@
 #include "code_02078944.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02077a90.h"
-#include "code_020781a8.h"
 
 void OS_GetLowEntropyData(void *buffer) {
     u16 vcount;

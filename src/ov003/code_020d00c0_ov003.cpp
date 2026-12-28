@@ -18,6 +18,17 @@
 #include "ov003/code_020fc174.h"
 #include "ov003/code_020fcd54.h"
 #include "ov003/code_020f81fc.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02051c24.h"
+#include "main/code_02053858.h"
+#include "ov003/code_020d5974.h"
+#include "sound_ids.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
+#include "code_02079c48.h"
 
 class CCaptureContext *gCaptureContext;
 CameraHolder gCaptureCamera;

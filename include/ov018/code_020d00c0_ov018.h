@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-#include "main/code_0200d000.h"
+#include "main/code_0200da64.h"
 #include "main/code_02013b3c.h"
 
 class MessageFiles;
@@ -96,19 +96,9 @@ public:
     /* 2460 */ s32 mDemoPressY;
 };
 
-class CStylerCustomScene;
+#include "main/code_02022000.h"
+#include "main/code_0205c000.h"
 
-class CStylerCustomScene;
-
-#include "ov016/code_020d0b0c.h"
-
-class CStylerCustomScene;
-
-class CStylerCustomScene;
-
-class CStylerCustomScene;
-
-class CStylerCustomScene;
 struct StatIncreaseTable;
 
 struct StatIncreaseTable {

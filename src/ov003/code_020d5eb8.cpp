@@ -15,6 +15,19 @@
 #include "main/code_0205ea50.h"
 #include "code_020744a4.h"
 #include "ov003/code_021198c8.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02011414.h"
+#include "main/code_02053858.h"
+#include "main/oam_entry.h"
+#include "ov002/code_020d2f50.h"
+#include "ov003/code_020d5974.h"
+#include "ov003/code_020e91e8_ov003.h"
+#include "upper_screen_base.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02074a94.h"
 
 CCaptureUpperNormalScreen::CCaptureUpperNormalScreen() {}
 

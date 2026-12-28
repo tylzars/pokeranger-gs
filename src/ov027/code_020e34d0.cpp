@@ -6,8 +6,21 @@
 #include "ov027/code_020e3550_ov027.h"
 #include "ov027/code_020e7c50.h"
 #include "ov027/code_020db65c_types.h"
-#include "main/code_02062d28.h"
-#include "ov002/code_020d2f50.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200c14c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_0201ab68.h"
+#include "main/code_02022000.h"
+#include "main/oam_entry.h"
+#include "ov003/code_020eb170.h"
+#include "ov027/code_020e03e4.h"
+#include "sound_ids.h"
+#include "code_02074a94.h"
 
 void RangerNetPageButtons::ResetPage() {
     mPageIndex = 0;

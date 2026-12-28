@@ -1,5 +1,6 @@
 #include "unk_plain_types.h"
-#include "ov032/code_020d00c0_ov032.h"
+#include "main/code_02009e6c.h"
+#include "main/code_0205c3a4.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
 #include "code_020744a4.h"
@@ -11,11 +12,19 @@
 #include "main/code_0201d5ac.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02056bc8.h"
-#include "ov002/code_020d2f50.h"
 #include "main/code_0205d0e8.h"
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
 #include "main/code_02005188.h"
+#include "main/code_02007794.h"
+#include "main/code_0200910c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_02022580.h"
+#include "main/code_0202271c.h"
+#include "main/code_020620e8.h"
+#include "ov027/code_020db65c_types.h"
+#include "cache_flush_and_invalidate.h"
 
 void CDownloadMissionEndScene::LoadResource() {
     SaveData *saveData = &gSaveData;

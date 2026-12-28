@@ -1,17 +1,10 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
-#include "main/code_0200910c.h"
 #include "main/code_02055f40.h"
 
-class CFieldPokemon;
-
-class CFieldWildPokemon;
 struct FieldPokemonSaveState;
 struct FieldPokemonScriptValues;
-class CFieldContext;
-
 // The save record of a field Pokemon; a wild Pokemon fills the part from 0xb0.
 struct FieldPokemonSaveState {
     /* 000 */ u8 pad_00[0x88];

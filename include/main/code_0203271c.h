@@ -1,21 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02025fc4.h"
 #include "main/code_0202bfd0.h"
 
-struct EnvEffectParamRecord;
-class CEnvEffMassPrimBase;
 struct ScaleAnim;
 struct AlphaRamp;
-struct GimickStormParticle;
-struct GimickStormSprite;
 struct AlphaRampPreset;
-class CEnvEffMassPrimBase;
-class CEnvEffectRain;
-class CEnvEffectGimickStorm;
-class CEnvEffectPrimTri;
-
 struct GimickStormParticle {
     /* 00 */ BOOL mPresent;
     /* 04 */ u8 pad_04[0x4];

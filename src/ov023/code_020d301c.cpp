@@ -1,11 +1,20 @@
 #include "ov023/code_020d26bc.h"
 #include "main/code_02016094.h"
 #include "main/code_02022000.h"
-#include "ov003/code_02108580.h"
+#include "ov003/code_021018e4.h"
 #include "ov023/code_020d0d98.h"
 #include "code_0206ac44.h"
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
+#include "main/code_020023ac.h"
+#include "main/code_02008470.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "ov003/code_020edb9c.h"
+#include "sound_ids.h"
+#include "code_02074a94.h"
 
 CWaterGameOverState::CWaterGameOverState() {}
 

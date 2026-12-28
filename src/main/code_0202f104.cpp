@@ -3,6 +3,16 @@
 #include "main/code_02026a44.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0200ce30.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02023108.h"
+#include "main/code_02025fc4.h"
+#include "main/code_02028e3c.h"
+#include "main/code_0202f9c8.h"
+#include "code_02074a94.h"
 
 typedef s32 (*FN)(...);
 

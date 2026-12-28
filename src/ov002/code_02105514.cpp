@@ -1,8 +1,21 @@
 #include "ov002/code_02105590.h"
 #include "main/code_02020bd4.h"
 #include "code_02076ecc.h"
-#include "ov002/code_020d2f50.h"
 #include "ov003/code_021018e4.h"
+#include "main/alloc_memory.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_020422a4.h"
+#include "main/code_0205f000.h"
+#include "ov002/code_020d6408.h"
+#include "ov002/code_020f88ac.h"
+#include "ov003/code_020edb9c.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
+#include "mi_memory.h"
 
 FieldEventRect::FieldEventRect() {
     struct RectS32 emptyRect = {0, 0, 0, 0};

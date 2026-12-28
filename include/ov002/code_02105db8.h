@@ -1,17 +1,11 @@
 #pragma once
 
 #include "upper_screen_base.h"
-#include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_0200ab40.h"
-#include "main/code_02009e6c.h"
 #include "main/code_0201ab68.h"
 #include "main/code_02013b3c.h"
 
 struct ObjFiles;
-struct ObjFiles;
-class CFieldUpper;
-
 class CUpperScreenBaseReload : public CUpperScreenBase {
 public:
     CUpperScreenBaseReload() {
@@ -134,11 +128,8 @@ public:
     /* 23f0 */ s32 mMultiPlayPoints;
 };
 
-class CFieldUpperNormal;
-
 extern struct Vec2 gPlayerIconPosition;
 
-class CFieldUpperNormal;
 // CFieldUpperSingle::mLoadStep
 #define SINGLE_SCREEN_LOAD_START 0
 #define SINGLE_SCREEN_LOAD_MENU 1

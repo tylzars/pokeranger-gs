@@ -9,6 +9,15 @@
 #include "code_02073038.h"
 #include "code_0207331c.h"
 #include "main/code_02005188.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "ov027/code_020db65c_types.h"
+#include "sound_ids.h"
 
 SoundManager::SoundManager() {
     mSoundSystem = NULL;

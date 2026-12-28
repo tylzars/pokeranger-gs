@@ -1,11 +1,12 @@
 #include "main/code_02033348.h"
-#include "fx_mtx44.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0203068c.h"
 #include "main/code_02028e3c.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0202bfd0.h"
 
 typedef s32 (*FN)(...);
 

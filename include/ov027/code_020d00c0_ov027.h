@@ -1,13 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d00c0.h"
-#include "code_020d0164.h"
-#include "code_020d0234.h"
 #include "code_020d05fc.h"
-#include "code_020d070c.h"
-#include "code_020d0848.h"
-#include "code_020d0d4c.h"
 
 extern u8 gParentGgidMismatchFormat[];
 extern struct BeaconDownloadControl gBeaconDownloadControl;

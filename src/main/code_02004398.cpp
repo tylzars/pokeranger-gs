@@ -3,6 +3,9 @@
 #include "code_02083aa8.h"
 #include "main/code_02004774.h"
 #include "main/code_02005188.h"
+#include "main/alloc_memory.h"
+#include "main/code_02000b98.h"
+#include "code_02079d64.h"
 
 struct BackupRegion gSlotBackupRegions[2] = {{GetBackupSlotData, 0x4000}, {0, 1}};
 

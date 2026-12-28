@@ -4,7 +4,6 @@
 #include "code_02068e10.h"
 #include "code_020846d0.h"
 
-
 extern const u64 gDecimalPlaceValues[];
 extern BOOL gDownloadBusy;
 extern OSMutex gDownloadBusyMutex;

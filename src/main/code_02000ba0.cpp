@@ -9,6 +9,7 @@
 #include "main/code_0205c000.h"
 #include "card_rom_backup_access.h"
 #include "main/scene_ids.h"
+#include "main/code_0200fbcc.h"
 
 // The list of the blocks do_autoload copies and clears; the image has it behind the static data.
 extern u8 gAutoloadList[];

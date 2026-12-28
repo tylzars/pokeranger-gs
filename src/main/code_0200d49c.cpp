@@ -1,4 +1,5 @@
-#include "main/code_0200d49c.h"
+#include "types.h"
+#include "main/code_0200da64.h"
 #include "main/code_0200ce30.h"
 #include "main/code_02009e6c.h"
 

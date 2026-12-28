@@ -1,10 +1,7 @@
 #pragma once
 
-#include "types.h"
-
 struct AcfHeader;
 struct ActorData;
-struct ActorFileHeader;
 struct ActorChars;
 struct ActorPalette;
 

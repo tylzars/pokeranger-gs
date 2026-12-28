@@ -1,16 +1,12 @@
 #pragma once
 
 #include "ov027/code_020d949c.h"
-#include "types.h"
 #include "multiboot_communication.h"
-#include "code_02085794.h"
 
 struct LinkMember;
 struct LinkParentWork;
 struct FoundParent;
 struct LinkBssDesc;
-struct WirelessLink;
-
 struct LinkText {
     /* 00 */ u16 mChars[12];
 };

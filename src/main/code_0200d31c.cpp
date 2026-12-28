@@ -1,5 +1,6 @@
 #include "main/code_0200d31c.h"
 #include "main/code_02009e6c.h"
+#include "cache_flush_and_invalidate.h"
 
 BOOL CNCLRFile::UnpackPaletteData(NNSG2dPaletteData **outData) {
     NNSG2dBinaryBlockHeader *header;

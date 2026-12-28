@@ -4,8 +4,6 @@
 #include "code_022aac50.h"
 #include "interrupt_handler.h"
 #include "code_0226d6a4.h"
-#include "code_02078944.h"
-#include "code_022ab20c.h"
 
 u8 gWcmRssiIndex;
 u8 gWcmRssi[16];

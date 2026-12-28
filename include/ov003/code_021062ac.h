@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "ov003/code_0211a6a8.h"
 #include "ov003/code_020feb94.h"
 
 class CSkyCaptureState;
@@ -18,7 +17,6 @@ class CSkyCaptureState;
 #define SKY_CAPTURE_STATE_FINISH 10
 #define SKY_CAPTURE_STATE_DELAY_MESSAGE 11
 #define SKY_CAPTURE_STATE_WAIT_MESSAGE 12
-class CStaffrollContext;
 class CSkyContext;
 
 class CSkyCaptureState : public CSkyState {

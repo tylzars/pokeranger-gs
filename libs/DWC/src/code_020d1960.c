@@ -7,6 +7,8 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020d5d4c.h"
 #include "code_020d1e04.h"
+#include "code_020d1530.h"
+#include "code_020d1600.h"
 
 void BuildLinkGameInfo(void) {
     s32 mode;

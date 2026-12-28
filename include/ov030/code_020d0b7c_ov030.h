@@ -2,17 +2,10 @@
 
 #include "main/code_02013730.h"
 #include "main/code_0200da64.h"
-#include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02008470.h"
-#include "main/code_02005e20.h"
-#include "main/code_020064ac.h"
-#include "main/code_0200910c.h"
-#include "main/code_02009e6c.h"
 #include "ov002/code_020dbab8.h"
-#include "main/code_0200ab40.h"
-#include "main/code_02012fcc.h"
 #include "main/code_0203e6e4.h"
+#include "main/code_0200b4c0.h"
 
 struct BgFiles;
 class SignRecognizer;

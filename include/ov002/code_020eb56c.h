@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "main/code_0204f000.h"
+#include "main/code_02012314.h"
 // bits of CFieldActor.mFieldFlags
 #define FIELD_ACTOR_FOOTSTEPS 1
 #define FIELD_ACTOR_MAP_COLLISION 2

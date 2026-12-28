@@ -3,8 +3,17 @@
 #include "fixed_vector_math.h"
 #include "main/code_0200da64.h"
 #include "ov023/code_020d0d98.h"
-#include "main/code_02028e3c.h"
 #include "fx_mtx44.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022000.h"
+#include "sound_ids.h"
+#include "fx_sincos.h"
+#include "code_02074a94.h"
+#include "code_0206ca58.h"
 
 CWaterShotObject::CWaterShotObject() {
     SetupShot();

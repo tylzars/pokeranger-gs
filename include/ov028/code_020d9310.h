@@ -1,14 +1,7 @@
 #pragma once
 
 #include "ov028/code_020d1b80_ov028.h"
-#include "main/code_020646d4.h"
-#include "types.h"
-#include "ov028/code_020dd2bc.h"
-#include "ov028/code_020d8888.h"
-#include "main/code_02009e6c.h"
-#include "main/code_0200b4c0.h"
 #include "ov028/code_020db7a4.h"
-#include "main/code_0200ab40.h"
 
 class CDemoContext;
 struct BgFiles;

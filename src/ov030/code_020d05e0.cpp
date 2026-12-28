@@ -2,9 +2,15 @@
 #include "ov030/code_020d00c0_ov030.h"
 #include "graphics_hardware_startup.h"
 #include "main/code_020096fc.h"
-#include "ov030/code_020d4eb4.h"
+#include "main/code_0203e6e4.h"
+#include "ov030/code_020d0b7c_ov030.h"
 #include "ov030/code_020d4640_ov030.h"
 #include "gx_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200910c.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "code_02074a94.h"
 
 CSignMemoContext gSignMemoContextObject;
 

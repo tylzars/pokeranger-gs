@@ -1,10 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "ov003/code_02112c34.h"
 #include "ov003/code_021018e4.h"
-#include "ov003/code_02102428.h"
-#include "ov002/code_020d6408_types.h"
 
 // SkyAreaMessage flags: asked for since the last Update
 #define SKY_AREA_MESSAGE_REQUESTED 1

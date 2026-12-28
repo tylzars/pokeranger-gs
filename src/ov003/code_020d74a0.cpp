@@ -5,6 +5,23 @@
 #include "main/code_0205ea50.h"
 #include "main/code_020096fc.h"
 #include "ov003/code_020d68d4.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02009000.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200da64.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02011414.h"
+#include "main/code_020179ac.h"
+#include "main/code_0201ab68.h"
+#include "ov002/code_020d2f50.h"
+#include "ov003/code_020d4908_ov003.h"
+#include "ov003/code_020d5974.h"
+#include "ov003/code_020e91e8_ov003.h"
+#include "ov003/code_020edb9c.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
 
 void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
     s32 pokemonId;

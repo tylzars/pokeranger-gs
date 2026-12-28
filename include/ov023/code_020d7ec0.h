@@ -1,9 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02062d28.h"
-#include "ov002/code_020d6408_types.h"
 
 struct WaterInfoText;
 

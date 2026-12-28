@@ -1,21 +1,11 @@
 #pragma once
 
 #include "main/code_02022580.h"
-#include "main/code_02013730.h"
-#include "unk_plain_types.h"
-#include "types.h"
-#include "main/code_02025fc4.h"
 #include "main/code_02037054.h"
 #include "main/code_0202bfd0.h"
-#include "main/code_02012fe8.h"
 #include "code_0207178c.h"
-#include "matrix_4x3_basic_2.h"
 
 struct MassEmitterSprite;
-struct EnvEffectAnimRecord;
-struct ScaleAnim;
-struct EnvEffectParamRecord;
-struct AlphaRamp;
 struct AlphaRampPreset;
 
 extern const struct AlphaRampPreset gMassEmitterFadeOutRamp;

@@ -2,13 +2,9 @@
 
 #include "unk_plain_types.h"
 #include "ov002/code_020d2f50_types.h"
-#include "ov002/code_020f6224_types.h"
-#include "types.h"
+#include "ov002/code_020d6408_types.h"
 
-struct Vec2;
 class CFieldActor;
-struct FieldCamera;
-
 struct PokePortPokemon {
     /* 00 */ BOOL mIsWaiting;
     /* 04 */ struct RectS32 mTouchRect;

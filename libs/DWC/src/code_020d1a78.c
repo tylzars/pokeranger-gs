@@ -8,6 +8,11 @@
 #include "code_020d61e4.h"
 #include "code_020d64b4.h"
 #include "code_020d1a78.h"
+#include "code_020d11a0.h"
+#include "code_020d1530.h"
+#include "code_020d1600.h"
+#include "code_020d190c.h"
+#include "code_020d2c04.h"
 
 void UpdateLinkState(u32 connectedBitmap) {
     s32 sysState;

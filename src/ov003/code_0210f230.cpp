@@ -7,6 +7,14 @@
 #include "ov003/code_02103d64.h"
 #include "main/code_02003060.h"
 #include "g3_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "ov003/code_020edb9c.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
 
 void CSkyEnvEffect::SetAlphaToMin() {
     mAlpha = 1;

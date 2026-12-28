@@ -1,12 +1,12 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
+#include "geometry.h"
+#include "main/code_02012000.h"
 
 struct CommandListWriter;
 
 struct CPlayerGauge;
-#include "main/code_02012314.h"
 
 class IDrawableListener;
 

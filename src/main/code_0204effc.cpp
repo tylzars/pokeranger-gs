@@ -4,7 +4,13 @@
 #include "main/code_0204fea8.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0200da64.h"
-#include "main/code_02003ca0.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "fx_sincos.h"
+#include "code_02074a94.h"
 
 CActorIcon::CActorIcon() {
     for (s32 i = 0; i < 2; i++) {

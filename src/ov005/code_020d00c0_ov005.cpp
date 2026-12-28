@@ -13,6 +13,7 @@
 #include "ov005/code_020d0f4c_ov005.h"
 #include "main/scene_ids.h"
 #include "main/code_02055f40.h"
+#include "code_02079c48.h"
 
 CCommuAreaChangeScene::CCommuAreaChangeScene() {
     mState = COMMU_AREA_CHANGE_SCENE_STATE_WAIT_PLAYERS;

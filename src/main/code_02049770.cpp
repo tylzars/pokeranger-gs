@@ -18,7 +18,9 @@
 #include "code_020873dc.h"
 #include "hash_digest_and_scan_match.h"
 #include "code_02085720.h"
-#include "main/code_02004774.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02079c48.h"
+#include "code_02079d64.h"
 
 u16 gWhIsAutoConnect;
 u16 gWhAid;

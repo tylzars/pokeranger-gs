@@ -1,4 +1,6 @@
 #include "main/code_02028e3c.h"
+#include "main/code_02022580.h"
+#include "main/code_0202f9c8.h"
 
 typedef s32 (*FN)(...);
 

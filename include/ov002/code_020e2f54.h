@@ -2,8 +2,10 @@
 
 #include "types.h"
 #include "ov002/code_020d2f50.h"
+#include "ov002/code_020d2f50_types.h"
+#include "ov002/code_020d6408_types.h"
+#include "ov002/code_020eb56c.h"
 
-class CFieldAuthoringEventState;
 // CFieldToSignState::mState
 #define TO_SIGN_STATE_LOAD 0
 #define TO_SIGN_STATE_WAIT_LOAD 1

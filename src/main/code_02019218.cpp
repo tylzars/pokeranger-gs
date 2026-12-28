@@ -8,6 +8,10 @@
 #include "main/code_020179ac.h"
 #include "main/code_02006ae4.h"
 #include "main/code_020096fc.h"
+#include "main/code_02006cf8.h"
+#include "main/code_0201ab68.h"
+#include "main/oam_entry.h"
+#include "code_02079c48.h"
 
 s32 gLocalizedObjSourceIds[77] = {
     0xa86, 0xa85, 0xa87, 0xa88, 0xa76, 0xa75, 0xa77, 0xa78, 0xa2e, 0xa2d, 0xa2f, 0xa30, 0xa1e, 0xa1d, 0xa1f, 0xa20,

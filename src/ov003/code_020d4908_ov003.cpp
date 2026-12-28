@@ -5,8 +5,13 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
 #include "ov003/code_020d18d8.h"
-#include "ov003/code_020d0c58.h"
 #include "g3_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "ov003/code_020edb9c.h"
+#include "code_02074a94.h"
 
 void CaptureComboCounter::Update(s32 frames) {
     for (s32 i = 0; i < 3; i++) {

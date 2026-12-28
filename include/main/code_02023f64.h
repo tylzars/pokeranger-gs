@@ -1,9 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "main/code_02000b98.h"
-#include "types.h"
-#include "main/code_02000b98.h"
 
 struct EnvEffectPoint {
     EnvEffectPoint() {}
@@ -27,7 +24,6 @@ struct Random32BitState {
 
 class CTexture;
 struct TexturePalette;
-struct Vec2;
 struct EnvEffectParamRecord;
 struct EnvEffectAnimRecord;
 class CActor;

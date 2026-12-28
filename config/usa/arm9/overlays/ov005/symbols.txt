@@ -9,11 +9,11 @@ _ZN21CCommuAreaChangeScene9FieldInitEv kind:function(arm,size=0xdf8) addr:0x020d
 _Z23CompareCommuPickEntriesP14CommuPickEntryS0_ kind:function(arm,size=0x18) addr:0x020d0f4c
 _ZN21CCommuAreaChangeScene24PickRankPokemonIdWrapperEii kind:function(arm,size=0x14) addr:0x020d0f64
 _ZN21CCommuAreaChangeScene20PickPokemonIdWrapperEi kind:function(arm,size=0x14) addr:0x020d0f78
-__FUNCTION__$5607 kind:data(byte[10]) addr:0x020d0fa0 local
+__FUNCTION__$4981 kind:data(byte[10]) addr:0x020d0fa0 local
 _ZTI21CCommuAreaChangeScene kind:data(any) addr:0x020d0fac weak
 _ZTS21CCommuAreaChangeScene kind:data(any) addr:0x020d0fb8 weak
 _ZTV21CCommuAreaChangeScene kind:data(any) addr:0x020d0fd0
-@6427 kind:data(byte[25]) addr:0x020d1010 local
+@5801 kind:data(byte[25]) addr:0x020d1010 local
 gCommuPickEntries kind:bss addr:0x020d1040 local
 gAreaBoxContents kind:bss addr:0x020d11c0 local
 gCommuAreaPacket kind:bss(size=0x374) addr:0x020d13a0 local

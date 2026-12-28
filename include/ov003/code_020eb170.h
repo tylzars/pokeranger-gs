@@ -2,14 +2,12 @@
 
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
-#include "types.h"
 
 struct CapturePartyAssist;
 class CCapturePlayer;
 class CCaptureActorDataManage;
 class CCapturePokemonSkill;
 class CActor;
-struct CapturePartyAssist;
 struct HitSegment;
 struct HitSegmentPoint;
 struct CapturePartyAssistManage;

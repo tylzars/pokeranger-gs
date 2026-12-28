@@ -1,9 +1,13 @@
-#include "main/code_0201a78c.h"
+#include "types.h"
 #include "main/code_02019e94.h"
 #include "main/code_02006ae4.h"
 #include "main/code_020096fc.h"
 #include "main/code_02013b3c.h"
 #include "main/code_020179ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02008470.h"
+#include "main/code_0201ab68.h"
+#include "main/oam_entry.h"
 
 #pragma optimization_level 3
 

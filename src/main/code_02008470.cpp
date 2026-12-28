@@ -6,6 +6,8 @@
 #include "code_0206ab68.h"
 #include "main/code_0200148c.h"
 #include "main/code_02001000.h"
+#include "main/code_020023ac.h"
+#include "main/code_02009000.h"
 
 PaletteFiles gPaletteFiles;
 

@@ -22,6 +22,16 @@
 #include "ov004/code_020808dc.h"
 #include "code_0206cc18.h"
 #include "code_0206cd1c.h"
+#include "main/alloc_memory.h"
+#include "main/code_02000b98.h"
+#include "main/code_02005e20.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "sound_ids.h"
 
 void CPowerManage::Init() {
     mBlockFlags = 0;

@@ -1,13 +1,9 @@
 #pragma once
 
 #include "ov027/code_020d949c.h"
-#include "ov027/code_020d8a60.h"
-#include "types.h"
 #include "code_020858dc.h"
 
 struct LinkPacket;
-struct WirelessLink;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

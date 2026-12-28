@@ -6,6 +6,9 @@
 #include "code_020d4d18.h"
 #include "ov027/code_020d4b68.h"
 #include "ov027/code_020d0d58.h"
+#include "code_020d5344.h"
+#include "code_020d5524.h"
+#include "code_020d56fc.h"
 
 const struct CommandHandler gSystemCommands[21] = {{0, GetZeroCommandSize, 0},
                                                    {0, GetZeroCommandSize, 0},

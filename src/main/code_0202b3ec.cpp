@@ -9,6 +9,9 @@
 #include "g3_inlines.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0202d984.h"
+#include "main/alloc_memory.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0202bfd0.h"
 
 const struct AlphaRampPreset gEncounterAlphaRamps[3] = {
     {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};

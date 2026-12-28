@@ -1,4 +1,5 @@
-#include "main/code_0205f88c.h"
+#include "main/code_02013b3c.h"
+#include "main/code_02060000.h"
 #include "main/code_0205c000.h"
 #include "main/code_0205f000.h"
 #include "main/code_020179ac.h"
@@ -10,6 +11,12 @@
 #include "graphics_hardware_startup.h"
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_0201ab68.h"
+#include "main/code_020620e8.h"
 
 void PartyListBase::Init() {
     MessageFiles *messages = &gMessageFiles;

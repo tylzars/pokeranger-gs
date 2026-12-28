@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "sound_ids.h"
 #include "ov002/code_020d6408_types.h"
 
 // Owns the SoundSystem, its saved heap states (-1 is none) and a saved sequence.

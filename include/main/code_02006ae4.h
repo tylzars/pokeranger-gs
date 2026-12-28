@@ -5,10 +5,7 @@
 
 struct OamEntry;
 #include "main/code_02005e20.h"
-#include "main/code_020064ac.h"
 #include "main/code_02006cf8.h"
-#include "main/code_02008470.h"
-#include "main/code_02009000.h"
 
 class COBJText;
 struct ObjTextBox;

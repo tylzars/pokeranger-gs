@@ -9,6 +9,10 @@
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
+#include "main/alloc_memory.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0202bfd0.h"
+#include "code_0207638c.h"
 
 const struct AlphaRampPreset gPrimTriFadeOutRamp = {2, {0, 0}, 0x1000, -0x100, 0};
 const u16 gTextureSizeShifts[7] = {3, 4, 5, 6, 7, 8, 0};

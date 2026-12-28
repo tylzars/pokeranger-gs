@@ -12,6 +12,14 @@
 #include "main/code_02004774.h"
 #include "main/code_02005188.h"
 #include "main/code_02274d3c_types.h"
+#include "main/code_02000b98.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "screen_data_unpack.h"
 
 BOOL gBackupIdentified;
 s32 gBackupPageSize;

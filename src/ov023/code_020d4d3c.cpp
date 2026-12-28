@@ -1,7 +1,11 @@
 #include "ov023/code_020d4d3c.h"
 #include "ov023/code_020d1a58.h"
 #include "ov023/code_020d0d98.h"
-#include "main/code_02027504.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "code_02074a94.h"
 
 CWaterLaser::CWaterLaser() {}
 

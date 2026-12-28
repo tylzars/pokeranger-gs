@@ -2,7 +2,6 @@
 
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/rect.h"
-#include "types.h"
 #include "ov004/edit_keyboard_create.h"
 
 struct ApScreen;

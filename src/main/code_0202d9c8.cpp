@@ -4,7 +4,6 @@
 #include "main/code_0202d9c8.h"
 #include "main/code_0202d984.h"
 #include "g3_inlines.h"
-#include "main/code_02026a44.h"
 #include "main/code_0202b3ec.h"
 #include "main/code_0203271c.h"
 #include "code_0207178c.h"
@@ -13,6 +12,10 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0200ce30.h"
+#include "main/alloc_memory.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02028e3c.h"
+#include "main/code_0202bfd0.h"
 
 const struct StormSmokeScalePreset gStormSmokeScalePresets[2] = {{0, 0x50, 0, 0}, {0, 0x28, 1, 1}};
 const struct AlphaRampPreset gStormSmokeRampPresets[2] = {{1, {0, 0}, 0, 0x80, 0xaaa}, {2, {0, 0}, 0xaaa, -0x200, 0}};

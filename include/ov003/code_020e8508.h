@@ -1,9 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "ov003/code_020e7934.h"
-#include "ov003/code_020d18d8.h"
 
 // CaptureDeltaManage.mStatus
 #define CAPTURE_DELTA_STATUS_OPEN 0

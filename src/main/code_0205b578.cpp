@@ -10,6 +10,8 @@
 #include "code_02074bf8.h"
 #include "g3_inlines.h"
 #include "mi_dma_itcm.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_0207638c.h"
 
 typedef s32 (*FN)(...);
 

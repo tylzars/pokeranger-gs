@@ -2,9 +2,10 @@
 
 #include "types.h"
 #include "main/code_0200fbcc.h"
-#include "main/code_02052d68.h"
 #include "main/code_02053fac.h"
 #include "ov003/code_020d55cc.h"
+#include "main/code_0200910c.h"
+#include "main/code_02060000.h"
 
 class CCapturePichuSupportBigIcon;
 class CCapturePichuSupport;

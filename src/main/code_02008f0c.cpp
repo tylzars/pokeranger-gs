@@ -1,4 +1,5 @@
 #include "main/code_02008470.h"
+#include "main/code_02000b98.h"
 
 Fonts gFonts;
 

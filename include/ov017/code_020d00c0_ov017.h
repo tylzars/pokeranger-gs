@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-#include "main/code_0200d000.h"
+#include "main/code_0200da64.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0201ab68.h"
 
@@ -41,10 +41,6 @@ public:
     /* 23bc */ BOOL mWaitsOneFrame;
     /* 23c0 */ BOOL mHidesPageButtons;
 };
-
-class CPlayerStatusScene;
-
-class CPlayerStatusScene;
 
 extern s32 gBodyMessageIndices[];
 extern s32 gHeadingMessageIndices[];

@@ -2,7 +2,6 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020790cc.h"
 #include "code_020846d0.h"
-#include "code_020781a8.h"
 
 // Returns the signal strength of the link, 0 when there is no link.
 u32 WM_GetLinkLevel(void) {

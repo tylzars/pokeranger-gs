@@ -5,7 +5,6 @@
 #include "main/code_02003ca0.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02060010.h"
-#include "main/code_02041f14.h"
 #include "main/code_0205d0e8.h"
 #include "main/code_0205c43c.h"
 #include "main/code_020096fc.h"
@@ -16,6 +15,15 @@
 #include "main/code_0206149c.h"
 #include "main/code_02022580.h"
 #include "gx_inlines.h"
+#include "main/code_02006cf8.h"
+#include "main/code_0200910c.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_0205f000.h"
+#include "main/code_020620e8.h"
+#include "main/oam_entry.h"
 
 static char sNumberFormat[] = "%03d";
 

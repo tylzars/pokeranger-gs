@@ -8,7 +8,18 @@
 #include "ov003/code_02103d64.h"
 #include "ov003/code_0210b67c.h"
 #include "ov003/code_021018e4.h"
-#include "ov003/code_0210cff4.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "ov003/code_020edb9c.h"
+#include "ov003/code_02102428.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
 
 void CSkyPlayerControl::Init(CSkyContext *context) {
     CSkyPlayerControl *control = this;

@@ -3,6 +3,7 @@
 #include "code_02079d64.h"
 #include "ov004/code_02272790.h"
 #include "ov004/code_02275b70.h"
+#include "code_02275a28.h"
 
 struct DownloadAuthWork *gDownloadAuthWork;
 

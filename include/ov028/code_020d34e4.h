@@ -2,19 +2,14 @@
 
 #include "main/code_02013730.h"
 #include "main/code_020646d4.h"
-#include "unk_plain_types.h"
 class CActorDLCell;
 
-#include "types.h"
-#include "script_args.h"
 #include "main/code_0200fbcc.h"
-#include "main/code_02012314.h"
 #include "ov028/code_020d4e70.h"
+#include "ov003/code_020eb170.h"
 
 class IDrawableListener;
 struct Vec2;
-class CSkyEnvEffectManage;
-
 #define DEMO_OBJECT_STATE_IDLE 1
 #define DEMO_OBJECT_STATE_MOVING 4
 #define DEMO_OBJECT_STATE_MOVING_BY_DISTANCE 6

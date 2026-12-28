@@ -3,7 +3,6 @@
 #include "main/oam_entry.h"
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/code_02295cb8.h"
-#include "types.h"
 
 #ifdef __cplusplus
 extern "C" {

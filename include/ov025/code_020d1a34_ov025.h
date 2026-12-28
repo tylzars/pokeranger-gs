@@ -1,14 +1,9 @@
 #pragma once
 
+#include "main/script_player.h"
 #include "main/code_02013730.h"
-#include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02010000.h"
 #include "main/code_0200fbcc.h"
-#include "main/code_02062d28.h"
-#include "main/code_0204f000.h"
-#include "ov002/code_020d6408_types.h"
-#include "main/script_player.h"
 
 struct WaterBackgroundScreenSize;
 struct Vec2;

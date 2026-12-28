@@ -5,9 +5,21 @@
 #include "main/code_02016094.h"
 #include "code_020744a4.h"
 #include "main/code_02022000.h"
-#include "main/code_0201cfa4.h"
 #include "code_02069274.h"
 #include "main/code_020096fc.h"
+#include "main/code_02001000.h"
+#include "main/code_0200148c.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02007794.h"
+#include "main/code_02008470.h"
+#include "main/code_0200910c.h"
+#include "main/code_0201ab68.h"
+#include "main/code_0201c000.h"
+#include "main/code_0201e2f0.h"
+#include "main/oam_entry.h"
+#include "sound_ids.h"
+#include "cache_flush_and_invalidate.h"
 
 void ScrollList::SetScrollAndRow(s32 scroll, s32 row) {
     s32 i;

@@ -8,10 +8,15 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_0201071c.h"
 #include "main/code_0203e6e4.h"
-#include "ov003/code_020feb94.h"
 #include "ov003/code_021018e4.h"
 #include "code_0206ac44.h"
 #include "g3_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_02008470.h"
+#include "main/code_02010668.h"
+#include "main/oam_entry.h"
+#include "ov003/code_020edb9c.h"
+#include "code_02074a94.h"
 
 const s16 gSkyMessageEndHalfHeights[4] = {7, 7, 6, 4};
 

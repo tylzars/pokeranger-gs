@@ -2,7 +2,6 @@
 
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/ap_scan_screen.h"
-#include "types.h"
 
 struct DWCACConfig;
 

@@ -2,7 +2,6 @@
 
 #include "unk_plain_types.h"
 #include "ov002/code_020d6408_types.h"
-#include "types.h"
 
 // Sweep flag: lines above level 1 are passed through.
 #define FIELD_SWEEP_MAX_LEVEL_1 1

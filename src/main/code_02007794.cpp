@@ -1,11 +1,17 @@
 #include "unk_plain_types.h"
 #include "main/code_02007794.h"
-#include "main/code_02006ae4.h"
 #include "main/code_0200910c.h"
 #include "code_0206af0c.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_0205c000.h"
 #include "code_0206ac44.h"
+#include "main/code_02008470.h"
+#include "main/code_02009000.h"
+#include "main/code_0200ab40.h"
+#include "main/code_0200fbcc.h"
+#include "ov002/code_020d6408_types.h"
+#include "code_02079c48.h"
+#include "code_02069ec0.h"
 
 const u8 gMessageIconSpaces[4] = {0xe3, 0x80, 0x80, 0};
 

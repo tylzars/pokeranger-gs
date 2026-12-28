@@ -40,7 +40,6 @@ public:
 #define CAPTURE_LOSE_STATE_WAIT 0
 #define CAPTURE_LOSE_STATE_FADE_OUT 1
 
-struct CaptureCommand;
 class CCaptureLoseState : public CCaptureState {
 public:
     CCaptureLoseState();

@@ -1,11 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02022000.h"
 
 struct SoundSystem;
-class ScreenFaders;
-
 // Fades one screen by its master brightness, -16 to 16.
 class CFaderBase {
 public:

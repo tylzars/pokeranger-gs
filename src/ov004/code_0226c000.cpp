@@ -1,6 +1,9 @@
 #include "ov004/code_0226c000.h"
 #include "main/code_02000b98.h"
 #include "ov004/code_02298698.h"
+#include "main/alloc_memory.h"
+#include "code_022759ec.h"
+#include "code_02275a28.h"
 
 InetConnect gInetConnect;
 CHeap gInetHeap;

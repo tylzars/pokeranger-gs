@@ -6,6 +6,18 @@
 #include "ov003/code_020e9ebc.h"
 #include "ov003/code_020edb9c.h"
 #include "main/code_0201071c.h"
+#include "main/code_02000b98.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200c14c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "main/code_0205f000.h"
+#include "ov003/code_020eb170.h"
+#include "code_02074a94.h"
+#include "screen_data_unpack.h"
+#include "code_0206ca58.h"
 
 static inline void FinishAssistAttack(struct CapturePartyAssist *assist) {
     assist->mShowsEntryActor = TRUE;

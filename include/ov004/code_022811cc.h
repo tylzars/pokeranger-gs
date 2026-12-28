@@ -3,7 +3,6 @@
 #include "main/oam_entry.h"
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/code_0227f660.h"
-#include "types.h"
 
 static inline void EditAddrOutG2_GetOBJPosition(OamEntry *oam, u32 *x, u32 *y) {
     *x = (oam->mAttr01 & OAM_ENTRY_X_POSITION_MASK) >> 16;

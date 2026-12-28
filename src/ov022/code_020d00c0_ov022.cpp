@@ -13,9 +13,18 @@
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
 #include "main/code_02009488.h"
-#include "main/code_02022580.h"
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
+#include "main/code_02005e20.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "ov027/code_020db65c_types.h"
+#include "sound_ids.h"
+#include "code_0206c0ec.h"
+#include "code_0206ca58.h"
 
 CBossProduceScene::CBossProduceScene() {}
 

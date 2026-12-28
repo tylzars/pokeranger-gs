@@ -1,7 +1,6 @@
 #pragma once
 
 #include "ov004/child_wait_session_object.h"
-#include "types.h"
 #include "code_02085794.h"
 
 // Values of ChildWaitSessionView.mState.

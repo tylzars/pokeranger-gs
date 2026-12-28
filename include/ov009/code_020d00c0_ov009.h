@@ -1,7 +1,5 @@
 #pragma once
 
-#include "types.h"
-
 // CDictionaryScene.mState
 #define DICTIONARY_SCENE_STATE_FADE_IN -1
 #define DICTIONARY_SCENE_STATE_INPUT 0

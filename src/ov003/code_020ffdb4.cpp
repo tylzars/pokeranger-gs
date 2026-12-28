@@ -9,6 +9,16 @@
 #include "code_020744a4.h"
 #include "code_02074f54.h"
 #include "gx_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_02007794.h"
+#include "main/code_0200910c.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "ov003/code_020edb9c.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
 
 CSkyScene::CSkyScene() {}
 

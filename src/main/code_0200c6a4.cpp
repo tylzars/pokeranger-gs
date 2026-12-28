@@ -2,9 +2,9 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02069548.h"
 #include "code_020697b0.h"
-#include "code_02069b44.h"
 #include "code_02069274.h"
 #include "code_02076170.h"
+#include "code_0207638c.h"
 
 void TexVramManagerWork::NopTexVramManagerWork() {}
 

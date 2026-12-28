@@ -4,9 +4,7 @@
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_020f37b8.h"
 #include "ov003/code_020f06f8.h"
-#include "ov003/code_020f12e0.h"
 #include "ov003/code_020f4420.h"
-#include "ov003/code_020ed44c.h"
 #include "ov003/code_020da4c8.h"
 #include "main/code_02055370.h"
 #include "fixed_vector_math.h"
@@ -15,6 +13,17 @@
 #include "main/code_02053fac.h"
 #include "ov003/code_020f81fc.h"
 #include "main/code_020096fc.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02053858.h"
+#include "main/code_0205f000.h"
+#include "main/oam_entry.h"
+#include "ov003/code_020d18d8.h"
+#include "ov003/code_020f752c.h"
+#include "sound_ids.h"
+#include "code_02074a94.h"
 
 typedef s32 (*FN)(...);
 

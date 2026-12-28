@@ -1,13 +1,10 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "code_0206a008.h"
 #include "main/code_0200d080.h"
 #include "code_020781a8.h"
 #include "main/code_0200da64.h"
-#include "main/code_0200e470.h"
-#include "main/code_0200df78.h"
 #include "main/code_02022000.h"
 
 class CDrawable;

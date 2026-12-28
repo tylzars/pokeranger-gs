@@ -1,19 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "code_0206a008.h"
-#include "types.h"
 #include "main/code_02022580.h"
-#include "mi_memory.h"
-#include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
-#include "main/code_0200da64.h"
-#include "main/code_0200e470.h"
-#include "main/code_0200df78.h"
-
-struct EnvEffectModelFile;
-class EnvEffectCache;
-class EnvEffectManage;
 
 struct MapTextureRow {
     /* 0 */ u16 mMapId;

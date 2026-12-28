@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 
 #include "main/code_0200fbcc.h"
@@ -11,8 +10,6 @@ struct ActorSaveEllipse;
 struct ActorSaveVelocity;
 struct ActorSaveGoal;
 struct ActorSaveStartPosition;
-class CActor;
-
 struct ActorSavePosition {
     /* 0 */ s32 pad_00[2];
 };

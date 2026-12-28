@@ -5,7 +5,6 @@
 #include "main/code_02029ac4.h"
 #include "code_0206933c.h"
 #include "code_02069b44.h"
-#include "main/code_02027504.h"
 #include "main/code_02028e3c.h"
 #include "main/code_02013b3c.h"
 #include "mi_dma_itcm.h"
@@ -14,6 +13,13 @@
 #include "main/code_020096fc.h"
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
+#include "main/alloc_memory.h"
+#include "main/code_020023ac.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02074a94.h"
+#include "code_020697b0.h"
 
 const u16 gFlyBoostAlphas[4] = {1, 4, 8, 0xc};
 const s32 gFlyBoostRadiusIncrements[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};

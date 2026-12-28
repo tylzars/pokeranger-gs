@@ -7,10 +7,20 @@
 #include "main/code_0200ce30.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0201071c.h"
-#include "ov002/code_020d4a24.h"
 #include "ov003/code_020feb94.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_02116654.h"
+#include "main/code_020023ac.h"
+#include "main/code_02008470.h"
+#include "main/code_02010668.h"
+#include "main/code_0205f000.h"
+#include "main/oam_entry.h"
+#include "ov003/code_020d4908_ov003.h"
+#include "ov003/code_020d5974.h"
+#include "ov003/code_020edb9c.h"
+#include "ov003/code_020f88bc.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
 
 SkyAreaTriggerList gSkyAreaTriggerList;
 

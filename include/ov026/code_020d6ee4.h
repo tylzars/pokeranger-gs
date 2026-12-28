@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-class MenuManager;
 struct CMultiPlayPartnerInfo;
 
 void PrintHeadings(struct CMultiPlayPartnerInfo *a0);

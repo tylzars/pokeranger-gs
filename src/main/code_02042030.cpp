@@ -1,7 +1,12 @@
 #include "unk_plain_types.h"
 #include "main/code_02041f14.h"
 #include "main/code_02001de8.h"
-#include "main/code_0202271c.h"
+#include "main/code_0200191c.h"
+#include "main/code_020023ac.h"
+#include "main/code_0205f000.h"
+#include "ov002/code_020d6408_types.h"
+#include "code_02068e10.h"
+#include "screen_data_unpack.h"
 
 void PokemonSkillTable::NopPokemonSkillTable() {}
 

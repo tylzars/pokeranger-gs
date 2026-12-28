@@ -1,7 +1,6 @@
 #pragma once
 
 #include "ov004/edit_keyboard_create.h"
-#include "types.h"
 #include "code_02087454.h"
 
 // One entry of the child wait session: a code, a value and the payload bytes.

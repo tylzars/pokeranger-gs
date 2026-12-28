@@ -5,8 +5,12 @@
 #include "main/code_0200da64.h"
 #include "main/code_02013b3c.h"
 #include "main/code_020179ac.h"
-#include "main/code_02022580.h"
 #include "ov003/code_020ea688.h"
+#include "main/code_02005e20.h"
+#include "main/code_0201ab68.h"
+#include "main/code_02022000.h"
+#include "code_0206c0ec.h"
+#include "code_0206ca58.h"
 
 CSingleDigitCounter::CSingleDigitCounter() {
     mMenuManager = NULL;

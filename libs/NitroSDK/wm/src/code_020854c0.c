@@ -1,7 +1,6 @@
 #include "code_020854c0.h"
 #include "code_020790cc.h"
 #include "code_020781a8.h"
-#include "code_02068e10.h"
 
 s32 WM_GetDispersionScanPeriod(void) {
     u8 macAddress[6];

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "ov002/code_020d6408_types.h"
 
 FieldMapParams;
@@ -12,22 +11,15 @@ struct FieldEventRect;
 
 extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt, s32 opt);
 
-#include "main/code_02012314.h"
-
 struct CLargeBmpMapBase;
 struct LargeBmpMapObject;
-struct CLargeBmpMapBase;
-class CFieldContext;
-
 #include "main/code_0200ab40.h"
 #include "main/code_0200910c.h"
-#include "code_02079c48.h"
+#include "main/code_02000b98.h"
 
 struct AcfHeader;
 class COBJText;
 class CTextBase;
-struct LargeBmpMapObject;
-
 class CMenuComponent;
 
 // CMenuComponent mKind: button
@@ -262,7 +254,6 @@ struct LargeBmpMapView {
 };
 
 struct ScrollList;
-class COBJText;
 class CBGText;
 struct ObjFiles;
 void *operator new(unsigned long size);

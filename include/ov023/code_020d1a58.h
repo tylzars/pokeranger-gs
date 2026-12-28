@@ -1,13 +1,9 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
 #include "ov023/code_020d70bc.h"
 #include "main/code_0200da64.h"
-#include "main/code_0200e470.h"
-#include "main/code_0200df78.h"
-#include "main/code_0200910c.h"
 #include "ov023/code_020d59f4.h"
 
 class CWaterContext;

@@ -1,8 +1,6 @@
 #pragma once
 
 #include "main/code_02013730.h"
-#include "unk_plain_types.h"
-#include "types.h"
 
 class EnvEffectParams;
 class EnvEffectManage;

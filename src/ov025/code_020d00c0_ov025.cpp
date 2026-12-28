@@ -3,7 +3,6 @@
 #include "ov025/code_020d00c0_ov025.h"
 #include "graphics_hardware_startup.h"
 #include "main/code_02013b3c.h"
-#include "main/code_02022580.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_020096fc.h"
 #include "code_02073038.h"
@@ -11,6 +10,15 @@
 #include "code_02074f54.h"
 #include "ov025/code_020d0d88.h"
 #include "gx_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_02062d28.h"
+#include "code_02074a94.h"
+#include "code_0206ca58.h"
 
 CDoubleScreenScene::CDoubleScreenScene() {}
 

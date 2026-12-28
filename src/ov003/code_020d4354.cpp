@@ -3,10 +3,14 @@
 #include "main/code_020528fc.h"
 #include "main/code_02055f40.h"
 #include "main/code_0206149c.h"
-#include "ov003/code_020d0c58.h"
 #include "ov003/code_020d9970.h"
 #include "ov003/code_020da4c8.h"
 #include "code_020792f0.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "code_02074a94.h"
 
 s32 gUnusedComboCounterValue;
 

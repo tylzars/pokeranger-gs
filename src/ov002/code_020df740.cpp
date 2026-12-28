@@ -8,7 +8,6 @@
 #include "ov002/code_02105db8.h"
 #include "main/code_0205ea50.h"
 #include "ov002/code_020d8404_ov002.h"
-#include "ov002/code_020f6224.h"
 #include "ov005/code_020d00c0_ov005.h"
 #include "main/code_02055370.h"
 #include "main/code_02053858.h"
@@ -17,6 +16,19 @@
 #include "ov003/code_020d9970.h"
 #include "main/code_0204e55c.h"
 #include "main/scene_ids.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022580.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "ov002/code_020f88ac.h"
+#include "ov002/code_020ffa8c.h"
+#include "ov002/code_02105590.h"
+#include "code_02074a94.h"
 
 CFieldToCaptureState gFieldToCaptureState;
 CFieldToCaptureStateP gFieldToCaptureStateP;

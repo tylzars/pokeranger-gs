@@ -1,9 +1,7 @@
 #include "fx_mtx44.h"
-#include "unk_plain_types.h"
 #include "ov028/code_020d7418.h"
 #include "g3_inlines.h"
 #include "code_02079fa8.h"
-#include "main/code_02000b98.h"
 #include "main/code_020023ac.h"
 #include "main/code_02003060.h"
 #include "main/code_0200ce30.h"
@@ -13,6 +11,8 @@
 #include "main/code_02053fac.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "geometry_rotation_and_camera_matrices.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02079c48.h"
 
 static inline void SetDrawPositions(struct DemoLargeBmpMapObject *object, s16 left, s16 top) {
     if (object) {

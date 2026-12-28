@@ -7,6 +7,8 @@
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
 #include "fx_mtx44.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0202bfd0.h"
 
 const struct AlphaRampPreset gRecollectionAlphaRamps[2] = {{4, {0, 0}, 0x1000, -64, 0}, {3, {0, 0}, 0, 0x40, 0x1000}};
 

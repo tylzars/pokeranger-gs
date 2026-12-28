@@ -1,21 +1,11 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
-#include "main/code_020646d4.h"
-#include "main/code_02012314.h"
 #include "ov025/code_020d1a34_ov025.h"
-#include "main/code_02012fcc.h"
 #include "main/code_0200ce30.h"
-#include "main/code_0200d5ec.h"
-#include "main/code_0200d554.h"
-#include "main/code_0200d49c.h"
-#include "main/code_0200d31c.h"
-#include "main/code_0200d218.h"
 
 class IDrawableListener;
-class CFieldPartyNpc;
 class CDoubleScreenObject;
 class CDoubleScreenContext;
 class CDoubleScreenScene;

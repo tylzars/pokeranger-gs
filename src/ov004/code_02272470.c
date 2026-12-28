@@ -10,6 +10,10 @@
 #include "code_02077350.h"
 #include "code_02077ebc.h"
 #include "code_02079d64.h"
+#include "code_022705fc.h"
+#include "code_022710d0.h"
+#include "code_02271be0.h"
+#include "code_022736a4.h"
 
 char *gConnectionTestUrl = "http://conntest.nintendowifi.net/";
 

@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/oam_entry.h"
 #include "ov004/code_022969a4.h"
-#include "ov004/edit_keyboard_create.h"
 #include "ov004/rect.h"
 
 void CreateJb3List(void);
@@ -102,7 +101,6 @@ struct Jb3ListState {
 };
 extern const s8 gJb3ListDigitColumns[];
 extern struct Jb3ListState gJb3ListState;
-struct Jb3List;
 void LoadJb3ListFilesAndSetBgCnt(void);
 void ResetJb3ListScrollAndSelection(void);
 void StartJb3ListFadeIn(void);
@@ -134,14 +132,12 @@ void UpdateJb3ListInput(void);
 #define JB3_ID_NONE 14
 BOOL UpdateJb3ListHit(void);
 extern const u8 gJb3ListEntryIndexById[];
-struct Jb3List;
 void StartJb3ListIdAction(u32 listId);
 void SetJb3ListIpNone(s32 newValue);
 void SetJb3ListDnsNone(s32 newValue);
 void UpdateJb3ListScrollInput(void);
 void StartJb3ListClose(void);
 void UpdateJb3ListFadeOut(void);
-struct Jb3List;
 extern const u16 gJb3ListBackNscOffsets[];
 void UpdateJb3ListRelease(void);
 struct Jb3List *RefreshJb3List(void);
@@ -155,7 +151,6 @@ s32 SetupJb3ListEntryCells(s32 entryIndex, s32 row);
 #define JB3_ID_DNS_FIRST 9
 #define JB3_ID_DNS_SECOND 10
 BOOL IsJb3ListIdEnabled(u32 listId);
-struct Jb3List;
 extern const u8 gJb3ListCellImageIds[][3];
 s32 SetupJb3ListCell(s32 cellKind, s32 cellState, s32 row);
 void PrintJb3ListEntryString(u8 *bytes, s32 row);
@@ -167,7 +162,6 @@ struct OriginSizeArray {
 };
 extern const u8 gJb3ListPaletteRows[];
 extern const Rect gJb3ListFixedRects[];
-extern const u8 gJb3ListEntryIndexById[];
 extern const Rect gJb3ListSelectionRects[];
 extern const u8 gJb3ListIdByEntryIndex[];
 extern const u8 gJb3ListBg2OffsetByEntry[];

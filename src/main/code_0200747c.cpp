@@ -2,6 +2,16 @@
 #include "code_0206ac44.h"
 #include "code_0206bab4.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02008470.h"
+#include "main/code_02009000.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "screen_data_unpack.h"
 
 void PrintHorizontalText(struct TextPrinter *printer, struct TextCanvas *textCanvas, s32 width, s32 left, s32 top,
                          s32 color, u8 *text, s32 centered) {

@@ -1,20 +1,15 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
-#include "main/code_02012fcc.h"
 #include "main/code_02005e20.h"
-#include "main/code_020064ac.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_02010000.h"
 #include "ov003/code_020feb94.h"
 #include "ov003/code_02117fcc.h"
-#include "main/code_0200ab40.h"
 
 class IDrawableListener;
 class CSkyMenuState;
-class CStaffrollContext;
 class CSkyContext;
 class CSkyEnemyObject;
 struct CapturePokemonSkillManage;

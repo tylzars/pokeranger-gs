@@ -1,24 +1,18 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02022580.h"
-#include "main/code_020228ec.h"
-#include "main/code_0202271c.h"
-#include "main/code_02023f64.h"
 
 class IDrawableListener;
 class CActor;
 
 struct EnvEffectParamRecord;
-class EnvEffectManage;
 struct EnvEffectMaterial;
 class CTexture;
 struct EnvEffectQuad;
 class EnvEffectParams;
 struct EnvEffectAnimRecord;
 struct ScaleAnim;
-struct EnvEffectParamRecord;
 struct AlphaRamp;
 struct TexAnim;
 struct ArcMotion;

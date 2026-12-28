@@ -1,23 +1,17 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0200ab40.h"
-#include "main/code_02022580.h"
-#include "main/code_020228ec.h"
-#include "main/code_0202271c.h"
+#include "main/code_02008470.h"
 
 class CCapturePichuSupport;
 
-class CCaptureActorDataManage;
 struct CapturedEffect;
 struct CPokemonSkillScriptManage;
 struct CapturePokemonSkillSet;
 struct CaptureCommuNotice;
 struct CapturePokemonExtraSkill;
-struct CapturePokemonSkillManage;
-
 // the screen with the names of the players who join a wireless capture
 struct CaptureCommuNotice {
     CaptureCommuNotice();

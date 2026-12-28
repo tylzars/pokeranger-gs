@@ -1,15 +1,13 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "ov003/code_021159bc.h"
-#include "ov003/code_0211a6a8.h"
 #include "ov002/code_020da1d0.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_02117324.h"
+#include "ov002/code_020d2f50.h"
 
 class CCaptureContext;
-struct SkyPlaceRow;
 class CSkyCapturePlayer;
 
 class CSkyCaptureContext : public CCaptureContext {

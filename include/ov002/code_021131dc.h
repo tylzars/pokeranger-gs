@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov002/code_0210496c.h"
-#include "ov002/code_020d3a54.h"
-#include "ov002/code_020eccb0.h"
+#include "ov002/code_020d6408_types.h"
 
 class CCommuTextPrimitive;
 struct CommuTextQuad;

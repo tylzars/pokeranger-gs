@@ -3,6 +3,11 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0205ea50.h"
 #include "ov030/code_020d0b7c_ov030.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
 
 SignMemoParamTable gSignMemoParamTable;
 

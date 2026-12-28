@@ -1,7 +1,6 @@
 #include "unk_plain_types.h"
 #include "main/code_02048510.h"
 #include "main/code_0204ac88.h"
-#include "main/code_02000b98.h"
 #include "code_02079d64.h"
 #include "main/code_02049388.h"
 #include "code_02087184.h"
@@ -11,6 +10,9 @@
 #include "wm_api.h"
 #include "main/code_02067948.h"
 #include "main/code_02049d20.h"
+#include "main/code_02041f14.h"
+#include "main/code_0204872c.h"
+#include "code_02079c48.h"
 
 const u8 gScanBssid[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
 

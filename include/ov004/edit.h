@@ -1,7 +1,6 @@
 #pragma once
 
 #include "main/oam_entry.h"
-#include "types.h"
 
 // The text entry screen: its canvas, cursor object, entered text, character count and result.
 typedef struct Edit {

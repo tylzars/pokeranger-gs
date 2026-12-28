@@ -2,12 +2,16 @@
 #include "ov023/code_020d59f4.h"
 #include "registers.h"
 #include "code_020793dc.h"
-#include "main/code_02004774.h"
-#include "main/code_0200910c.h"
-#include "main/code_02027504.h"
 #include "dma_busy_and_transfer_wait.h"
 #include "graphics_hardware_startup.h"
 #include "gx_inlines.h"
+#include "main/code_02009e6c.h"
+#include "ov002/code_020d6408_types.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02072fbc.h"
+#include "code_02079d64.h"
+#include "mi_memory.h"
+#include "screen_data_unpack.h"
 
 // The largest screen for each size setting: width, height and the setting.
 const WaterBackgroundScreenSize gWaterBackgroundScreenSizes[4] = {

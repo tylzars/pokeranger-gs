@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020865dc.h"
 
-// The state of the WH layer (gWhSysState); the names are the ones the game prints.
 #define WH_SYSSTATE_STOP 0
 #define WH_SYSSTATE_IDLE 1
 #define WH_SYSSTATE_SCANNING 2

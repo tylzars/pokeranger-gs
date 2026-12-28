@@ -1,6 +1,5 @@
 #include "code_02083c0c.h"
 #include "code_020842e8.h"
-#include "code_02076f40.h"
 #include "code_020830cc.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02076810.h"
@@ -14,7 +13,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02079d64.h"
 #include "memory_protection.h"
-#include "code_02084300.h"
 
 u8 gRomBaseOffset[0x20];
 CARDRomStat gRomReadState __attribute__((aligned(32)));

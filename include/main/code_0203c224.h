@@ -1,11 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02025fc4.h"
-#include "main/code_02028e3c.h"
-#include "main/code_0202bfd0.h"
-#include "main/code_0202f9c8.h"
-#include "main/code_0203ce5c.h"
 
 struct ScaleAnim;
 struct AlphaRamp;

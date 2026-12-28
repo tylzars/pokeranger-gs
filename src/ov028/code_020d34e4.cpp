@@ -1,11 +1,15 @@
 #include "ov028/code_020dab74.h"
 #include "ov028/code_020d7418.h"
 #include "main/code_0201071c.h"
-#include "main/code_0201cfa4.h"
 #include "main/code_02053fac.h"
-#include "ov002/code_020d2f50.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "main/code_02003060.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_02010668.h"
+#include "main/code_02023f64.h"
+#include "ov028/code_020d2854.h"
+#include "code_0206ca58.h"
 
 s32 MoveDemoObjectInArcSyscall(ObjectArcMoveSyscallArgs *args) {
     s32 objectId;

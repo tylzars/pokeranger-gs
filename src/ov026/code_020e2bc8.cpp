@@ -7,12 +7,19 @@
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
 #include "code_02079d64.h"
-#include "main/code_02022580.h"
 #include "code_020744a4.h"
 #include "main/code_0204ac88.h"
 #include "main/code_02006ae4.h"
 #include "gx_inlines.h"
 #include "ov026/code_020e2a08_ov026.h"
+#include "main/code_02006cf8.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "main/oam_entry.h"
+#include "ov027/code_020db65c_types.h"
 
 CMultiPlaySealInfo::CMultiPlaySealInfo() : mMenuManager(NULL) {
     mOtherMemberCount = 0;

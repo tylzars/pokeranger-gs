@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02006cf8.h"
 #include "main/code_0200fbcc.h"
 #include "ov003/code_020feb94.h"
@@ -9,10 +8,8 @@
 class IDrawableListener;
 struct LoadedMessageFile;
 class CActorDataManage;
-class CStaffrollContext;
 class CSkyContext;
 
-class CActorDataManage;
 class CSkyDirectionActor;
 // CSkyObjMessage.mFlags: drawn
 #define SKY_OBJ_MESSAGE_SHOWN 1

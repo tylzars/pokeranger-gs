@@ -3,7 +3,6 @@
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/messages.h"
 #include "ov004/oam_buffers.h"
-#include "types.h"
 #include "code_02068e10.h"
 
 typedef struct DwcArchive {

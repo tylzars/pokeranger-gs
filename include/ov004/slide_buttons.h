@@ -1,7 +1,6 @@
 #pragma once
 
 #include "ov004/edit_keyboard_create.h"
-#include "types.h"
 
 // Frames before the buttons take touches.
 #define SLIDE_BUTTONS_WAIT_FRAMES 4

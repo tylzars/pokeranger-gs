@@ -3,6 +3,16 @@
 #include "ov002/code_0210c5e8.h"
 #include "ov002/code_0210d3ec.h"
 #include "ov002/code_020f80d0.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022580.h"
+#include "main/code_02051c24.h"
+#include "main/code_02053858.h"
+#include "main/code_02055f40.h"
+#include "main/code_0205f000.h"
+#include "code_02074a94.h"
 
 void CCommuPokemonManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData) {
     s32 commandGroup;

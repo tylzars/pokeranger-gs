@@ -1,7 +1,6 @@
 #pragma once
 
 #include "main/code_02010000.h"
-#include "types.h"
 
 /* a circle for the hit tests: the centre and the radius */
 struct CaptureHitCircle : public Vec2 {

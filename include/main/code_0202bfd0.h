@@ -5,7 +5,6 @@
 
 struct LenzFlareWork;
 struct LenzFlareAxis;
-struct AlphaRampPreset;
 class CEnvEffectLenzFlare;
 
 struct LenzFlareAxis {
@@ -59,7 +58,6 @@ struct AlphaRampPreset {
 };
 
 extern "C" s32 MTX_Identity43_(void *matrix, ...);
-extern "C" void MTX_Identity44_(void *matrix);
 extern "C" s32 MTX_RotX43_(void *matrix, s32 sine, s32 cosine);
 extern "C" s32 MTX_RotY43_(void *matrix, s32 sine, s32 cosine);
 extern "C" s32 MTX_RotZ43_(void *matrix, s32 sine, s32 cosine);

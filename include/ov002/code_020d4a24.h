@@ -1,18 +1,6 @@
 #pragma once
 
-#include "ov003/code_02117324.h"
-#include "types.h"
 #include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
-#include "ov002/code_020d2f50.h"
-#include "ov002/code_020d6408_types.h"
-
-class CFieldContext;
-
-struct FieldManageCapacities;
-struct SkyCamera;
-class CDoubleDigitCounter;
-struct CFieldActorManage;
 
 class CFieldPartyManage *GetPartyManage(void);
 class CFieldPartyNpcManage *GetPartyNpcManage(void);

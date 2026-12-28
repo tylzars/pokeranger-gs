@@ -1,12 +1,9 @@
 #pragma once
 
 #include "main/code_02009e6c.h"
-#include "main/code_0200d000.h"
-#include "main/code_02012764.h"
+#include "main/code_0200da64.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0201f814.h"
-#include "ov002/code_020d6408_types.h"
-#include "types.h"
 #include "main/code_0201ab68.h"
 
 class CActor;

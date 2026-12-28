@@ -1,5 +1,20 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_02119bf8.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_02008470.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200da64.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02011414.h"
+#include "main/code_0205f000.h"
+#include "ov002/code_020d2f50.h"
+#include "ov003/code_020d4908_ov003.h"
+#include "ov003/code_020e91e8_ov003.h"
+#include "ov003/code_020edb9c.h"
+#include "code_02074a94.h"
+#include "code_0206ca58.h"
 
 PokeAssistIconPosition gPokeAssistIconPositions[7] = {
     PokeAssistIconPosition(0x50000, 0x3c000), PokeAssistIconPosition(0x80000, 0x3c000),

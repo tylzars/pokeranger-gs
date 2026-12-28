@@ -9,6 +9,15 @@
 #include "main/code_0200ce30.h"
 #include "main/code_0203b5f8.h"
 #include "main/code_0203c224.h"
+#include "main/alloc_memory.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02025fc4.h"
+#include "main/code_0202bfd0.h"
+#include "code_02074a94.h"
 
 typedef s32 (*FN)(...);
 

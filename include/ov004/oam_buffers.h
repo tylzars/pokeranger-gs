@@ -3,7 +3,6 @@
 #include "main/oam_entry.h"
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/messages.h"
-#include "types.h"
 
 void DeleteNodeList(void *list, ...);
 
@@ -61,8 +60,6 @@ OamEntry *GetOamBufferEntry(int screen, int index);
 #ifdef __cplusplus
 }
 #endif
-
-extern OamBuffers *gOamBuffers;
 
 #ifdef __cplusplus
 extern "C" {

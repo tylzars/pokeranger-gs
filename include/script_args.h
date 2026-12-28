@@ -5,7 +5,6 @@
 // A script command: its arguments and how many there are
 typedef s32 (*ScriptSyscallFunc)(s32 *args, s32 argCount);
 
-// Arguments of script commands that more than one part of the game has
 struct TimedPositionSyscallArgs {
     /* 0 */ s32 mX;
     /* 4 */ s32 mY;

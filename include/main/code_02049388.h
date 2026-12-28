@@ -2,10 +2,8 @@
 
 #include "types.h"
 #include "code_02085794.h"
-#include "code_02085554.h"
 #include "code_020865dc.h"
 #include "code_020858dc.h"
-#include "main/code_0204872c.h"
 
 struct WhStartParentMessage;
 struct WhMacAddress;

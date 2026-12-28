@@ -17,6 +17,20 @@
 #include "ov009/code_020d1764.h"
 #include "code_02076ecc.h"
 #include "main/scene_ids.h"
+#include "main/code_0200148c.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02008470.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/oam_entry.h"
+#include "sound_ids.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02079c48.h"
 
 CDictionaryScene::CDictionaryScene() {
     gSoundManager.ResetToMenuGroup();

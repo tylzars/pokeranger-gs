@@ -2,12 +2,10 @@
 
 #include "types.h"
 #include "ov003/code_020d55cc.h"
+#include "main/code_02060000.h"
 
 struct LoadedMessageFile;
-class CCaptureUpperResultScreen;
 class CCaptureUpperPokemonScreen;
-struct CaptureLevelUpValues;
-
 class CCaptureUpperPokemonScreen : public CUpperScreenBase {
 public:
     CCaptureUpperPokemonScreen();

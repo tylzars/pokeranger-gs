@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_0201071c.h"
 #include "main/browser_entry.h"
 // A multi play quest's state: SaveBlock.mMultiQuestStates (low four bits), mStoredMultiQuestState and
@@ -14,8 +13,6 @@
 #define MULTI_QUEST_STATE_CLEARED_RANK_2 4
 #define MULTI_QUEST_STATE_CLEARED_RANK_1 5
 #define MULTI_QUEST_STATE_CLEARED_RANK_0 6
-
-struct CommandListWriter;
 
 class SaveData;
 struct SaveBlock;

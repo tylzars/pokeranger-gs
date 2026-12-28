@@ -6,6 +6,11 @@
 #include "main/code_02003060.h"
 #include "main/code_020096fc.h"
 #include "main/code_02012fe8.h"
+#include "main/alloc_memory.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200e724.h"
+#include "main/code_02010668.h"
+#include "code_02074a94.h"
 
 static inline void InitCellBank(struct ActorCellBank *bank, s32 charsIndex, u32 cellCount, CActorDLCell **cells,
                                 BOOL hasPlainCells) {

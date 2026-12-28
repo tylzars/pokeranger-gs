@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02079d64.h"
 struct BackupManager;
 
 extern s8 *gBackupMagic;

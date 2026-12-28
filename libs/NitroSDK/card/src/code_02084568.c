@@ -5,7 +5,6 @@
 #include "code_0207b834.h"
 #include "code_0207ff84.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_02084300.h"
 
 void CARD_TerminateForPulledOut(void) {
     int doit = 1;

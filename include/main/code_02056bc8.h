@@ -1,14 +1,10 @@
 #pragma once
 
 #include "main/code_020646d4.h"
-#include "unk_plain_types.h"
-#include "types.h"
-#include "script_args.h"
 #include "main/code_0201c000.h"
 
 class CActorEffectPokemonSkill;
 struct ScriptBlock;
-class CActorEffectPokemonSkill;
 struct SkillEffectRecord;
 struct SkillCommand;
 class CActor;

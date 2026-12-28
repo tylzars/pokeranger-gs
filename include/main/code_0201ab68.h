@@ -1,13 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "cache_flush_and_invalidate.h"
 
 class MenuManager;
 struct ScrollList;
 struct ObjFiles;
-class CMenuExtObj;
-
 struct ScreenCopy {
     ScreenCopy();
     ~ScreenCopy();

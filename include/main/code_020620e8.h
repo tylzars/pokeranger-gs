@@ -2,15 +2,12 @@
 
 #include "types.h"
 #include "main/code_02022000.h"
-#include "mi_memory.h"
 struct BackupManager;
 
 class CMultiPlayMenuScene;
 struct BackupSlotBuffer;
 struct BackupSlotBody;
 struct BackupSlotData;
-class CMultiPlayMenuScene;
-
 struct BackupSlotData {
     /* 0 */ u8 pad_00[0x1];
 };

@@ -108,7 +108,6 @@ void AcceptMultiBootChildRequest(s32 aid);
 void KickMultiBootChild(s32 aid);
 void StartMultiBootChildDownload(s32 aid);
 #define MULTIBOOT_PARENT_STATE_ENDING 6
-struct MultiBootChildEvent;
 void FinishMultiBootIfAllBooted(void);
 void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent *event);
 void SetMultiBootParentState(u16 state);

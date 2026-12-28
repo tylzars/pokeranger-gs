@@ -5,13 +5,22 @@
 #include "main/code_02016d6c.h"
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
-#include "main/code_02041f14.h"
 #include "code_02079d64.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0201cfa4.h"
 #include "gx_inlines.h"
 #include "main/code_02056bc8.h"
 #include "main/scene_ids.h"
+#include "main/code_02007794.h"
+#include "main/code_0200910c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_020422a4.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "main/oam_entry.h"
+#include "cache_flush_and_invalidate.h"
+#include "mi_memory.h"
 
 CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(FALSE), mState(0xc) {}
 

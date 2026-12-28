@@ -1,15 +1,21 @@
 #include "unk_plain_types.h"
 #include "main/code_0204f000.h"
 #include "main/code_02000b98.h"
-#include "main/code_0204fea8.h"
 #include "main/code_0200fbcc.h"
-#include "main/code_0200da64.h"
 #include "main/code_02003ca0.h"
 #include "main/code_0205ea50.h"
 #include "main/code_02053fac.h"
 #include "fx_mtx44.h"
 #include "main/code_02051c24.h"
 #include "main/code_020528fc.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "fx_sincos.h"
+#include "code_02074a94.h"
+#include "code_02079c48.h"
 
 CActorEffect::CActorEffect() {
     mEffectKind = EFFECT_KIND_BASE;

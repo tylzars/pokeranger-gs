@@ -3,6 +3,8 @@
 #include "main/code_0200c14c.h"
 #include "main/code_0200ce30.h"
 #include "dma_copy_fill_wait.h"
+#include "main/code_0200b4c0.h"
+#include "code_02074a94.h"
 
 CDLChainProcessor gDLChainProcessor;
 

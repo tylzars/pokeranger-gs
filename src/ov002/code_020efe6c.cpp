@@ -3,6 +3,15 @@
 #include "ov002/code_020d6408.h"
 #include "matrix_3x3_basic_3.h"
 #include "fx_vec.h"
+#include "main/code_020023ac.h"
+#include "main/code_02009000.h"
+#include "main/code_0200910c.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205f000.h"
+#include "sound_ids.h"
+#include "fx_sincos.h"
+#include "code_02074a94.h"
 
 CFieldTargetObjectThunderBar::CFieldTargetObjectThunderBar() {}
 

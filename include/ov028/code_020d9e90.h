@@ -1,9 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "ov028/code_020dd2bc.h"
-#include "ov028/code_020d8888.h"
 
 class CDemoContext;
 class CDemoErrorState;

@@ -1,8 +1,5 @@
 #pragma once
 
-#include "types.h"
-
-class CMultiPlayQuestResultScene;
 class CMultiPlaySealInfo;
 class MenuManager;
 

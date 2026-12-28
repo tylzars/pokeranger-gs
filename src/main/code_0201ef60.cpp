@@ -2,6 +2,10 @@
 #include "main/code_02022000.h"
 #include "main/code_0201ef60.h"
 #include "main/code_0201e2f0.h"
+#include "main/code_02005e20.h"
+#include "sound_ids.h"
+#include "code_02068e10.h"
+#include "code_0206ca58.h"
 
 void MessageBanner::UpdateDefaultKind() {
     BOOL areCharsLoaded;

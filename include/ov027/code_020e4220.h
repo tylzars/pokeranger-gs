@@ -1,9 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
-#include "main/code_0200910c.h"
-#include "ov027/code_020df994.h"
 
 /* message file and entry pairs */
 extern const s32 gRangerNetButtonMessages[66];

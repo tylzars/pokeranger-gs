@@ -1,6 +1,6 @@
 #include "unk_plain_types.h"
 #include "main/code_020646d4.h"
-#include "main/code_0202b3ec.h"
+#include "main/code_0205b768.h"
 
 MultiQuestResult gMultiQuestResult;
 

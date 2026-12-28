@@ -1,11 +1,8 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 
 class CPokemonSkill;
-class CSkyCapturePokemon;
-
 struct PokemonSkillEffectData {
     /* 00 */ s16 mStartScaleX;
     /* 02 */ s16 mStartScaleY;

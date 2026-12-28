@@ -1,10 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/alloc_memory.h"
 #include "code_020680f0.h"
 #include "code_020d0ddc.h"
-#include "code_02079c48.h"
 
 struct GameSystemSetup;
 class CHeap;

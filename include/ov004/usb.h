@@ -1,7 +1,6 @@
 #pragma once
 
 #include "ov004/edit_keyboard_create.h"
-#include "types.h"
 
 // Values of gUsbExitKind: not leaving yet, on to the next screen, back to the access points, or back to the multi
 // screen.

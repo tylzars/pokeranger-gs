@@ -1,9 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
-
-class CFieldTargetClearState;
 
 struct FieldMoveTexture {
     /* 0 */ u16 mMoveKind;

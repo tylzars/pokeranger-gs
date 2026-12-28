@@ -11,6 +11,8 @@
 #include "ov004/code_0229c4e8.h"
 #include "string.h"
 #include "code_02077350.h"
+#include "code_022758d0.h"
+#include "code_02275a28.h"
 
 struct DownloadWork *gDownloadWork;
 

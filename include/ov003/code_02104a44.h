@@ -1,10 +1,6 @@
 #pragma once
 
 #include "main/code_020646d4.h"
-#include "unk_plain_types.h"
-#include "types.h"
-#include "script_args.h"
-#include "ov002/code_020d6408_types.h"
 #include "main/script_player.h"
 
 struct SkyScriptPlayer;

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "ov004/rect.h"
-#include "types.h"
 
 #ifdef __cplusplus
 extern "C" {

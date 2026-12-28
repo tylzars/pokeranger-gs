@@ -1,5 +1,8 @@
 #include "main/code_0204ac88.h"
-#include "main/code_0202271c.h"
+#include "main/code_0200191c.h"
+#include "main/code_020023ac.h"
+#include "main/code_02023f64.h"
+#include "screen_data_unpack.h"
 
 void CommuQuestTable::NopCommuQuestTable() {}
 

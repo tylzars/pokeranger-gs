@@ -2,14 +2,9 @@
 
 #include "ov002/field_follow_trail.h"
 #include "ov003/code_020eb170.h"
-#include "unk_plain_types.h"
-#include "types.h"
 
 class CActorEffect;
-#include "main/script_block.h"
-#include "main/code_02013730.h"
 #include "main/code_02008470.h"
-#include "main/code_02012214.h"
 #include "main/code_02010668.h"
 
 struct LoadedMessageFile;

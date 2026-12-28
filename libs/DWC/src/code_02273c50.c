@@ -3,8 +3,8 @@
 #include "code_020776b4.h"
 #include "code_02090ba8.h"
 #include "code_022705fc.h"
-#include "ov004/code_02272790.h"
 #include "code_02275a28.h"
+#include "code_022710d0.h"
 
 struct SvcLocWork *gSvcLocWork;
 

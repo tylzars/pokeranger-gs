@@ -3,6 +3,12 @@
 #include "main/code_0201f814.h"
 #include "main/code_02022000.h"
 #include "main/code_020096fc.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_02062d28.h"
+#include "sound_ids.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_0206ca58.h"
 
 MessageBanner::MessageBanner() {}
 

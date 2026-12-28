@@ -1,22 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "code_0207df7c.h"
-#include "code_02076ecc.h"
-#include "code_02079c48.h"
-#include "main/code_02009000.h"
-#include "main/code_02022000.h"
 #include "main/code_0204e55c.h"
-#include "main/code_0203f000.h"
-#include "main/code_0205c000.h"
+#include "main/code_02022580.h"
 #include "main/code_0205f000.h"
 #include "ov002/code_020d6408.h"
-#include "ov002/code_020e457c.h"
 
-extern "C" char SDK_OVERLAY_OV000_ID[];
-
-void *operator new(unsigned long size);
-extern "C" u32 RunIfRomReadsDiffer(void (*a)(), void (*b)(), s32 c);
-extern "C" u32 RunUnlessListedConsole(void (*a)(), void (*b)(), s32 c);
 extern "C" u32 RunNever(void (*a)(), void (*b)(), s32 c);
 void SetCaptureToFieldPCreator();

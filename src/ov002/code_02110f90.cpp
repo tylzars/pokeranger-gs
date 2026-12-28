@@ -12,6 +12,16 @@
 #include "main/code_0206149c.h"
 #include "ov003/code_020d9970.h"
 #include "main/scene_ids.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02051c24.h"
+#include "main/code_02053858.h"
+#include "main/code_02055f40.h"
+#include "ov002/code_020f88ac.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
 
 void CCommuFieldClearState::Enter(CFieldContext *context) {
     if (gCommuData.mExitKind == COMMU_EXIT_KIND_LOST_AFTER_END) {

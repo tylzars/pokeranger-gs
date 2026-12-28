@@ -1,9 +1,9 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "ov028/code_020dd2bc.h"
-#include "main/code_02012314.h"
+#include "geometry.h"
+#include "main/code_02012000.h"
 
 class CDemoContext;
 class IDrawableListener;
@@ -11,7 +11,6 @@ class CDemoLargeBmpMap;
 struct AcfHeader;
 class CDemoLine;
 struct DemoLargeBmpMapObject;
-class CDemoLargeBmpMap;
 struct DemoLargeBmpMapHeader;
 
 // The line of the sign scene, drawn along the touch input the tutorial plays back, as a textured strip with round ends

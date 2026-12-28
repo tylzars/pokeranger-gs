@@ -1,10 +1,3 @@
 #pragma once
 
-#include "types.h"
-#include "code_0206ca58.h"
-#include "code_0206c0ec.h"
-#include "sound_archive_stream.h"
-#include "main/code_02000b98.h"
-
 class CBGText;
-

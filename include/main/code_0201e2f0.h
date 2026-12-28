@@ -1,9 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_0200ab40.h"
-#include "main/code_02008470.h"
 #include "main/code_0200b4c0.h"
 
 // MessageBanner.mStatus

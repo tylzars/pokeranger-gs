@@ -2,9 +2,6 @@
 
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
-#include "ov002/code_020d2f50.h"
-#include "ov002/code_020d9e58.h"
-#include "ov002/code_020e8ff8.h"
 
 struct FieldEnemyStateManage;
 

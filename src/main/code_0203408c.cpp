@@ -1,10 +1,11 @@
 #include "main/code_02033348.h"
-#include "fx_mtx44.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0203068c.h"
 #include "main/code_02033ff8.h"
 #include "main/code_02028e3c.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0202bfd0.h"
 
 const struct AlphaRampPreset gFilterSlowFadeInRamp = {1, {0, 0}, 1, 0x30, 0xc00};
 const struct AlphaRampPreset gFilterPulseRamp = {3, {0, 0}, 0, 0x40, 0x800};

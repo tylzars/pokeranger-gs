@@ -2,6 +2,4 @@
 
 #include "types.h"
 
-class CDictionaryScene;
-
 extern s32 gPictureCaptions[];

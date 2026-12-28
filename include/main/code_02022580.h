@@ -2,18 +2,14 @@
 
 #include "main/code_02013730.h"
 #include "unk_plain_types.h"
-#include "types.h"
 #include "ov002/code_020d6408_types.h"
-#include "main/code_020023ac.h"
 #include "main/code_02022000.h"
 #include "main/code_02003ca0.h"
-#include "main/code_02004398.h"
 #include "main/code_02009e6c.h"
-#include "main/code_0200910c.h"
-#include "main/code_02012314.h"
 #include "main/code_02023f64.h"
-#include "main/code_02052d68.h"
 #include "main/code_0202f9c8.h"
+#include "main/code_0200ab40.h"
+#include "main/code_0200c14c.h"
 struct BackupManager;
 
 class CCapturePokemon;
@@ -53,9 +49,7 @@ struct PokemonSkillEffectData;
 struct BackupScript;
 class CEnvEffMassPrimBase;
 class CPokemonSkill;
-class CSkyCapturePokemon;
 class CSkyActor;
-class CCaptureActorDataManage;
 struct Vec3;
 
 class CEnvEffectPrimTri;

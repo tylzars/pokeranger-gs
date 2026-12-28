@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "capture_records.h"
 #include "code_02085554.h"
 
@@ -568,12 +567,6 @@ extern class CCommuField *gCommuField;
 
 static inline CCommuDataManager *GetCommuDataManager() {
     return gCommuDataManager;
-}
-
-static inline struct CommuPlayerCommand *GetPlayerCommand(s32 aid) {
-    struct CommuPlayerCommand *command = &gCommuData.mPlayerCommands[aid];
-
-    return command;
 }
 
 static inline struct CommuPlayer *GetPlayer(s32 aid) {

@@ -1,12 +1,9 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
 #include "main/code_02012314.h"
 
-class CSkyCapturePokemon;
-class CFieldPartyNpc;
 class CDoubleScreenObject;
 struct DoubleScreenBackground;
 struct DoubleScreenScriptPlayer;

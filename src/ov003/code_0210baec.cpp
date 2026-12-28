@@ -6,6 +6,15 @@
 #include "gx_inlines.h"
 #include "ov003/code_02103d64.h"
 #include "ov003/code_0210f6c4.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "ov003/code_020edb9c.h"
+#include "upper_screen_base.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02074a94.h"
 
 SkyPlaceTable gSkyPlaceTable;
 

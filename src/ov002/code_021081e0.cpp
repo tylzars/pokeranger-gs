@@ -2,7 +2,6 @@
 #include "ov002/code_02105590.h"
 #include "main/code_02020bd4.h"
 #include "main/code_0205ea50.h"
-#include "ov002/code_020d2f50.h"
 #include "ov003/code_021018e4.h"
 #include "ov002/code_02105db8.h"
 #include "code_02073038.h"
@@ -10,6 +9,13 @@
 #include "main/code_020096fc.h"
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "ov002/code_020d6408.h"
+#include "ov003/code_020edb9c.h"
 
 typedef s32 (*FN)(...);
 

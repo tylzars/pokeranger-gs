@@ -1,13 +1,11 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
-#include "main/code_02012fcc.h"
+#include "main/code_02010000.h"
 #include "ov002/code_020da1d0.h"
 #include "ov003/code_020d00c0_ov003.h"
 
 class IDrawableListener;
-struct CG2DCell;
 class CCaptureBeforeState;
 class CCaptureContext;
 struct CaptureCommuNotice;
@@ -45,6 +43,3 @@ public:
     /* 6c */ s32 mScrollX;
     /* 70 */ s32 mBandHeight;
 };
-
-class CCaptureBeforeState;
-class CCaptureContext;

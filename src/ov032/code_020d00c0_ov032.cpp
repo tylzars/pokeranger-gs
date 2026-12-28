@@ -1,5 +1,6 @@
 #include "unk_plain_types.h"
-#include "ov032/code_020d00c0_ov032.h"
+#include "main/code_02009e6c.h"
+#include "main/code_0205c3a4.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
 #include "code_020744a4.h"
@@ -8,11 +9,12 @@
 #include "main/code_020096fc.h"
 #include "main/code_0200da64.h"
 #include "main/code_0203e6e4.h"
-#include "ov002/code_020d2f50.h"
 #include "main/code_0205ea50.h"
 #include "code_02076ecc.h"
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
+#include "main/code_020620e8.h"
+#include "ov027/code_020db65c_types.h"
 
 static inline void setPosition(Vec2 *pos, s32 x, s32 y) {
     pos->mX = x;

@@ -3,7 +3,6 @@
 #include "types.h"
 
 class MenuManager;
-struct CMultiPlayPartnerInfo;
 struct PartnerListRow;
 
 struct PartnerListRow {
@@ -15,8 +14,4 @@ struct PartnerListRow {
 
 extern class PartnerListTable gPartnerListTable;
 
-class CMultiPlayLevelUpScene;
-
 extern BOOL gRestoresPartnerList;
-
-class CMultiPlayLevelUpScene;

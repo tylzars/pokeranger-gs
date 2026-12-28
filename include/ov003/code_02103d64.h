@@ -1,13 +1,9 @@
 #pragma once
 
 #include "main/code_0204f000.h"
-#include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
 #include "main/code_020646d4.h"
 #include "ov003/code_0210aa8c.h"
-#include "ov003/code_021030cc.h"
-#include "main/code_02012214.h"
 
 struct SkyContextPlayerView;
 // CSkyEnemyObject.mState: nothing steps it

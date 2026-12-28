@@ -1,12 +1,7 @@
 #pragma once
 
 #include "main/code_020646d4.h"
-#include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_0200da64.h"
-#include "main/code_0200e470.h"
-#include "main/code_0200df78.h"
-#include "ov002/code_020d6408_types.h"
 #include "ov003/code_020f88bc.h"
 
 struct CapturePokemonParam;

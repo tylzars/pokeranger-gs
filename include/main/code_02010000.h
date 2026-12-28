@@ -2,11 +2,8 @@
 
 #include "unk_plain_types.h"
 #include "main/code_02012000.h"
-#include "main/code_02012764.h"
-#include "types.h"
 #include "main/code_02013730.h"
 #include "main/code_02012214.h"
-#include "main/code_02012314.h"
 #include "code_02072fbc.h"
 
 class CTextureBase;

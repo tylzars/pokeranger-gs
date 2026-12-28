@@ -1,11 +1,7 @@
 #pragma once
 
-#include "main/code_02011948.h"
 #include "main/code_02010000.h"
-#include "main/code_02012764.h"
 #include "types.h"
-
-#include "main/code_02012764.h"
 
 class CActorEffect;
 class CActor;

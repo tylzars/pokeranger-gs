@@ -2,12 +2,9 @@
 
 #include "types.h"
 #include "main/code_0200ab40.h"
-#include "main/code_02010000.h"
 
 class CCapturePlayer;
 struct CapturePokeAssistIcon;
-struct CapturePartyAssist;
-class CPokemonSkill;
 struct SkyCapturePokemonView;
 
 // poke assist kind, the row of the assist table

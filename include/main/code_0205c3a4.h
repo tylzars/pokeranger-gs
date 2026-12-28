@@ -1,10 +1,8 @@
 #pragma once
 
 #include "code_02081170.h"
-#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "main/code_0201071c.h"
-#include "types.h"
 #include "main/code_0205b768.h"
 // GetScriptTimerStatus
 #define SCRIPT_TIMER_NONE 0

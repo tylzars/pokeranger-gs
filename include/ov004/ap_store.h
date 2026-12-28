@@ -3,8 +3,6 @@
 #include "ov004/ap_scan_screen.h"
 #include "ov004/connect.h"
 #include "ov004/exchange_status_record.h"
-#include "types.h"
-#include "ov004/edit_keyboard_create.h"
 #include "code_0206ca58.h"
 #include "sound_archive_open_and_lookup.h"
 

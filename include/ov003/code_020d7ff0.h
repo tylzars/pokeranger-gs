@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200ab40.h"
 
-class CCaptureUpperResultScreen;
-class CCaptureUpperResultScreen;
 struct CaptureResultRowComponents;
 
 struct CaptureResultRowComponents {

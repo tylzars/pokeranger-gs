@@ -5,7 +5,18 @@
 #include "main/code_02003ca0.h"
 #include "main/code_020179ac.h"
 #include "code_0208cf44.h"
-#include "main/code_02045bb4.h"
+#include "main/code_02005e20.h"
+#include "main/code_02008470.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_0201071c.h"
+#include "main/code_0201ab68.h"
+#include "main/code_020422a4.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "code_0206c0ec.h"
 
 CCommuFieldUpperMap::CCommuFieldUpperMap() {
     mUnused2924 = -1;

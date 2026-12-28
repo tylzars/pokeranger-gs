@@ -2,7 +2,6 @@
 
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/messages.h"
-#include "types.h"
 
 #ifdef __cplusplus
 extern "C" {

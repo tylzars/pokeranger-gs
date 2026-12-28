@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02012314.h"
 #include "ov023/code_020d33a0.h"
 

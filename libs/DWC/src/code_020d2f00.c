@@ -5,6 +5,7 @@
 #include "ov027/code_020d26dc.h"
 #include "code_020d5344.h"
 #include "ov027/code_020d0d58.h"
+#include "code_020d2c04.h"
 
 void InitTransferBuffers(void) {
     s32 i;

@@ -1,16 +1,15 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_0204b960.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02055f40.h"
 #include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_020da1d0.h"
-#include "ov002/code_020daedc.h"
 #include "ov002/code_020ffa8c.h"
 #include "ov002/code_0211192c.h"
 #include "ov002/code_0210ff64.h"
+#include "main/code_020422a4.h"
 
 struct Vec2;
 FieldMapParams;
@@ -19,7 +18,6 @@ class CFieldPartyManage;
 class CFieldTargetObjectManage;
 class CFieldWildPokemon;
 
-class CCommuDataManager;
 class CCommuPokemon;
 class CCommuFieldState : public CFieldNormalStateBase {
 public:
@@ -119,8 +117,6 @@ public:
     /* 569c */ CCommuIcon *mCommuIcon;
     /* 56a0 */ CScriptData mQuestScript;
 };
-
-class CFieldWildPokemon;
 
 class CCommuPokemonManage : public CFieldWildPokemonManage {
 public:

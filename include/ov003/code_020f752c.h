@@ -6,10 +6,6 @@ class CCapturePokemonScriptManage;
 class CPokemonSkill;
 class CCapturePokemon;
 struct CapturePokemonSkillSet;
-struct ScriptBlock;
-
-class CPokemonSkill;
-
 // skill sets of CapturePokemonSkillManage
 #define CAPTURE_SKILL_SET_COUNT 8
 // skills of one CapturePokemonSkillSet

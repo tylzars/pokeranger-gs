@@ -2,14 +2,9 @@
 
 #include "types.h"
 #include "main/code_0204058c.h"
-#include "main/code_02040e90.h"
-#include "main/code_02040710.h"
 
 class MenuManager;
 struct SignSceneDataBase;
-class CActor;
-class CActorIcon;
-
 // Prints one line of text into a menu label and slides it on and off the screen.
 class CommuMessageBar {
 public:

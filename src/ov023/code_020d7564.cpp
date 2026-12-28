@@ -1,11 +1,15 @@
 #include "unk_plain_types.h"
 #include "ov023/code_020d70bc.h"
-#include "main/code_02003060.h"
 #include "main/code_0200ce30.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
-#include "ov003/code_0210cff4.h"
 #include "g3_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "ov003/code_020edb9c.h"
+#include "code_02074a94.h"
 
 CWaterGauge::CWaterGauge()
     : mFlags(0), mOwner(NULL), mOffsetX(0), mOffsetY(0), mOffsetHeight(0), mX(0), mY(0), mHeight(0) {}

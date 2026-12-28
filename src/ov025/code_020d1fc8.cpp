@@ -10,10 +10,17 @@
 #include "main/code_02053fac.h"
 #include "ov025/code_020d00c0_ov025.h"
 #include "code_020793dc.h"
-#include "main/code_02004774.h"
 #include "graphics_hardware_startup.h"
 #include "gx_inlines.h"
 #include "ov023/code_020d59f4.h"
+#include "main/code_020023ac.h"
+#include "main/code_02009e6c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200da64.h"
+#include "main/code_02010668.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02074a94.h"
+#include "code_02079d64.h"
 
 // LoadBg: BG 3 with a size from the square table
 #define DOUBLE_SCREEN_BG3_SQUARE 0x13

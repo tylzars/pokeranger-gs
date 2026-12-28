@@ -3,12 +3,21 @@
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
 #include "main/code_0203e6e4.h"
-#include "ov002/code_020d2f50.h"
 #include "ov002/code_020d8404_ov002.h"
-#include "ov002/code_020da1d0.h"
 #include "ov002/code_020fa5ac.h"
 #include "main/code_02003060.h"
 #include "code_0208cfc4.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022580.h"
+#include "main/code_02051c24.h"
+#include "main/code_0205f000.h"
+#include "ov002/code_020d6408.h"
+#include "ov002/code_020f88ac.h"
+#include "ov003/code_020eb170.h"
+#include "code_02074a94.h"
 
 CFieldPartyNpc::CFieldPartyNpc() {
     mFollowTrail.mPointCount = 0;

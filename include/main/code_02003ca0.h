@@ -1,20 +1,14 @@
 #pragma once
 
 #include "main/code_020646d4.h"
-#include "unk_plain_types.h"
-#include "types.h"
 #include "ov002/code_020d6408_types.h"
-#include "main/code_0205c000.h"
 #include "main/code_020620e8.h"
 struct BackupManager;
 
 struct BackupRegion;
-class CBackup;
 struct RangerNetMissionRecord;
 struct BackupScript;
 struct RangerNetMissionFlags;
-struct Vec3;
-
 struct BackupRegion {
     /* 0 */ void *(*mGetData)(void);
     /* 4 */ s32 mSizeOrCopyCount;

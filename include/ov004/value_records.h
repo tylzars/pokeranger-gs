@@ -1,7 +1,6 @@
 #pragma once
 
 #include "ov004/edit_keyboard_create.h"
-#include "types.h"
 
 extern u8 gValueRecordsShowNext;
 extern u16 gValueRecordsFrames;

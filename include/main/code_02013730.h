@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "unk_plain_types.h"
+#include "geometry.h"
 
 struct CapturePokemonParam;
 // Mover::mMoveKind values

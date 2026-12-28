@@ -11,6 +11,19 @@
 #include "ov003/code_020e4864.h"
 #include "ov003/code_020dd640.h"
 #include "ov003/code_021198c8.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_02008470.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02053858.h"
+#include "main/code_0205f000.h"
+#include "ov003/code_020d5974.h"
+#include "ov003/code_020e91e8_ov003.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
+#include "code_02079c48.h"
+#include "code_0206ca58.h"
 
 /* the players and pokemon of a single play capture, in the parent info form */
 struct CaptureParentSnapshot gCaptureParentSnapshot;

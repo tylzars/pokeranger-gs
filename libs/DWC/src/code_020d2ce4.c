@@ -5,6 +5,9 @@
 #include "code_02079d64.h"
 #include "code_020d261c.h"
 #include "main/alloc_memory.h"
+#include "code_020d2c04.h"
+#include "code_020d2f00.h"
+#include "code_020d5344.h"
 
 s32 LoopForever(s32 unused) {
     while (TRUE) {

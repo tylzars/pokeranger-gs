@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 
 struct SkyCaptureGroup {
     /* 00 */ s32 mPokemonCount;

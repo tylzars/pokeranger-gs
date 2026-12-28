@@ -2,7 +2,6 @@
 
 #include "main/oam_entry.h"
 #include "ov004/rect.h"
-#include "types.h"
 
 extern const u8 gOptMenuPaletteRows[];
 extern const u16 gOptMenuOamEntryPosition[];

@@ -17,6 +17,15 @@
 #include "main/code_0205c43c.h"
 #include "main/code_02022580.h"
 #include "main/scene_ids.h"
+#include "main/code_02006cf8.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_0201ab68.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_020620e8.h"
+#include "main/oam_entry.h"
+#include "sound_ids.h"
 
 CQuestScene::CQuestScene() {
     gSoundManager.ResetToMenuGroup();

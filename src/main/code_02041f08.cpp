@@ -1,6 +1,10 @@
 #include "ov003/code_020edb9c.h"
-#include "main/code_02041f08.h"
+#include "main/code_02009e6c.h"
+#include "main/code_0205f000.h"
 #include "main/code_02041f14.h"
+#include "main/code_0200191c.h"
+#include "main/code_020023ac.h"
+#include "code_02068e10.h"
 
 void CapturePokemonTable::Init() {
     mUnused00 = 0;

@@ -2,10 +2,8 @@
 
 #include "types.h"
 
-struct EnvEffectAnimRecord;
 struct ScaleAnim;
 struct EnvEffectCorners;
-struct ScaleAnim;
 struct ScaleAnimPreset;
 
 struct EnvEffectAnimRecord {

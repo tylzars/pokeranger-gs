@@ -1,16 +1,12 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
 #include "main/code_02055f40.h"
-#include "main/code_020646d4.h"
 
 class CActor;
 class CFieldActor;
 class CFieldPokemon;
-class CFieldWildPokemon;
-class CFieldWildPokemon;
 class CFieldWildPokemon;
 struct PokemonScriptValueGetSyscallArgs;
 struct PokemonScriptValueSetSyscallArgs;

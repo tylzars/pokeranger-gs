@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "ov003/code_020d18d8.h"
 
 class CCaptureDeltaLine;

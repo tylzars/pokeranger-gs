@@ -11,6 +11,8 @@
 #include "string.h"
 #include "code_0226f19c.h"
 #include "access_point_manager.h"
+#include "code_022736a4.h"
+#include "code_02275a28.h"
 
 void DWC_ConnectInetAsync(void) {
     DWCInetControl *control;

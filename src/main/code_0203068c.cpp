@@ -2,6 +2,9 @@
 #include "main/code_0203068c.h"
 #include "main/code_02028e3c.h"
 #include "fx_mtx44.h"
+#include "main/code_02025fc4.h"
+#include "main/code_0202bfd0.h"
+#include "main/code_0202f9c8.h"
 
 const struct AlphaRampPreset gAlphaRampHoldPreset = {0, {0, 0}, 0, 0, 0};
 const u16 gPulseRampFrames[10] = {1, 4, 8, 0x10, 0x20, 0x30, 0x40, 0x40, 0x60, 0x80};

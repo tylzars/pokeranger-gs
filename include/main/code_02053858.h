@@ -1,8 +1,6 @@
 #pragma once
 
 #include "main/code_02010000.h"
-#include "main/code_02052d68.h"
-#include "types.h"
 
 struct ActorSaveState;
 struct PokemonSkillEffectData;

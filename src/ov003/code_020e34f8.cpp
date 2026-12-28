@@ -5,6 +5,22 @@
 #include "ov003/code_020e1c74.h"
 #include "ov003/code_020dfa94.h"
 #include "ov003/code_020e9ebc.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_02008470.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022580.h"
+#include "main/code_0205f000.h"
+#include "ov002/code_020d2f50.h"
+#include "ov003/code_020d4908_ov003.h"
+#include "ov003/code_020e91e8_ov003.h"
+#include "ov003/code_020edb9c.h"
+#include "sound_ids.h"
+#include "code_02074a94.h"
+#include "code_0206ca58.h"
 
 s32 CCapturePlayer::WritePlayerRecord() {
     CCaptureCommandManage *commands;

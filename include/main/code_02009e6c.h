@@ -1,10 +1,9 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "code_0206a008.h"
 #include "main/code_020023ac.h"
-#include "screen_data_unpack.h"
+#include "ov002/code_020d6408_types.h"
 
 struct BgControlParams;
 struct BgFiles;

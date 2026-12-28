@@ -2,7 +2,6 @@
 #include "ov026/code_020d1898_ov026.h"
 #include "code_0208d04c.h"
 #include "main/code_02000b98.h"
-#include "main/code_02004774.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200ab40.h"
 #include "main/code_0200da64.h"
@@ -11,6 +10,15 @@
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02006ae4.h"
+#include "main/code_02001000.h"
+#include "main/code_0200148c.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02008470.h"
+#include "main/code_0200910c.h"
+#include "main/code_02022000.h"
+#include "main/oam_entry.h"
+#include "sound_ids.h"
+#include "code_02079d64.h"
 
 void TwoButtonPrompt::Update() {
     switch (mState) {

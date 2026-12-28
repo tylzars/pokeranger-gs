@@ -1,11 +1,9 @@
 #pragma once
 
 #include "ov004/code_02285ce0_types.h"
-#include "types.h"
 
 class RangerNetConfirmButton;
 class RangerNetInfoPanel;
-#include "main/code_0200910c.h"
 
 /* message file and entry pairs */
 extern const s32 gRangerNetSendingMessages[8];

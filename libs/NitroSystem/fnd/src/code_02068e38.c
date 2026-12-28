@@ -1,7 +1,6 @@
 #include "code_02068e38.h"
 #include "code_02068e64.h"
 #include "code_020697b0.h"
-#include "code_02069b44.h"
 
 u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *a, u32 b) {
     ArchiveBlock *c;

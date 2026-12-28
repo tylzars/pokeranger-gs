@@ -1,18 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02012314.h"
 #include "ov003/code_020edb9c.h"
 
 class CaptureDamageNumber;
-
-class CCapturePokemon;
-class IDrawableListener;
 
 struct CapturePokemonEntry;
 
 typedef s32 (*FN)(...);
 
-struct Vec2;
 struct CaptureHitCircle;
-struct HitSegment;

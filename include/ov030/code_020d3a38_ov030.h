@@ -1,7 +1,0 @@
-#pragma once
-
-#include "types.h"
-#include "ov030/code_020d0b7c_ov030.h"
-#include "ov007/code_020d0b1c.h"
-
-class CSignMemoNewState;

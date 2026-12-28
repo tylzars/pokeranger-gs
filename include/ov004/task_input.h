@@ -1,7 +1,6 @@
 #pragma once
 
 #include "ov004/rect.h"
-#include "types.h"
 #include "code_020766f0.h"
 #include "tp.h"
 
@@ -101,8 +100,6 @@ BOOL IsTouchPressedInOriginSizeRect(const OriginSizeRect *originSizeRect);
 #ifdef __cplusplus
 }
 #endif
-
-struct InputPowerState;
 
 // The VBlank handler and interrupt mask kept while the task handler is set.
 struct SavedVBlankIrq {

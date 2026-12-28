@@ -3,7 +3,12 @@
 #include "main/code_0200da64.h"
 #include "ov023/code_020d0d98.h"
 #include "ov023/code_020d4d3c.h"
-#include "main/code_02028e3c.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "code_02074a94.h"
+#include "mi_memory.h"
 
 CWaterShotObjectManage::CWaterShotObjectManage() {
     MIi_CpuClear32(0, mShotParams, 0x160);

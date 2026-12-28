@@ -10,6 +10,16 @@
 #include "main/code_0203068c.h"
 #include "code_020727d4.h"
 #include "fx_mtx44.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02023108.h"
+#include "main/code_02025fc4.h"
+#include "main/code_02028e3c.h"
+#include "fx_sincos.h"
+#include "code_02074a94.h"
 
 typedef s32 (*FN)(...);
 

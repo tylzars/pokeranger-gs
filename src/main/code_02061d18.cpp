@@ -11,6 +11,21 @@
 #include "main/code_02005188.h"
 #include "code_02085380.h"
 #include "gx_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_0200910c.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_0205f000.h"
+#include "main/code_020620e8.h"
+#include "ov027/code_020db65c_types.h"
+#include "ov027/code_020df994.h"
+#include "code_02074a94.h"
+#include "mi_memory.h"
+#include "code_0206c0ec.h"
+#include "code_0206ca58.h"
 
 CMultiPlayMenuScene::CMultiPlayMenuScene(BOOL usesFade) {
     mNextSceneId = -1;

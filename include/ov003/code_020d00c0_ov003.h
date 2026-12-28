@@ -2,12 +2,9 @@
 
 #include "types.h"
 #include "main/code_0200e724.h"
-#include "unk_plain_types.h"
 #include "capture_records.h"
-#include "main/code_02008470.h"
 #include "main/code_0204123c.h"
-#include "main/code_02041f08.h"
-#include "ov002/code_0211b408.h"
+#include "main/code_0205f000.h"
 
 class CCaptureScene;
 

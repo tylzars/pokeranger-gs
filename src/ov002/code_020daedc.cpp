@@ -1,4 +1,20 @@
 #include "ov002/code_02101bac.h"
+#include "geometry.h"
+#include "main/alloc_memory.h"
+#include "main/code_02000b98.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200c14c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010000.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02012314.h"
+#include "main/code_0203ed84.h"
+#include "main/code_0205aab0.h"
+#include "ov002/code_020d3a54.h"
+#include "ov002/code_020d6408_types.h"
+#include "types.h"
+#include "code_02074a94.h"
 
 CFieldActorEffectManage::CFieldActorEffectManage() {
     mUpdateBits = NULL;

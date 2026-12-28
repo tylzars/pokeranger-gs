@@ -5,6 +5,10 @@
 #include "code_020792f0.h"
 #include "code_02085aec.h"
 #include "code_02085d68.h"
+#include "code_020d00c0.h"
+#include "code_020d0234.h"
+#include "code_020d0848.h"
+#include "code_020d0d4c.h"
 
 #pragma push
 #pragma optimization_level 2

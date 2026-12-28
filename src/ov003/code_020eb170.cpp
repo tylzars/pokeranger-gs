@@ -1,6 +1,7 @@
 #include "unk_plain_types.h"
 #include "ov003/code_020eb170.h"
-#include "ov003/code_020e12f8.h"
+#include "ov003/code_020f88bc.h"
+#include "main/code_02012314.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02008470.h"
@@ -10,7 +11,6 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_0204e55c.h"
 #include "main/code_02062d28.h"
-#include "ov002/code_020d4a24.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_020e9ebc.h"
@@ -21,6 +21,15 @@
 #include "main/code_02003060.h"
 #include "ov003/code_020da4c8.h"
 #include "main/code_02055f40.h"
+#include "main/code_020023ac.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022580.h"
+#include "main/code_020524c8.h"
+#include "main/code_0205f000.h"
+#include "ov002/code_020d2f50.h"
+#include "ov003/code_020e91e8_ov003.h"
+#include "code_02074a94.h"
 
 static inline CCaptureActor *FindPokemonWrapper(s32 pokemonManage, s32 index) {
     return ((CCapturePokemonManage *) pokemonManage)->FindPokemon(index);

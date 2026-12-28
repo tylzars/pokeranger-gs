@@ -2,7 +2,6 @@
 
 #include "main/oam_entry.h"
 #include "ov004/edit_keyboard_create.h"
-#include "types.h"
 
 typedef struct AnimatedIcon {
     /* 00 */ TaskEntry *mTask;

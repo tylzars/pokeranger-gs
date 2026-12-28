@@ -2,7 +2,6 @@
 
 #include "main/oam_entry.h"
 #include "ov004/edit_keyboard_create.h"
-#include "types.h"
 
 // Bits of OamEntry.mAttr01 (the object attribute 0 half is the low 16 bits, attribute 1 the high 16 bits).
 #define OAM_ENTRY_Y_POSITION_MASK 0xff

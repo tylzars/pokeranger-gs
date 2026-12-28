@@ -1,8 +1,6 @@
 #pragma once
 
 #include "ov004/code_02298b10.h"
-#include "types.h"
-#include "code_02274d3c_types.h"
 
 struct HttpClosingRing;
 struct HttpClosingSocket;

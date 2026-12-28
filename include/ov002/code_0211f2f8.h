@@ -1,9 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
-#include "main/code_020646d4.h"
 
 struct SetClearPokemonAnimSyscallArgs {
     /* 0 */ s32 mIndex;

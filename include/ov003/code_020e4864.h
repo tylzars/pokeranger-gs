@@ -1,16 +1,12 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_020524c8.h"
 class CCapturePlayer;
 
 class CCaptureContext;
 struct CapturePlayerManage;
-struct CapturePlayerManage;
 struct CaptureCommand;
-struct CapturePlayerManage;
-
 void ExecPlayerCommand(CCapturePlayer **players, struct CaptureCommand *command, s32 unused);
 void RecoverAllGauges(CCapturePlayer **players, s32 amount, BOOL isInstant, s32 effectArg);
 s32 CountPlayers(CCapturePlayer **players);

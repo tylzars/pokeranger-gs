@@ -1,16 +1,11 @@
 #pragma once
 
+#include "ov002/code_020f88ac.h"
 #include "unk_plain_types.h"
-#include "types.h"
 #include "ov002/code_020d6408_types.h"
-#include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
-#include "main/code_02012314.h"
 #include "main/code_02013b3c.h"
 
 class CFieldContext;
-class CFieldStationedActorDataManage;
-
 class CFieldContextP : public CFieldContext {
 public:
     virtual void *GetState(s32 stateId);
@@ -38,9 +33,6 @@ extern struct Vec2 gCommuStationedFiles[10];
 extern struct Vec2 gFieldStationedFiles[13];
 extern struct Vec2 *gStationedFileTables[2];
 
-#include "main/code_02012fcc.h"
-#include "ov002/code_020f88ac.h"
-
 inline CFieldColorFilter::~CFieldColorFilter() {}
 
 inline CFieldContext::~CFieldContext() {
@@ -51,8 +43,6 @@ inline CFieldContext::~CFieldContext() {
 }
 
 #include "ov002/code_0210132c.h"
-#include "ov002/code_020d2f50.h"
-#include "ov002/code_020d3a54.h"
 
 class CFieldNormalStateBase : public CFieldState {
 public:

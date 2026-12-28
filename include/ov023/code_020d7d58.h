@@ -1,13 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02062d28.h"
-#include "main/code_020646d4.h"
-#include "ov002/code_020d6408_types.h"
 #include "main/script_player.h"
-
-class CBGText;
+#include "types.h"
+#include "ov003/code_020eb170.h"
 
 class CWaterObjTitle : public CActor {
 public:

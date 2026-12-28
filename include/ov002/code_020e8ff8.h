@@ -1,9 +1,6 @@
 #pragma once
 
 #include "ov002/field_follow_trail.h"
-#include "types.h"
-
-class CFieldPlayer;
 
 // bits of CFieldPokemonState::mStateFlags
 #define POKEMON_STATE_FLAG_ACTIVE 1

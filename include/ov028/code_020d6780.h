@@ -1,13 +1,10 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "code_0207638c.h"
-#include "main/code_02012314.h"
-#include "main/code_02012fcc.h"
+#include "main/code_02010000.h"
 
 class IDrawableListener;
-class CDemoLargeBmpMap;
 struct DemoLargeBmpMapObject;
 
 class CDemoLargeBmpMapLayerPlane : public CDrawable {

@@ -1,9 +1,9 @@
 #include "main/code_0200c14c.h"
 #include "code_020697b0.h"
 #include "main/code_02000b98.h"
-#include "main/code_02004774.h"
 #include "main/code_020096fc.h"
 #include "graphics_hardware_startup.h"
+#include "code_02079d64.h"
 
 TexturePool gTexturePool;
 CTexture *gRampTexture;

@@ -6,6 +6,17 @@
 #include "mi_dma_itcm.h"
 #include "g3_inlines.h"
 #include "fx_mtx44.h"
+#include "main/alloc_memory.h"
+#include "main/code_02000b98.h"
+#include "main/code_02005e20.h"
+#include "main/code_02008470.h"
+#include "main/code_02009000.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200ce30.h"
+#include "main/code_0203e6e4.h"
+#include "mi_memory.h"
+#include "code_020697b0.h"
 
 const u8 gCommuPlayerTextMessageNumbers[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
 

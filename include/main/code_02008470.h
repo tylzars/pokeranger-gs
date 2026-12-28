@@ -1,13 +1,8 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_02005e20.h"
 #include "main/code_0200ab40.h"
-#include "ov002/code_020d6408_types.h"
-#include "main/code_02009e6c.h"
-#include "screen_data_unpack.h"
-#include "code_0206abb0.h"
 #include "main/code_02009000.h"
 
 struct MessagePrinter;

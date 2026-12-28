@@ -1,10 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02013730.h"
+#include "geometry.h"
 
 class CFieldActor;
-struct Vec2;
 
 // The ring of points a follower walks, with its leader, the actor whose positions it records and the offset from the
 // leader

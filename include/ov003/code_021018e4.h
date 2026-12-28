@@ -1,25 +1,10 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
-#include "main/code_0200910c.h"
-#include "main/code_02012314.h"
 #include "ov003/code_021113a4.h"
-#include "ov003/code_02111cf8.h"
-#include "ov003/code_021122e0.h"
-#include "ov003/code_02114a34_ov003.h"
 #include "ov003/code_02105720.h"
 #include "main/code_02029ac4.h"
-#include "main/code_0200ab40.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0200d5ec.h"
-#include "main/code_0200d554.h"
-#include "main/code_0200d49c.h"
-#include "main/code_0200d31c.h"
-#include "main/code_0200d218.h"
-#include "ov002/code_020d6408_types.h"
-#include "ov003/code_02104a44.h"
 #include "ov003/code_02107494.h"
 #include "ov003/code_0210b67c.h"
 #include "ov003/code_02114138.h"
@@ -29,9 +14,7 @@
 class IDrawableListener;
 struct TexturePaletteView;
 struct LoadedMessageFile;
-struct LoadedMessageFile;
 class CSkyContext;
-class CStaffrollContext;
 class CSkyCaptureContext;
 class CSkyEnemyObject;
 struct SkyAreaTriggerList;

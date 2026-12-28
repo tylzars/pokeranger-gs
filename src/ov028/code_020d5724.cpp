@@ -9,6 +9,12 @@
 #include "main/code_0203e6e4.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "code_02079d64.h"
+#include "main/code_020023ac.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "ov003/code_020edb9c.h"
+#include "ov028/code_020d2854.h"
+#include "cache_flush_and_invalidate.h"
 
 CDemoTextureDataManage::~CDemoTextureDataManage() {
     Release();

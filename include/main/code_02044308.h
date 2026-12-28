@@ -2,12 +2,9 @@
 
 #include "types.h"
 #include "main/code_020422a4.h"
-#include "code_02085554.h"
 #include "code_02085794.h"
 
 class CCommuDataManager;
-class CCommuDataManager;
-
 struct CommuMenuItem {
     /* 00 */ s32 pad_00[8];
     /* 20 */ s32 mValue;

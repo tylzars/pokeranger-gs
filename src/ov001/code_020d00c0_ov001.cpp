@@ -1,4 +1,4 @@
-#include "ov001/code_020d00c0_ov001.h"
+#include "types.h"
 #include "main/code_0200da64.h"
 #include "main/code_0203e6e4.h"
 #include "main/scene_ids.h"

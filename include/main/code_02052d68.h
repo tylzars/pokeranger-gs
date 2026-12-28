@@ -1,15 +1,12 @@
 #pragma once
 
 #include "main/code_020646d4.h"
-#include "unk_plain_types.h"
 #include "main/code_02010000.h"
-#include "types.h"
 #include "fixed_arctangent.h"
 
 struct ScriptBlock;
 struct PokemonSkillData;
 struct PokemonSkillEffectData;
-class CCaptureActorDataManage;
 class CActor;
 class CPokemonSkill;
 class CActorEffectPokemonSkill;

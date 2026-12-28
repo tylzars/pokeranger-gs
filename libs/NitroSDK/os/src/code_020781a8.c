@@ -9,7 +9,6 @@
 #include "code_0207a20c.h"
 #include "code_0207b828.h"
 #include "code_0207f908.h"
-#include "code_02083c0c.h"
 #include "code_0208c5e4.h"
 #include "os_reset.h"
 #include "vram_lock_init_and_release.h"

@@ -1,7 +1,6 @@
 #include "unk_plain_types.h"
 #include "main/code_020528fc.h"
 #include "main/code_02056bc8.h"
-#include "main/code_02020bd4.h"
 #include "main/code_02021698.h"
 #include "main/code_02022580.h"
 #include "main/code_0205341c.h"
@@ -15,6 +14,14 @@
 #include "main/code_02053fac.h"
 #include "main/code_02054830.h"
 #include "main/data_020a8730.h"
+#include "main/code_02000b98.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205f000.h"
+#include "code_02074a94.h"
 
 PokemonSkillDataTables gPokemonSkillDataTables;
 

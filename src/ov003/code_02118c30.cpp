@@ -1,7 +1,6 @@
 #include "ov003/code_02118c30.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200e724.h"
-#include "main/code_0201ab68.h"
 #include "main/code_02022580.h"
 #include "main/code_02023108.h"
 #include "main/code_02029ac4.h"
@@ -11,6 +10,19 @@
 #include "ov003/code_0210eac0.h"
 #include "main/code_02016094.h"
 #include "gx_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_02008470.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02025fc4.h"
+#include "main/code_0202f9c8.h"
+#include "main/code_0205f000.h"
+#include "ov003/code_020edb9c.h"
+#include "ov003/code_020f88bc.h"
+#include "upper_screen_base.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02074a94.h"
 
 void CStaffrollContext::Term() {
     s32 index;

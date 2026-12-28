@@ -3,21 +3,16 @@
 #include "unk_plain_types.h"
 #include "matrix_4x3_basic_2.h"
 #include "main/code_02010000.h"
-#include "main/code_0204f000.h"
 #include "main/code_020596a0.h"
 #include "ov002/code_020d3a54.h"
 #include "ov002/code_020e8ff8.h"
-#include "ov002/code_020ea39c.h"
 #include "ov002/code_020eb56c.h"
-#include "types.h"
-#include "main/code_0203ed84.h"
 
 class CActorEffect;
-#include "ov002/field_follow_trail.h"
 #include "code_02074a94.h"
 #include "main/code_0200d080.h"
 #include "main/code_02052d68.h"
-#include "main/code_020646d4.h"
+#include "ov002/code_020d2f50_types.h"
 class CMapPlacementDataLayerBase;
 
 class IDrawableListener;
@@ -125,10 +120,7 @@ public:
     /* 38 */ ActorData *mShadowData;
 };
 
-struct TexVramManagerWork;
 struct FieldMapCollision;
-struct ActorData;
-
 struct LoadedMessageFile;
 class CTextureVramBlock;
 class CFieldPartyNpc;

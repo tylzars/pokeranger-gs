@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "code_0206a008.h"
 #include "code_02069f44.h"
 
@@ -10,6 +9,7 @@
 
 class CFieldCompanionState;
 #include "main/code_0200c14c.h"
+#include "main/code_02000b98.h"
 
 class CActorDLCell;
 struct AcfHeader;

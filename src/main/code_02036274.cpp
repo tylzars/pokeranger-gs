@@ -6,6 +6,7 @@
 #include "mi_dma_itcm.h"
 #include "g3_inlines.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200b4c0.h"
 
 typedef s32 (*FN)(...);
 

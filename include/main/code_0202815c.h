@@ -2,14 +2,7 @@
 
 #include "types.h"
 
-struct Vec2;
-
-struct MassEmitterSetup;
-class EnvEffectManage;
-struct EnvEffectModelFile;
 struct MassEmitterRow;
-class CSkyActor;
-
 struct MassEmitterRow {
     /* 00 */ u16 mEffectId;
     /* 02 */ u16 mFirstParamIndex;

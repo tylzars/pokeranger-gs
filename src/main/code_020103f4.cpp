@@ -9,6 +9,10 @@
 #include "g3_inlines.h"
 #include "main/code_02010d78.h"
 #include "geometry_rotation_and_camera_matrices.h"
+#include "main/code_020023ac.h"
+#include "main/code_02010668.h"
+#include "ov003/code_020eb170.h"
+#include "code_02074a94.h"
 
 CActor::~CActor() {
     mDrawImp.ReleaseTexture();

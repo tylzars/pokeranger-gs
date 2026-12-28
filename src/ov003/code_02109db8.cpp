@@ -8,6 +8,11 @@
 #include "code_02070dfc.h"
 #include "fx_mtx44.h"
 #include "g3_inlines.h"
+#include "main/code_020023ac.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "ov003/code_020edb9c.h"
+#include "code_02074a94.h"
 
 CSkyActor::CSkyActor()
     : mState(0), mCamera(NULL), mFlags(0), mUnused1F8(0), mUnused1FC(0), mDrawOffsetX(0), mDrawOffsetY(0),

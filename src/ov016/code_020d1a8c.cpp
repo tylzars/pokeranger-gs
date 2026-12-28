@@ -17,6 +17,16 @@
 #include "main/code_0203e6e4.h"
 #include "main/code_02056bc8.h"
 #include "main/scene_ids.h"
+#include "main/code_020023ac.h"
+#include "main/code_02007794.h"
+#include "main/code_0200910c.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
 
 CFieldMenuSuspendScene::CFieldMenuSuspendScene() {
     mPartyList.SetMenuManager(&mMenuManager);

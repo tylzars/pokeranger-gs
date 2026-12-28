@@ -18,6 +18,16 @@
 #include "gx_inlines.h"
 #include "ov026/code_020d6ee4.h"
 #include "fx_mtx44.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02008470.h"
+#include "main/code_0200910c.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_0205f000.h"
+#include "main/oam_entry.h"
+#include "code_02079d64.h"
 
 CMultiPlayPartnerInfo::CMultiPlayPartnerInfo() {
     mMenuManager = NULL;

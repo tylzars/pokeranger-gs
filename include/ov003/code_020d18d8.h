@@ -1,10 +1,7 @@
 #pragma once
 
 #include "main/code_02013730.h"
-#include "unk_plain_types.h"
-#include "types.h"
 #include "script_args.h"
-#include "main/code_020646d4.h"
 
 struct CaptureBuffers;
 class CPokemonSkill;
@@ -23,23 +20,18 @@ extern class CCapturePokemon *gCapturePokemonPool;
 void LoadCaptureSkillVram(struct CaptureSkillVram *vram, CPokemonSkill *skill);
 
 #include "ov003/code_020f752c.h"
-#include "main/code_0200910c.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_02062d28.h"
-#include "ov002/code_020d4a24.h"
 #include "ov003/code_020d00c0_ov003.h"
-#include "main/code_02010000.h"
 #include "ov003/code_020e6140.h"
 
 struct CG2DCell;
 struct ActorData;
-class CPokemonSkill;
 class CCaptureContext;
 struct CapturePichuSupportControl;
 class CCapturePlayer;
 struct CapturePartyAssist;
 struct CaptureStylerPoint;
-class CCapturePlayer;
 struct PokeAssistData;
 struct CapturePartyAssistManage;
 struct CapturePlayerStats;
@@ -125,17 +117,12 @@ extern class CCaptureContext *gCurrentCaptureContext;
 
 s32 GetPlayerCommandId(s32 playerIndex);
 
-#include "main/code_02012314.h"
-
 class IDrawableListener;
-class CCaptureContext;
 class CCaptureDeltaChargePoint;
 class CCaptureCircle;
 class CCaptureDeltaLine;
 struct LineSegment;
 struct ActorDataView;
-struct CapturePokemonSkillManage;
-
 struct Vec2;
 // CCaptureCircle.mLinkKind
 #define CAPTURE_LOOP_LINK_NONE 0
@@ -195,12 +182,9 @@ extern struct CapturePokemonSkillManage gCapturePokemonSkillManageObject;
 void LoadPlayer(void *context, s32 playerIndex);
 
 #include "ov002/code_020da1d0.h"
+#include "ov003/code_020eb170.h"
 
 struct CaptureCommand;
-class CCaptureContext;
-class CCaptureContext;
-struct CapturePlayerManage;
-
 class CCaptureActorDataManage : public CActorDataManage {
 public:
     virtual ~CCaptureActorDataManage();

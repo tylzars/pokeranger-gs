@@ -1,23 +1,17 @@
 #pragma once
 
 #include "ov002/code_020d6408_types.h"
-#include "unk_plain_types.h"
 #include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
-#include "types.h"
 
 #include "main/code_0200b4c0.h"
-#include "main/code_0200d000.h"
 #include "main/code_02010668.h"
 
 class CCaptureActorDataManage;
 
 class CActorDataManage;
-class CActorDataManage;
 struct SceneCallbacks;
 class CScene;
 struct GameSystemParams;
-class CActorDataManage;
 struct ActorDataRequest;
 struct ActorData;
 struct ActorChars;

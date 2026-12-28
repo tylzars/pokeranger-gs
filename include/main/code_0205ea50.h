@@ -2,7 +2,6 @@
 
 #include "unk_plain_types.h"
 #include "main/code_0205f000.h"
-#include "types.h"
 struct RangerNetMissionFlags;
 
 class SaveData;

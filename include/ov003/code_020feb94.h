@@ -1,7 +1,6 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_0204b960.h"
 #include "ov003/code_020d00c0_ov003.h"
 
@@ -66,13 +65,6 @@ extern struct CaptureParentInfo gCaptureParentInfo;
 s32 GetPlayerCommandArg(s32 aid);
 
 #include "ov003/code_020f4420.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0200d5ec.h"
-#include "main/code_0200d554.h"
-#include "main/code_0200d49c.h"
-#include "main/code_0200d31c.h"
-#include "main/code_0200d218.h"
-#include "matrix_4x3_basic_2.h"
 #include "g3_util.h"
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_020dd640.h"
@@ -163,7 +155,6 @@ struct SkyCamera {
     /* 118 */ s32 mGoalPitch;
 };
 
-class CSkyContext;
 extern CSkyContext gSkyContextObject;
 
 struct SkyCameraSet {

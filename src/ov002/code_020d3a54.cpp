@@ -3,13 +3,20 @@
 #include "main/code_0200910c.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
-#include "ov002/code_020d2f50.h"
 #include "ov002/code_020da1d0.h"
 #include "main/code_02003060.h"
 #include "fixed_vector_math.h"
 #include "ov002/code_020f80d0.h"
 #include "ov002/code_02105590.h"
 #include "fx_mtx44.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02051c24.h"
+#include "main/code_0205f000.h"
+#include "ov002/code_020d6408.h"
+#include "code_02074a94.h"
 
 void FieldCamera::SetViewPosition(struct Vec2 position) {
     s32 boundsLeft;

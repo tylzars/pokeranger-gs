@@ -10,7 +10,6 @@
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
 #include "code_02079d64.h"
-#include "main/code_02022580.h"
 #include "code_020744a4.h"
 #include "code_02074f54.h"
 #include "main/code_0204ac88.h"
@@ -19,6 +18,20 @@
 #include "ov026/code_020e08a0.h"
 #include "ov026/code_020e12f0.h"
 #include "main/scene_ids.h"
+#include "main/code_02001000.h"
+#include "main/code_0200148c.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_0205b768.h"
+#include "main/code_020620e8.h"
+#include "main/oam_entry.h"
+#include "ov003/code_020eb170.h"
+#include "sound_ids.h"
+#include "code_02074a94.h"
 
 // CMultiPlayQuestResultScene::mState
 #define QUEST_RESULT_STATE_RESET 0

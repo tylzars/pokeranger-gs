@@ -1,7 +1,6 @@
 #include "unk_plain_types.h"
 #include "registers.h"
 #include "main/code_02003ca0.h"
-#include "main/code_0200b4c0.h"
 #include "main/code_0200da64.h"
 #include "main/code_0201c000.h"
 #include "main/code_02022580.h"
@@ -17,6 +16,16 @@
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
 #include "main/code_02005188.h"
+#include "main/code_02007794.h"
+#include "main/code_0200910c.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "cache_flush_and_invalidate.h"
 
 void CRetryScene::LoadResource() {
     CRetryScene *scene = this;

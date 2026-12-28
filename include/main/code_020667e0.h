@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020646d4.h"
 
-struct ScriptBlock;
 struct ScriptPrintArgs;
 struct ScriptPrintArgList;
 struct MulFixedArgs;

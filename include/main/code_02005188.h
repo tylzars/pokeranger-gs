@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "main/code_02003ca0.h"
-#include "main/code_02004398.h"
 
 // BackupManager state: the step a save, load or two stage save is at.
 #define BACKUP_STATE_IDLE 0

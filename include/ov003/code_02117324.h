@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200fbcc.h"
+#include "ov003/code_020eb170.h"
 class CSkyCaptureContext;
 
 // CSkyRatiButton.mFlags: Setup gave it its data

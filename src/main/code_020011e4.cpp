@@ -2,6 +2,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "code_0207f908.h"
+#include "code_02079c48.h"
 
 CPadKey::CPadKey() {
     Init();

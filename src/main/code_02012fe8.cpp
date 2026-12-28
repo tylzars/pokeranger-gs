@@ -5,10 +5,16 @@
 #include "main/code_0200910c.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_0200c14c.h"
-#include "main/code_02011414.h"
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
 #include "fx_mtx44.h"
+#include "main/code_02000b98.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "cache_flush_and_invalidate.h"
+#include "fx_sincos.h"
+#include "code_0206a700.h"
 
 void CActorManage::Setup() {}
 

@@ -13,6 +13,14 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "fx_mtx44.h"
 #include "main/code_02023108.h"
+#include "main/alloc_memory.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "fx_sincos.h"
+#include "code_02074a94.h"
 
 typedef s32 (*FN)(...);
 

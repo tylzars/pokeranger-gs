@@ -11,6 +11,7 @@
 #include "code_020d0ddc.h"
 #include "ov004/application.h"
 #include "main/alloc_memory.h"
+#include "code_0226e88c.h"
 
 struct AutoConnectMemoryBlocks gAutoConnectMemoryBlocks;
 

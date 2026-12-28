@@ -5,6 +5,7 @@
 #include "code_02083aa8.h"
 #include "main/code_02004774.h"
 #include "code_02083a80.h"
+#include "main/code_02004398.h"
 
 s32 BackupManager::UpdateTwoStageSave() {
     s32 result = BACKUP_RESULT_BUSY;

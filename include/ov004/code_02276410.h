@@ -1,11 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_022758d0.h"
-#include "code_02275a28.h"
 #include "code_02271c74.h"
 #include "ov004/code_02285ce0_types.h"
-#include "code_02068e10.h"
 
 typedef void (*DownloadCallback)(s32 requestType, s32 error, s32 returnCode);
 typedef void (*DownloadEndCallback)(void);

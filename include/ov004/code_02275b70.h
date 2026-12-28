@@ -1,12 +1,8 @@
 #pragma once
 
 #include "ov004/code_02288a84_types.h"
-#include "types.h"
 #include "code_02275ab8.h"
-#include "code_02068e10.h"
-#include "internet_connection.h"
 #include "code_022736a4.h"
-#include "code_02275a28.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "main/oam_entry.h"
-#include "types.h"
 
 typedef struct TaskEntry TaskEntry;
 
@@ -56,8 +55,6 @@ typedef struct EditKeyboard {
     /* 124 */ u8 mAddCharEnabled;
     /* 125 */ u8 mRemoveDisabledSoundPlayed;
 } EditKeyboard;
-
-struct TaskEntry;
 
 typedef void (*TaskCallback)(struct TaskEntry *task, void *arg);
 

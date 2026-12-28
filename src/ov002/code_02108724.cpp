@@ -2,6 +2,16 @@
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02060010.h"
+#include "main/code_02005e20.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "sound_ids.h"
+#include "code_0206c0ec.h"
+#include "code_0206ca58.h"
 
 s32 CFieldUpperSingle::UpdateScreen() {
     s32 newIndex;

@@ -1,29 +1,18 @@
 #pragma once
 
 #include "main/code_020646d4.h"
-#include "unk_plain_types.h"
-#include "types.h"
-#include "script_args.h"
 #include "main/code_02013730.h"
 
 #include "main/code_0200ab40.h"
-#include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
-#include "main/code_02011414.h"
-#include "main/code_02012314.h"
-#include "main/code_02012214.h"
 
-struct ActorAnim;
 struct ScriptBlock;
 struct LoadedMessageFile;
 class SoundManager;
-class CPokemonSkill;
 class CTutorialManage;
 struct PokeParam;
-struct CapturePokemonParam;
 struct CapturePokemonSkillSet;
 
-class CCaptureActorDataManage;
 struct TutorialFileSlot {
     TutorialFileSlot();
     ~TutorialFileSlot();
@@ -148,8 +137,6 @@ public:
     CTouchEmulation();
     virtual void Update(s32 frames);
 };
-
-class CTutorialManage;
 
 extern CTutorialManage gTutorialManage;
 

@@ -7,8 +7,6 @@ struct EnvEffectParamRecord;
 class CTexture;
 struct EnvEffectAnimRecord;
 struct TexturePalette;
-struct Vec2;
-
 // The block of CEnvEffectStormEdge.
 struct StormEdgeSetup {
     /* 00 */ CTexture *mTexture;

@@ -7,10 +7,21 @@
 #include "main/code_0203e6e4.h"
 #include "main/code_0205ea50.h"
 #include "main/code_02006ae4.h"
-#include "main/code_02060010.h"
-#include "main/code_02022580.h"
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
+#include "main/code_0200148c.h"
+#include "main/code_02006cf8.h"
+#include "main/code_0200910c.h"
+#include "main/code_0201071c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022000.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_020620e8.h"
+#include "main/oam_entry.h"
+#include "ov027/code_020db65c_types.h"
+#include "sound_ids.h"
 
 CPlayerStatusScene::CPlayerStatusScene() {
     gSoundManager.ResetToMenuGroup();

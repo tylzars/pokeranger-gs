@@ -1,7 +1,6 @@
 #include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020e91e8_ov003.h"
-#include "main/code_0201f814.h"
 #include "main/code_02051c24.h"
 #include "main/code_020528fc.h"
 #include "ov003/code_020d00c0_ov003.h"
@@ -15,6 +14,17 @@
 #include "main/code_0205ea50.h"
 #include "main/code_020096fc.h"
 #include "main/code_02053fac.h"
+#include "main/code_020023ac.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022580.h"
+#include "main/code_02023f64.h"
+#include "main/code_02025fc4.h"
+#include "main/code_0202f9c8.h"
+#include "main/code_02053858.h"
+#include "sound_ids.h"
+#include "code_02074a94.h"
 
 void CCapturePokeAssistMaelstrom::Setup() {}
 

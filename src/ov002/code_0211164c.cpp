@@ -14,6 +14,19 @@
 #include "main/code_020528fc.h"
 #include "main/code_0204e55c.h"
 #include "main/scene_ids.h"
+#include "main/code_020023ac.h"
+#include "main/code_02005e20.h"
+#include "main/code_02008470.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02053858.h"
+#include "main/code_02055f40.h"
+#include "ov002/code_020f88ac.h"
+#include "sound_ids.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
+#include "code_0206ca58.h"
 
 void CCommuFieldToCaptureState::Enter(CFieldContext *context) {
     mCaptureStep = COMMU_TO_CAPTURE_STEP_START;

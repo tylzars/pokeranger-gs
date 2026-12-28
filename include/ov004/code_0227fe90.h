@@ -2,7 +2,6 @@
 
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/edit_addr_keyboard.h"
-#include "types.h"
 
 struct KeyText;
 

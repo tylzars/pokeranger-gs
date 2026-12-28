@@ -9,6 +9,13 @@
 #include "main/code_02006ae4.h"
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
+#include "main/code_0200148c.h"
+#include "main/code_02006cf8.h"
+#include "main/code_0200910c.h"
+#include "main/code_02022000.h"
+#include "main/code_020620e8.h"
+#include "main/oam_entry.h"
+#include "sound_ids.h"
 
 CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(TRUE) {}
 

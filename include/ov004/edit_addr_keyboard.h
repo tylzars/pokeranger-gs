@@ -2,7 +2,6 @@
 
 #include "main/oam_entry.h"
 #include "ov004/edit_keyboard_create.h"
-#include "types.h"
 
 // Cursor key indexes: the digit keys come first, then the extra keys and the bottom row.
 #define EDIT_ADDR_KEY_TOP_MIDDLE 1

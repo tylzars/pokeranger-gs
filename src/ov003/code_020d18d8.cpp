@@ -7,6 +7,13 @@
 #include "ov003/code_020d9970.h"
 #include "ov003/code_020f06f8.h"
 #include "main/code_02055370.h"
+#include "main/alloc_memory.h"
+#include "main/code_020023ac.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_02022580.h"
+#include "main/code_02053858.h"
+#include "code_02074a94.h"
 
 void CaptureSkillVram::Alloc(s32 layout) {
     s32 i;

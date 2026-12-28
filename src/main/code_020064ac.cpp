@@ -9,6 +9,10 @@
 #include "main/code_02006ae4.h"
 #include "main/code_02007794.h"
 #include "gx_inlines.h"
+#include "main/code_02000b98.h"
+#include "main/code_02008470.h"
+#include "code_02079c48.h"
+#include "screen_data_unpack.h"
 
 CBGText::CBGText() : mBg(8) {}
 

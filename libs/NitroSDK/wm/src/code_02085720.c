@@ -1,5 +1,4 @@
 #include "code_02085720.h"
-#include "code_02084568.h"
 #include "code_020846d0.h"
 
 s32 WM_Enable(WirelessMessageCallback callback) {

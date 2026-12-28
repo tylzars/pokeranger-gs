@@ -2,7 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "main/code_02022000.h"
-#include "types.h"
+#include "ov002/code_020d6408_types.h"
 
 struct PokemonSkillEffectData;
 

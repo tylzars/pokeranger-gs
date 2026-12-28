@@ -5,7 +5,15 @@
 #include "ov002/code_020f80d0.h"
 #include "fixed_vector_math.h"
 #include "main/code_02003060.h"
-#include "main/code_02004774.h"
+#include "main/code_02000b98.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200c14c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02010668.h"
+#include "code_02074a94.h"
+#include "code_02079d64.h"
+#include "code_020680f0.h"
+#include "screen_data_unpack.h"
 
 FieldCollisionList::FieldCollisionList() {
     mFirst = NULL;

@@ -1,10 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "types.h"
 #include "ov002/code_020d3a54.h"
-
-#include "ov002/field_follow_trail.h"
 
 class CFieldPartyNpc;
 

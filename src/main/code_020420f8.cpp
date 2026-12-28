@@ -1,6 +1,5 @@
 #include "main/code_02041f14.h"
 #include "code_02085380.h"
-#include "main/code_02004774.h"
 #include "main/code_02022580.h"
 #include "main/code_02043bdc.h"
 #include "main/code_02046f1c.h"
@@ -8,6 +7,10 @@
 #include "code_0208cf44.h"
 #include "main/code_0204a018.h"
 #include "main/code_02049d20.h"
+#include "main/code_020422a4.h"
+#include "main/code_0205f000.h"
+#include "code_02079c48.h"
+#include "code_02079d64.h"
 
 UnkStruct_020420f8::UnkStruct_020420f8() {}
 

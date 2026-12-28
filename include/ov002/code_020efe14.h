@@ -47,6 +47,3 @@ public:
     /* 924 */ u16 mUnused924;
     /* 928 */ BOOL mIsShown;
 };
-
-class CFieldContext;
-class CFieldPlayer;

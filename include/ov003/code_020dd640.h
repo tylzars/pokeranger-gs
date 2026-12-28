@@ -2,7 +2,6 @@
 
 #include "main/code_02013730.h"
 #include "unk_plain_types.h"
-#include "types.h"
 #include "main/code_020528fc.h"
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_020d18d8.h"

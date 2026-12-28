@@ -5,6 +5,15 @@
 #include "ov003/code_0210eac0.h"
 #include "code_02076ecc.h"
 #include "ov002/code_0211ccb8.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_02010668.h"
+#include "main/code_0201071c.h"
+#include "main/code_0205f000.h"
+#include "ov003/code_020edb9c.h"
+#include "upper_screen_base.h"
+#include "code_02074a94.h"
 
 char gSkyEnemyFunctionNameFormat[10] = "enemy%03d";
 

@@ -2,12 +2,6 @@
 
 #include "unk_plain_types.h"
 #include "main/code_02029ac4.h"
-#include "types.h"
-#include "script_args.h"
-#include "ov003/code_0211a6a8.h"
-#include "main/code_02005e20.h"
-#include "main/code_020064ac.h"
-#include "ov003/code_0210046c.h"
 #include "ov003/code_021018e4.h"
 
 struct SkyCamera;
