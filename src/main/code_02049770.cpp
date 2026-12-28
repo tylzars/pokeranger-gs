@@ -561,7 +561,7 @@ void WhStartScanCallback(WirelessMessage *message) {
         WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    stateCode = message->mUnk_08_h[0];
+    stateCode = message->mReplyHalves[0];
     if (stateCode == 3) {
         return;
     }
@@ -754,7 +754,7 @@ void WhStartChildCallback(WirelessMessage *message) {
         WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    stateCode = message->mUnk_08_h[0];
+    stateCode = message->mReplyHalves[0];
     if (stateCode == 8) {
         return;
     }
@@ -794,7 +794,7 @@ void WhStartChildCallback(WirelessMessage *message) {
         return;
     }
     if (gWhPrintFunc != NULL) {
-        gWhPrintFunc("unknown state %d, %s\n", message->mUnk_08_h[0], WhGetStateCodeName(stateCode, stateCode));
+        gWhPrintFunc("unknown state %d, %s\n", message->mReplyHalves[0], WhGetStateCodeName(stateCode, stateCode));
     }
     WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
@@ -1070,10 +1070,10 @@ void WhMeasureChannelCallback(WirelessMessage *message) {
     }
     printFunc = gWhPrintFunc;
     if (printFunc != NULL) {
-        printFunc("channel %d bratio = 0x%x\n", message->mUnk_08_h[0], message->mBusyRatio);
+        printFunc("channel %d bratio = 0x%x\n", message->mReplyHalves[0], message->mBusyRatio);
     }
     busyRatio = message->mBusyRatio;
-    measuredChannel = message->mUnk_08_h[0];
+    measuredChannel = message->mReplyHalves[0];
     lowestRatio = gWhLowestBusyRatio;
     if (lowestRatio > busyRatio) {
         gWhLowestBusyRatio = busyRatio;

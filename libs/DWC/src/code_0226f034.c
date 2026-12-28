@@ -22,12 +22,12 @@ s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity
     s32 groupStart;
     s32 i;
     union {
-        u32 mUnk_00;
-        u8 mUnk_00_bytes[4];
+        u32 mValue;
+        u8 mBytes[4];
     } groupBytes;
     union {
-        u32 mUnk_00;
-        u8 mUnk_00_bytes[4];
+        u32 mValue;
+        u8 mBytes[4];
     } tailGroup;
     s32 byteIndex;
 
@@ -43,20 +43,20 @@ s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity
         for (i = 0; i < 4; i++) {
             group |= CodeToValue(encoded[groupStart + i]) << ((3 - i) * 6);
         }
-        groupBytes.mUnk_00 = group;
+        groupBytes.mValue = group;
         for (byteIndex = 0; byteIndex < 3; byteIndex++) {
-            decoded[groupStart / 4 * 3 + byteIndex] = groupBytes.mUnk_00_bytes[2 - byteIndex];
+            decoded[groupStart / 4 * 3 + byteIndex] = groupBytes.mBytes[2 - byteIndex];
         }
     }
     if (remainder != 0) {
         group = 0;
-        tailGroup.mUnk_00 = 0;
+        tailGroup.mValue = 0;
         for (i = 0; i < remainder; i++) {
             group |= CodeToValue(encoded[fullLength + i]) << ((3 - i) * 6);
-            tailGroup.mUnk_00 |= group;
+            tailGroup.mValue |= group;
         }
         for (i = 0; i < remainder; i++) {
-            decoded[fullLength * 3 / 4 + i] = tailGroup.mUnk_00_bytes[2 - i];
+            decoded[fullLength * 3 / 4 + i] = tailGroup.mBytes[2 - i];
         }
     }
     return (u32) (encodedLength * 3) >> 2;

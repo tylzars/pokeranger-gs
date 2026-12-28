@@ -11,8 +11,8 @@ u8 *MBi_SetRecvBufferFromChild(u8 *bytes, struct ChildMessage *message, u32 chil
             if (IsGetAllRequestData(child) != 0) {
                 return gPieceState.mPieceBuffer->mDataBuf + (child - 1) * 32;
             }
-            message->mUnk_02_b = bytes[1];
-            if (message->mUnk_02_b > gPieceState.mPieceCount) {
+            message->mPieceIndex = bytes[1];
+            if (message->mPieceIndex > gPieceState.mPieceCount) {
                 return 0;
             }
             MI_CpuCopy8(bytes + 2, message->mPieceData, gPieceState.mPieceSize);
@@ -43,7 +43,7 @@ u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *message, s32 child) {
     if (gPieceState.mPieceBuffer == 0) {
         return 0;
     }
-    pieceIndex = message->mUnk_02_b;
+    pieceIndex = message->mPieceIndex;
     if (pieceIndex > gPieceState.mPieceCount) {
         return 0;
     }

@@ -145,7 +145,7 @@ public:
             /* 08 */ s32 mUpperPlayerIconVisible : 1;
             /* 08 */ BOOL mIsPlayTimeRunning : 1;
             /* 08 */ BOOL mIsGameOverSkipped : 1;
-            /* 08 */ s32 mUnk_08_4 : 28;
+            /* 08 */ s32 mUnusedResultBits : 28;
         };
     };
     /* 0c */ u8 mUndamaged;

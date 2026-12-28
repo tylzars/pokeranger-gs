@@ -265,7 +265,7 @@ void WcmWmcbConnect(struct WirelessMessage *callback) {
             }
             break;
         case 1:
-            gWcmWork->mWlStatusOnConnectFail = callback->mUnk_08_h[3];
+            gWcmWork->mWlStatusOnConnectFail = callback->mReplyHalves[3];
         case 6:
         case 0xb:
         case 0xc:

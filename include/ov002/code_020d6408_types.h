@@ -500,7 +500,7 @@ public:
     /* 0860 */ u32 mIsPartyMember : 1;
     /* 0860 */ u32 mIsPartnerShown : 1;
     /* 0860 */ u32 mIsPartner : 1;
-    /* 0860 */ u32 mUnk_860_4 : 28;
+    /* 0860 */ u32 mUnusedStateBits : 28;
 };
 
 // CFieldUpper.mScreenKind and mNextScreenKind
@@ -918,7 +918,7 @@ struct FieldTouchFlags {
     /* 00 */ s32 mStartsTeleport : 1;
     /* 00 */ s32 mStartsRide : 1;
     /* 00 */ s32 mStartsTargetClear : 1;
-    /* 00 */ u32 mUnk_00_8 : 24;
+    /* 00 */ u32 mUnusedRequestBits : 24;
 };
 
 struct RideJumpPoint {

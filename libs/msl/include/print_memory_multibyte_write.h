@@ -15,15 +15,15 @@ typedef int (*FileCloseFunc)(void);
 // A C stdio stream: mode bits, the buffer and its position, and mWriteFunc which writes it out.
 typedef struct FILE {
     /* 00 */ u32 mWriteFuncFirstArg;
-    /* 04 */ u32 mUnk_04_0 : 2;
+    /* 04 */ u32 mUnusedModeBits : 2;
     /* 04 */ u32 mWriteMode : 3;
     /* 04 */ u32 mBufferMode : 2;
     /* 04 */ u32 mKind : 3;
     /* 04 */ u32 mWideMode : 2;
     /* 04 */ u32 mNoNewlineConversion : 1;
-    /* 04 */ u32 mUnk_04_13 : 19;
+    /* 04 */ u32 mUnusedHighBits : 19;
     /* 08 */ u32 mWriteState : 3;
-    /* 08 */ u32 mUnk_08_3 : 29;
+    /* 08 */ u32 mUnusedStateBits : 29;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mFailed;
     /* 0e */ u8 mUnk_0e[10];

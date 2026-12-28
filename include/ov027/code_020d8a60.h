@@ -46,7 +46,7 @@ struct LinkChildWork {
     /* 00 */ struct FoundParent mParents[1];
     /* 38 */ u16 mScanTimer;
     /* 3a */ u8 mAcceptedResultCount;
-    /* 3b */ u8 mUnk_3b_0 : 4;
+    /* 3b */ u8 mUnusedLowBits : 4;
     /* 3b */ u8 mStatus : 4;
 };
 

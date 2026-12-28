@@ -20,7 +20,7 @@ typedef struct NNSSndStrm {
     /* 20 */ u32 mFormat;
     /* 24 */ s32 mActiveFlag : 1;
     /* 24 */ s32 mStartFlag : 1;
-    /* 24 */ s32 mUnk_24_2 : 30;
+    /* 24 */ s32 mUnusedFlagBits : 30;
     /* 28 */ u32 mChBufLen;
     /* 2c */ s32 mInterval;
     /* 30 */ NNSSndStrmCallback mCallback;

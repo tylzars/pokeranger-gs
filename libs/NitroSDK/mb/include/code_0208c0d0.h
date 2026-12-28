@@ -11,7 +11,7 @@ struct ChildMessage {
             /* 04 */ u8 mData[0x10];
         };
         struct {
-            /* 02 */ u8 mUnk_02_b;
+            /* 02 */ u8 mPieceIndex;
             /* 03 */ u8 mPieceData[0x11];
         };
     };

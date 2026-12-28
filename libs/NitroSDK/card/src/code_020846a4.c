@@ -292,17 +292,17 @@ void ReceiveWirelessFifo(int tag, u32 address, int error) {
                 k = message->mAid;
                 peerSsid = message->mPeerBytes;
                 ownAid = 0;
-                parentDataSize = message->mUnk_24_h[4];
-                childDataSize = message->mUnk_24_h[5];
+                parentDataSize = message->mSsidHalves[4];
+                childDataSize = message->mSsidHalves[5];
             } else if (commandOrPort == 12) {
                 state = message->mReplyState;
                 ownAid = message->mBusyRatio;
-                k = message->mUnk_08_h[2];
+                k = message->mReplyHalves[2];
                 aid = 0;
                 peerSsid = 0;
-                peerMac = message->mUnk_10_b;
-                parentDataSize = message->mUnk_14_h[1];
-                childDataSize = message->mUnk_14_h[2];
+                peerMac = message->mStartConnectMac;
+                parentDataSize = message->mPeerHalves[1];
+                childDataSize = message->mPeerHalves[2];
             }
             if (state == 7 || state == 9 || state == 0x1a) {
                 if (state == 7) {

@@ -58,8 +58,8 @@ typedef struct UserGameDetails {
     /* 07 */ union {
         u8 mUnk_07;
         struct {
-            u8 mUnk_07_0 : 1;
-            u8 mUnk_07_1 : 6;
+            u8 mUnusedLowBit : 1;
+            u8 mUnusedBits : 6;
         };
     };
     /* 08 */ u8 mUnk_08[2];

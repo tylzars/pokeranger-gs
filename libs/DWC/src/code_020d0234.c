@@ -95,7 +95,7 @@ void ReceiveBeaconScanReply(struct WirelessMessage *message) {
         }
         return;
     }
-    switch (message->mUnk_08_h[0]) {
+    switch (message->mReplyHalves[0]) {
         case 3:
             return;
         case 4:

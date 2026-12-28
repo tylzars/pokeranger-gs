@@ -31,9 +31,9 @@ s32 MeasureCellCommandList(s32 oamCount, BOOL hasTexture, s32 omitsPalette) {
 
 struct OamAttrBits {
     /* 00 */ u32 mY : 8;
-    /* 01 */ u32 mUnk_00_8 : 8;
+    /* 01 */ u32 mModeAndShape : 8;
     /* 02 */ u32 mX : 9;
-    /* 03 */ u32 mUnk_00_25 : 3;
+    /* 03 */ u32 mAffineIndexLow : 3;
     /* 03 */ u32 mFlipX : 1;
     /* 03 */ u32 mFlipY : 1;
     /* 03 */ u32 mSize : 2;

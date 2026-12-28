@@ -21,7 +21,7 @@ struct ScreenFuncTable {
     void *(*mBgScrPtr[8])(void);
     void (*mBgMosaic[8])(s32 on);
     void (*mBgPriority[8])(s32 priority);
-    VramLoadFunc mUnkBgScr[8];
+    VramLoadFunc mUnusedBgScr[8];
 };
 
 extern struct ScreenFuncTable gScreenFuncs;

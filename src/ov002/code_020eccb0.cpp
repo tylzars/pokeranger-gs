@@ -220,7 +220,7 @@ CFieldTargetObject *CFieldTargetObjectManage::AddTargetObject(s32 kind) {
         for (u32 i = 0; i < mCapacity; i++) {
             if (mActors[i] == NULL) {
                 mActors[i] = CreateTargetObject(kind);
-                object = GetUnk08(i);
+                object = GetTargetObjectAt(i);
                 mActorCount++;
                 break;
             }
@@ -275,7 +275,7 @@ void CFieldTargetObjectManage::UpdateLocally(s32 frames, CFieldContext *context,
 
     if (mActors) {
         for (i = 0; i < mCapacity; i++) {
-            object = GetUnk08(i);
+            object = GetTargetObjectAt(i);
             if (object && object->mEnabled != 0) {
                 object->UpdateLocally(context, commuData);
             }
@@ -292,7 +292,7 @@ void CFieldTargetObjectManage::UpdateFromCommuStates(s32 frames, CFieldContext *
 
     if (mActors) {
         for (i = 0; i < mCapacity; i++) {
-            object = GetUnk08(i);
+            object = GetTargetObjectAt(i);
             if (object && object->mEnabled != 0) {
                 object->UpdateFromCommuState(context, commuData->GetActorState((u16) object->mObjectId), commuData);
             }
@@ -312,7 +312,7 @@ void CFieldTargetObjectManage::SetFieldCamera(struct FieldCamera *camera) {
     }
     i = 0;
     while (i < mCapacity) {
-        object = GetUnk08(i);
+        object = GetTargetObjectAt(i);
         i++;
         if (object) {
             object->mFieldCamera = camera;

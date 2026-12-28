@@ -338,7 +338,7 @@ public:
     void UpdateDelayedHit(s32 frames);
     void ClearRecord();
 
-    u16 GetUnk1e6() {
+    u16 GetPokemonId() {
         return mPokemonId;
     }
 

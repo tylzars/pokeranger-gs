@@ -80,15 +80,15 @@ struct WirelessMessage {
             };
         };
         struct {
-            u8 mUnk_08_b[2];
+            u8 pad_08[2];
             u8 mMacAddress[6];
         };
-        u16 mUnk_08_h[4];
+        u16 mReplyHalves[4];
     };
     union {
         /* 10 */ u16 mLength;
         /* 10 */ u16 mConnectedAid;
-        /* 10 */ u8 mUnk_10_b[2];
+        /* 10 */ u8 mStartConnectMac[2];
     };
     union {
         /* 12 */ u16 mAid;
@@ -96,7 +96,7 @@ struct WirelessMessage {
     };
     union {
         /* 14 */ u8 mPeerBytes[6];
-        /* 14 */ u16 mUnk_14_h[3];
+        /* 14 */ u16 mPeerHalves[3];
     };
     /* 1a */ u16 mSeqNo;
     /* 1c */ void *mArg;
@@ -104,7 +104,7 @@ struct WirelessMessage {
     /* 22 */ u8 mUnk_22[2];
     union {
         /* 24 */ u8 mSsid[0x12];
-        /* 24 */ u16 mUnk_24_h[9];
+        /* 24 */ u16 mSsidHalves[9];
     };
     /* 36 */ u16 mGameInfoLength;
     /* 38 */ WMGameInfo mGameInfo;

@@ -126,7 +126,7 @@ void MBi_ParentCallback(struct WirelessMessage *message) {
                 gWirelessWork->mCallback(0x100, message);
                 return;
             }
-            replyState = message->mUnk_08_h[0];
+            replyState = message->mReplyHalves[0];
             switch (replyState) {
                 case 0x1a:
                     break;
@@ -271,7 +271,7 @@ void MBi_ParentCallback(struct WirelessMessage *message) {
                 return;
             }
             leaveWork = gWirelessWork;
-            leaveWork->mConnectedAids = leaveWork->mConnectedAids & ~message->mUnk_08_h[1];
+            leaveWork->mConnectedAids = leaveWork->mConnectedAids & ~message->mReplyHalves[1];
             return;
         case 0x80:
             indication = message->mState - 0x10;

@@ -62,7 +62,7 @@ typedef struct CTRDGModuleInfo {
     /* 02 */ u8 mExLsiId[3];
     /* 05 */ u8 mIsAgbCartridge : 1;
     u8 mDetectPullOut : 1;
-    u8 mUnk_05_2 : 6;
+    u8 mUnusedBits : 6;
     /* 06 */ u16 mMakerCode;
     /* 08 */ u32 mIdWord;
 } CTRDGModuleInfo;

@@ -232,7 +232,7 @@ typedef struct MB_CommPWork {
     /* 74c8 */ s32 mUseWvrFlag;
     /* 74cc */ u8 mPadding2[0x74e0 - 0x74cc];
     /* 74e0 */ WorkerQueue mTaskWork;
-    /* ---- */ u8 mUnk_74e0_end[0x800 - sizeof(WorkerQueue)];
+    /* ---- */ u8 mTaskWorkRest[0x800 - sizeof(WorkerQueue)];
     /* 7ce0 */ DataRangeLoadJob mCurTask;
     /* 7cf8 */ u8 mUnk_7cf8[8];
 } MB_CommPWork;

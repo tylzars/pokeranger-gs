@@ -148,7 +148,7 @@ public:
     static class CFieldTargetObject *Next(struct ActorIterator *it) {
         return (class CFieldTargetObject *) it->Next();
     }
-    class CFieldTargetObject *GetUnk08(s32 i) {
+    class CFieldTargetObject *GetTargetObjectAt(s32 i) {
         return (class CFieldTargetObject *) mActors[i];
     }
     void RestoreStatesAndMarkers(class CCommuDataManager *commuData);

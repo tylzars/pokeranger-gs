@@ -12,10 +12,10 @@ typedef struct OamEntry {
         };
         struct {
             u32 mY : 8;  // y
-            u32 mUnk_00_8 : 6;
+            u32 mModeBits : 6;
             u32 mShape : 2; // shape
             u32 mX : 9; // x
-            u32 mUnk_00_25 : 5;
+            u32 mAffineIndex : 5;
             u32 mSize : 2; // size
         };
     };

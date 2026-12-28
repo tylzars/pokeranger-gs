@@ -158,7 +158,7 @@ void StartWhParentCallback(WirelessMessage *event) {
     s32 result;
     WhPrintFunction disconnectPrint;
     struct WhWork *disconnectWork;
-    WhPrintFunction unknownPrint;
+    WhPrintFunction unknownStatePrint;
 
     childAid = event->mLength;
     resultCode = event->mResultCode;
@@ -205,11 +205,11 @@ void StartWhParentCallback(WirelessMessage *event) {
             SetWhState(WH_STATE_ERROR);
             return;
         default:
-            unknownPrint = gWhPrintFunction;
-            if (unknownPrint == NULL) {
+            unknownStatePrint = gWhPrintFunction;
+            if (unknownStatePrint == NULL) {
                 return;
             }
-            unknownPrint(0x8000000, "unknown indicate, state = %d\n", replyState);
+            unknownStatePrint(0x8000000, "unknown indicate, state = %d\n", replyState);
             return;
     }
 }

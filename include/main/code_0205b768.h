@@ -79,14 +79,14 @@ struct SaveBlock {
     /* 0000 */ u32 mIsJumpPointNoButton : 1;
     /* 0000 */ u32 mIsPartyAbsorbed : 1;
     /* 0000 */ u32 mIsPartyHidden : 1;
-    /* 0000 */ u32 mUnk_00_10 : 1;
+    /* 0000 */ u32 mUnusedSaveBit : 1;
     /* 0000 */ u32 mNeedsMapReset : 1;
     /* 0000 */ u32 mHasFullSignScore : 1;
     /* 0000 */ u32 mFrameFlag : 1;
     /* 0000 */ u32 mIsFrameFlagUpdated : 1;
     /* 0000 */ u32 mIsPartnerHidden : 1;
     /* 0000 */ u32 mIsPartyNpcHidden : 1;
-    /* 0000 */ u32 mUnk_00_17 : 15;
+    /* 0000 */ u32 mUnusedSaveBits : 15;
     /* 0004 */ char mPlayerName[0x20];
     /* 0024 */ struct Vec2 mFieldPosition;
     /* 002c */ u16 mMapId;

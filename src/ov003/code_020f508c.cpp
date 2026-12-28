@@ -1378,7 +1378,7 @@ void CCapturePokemon::StartBgChange(u16 changeId) {
     self->mChangeId = changeId;
     self->mChangeAnim = NULL;
     for (s32 i = 0; gCaptureChangeAnims[i].mPokemonId != 0xffff; i++) {
-        if (self->GetUnk1e6() == gCaptureChangeAnims[i].mPokemonId) {
+        if (self->GetPokemonId() == gCaptureChangeAnims[i].mPokemonId) {
             self->mChangeAnim = &gCaptureChangeAnims[i];
             break;
         }
