@@ -11,7 +11,8 @@
 void CreateMenuPairObjects(s32 row) {
     s32 i;
 
-    gMenuPairState.mPairObjects = (struct MenuPairObjects *) AllocZeroedExpHeapBlock(0x1c, 4);
+    gMenuPairState.mPairObjects =
+        (struct MenuPairObjects *) AllocZeroedExpHeapBlock(sizeof(*gMenuPairState.mPairObjects), 4);
     for (i = 0; i < 5; i++) {
         gMenuPairState.mPairObjects->mObjects[i] = CreateOamRangeFromNceImage(1, gMenuPairObjectImageIds[row][i], 1);
         SetOamRangePriority(gMenuPairState.mPairObjects->mObjects[i], OAM_RANGE_ALL_ENTRIES, 0);

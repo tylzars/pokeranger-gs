@@ -37,7 +37,7 @@ void CreateEditAddr(void) {
     u8 subScreenMessageIndices[5] = {0x3f, 0x40, 0x41, 0x42, 0x43};
     s32 secondaryPairFirst;
 
-    gEditAddr = (EditAddr *) AllocZeroedExpHeapBlock(0x18, 4);
+    gEditAddr = (EditAddr *) AllocZeroedExpHeapBlock(sizeof(*gEditAddr), 4);
     GetSecondaryMenuPair(&secondaryPairFirst, NULL);
     textFuncs[secondaryPairFirst]((char *) gEditAddr->mText);
     EditAddr *editAddr = gEditAddr;

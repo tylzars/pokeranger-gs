@@ -245,13 +245,13 @@ s32 ScanEssidEntries(EssidEntryList **out) {
             }
         } while (running != FALSE);
         if (count != 0) {
-            list = gEssidAllocFunction((count - 1) * 0x54 + 0x58);
+            list = gEssidAllocFunction((count - 1) * 0x54 + sizeof(*list));
             if (list != NULL) {
                 goto fill;
             }
             goto cleanup;
         } else {
-            list = gEssidAllocFunction(0x58);
+            list = gEssidAllocFunction(sizeof(*list));
             if (list == NULL) {
                 goto cleanup;
             }

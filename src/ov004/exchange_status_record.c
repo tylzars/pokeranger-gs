@@ -9,7 +9,7 @@
 ExchangeStatus *gExchangeStatusRecord;
 
 void StartExchangeWithStatusRecord(void) {
-    gExchangeStatusRecord = AllocZeroedExpHeapBlock(0xc, -4);
+    gExchangeStatusRecord = AllocZeroedExpHeapBlock(sizeof(*gExchangeStatusRecord), -4);
     if (StartExchange(0xf, 0x40, StoreExchangeStatus, AllocZeroedExpHeapBlockWrapper, FreeExpHeapBlockWrapper, 0x800) !=
         1) {
         OS_Terminate();

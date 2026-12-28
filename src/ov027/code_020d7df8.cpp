@@ -149,7 +149,7 @@ SendBinSender::~SendBinSender() {
 }
 
 void SendBinSender::InitWork() {
-    mWork = (SendBinSenderWork *) AllocMemory(0x1e24, 4);
+    mWork = (SendBinSenderWork *) AllocMemory(sizeof(*mWork), 4);
     memset(mWork, 0, sizeof(*mWork));
     mWork->mUnused1AC0 = 1;
     mWork->mState = SEND_BIN_STATE_IDLE;

@@ -256,7 +256,7 @@ s32 InitUsbApSearch(struct UsbApResult *resultInfo, s32 omitFlag) {
     struct UsbApSearchWork *work;
 
     gUsbApSearchGlobals.mScanWork = DWC_Alloc(1, GetUsbApScanWorkSize());
-    work = DWC_Alloc(1, 0x794);
+    work = DWC_Alloc(1, sizeof(*work));
     gUsbApSearchGlobals.mWork = work;
     MI_CpuFill8(work, 0, sizeof(*work));
     gUsbApSearchGlobals.mWork->mResult = resultInfo;

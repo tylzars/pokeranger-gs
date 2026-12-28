@@ -51,7 +51,7 @@ ApList *gApList;
 void CreateApList(void) {
     s32 secondaryPairFirst;
 
-    gApList = (ApList *) AllocZeroedExpHeapBlock(0x5c, 4);
+    gApList = (ApList *) AllocZeroedExpHeapBlock(sizeof(*gApList), 4);
     GetSecondaryMenuPair(&secondaryPairFirst, NULL);
     if (secondaryPairFirst == 0) {
         gApListSelectedRow = AP_LIST_ROW_FIRST_VISIBLE;

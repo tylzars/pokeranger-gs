@@ -42,8 +42,8 @@ void CEnvEffectGimickStorm::Reset() {
     } while (i < 4);
     mParticleCount = 0xa;
     mDepthCount = 0xa;
-    mParticles = (struct GimickStormParticle *) AllocMemory(mParticleCount * 0x54, 4);
-    mParticleSprites = (struct GimickStormSprite *) AllocMemory(mParticleCount * 0x24, 4);
+    mParticles = (struct GimickStormParticle *) AllocMemory(mParticleCount * sizeof(*mParticles), 4);
+    mParticleSprites = (struct GimickStormSprite *) AllocMemory(mParticleCount * sizeof(*mParticleSprites), 4);
 }
 
 void CEnvEffectGimickStorm::Setup(void *data) {

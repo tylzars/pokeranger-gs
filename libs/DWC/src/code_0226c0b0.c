@@ -94,10 +94,13 @@ s32 DWC_AC_Create(struct DWCACConfig *config) {
     hold->mPhase = AC_PHASE_START;
     hold->mEndSequence = AC_PHASE_START;
     hold->mAllocState = AC_MEM_HOLD;
-    gAutoConnectMemoryBlocks.mWork = DWCi_AC_Alloc(AC_MEM_WORK, 0xd18);
-    gAutoConnectMemoryBlocks.mWcmBuffer = DWCi_AC_Alloc(AC_MEM_WCM_BUFFER, 0x2300);
-    gAutoConnectMemoryBlocks.mSocConfig = DWCi_AC_Alloc(AC_MEM_SOC_CONFIG, 0x58);
-    gAutoConnectMemoryBlocks.mNetcheckParam = DWCi_AC_Alloc(AC_MEM_NETCHECK, 0xc);
+    gAutoConnectMemoryBlocks.mWork = DWCi_AC_Alloc(AC_MEM_WORK, sizeof(*gAutoConnectMemoryBlocks.mWork));
+    gAutoConnectMemoryBlocks.mWcmBuffer =
+        DWCi_AC_Alloc(AC_MEM_WCM_BUFFER, sizeof(*gAutoConnectMemoryBlocks.mWcmBuffer));
+    gAutoConnectMemoryBlocks.mSocConfig =
+        DWCi_AC_Alloc(AC_MEM_SOC_CONFIG, sizeof(*gAutoConnectMemoryBlocks.mSocConfig));
+    gAutoConnectMemoryBlocks.mNetcheckParam =
+        DWCi_AC_Alloc(AC_MEM_NETCHECK, sizeof(*gAutoConnectMemoryBlocks.mNetcheckParam));
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mWork, sizeof(*gAutoConnectMemoryBlocks.mWork));
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mWcmBuffer, sizeof(*gAutoConnectMemoryBlocks.mWcmBuffer));
     MIi_CpuClear32(0, gAutoConnectMemoryBlocks.mSocConfig, sizeof(*gAutoConnectMemoryBlocks.mSocConfig));

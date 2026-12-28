@@ -5,6 +5,6 @@
 
 void CreateApScan(void) {
     if (gApScan == NULL) {
-        gApScan = AllocZeroedExpHeapBlock(0x1e60, HEAP_ALIGN_CACHE_LINE);
+        gApScan = AllocZeroedExpHeapBlock(sizeof(*gApScan), HEAP_ALIGN_CACHE_LINE);
     }
 }

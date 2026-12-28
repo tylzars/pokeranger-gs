@@ -207,7 +207,7 @@ s32 CTouchPanelDirect::ReadSample(TPData *sample) {
 
 void CTouchPanelDirect::StartAutoSampling() {
     if (mIsAutoSampling != TRUE) {
-        TP_RequestAutoSamplingStartAsync(0, 4, &mSampleX, 9);
+        TP_RequestAutoSamplingStartAsync(0, 4, mSamples, 9);
         TP_WaitBusy(TOUCH_FLAG_AUTO_ON);
         TP_CheckError(TOUCH_FLAG_AUTO_ON);
     }
@@ -254,7 +254,7 @@ void UpdateTouchPoints(void) {
         if (sampleIndex < 0) {
             sampleIndex += 9;
         }
-        rawPoint = (TPData *) ((u8 *) panel + 0x42 + (sampleIndex << 3));
+        rawPoint = &panel->mSamples[sampleIndex];
         if (rawPoint->validity == 0 && rawPoint->touch != 0) {
             TP_GetCalibratedPoint(&point, rawPoint);
             pointCount++;
@@ -273,10 +273,10 @@ CTouchPanelEmulator::~CTouchPanelEmulator() {}
 
 s32 CTouchPanelEmulator::ReadSample(TPData *sample) {
     CTouchPanelEmulator *self = this;
-    sample->x = self->mSampleX;
-    sample->y = self->mSampleY;
-    sample->touch = self->mSampleTouch;
-    sample->validity = self->mSampleValidity;
+    sample->x = self->mSample.x;
+    sample->y = self->mSample.y;
+    sample->touch = self->mSample.touch;
+    sample->validity = self->mSample.validity;
     return 1;
 }
 

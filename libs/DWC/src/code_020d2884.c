@@ -17,7 +17,7 @@ void CreateSessionWork(s32 mode) {
     if (gSessionWork) {
         return;
     }
-    work = AllocMemory(0x44, 4);
+    work = AllocMemory(sizeof(*work), 4);
     gSessionWork = work;
     MI_CpuFill8(work, 0, sizeof(*work));
     gSessionWork->mWaitTimer = 0x32;

@@ -134,7 +134,7 @@ void CEnvEffectEncounter::Setup(void *setupData) {
         mGroupCount = 8;
         mParticleCount = 3;
     }
-    mGroups = (struct EncounterParticleGroup *) AllocMemory(mGroupCount * 0x358, 4);
+    mGroups = (struct EncounterParticleGroup *) AllocMemory(mGroupCount * sizeof(*mGroups), 4);
     group = mGroups;
     for (groupIndex = 0; groupIndex < mGroupCount; group++, groupIndex++) {
         group->mUnused00 = 0;

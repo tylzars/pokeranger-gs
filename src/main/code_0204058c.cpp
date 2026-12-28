@@ -9,7 +9,7 @@ BOOL CMapPlacementDataLayerEventRect::LoadData(u8 *data) {
 
     MI_CpuCopy8(data, &entryCount, 4);
     data += 4;
-    mEntries = (struct MapEventRectPlacement *) AllocMemory(entryCount * 0xa, 4);
+    mEntries = (struct MapEventRectPlacement *) AllocMemory(entryCount * sizeof(*mEntries), 4);
     i = 0;
     mEntryCount = entryCount;
     for (; i < entryCount; data += 0xa, i++) {

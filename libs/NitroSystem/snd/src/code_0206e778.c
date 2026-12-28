@@ -12,7 +12,7 @@ BOOL InitHeap(NNSSndHeap *heap, void *handle) {
 BOOL NewSection(NNSSndHeap *heap) {
     NNSSndHeapSection *newSection;
 
-    newSection = NNS_FndAllocFromFrmHeapEx(heap->mHandle, 0x14, 4);
+    newSection = NNS_FndAllocFromFrmHeapEx(heap->mHandle, sizeof(*newSection), 4);
     if (newSection == 0) {
         return FALSE;
     }

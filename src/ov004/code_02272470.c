@@ -35,7 +35,7 @@ u32 DWC_Netcheck_Create(DWCNetcheckParam *param) {
     if (gNetcheckGlobals.mHttp != NULL) {
         return 4;
     }
-    gNetcheckGlobals.mHttp = allocFunc("ALLOC DWChttp", 0x1c14);
+    gNetcheckGlobals.mHttp = allocFunc("ALLOC DWChttp", sizeof(*gNetcheckGlobals.mHttp));
     if (gNetcheckGlobals.mHttp == NULL) {
         return 4;
     }

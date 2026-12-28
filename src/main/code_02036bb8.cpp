@@ -62,7 +62,7 @@ void CEnvEffMassEmitter::InitParticleBuffers() {
     struct MassEmitterParticle *particles;
 
     for (s32 part = 0; part < 4; part++) {
-        sprites = (struct MassEmitterSprite *) AllocMemory(mPartCapacities[part] * 0xa4, 4);
+        sprites = (struct MassEmitterSprite *) AllocMemory(mPartCapacities[part] * sizeof(*sprites), 4);
         mCurrentSprites = sprites;
         (&mPartSprites)[part] = sprites;
         particles = (struct MassEmitterParticle *) AllocMemory(mPartCapacities[part] << 7, 4);

@@ -121,7 +121,7 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
     mUnused410 = 0;
     mSourceYaw = 0;
     mSourceRoll = 0;
-    mWork = (struct LenzFlareWork *) AllocMemory(0x6c8, 4);
+    mWork = (struct LenzFlareWork *) AllocMemory(sizeof(*mWork), 4);
     if (setup->mEffectId == 0xea) {
         mIsSingle = TRUE;
         mFlareCount = 1;

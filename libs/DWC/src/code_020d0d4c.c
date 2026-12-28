@@ -12,7 +12,7 @@ void CreateCommandTable(const struct CommandHandler *table, s32 tableCount, s32 
     s32 i;
 
     if (!gCommandTable) {
-        gCommandTable = AllocMemory(0x18, 4);
+        gCommandTable = AllocMemory(sizeof(*gCommandTable), 4);
     }
     tableSlot = &gCommandTable;
     i = 0;

@@ -46,8 +46,8 @@ void CEnvEffectRain::Reset() {
     mParticleCount = 0x30;
     mSplashCount = 0x10;
     mDepthCount = mParticleCount;
-    mDrops = (struct RainSprite *) AllocMemory(mParticleCount * 0x4c, 4);
-    mSplashes = (struct RainSprite *) AllocMemory(mSplashCount * 0x4c, 4);
+    mDrops = (struct RainSprite *) AllocMemory(mParticleCount * sizeof(*mDrops), 4);
+    mSplashes = (struct RainSprite *) AllocMemory(mSplashCount * sizeof(*mSplashes), 4);
 }
 
 void CEnvEffectRain::Setup(void *setupData) {

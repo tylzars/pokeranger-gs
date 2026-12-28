@@ -404,7 +404,7 @@ void CEnvEffectFlyBoost::Reset() {
     mRayCount = 0x30;
     mDepthCount = mRayCount;
     mRays = (struct FlyBoostRay *) AllocMemory(mRayCount << 4, 4);
-    mTriangles = (struct FlyBoostTriangle *) AllocMemory(mRayCount * 0x12, 4);
+    mTriangles = (struct FlyBoostTriangle *) AllocMemory(mRayCount * sizeof(*mTriangles), 4);
     mAnglePerRay = 0xffff / mRayCount;
     for (i = 0; i < mRayCount; i++) {
         mRays[i].mFrameIndex = 0;

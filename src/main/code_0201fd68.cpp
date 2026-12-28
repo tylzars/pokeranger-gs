@@ -649,7 +649,7 @@ s32 SignRecognizer::LoadPatterns(s32 fileId) {
             mPrototypes.mEntryCount++;
         }
     }
-    mPrototypeEntries = (struct PrototypeEntry *) AllocMemory(mPrototypes.mEntryCount * 0x18, 4);
+    mPrototypeEntries = (struct PrototypeEntry *) AllocMemory(mPrototypes.mEntryCount * sizeof(*mPrototypeEntries), 4);
     entryIndex = 0;
     pointStarts[0] = 0;
     pointCounts[0] = 0;

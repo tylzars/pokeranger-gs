@@ -46,7 +46,7 @@ s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http) {
     if (gAuthGlobals.mAuth != 0) {
         return DWC_AUTH_ERROR_ALLOC;
     }
-    auth = alloc("ALLOC DWCauth", 0x13f4);
+    auth = alloc("ALLOC DWCauth", sizeof(*auth));
     gAuthGlobals.mAuth = auth;
     if (auth == 0) {
         return DWC_AUTH_ERROR_ALLOC;

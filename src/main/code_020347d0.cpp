@@ -42,8 +42,8 @@ void CEnvEffectSnow::Reset() {
     }
     mSwayCount = 8;
     mDepthCount = mParticleCount = 0x90;
-    mSways = (struct SnowSway *) AllocMemory(mSwayCount * 0x8, 4);
-    mSnowParticles = (struct SnowParticle *) AllocMemory(mParticleCount * 0x38, 4);
+    mSways = (struct SnowSway *) AllocMemory(mSwayCount * sizeof(*mSways), 4);
+    mSnowParticles = (struct SnowParticle *) AllocMemory(mParticleCount * sizeof(*mSnowParticles), 4);
 }
 
 void CEnvEffectSnow::Setup(void *data) {

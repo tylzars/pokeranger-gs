@@ -13,7 +13,7 @@ void CreateSyncWork(s32 unused) {
     s32 i;
 
     if (!gSyncWork) {
-        work = AllocMemory(0x253, 4);
+        work = AllocMemory(sizeof(*work), 4);
         gSyncWork = work;
         MI_CpuFill8(work, 0, sizeof(*work));
     }

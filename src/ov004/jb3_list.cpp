@@ -51,7 +51,7 @@ void CreateJb3List(void) {
     OamEntry *exchangedOamEntry;
 
     record = GetApWorkCopy();
-    jb3List = (struct Jb3List *) AllocZeroedExpHeapBlock(0x48, 4);
+    jb3List = (struct Jb3List *) AllocZeroedExpHeapBlock(sizeof(*jb3List), 4);
     gJb3ListState.mList = jb3List;
     jb3List->mDnsNoneCopy = record->mDnsNone;
     gJb3ListState.mList->mReturnId = JB3_ID_SAVE;

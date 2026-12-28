@@ -69,7 +69,7 @@ void CFieldPokePortState::Enter(CFieldContext *context) {
     mSpeakerActor = npcActor;
     if (mPokemonCount != 0) {
         mState = POKE_PORT_STATE_WAIT_CAMERA;
-        mPokemons = (struct PokePortPokemon *) AllocMemory(mPokemonCount * 0x1c, 4);
+        mPokemons = (struct PokePortPokemon *) AllocMemory(mPokemonCount * sizeof(*mPokemons), 4);
         speaker = mSpeakerActor;
         context->mCamera.MoveTo(*speaker->GetPosition(), 0x14);
     } else {

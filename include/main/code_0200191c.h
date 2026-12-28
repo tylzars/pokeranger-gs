@@ -109,8 +109,6 @@ public:
     /* 18 */ struct PointU16 mPoints[2][4];
     /* 38 */ s32 mPointCounts[2];
     /* 40 */ u8 mReadIndex;
-    /* 41 */ u8 pad_41[0x1];
-    /* 42 */ u16 mSampleX;
 };
 
 class CTouchPanelDirect : public CTouchPanel {
@@ -121,9 +119,9 @@ public:
     virtual ~CTouchPanelDirect();
     virtual s32 ReadSample(TPData *sample);
 
-    /* 44 */ u8 pad_44[0x48];
+    /* 42 */ TPData mSamples[9]; // the ring the touch screen is read into
     /* 8c */ s32 mPointsWritten;
-// set, never read
+    // set, never read
     /* 90 */ u16 mUnused90;
     /* 92 */ u8 mIsAutoSampling;
     /* 93 */ u8 pad_93[0x1];
@@ -135,10 +133,7 @@ public:
     virtual ~CTouchPanelEmulator();
     virtual s32 ReadSample(TPData *sample);
 
-    /* 44 */ u16 mSampleY;
-    /* 46 */ u16 mSampleTouch;
-    /* 48 */ u16 mSampleValidity;
-    /* 4a */ u8 pad_4a[0x2];
+    /* 42 */ TPData mSample;
 };
 
 class CIrqControl {

@@ -122,7 +122,7 @@ BOOL StartDownload(DownloadCallback callback, char *gameCode, char *password) {
     if (DWCi_IsError() != 0) {
         return FALSE;
     }
-    gDownloadWork = (struct DownloadWork *) DownloadAlloc(0xa80, 0x20);
+    gDownloadWork = (struct DownloadWork *) DownloadAlloc(sizeof(*gDownloadWork), 0x20);
     gDownloadWork->mStarted = FALSE;
     MI_CpuFill8(gDownloadWork, 0, sizeof(*gDownloadWork));
     gDownloadWork->mCallback = callback;

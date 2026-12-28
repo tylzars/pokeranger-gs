@@ -46,10 +46,10 @@ void CEnvEffectAvalanche::Reset() {
     mTrails = NULL;
     mTrailSprites = NULL;
     mDepthCount = mParticleCount = 0x40;
-    mParticles = (struct AvalancheParticle *) AllocMemory(mParticleCount * 0x8c, 4);
-    mTrails = (struct AvalancheTrail *) AllocMemory(mParticleCount * 0x8c, 4);
-    mParticleSprites = (struct AvalancheSprite *) AllocMemory(mParticleCount * 0x2c, 4);
-    mTrailSprites = (struct AvalancheSprite *) AllocMemory(mParticleCount * 0x2c, 4);
+    mParticles = (struct AvalancheParticle *) AllocMemory(mParticleCount * sizeof(*mParticles), 4);
+    mTrails = (struct AvalancheTrail *) AllocMemory(mParticleCount * sizeof(*mTrails), 4);
+    mParticleSprites = (struct AvalancheSprite *) AllocMemory(mParticleCount * sizeof(*mParticleSprites), 4);
+    mTrailSprites = (struct AvalancheSprite *) AllocMemory(mParticleCount * sizeof(*mTrailSprites), 4);
 }
 
 static inline s32 GetQuadBufferSize(s32 count) {

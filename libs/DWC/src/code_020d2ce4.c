@@ -32,7 +32,7 @@ s32 CreateTransferWork(s32 allocate, s32 bufferSize) {
             return 1;
         }
         CreateSyncWork(isReused);
-        work = AllocMemory(0x688, 4);
+        work = AllocMemory(sizeof(*work), 4);
         gTransferState.mWork = work;
         MI_CpuFill8(work, isReused, sizeof(*work));
         gTransferState.mWork->mRingSize = bufferSize + 0x40;

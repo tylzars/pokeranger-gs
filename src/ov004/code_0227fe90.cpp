@@ -73,7 +73,7 @@ void CreateEditAddrKeyboard(void) {
 
     textRect.mWidth = 0x1c;
     textRect.mHeight = 0x14;
-    gEditAddrKeyboard = (EditAddrKeyboard *) AllocZeroedExpHeapBlock(0x6c, 4);
+    gEditAddrKeyboard = (EditAddrKeyboard *) AllocZeroedExpHeapBlock(sizeof(*gEditAddrKeyboard), 4);
     gEditAddrKeyboard->mInput = EDIT_ADDR_KEYBOARD_INPUT_NOT_READY;
     gEditAddrKeyboard->mCursorKeyIndex = 0;
     gEditAddrKeyboard->mRemoveCharEnabled = 1;

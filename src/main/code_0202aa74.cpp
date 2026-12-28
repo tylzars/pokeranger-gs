@@ -138,7 +138,7 @@ void CEnvEffectStorm::Setup(void *setupData) {
     InitQuad(&quad, 0);
     mGroupCount = 4;
     mParticleCount = 8;
-    mGroups = (struct StormParticleGroup *) AllocMemory(mGroupCount * 0x4c8, 4);
+    mGroups = (struct StormParticleGroup *) AllocMemory(mGroupCount * sizeof(*mGroups), 4);
     group = mGroups;
     for (groupIndex = 0; groupIndex < mGroupCount; groupIndex++) {
         group->mUnused00 = 0;

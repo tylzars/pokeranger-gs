@@ -14,7 +14,7 @@ void CreateShareWork(s32 context) {
         return;
     }
     CreateShareCommandTable(context);
-    work = AllocMemory(0x3d0, 4);
+    work = AllocMemory(sizeof(*work), 4);
     gShareWork = work;
     MI_CpuFill8(work, 0, sizeof(*work));
     gShareWork->mUnused20 = 0x32;

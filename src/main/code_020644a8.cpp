@@ -21,7 +21,7 @@ void CTouchEmulation::Update(s32 frames) {
     u32 coordinate;
 
     CTutorialObject::Update(frames);
-    sample = (TPData *) &gTouchInput.mEmulator.mSampleX;
+    sample = &gTouchInput.mEmulator.mSample;
     sample->validity = TOUCH_VALIDITY_INVALID;
     sample->touch = 0;
     flags = mObjectFlags;
@@ -39,7 +39,7 @@ void CTouchEmulation::Update(s32 frames) {
 }
 
 void CTutorialObject::ClearTouch() {
-    TPData *sample = (TPData *) &gTouchInput.mEmulator.mSampleX;
+    TPData *sample = &gTouchInput.mEmulator.mSample;
     s32 validity = TOUCH_VALIDITY_INVALID;
     s32 touch = 0;
     sample->validity = validity;

@@ -20,7 +20,7 @@ void CreateLinkLevel(s32 row) {
     if (gLinkLevel) {
         return;
     }
-    linkLevel = (struct LinkLevel *) AllocZeroedExpHeapBlock(0xc, 4);
+    linkLevel = (struct LinkLevel *) AllocZeroedExpHeapBlock(sizeof(*linkLevel), 4);
     gLinkLevel = linkLevel;
     linkLevel->mImageRow = row;
     gLinkLevel->mOamEntry = CreateOamEntryFromNceImage(0, gLinkLevelImages[row].mImages[0]);

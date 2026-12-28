@@ -95,7 +95,7 @@ void CreateEditKeyboard(void) {
 
     textRect.mWidth = 0x11;
     textRect.mHeight = 0x12;
-    keyboard = (EditKeyboard *) AllocZeroedExpHeapBlock(0x128, 4);
+    keyboard = (EditKeyboard *) AllocZeroedExpHeapBlock(sizeof(*keyboard), 4);
     gEditKeyboard = keyboard;
     keyboard->mInput = EDIT_KEYBOARD_INPUT_NOT_READY;
     keyIndex = 0;

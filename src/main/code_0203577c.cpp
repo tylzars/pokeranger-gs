@@ -47,7 +47,7 @@ void CEnvEffectVolcano::Reset() {
     mUnused3CC = 0x20;
     mDepthCount = mParticleCount;
     mUnusedParticleBuffer = (u8 *) AllocMemory(mParticleCount * 0xc, 4);
-    mVolcanoParticles = (struct VolcanoParticle *) AllocMemory(mParticleCount * 0x3c, 4);
+    mVolcanoParticles = (struct VolcanoParticle *) AllocMemory(mParticleCount * sizeof(*mVolcanoParticles), 4);
 }
 
 void CEnvEffectVolcano::Setup(void *data) {

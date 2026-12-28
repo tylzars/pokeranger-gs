@@ -33,7 +33,7 @@ void CreateEdit(void) {
     s32 secondaryPairFirst;
     s32 secondaryPairSecond;
 
-    gEdit = (Edit *) AllocZeroedExpHeapBlock(0x2c, 4);
+    gEdit = (Edit *) AllocZeroedExpHeapBlock(sizeof(*gEdit), 4);
     GetSecondaryMenuPair(&secondaryPairFirst, &secondaryPairSecond);
     if (secondaryPairFirst == 0) {
         CopyApWorkSsid(gEdit->mText);

@@ -44,8 +44,8 @@ void CEnvEffectPokemonTeleport::Reset() {
     } while (zeroOrIndex < 4);
     mParticleCount = 2;
     mDepthCount = 2;
-    mParticles = (struct EffectParticle *) AllocMemory(mParticleCount * 0x60, 4);
-    mParticleSprites = (struct EffectSprite *) AllocMemory(mParticleCount * 0x60, 4);
+    mParticles = (struct EffectParticle *) AllocMemory(mParticleCount * sizeof(*mParticles), 4);
+    mParticleSprites = (struct EffectSprite *) AllocMemory(mParticleCount * sizeof(*mParticleSprites), 4);
 }
 
 void CEnvEffectPokemonTeleport::Setup(void *data) {

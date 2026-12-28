@@ -68,7 +68,7 @@ s32 RunValueRecordsRequest(ValueRecordsRequest *req) {
         ReleaseEssidEntryLists();
         return -1;
     }
-    gRequestPacketBuffer = CallEssidAllocFunction(0x5f8);
+    gRequestPacketBuffer = CallEssidAllocFunction(sizeof(*gRequestPacketBuffer));
     if (gRequestPacketBuffer == NULL) {
         req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
         ReleaseEssidEntryLists();
@@ -246,7 +246,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                     ReleaseEssidEntryLists();
                     return -1;
                 }
-                gScannedEssidList = CallEssidAllocFunction(0x58);
+                gScannedEssidList = CallEssidAllocFunction(sizeof(*gScannedEssidList));
                 if (gScannedEssidList == NULL) {
                     req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
                     ReleaseEssidEntryLists();

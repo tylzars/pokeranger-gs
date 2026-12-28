@@ -109,7 +109,7 @@ s32 CreateSvcLoc(void *(*alloc)(char *, s32), void (*freeFunc)(char *, void *, s
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    gSvcLocWork = alloc("ALLOC intwork", 0x1c20);
+    gSvcLocWork = alloc("ALLOC intwork", sizeof(*gSvcLocWork));
     if (gSvcLocWork == NULL) {
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
