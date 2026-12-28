@@ -6,6 +6,7 @@
 #include "graphics_hardware_startup.h"
 #include "code_0207638c.h"
 #include "code_02079d64.h"
+#include "g3_inlines.h"
 
 struct TexturePalette *gWhitePalette;
 PalettePool gPalettePool;
@@ -66,7 +67,7 @@ void PalettePool::Init(s32 banks) {
     mFirstBlock = mBlocks;
     mUsedBlockMask = 1;
     plttData.mExtendedPlt = 0;
-    plttData.mFmt = 3;
+    plttData.mFmt = G3_TEX_FORMAT_PLTT16;
     plttData.mRawData = gWhitePaletteColors;
     plttData.mSzByte = 0x20;
     gWhitePalette = CreatePalette(&plttData, TRUE);

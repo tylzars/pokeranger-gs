@@ -38,42 +38,42 @@ void CBGText::SetupBg(s32 bgNumber, s32 screenBase, s32 charBase) {
 
     mBg = bgNumber;
     switch (bgNumber) {
-        case 0:
+        case BG_MAIN_0:
             reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | (screenBase << 8) | (charBase << 2);
             planes0 = GX_GetVisiblePlane();
             GX_SetVisiblePlane(planes0 | GX_PLANEMASK_BG0);
             break;
-        case 1:
+        case BG_MAIN_1:
             reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (screenBase << 8) | (charBase << 2);
             planes1 = GX_GetVisiblePlane();
             GX_SetVisiblePlane(planes1 | GX_PLANEMASK_BG1);
             break;
-        case 2:
+        case BG_MAIN_2:
             reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (screenBase << 8) | (charBase << 2);
             planes2 = GX_GetVisiblePlane();
             GX_SetVisiblePlane(planes2 | GX_PLANEMASK_BG2);
             break;
-        case 3:
+        case BG_MAIN_3:
             reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (screenBase << 8) | (charBase << 2);
             planes3 = GX_GetVisiblePlane();
             GX_SetVisiblePlane(planes3 | GX_PLANEMASK_BG3);
             break;
-        case 4:
+        case BG_SUB_0:
             reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | (screenBase << 8) | (charBase << 2);
             planes4 = GXS_GetVisiblePlane();
             GXS_SetVisiblePlane(planes4 | GX_PLANEMASK_BG0);
             break;
-        case 5:
+        case BG_SUB_1:
             reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | (screenBase << 8) | (charBase << 2);
             planes5 = GXS_GetVisiblePlane();
             GXS_SetVisiblePlane(planes5 | GX_PLANEMASK_BG1);
             break;
-        case 6:
+        case BG_SUB_2:
             reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (screenBase << 8) | (charBase << 2);
             planes6 = GXS_GetVisiblePlane();
             GXS_SetVisiblePlane(planes6 | GX_PLANEMASK_BG2);
             break;
-        case 7:
+        case BG_SUB_3:
             reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | (screenBase << 8) | (charBase << 2);
             planes7 = GXS_GetVisiblePlane();
             GXS_SetVisiblePlane(planes7 | GX_PLANEMASK_BG3);

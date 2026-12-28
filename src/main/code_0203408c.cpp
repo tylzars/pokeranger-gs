@@ -31,7 +31,7 @@ void CEnvEffectFilter::Setup(void *data) {
         mMaterial.mColor = setup->mColor;
         mMaterial.mAlpha = setup->mAlpha;
     } else {
-        mMaterial.mColor = 0x7fff;
+        mMaterial.mColor = COLOR15_WHITE;
         mMaterial.mAlpha = 0x1e;
     }
     CEnvEffectFilterBase::SetupFilter(setup);

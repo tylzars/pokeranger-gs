@@ -685,7 +685,7 @@ void CActor::Reset() {
     actor->mDrawImp.mPaletteNumber = -1;
     actor->mDrawImp.mDrawFlags = 0;
     actor->mDrawImp.mPolygonId = 0;
-    actor->mDrawImp.mColor = 0x7fff;
+    actor->mDrawImp.mColor = COLOR15_WHITE;
     actor->mDrawImp.mOutlineColor = 0x7fff;
     actor->mDrawImp.mOwnsTexture = 0;
     actor->mDrawImp.mAngle = 0;

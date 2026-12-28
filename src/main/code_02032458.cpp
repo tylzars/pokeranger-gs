@@ -73,7 +73,7 @@ void CEnvEffectGimickStorm::Setup(void *data) {
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = materialRecord->mAlpha;
     mMaterial.mPolygonFlags = 0;
-    mMaterial.mColor = 0x7fff;
+    mMaterial.mColor = COLOR15_WHITE;
     InitMaterial(&mMaterial);
     mQuad.mUnused00 = 0;
     mQuad.mUnused02 = 0;
@@ -266,7 +266,7 @@ void CEnvEffectGimickStorm::InitParticles(s32 unused) {
     particle = mParticles;
     while (i < mParticleCount) {
         sprite->mAlpha = 0x10;
-        sprite->mColor = 0x7fff;
+        sprite->mColor = COLOR15_WHITE;
         sprite->mX = i % 0xa * 0x24 + ((randomX = 0x7fff & RandFromContext16(&gRandContext, 0)) % 0x10 - 8);
         sprite->mY = ((i & 0xfff0) >> 4) * 0xc - 0x100;
         sprite->mPositionX = sprite->mX + mViewX << 0xc;

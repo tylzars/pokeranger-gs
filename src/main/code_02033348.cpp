@@ -90,7 +90,7 @@ void CEnvEffectPrimTri::Setup(void *data) {
     material->mPaletteIndex = 0;
     material->mAlpha = setup->mAlpha;
     material->mPolygonFlags = 0;
-    material->mColor = 0x7fff;
+    material->mColor = COLOR15_WHITE;
     InitAlphaRampHold(setup->mAlpha, &mAlphaRamp);
     InitMaterial(&mMaterial);
     triangleCount = setup->mTriangleCount;

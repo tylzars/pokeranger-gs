@@ -35,11 +35,6 @@ void StartEditFadeIn(void);
 
 void UpdateEdit(void);
 
-// Keeps everything but the effect bits and the affine index.
-#define OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK 0xc1fffcff
-
-#define OAM_ENTRY_EFFECT_HIDDEN 0x200
-
 enum {
     EDIT_RESULT_CANCELED,
     EDIT_RESULT_CONFIRMED,

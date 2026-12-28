@@ -54,7 +54,7 @@ void CDownloadMissionEndScene::LoadResource() {
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     mBgFiles.Unload();
-    mBgFiles.mBg = 4;
+    mBgFiles.mBg = BG_SUB_0;
     mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_COMMON_UPPER_BG_CHARS, NULL);
     mBgFiles.LoadFile(&mBgFiles.mScreenFile, FILE_COMMON_UPPER_BG_SCREEN, NULL);
     mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_COMMON_UPPER_BG_PALETTE, NULL);

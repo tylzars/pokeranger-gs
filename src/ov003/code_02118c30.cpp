@@ -104,7 +104,7 @@ void CStaffrollContext::InitBase(CScene *scene) {
     mEnvEffectManage->FillEffects();
     {
         struct BgFiles bgFiles;
-        bgFiles.mBg = 4;
+        bgFiles.mBg = BG_SUB_0;
         bgFiles.LoadFile(&bgFiles.mCharFile, FILE_STAFFROLL_BG_CHARS, NULL);
         bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_STAFFROLL_BG_PALETTE, NULL);
         bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_STAFFROLL_BG_SCREEN, NULL);
@@ -115,7 +115,7 @@ void CStaffrollContext::InitBase(CScene *scene) {
         bgFiles.UnloadCharFile();
         bgFiles.UnloadScreenFile();
         bgFiles.UnloadPaletteFile();
-        bgFiles.mBg = 5;
+        bgFiles.mBg = BG_SUB_1;
         bgFiles.LoadFile(&bgFiles.mCharFile, FILE_STAFFROLL_LOGO_CHARS, NULL);
         bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_STAFFROLL_LOGO_PALETTE, NULL);
         bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_STAFFROLL_LOGO_SCREEN, NULL);

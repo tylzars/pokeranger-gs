@@ -135,13 +135,13 @@ void CFieldScene::LoadResource() {
     } else if (mPrevSceneId == SCENE_ID_SIGN) {
         s32 signValue;
         switch (gSignSceneData.GetSignIndex()) {
-            case 0:
-            case 1:
-            case 2:
+            case PLAYER_RIDE_RAIKOU:
+            case PLAYER_RIDE_ENTEI:
+            case PLAYER_RIDE_SUIKUN:
                 ChangeState(FIELD_STATE_RIDE_POKEMON);
                 isRideAfterSign = TRUE;
                 break;
-            case 3:
+            case PLAYER_RIDE_RATYS:
                 signValue = gSignSceneData.GetSignScore();
                 gSaveData.GetBlock()->mRideScore = signValue;
                 mContext->SetScriptFunction("sRideRatys", FALSE, 0);
@@ -196,15 +196,15 @@ void CFieldScene::LoadResource() {
     gFieldMapDataManage.ReadMapDataWrapper(mapId, params);
     if (isRideAfterSign) {
         switch (gSignSceneData.GetSignIndex()) {
-            case 0:
+            case PLAYER_RIDE_RAIKOU:
                 params->mRideFileId =
                     gSaveData.GetPlayerSex() ? FILE_FIELD_RIDE_RAIKOU_GIRL_ACTOR : FILE_FIELD_RIDE_RAIKOU_BOY_ACTOR;
                 break;
-            case 1:
+            case PLAYER_RIDE_ENTEI:
                 params->mRideFileId =
                     gSaveData.GetPlayerSex() ? FILE_FIELD_RIDE_ENTEI_GIRL_ACTOR : FILE_FIELD_RIDE_ENTEI_BOY_ACTOR;
                 break;
-            case 2:
+            case PLAYER_RIDE_SUIKUN:
                 params->mRideFileId =
                     gSaveData.GetPlayerSex() ? FILE_FIELD_RIDE_SUIKUN_GIRL_ACTOR : FILE_FIELD_RIDE_SUIKUN_BOY_ACTOR;
                 break;

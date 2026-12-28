@@ -16,7 +16,7 @@ void WcmEditScanExParam(const void *bssid, const u8 *essid, u32 option) {
 
     WCM_UpdateOption(option);
     gWcmWork->mScanExParam.mScanBuf = gWcmWork->mRecvBuf;
-    gWcmWork->mScanExParam.mScanBufSize = 0x400;
+    gWcmWork->mScanExParam.mScanBufSize = WIRELESS_SCAN_BUFFER_MAX_SIZE;
     gWcmWork->mScanExParam.mChannelList = (1 << WcmGetNextScanChannel(0)) >> 1;
     scanTime = gWcmWork->mMaxScanTime;
     if (scanTime == 0) {

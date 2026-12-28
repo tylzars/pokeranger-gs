@@ -215,22 +215,22 @@ void CEnvEffectSnow::SubmitDraw(IDrawableListener *listener) {
 
 void CEnvEffectSnow::InitParticles(s32 unused) {
     switch (mEffectId) {
-        case 0x19:
+        case ENV_EFFECT_SNOW_SPARSE:
             mParticleCount = 0x28;
             break;
-        case 0x13:
+        case ENV_EFFECT_SNOW:
             mParticleCount = 0x60;
             break;
-        case 0x1a:
+        case ENV_EFFECT_SNOW_SLANTED_LIGHT:
             mParticleCount = 0x30;
             break;
-        case 0x1b:
+        case ENV_EFFECT_SNOW_SLANTED_MEDIUM:
             mParticleCount = 0x40;
             break;
-        case 0x1c:
+        case ENV_EFFECT_SNOW_SLANTED_HEAVY:
             mParticleCount = 0x70;
             break;
-        case 0x14:
+        case ENV_EFFECT_SNOW_SLANTED_HEAVIEST:
             mParticleCount = 0x88;
             break;
         default:
@@ -249,7 +249,7 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
             mMaxAlpha = 0x10;
         }
         particle->mAlpha = mMaxAlpha;
-        particle->mColor = 0x7fff;
+        particle->mColor = COLOR15_WHITE;
         particle->mScreenX = i % 16 * 0x12 + ((RandGlobal16(0) & 0x7fff) % 16 - 8);
         if (mEffectId == ENV_EFFECT_SNOW || mEffectId == ENV_EFFECT_SNOW_SPARSE) {
             particle->mScreenY = ((i & 0xfff0) >> 4) * 0x28;
@@ -274,16 +274,16 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
         }
         s32 angle;
         switch (mEffectId) {
-            case 0x14:
+            case ENV_EFFECT_SNOW_SLANTED_HEAVIEST:
                 angle = ANGLE_DOWN_RIGHT;
                 break;
-            case 0x1a:
+            case ENV_EFFECT_SNOW_SLANTED_LIGHT:
                 angle = 0x3555;
                 break;
-            case 0x1b:
+            case ENV_EFFECT_SNOW_SLANTED_MEDIUM:
                 angle = 0x2ccd;
                 break;
-            case 0x1c:
+            case ENV_EFFECT_SNOW_SLANTED_HEAVY:
                 angle = 0x2aab;
                 break;
             default:
@@ -293,16 +293,16 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
         particle->mVelocityX = FX_Mul(speed, FX_SinCosTable_[(angle >> 4) * 2 + 1]);
         particle->mVelocityY = FX_Mul(speed, FX_SinCosTable_[(angle >> 4) * 2]);
         switch (mEffectId) {
-            case 0x14:
+            case ENV_EFFECT_SNOW_SLANTED_HEAVIEST:
                 angle = 0x6aab;
                 break;
-            case 0x1a:
+            case ENV_EFFECT_SNOW_SLANTED_LIGHT:
                 angle = ANGLE_DOWN_LEFT;
                 break;
-            case 0x1b:
+            case ENV_EFFECT_SNOW_SLANTED_MEDIUM:
                 angle = 0x5b06;
                 break;
-            case 0x1c:
+            case ENV_EFFECT_SNOW_SLANTED_HEAVY:
                 angle = 0x5555;
                 break;
             default:

@@ -53,7 +53,7 @@ void CFieldStationedActorDataManage::LoadStationedData(s32 tableIndex) {
     for (u32 i = 0; i < gStationedFileCounts[tableIndex]; i++) {
         data = FindOrLoadData(gStationedFileTables[tableIndex][i].mX, -1, gStationedFileTables[tableIndex][i].mY, 0, 0,
                               0, 0, 0, 0);
-        if (gStationedFileTables[tableIndex][i].mX == 0x18dc) {
+        if (gStationedFileTables[tableIndex][i].mX == FILE_SHADOW_ACTOR) {
             mShadowData = data;
         }
     }

@@ -515,7 +515,7 @@ _ZN9OamBuffer6UploadEv kind:function(arm,size=0x34) addr:0x0200baa8
 _ZN9OamBuffer10StoreCacheEv kind:function(arm,size=0x1c) addr:0x0200badc
 _ZN9OamBuffer14ReserveEntriesEP14OamReservationii kind:function(arm,size=0x48) addr:0x0200baf8
 _ZN9OamBuffer17ClearReservationsEv kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$2841 kind:function(arm,size=0x28) addr:0x0200bb50 local
+__arraydtor$2851 kind:function(arm,size=0x28) addr:0x0200bb50 local
 _ZN12CTextureBase11SetCharDataEP19NNSG2dCharacterDatai kind:function(arm,size=0x44) addr:0x0200bb78
 _Z18SetTextureCharDataP8CTextureP19NNSG2dCharacterDatai kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture9SetupVramEP18TexVramManagerWorkiii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -5820,13 +5820,13 @@ gDisplaySystem kind:bss addr:0x020aa7a0
 @2345 kind:bss(size=0xc) addr:0x020aa7a4 local
 gUnusedSceneState kind:bss(size=0x9) addr:0x020aa7b0
 @2219 kind:bss(size=0xc) addr:0x020aa7bc local
-@2842 kind:bss addr:0x020aa7c8 local
+@2852 kind:bss addr:0x020aa7c8 local
 gScreenOamBuffers kind:bss(size=0x830) addr:0x020aa7d4
 gRampTexture kind:bss addr:0x020ab004
 @2339 kind:bss addr:0x020ab008 local
 gTexturePool kind:bss(size=0x210) addr:0x020ab014
 gWhitePalette kind:bss addr:0x020ab224
-@2377 kind:bss addr:0x020ab228 local
+@2459 kind:bss addr:0x020ab228 local
 gPalettePool kind:bss(size=0x210) addr:0x020ab234
 @2245 kind:bss addr:0x020ab444 local
 gDLChainProcessor kind:bss(size=0x24) addr:0x020ab450

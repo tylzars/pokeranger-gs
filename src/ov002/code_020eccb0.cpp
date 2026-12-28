@@ -85,7 +85,7 @@ void FieldButtonManage::Update(CFieldContext *context) {
     self = this;
     padKey = gKeyInput.GetPadKey();
     pressedKeys = padKey->mPressed & PAD_ALL_MASK;
-    downKeys = padKey->mDown & 0x2fff;
+    downKeys = padKey->mDown & PAD_ALL_MASK;
     releasedKeys = padKey->mReleased & PAD_ALL_MASK;
     repeatKeys = padKey->mRepeat & PAD_ALL_MASK;
     activeKeys = pressedKeys | downKeys | releasedKeys | repeatKeys;

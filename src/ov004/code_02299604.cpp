@@ -12,6 +12,7 @@
 #include "code_0229ff20.h"
 #include "code_022a01b4.h"
 #include "code_022a02d8.h"
+#include "code_02271c74.h"
 
 const char gHttpBoundaryTemplate[] = "--t9Sf4yfjf1RtvDu3AA";
 u8 gHttpEntropy[0x20];
@@ -74,14 +75,14 @@ struct HttpRequest *CreateHttpRequest(char *url, s32 method, char *body, s32 bod
         goto failed;
     }
     schemeLength = 7;
-    request->mPort = 0x50;
+    request->mPort = DWC_HTTP_PORT;
     if (CompareHttpStringNoCase(url, "http://", schemeLength) != 0) {
         if (CompareHttpStringNoCase(url, "https://", 8) != 0) {
             gHttpError = HTTP_ERROR_URL;
             goto failed;
         }
         request->mUseSsl = TRUE;
-        request->mPort = 0x1bb;
+        request->mPort = DWC_HTTPS_PORT;
         schemeLength = 8;
     }
     urlLength -= schemeLength;

@@ -423,7 +423,7 @@ void CEnvEffectFlyBoost::Reset() {
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = 0x1f;
     mMaterial.mPolygonFlags = 0;
-    mMaterial.mColor = 0x7fff;
+    mMaterial.mColor = COLOR15_WHITE;
     InitMaterial(&mMaterial);
     SetFollowsCamera(TRUE);
     mDrawSortKey = 0x806;
@@ -577,7 +577,7 @@ void CEnvEffectFlyBoost::ResetRay(s32 index) {
     ray->mAngle = mAnglePerRay * index;
     ray->mAngle = ray->mAngle + RandFromContext16S32(&gRandContext, mAnglePerRay);
     ray->mAngle = ray->mAngle;
-    ray->mColor = 0x7fff;
+    ray->mColor = COLOR15_WHITE;
 }
 
 s32 CEnvEffectFlyBoost::SetupDraw(s32 depth, struct Vec2 *camera) {

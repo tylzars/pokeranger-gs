@@ -956,7 +956,7 @@ void CCaptureContext::InitResultBG() {
     mResultBG.mDepth = 1;
     mResultBG.mDrawSortKey = 1;
     gCaptureBG.mDrawSortKey = 0;
-    mResultBG.mColor = 0x7fff;
+    mResultBG.mColor = COLOR15_WHITE;
     if (mResultBG.mLoadState == CAPTURE_BG_STATE_READY) {
         mResultBG.BuildCommandLists();
     }

@@ -250,7 +250,7 @@ void CSignMemoInputState::InitBgAndActors(CSignMemoContext *context, s32 actorCo
     CActor *backActor;
 
     gCaptureBG.Load(FILE_SIGN_MEMO_INPUT_BG_CHARS, FILE_SIGN_MEMO_INPUT_BG_PALETTE);
-    gCaptureBG.mColor = 0x7fff;
+    gCaptureBG.mColor = COLOR15_WHITE;
     if (gCaptureBG.mLoadState == CAPTURE_BG_STATE_READY) {
         gCaptureBG.BuildCommandLists();
     }

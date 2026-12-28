@@ -31,7 +31,7 @@ s32 CompareList(WMBssDesc *bssdesc, s32 num, ACSL *list) {
     s32 checkResult;
     u16 ssidLength;
 
-    if (bssdesc->mSsidLength == 0x20) {
+    if (bssdesc->mSsidLength == WIRELESS_SSID_MAX_LENGTH) {
         checkResult = DWCi_AC_CheckNintendoSSID(bssdesc);
         if (checkResult > 0) {
             return checkResult;

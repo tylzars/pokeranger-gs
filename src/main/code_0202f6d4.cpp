@@ -412,11 +412,11 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
     if (mEffectId == ENV_EFFECT_MAP_PAIR_STRETCHED || mEffectId == ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
         CEnvEffectBase::SetVisible(FALSE, -1);
         if (mEffectId == ENV_EFFECT_MAP_PAIR_UNSTRETCHED) {
-            mMaterial.mPolygonFlags = 0x800;
+            mMaterial.mPolygonFlags = GX_POLYGON_ATTR_MISC_XLU_DEPTH_UPDATE;
         }
     }
     if (mEffectId == ENV_EFFECT_CHAPTER_38_PULSING_PRIM) {
-        mMaterial.mPolygonFlags = 0x800;
+        mMaterial.mPolygonFlags = GX_POLYGON_ATTR_MISC_XLU_DEPTH_UPDATE;
     }
     if (mEffectId == ENV_EFFECT_SKY_SHOT_CHARGE || mEffectId == ENV_EFFECT_SKY_RAY_GROUP_THIRD ||
         mEffectId == ENV_EFFECT_CHAPTER_38_PULSING_PRIM) {

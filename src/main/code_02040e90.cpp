@@ -395,21 +395,21 @@ void *CFieldUpperMap::GetVramScreenMap() {
 
     bgNo = mBgFiles.mBg;
     switch (bgNo) {
-        case 0:
+        case BG_MAIN_0:
             return G2_GetBG0ScrPtr();
-        case 1:
+        case BG_MAIN_1:
             return G2_GetBG1ScrPtr();
-        case 2:
+        case BG_MAIN_2:
             return (void *) G2_GetBG2ScrPtr();
-        case 3:
+        case BG_MAIN_3:
             return (void *) G2_GetBG3ScrPtr();
-        case 4:
+        case BG_SUB_0:
             return G2S_GetBG0ScrPtr();
-        case 5:
+        case BG_SUB_1:
             return G2S_GetBG1ScrPtr();
-        case 6:
+        case BG_SUB_2:
             return (void *) G2S_GetBG2ScrPtr();
-        case 7:
+        case BG_SUB_3:
             return (void *) G2S_GetBG3ScrPtr();
         default:
             return NULL;

@@ -118,22 +118,22 @@ void MessageWindow::InitGraphics(s32 bgNumber, s32 setsPriority) {
     gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0xb3, __FUNCTION__);
     if (setsPriority != 0) {
         switch (mBg) {
-            case 0:
+            case BG_MAIN_0:
                 reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
                 reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0, GX_BLEND_PLANEMASK_BG1, 0x1d, 2);
                 break;
-            case 1:
+            case BG_MAIN_1:
                 reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
                 reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG0, 0x1d, 2);
                 break;
-            case 2:
+            case BG_MAIN_2:
                 reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
                 reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG0, 0x1d, 2);
                 break;
-            case 3:
+            case BG_MAIN_3:
                 reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
                 reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG0, 0x1d, 2);
@@ -141,16 +141,16 @@ void MessageWindow::InitGraphics(s32 bgNumber, s32 setsPriority) {
         }
     } else {
         switch (mBg) {
-            case 0:
+            case BG_MAIN_0:
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0, GX_BLEND_PLANEMASK_BG1, 0x1d, 2);
                 break;
-            case 1:
+            case BG_MAIN_1:
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG0, 0x1d, 2);
                 break;
-            case 2:
+            case BG_MAIN_2:
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG0, 0x1d, 2);
                 break;
-            case 3:
+            case BG_MAIN_3:
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG0, 0x1d, 2);
                 break;
         }
@@ -700,19 +700,19 @@ void MessageWindow::QueueScreenCopy(s32 srcX, s32 srcY, s32 width, u16 height, u
     s32 i;
 
     switch (mBg) {
-        case 0:
+        case BG_MAIN_0:
             type = 8;
             base = (s32) G2_GetBG0ScrPtr();
             break;
-        case 1:
+        case BG_MAIN_1:
             type = 9;
             base = (s32) G2_GetBG1ScrPtr();
             break;
-        case 2:
+        case BG_MAIN_2:
             type = 0xa;
             base = G2_GetBG2ScrPtr();
             break;
-        case 3:
+        case BG_MAIN_3:
             type = 0xb;
             base = G2_GetBG3ScrPtr();
             break;
@@ -751,16 +751,16 @@ void MessageWindow::ReleaseBanner() {
     mBanner.Release();
     bgNumber = mBg;
     switch (bgNumber) {
-        case 0:
+        case BG_MAIN_0:
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG0, GX_BLEND_PLANEMASK_BG1, 0x1d, 2);
             break;
-        case 1:
+        case BG_MAIN_1:
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG0, 0x1d, 2);
             break;
-        case 2:
+        case BG_MAIN_2:
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG0, 0x1d, 2);
             break;
-        case 3:
+        case BG_MAIN_3:
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG0, 0x1d, 2);
             break;
     }

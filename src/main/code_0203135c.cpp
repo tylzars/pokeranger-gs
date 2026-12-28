@@ -73,7 +73,7 @@ void CEnvEffectAvalanche::Setup(void *data) {
     mMaterial.mPaletteIndex = zero;
     mMaterial.mAlpha = 0x1e;
     mMaterial.mPolygonFlags = 0;
-    mMaterial.mColor = 0x7fff;
+    mMaterial.mColor = COLOR15_WHITE;
     InitMaterial(&mMaterial);
     mQuad.mUnused00 = 0;
     mQuad.mUnused02 = 2;
@@ -99,7 +99,7 @@ void CEnvEffectAvalanche::Setup(void *data) {
     mUntexturedMaterial.mTexture = NULL;
     mUntexturedMaterial.mTexturePalette = NULL;
     mUntexturedMaterial.mAlpha = 0x1f;
-    mUntexturedMaterial.mColor = 0x7fff;
+    mUntexturedMaterial.mColor = COLOR15_WHITE;
     mMaterial.mPolygonId = 0x20;
     mUntexturedQuad.mUnused00 = 0;
     mUntexturedQuad.mUnused02 = 2;
@@ -125,7 +125,7 @@ void CEnvEffectAvalanche::Setup(void *data) {
     mTrailMaterial.mTexture = mTextures[1];
     mTrailMaterial.mTexturePalette = mTexturePalettes[1];
     mTrailMaterial.mPolygonId = 0x1f;
-    mTrailMaterial.mColor = 0x7fff;
+    mTrailMaterial.mColor = COLOR15_WHITE;
     mUntexturedQuad.mUnused00 = 0;
     mTrailQuad.mUnused02 = 2;
     mTrailQuad.mBufferSize = GetQuadBufferSize(count);
@@ -321,7 +321,7 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
     angle = RandGlobal16(0x10) << 0xd;
     for (i = 0; i < 0x40; i++) {
         sprite->mAlpha = 0x1f;
-        sprite->mColor = 0x7fff;
+        sprite->mColor = COLOR15_WHITE;
         sprite->mScaleX = FIXED12_UNIT;
         sprite->mScaleY = FIXED12_UNIT;
         particle->mVelocity.mX = gZeroVector.mX;
@@ -379,7 +379,7 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
     RandGlobal16(0);
     for (i = 0; i < 0x40; i++) {
         trailSprite->mAlpha = 0x1f;
-        trailSprite->mColor = 0x7fff;
+        trailSprite->mColor = COLOR15_WHITE;
         trailSprite->mScaleX = FIXED12_UNIT;
         trailSprite->mScaleY = FIXED12_UNIT;
         trailSprite->mPresent = FALSE;

@@ -13,7 +13,7 @@ u8 GetConnectType(ACWORK *work) {
     apType = 0;
     if (work->mDuplicateFlag == 0) {
         matchCount = apType;
-        if (bssDesc->mSsidLength == 0x20) {
+        if (bssDesc->mSsidLength == WIRELESS_SSID_MAX_LENGTH) {
             apType = DWCi_AC_CheckNintendoSSID(bssDesc);
             if (apType > 0) {
                 matchCount++;

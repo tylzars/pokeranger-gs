@@ -954,28 +954,28 @@ void MenuManager::SetBgScroll(s32 screen, s32 bgNumber, s32 x, s32 y) {
     menuScreen->mBgScrolls[bgNumber].mScrollX = x * FIXED12_UNIT;
     menuScreen->mBgScrolls[bgNumber].mScrollY = y * FIXED12_UNIT;
     switch (bgNumber + screen * 4) {
-        case 0:
+        case BG_MAIN_0:
             reg_G2_BG0OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
-        case 1:
+        case BG_MAIN_1:
             reg_G2_BG1OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
-        case 2:
+        case BG_MAIN_2:
             reg_G2_BG2OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
-        case 3:
+        case BG_MAIN_3:
             reg_G2_BG3OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
-        case 4:
+        case BG_SUB_0:
             reg_G2S_DB_BG0OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
-        case 5:
+        case BG_SUB_1:
             reg_G2S_DB_BG1OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
-        case 6:
+        case BG_SUB_2:
             reg_G2S_DB_BG2OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
-        case 7:
+        case BG_SUB_3:
             reg_G2S_DB_BG3OFS = (x & 0x1ff) | ((y << 0x10) & 0x1ff0000);
             break;
     }
@@ -1294,28 +1294,28 @@ void MenuManager::UpdateBgScrolls() {
                     s32 scrollX = menuScreen->mBgScrolls[bgNumber].mScrollX;
                     s32 scrollY = menuScreen->mBgScrolls[bgNumber].mScrollY >> 0xc;
                     switch (bgNumber + bgBase) {
-                        case 0:
+                        case BG_MAIN_0:
                             reg_G2_BG0OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
-                        case 1:
+                        case BG_MAIN_1:
                             reg_G2_BG1OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
-                        case 2:
+                        case BG_MAIN_2:
                             reg_G2_BG2OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
-                        case 3:
+                        case BG_MAIN_3:
                             reg_G2_BG3OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
-                        case 4:
+                        case BG_SUB_0:
                             reg_G2S_DB_BG0OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
-                        case 5:
+                        case BG_SUB_1:
                             reg_G2S_DB_BG1OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
-                        case 6:
+                        case BG_SUB_2:
                             reg_G2S_DB_BG2OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
-                        case 7:
+                        case BG_SUB_3:
                             reg_G2S_DB_BG3OFS = (0x1ff & (scrollX >> 0xc)) | (scrollY << 0x10) & 0x1ff0000;
                             break;
                     }

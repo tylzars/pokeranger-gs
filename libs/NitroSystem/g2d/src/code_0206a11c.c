@@ -126,7 +126,7 @@ void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *animCtrl) {
     animCtrl->mReverse = 0;
     animCtrl->mActive = 1;
     animCtrl->mCurrentTime = 0;
-    animCtrl->mSpeed = 0x1000;
+    animCtrl->mSpeed = FIXED12_UNIT;
     animCtrl->mOverriddenPlayMode = CELL_ANIM_PLAY_FROM_SEQUENCE;
     animCtrl->mPAnimSequence = 0;
 }

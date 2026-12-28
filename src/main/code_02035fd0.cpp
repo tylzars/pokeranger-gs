@@ -18,7 +18,7 @@ void CEnvEffectRuinThunderFilter::Setup(void *data) {
     mEffectId = setup->mEffectId;
     InitAlphaRamp(&gRuinThunderFlashRamp, &mAlphaRamp);
     mMaterial.mAlpha = 1;
-    mMaterial.mColor = 0x7fff;
+    mMaterial.mColor = COLOR15_WHITE;
     CEnvEffectFilterBase::SetupFilter(setup);
     if (setup->mState == 5) {
         mState = RUIN_THUNDER_STATE_DARKEN;
@@ -47,7 +47,7 @@ void CEnvEffectRuinThunderFilter::Advance() {
         case RUIN_THUNDER_STATE_DARK_WAIT:
             if (self->mFlashDelayTimer == 0) {
                 InitAlphaRamp(&gRuinThunderStartFlashRamp, &self->mAlphaRamp);
-                self->mMaterial.mColor = 0x7fff;
+                self->mMaterial.mColor = COLOR15_WHITE;
                 self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
                 self->mState = RUIN_THUNDER_STATE_START_FLASH;
             }
@@ -70,7 +70,7 @@ void CEnvEffectRuinThunderFilter::Advance() {
                 self->mFlashDelayTimer = delay - 1;
             } else {
                 InitAlphaRamp(&gRuinThunderFlashRamp, &self->mAlphaRamp);
-                self->mMaterial.mColor = 0x7fff;
+                self->mMaterial.mColor = COLOR15_WHITE;
                 self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
                 self->mState = RUIN_THUNDER_STATE_FLASH;
             }

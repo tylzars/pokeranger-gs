@@ -15,7 +15,7 @@ void DGT_Hash1GetDigest_R(void *digest, DGTHash1Context *ctx) {
     lowBits = bitLength;
     highBits = bitLength >> 32;
     DGT_Hash1SetSource(ctx, gHash1Padding, 1);
-    blockOffset = ctx->mLength & 0x3f;
+    blockOffset = ctx->mLength & HASH_BLOCK_OFFSET_MASK;
     space = 0x40 - blockOffset;
     if (space < 8) {
         MI_CpuFill8(ctx->mBuffer8 + blockOffset, 0, space);

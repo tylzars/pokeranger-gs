@@ -33,7 +33,7 @@ void CRetryScene::LoadResource() {
     gScreenFaders.SetMinBrightness(1);
     struct BgFiles bgFiles;
     bgFiles.Unload();
-    bgFiles.mBg = 4;
+    bgFiles.mBg = BG_SUB_0;
     bgFiles.LoadFile(&bgFiles.mCharFile, FILE_COMMON_UPPER_BG_CHARS, NULL);
     bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_COMMON_UPPER_BG_SCREEN, NULL);
     bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_COMMON_UPPER_BG_PALETTE, NULL);

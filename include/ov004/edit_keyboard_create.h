@@ -7,12 +7,12 @@ typedef struct TaskEntry TaskEntry;
 struct ObjTextCanvas;
 
 static inline void ClearOamAffine(OamEntry *entry) {
-    entry->mAttr01 = entry->mAttr01 & 0xc1fffcff;
+    entry->mAttr01 = entry->mAttr01 & OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK;
 }
 
 static inline void GetOamPosition(const OamEntry *entry, u32 *x, u32 *y) {
-    *x = (entry->mAttr01 & 0x1ff0000) >> 16;
-    *y = entry->mAttr01 & 0xff;
+    *x = (entry->mAttr01 & OAM_ENTRY_X_POSITION_MASK) >> 16;
+    *y = entry->mAttr01 & OAM_ENTRY_Y_POSITION_MASK;
 }
 
 static inline void SetOamPosition(OamEntry *entry, s32 x, s32 y) {

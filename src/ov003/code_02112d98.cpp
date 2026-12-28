@@ -149,11 +149,11 @@ void CSkyUpperFreeFlight::NopScreen() {}
 void CSkyUpperFreeFlight::UpdateAfterVBlank() {}
 
 void CSkyUpperFreeFlight::LoadScreenFiles(s32 markerFileId) {
-    mBgFiles[1].mBg = 5;
+    mBgFiles[1].mBg = BG_SUB_1;
     mBgFiles[1].LoadFile(&mBgFiles[1].mCharFile, FILE_SKY_FREE_FLIGHT_BG_CHARS, NULL);
     mBgFiles[1].LoadFile(&mBgFiles[1].mPaletteFile, FILE_SKY_FREE_FLIGHT_BG_PALETTE, NULL);
     mBgFiles[1].LoadFile(&mBgFiles[1].mScreenFile, FILE_SKY_FREE_FLIGHT_BG_SCREEN, NULL);
-    mBgFiles[0].mBg = 4;
+    mBgFiles[0].mBg = BG_SUB_0;
     mBgFiles[0].LoadFile(&mBgFiles[0].mScreenFile, FILE_SKY_FREE_FLIGHT_OVERLAY_SCREEN, NULL);
     LoadObjFileSet(0, markerFileId);
     LoadObjFileSet(1, FILE_SKY_FREE_FLIGHT_PLACE_MARKER_ANIMS);

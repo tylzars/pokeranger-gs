@@ -61,7 +61,7 @@ void CPlayerSelectScene::InitGraphics() {
 void CPlayerSelectScene::LoadResource() {
     struct BgFiles bgFiles;
     gBinaryFileLoadManage->SetAsync(0, "PlayerSelectScene.cpp", 0x8f, __FUNCTION__);
-    bgFiles.mBg = 2;
+    bgFiles.mBg = BG_MAIN_2;
     bgFiles.LoadFile(&bgFiles.mCharFile, FILE_PLAYER_SELECT_BG_CHARS, NULL);
     bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_PLAYER_SELECT_BG_SCREEN, NULL);
     bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_PLAYER_SELECT_BG_PALETTE, NULL);
@@ -72,7 +72,7 @@ void CPlayerSelectScene::LoadResource() {
     bgFiles.UnloadCharFile();
     bgFiles.UnloadScreenFile();
     bgFiles.UnloadPaletteFile();
-    bgFiles.mBg = 5;
+    bgFiles.mBg = BG_SUB_1;
     bgFiles.LoadFile(&bgFiles.mCharFile, FILE_COMMON_UPPER_BG_CHARS, NULL);
     bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_COMMON_UPPER_BG_SCREEN, NULL);
     bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_COMMON_UPPER_BG_PALETTE, NULL);

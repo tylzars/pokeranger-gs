@@ -151,7 +151,7 @@ void SignRecognizer::Init(s32 patternFileId, s32 nameFileId) {
     gRenderer.Init();
     gFieldCaptureLine.Clear();
     gFieldCaptureLine.mDrawSortKey = 0x1000;
-    gFieldCaptureLine.mColor = 0x7fff;
+    gFieldCaptureLine.mColor = COLOR15_WHITE;
     SumTexVramBlockSizes();
     Stop();
     InitMarkers();

@@ -51,7 +51,7 @@ void CSkyMenuState::StartLoad() {
     text = &menu->mText;
     text->InitBoxes(1);
     menu->mText.InitBox(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, FONT_FILE_15, 0);
-    menu->mBgFiles.mBg = 3;
+    menu->mBgFiles.mBg = BG_MAIN_3;
     menu->mBgFiles.LoadFile(&menu->mBgFiles.mCharFile, FILE_SKY_MENU_BG_CHARS, NULL);
     menu->mBgFiles.LoadFile(&menu->mBgFiles.mPaletteFile, FILE_SKY_MENU_BG_PALETTE, NULL);
     menu->mBgFiles.LoadFile(&menu->mBgFiles.mScreenFile, FILE_SKY_MENU_BG_SCREEN, NULL);
@@ -330,7 +330,8 @@ void CSkyMenuState::ListPlaces() {
 
             placeRow = GetSkyPlaceRow(&gSkyPlaceTable, placeId);
 
-            if (placeRow->mAreaIndex != 0x20 || saveData->GetSaveValue(SAVE_VALUE_SKY_MOUNT_LAYUDA_SHOWN)) {
+            if (placeRow->mAreaIndex != SKY_PLACE_AREA_SAVE_GATED ||
+                saveData->GetSaveValue(SAVE_VALUE_SKY_MOUNT_LAYUDA_SHOWN)) {
                 SkyPlaceAreaIndex areaIndex = (SkyPlaceAreaIndex) placeRow->mAreaIndex;
                 if (saveData->GetBlock()->mAreaFlags[areaIndex] == 1) {
                     mPlaces[mPlaceCount].mPlaceId = placeId;

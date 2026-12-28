@@ -19,28 +19,28 @@ void *CBGText::GetBgCharPtr(s32 bgNumber) {
     void *ret = NULL;
 
     switch (bgNumber) {
-        case 0:
+        case BG_MAIN_0:
             ret = G2_GetBG0CharPtr();
             break;
-        case 1:
+        case BG_MAIN_1:
             ret = G2_GetBG1CharPtr();
             break;
-        case 2:
+        case BG_MAIN_2:
             ret = (void *) G2_GetBG2CharPtr();
             break;
-        case 3:
+        case BG_MAIN_3:
             ret = (void *) G2_GetBG3CharPtr();
             break;
-        case 4:
+        case BG_SUB_0:
             ret = G2S_GetBG0CharPtr();
             break;
-        case 5:
+        case BG_SUB_1:
             ret = G2S_GetBG1CharPtr();
             break;
-        case 6:
+        case BG_SUB_2:
             ret = (void *) G2S_GetBG2CharPtr();
             break;
-        case 7:
+        case BG_SUB_3:
             ret = (void *) G2S_GetBG3CharPtr();
             break;
     }
@@ -51,28 +51,28 @@ u16 *CBGText::GetBgScrPtr(s32 bgNumber) {
     u16 *ret = NULL;
 
     switch (bgNumber) {
-        case 0:
+        case BG_MAIN_0:
             ret = (u16 *) G2_GetBG0ScrPtr();
             break;
-        case 1:
+        case BG_MAIN_1:
             ret = (u16 *) G2_GetBG1ScrPtr();
             break;
-        case 2:
+        case BG_MAIN_2:
             ret = (u16 *) G2_GetBG2ScrPtr();
             break;
-        case 3:
+        case BG_MAIN_3:
             ret = (u16 *) G2_GetBG3ScrPtr();
             break;
-        case 4:
+        case BG_SUB_0:
             ret = (u16 *) G2S_GetBG0ScrPtr();
             break;
-        case 5:
+        case BG_SUB_1:
             ret = (u16 *) G2S_GetBG1ScrPtr();
             break;
-        case 6:
+        case BG_SUB_2:
             ret = (u16 *) G2S_GetBG2ScrPtr();
             break;
-        case 7:
+        case BG_SUB_3:
             ret = (u16 *) G2S_GetBG3ScrPtr();
             break;
     }
@@ -101,10 +101,11 @@ void SetOamAttributes(OamEntry *entry, s32 count, s32 priority, s32 attr0Mode, s
         entry->mAttr2 = (entry->mAttr2 & ~0xc00) | (priority << 0xa);
         entry->mAttr01 = (entry->mAttr01 & ~0xc00) | (attr0Mode << 0xa);
         entry->mAttr2 = (entry->mAttr2 & ~0xf000) | (paletteIndex << 0xc);
-        if (affineBits != 0x100 && affineBits != 0x300) {
-            entry->mAttr01 = (entry->mAttr01 & 0xc1fffcff) | affineBits;
+        if (affineBits != OAM_ENTRY_EFFECT_AFFINE && affineBits != OAM_ENTRY_EFFECT_AFFINE_BOTH_BITS) {
+            entry->mAttr01 = (entry->mAttr01 & OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK) | affineBits;
         } else {
-            entry->mAttr01 = (entry->mAttr01 & 0xc1fffcff) | affineBits | (matrixIndex << 0x19);
+            entry->mAttr01 =
+                (entry->mAttr01 & OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK) | affineBits | (matrixIndex << 0x19);
         }
         if (setBit12 != 0) {
             entry->mAttr01 |= 0x1000;

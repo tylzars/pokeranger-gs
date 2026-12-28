@@ -560,8 +560,8 @@ BOOL CFieldPlayer::IsFootStepAnim() {
             case FILE_FIELD_PLAYER_GIRL_ACTOR:
                 animMask |= 0x40000;
                 break;
-            case 0x6a2:
-            case 0x6ad:
+            case FILE_FIELD_PLAYER_UNDERSEA_BOY_ACTOR:
+            case FILE_FIELD_PLAYER_UNDERSEA_GIRL_ACTOR:
                 animMask |= 1;
                 break;
         }

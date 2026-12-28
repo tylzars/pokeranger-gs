@@ -68,7 +68,7 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             (mActorManage.GetActor(1))->Disable();
             GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             GXS_SetVisiblePlane(GX_PLANEMASK_BG2);
-            gFieldCaptureLine.mColor = 0x7fff;
+            gFieldCaptureLine.mColor = COLOR15_WHITE;
             fader->StartFadeIn(0, 0xf, FADE_COLOR_BLACK);
             fader->StartFadeIn(1, 0xf, FADE_COLOR_BLACK);
             mState = SIGN_MEMO_STEP_RESULT_FADE_IN;

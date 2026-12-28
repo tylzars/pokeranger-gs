@@ -327,7 +327,7 @@ void DemoMenu::LoadBg() {
     s32 index;
 
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x208 | 0x4400;
-    mBgFiles.mBg = 3;
+    mBgFiles.mBg = BG_MAIN_3;
     mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_DEMO_MENU_BG_CHARS, NULL);
     mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_DEMO_MENU_BG_PALETTE, NULL);
     mBgFiles.LoadFile(&mBgFiles.mScreenFile,

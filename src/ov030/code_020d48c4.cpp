@@ -152,7 +152,7 @@ void CSignMemoRegisterState::LoadBackgrounds() {
     bgFiles.UploadScreenMap(0, 0, 0);
     bgFiles.UploadPalette(0, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x84;
-    bgFiles.mBg = 5;
+    bgFiles.mBg = BG_SUB_1;
     bgFileId = gSignMemoParamTable.GetBgFileId((*&gSignMemoContextObject).mSignIndex);
     if (bgFileId > 0) {
         bgFiles.LoadFile(&bgFiles.mCharFile, bgFileId, NULL);

@@ -85,7 +85,7 @@ void CEnvEffectSpot::Setup(void *data) {
     mMaterial.mFlipMode = G3_TEX_FLIP_NONE;
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = setup->mAlpha;
-    mMaterial.mPolygonFlags = 0x800;
+    mMaterial.mPolygonFlags = GX_POLYGON_ATTR_MISC_XLU_DEPTH_UPDATE;
     mMaterial.mColor = 0x7ed6;
     InitMaterial(&mMaterial);
     quad.mUnused02 = 2;
@@ -142,7 +142,7 @@ void CEnvEffectSpot::SubmitDraw(IDrawableListener *listener) {
                     mMaterial.mPolygonFlags = 0;
                 } else {
                     mMaterial.mAlpha = 1;
-                    mMaterial.mPolygonFlags = 0x800;
+                    mMaterial.mPolygonFlags = GX_POLYGON_ATTR_MISC_XLU_DEPTH_UPDATE;
                 }
                 BuildMaterial(&mMaterial);
                 DC_FlushRange(mMaterialList, mMaterialListSize);

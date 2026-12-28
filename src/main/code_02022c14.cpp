@@ -514,7 +514,7 @@ s32 EnvEffectManage::AddParamPrim(EnvEffectParams *params, s32 returnsIndex) {
     block.mAnimRecords[0] = &mAnimTable->mRecords[block.mParamRecord->mAnimIndex];
     block.mAnimRecords[1] = &mAnimTable->mRecords[block.mParamRecord->mFadeOutAnimIndex];
     block.mAnimRecords[3] = &mAnimTable->mRecords[33];
-    if (params->mColor != 0x7fff) {
+    if (params->mColor != COLOR15_WHITE) {
         block.mColor = params->mColor;
     } else {
         block.mColor = block.mParamRecord->mRed | (block.mParamRecord->mGreen << 5) | (block.mParamRecord->mBlue << 10);
@@ -3481,7 +3481,7 @@ void EnvEffectManage::InitPools() {
         setup.mTextures[i] = 0;
         setup.mTexturePalettes[i] = 0;
     }
-    setup.mColor = 0x7fff;
+    setup.mColor = COLOR15_WHITE;
     setup.mParamRecord = mParamTable->mRecords;
     setup.mAnimRecord = &mAnimTable->mRecords[setup.mParamRecord->mAnimIndex];
     setup.mAnimRecords[0] = &mAnimTable->mRecords[setup.mParamRecord->mAnimIndex];

@@ -205,7 +205,7 @@ void SkyControls::UpdateInput() {
     CTouchPanel *touch = gTouchInput.GetTouchPanel();
     s32 touchPressed;
     u16 pressed = padKey->mPressed & PAD_BUTTON_MASK;
-    u16 held = padKey->mDown & 0x2fff;
+    u16 held = padKey->mDown & PAD_ALL_MASK;
     s32 touchDown;
     s32 touchX;
     s32 touchY;

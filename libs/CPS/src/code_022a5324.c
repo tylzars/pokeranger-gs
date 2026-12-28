@@ -411,7 +411,7 @@ s32 ComputeParsedItemCheckFlags(HttpsState *httpsState) {
             sha1Input = httpsState->mDigestStart;
             CPSi_sha1_calc(&httpsState->mScratchHash20, sha1Input, httpsState->mDigestEnd - sha1Input);
             CPSi_sha1_result(&httpsState->mScratchHash20, httpsState->mRangeDigest);
-            httpsState->mRangeDigestLength = 0x14;
+            httpsState->mRangeDigestLength = SHA1_DIGEST_SIZE;
             break;
         default:
             return flags | 3;

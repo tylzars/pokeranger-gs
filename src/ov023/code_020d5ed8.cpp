@@ -8,6 +8,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02079d64.h"
 #include "mi_memory.h"
+#include "bg_numbers.h"
 
 // The largest screen for each size setting: width, height and the setting.
 const WaterBackgroundScreenSize gWaterBackgroundScreenSizes[4] = {
@@ -121,15 +122,15 @@ void WaterBackground::LoadBg(s32 bgPlane, s32 fileId, s32 screen) {
     firstFileId = !screenData->mColorMode ? 0 : 1;
     screenSize = FindScreenSize(gWaterBackgroundScreenSizes, screenData->mWidth, screenData->mHeight);
     switch (bgPlane) {
-        case 1:
+        case BG_MAIN_1:
             reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (screenSize << 0xe) | (firstFileId << 7) | 0x200 |
                             (mNextCharBase << 2) | 0x2000;
             break;
-        case 2:
+        case BG_MAIN_2:
             reg_G2_BG2CNT =
                 (reg_G2_BG2CNT & 0x43) | (screenSize << 0xe) | (firstFileId << 7) | 0x400 | (mNextCharBase << 2);
             break;
-        case 3:
+        case BG_MAIN_3:
             reg_G2_BG3CNT =
                 (reg_G2_BG3CNT & 0x43) | (screenSize << 0xe) | (firstFileId << 7) | 0x600 | (mNextCharBase << 2);
             break;

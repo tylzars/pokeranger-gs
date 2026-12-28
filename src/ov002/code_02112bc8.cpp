@@ -61,7 +61,7 @@ void CCommuTextPrimitive::Init() {
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = mAlpha;
     mMaterial.mPolygonFlags = 0;
-    mMaterial.mColor = 0x7fff;
+    mMaterial.mColor = COLOR15_WHITE;
     CreateMaterialCommands(&mMaterial);
     mQuad.mBufferSize = 0x40;
     mQuad.mTexT = mQuad.mTexS = 0;

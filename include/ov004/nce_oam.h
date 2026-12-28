@@ -48,11 +48,6 @@ void SetOamRangePriority(OamRange *range, s32 index, u32 priority);
 }
 #endif
 
-// OamEntry effect values that take an affine index.
-#define OAM_ENTRY_EFFECT_AFFINE 0x100
-#define OAM_ENTRY_EFFECT_AFFINE_BOTH_BITS 0x300
-// Keeps everything but the priority bits of OamEntry.mAttr2.
-#define OAM_ENTRY_NOT_PRIORITY_MASK 0xfffff3ff
 // One image of an NCE file: the number of its OAM entries and the offset of the entry data; the file starts with one of
 // these per image index.
 typedef struct NceImage {

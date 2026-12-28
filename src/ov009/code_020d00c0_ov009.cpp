@@ -974,7 +974,7 @@ void CDictionaryScene::LoadPicture(s32 fileId) {
     if (mPictureFileId == fileId) {
         return;
     }
-    mBgFiles.mBg = 7;
+    mBgFiles.mBg = BG_SUB_3;
     mBgFiles.LoadFile(&mBgFiles.mCharFile, fileId, NULL);
     DC_StoreAll();
     mBgFiles.UploadChars(0, 0x6200000, 0);

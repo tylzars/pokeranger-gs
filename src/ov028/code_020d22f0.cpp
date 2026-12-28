@@ -336,7 +336,7 @@ BOOL CDemoContext::UpdateNoInputFrames() {
 
     panel = &gTouchInput.mDirect;
     mNoInputFrames = mNoInputFrames + 1;
-    if ((u16) (gKeyInput.mPad.mDown & 0x2fff) != 0) {
+    if ((u16) (gKeyInput.mPad.mDown & PAD_ALL_MASK) != 0) {
         mNoInputFrames = 0;
     } else if (panel->mDown != 0) {
         mNoInputFrames = 0;

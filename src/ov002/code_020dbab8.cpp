@@ -1931,8 +1931,8 @@ void CFieldTargetClearState::SpawnClearEffect(s32 effectId, struct Vec2 position
     params.mDrawOrder = (position.mY >> 0xc) + 0x80 + mFadeSortOffsetY;
     params.mStartDelay = delay;
     switch (effectId) {
-        case 0xb8:
-        case 0xb9:
+        case ENV_EFFECT_CLEAR_BY_SIDE_BELOW:
+        case ENV_EFFECT_CLEAR_BY_SIDE_ABOVE:
             if ((GetPokemonSide() & 2) == 0) {
                 params.mEffectId = ENV_EFFECT_CLEAR_FROM_ABOVE;
             } else {

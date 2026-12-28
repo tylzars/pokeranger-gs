@@ -2449,9 +2449,9 @@ gTextCanvasNftrNames kind:data(any) addr:0x022b2cc4
 @860 kind:data(any) addr:0x022b2ccc local
 @859 kind:data(any) addr:0x022b2cdc local
 @861 kind:data(any) addr:0x022b2cec local
-@1183 kind:data(any) addr:0x022b2cfc local
-@1184 kind:data(byte[9]) addr:0x022b2d04 local
-@1297 kind:data(byte[15]) addr:0x022b2d10 local
+@1216 kind:data(any) addr:0x022b2cfc local
+@1217 kind:data(byte[9]) addr:0x022b2d04 local
+@1330 kind:data(byte[15]) addr:0x022b2d10 local
 @1371 kind:data(byte[5]) addr:0x022b2d20 local
 @1372 kind:data(byte[6]) addr:0x022b2d28 local
 @1373 kind:data(byte[6]) addr:0x022b2d30 local

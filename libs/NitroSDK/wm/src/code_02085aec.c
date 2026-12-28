@@ -1,5 +1,6 @@
 #include "code_02085aec.h"
 #include "code_020846d0.h"
+#include "code_020858dc.h"
 
 // Ends the parent (command 9). Needs state 7.
 int WM_EndParent(WirelessMessageCallback callback) {
@@ -30,7 +31,7 @@ s32 WM_StartScan(WirelessMessageCallback callback, ScanParam *param) {
     if (param->mScanBuf == 0) {
         return WIRELESS_RESULT_BAD_INPUT;
     }
-    if (param->mChannel < 1 || param->mChannel > 14) {
+    if (param->mChannel < 1 || param->mChannel > WIRELESS_CHANNEL_MAX) {
         return WIRELESS_RESULT_BAD_INPUT;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_BEGIN_SEARCH, callback);

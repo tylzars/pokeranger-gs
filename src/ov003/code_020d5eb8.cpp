@@ -91,12 +91,12 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                 mPlayer = FindOwnPlayer();
                 CollectPokemonRows();
                 mSpinBgFiles.Unload();
-                mSpinBgFiles.mBg = 7;
+                mSpinBgFiles.mBg = BG_SUB_3;
                 mSpinBgFiles.LoadFile(&mSpinBgFiles.mCharFile, FILE_CAPTURE_SPIN_BG_CHARS, 0);
                 mSpinBgFiles.LoadFile(&mSpinBgFiles.mScreenFile, FILE_CAPTURE_SPIN_BG_SCREEN, 0);
                 mSpinBgFiles.LoadFile(&mSpinBgFiles.mPaletteFile, FILE_CAPTURE_SPIN_BG_PALETTE, 0);
                 mBackBgFiles.Unload();
-                mBackBgFiles.mBg = 5;
+                mBackBgFiles.mBg = BG_SUB_1;
                 mBackBgFiles.LoadFile(&mBackBgFiles.mCharFile, FILE_CAPTURE_TIME_BG_CHARS, 0);
                 mBackBgFiles.LoadFile(&mBackBgFiles.mScreenFile, FILE_CAPTURE_TIME_BG_SCREEN, 0);
                 mBackBgFiles.LoadFile(&mBackBgFiles.mPaletteFile, FILE_CAPTURE_TIME_BG_PALETTE, 0);

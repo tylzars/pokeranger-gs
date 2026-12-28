@@ -192,7 +192,7 @@ s32 StartUsbApScan(void (*callback)()) {
         return -1;
     }
     WORK->mScanExParam.mScanBuf = WORK->mScanBuf;
-    WORK->mScanExParam.mScanBufSize = 0x400;
+    WORK->mScanExParam.mScanBufSize = WIRELESS_SCAN_BUFFER_MAX_SIZE;
     WORK->mScanExParam.mChannelList = WM_GetAllowedChannel();
     WORK->mScanExParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
     WORK->mScanExParam.mScanType = 1;

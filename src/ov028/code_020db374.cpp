@@ -33,7 +33,7 @@ void LoadDemoBlinkingMessage(DemoBlinkingMessage *message) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e04;
     struct BgFiles bgFiles;
-    bgFiles.mBg = 2;
+    bgFiles.mBg = BG_MAIN_2;
     bgFiles.LoadFile(&bgFiles.mCharFile, FILE_DEMO_BLINKING_MESSAGE_BG_CHARS, NULL);
     bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_DEMO_BLINKING_MESSAGE_BG_PALETTE, NULL);
     bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_DEMO_BLINKING_MESSAGE_BG_SCREEN, NULL);
@@ -47,7 +47,7 @@ void LoadDemoBlinkingMessage(DemoBlinkingMessage *message) {
     bgFiles.UploadScreenMap(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0x800, 0);
     bgFiles.UploadPalette(0, 0x120, 0x20);
-    bgFiles.mBg = 4;
+    bgFiles.mBg = BG_SUB_0;
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0x800, 0);

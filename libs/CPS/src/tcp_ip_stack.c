@@ -1368,7 +1368,7 @@ void dispatch_tcp(IpHeader *ipHeader, TcpHeader *tcpHeader, s32 length) {
     if (check_tcpudpsum(tcpHeader, length, ipHeader, IP_PROTOCOL_TCP) != FALSE) {
         return;
     }
-    length -= (tcpHeader->mDataOffset & 0xf0) / 4;
+    length -= (tcpHeader->mDataOffset & DATA_OFFSET_FIELD_MASK) / 4;
     switch (tcpHeader->mFlags & (SEGMENT_FLAG_FIN | SEGMENT_FLAG_SYN | SEGMENT_FLAG_RST | SEGMENT_FLAG_ACK)) {
         case SEGMENT_FLAG_SYN:
             if (tcpHeader->mFlags & (SEGMENT_FLAG_PSH | SEGMENT_FLAG_URG)) {

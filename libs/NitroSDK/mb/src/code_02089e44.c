@@ -596,7 +596,7 @@ s32 MB_Init(u8 *buffer, MBUserInfo *user, s32 ggid, s32 tgid, s32 dmaNo) {
         gnameCursor++;
     } while (j < 16);
     MI_CpuCopy8(user, &parentWork->mUser, sizeof(MBUserInfo));
-    if (user->mNameLength < 10) {
+    if (user->mNameLength < MULTIBOOT_USER_NAME_LENGTH) {
         parentWork->mUser.mName[user->mNameLength] = 0;
     }
     wirelessWork->mSendDataSize = MULTIBOOT_PARENT_SEND_DATA_SIZE;

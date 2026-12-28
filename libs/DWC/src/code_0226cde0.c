@@ -9,7 +9,7 @@ s32 FindApTypeBySsid(WMBssDesc *bssdesc, ACWORK *work) {
     s32 typeOrCount;
     u16 ssidLength;
 
-    if (bssdesc->mSsidLength == 0x20) {
+    if (bssdesc->mSsidLength == WIRELESS_SSID_MAX_LENGTH) {
         typeOrCount = DWCi_AC_CheckNintendoSSID(bssdesc);
         if (typeOrCount > 0) {
             return typeOrCount;

@@ -240,7 +240,7 @@ void CCapturePlayer::LoadActors() {
     mLineStartPoint.SetPaletteNumber(playerIndex);
     mPenPoint.SetPaletteNumber(playerIndex);
     mStylerLine.SetActorData(lineData);
-    mStylerLine.mColor = 0x7fff;
+    mStylerLine.mColor = COLOR15_WHITE;
     mStylerLine.SetPaletteNumber(playerIndex);
     if (!mContext->IsSinglePlay()) {
         mChargeMarker.SetData(lineData, NULL);
@@ -339,9 +339,9 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
         case 3:
             break;
         case CAPTURE_PLAYER_KIND_OWN:
-            mStylerLine.mColor = 0x7fff;
+            mStylerLine.mColor = COLOR15_WHITE;
             mStylerLine.mIsOwnLine = TRUE;
-            mCircle.mColor = 0x7fff;
+            mCircle.mColor = COLOR15_WHITE;
             if (mContext->IsSinglePlay() != 0) {
                 CopyEntryValues();
                 mCommandSerial = 0;
@@ -2827,7 +2827,7 @@ s32 CCapturePlayer::SetComboCount(s32 count) {
     s32 comboCount;
     s32 maxCombo;
 
-    mStylerLine.mColor = 0x7fff;
+    mStylerLine.mColor = COLOR15_WHITE;
     if (mContext->IsSinglePlay() != 0 && (mComboCount = count) > 0x63) {
         mComboCount = 0x63;
     }

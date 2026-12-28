@@ -234,7 +234,7 @@ void CEnvEffectVolcano::InitParticles(s32 isDelayed) {
     index = 0;
     {
         for (; index < mParticleCount; index++) {
-            particle->mColor = 0x7fff;
+            particle->mColor = COLOR15_WHITE;
             random = RandGlobal16(0) & 0x7fff;
             gridX = index % 0x10 * 0x12;
             particle->mX = gridX + (random % 0x10 - 8);

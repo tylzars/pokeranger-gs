@@ -691,7 +691,7 @@ void CMultiPlayQuestDictionaryScene::LoadPagePicture() {
     if (mPictureFileId == fileId) {
         return;
     }
-    mPictureFiles.mBg = 7;
+    mPictureFiles.mBg = BG_SUB_3;
     mPictureFiles.LoadFile(&mPictureFiles.mCharFile, fileId, 0);
     DC_StoreAll();
     mPictureFiles.UploadChars(0, 0x6200000, 0);

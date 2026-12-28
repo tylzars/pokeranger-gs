@@ -104,7 +104,7 @@ void CEnvEffectEncounter::Setup(void *setupData) {
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = 0x1f;
     mMaterial.mPolygonFlags = 0;
-    mMaterial.mColor = 0x7fff;
+    mMaterial.mColor = COLOR15_WHITE;
     InitMaterial(&mMaterial);
     quad.mUnused02 = 2;
     quad.mUnused00 = 0;

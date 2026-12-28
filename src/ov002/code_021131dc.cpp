@@ -13,6 +13,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_0207638c.h"
 #include "code_020697b0.h"
+#include "g3_inlines.h"
 
 void CCommuTextPrimitive::BuildMaterialCommands(struct EnvEffectMaterial *material) {
     CTexture *texture __attribute__((aligned(4)));
@@ -99,7 +100,7 @@ void CCommuTextPrimitive::CreateTexture() {
     texture = ::new CTexture;
     charData.mW = 0x10;
     charData.mH = 2;
-    charData.mPixelFmt = 3;
+    charData.mPixelFmt = G3_TEX_FORMAT_PLTT16;
     charData.mMappingType = 0;
     charData.mCharacterFmt = 0;
     charData.mSzByte = 0x400;
@@ -119,7 +120,7 @@ void CCommuTextPrimitive::CreateTexture() {
     }
     DC_FlushAll();
     palette = new TexturePalette;
-    paletteData.mFmt = 3;
+    paletteData.mFmt = G3_TEX_FORMAT_PLTT16;
     paletteData.mExtendedPlt = 0;
     paletteData.mSzByte = 0x20;
     paletteData.mRawData = mPaletteColors;

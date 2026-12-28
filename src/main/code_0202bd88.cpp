@@ -67,7 +67,7 @@ void CEnvEffectLenzFlare::InitParticles(s32 unused) {
             flare->mUnused38 = 0;
             flare->mAlpha = 0x1f;
             if (mIsSingle == TRUE) {
-                flare->mColor = 0x7fff;
+                flare->mColor = COLOR15_WHITE;
                 flare->mBaseDistance = -0x4000;
                 InitScaleAnimFromPreset(&gSingleFlareScaleAnim, &flare->mScaleAnim);
                 flare->mScaleAnim.mValues.mIsPingPong = TRUE;
@@ -380,7 +380,7 @@ void CEnvEffectLenzFlare::SubmitDraw(IDrawableListener *listener) {
                     }
                     mMaterials[materialIndex].mColor = flare->mColor;
                     mMaterials[materialIndex].mPolygonId = flare->mPolygonId;
-                    mMaterials[materialIndex].mPolygonFlags = 0x800;
+                    mMaterials[materialIndex].mPolygonFlags = GX_POLYGON_ATTR_MISC_XLU_DEPTH_UPDATE;
                     BuildMaterial(&mMaterials[materialIndex]);
                     MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
                     BuildQuad(&mQuads[materialIndex], 0);

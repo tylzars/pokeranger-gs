@@ -160,7 +160,7 @@ void CSignScene::LoadResource() {
         gCaptureBG.BuildCommandLists();
     }
     CreateActors(0);
-    mBgFiles.mBg = 2;
+    mBgFiles.mBg = BG_MAIN_2;
     mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_SIGN_BG2_CHARS, 0);
     mBgFiles.LoadFile(&mBgFiles.mScreenFile, FILE_SIGN_BG2_SCREEN, 0);
     mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_SIGN_BG2_PALETTE, 0);
@@ -171,7 +171,7 @@ void CSignScene::LoadResource() {
     mBgFiles.UnloadCharFile();
     mBgFiles.UnloadScreenFile();
     mBgFiles.UnloadPaletteFile();
-    mBgFiles.mBg = 3;
+    mBgFiles.mBg = BG_MAIN_3;
     mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_SIGN_BG3_CHARS, 0);
     mBgFiles.LoadFile(&mBgFiles.mScreenFile, FILE_SIGN_BG3_SCREEN, 0);
     mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_SIGN_BG3_PALETTE, 0);
@@ -606,7 +606,7 @@ s32 CSignScene::LoadSignPicture(s32 signIndex) {
             }
         }
     }
-    mBgFiles.mBg = 3;
+    mBgFiles.mBg = BG_MAIN_3;
     mBgFiles.LoadFile(&mBgFiles.mCharFile, picture + (picture << 1) + FILE_SIGN_PICTURE_CHARS_FIRST, 0);
     mBgFiles.LoadFile(&mBgFiles.mScreenFile, picture + (picture << 1) + FILE_SIGN_PICTURE_SCREEN_FIRST, 0);
     mBgFiles.LoadFile(&mBgFiles.mPaletteFile, picture + (picture << 1) + FILE_SIGN_PICTURE_PALETTE_FIRST, 0);

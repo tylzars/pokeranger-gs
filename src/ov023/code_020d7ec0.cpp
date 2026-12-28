@@ -56,7 +56,7 @@ void CWaterUpper::Load() {
     u32 planes;
 
     struct BgFiles bgFiles;
-    bgFiles.mBg = 4;
+    bgFiles.mBg = BG_SUB_0;
     bgFiles.LoadFile(&bgFiles.mCharFile, FILE_WATER_UPPER_BG_CHARS, NULL);
     bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_WATER_UPPER_BG_SCREEN, NULL);
     bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_WATER_UPPER_BG_PALETTE, NULL);
@@ -137,7 +137,7 @@ void LoadWaterInfoText(s32 *messageId) {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x304 | 0xc00;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x304 | 0xc00;
     struct BgFiles bgFiles;
-    bgFiles.mBg = 7;
+    bgFiles.mBg = BG_SUB_3;
     bgFiles.LoadFile(&bgFiles.mCharFile, FILE_WATER_INFO_BG_CHARS, NULL);
     bgFiles.LoadFile(&bgFiles.mScreenFile, FILE_WATER_INFO_BG_SCREEN, NULL);
     bgFiles.LoadFile(&bgFiles.mPaletteFile, FILE_WATER_INFO_BG_PALETTE, NULL);
@@ -154,7 +154,7 @@ void LoadWaterInfoText(s32 *messageId) {
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);
     bgFiles.UploadPalette(0, 0x100, 0);
-    bgFiles.mBg = 3;
+    bgFiles.mBg = BG_MAIN_3;
     bgFiles.UploadChars(0, 0, 0);
     bgFiles.UploadScreenMap(0, 0, 0);
     bgFiles.UploadPalette(0, 0x100, 0);

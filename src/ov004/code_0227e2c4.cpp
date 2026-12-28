@@ -103,7 +103,8 @@ void CreateEditKeyboard(void) {
     do {
         gEditKeyboard->mKeys[keyIndex] = CreateOamEntryFromNceImage(0, 0x34);
         effectKey = gEditKeyboard->mKeys[keyIndex];
-        effectKey->mAttr01 = (effectKey->mAttr01 & 0xc1fffcff) | 0x200;
+        effectKey->mAttr01 =
+            (effectKey->mAttr01 & OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK) | OAM_ENTRY_EFFECT_HIDDEN;
         priorityKey = gEditKeyboard->mKeys[keyIndex];
         keyIndex++;
         priorityKey->mAttr2 = (priorityKey->mAttr2 & ~0xc00) | 0xc00;
@@ -116,7 +117,8 @@ void CreateEditKeyboard(void) {
         extraKeyImage++;
         gEditKeyboard->mExtraKeys[keyIndex] = CreateOamEntryFromNceImage(extraKeyScreen, extraKeyImageIndex);
         effectExtraKey = gEditKeyboard->mExtraKeys[keyIndex];
-        effectExtraKey->mAttr01 = (effectExtraKey->mAttr01 & 0xc1fffcff) | 0x200;
+        effectExtraKey->mAttr01 =
+            (effectExtraKey->mAttr01 & OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK) | OAM_ENTRY_EFFECT_HIDDEN;
         priorityExtraKey = gEditKeyboard->mExtraKeys[keyIndex];
         keyIndex++;
         priorityExtraKey->mAttr2 = (priorityExtraKey->mAttr2 & ~0xc00) | 0xc00;

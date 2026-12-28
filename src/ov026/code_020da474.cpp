@@ -32,7 +32,7 @@ void CMultiPlayDeokisisCheckScene::LoadMenuResource() {
     self->mMessages->FindOrLoad(MESSAGE_FILE_FIELD_SYSTEM);
     gSoundManager.ResetToCommonGroup();
     self->mBgFiles.Unload();
-    self->mBgFiles.mBg = 4;
+    self->mBgFiles.mBg = BG_SUB_0;
     self->mBgFiles.LoadFile(&self->mBgFiles.mCharFile, FILE_COMMON_UPPER_BG_CHARS, 0);
     self->mBgFiles.LoadFile(&self->mBgFiles.mScreenFile, FILE_COMMON_UPPER_BG_SCREEN, 0);
     self->mBgFiles.LoadFile(&self->mBgFiles.mPaletteFile, FILE_COMMON_UPPER_BG_PALETTE, 0);

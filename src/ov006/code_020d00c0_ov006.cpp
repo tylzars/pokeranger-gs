@@ -64,7 +64,7 @@ void CCommuErrorMessageScene::LoadResource() {
     wasAsync = (s64) fileLoader->mIsAsync;
     fileLoader->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
     mBgFiles.Unload();
-    mBgFiles.mBg = 4;
+    mBgFiles.mBg = BG_SUB_0;
     mBgFiles.LoadFile(&mBgFiles.mCharFile, FILE_COMMON_UPPER_BG_CHARS, 0);
     mBgFiles.LoadFile(&mBgFiles.mScreenFile, FILE_COMMON_UPPER_BG_SCREEN, 0);
     mBgFiles.LoadFile(&mBgFiles.mPaletteFile, FILE_COMMON_UPPER_BG_PALETTE, 0);

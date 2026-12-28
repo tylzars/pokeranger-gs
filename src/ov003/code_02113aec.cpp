@@ -32,7 +32,7 @@ void CSkyUpperFreeMap::InitScreen() {
 s32 CSkyUpperFreeMap::LoadScreen() {
     switch (mLoadStep) {
         case SKY_MAP_LOAD_STEP_START:
-            mBgFiles.mBg = 4;
+            mBgFiles.mBg = BG_SUB_0;
             mBgFiles.LoadFile(&mBgFiles.mCharFile, mMapFileId, NULL);
             mBgFiles.LoadFile(&mBgFiles.mPaletteFile, mMapFileId + 1, NULL);
             mBgFiles.LoadFile(&mBgFiles.mScreenFile, mMapFileId + 2, NULL);

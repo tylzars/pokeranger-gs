@@ -8,8 +8,8 @@
 
 void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *ctrl) {
     MIi_CpuClear16(0, &ctrl->mScaleX, 0x18);
-    ctrl->mScaleX = 0x1000;
-    ctrl->mScaleY = 0x1000;
+    ctrl->mScaleX = FIXED12_UNIT;
+    ctrl->mScaleY = FIXED12_UNIT;
 }
 
 void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *cellAnim) {

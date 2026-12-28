@@ -5,6 +5,7 @@
 #include "code_02070dfc.h"
 #include "code_0206a574.h"
 #include "cache_flush_and_invalidate.h"
+#include "main/oam_entry.h"
 
 s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oamIndex, s32 oamLimit,
                                   struct Vec2 *position, s32 affineIndex) {
@@ -220,7 +221,7 @@ void OamBuffer::Clear(s32 clearReserved) {
     i = 0;
     if (count > 0) {
         do {
-            mOam[i].mAttrs[0] = 0x200;
+            mOam[i].mAttrs[0] = OAM_ENTRY_EFFECT_HIDDEN;
             i++;
         } while (i < count);
     }

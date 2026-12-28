@@ -84,7 +84,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                     }
                 } else if (mShowsEntryActor == FALSE) {
                     switch (mActor.mAnimId) {
-                        case 0x10:
+                        case POKEMON_ANIM_SKILL_1_USE:
                             if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.IsAnimEnded()) {
                                 if (!mActor.HasAnim(POKEMON_ANIM_SKILL_1_END)) {
                                     mShowsEntryActor = TRUE;
@@ -93,7 +93,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                                 }
                             }
                             break;
-                        case 0x20:
+                        case POKEMON_ANIM_SKILL_1_END:
                             if (mActor.mAnimPlayer.IsAnimEnded()) {
                                 mShowsEntryActor = TRUE;
                             }

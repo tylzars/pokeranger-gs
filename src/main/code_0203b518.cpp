@@ -79,7 +79,7 @@ void CEnvEffectEmitPrim::Setup(void *data) {
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = setup->mParamRecord->mAlpha;
     mMaterial.mPolygonFlags = 0;
-    mMaterial.mColor = 0x7fff;
+    mMaterial.mColor = COLOR15_WHITE;
     if (mMaterialList == NULL) {
         InitMaterial(&mMaterial);
     } else {

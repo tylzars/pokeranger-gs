@@ -3,15 +3,6 @@
 #include "main/oam_entry.h"
 #include "ov004/edit_keyboard_create.h"
 
-// Bits of OamEntry.mAttr01 (the object attribute 0 half is the low 16 bits, attribute 1 the high 16 bits).
-#define OAM_ENTRY_Y_POSITION_MASK 0xff
-
-#define OAM_ENTRY_X_POSITION_MASK 0x1ff0000
-
-#define OAM_ENTRY_NOT_MODE_MASK 0xfffff3ff
-
-#define OAM_ENTRY_NOT_PALETTE_MASK 0xffff0fff
-
 // The on-screen keys of the Edit screen. Key index of the grid key at a row and column (rows are 12 apart; the last row
 // has 11 keys).
 #define EDIT_KEY(row, col) ((row) * 12 + (col))
