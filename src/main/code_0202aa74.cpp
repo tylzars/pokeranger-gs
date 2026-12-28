@@ -14,9 +14,9 @@ const struct ScaleLimits gStormScaleLimits[1] = {{FIXED12_UNIT, FIXED12_UNIT, FI
 const struct ScaleStepDeltas gStormScaleDeltas[1] = {{-0x33, 0x100, 0, 0}};
 const struct StormSmokeScaleStart gStormAnimValues[1] = {{0xe00, 0xe00, 0xe00, 0x33, 5}};
 
-// non-matching: sched
 CEnvEffectStorm::CEnvEffectStorm() {
-    mUnused218 = mUnused220 = mUnused22C = 0;
+    mUnused22C.mWords[1] = mUnused22C.mWords[0] = 0;
+    mUnused218.mValue = mUnused220.mValue = mUnused22C.mValue;
     mUnused228 = 0;
     mCounter = 0;
     mTextureWidth = 0;

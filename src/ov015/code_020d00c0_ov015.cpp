@@ -570,21 +570,8 @@ void CQuestScene::ClearQuestDetails() {
     mMenuManager.QueueScreenCopy(1, QUEST_UPPER_MENU_COPY_REGION_7_PLAIN);
 }
 
-static inline s32 PrintLabelTextWrapper(MenuManager *menuManager, s32 screen, s32 componentId, const void *text,
-                                        s32 left, s32 top, s32 color, s32 centered, s32 isUppercase) {
-    menuManager->PrintLabelText(screen, componentId, text, left, top, color, centered, isUppercase);
-    return 0;
-}
-
-static inline s32 SetQuestButtonVisible(MenuManager *menuManager, s32 screen, s32 componentId, BOOL isVisible) {
-    menuManager->SetButtonVisible(screen, componentId, isVisible);
-    return 0;
-}
-
-// non-matching: regs, sched
 void CQuestScene::PrintQuestDetails() {
-    s32 areaNumber;
-    s32 *markerPositions;
+    s32 placeNameNumber;
     s32 markerIndex;
     s32 questIndex;
     MessageFiles *messages;
@@ -601,29 +588,33 @@ void CQuestScene::PrintQuestDetails() {
         return;
     }
     s32 regionNumber = gFieldMapDataManage.GetRow(quest->mMapId)->mRegionNumber;
-    areaNumber = gFieldMapDataManage.GetRow(quest->mMapId)->mAreaNumber;
+    placeNameNumber = gFieldMapDataManage.GetRow(quest->mMapId)->mAreaNumber + MSG_PLACE_NAMES_AREA_FIRST;
     mMenuManager.SetExtObjVisible(1, QUEST_UPPER_MENU_QUEST_ICON, TRUE);
-    markerPositions = gQuestMarkerPositions;
     markerIndex = gFieldMapDataManage.GetRow(quest->mMapId)->mAreaNumber << 1;
-    mMenuManager.SetComponentPosition(1, QUEST_UPPER_MENU_PLACE_MARK, markerPositions[markerIndex],
-                                      markerPositions[markerIndex + 1] + 0x38);
-    SetQuestButtonVisible(&mMenuManager, 1, 0, TRUE);
-    PrintLabelTextWrapper(&mMenuManager, 1, 2, messages->GetMessage(MESSAGE_FILE_QUEST_TITLES, mSelectedQuest + 1),
-                          0x58, 2, TEXT_COLOR_WHITE, 1, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 3, (messages->GetMessage(MESSAGE_FILE_QUEST_REQUESTS, mSelectedQuest + 1)),
-                          4, 0, TEXT_COLOR_BROWN, 0, 0);
+    s32 markerY = gQuestMarkerPositions[markerIndex + 1];
+    s32 markerX __attribute__((aligned(4))) = gQuestMarkerPositions[markerIndex];
+    mMenuManager.SetComponentPosition(1, QUEST_UPPER_MENU_PLACE_MARK, markerX, markerY + 0x38);
+    mMenuManager.SetButtonVisible(1, QUEST_UPPER_MENU_PLACE_MARK, TRUE);
+    mMenuManager.PrintLabelText(1, QUEST_UPPER_MENU_TITLE_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_QUEST_TITLES, mSelectedQuest + 1), 0x58, 2,
+                                TEXT_COLOR_WHITE, 1, 0);
+    mMenuManager.PrintLabelText(1, QUEST_UPPER_MENU_REQUEST_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_QUEST_REQUESTS, mSelectedQuest + 1), 4, 0,
+                                TEXT_COLOR_BROWN, 0, 0);
     questIndex = mSelectedQuest;
-    PrintLabelTextWrapper(
-        &mMenuManager, 1, 4,
-        (messages->GetMessage(MESSAGE_FILE_QUEST_PROGRESS, progress + (questIndex + (questIndex << 2) + 1))), 4, 0,
+    mMenuManager.PrintLabelText(
+        1, QUEST_UPPER_MENU_PROGRESS_LABEL,
+        messages->GetMessage(MESSAGE_FILE_QUEST_PROGRESS, progress + (questIndex + (questIndex << 2) + 1)), 4, 0,
         TEXT_COLOR_BROWN, 0, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 5, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 0x30, 1,
-                          TEXT_COLOR_TAN, 1, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 6,
-                          (messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + MSG_PLACE_NAMES_AREA_FIRST)),
-                          0x30, 0, TEXT_COLOR_WHITE, 1, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 7, messages->GetMessage(MESSAGE_FILE_NPC_NAMES, quest->mMessageNumber),
-                          0x23, 1, TEXT_COLOR_WHITE, 1, 0);
+    mMenuManager.PrintLabelText(1, QUEST_UPPER_MENU_REGION_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 0x30, 1, TEXT_COLOR_TAN,
+                                1, 0);
+    mMenuManager.PrintLabelText(1, QUEST_UPPER_MENU_AREA_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, placeNameNumber), 0x30, 0,
+                                TEXT_COLOR_WHITE, 1, 0);
+    mMenuManager.PrintLabelText(1, QUEST_UPPER_MENU_NPC_NAME_LABEL,
+                                messages->GetMessage(MESSAGE_FILE_NPC_NAMES, quest->mMessageNumber), 0x23, 1,
+                                TEXT_COLOR_WHITE, 1, 0);
     mRegionNumber = gFieldMapDataManage.GetRow(quest->mMapId)->mRegionNumber;
     DrawRegion();
 }

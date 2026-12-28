@@ -19,9 +19,9 @@ const struct ScaleLimits gStormSmokeScaleLimits[2] = {{0x200, 0x200, 0x200, 0x39
 const struct StormSmokeScaleStart gStormSmokeScaleStarts[2] = {{0xa00, 0xa00, 0xa00, 0x1b, 0},
                                                                {FIXED12_UNIT, FIXED12_UNIT, FIXED12_UNIT, 0x1b, 0}};
 
-// non-matching: sched
 CEnvEffectStormSmoke::CEnvEffectStormSmoke() {
-    mUnused1DC = mUnused1E4 = mUnused1F0 = 0;
+    mUnused1F0.mWords[1] = mUnused1F0.mWords[0] = 0;
+    mUnused1DC.mValue = mUnused1E4.mValue = mUnused1F0.mValue;
     mUnused1EC = 0;
     mCounter = 0;
     mTextureWidth = 0;

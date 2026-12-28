@@ -25,5 +25,5 @@ __FUNCTION__$4127 kind:data(byte[13]) addr:0x020d1aec local
 _ZTS11CQuestScene kind:data(byte[14]) addr:0x020d1afc weak
 _ZTV11CQuestScene kind:data(any) addr:0x020d1b0c
 gQuestMarkerPositions kind:data(any) addr:0x020d1b4c
-@4579 kind:data(byte[15]) addr:0x020d1d3c local
-@4607 kind:data(byte[5]) addr:0x020d1d4c local
+@4553 kind:data(byte[15]) addr:0x020d1d3c local
+@4581 kind:data(byte[5]) addr:0x020d1d4c local

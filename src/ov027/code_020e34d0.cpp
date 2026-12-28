@@ -444,9 +444,11 @@ void RangerNetButton::Hide() {
     mMenuManager->SetButtonVisible(0, mThirdMarkerId, FALSE);
 }
 
-// non-matching: regs
+// non-matching: order
 void RangerNetButton::QueueCommand(s32 command, s32 delay, struct RangerNetCommandArgs args) {
-    mCommands.PushBackCommand(RangerNetCommand(command, delay, args), DequeTag());
+    const DequeTag &tag = DequeTag();
+
+    mCommands.PushBackCommand(RangerNetCommand(command, delay, args), tag);
 }
 
 void RangerNetButton::RunCommand() {

@@ -275,6 +275,12 @@ struct AlphaRamp {
     /* a */ s16 mLevelPerFrame;
 };
 
+// Two words that are cleared one by one and copied as one value.
+union WordPair {
+    /* 0 */ s32 mWords[2];
+    /* 0 */ s64 mValue;
+};
+
 // SetRectAndPivot pivotMode: the pivot height
 #define ENV_PIVOT_CENTER 0
 #define ENV_PIVOT_BOTTOM 1

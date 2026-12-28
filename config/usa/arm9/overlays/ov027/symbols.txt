@@ -783,8 +783,8 @@ _ZTS15CRangerNetScene kind:data(byte[18]) addr:0x020eaab8 weak
 _ZZ13NewDequeBlockvEs kind:data(byte[26]) addr:0x020eaacc weak
 _ZZ13NewBlockArrayjEs kind:data(byte[26]) addr:0x020eaae8 weak
 _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
-@10091 kind:data(byte[21]) addr:0x020eab7c local
-@10286 kind:data(any) addr:0x020eab94 local
+@10094 kind:data(byte[21]) addr:0x020eab7c local
+@10289 kind:data(any) addr:0x020eab94 local
 @4424 kind:data(byte[13]) addr:0x020eaba8 local
 @3789 kind:data(byte[13]) addr:0x020eabb8 local
 @3790 kind:data(byte[2]) addr:0x020eabc8 local

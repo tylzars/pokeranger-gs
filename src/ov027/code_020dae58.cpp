@@ -2408,15 +2408,17 @@ void CircularDeque::AppendConstRange(const struct CircularDequeConstIterator &so
     CopyConstRange(GetAdvancedCopy(sourceFirst, first), sourceLast, mBuffer);
 }
 
-// non-matching: frame, regs, sched
 s32 **CopyConstRange(struct CircularDequeConstIterator first, struct CircularDequeConstIterator last,
                      s32 **destination) {
-    while (first.mPtr != last.mPtr) {
-        s32 segmentLength = (first.mPtr >= first.mHeadPtr) == (last.mPtr >= last.mHeadPtr)
-                                ? last.mPtr - first.mPtr
-                                : first.mBufferEnd - first.mPtr;
-        destination = MoveElements(first.mPtr, first.mPtr + segmentLength, destination);
-        first.StepForward(segmentLength);
+    s32 **bufferEnd = first.mBufferEnd;
+    CircularDequeConstIterator position = first;
+    s32 **headPtr = position.mHeadPtr;
+
+    while (position.mPtr != last.mPtr) {
+        s32 segmentLength = (position.mPtr >= headPtr) == (last.mPtr >= last.mHeadPtr) ? last.mPtr - position.mPtr
+                                                                                       : bufferEnd - position.mPtr;
+        destination = MoveElements(position.mPtr, position.mPtr + segmentLength, destination);
+        position.StepForward(segmentLength);
     }
     return destination;
 }

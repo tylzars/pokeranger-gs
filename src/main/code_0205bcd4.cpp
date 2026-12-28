@@ -16,8 +16,6 @@ static inline struct SaveBlock *GetSaveBlockOffsetFirst(void) {
     return (struct SaveBlock *) ((gSaveData.mWordOffset << 2) + (s32) gSaveData.mBlock);
 }
 
-s8 *gDefaultNames[2] = {(s8 *) gDefaultNameNatsuya, (s8 *) gDefaultNameNatsumi};
-
 s32 AllocSaveData(void) {
     s32 random;
     s32 offset;
@@ -114,14 +112,11 @@ void SaveData::ResetSaveData() {
     GetSaveBlock()->mWildPokemonStateMapId = -1;
 }
 
-// non-matching: regs, sched
 void SaveData::SetPlayerSexAndDefaultName(s32 sex) {
-    struct SaveBlock *saveBlock;
-    s8 *defaultName;
+    static s8 *defaultNames[2] = {(s8 *) gDefaultNameNatsuya, (s8 *) gDefaultNameNatsumi};
 
-    saveBlock = GetSaveBlock();
-    defaultName = gDefaultNames[sex];
-    saveBlock->mPlayerSex = sex;
+    GetSaveBlock()->mPlayerSex = sex;
+    s8 *defaultName = defaultNames[sex];
     for (u32 charIndex = 0; charIndex < 9; charIndex++) {
         GetSaveBlock()->mPlayerName[charIndex] = *defaultName++;
     }

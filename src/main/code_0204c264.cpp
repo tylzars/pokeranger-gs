@@ -415,7 +415,6 @@ s32 CCommuFieldUpperNormal::UpdatePlayers() {
     return 0;
 }
 
-// non-matching: regs, order
 void CCommuFieldUpperNormal::SetupPlayerSlot(s32 slot, s32 aid) {
     s32 shownAid;
     CMenu *menu = mMenuManager->mScreens[1].mCurrentMenu;
@@ -479,15 +478,18 @@ void CCommuFieldUpperNormal::SetupPlayerSlot(s32 slot, s32 aid) {
         return;
     }
     s32 textLeft;
-    switch (gSaveData.GetLanguage()) {
+    s32 textTop;
+    s32 language = gSaveData.GetLanguage();
+    textLeft = 0;
+    switch (language) {
         case 1:
-            textLeft = 0;
+            textTop = 3;
             break;
         default:
             textLeft = 0;
+            textTop = 3;
             break;
     }
-    s32 textTop = 3;
     if (slot == 0) {
         textTop = 2;
     }

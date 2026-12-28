@@ -557,6 +557,7 @@ src/main/code_02029ac4.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0202aa74.cpp:
+    complete
     .text       start:0x0202aa74 end:0x0202b244
     .rodata     start:0x0209bd80 end:0x0209bdb8
     .data       start:0x020a33b4 end:0x020a3448
@@ -583,6 +584,7 @@ src/main/code_0202cce0.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0202d9c8.cpp:
+    complete
     .text       start:0x0202d9c8 end:0x0202e7b0
     .rodata     start:0x0209bf74 end:0x0209bff8
     .data       start:0x020a3648 end:0x020a36e0
@@ -975,6 +977,7 @@ src/main/code_0204bf6c.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0204c264.cpp:
+    complete
     .text       start:0x0204c264 end:0x0204e524
     .init       start:0x02096288 end:0x020962b4
     .ctor       start:0x020a1bf4 end:0x020a1bf8
@@ -1088,6 +1091,7 @@ src/main/code_0205b578.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0205bcd4.cpp:
+    complete
     .text       start:0x0205bcd4 end:0x0205eb50
     .init       start:0x02096364 end:0x02096388
     .ctor       start:0x020a1c00 end:0x020a1c04

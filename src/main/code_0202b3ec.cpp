@@ -298,7 +298,7 @@ void CEnvEffectEncounter::SubmitDraw(IDrawableListener *listener) {
                             particleScaleX = particle->mScaleX;
                             particleScaleY = particle->mScaleY;
                             drawY = particle->mY + (particle->mOffsetY >> 0xc);
-                            G3_Translate((particle->mOffsetX >> 0xc) + particle->mX, drawY, groupIndex);
+                            G3_Translate(particle->mX + (particle->mOffsetX >> 0xc), drawY, groupIndex);
                             G3_Translate(-(FX_Mul(pivotX, particleScaleX) >> 0xc),
                                          -((s32) (((s64) pivotY * particleScaleY + 0x800) >> 12) >> 0xc), 0);
                             drawScaleY = particle->mScaleY;

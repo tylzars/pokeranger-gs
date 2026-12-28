@@ -234,13 +234,13 @@ public:
 // set, never read
     /* 118 */ s32 mSortEntries[0x40];
 // set, never read
-    /* 218 */ s64 mUnused218;
+    /* 218 */ union WordPair mUnused218;
 // set, never read
-    /* 220 */ s64 mUnused220;
+    /* 220 */ union WordPair mUnused220;
 // set, never read
     /* 228 */ s32 mUnused228;
 // set, never read
-    /* 22c */ s64 mUnused22C;
+    /* 22c */ union WordPair mUnused22C;
     /* 234 */ struct PointS16 mSpiralPoints[48];
     /* 2f4 */ u8 pad_2f4[0x50];
 };

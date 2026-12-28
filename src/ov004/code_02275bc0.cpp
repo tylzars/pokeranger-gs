@@ -121,14 +121,13 @@ void DWC_ProcessInet(void) {
     gInetGlobals.mInetControl->mState = INET_STATE_LINK_LOST;
 }
 
-// non-matching: regs, sched
 s32 DWC_GetInetStatus(void) {
     DWCInetControl *control;
     s32 usbSearchState;
     s32 state;
     s32 acStatus;
-    DWCInetControl *failedControl;
     s32 dmaNo;
+    DWCInetControl *failedControl;
     s32 threadPriority;
     s32 previousError;
 
@@ -180,8 +179,9 @@ s32 DWC_GetInetStatus(void) {
             DWC_InitInetEx(failedControl, dmaNo, 1, (u16) threadPriority);
             InitUsbApSearch(&gInetGlobals.mInetControl->mUsbAp, 1);
             gInetGlobals.mInetControl->mUsbApSearchState = USB_AP_SEARCH_STATE_SEARCHING;
+            s32 newState __attribute__((aligned(4))) = INET_STATE_CONNECTING;
             gInetGlobals.mInetControl->mAcState = 0;
-            return INET_STATE_CONNECTING;
+            return newState;
         }
         previousError = gInetGlobals.mErrorCode;
         if (previousError < acStatus) {

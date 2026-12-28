@@ -162,5 +162,5 @@ gCurrentDoubleScreenContext kind:bss addr:0x020d2b00
 @3056 kind:bss addr:0x020d2b04 local
 gDoubleScreenContextObject kind:bss(size=0x3e0) addr:0x020d2b10
 gUnusedDoubleScreenWords kind:bss(size=0x20) addr:0x020d2ef0
-@3253 kind:bss addr:0x020d2f10 local
+@3255 kind:bss addr:0x020d2f10 local
 gDoubleScreenObjectManage kind:bss(size=0x18) addr:0x020d2f1c

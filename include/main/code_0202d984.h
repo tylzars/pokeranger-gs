@@ -115,13 +115,13 @@ public:
     /* 118 */ s32 mSortEntryCount;
     /* 11c */ struct SmokeSortEntry *mSortEntries[48];
 // set, never read
-    /* 1dc */ s64 mUnused1DC;
+    /* 1dc */ union WordPair mUnused1DC;
 // set, never read
-    /* 1e4 */ s64 mUnused1E4;
+    /* 1e4 */ union WordPair mUnused1E4;
 // set, never read
     /* 1ec */ s32 mUnused1EC;
 // set, never read
-    /* 1f0 */ s64 mUnused1F0;
+    /* 1f0 */ union WordPair mUnused1F0;
     /* 1f8 */ u8 pad_1f8[0x50];
 };
 

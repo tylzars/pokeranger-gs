@@ -286,9 +286,9 @@ static inline const u32 &MaxValue(const u32 &first, const u32 &second) {
 }
 
 static inline s32 **MoveElements(s32 *const *first, s32 *const *last, s32 **dest) {
-    s32 count = last - first;
+    u32 count = last - first;
 
-    memmove(dest, first, count * 4);
+    memmove(dest, first, count * sizeof(s32 *));
     return dest + count;
 }
 

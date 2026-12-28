@@ -191,7 +191,6 @@ struct SaveBlock {
 
 extern const s8 gDefaultNameNatsumi[0xc];
 extern const s8 gDefaultNameNatsuya[0xc];
-extern s8 *gDefaultNames[2];
 
 static inline u8 GetBlockPlayerSex(const struct SaveBlock *saveBlock) {
     return saveBlock->mPlayerSex;
