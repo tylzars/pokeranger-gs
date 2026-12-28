@@ -169,7 +169,7 @@ void CCaptureContext::InitResources() {
         mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_NORMAL);
         outcome->mAddsToParty = TRUE;
         for (i = 0; i < 8; i++) {
-            mBrowserAddList.mPokemonIds[i] = 0xffff;
+            mBrowserAddList.mPokemonIds[i] = POKEMON_ID_NONE;
             mBrowserAddList.mBrowserNumbers[i] = 0xffff;
         }
         mBrowserAddList.mCount = 0;

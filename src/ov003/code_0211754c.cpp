@@ -135,9 +135,9 @@ BOOL CSkyRatiButton::CheckTouch() {
             }
             if (isInside == TRUE) {
                 if (gSaveData.GetPlayerSex() != 0) {
-                    pokemonId = 0xfb;
+                    pokemonId = POKEMON_ID_LATIAS;
                 } else {
-                    pokemonId = 0xfd;
+                    pokemonId = POKEMON_ID_LATIOS;
                 }
                 gSoundManager.StartStreamTwin((gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber, 0x40);
                 return TRUE;

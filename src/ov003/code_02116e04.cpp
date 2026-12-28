@@ -226,7 +226,7 @@ void SetupSkyCapture(CSkyCaptureContext *skyCapture) {
     skyCapture->mNextState = index;
     struct BrowserAddList *addList = &skyCapture->mBrowserAddList;
     do {
-        addList->mPokemonIds[index] = 0xffff;
+        addList->mPokemonIds[index] = POKEMON_ID_NONE;
         addEntry = &addList->mPokemonIds[index];
         index++;
         addEntry[8] = 0xffff;

@@ -1172,7 +1172,7 @@ BOOL CCapturePokemon::HasHitEffect() {
     pokemonId = mPokemonId;
     result = 1;
     otherId = result + 0x300;
-    if (pokemonId != otherId && pokemonId != 0x192) {
+    if (pokemonId != otherId && pokemonId != POKEMON_ID_DEOXYS_OTHER) { // otherId is POKEMON_ID_DEOXYS
         result = 0;
     }
     return result;

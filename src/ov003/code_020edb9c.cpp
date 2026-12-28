@@ -800,9 +800,9 @@ BOOL CCapturePokemon::UpdateSetup() {
                     pokemon->mStatusActor.SetAnim(status, 1);
                 }
                 pokemonId = pokemon->mPokemonId;
-                if (pokemonId == 0xb5 || pokemonId == 0x1a1) {
+                if (pokemonId == POKEMON_ID_RAIKOU || pokemonId == POKEMON_ID_RAIKOU_BOSS) {
                     pokemon->UseSkillNow(3, 0, 0);
-                } else if (pokemonId == 0x54 || pokemonId == 0x19b) {
+                } else if (pokemonId == POKEMON_ID_MEWTWO || pokemonId == POKEMON_ID_MEWTWO_BOSS) {
                     pokemon->UseSkillNow(2, 0, 0);
                 }
             }
@@ -1012,7 +1012,7 @@ void CCapturePokemon::ApplyCaptureParam(CapturePokemonParam *captureParam) {
         }
     }
     ApplyExtraSkills();
-    if (mPokemonId == 0x68 || mPokemonId == 0x1a0) {
+    if (mPokemonId == POKEMON_ID_CROBAT || mPokemonId == POKEMON_ID_CROBAT_BOSS) {
         SetBigSize(TRUE);
     }
 }

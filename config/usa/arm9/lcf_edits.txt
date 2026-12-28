@@ -4801,5 +4801,3 @@ alias data_ov004_022af554 gEditKeyboardRowTextAreaSize 60
 # The list of memory blocks that BuildInfo points at: in the image it follows the static data, one 12-byte entry per block. The .bss lies over it.
 alias gAutoloadList gScreenOamBuffers 0xac
 alias gAutoloadListEnd gScreenOamBuffers 0xc4
-
-alias _ZN15CCaptureContext17IsCaptureUnderseaEv _Z17IsCaptureUnderseaP15CCaptureContext 0

@@ -588,7 +588,7 @@ void CCapturePlayer::UpdateGaugeButtons() {
     if ((gCaptureData.mSetup.mFlags & CAPTURE_SETUP_NO_LEFT_BUTTON) != 0) {
         return;
     }
-    if (gCaptureData.mPokemon[0].mPokemonId == 0xb5) {
+    if (gCaptureData.mPokemon[0].mPokemonId == POKEMON_ID_RAIKOU) {
         return;
     }
     if (gCapturePokemonManage->IsAnyGuarding() != FALSE) {

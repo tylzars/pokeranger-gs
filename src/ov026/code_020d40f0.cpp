@@ -609,7 +609,7 @@ void CMultiPlayPartnerSelectScene::DrawRow(s32 row, s32 listIndex) {
         saveData = &gSaveData;
         pokemonId = mListedPokemonIds[listIndex];
         partnerIndex = FindMultiPartnerIndex(pokemonId);
-        if (pokemonId == 0x301) {
+        if (pokemonId == POKEMON_ID_DEOXYS) {
             prefix = mMessages->GetMessage(0x10000fe, 0x26);
             number = 1;
         } else {

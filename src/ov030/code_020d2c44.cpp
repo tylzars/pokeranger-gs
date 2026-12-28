@@ -401,7 +401,7 @@ void CSignMemoInputState::ShowPokemonActor() {
     context = &gSignMemoContextObject;
     pokemonId = gSignMemoParamTable.GetPokemonId(context->mSignIndex);
     if (pokemonId == 0) {
-        pokemonId = 0xc1;
+        pokemonId = POKEMON_ID_CELEBI;
     }
     if (pokemonId <= 0) {
         return;

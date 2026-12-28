@@ -142,7 +142,7 @@ void CFieldNormalState::Leave(CFieldContext *context) {
     if (!pokemon) {
         return;
     }
-    if (pokemon->mEnabled && pokemon->mPokemonId != 0x6b && pokemon->mState != NULL) {
+    if (pokemon->mEnabled && pokemon->mPokemonId != POKEMON_ID_PICHU && pokemon->mState != NULL) {
         ((CFieldPartnerPokemonState *) pokemon->mState)->ResetAnimState();
     }
 }

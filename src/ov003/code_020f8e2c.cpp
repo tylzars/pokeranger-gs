@@ -549,7 +549,7 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
             heightOrScale = param->mBaseHeight << 12;
             GetStateActor(i + 4)->mHeightMotion.mBaseHeight = heightOrScale;
             GetStateActor(i + 4)->Enable();
-            if (pokemon->mPokemonId == 0x68) {
+            if (pokemon->mPokemonId == POKEMON_ID_CROBAT) {
                 SetActorDrawScale(GetStateActor(i + 4), 0x2000);
             }
             actorData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);

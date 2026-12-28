@@ -19,6 +19,7 @@
 #include "main/oam_entry.h"
 #include "sound_ids.h"
 #include "code_02079d64.h"
+#include "main/code_0205f000.h"
 
 void TwoButtonPrompt::Update() {
     switch (mState) {
@@ -205,7 +206,7 @@ s32 CatchList::GetCount() {
 s32 CatchList::Get(s32 index) {
     s32 pokemonId;
 
-    pokemonId = 0x2a4;
+    pokemonId = POKEMON_ID_PIPLUP;
     if (index >= 0 && index < GetCount()) {
         pokemonId = mPokemonIds[index];
     }

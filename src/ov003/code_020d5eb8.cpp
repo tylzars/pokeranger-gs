@@ -69,7 +69,7 @@ void CCaptureUpperNormalScreen::InitScreen() {
     mMessageFile = gMessageFiles.FindOrLoad(0x10000ea);
     mNameMessageFile = gMessageFiles.FindOrLoad(0x100010c);
     for (s32 i = 0; i < 4; i++) {
-        mPokemonIds[i] = 0xffff;
+        mPokemonIds[i] = POKEMON_ID_NONE;
         mPokemonCounts[i] = 0;
     }
     mIsIconUploadPending = FALSE;
@@ -136,7 +136,7 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                     SetBgOffset(mBackBgFiles.mBg, 0, 0);
                 }
                 for (i = 0; i < 4; i++) {
-                    if (mPokemonIds[i] != 0xffff) {
+                    if (mPokemonIds[i] != POKEMON_ID_NONE) {
                         s32 iconFileBase = gPokeParamTable.GetEntry(mPokemonIds[i])->mIconNumber * 4;
                         mIconObjFiles[i] = mMenuManager.LoadObjFiles(1, iconFileBase + 0xe7a, iconFileBase + 0xe79,
                                                                      iconFileBase + 0xe7b, iconFileBase + 0xe7c, 1, 1);
@@ -152,7 +152,7 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                     s32 paletteId;
                     s32 k;
 
-                    if (mPokemonIds[i] != 0xffff) {
+                    if (mPokemonIds[i] != POKEMON_ID_NONE) {
                         gPokeParamTable.GetEntry(mPokemonIds[i]);
                         k = mAssistRateIndexes[i] * 4;
                         cellId = k + 0xe02;
@@ -307,7 +307,7 @@ void CCaptureUpperNormalScreen::CollectPokemonRows() {
         }
         if (isFound == FALSE) {
             for (emptyRow = 0; emptyRow < 4; emptyRow++) {
-                if (self->mPokemonIds[emptyRow] == 0xffff) {
+                if (self->mPokemonIds[emptyRow] == POKEMON_ID_NONE) {
                     self->mPokemonIds[emptyRow] = pokemonId;
                     self->mPokemonCounts[emptyRow]++;
                     self->mAssistRateIndexes[emptyRow] = pokemon->mPokeParam->mAssistRateIndex;
@@ -352,7 +352,7 @@ void CCaptureUpperNormalScreen::PrintPokemonNames() {
     for (; row < 4; row++) {
         mMenuManager.ClearLabel(1, components->mRestComponentIds[3], 0);
         pokemonId = mPokemonIds[row];
-        if (pokemonId != 0xffff) {
+        if (pokemonId != POKEMON_ID_NONE) {
             mMenuManager.PrintLabelText(
                 1, components->mRestComponentIds[3],
                 messages->GetMessage(0x100010c, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber), 0x20, 1, 1, 1,
@@ -365,7 +365,7 @@ void CCaptureUpperNormalScreen::PrintPokemonNames() {
 void CCaptureUpperNormalScreen::LoadIconFiles() {
     for (s32 i = 0; i < 4; i++) {
         s32 pokemonId = mPokemonIds[i];
-        if (pokemonId != 0xffff) {
+        if (pokemonId != POKEMON_ID_NONE) {
             s32 iconFileBase = gPokeParamTable.GetEntry(pokemonId)->mIconNumber * 4;
             s32 iconCharId = iconFileBase + 0xe7b;
             s32 iconPaletteId = iconFileBase + 0xe7c;
@@ -377,7 +377,7 @@ void CCaptureUpperNormalScreen::LoadIconFiles() {
     }
     for (s32 i = 0; i < 4; i++) {
         s32 pokemonId = mPokemonIds[i];
-        if (pokemonId != 0xffff) {
+        if (pokemonId != POKEMON_ID_NONE) {
             gPokeParamTable.GetEntry(pokemonId);
             s32 assistFileBase = mAssistRateIndexes[i] * 4;
             s32 cellId = assistFileBase + 0xe02;
@@ -404,7 +404,7 @@ BOOL CCaptureUpperNormalScreen::UploadLoadedIconFiles() {
     if (mIsIconUploadPending == TRUE) {
         if (!HasQueuedLoad(gBinaryFileLoadManage)) {
             for (row = 0; row < 4; row++) {
-                if (mPokemonIds[row] != 0xffff) {
+                if (mPokemonIds[row] != POKEMON_ID_NONE) {
                     (mIconObjFiles[row])->UploadChars(1, 0, mIconObjFiles[row]->mCharVramOffset, 0);
                     (mIconObjFiles[row])->UploadPalette(1, 0, mIconObjFiles[row]->mPaletteVramOffset, 0x20);
                     (mIconObjFiles[row])->UploadPalette(1, 0, mIconObjFiles[row]->mPaletteVramOffset, 0x20);
@@ -483,7 +483,7 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
         }
     }
     for (s32 i = 0; i < 4; i++) {
-        if (mPokemonIds[i] != 0xffff) {
+        if (mPokemonIds[i] != POKEMON_ID_NONE) {
             mMenuManager.SetButtonAnimation(1, gCaptureUpperRowComponents[i].mCountId, mPokemonCounts[i]);
         }
     }

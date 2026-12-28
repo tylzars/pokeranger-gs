@@ -868,7 +868,7 @@ s32 CCommuContext::GetPlayerAid(s32 playerIndex) {
 BOOL CCommuContext::IsHiddenMineShown() {
     struct CommuPlayer *player = &gCommuData.mPlayers[GetOwnAid()];
 
-    return player->mPokemonId == 0xd5;
+    return player->mPokemonId == POKEMON_ID_GARDEVOIR;
 }
 
 s32 CCommuContext::GetCaptureBgIndex() {

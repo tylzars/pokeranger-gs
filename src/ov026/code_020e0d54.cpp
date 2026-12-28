@@ -140,7 +140,7 @@ void CMultiPlayQuestResultScene::SetQuestState(s32 questState) {
 void CMultiPlayQuestResultScene::SetFinalPokemonId(s32 pokemonId) {
     mFinalPokemonId = pokemonId;
     if (pokemonId < 0) {
-        mFinalPokemonId = 0x2a4;
+        mFinalPokemonId = POKEMON_ID_PIPLUP;
     }
 }
 

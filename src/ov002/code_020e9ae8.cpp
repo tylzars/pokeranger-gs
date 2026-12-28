@@ -39,7 +39,7 @@ void CFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokem
     if ((mFollowFlags & COMPANION_FLAG_FOLLOWING) == 0) {
         return;
     }
-    if (pokemon->mPokemonId == 0x6b && gSaveData.GetBlock()->mShowsPartner != FALSE) {
+    if (pokemon->mPokemonId == POKEMON_ID_PICHU && gSaveData.GetBlock()->mShowsPartner != FALSE) {
         if (mAnimFrames < 0x1fa) {
             mAnimFrames = 0x1fa;
             pokemon->StartPokemonStream();
@@ -73,7 +73,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
         return;
     }
     if (mFollowFlags & COMPANION_FLAG_FOLLOWING) {
-        if (pokemon->mPokemonId == 107) {
+        if (pokemon->mPokemonId == POKEMON_ID_PICHU) {
             if (gFieldContext->mStateId == FIELD_STATE_NORMAL) {
                 if (mAnimFrames < 0x1fa) {
                     mAnimFrames += frameStep;

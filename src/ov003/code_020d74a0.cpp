@@ -40,7 +40,7 @@ void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
     rows = mRows;
     rows[row].mIsShown = FALSE;
     mMenuManager.ClearLabel(1, components->mRestComponentIds[3], 0);
-    if (pokemonId != 0xffff && count > 0) {
+    if (pokemonId != POKEMON_ID_NONE && count > 0) {
         mMenuManager.SetButtonAnimation(1, components->mCountId, count);
         mMenuManager.SetButtonAnimation(1, components->mComponentIds[0], 1);
         mMenuManager.SetButtonPriority(1, components->mComponentIds[0], 1);
@@ -55,7 +55,7 @@ void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
         rows[row].mIsShown = TRUE;
         return;
     }
-    mPokemonIds[row] = 0xffff;
+    mPokemonIds[row] = POKEMON_ID_NONE;
     mMenuManager.SetButtonAnimation(1, components->mComponentIds[0], 2);
     for (hiddenIndex = 1; hiddenIndex < 7; hiddenIndex++) {
         mMenuManager.SetButtonVisible(1, components->mComponentIds[hiddenIndex], FALSE);

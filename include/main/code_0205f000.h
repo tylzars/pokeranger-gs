@@ -23,6 +23,23 @@ struct BrowserNameOrderRow;
 #define FIELD_MOVE_KIND_CHARGE 9
 #define FIELD_MOVE_KIND_TELEPORT 0xa
 #define FIELD_MOVE_KIND_RIDE 0xb
+// Numbers of a Pokemon: rows of the PokeParam and CapturePokemonParam tables. Only the ones the code tests are listed.
+// The BOSS rows are second rows of the same Pokemon with stronger capture values, and they do not roam on the field.
+#define POKEMON_ID_MEWTWO 0x54
+#define POKEMON_ID_CROBAT 0x68
+#define POKEMON_ID_PICHU 0x6b
+#define POKEMON_ID_RAIKOU 0xb5
+#define POKEMON_ID_CELEBI 0xc1
+#define POKEMON_ID_GARDEVOIR 0xd5
+#define POKEMON_ID_LATIAS 0xfb
+#define POKEMON_ID_LATIOS 0xfd
+#define POKEMON_ID_DEOXYS_OTHER 0x192
+#define POKEMON_ID_MEWTWO_BOSS 0x19b
+#define POKEMON_ID_CROBAT_BOSS 0x1a0
+#define POKEMON_ID_RAIKOU_BOSS 0x1a1
+#define POKEMON_ID_PIPLUP 0x2a4
+#define POKEMON_ID_DEOXYS 0x301
+#define POKEMON_ID_NONE 0xffff
 struct PokeParam {
     /* 00 */ s32 mActorNumber;
     /* 04 */ s32 mMoveSpeed;
