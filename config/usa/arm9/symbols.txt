@@ -5780,17 +5780,17 @@ sMonthNames kind:data(byte[134]) addr:0x020a9e00
 @1304 kind:data(byte[3]) addr:0x020a9f90 local
 @1305 kind:data(any) addr:0x020a9f94 local
 @1306 kind:data(any) addr:0x020a9f98 local
-_ZTISt9type_info kind:data(any) addr:0x020a9f9c
-_ZTIN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020a9fa4
-_ZTIN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020a9fb0
-_ZTIN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020a9fbc
-_ZTSSt9type_info kind:data(byte[13]) addr:0x020a9fc8
+_ZTISt9type_info kind:data(any) addr:0x020a9f9c weak
+_ZTIN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020a9fa4 weak
+_ZTIN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020a9fb0 weak
+_ZTIN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020a9fbc weak
+_ZTSSt9type_info kind:data(byte[13]) addr:0x020a9fc8 weak
 _ZTVN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020a9fd8
 _ZTVN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020a9fe8
 _ZTVN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020a9ff8
-_ZTSN10__cxxabiv117__class_type_infoE kind:data(byte[34]) addr:0x020aa008
-_ZTSN10__cxxabiv120__si_class_type_infoE kind:data(byte[37]) addr:0x020aa02c
-_ZTSN10__cxxabiv121__vmi_class_type_infoE kind:data(byte[38]) addr:0x020aa054
+_ZTSN10__cxxabiv117__class_type_infoE kind:data(byte[34]) addr:0x020aa008 weak
+_ZTSN10__cxxabiv120__si_class_type_infoE kind:data(byte[37]) addr:0x020aa02c weak
+_ZTSN10__cxxabiv121__vmi_class_type_infoE kind:data(byte[38]) addr:0x020aa054 weak
 gExceptionHandlers kind:data(any) addr:0x020aa07c
 gOverlayDigests kind:data(any) addr:0x020aa084
 gGameSystemSetup kind:bss(size=0x1c) addr:0x020aa0a0
