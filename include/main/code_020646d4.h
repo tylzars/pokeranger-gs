@@ -33,7 +33,7 @@ struct ScriptFunction {
 };
 
 struct ScriptPrintArgList {
-    /* 0 */ u8 pad_00[0x1];
+    /* 0 */ s32 mWords[1];
 };
 
 extern struct MultiQuestResult gMultiQuestResult;

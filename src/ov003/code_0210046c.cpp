@@ -691,12 +691,12 @@ static inline void SetSkyStartKeepKind(u16 scriptIndex, s32 startX, s32 startY, 
     u16 playerKind = params->mPlayerKind;
 
     if (startX < 0) {
-        startX = params->mStartX;
-        startY = params->mStartY;
+        startX = params->mStartPosition.mX;
+        startY = params->mStartPosition.mY;
     }
     params->mScriptIndex = scriptIndex;
     params->mPlayerKind = playerKind;
-    params->mStartX = startX;
-    params->mStartY = startY;
+    params->mStartPosition.mX = startX;
+    params->mStartPosition.mY = startY;
     params->mRunsStartFunction = runsStartFunction;
 }

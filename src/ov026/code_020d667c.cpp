@@ -17,7 +17,7 @@ CMultiPlayPartnerInfo::CMultiPlayPartnerInfo() {
     mMenuManager = NULL;
     mThirdValueCounter = NULL;
     mSecondTimeCounter = NULL;
-    MI_CpuFill8(&mCurrentImageFiles, 0, 0x18);
+    MI_CpuFill8(&mIcons, 0, sizeof(mIcons));
     MI_CpuFill8(mLevelCounters, 0, sizeof(mLevelCounters));
     mMessages = &gMessageFiles;
 }
@@ -110,29 +110,29 @@ void CMultiPlayPartnerInfo::InitTextBoxes() {
 }
 
 void CMultiPlayPartnerInfo::LoadImages() {
-    mCurrentImageFiles =
+    mIcons.mCurrentImageFiles =
         mMenuManager->LoadObjFiles(1, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
                                    FILE_POKEMON_IMAGE_CHARS_FIRST, FILE_POKEMON_IMAGE_PALETTE_FIRST, 1, 0);
-    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_CURRENT_IMAGE_ICON, mCurrentImageFiles, 0);
+    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_CURRENT_IMAGE_ICON, mIcons.mCurrentImageFiles, 0);
     mMenuManager->EnableExtObjBlend(1, PARTNER_INFO_MENU_CURRENT_IMAGE_ICON);
-    mSelectedImageFiles =
+    mIcons.mSelectedImageFiles =
         mMenuManager->LoadObjFiles(1, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
                                    FILE_POKEMON_IMAGE_CHARS_FIRST, FILE_POKEMON_IMAGE_PALETTE_FIRST, 1, 0);
-    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_SELECTED_IMAGE_ICON, mSelectedImageFiles, 0);
-    mCurrentAssistFiles =
+    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_SELECTED_IMAGE_ICON, mIcons.mSelectedImageFiles, 0);
+    mIcons.mCurrentAssistFiles =
         mMenuManager->LoadObjFiles(1, FILE_ASSIST_KIND_ICON_CELLS_FIRST, FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
                                    FILE_ASSIST_KIND_ICON_CHARS_FIRST, FILE_ASSIST_KIND_ICON_PALETTE_FIRST, 2, 1);
-    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_CURRENT_ASSIST_ICON, mCurrentAssistFiles, 0);
+    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_CURRENT_ASSIST_ICON, mIcons.mCurrentAssistFiles, 0);
     mMenuManager->EnableExtObjBlend(1, PARTNER_INFO_MENU_CURRENT_ASSIST_ICON);
-    mSelectedAssistFiles = mMenuManager->LoadObjFiles(1, 0xe06, 0xe05, 0xe07, 0xe08, -2, 1);
-    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_SELECTED_ASSIST_ICON, mSelectedAssistFiles, 0);
-    mCurrentFieldMoveFiles =
+    mIcons.mSelectedAssistFiles = mMenuManager->LoadObjFiles(1, 0xe06, 0xe05, 0xe07, 0xe08, -2, 1);
+    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_SELECTED_ASSIST_ICON, mIcons.mSelectedAssistFiles, 0);
+    mIcons.mCurrentFieldMoveFiles =
         mMenuManager->LoadObjFiles(1, FILE_FIELD_MOVE_ICON_CELLS_FIRST, FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
                                    FILE_FIELD_MOVE_ICON_CHARS_FIRST, FILE_FIELD_MOVE_ICON_PALETTE_FIRST, 2, 1);
-    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_CURRENT_MOVE_ICON, mCurrentFieldMoveFiles, 0);
+    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_CURRENT_MOVE_ICON, mIcons.mCurrentFieldMoveFiles, 0);
     mMenuManager->EnableExtObjBlend(1, PARTNER_INFO_MENU_CURRENT_MOVE_ICON);
-    mSelectedFieldMoveFiles = mMenuManager->LoadObjFiles(1, 0xe4e, 0xe4d, 0xe4f, 0xe50, -2, 1);
-    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_SELECTED_MOVE_ICON, mSelectedFieldMoveFiles, 0);
+    mIcons.mSelectedFieldMoveFiles = mMenuManager->LoadObjFiles(1, 0xe4e, 0xe4d, 0xe4f, 0xe50, -2, 1);
+    mMenuManager->SetExtObjAnimation(1, PARTNER_INFO_MENU_SELECTED_MOVE_ICON, mIcons.mSelectedFieldMoveFiles, 0);
 }
 
 void CMultiPlayPartnerInfo::PrintHeadings() {
@@ -177,14 +177,14 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
     if (imageIndex == 0xffff) {
         imageIndex = 0;
     }
-    mMenuManager->ReloadObjFiles(1, mCurrentImageFiles, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
+    mMenuManager->ReloadObjFiles(1, mIcons.mCurrentImageFiles, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
                                  imageIndex * 2 + FILE_POKEMON_IMAGE_CHARS_FIRST,
                                  imageIndex * 2 + FILE_POKEMON_IMAGE_PALETTE_FIRST, 1);
-    mMenuManager->ReloadObjFiles(1, mCurrentAssistFiles, assistKind * 4 + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
+    mMenuManager->ReloadObjFiles(1, mIcons.mCurrentAssistFiles, assistKind * 4 + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
                                  assistKind * 4 + FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
                                  assistKind * 4 + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
                                  assistKind * 4 + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, -2);
-    mMenuManager->ReloadObjFiles(1, mCurrentFieldMoveFiles, fieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_CELLS_FIRST,
+    mMenuManager->ReloadObjFiles(1, mIcons.mCurrentFieldMoveFiles, fieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_CELLS_FIRST,
                                  fieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
                                  fieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_CHARS_FIRST,
                                  fieldMoveKind * 4 + FILE_FIELD_MOVE_ICON_PALETTE_FIRST, -2);
@@ -200,14 +200,15 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
         if (selectedImage == 0xffff) {
             selectedImage = 0;
         }
-        mMenuManager->ReloadObjFiles(1, mSelectedImageFiles, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
+        mMenuManager->ReloadObjFiles(1, mIcons.mSelectedImageFiles, FILE_POKEMON_IMAGE_CELLS, FILE_POKEMON_IMAGE_ANIMS,
                                      selectedImage * 2 + FILE_POKEMON_IMAGE_CHARS_FIRST,
                                      selectedImage * 2 + FILE_POKEMON_IMAGE_PALETTE_FIRST, 1);
-        mMenuManager->ReloadObjFiles(1, mSelectedAssistFiles, selectedAssist * 4 + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
+        mMenuManager->ReloadObjFiles(1, mIcons.mSelectedAssistFiles,
+                                     selectedAssist * 4 + FILE_ASSIST_KIND_ICON_CELLS_FIRST,
                                      selectedAssist * 4 + FILE_ASSIST_KIND_ICON_ANIMS_FIRST,
                                      selectedAssist * 4 + FILE_ASSIST_KIND_ICON_CHARS_FIRST,
                                      selectedAssist * 4 + FILE_ASSIST_KIND_ICON_PALETTE_FIRST, -2);
-        mMenuManager->ReloadObjFiles(1, mSelectedFieldMoveFiles,
+        mMenuManager->ReloadObjFiles(1, mIcons.mSelectedFieldMoveFiles,
                                      selectedFieldMove * 4 + FILE_FIELD_MOVE_ICON_CELLS_FIRST,
                                      selectedFieldMove * 4 + FILE_FIELD_MOVE_ICON_ANIMS_FIRST,
                                      selectedFieldMove * 4 + FILE_FIELD_MOVE_ICON_CHARS_FIRST,

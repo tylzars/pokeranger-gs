@@ -27,7 +27,7 @@ DoubleScreenBackground::~DoubleScreenBackground() {
 }
 
 void DoubleScreenBackground::Reset() {
-    MI_CpuFill8(this, 0, 0xb0);
+    MI_CpuFill8(this, 0, sizeof(mLayers));
     mNextCharBase = 1;
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;

@@ -5,7 +5,6 @@
 #include "main/code_020646d4.h"
 #include "ov003/code_0210aa8c.h"
 
-struct SkyContextPlayerView;
 // CSkyEnemyObject.mState: nothing steps it
 #define SKY_ENEMY_STATE_IDLE 1
 // CSkyEnemyObject.mState: the player is capturing it
@@ -159,13 +158,6 @@ public:
     /* a30 */ CSkyShadow mShadow;
     /* c90 */ s32 mEffectSlot;
     /* c94 */ struct Vec3 mDropEffectPos;
-};
-
-struct SkyContextPlayerView {
-    /* 000 */ s32 pad_00[128];
-    /* 200 */ s32 mPlayerFlags;
-    /* 204 */ s32 pad_204[429];
-    /* 8b8 */ s32 mPlayerAnimSequence;
 };
 
 struct AddSkyPokePortEnemySyscallArgs {

@@ -40,17 +40,17 @@ CMultiPlayQuestStartScene::CMultiPlayQuestStartScene()
     mStateFrames = 0;
     MI_CpuFill8(mMemberActors, 0, sizeof(mMemberActors));
     MI_CpuFill8(mMemberAids, 0, sizeof(mMemberAids));
-    MI_CpuFill8(mOneMemberX, 0, 0x28);
-    mOneMemberX[0] = 0;
-    mTwoMemberX[0] = -0x10;
-    mTwoMemberX[1] = -mTwoMemberX[0];
-    mThreeMemberX[0] = -0x20;
-    mThreeMemberX[1] = 0;
-    mThreeMemberX[2] = -mThreeMemberX[0];
-    mFourMemberX[0] = -0x30;
-    mFourMemberX[1] = -0x10;
-    mFourMemberX[2] = -mFourMemberX[1];
-    mFourMemberX[3] = -mFourMemberX[0];
+    MI_CpuFill8(&mMemberX, 0, sizeof(mMemberX));
+    mMemberX.mOneMemberX[0] = 0;
+    mMemberX.mTwoMemberX[0] = -0x10;
+    mMemberX.mTwoMemberX[1] = -mMemberX.mTwoMemberX[0];
+    mMemberX.mThreeMemberX[0] = -0x20;
+    mMemberX.mThreeMemberX[1] = 0;
+    mMemberX.mThreeMemberX[2] = -mMemberX.mThreeMemberX[0];
+    mMemberX.mFourMemberX[0] = -0x30;
+    mMemberX.mFourMemberX[1] = -0x10;
+    mMemberX.mFourMemberX[2] = -mMemberX.mFourMemberX[1];
+    mMemberX.mFourMemberX[3] = -mMemberX.mFourMemberX[0];
 }
 
 CMultiPlayQuestStartScene::~CMultiPlayQuestStartScene() {}
@@ -169,13 +169,13 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     mCamera.mPos.mY = 0;
     gRenderer.SetCamera(&mCamera);
     mActorDataManage.Init(4);
-    s32 *memberX = mOneMemberX;
+    s32 *memberX = mMemberX.mOneMemberX;
     if (mMemberCount == 2) {
-        memberX = mTwoMemberX;
+        memberX = mMemberX.mTwoMemberX;
     } else if (mMemberCount == 3) {
-        memberX = mThreeMemberX;
+        memberX = mMemberX.mThreeMemberX;
     } else if (mMemberCount == 4) {
-        memberX = mFourMemberX;
+        memberX = mMemberX.mFourMemberX;
     }
     for (s32 i = 0; i < mMemberCount; i++) {
         struct ActorData *actorData = mActorDataManage.FindOrLoadData(

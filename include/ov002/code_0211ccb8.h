@@ -15,8 +15,8 @@ struct SkyStartParams {
     void SetSkyStart(u16 scriptIndex, u16 playerKind, s32 startX, s32 startY, s32 runsStartFunction) {
         mScriptIndex = scriptIndex;
         mPlayerKind = playerKind;
-        mStartX = startX;
-        mStartY = startY;
+        mStartPosition.mX = startX;
+        mStartPosition.mY = startY;
         mRunsStartFunction = runsStartFunction;
     }
 
@@ -24,8 +24,7 @@ struct SkyStartParams {
     /* 0 */ u16 mScriptIndex;
 // Player sex * 2 plus a variant bit
     /* 2 */ u16 mPlayerKind;
-    /* 4 */ s32 mStartX;
-    /* 8 */ s32 mStartY;
+    /* 4 */ Vec2 mStartPosition;
 // 1 runs the script function start (read only when the sky context mode is SKY_MODE_SKY)
     /* c */ s32 mRunsStartFunction;
 };

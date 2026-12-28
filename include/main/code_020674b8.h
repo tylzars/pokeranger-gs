@@ -27,14 +27,10 @@ struct NameRecord {
 
 struct ScriptSyscallObject;
 
-struct ScriptArgTail {
-    /* 00 */ u8 pad_00[0x1];
-};
-
 struct ScriptObjectCallArgs {
     /* 00 */ s32 mFirstArg;
     /* 04 */ struct ScriptSyscallObject *mObject;
-    /* 08 */ struct ScriptArgTail mOtherArgs;
+    /* 08 */ s32 mOtherArgs[1];
 };
 
 extern char gPtrSectionName[];

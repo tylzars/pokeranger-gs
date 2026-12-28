@@ -338,8 +338,8 @@ s32 RequestEventSkySyscall(struct RequestEventSkySyscallArgs *args) {
     state = playerKind;
     gSkyStartParams.mScriptIndex = scriptIndex;
     gSkyStartParams.mPlayerKind = state;
-    gSkyStartParams.mStartX = 0x80;
-    gSkyStartParams.mStartY = 0x60;
+    gSkyStartParams.mStartPosition.mX = 0x80;
+    gSkyStartParams.mStartPosition.mY = 0x60;
     gSkyStartParams.mRunsStartFunction = 1;
     CFieldContext *ctx = gFieldContext;
     if (ctx) {
@@ -445,8 +445,8 @@ s32 SetSkyPlayerVariantSyscall(s32 *args) {
     s32 playerSex = gSaveData.GetPlayerSex();
     s32 playerKind = (playerSex << 1) + *args;
     s32 scriptIndex = gSkyStartParams.mScriptIndex;
-    s32 startX = gSkyStartParams.mStartX;
-    s32 startY = gSkyStartParams.mStartY;
+    s32 startX = gSkyStartParams.mStartPosition.mX;
+    s32 startY = gSkyStartParams.mStartPosition.mY;
     s32 runsStart = gSkyStartParams.mRunsStartFunction;
     gSkyStartParams.SetSkyStart(scriptIndex, playerKind, startX, startY, runsStart);
     return 0;

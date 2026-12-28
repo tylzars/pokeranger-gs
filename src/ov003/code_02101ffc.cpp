@@ -153,8 +153,8 @@ static inline void StoreSkyStartParams(u16 scriptIndex, s32 startX, s32 startY, 
     struct SkyStartParams *params = &gSkyStartParams;
 
     if (startX < 0) {
-        startX = params->mStartX;
-        startY = params->mStartY;
+        startX = params->mStartPosition.mX;
+        startY = params->mStartPosition.mY;
     }
     params->SetSkyStart(scriptIndex, params->mPlayerKind, startX, startY, runsStartFunction);
 }

@@ -382,8 +382,14 @@ public:
     /* 01e8 */ u16 mGuardState;
     /* 01ea */ u16 mPoints;
     /* 01ec */ s32 mGuardThresholds[8];
-    /* 020c */ u16 mGuardPoints;
-    /* 020e */ u16 mMaxGuardPoints;
+    /* 020c */ union {
+        struct {
+            u16 mGuardPoints;
+            u16 mMaxGuardPoints;
+        };
+// both at once, to clear them
+        s32 mGuardPointsAndMax;
+    };
     /* 0210 */ u8 mGuardThresholdIndex;
     /* 0211 */ u8 mGuardEffectTimer;
     /* 0212 */ u8 mFlags;

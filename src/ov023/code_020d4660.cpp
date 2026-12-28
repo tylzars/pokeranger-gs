@@ -181,7 +181,7 @@ void CWaterShotObject::UpdateDelayed() {
         return;
     }
     mFlags = clearedFlags | WATER_SHOT_DELAY_STARTED;
-    mHitRadius = mParams->mHitRadius;
+    mHitCircle.mRadius = mParams->mHitRadius;
     mShotFrames = 0;
     SetAnim(WATER_SHOT_ANIM_DELAY_STARTED, 0);
     gSoundManager.StartSeqArc(SE_FLD_ELECTRIC_01);
@@ -195,7 +195,7 @@ static inline BOOL IsInShotArea(Vec2 *position, s32 halfTop, s32 height) {
     return FALSE;
 }
 void CWaterShotObject::StopOutsideArea() {
-    s32 radius = mHitRadius;
+    s32 radius = mHitCircle.mRadius;
     s32 edge, height;
     height = (radius << 2) + 0x100000;
     edge = -radius;
@@ -224,7 +224,7 @@ BOOL CWaterShotObject::IsHittingPlayer() {
     if ((mFlags & WATER_SHOT_HIT_ON) == 0) {
         return FALSE;
     }
-    return gCurrentWaterContext->mPlayer.IsHitting((struct Circle *) &mHitX);
+    return gCurrentWaterContext->mPlayer.IsHitting((struct Circle *) &mHitCircle);
 }
 
 CWaterShotObject::~CWaterShotObject() {}

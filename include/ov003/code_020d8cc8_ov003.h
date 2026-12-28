@@ -30,13 +30,3 @@ public:
     /* 23dc */ u8 pad_23dc[0x4];
     /* 23e0 */ BOOL mIsDetailInited;
 };
-
-struct CaptureLevelUpValues {
-    /* 00 */ u8 pad_00[0x1e];
-    /* 1e */ u16 mShownLevelUps;
-    /* 20 */ s32 mShownPoints;
-    /* 24 */ s32 mShownPointsNeeded;
-    /* 28 */ u16 mShownPowerGain;
-    /* 2a */ u16 mShownGaugeMaxGain;
-    /* 2c */ s32 mPointsBarRate;
-};

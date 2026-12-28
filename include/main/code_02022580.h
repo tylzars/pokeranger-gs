@@ -526,7 +526,7 @@ public:
     /* 7ee */ u8 mIsFadeOutRequested;
     /* 7ef */ u8 mIsFadeInRequested;
 // set, never read
-    /* 7f0 */ CCapturePokemon *mFadeRequestValue;
+    /* 7f0 */ s32 mFadeRequestValue;
 // set, never read
     /* 7f4 */ s32 mLensFlareKind;
     /* 7f8 */ EnvEffectParamsBase mSpawnParams;

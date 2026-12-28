@@ -125,7 +125,7 @@ class CCaptureDeltaChargePoint;
 class CCaptureCircle;
 class CCaptureDeltaLine;
 struct LineSegment;
-struct ActorDataView;
+struct ActorData;
 struct Vec2;
 // CCaptureCircle.mLinkKind
 #define CAPTURE_LOOP_LINK_NONE 0
@@ -175,7 +175,7 @@ public:
     /* 1c */ s32 mSin;
     /* 20 */ s32 mCos;
     /* 24 */ BOOL mIsClosed;
-    /* 28 */ struct ActorDataView *mActorData;
+    /* 28 */ struct ActorData *mActorData;
 };
 
 extern CCaptureBG gCaptureBG;

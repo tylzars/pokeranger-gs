@@ -163,6 +163,15 @@ public:
 
 struct ObjFiles;
 
+struct PartnerInfoIconFiles {
+    /* 00 */ struct ObjFiles *mCurrentImageFiles;
+    /* 04 */ struct ObjFiles *mSelectedImageFiles;
+    /* 08 */ struct ObjFiles *mCurrentAssistFiles;
+    /* 0c */ struct ObjFiles *mSelectedAssistFiles;
+    /* 10 */ struct ObjFiles *mCurrentFieldMoveFiles;
+    /* 14 */ struct ObjFiles *mSelectedFieldMoveFiles;
+};
+
 struct CMultiPlayPartnerInfo {
     CMultiPlayPartnerInfo();
     virtual ~CMultiPlayPartnerInfo();
@@ -181,12 +190,7 @@ struct CMultiPlayPartnerInfo {
 
     /* 04 */ class MenuManager *mMenuManager;
     /* 08 */ class MessageFiles *mMessages;
-    /* 0c */ struct ObjFiles *mCurrentImageFiles;
-    /* 10 */ struct ObjFiles *mSelectedImageFiles;
-    /* 14 */ struct ObjFiles *mCurrentAssistFiles;
-    /* 18 */ struct ObjFiles *mSelectedAssistFiles;
-    /* 1c */ struct ObjFiles *mCurrentFieldMoveFiles;
-    /* 20 */ struct ObjFiles *mSelectedFieldMoveFiles;
+    /* 0c */ struct PartnerInfoIconFiles mIcons;
     /* 24 */ class CSingleDigitCounter *mLevelCounters[3];
     /* 30 */ class CTripleDigitCounter *mThirdValueCounter;
     /* 34 */ class CTripleDigitCounter *mSecondTimeCounter;

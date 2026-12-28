@@ -1066,9 +1066,8 @@ void CCaptureStylerLine::DrawNormal() {
     if (mPointCount < 2) {
         return;
     }
-    ActorDataView *actorData = (ActorDataView *) mActorData;
-    TextureView *texture = GetDataCharsTexture(actorData, 0);
-    TexturePalette *palette = ((ActorDataView *) mActorData)->mPalette;
+    CTextureBase *texture = mActorData->GetCharsTexture(0);
+    TexturePalette *palette = mActorData->mPalette.mPalette;
     reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & ~0xe0000000 | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;
     G3_TexPlttBase(GetPlttVramAddress(palette) + (mPaletteNumber << 5), palette->mFormat);
     if (mIsOwnLine != FALSE || (mLinkedLine != NULL && mLinkedLine->mIsOwnLine != FALSE)) {

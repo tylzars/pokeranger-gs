@@ -242,7 +242,7 @@ s32 BackupSlotBuffer::LoadEncrypted(void **data) {
         }
     }
     if (data) {
-        *data = &((struct BackupSlotBody *) body)->mData;
+        *data = ((struct BackupSlotBody *) body)->mCustomAreas;
     }
     return BACKUP_LOAD_OK;
 }

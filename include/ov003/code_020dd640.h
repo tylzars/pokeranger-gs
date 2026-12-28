@@ -8,6 +8,26 @@
 #include "ov003/code_020dca10.h"
 #include "ov003/code_020e91e8_ov003.h"
 
+// The members of CCapturePlayer that the level up screen reads.
+struct CaptureLevelUpValues {
+    /* 00 */ BOOL mIsSkipRequested;
+    /* 04 */ BOOL mIsResultDone;
+    /* 08 */ BOOL mIsLevelUp;
+    /* 0c */ s32 mResultPoints;
+    /* 10 */ s32 mNewLevelPoints;
+    /* 14 */ s32 mNewPointsNeeded;
+    /* 18 */ u16 mPowerGain;
+    /* 1a */ u16 mGaugeMaxGain;
+    /* 1c */ u8 mNewLevel;
+    /* 1d */ u8 pad_1d[0x1];
+    /* 1e */ u16 mShownLevelUps;
+    /* 20 */ s32 mShownPoints;
+    /* 24 */ s32 mShownPointsNeeded;
+    /* 28 */ u16 mShownPowerGain;
+    /* 2a */ u16 mShownGaugeMaxGain;
+    /* 2c */ s32 mPointsBarRate;
+};
+
 class CCaptureContext;
 class CCapturePokemon;
 struct ActorData;
@@ -209,22 +229,7 @@ public:
     /* 0096 */ u16 mStrokeState;
     /* 0098 */ struct CapturePlayerStats mStats;
     /* 00ec */ s32 mEarnedPoints;
-    /* 00f0 */ BOOL mIsSkipRequested;
-    /* 00f4 */ BOOL mIsResultDone;
-    /* 00f8 */ BOOL mIsLevelUp;
-    /* 00fc */ s32 mResultPoints;
-    /* 0100 */ s32 mNewLevelPoints;
-    /* 0104 */ s32 mNewPointsNeeded;
-    /* 0108 */ u16 mPowerGain;
-    /* 010a */ u16 mGaugeMaxGain;
-    /* 010c */ u8 mNewLevel;
-    /* 010d */ u8 pad_10d[0x1];
-    /* 010e */ u16 mShownLevelUps;
-    /* 0110 */ s32 mShownPoints;
-    /* 0114 */ s32 mShownPointsNeeded;
-    /* 0118 */ u16 mShownPowerGain;
-    /* 011a */ u16 mShownGaugeMaxGain;
-    /* 011c */ s32 mPointsBarRate;
+    /* 00f0 */ struct CaptureLevelUpValues mLevelUpValues;
     /* 0120 */ s32 mBarPointsFx;
     /* 0124 */ s32 mCountedPointsFx;
     /* 0128 */ s32 mPointsPerFrameFx;
@@ -305,7 +310,8 @@ public:
 };
 
 struct PokeAssistData {
-    /* 0 */ s32 pad_00[3];
+// set, never read
+    /* 0 */ s32 mUnused00[3];
     /* c */ u8 mDurationSeconds;
 };
 

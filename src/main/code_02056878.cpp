@@ -117,9 +117,9 @@ void CActorEffectPokemonSkill::UpdateHitCircle() {
         return;
     }
     if (state == EFFECT_STATE_START) {
-        mHitX = GetPosition()->mX + (mEffectData->mStartHitOffsetX * FIXED12_UNIT);
+        mHitCircle.mX = GetPosition()->mX + (mEffectData->mStartHitOffsetX * FIXED12_UNIT);
         startHeight = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-        mHitY = GetPosition()->mY - startHeight + (mEffectData->mStartHitOffsetY * FIXED12_UNIT);
+        mHitCircle.mY = GetPosition()->mY - startHeight + (mEffectData->mStartHitOffsetY * FIXED12_UNIT);
         startRadius = mEffectData->mStartHitRadius * FIXED12_UNIT;
         startScaleX = mDrawImp.mScaleX;
         startProduct = (s64) startRadius * startScaleX;
@@ -127,12 +127,12 @@ void CActorEffectPokemonSkill::UpdateHitCircle() {
         if (startHitRadius < 0) {
             startHitRadius = -startHitRadius;
         }
-        mHitRadius = startHitRadius;
+        mHitCircle.mRadius = startHitRadius;
         return;
     }
-    mHitX = GetPosition()->mX + (mEffectData->mMainHitOffsetX * FIXED12_UNIT);
+    mHitCircle.mX = GetPosition()->mX + (mEffectData->mMainHitOffsetX * FIXED12_UNIT);
     height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    mHitY = GetPosition()->mY - height + (mEffectData->mMainHitOffsetY << 0xc);
+    mHitCircle.mY = GetPosition()->mY - height + (mEffectData->mMainHitOffsetY << 0xc);
     mainRadius = mEffectData->mMainHitRadius << 0xc;
     mainScaleX = mDrawImp.mScaleX;
     mainProduct = (s64) mainRadius * mainScaleX;
@@ -140,7 +140,7 @@ void CActorEffectPokemonSkill::UpdateHitCircle() {
     if (mainHitRadius < 0) {
         mainHitRadius = -mainHitRadius;
     }
-    mHitRadius = mainHitRadius;
+    mHitCircle.mRadius = mainHitRadius;
 }
 
 void CActorEffectPokemonSkill::SetupStateAnim() {
@@ -183,7 +183,7 @@ BOOL CActorEffectPokemonSkill::IsHitActive(s32 unused) {
     if ((mFlags & SKILL_EFFECT_FLAG_CAN_HIT) == 0 || mHitTimer != 0) {
         return FALSE;
     }
-    if (mHitRadius == 0) {
+    if (mHitCircle.mRadius == 0) {
         return FALSE;
     }
     return (u32) (mEffectState - 1) <= 1;

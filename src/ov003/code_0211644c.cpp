@@ -139,13 +139,13 @@ void SkyCaptureGroupTable::AddPokemon(s32 pokemonId, s32 enemyId, s32 guardState
     if (group->mPokemonCount >= 8) {
         return;
     }
-    struct ActorAnim *entry = &group->mPokemon[group->mPokemonCount++];
+    struct SkyCaptureGroupPokemon *entry = &group->mPokemon[group->mPokemonCount++];
 
-    entry->mId = enemyId;
-    entry->mDirectionKind = pokemonId;
-    entry->mLoops = guardState;
-    entry->mCellBankIndex = position.mX;
-    entry->mCommands = position.mY;
+    entry->mEnemyId = enemyId;
+    entry->mPokemonId = pokemonId;
+    entry->mGuardState = guardState;
+    entry->mPosition.mX = position.mX;
+    entry->mPosition.mY = position.mY;
 }
 
 void CSkyCapturePlayer::Load(s32 playerIndex) {

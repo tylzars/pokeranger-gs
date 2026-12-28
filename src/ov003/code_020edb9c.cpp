@@ -42,7 +42,7 @@ void CCapturePokemon::InitPokemon() {
 
     mGuardThresholdIndex = 0;
     mGuardEffectTimer = 0;
-    *(s32 *) &mGuardPoints = 0;
+    mGuardPointsAndMax = 0;
     mCaptureStatus = CAPTURE_POKEMON_CAPTURE_STATUS_ACTIVE;
     mStatus = 0;
     mDelayedHitTimer = 0;

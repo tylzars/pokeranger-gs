@@ -7,8 +7,6 @@
 class IDrawableListener;
 class CCaptureDeltaPolygon;
 class CCaptureDeltaLine;
-struct ActorDataView;
-struct TextureView;
 
 struct Vec2;
 // CCaptureDeltaPolygon.mShapeBits
@@ -59,28 +57,5 @@ public:
     /* 45 */ u8 pad_45[0x3];
     /* 48 */ struct CaptureDeltaEcho mEchoes[5];
 };
-
-struct ActorDataView {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ u32 mCharsCount;
-    /* 010 */ u8 pad_10[0x8];
-    /* 018 */ struct TexturePalette *mPalette;
-    /* 01c */ u8 pad_1c[0x4];
-    /* 020 */ struct TextureView **mChars;
-};
-
-struct TextureView {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mFormat;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ s32 mVramKey;
-};
-
-static inline struct TextureView *GetDataCharsTexture(struct ActorDataView *data, u32 index) {
-    if (data->mChars && index < data->mCharsCount) {
-        return data->mChars[index];
-    }
-    return NULL;
-}
 
 void UpdateCaptureDeltaPolygon(CCaptureDeltaPolygon *polygon);

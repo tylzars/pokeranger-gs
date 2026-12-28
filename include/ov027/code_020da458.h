@@ -4,6 +4,13 @@
 #include "multiboot_communication.h"
 #include "ov027/code_020d8a60.h"
 #include "ov027/link_buffers.h"
+#include "code_020858dc.h"
+
+// The parent parameter in the 64 bytes kept for it.
+struct LinkParentParameterBuffer {
+    /* 00 */ ParentParameter mParameter;
+    /* 38 */ u8 mReserved[8];
+};
 
 struct LinkChildWork;
 struct LinkParentWork;
@@ -25,5 +32,5 @@ extern "C" void InvalidateLinkScanBuffer(void *scanBuffer);
 extern "C" void NopLinkScanResult(void);
 extern "C" void NopLinkParentEvent(void);
 extern "C" s32 RequestLinkDisconnectChildren(s32 aidBitmap);
-extern u8 gLinkParentParameter[];
+extern struct LinkParentParameterBuffer gLinkParentParameter;
 extern struct WirelessLink gWirelessLink;

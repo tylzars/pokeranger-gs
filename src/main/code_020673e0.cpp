@@ -241,7 +241,7 @@ void CallObjectMethod3Syscall(ScriptSyscallObject **args) {
 }
 
 void CallObjectMethod4Syscall(struct ScriptObjectCallArgs *args, s32 argCount) {
-    args->mObject->func_v4(args->mFirstArg, &args->mOtherArgs, argCount - 2);
+    args->mObject->func_v4(args->mFirstArg, args->mOtherArgs, argCount - 2);
 }
 
 void CallObjectMethod5Syscall(ScriptSyscallObject **args) {

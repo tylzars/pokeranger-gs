@@ -148,8 +148,8 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
                         break;
                     }
                     CCapturePlayer *player = FindOwnPlayer();
-                    if (player->mIsResultDone == FALSE) {
-                        player->mIsSkipRequested = TRUE;
+                    if (player->mLevelUpValues.mIsResultDone == FALSE) {
+                        player->mLevelUpValues.mIsSkipRequested = TRUE;
                     } else {
                         s32 improvedCount = context->mCaptureContext->mResultBonus.mImprovedPokemonCount;
                         if (improvedCount > 0) {
@@ -272,11 +272,7 @@ BOOL CSkyCaptureState::UpdatePokemonGroups(CSkyContext *context) {
     return isRunning;
 }
 
-struct SkyPokemonPosition {
-    s32 x, y;
-};
-
-static inline struct ActorAnim *GetGroupEntry(s32 groupIndex, s32 entryIndex) {
+static inline struct SkyCaptureGroupPokemon *GetGroupEntry(s32 groupIndex, s32 entryIndex) {
     return &gSkyCaptureGroupTable.mGroups[groupIndex].mPokemon[entryIndex];
 }
 
@@ -285,7 +281,7 @@ void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
     CCapturePokemonManage *pokemonManage;
     s32 usedMask;
     CActor *actor;
-    struct ActorAnim *groupEntry;
+    struct SkyCaptureGroupPokemon *groupEntry;
     s32 objectId;
     CCapturePokemonState *state;
     u16 radius;
@@ -299,8 +295,8 @@ void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
 
     mSpawnTimer = 0x14;
     groupEntry = GetGroupEntry(mGroupIndex, mGroupPokemonIndex);
-    pokemonEntry.mPokemonId = groupEntry->mDirectionKind;
-    pokemonEntry.mGuardState = groupEntry->mLoops;
+    pokemonEntry.mPokemonId = groupEntry->mPokemonId;
+    pokemonEntry.mGuardState = groupEntry->mGuardState;
     pokemonEntry.mUnused08 = 0;
     groupTable = &gSkyCaptureGroupTable;
     CSkyCapturePokemon *pokemon = new CSkyCapturePokemon;
@@ -322,16 +318,16 @@ void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
     }
     state = new CCapturePokemonNormalState;
     pokemonManage->AddPokemonActor(objectId, mGroupPokemonCount, &pokemonEntry, state, pokemon);
-    SkyPokemonPosition pos = *(SkyPokemonPosition *) &groupEntry->mCellBankIndex;
-    if (pos.x < 0) {
-        pos.y >>= 0xc;
-        radius = RandGlobal16(pos.y + 1);
+    Vec2 pos = groupEntry->mPosition;
+    if (pos.mX < 0) {
+        pos.mY >>= 0xc;
+        radius = RandGlobal16(pos.mY + 1);
         angle = (u16) (0x7fff & RandGlobal16(0));
         sinCosTable = FX_SinCosTable_;
-        pos.x = radius * sinCosTable[angle >> 4 << 1] + 0x80000;
-        pos.y = radius * sinCosTable[(angle >> 4 << 1) + 1] + 0x60000;
+        pos.mX = radius * sinCosTable[angle >> 4 << 1] + 0x80000;
+        pos.mY = radius * sinCosTable[(angle >> 4 << 1) + 1] + 0x60000;
     }
-    pokemon->SetPositionXY(pos.x + 0x100000, pos.y);
+    pokemon->SetPositionXY(pos.mX + 0x100000, pos.mY);
     pokemon->mCaptureStatus = CAPTURE_POKEMON_CAPTURE_STATUS_CAPTURING;
     pokemon->mSkyFlags = pokemon->mSkyFlags | SKY_CAPTURE_FLAG_ENTERING;
     nextIndex = mGroupPokemonIndex + 1;

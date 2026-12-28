@@ -60,8 +60,7 @@ void WcmWmcbCommon(struct WirelessMessage *callback) {
                     {
                         u16 authMode = (option & 0xc0000) == 0xc0000 ? 1 : 0;
                         BOOL powerSave = (option & 0x30000) == 0x30000 ? 0 : 1;
-                        result =
-                            WM_StartConnectEx(WcmWmcbConnect, &connectWork->mBssDesc.mLength, 0, powerSave, authMode);
+                        result = WM_StartConnectEx(WcmWmcbConnect, &connectWork->mBssDesc, 0, powerSave, authMode);
                     }
                     break;
             }
@@ -450,8 +449,7 @@ void WcmWmcbReset(struct WirelessMessage *callback) {
                         }
                         authMode = authModeValue;
                         powerSave = (option & 0x30000) != 0x30000;
-                        result =
-                            WM_StartConnectEx(WcmWmcbConnect, &connectWork->mBssDesc.mLength, 0, powerSave, authMode);
+                        result = WM_StartConnectEx(WcmWmcbConnect, &connectWork->mBssDesc, 0, powerSave, authMode);
                         if (result == WIRELESS_CALL_QUEUED) {
                             return;
                         }

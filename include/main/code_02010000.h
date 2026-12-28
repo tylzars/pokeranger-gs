@@ -349,6 +349,15 @@ union EffectMotionParams {
     struct EffectWaveParams mWave;
 };
 
+/* a circle for the hit tests: the centre and the radius */
+struct CaptureHitCircle : public Vec2 {
+    CaptureHitCircle() {}
+    CaptureHitCircle(const Vec2 &position) : Vec2(position) {}
+    CaptureHitCircle(const CaptureHitCircle &other) : Vec2(other), mRadius(other.mRadius) {}
+
+    /* 8 */ s32 mRadius;
+};
+
 // An actor that lives through a start, a main and an end state while moving by its motion kind.
 class CActorEffect : public CActor {
 public:
@@ -395,9 +404,7 @@ public:
     /* 200 */ Vec2 mWaveCenter;
     /* 208 */ Vec2 mRayStart;
     /* 210 */ Vec2 mRayEnd;
-    /* 218 */ s32 mHitX;
-    /* 21c */ s32 mHitY;
-    /* 220 */ s32 mHitRadius;
+    /* 218 */ CaptureHitCircle mHitCircle;
     /* 224 */ EffectMotionParams mMotionParams;
     /* 240 */ u16 mIsRotatedToMotion;
     /* 242 */ u16 mMotionKind;

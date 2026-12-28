@@ -546,11 +546,11 @@ _ZTS30CAnimatedQuadrupleDigitCounter kind:data(byte[33]) addr:0x020e63b4 weak
 _ZTI30CMultiPlayQuestDictionaryScene kind:data(any) addr:0x020e63d8 weak
 _ZTS30CMultiPlayQuestDictionaryScene kind:data(byte[33]) addr:0x020e63e4 weak
 _ZTV30CMultiPlayQuestDictionaryScene kind:data(any) addr:0x020e6408
-@4875 kind:data(byte[7]) addr:0x020e6480 local
+@4896 kind:data(byte[7]) addr:0x020e6480 local
 _ZTI28CMultiPlayPartnerSelectScene kind:data(any) addr:0x020e6488 weak
 _ZTS28CMultiPlayPartnerSelectScene kind:data(byte[31]) addr:0x020e6494 weak
 _ZTV28CMultiPlayPartnerSelectScene kind:data(any) addr:0x020e64b4
-@5635 kind:data(byte[7]) addr:0x020e652c local
+@5656 kind:data(byte[7]) addr:0x020e652c local
 _ZTI21CMultiPlayPartnerInfo kind:data(any) addr:0x020e6534 weak
 _ZTV21CMultiPlayPartnerInfo kind:data(any) addr:0x020e653c
 _ZTS21CMultiPlayPartnerInfo kind:data(any) addr:0x020e654c weak
@@ -573,19 +573,19 @@ _ZTV32CMultiPlayQuestSelectLeaderScene kind:data(any) addr:0x020e684c
 _ZTI32CMultiPlayQuestSelectMemberScene kind:data(any) addr:0x020e68e8 weak
 _ZTS32CMultiPlayQuestSelectMemberScene kind:data(byte[35]) addr:0x020e68f4 weak
 _ZTV32CMultiPlayQuestSelectMemberScene kind:data(any) addr:0x020e6918
-@4645 kind:data(byte[3]) addr:0x020e69b4 local
+@4666 kind:data(byte[3]) addr:0x020e69b4 local
 _ZTI25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69b8 weak
 gTargetIconXByKind kind:data(any) addr:0x020e69c4
 _ZTS25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69e0 weak
 _ZTV25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69fc
-@5251 kind:data(byte[13]) addr:0x020e6a74 local
-@5252 kind:data(byte[13]) addr:0x020e6a84 local
-@5253 kind:data(byte[2]) addr:0x020e6a94 local
-@5254 kind:data(byte[2]) addr:0x020e6a98 local
-@5255 kind:data(byte[15]) addr:0x020e6a9c local
-@5256 kind:data(byte[11]) addr:0x020e6aac local
-@5257 kind:data(byte[3]) addr:0x020e6ab8 local
-@5258 kind:data(byte[11]) addr:0x020e6abc local
+@5272 kind:data(byte[13]) addr:0x020e6a74 local
+@5273 kind:data(byte[13]) addr:0x020e6a84 local
+@5274 kind:data(byte[2]) addr:0x020e6a94 local
+@5275 kind:data(byte[2]) addr:0x020e6a98 local
+@5276 kind:data(byte[15]) addr:0x020e6a9c local
+@5277 kind:data(byte[11]) addr:0x020e6aac local
+@5278 kind:data(byte[3]) addr:0x020e6ab8 local
+@5279 kind:data(byte[11]) addr:0x020e6abc local
 _ZTI21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ac8 weak
 _ZTV21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ad0
 _ZTS21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ae0 weak
@@ -595,8 +595,8 @@ _ZTS25CMultiPlayQuestExperience kind:data(any) addr:0x020e6b10 weak
 _ZTI27CMultiPlayQuestFailureScene kind:data(any) addr:0x020e6b2c weak
 _ZTS27CMultiPlayQuestFailureScene kind:data(byte[30]) addr:0x020e6b38 weak
 _ZTV27CMultiPlayQuestFailureScene kind:data(any) addr:0x020e6b58
-@5089 kind:data(byte[7]) addr:0x020e6bd0 local
-@5090 kind:data(byte[2]) addr:0x020e6bd8 local
+@5110 kind:data(byte[7]) addr:0x020e6bd0 local
+@5111 kind:data(byte[2]) addr:0x020e6bd8 local
 _ZTI26CMultiPlayQuestResultScene kind:data(any) addr:0x020e6bdc weak
 _ZTS26CMultiPlayQuestResultScene kind:data(byte[29]) addr:0x020e6be8 weak
 _ZTV26CMultiPlayQuestResultScene kind:data(any) addr:0x020e6c08
@@ -607,5 +607,5 @@ _ZTI20CMultiPlayTradeScene kind:data(any) addr:0x020e6cb0 weak
 _ZTS20CMultiPlayTradeScene kind:data(byte[23]) addr:0x020e6cbc weak
 _ZTV20CMultiPlayTradeScene kind:data(byte[120]) addr:0x020e6cd4
 gRestoresPartnerList kind:bss(size=0x4) addr:0x020e6d60
-@2510 kind:bss addr:0x020e6d64 local
+@2531 kind:bss addr:0x020e6d64 local
 gPartnerListTable kind:bss(size=0x1c) addr:0x020e6d70

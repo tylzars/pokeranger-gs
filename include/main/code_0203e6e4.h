@@ -543,6 +543,14 @@ public:
     /* 23c4 */ s32 mDisconnectExitKind;
 };
 
+// The x offsets of the member columns, by the number of members.
+struct MemberColumnX {
+    /* 00 */ s32 mOneMemberX[1];
+    /* 04 */ s32 mTwoMemberX[2];
+    /* 0c */ s32 mThreeMemberX[3];
+    /* 18 */ s32 mFourMemberX[4];
+};
+
 class CMultiPlayQuestStartScene : public CMultiPlayTransmissionMenuScene {
 public:
     CMultiPlayQuestStartScene();
@@ -568,10 +576,7 @@ public:
     /* 23cc */ s32 mQuestId;
     /* 23d0 */ s32 mMemberCount;
     /* 23d4 */ s32 mMemberAids[4];
-    /* 23e4 */ s32 mOneMemberX[1];
-    /* 23e8 */ s32 mTwoMemberX[2];
-    /* 23f0 */ s32 mThreeMemberX[3];
-    /* 23fc */ s32 mFourMemberX[4];
+    /* 23e4 */ struct MemberColumnX mMemberX;
     /* 240c */ PlayerSexes mPlayerSexes;
     /* 241c */ s32 mTargetIconX;
     /* 2420 */ u8 mTargetKind;
@@ -623,6 +628,27 @@ public:
     /* b4 */ s32 mNextLabelOffsetY;
 };
 
+struct QuestLevelUpCount {
+    /* 00 */ s32 mStartPoints;
+    /* 04 */ s32 mStartLevel;
+    /* 08 */ s32 mStartGauge;
+    /* 0c */ s32 mStartGainedPoints;
+    /* 10 */ s32 mEndPoints;
+    /* 14 */ s32 mEndLevel;
+    /* 18 */ s32 mEndGauge;
+    /* 1c */ s32 mEndGainedPoints;
+    /* 20 */ s32 mLevelsRemaining;
+    /* 24 */ s32 mShownPoints;
+    /* 28 */ s32 mShownLevel;
+    /* 2c */ s32 mShownGauge;
+    /* 30 */ s32 mShownGainedPoints;
+    /* 34 */ s32 mPointsPerCell;
+    /* 38 */ s32 mLevelEndGainedPoints;
+    /* 3c */ s32 mGaugeMaxGain;
+    /* 40 */ s32 mPowerGain;
+    /* 44 */ s32 mStepFrames;
+};
+
 class CMultiPlayQuestExperience {
 public:
     void Release();
@@ -663,24 +689,7 @@ public:
     /* 2c */ s32 mNextButtonY;
     /* 30 */ s32 mNextButtonWidth;
     /* 34 */ s32 mNextButtonHeight;
-    /* 38 */ s32 mStartPoints;
-    /* 3c */ s32 mStartLevel;
-    /* 40 */ s32 mStartGauge;
-    /* 44 */ s32 mStartGainedPoints;
-    /* 48 */ s32 mEndPoints;
-    /* 4c */ s32 mEndLevel;
-    /* 50 */ s32 mEndGauge;
-    /* 54 */ s32 mEndGainedPoints;
-    /* 58 */ s32 mLevelsRemaining;
-    /* 5c */ s32 mShownPoints;
-    /* 60 */ s32 mShownLevel;
-    /* 64 */ s32 mShownGauge;
-    /* 68 */ s32 mShownGainedPoints;
-    /* 6c */ s32 mPointsPerCell;
-    /* 70 */ s32 mLevelEndGainedPoints;
-    /* 74 */ s32 mGaugeMaxGain;
-    /* 78 */ s32 mPowerGain;
-    /* 7c */ s32 mStepFrames;
+    /* 38 */ struct QuestLevelUpCount mCount;
     /* 80 */ BOOL mNeedsCountSeq;
 };
 
@@ -713,10 +722,7 @@ public:
     /* 2454 */ s32 mQuestId;
     /* 2458 */ s32 mMemberCount;
     /* 245c */ s32 mMemberAids[4];
-    /* 246c */ s32 mOneMemberX[1];
-    /* 2470 */ s32 mTwoMemberX[2];
-    /* 2478 */ s32 mThreeMemberX[3];
-    /* 2484 */ s32 mFourMemberX[4];
+    /* 246c */ struct MemberColumnX mMemberX;
     /* 2494 */ PlayerSexes mPlayerSexes;
     /* 24a4 */ struct Camera mCamera;
     /* 24b8 */ CActorDataManage mActorDataManage;

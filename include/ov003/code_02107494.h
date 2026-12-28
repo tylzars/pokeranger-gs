@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_020788a0.h"
 #include "unk_plain_types.h"
 #include "main/code_02006cf8.h"
 #include "main/code_0200fbcc.h"
@@ -111,8 +112,7 @@ public:
     /* 018 */ s32 mState;
     /* 01c */ s32 mStateFrames;
     /* 020 */ s32 mUnusedVblankCount;
-    /* 024 */ s32 mUnusedTick;
-    /* 028 */ s32 mUnusedTickHigh;
+    /* 024 */ OSTick mUnusedTick;
     /* 02c */ CSkyObjMessage mMessage;
     /* 270 */ struct LoadedMessageFile *mLoadingMessageFiles[2];
     /* 278 */ BOOL mHasLongIntro;

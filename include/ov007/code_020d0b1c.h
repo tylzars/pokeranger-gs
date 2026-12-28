@@ -8,6 +8,15 @@
 
 class CActor;
 
+// CSignScene::mActors
+#define SIGN_SCENE_ACTOR_CENTER 0
+#define SIGN_SCENE_ACTOR_BACK 1
+#define SIGN_SCENE_ACTOR_LIST 2
+struct SignSceneActor {
+    /* 0 */ CActor *mActor;
+    /* 4 */ s32 mAnimIndex;
+};
+
 // CSignScene.mState
 #define SIGN_SCENE_STATE_INTRO 0
 #define SIGN_SCENE_STATE_DRAW 1
@@ -63,12 +72,7 @@ public:
     /* 5a1c */ struct ActorData *mBackActorData;
     /* 5a20 */ struct ActorData *mListActorData;
     /* 5a24 */ CActorManage mActorManage;
-    /* 5a38 */ CActor *mCenterActor;
-    /* 5a3c */ s32 mCenterAnimIndex;
-    /* 5a40 */ CActor *mBackActor;
-    /* 5a44 */ s32 mBackAnimIndex;
-    /* 5a48 */ CActor *mListActor;
-    /* 5a4c */ s32 mListAnimIndex;
+    /* 5a38 */ struct SignSceneActor mActors[3];
     /* 5a50 */ s32 mPulseFrames;
     /* 5a54 */ BOOL mIsAlphaFalling;
     /* 5a58 */ s32 mFlashFrames;

@@ -70,8 +70,7 @@ public:
     /* 474 */ ScriptRunner mScriptRunner;
     /* 498 */ u8 mScriptStack[0x200];
     /* 698 */ s32 mScriptResult;
-    /* 69c */ s8 mFunctionName;
-    /* 69d */ u8 pad_69d[0x1f];
+    /* 69c */ char mFunctionName[0x20];
     /* 6bc */ s32 mSavedHeapIndex;
 };
 

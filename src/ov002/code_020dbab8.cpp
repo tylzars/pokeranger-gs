@@ -874,7 +874,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
             } else {
                 gEnvEffectManage.AddEffect(ENV_EFFECT_BLACK_FILTER);
                 gEnvEffectManage.mIsFadeOutRequested = TRUE;
-                *(s32 *) &gEnvEffectManage.mFadeRequestValue = 0x10;
+                gEnvEffectManage.mFadeRequestValue = 0x10;
                 mFadeSortOffsetY = 0x901;
                 SetSortOffsetY(mPokemon[0], mFadeSortOffsetY);
                 SetSortOffsetY(mEventActors[0], mFadeSortOffsetY);
@@ -891,7 +891,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
             } else {
                 gEnvEffectManage.AddEffect(ENV_EFFECT_BLACK_FILTER);
                 gEnvEffectManage.mIsFadeOutRequested = TRUE;
-                *(s32 *) &gEnvEffectManage.mFadeRequestValue = 0x10;
+                gEnvEffectManage.mFadeRequestValue = 0x10;
                 mFadeSortOffsetY = 0x901;
                 for (i = 0; i < mPokemonCount; i++) {
                     if (mPokemon[i]) {
@@ -918,7 +918,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
             } else {
                 gEnvEffectManage.StopEffect(ENV_EFFECT_BLACK_FILTER, -1);
                 gEnvEffectManage.mIsFadeInRequested = TRUE;
-                *(s32 *) &gEnvEffectManage.mFadeRequestValue = 0x20;
+                gEnvEffectManage.mFadeRequestValue = 0x20;
             }
         } else {
             mIsOthersSwitchPending = TRUE;
@@ -927,7 +927,7 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
             } else {
                 gEnvEffectManage.StopEffect(ENV_EFFECT_BLACK_FILTER, -1);
                 gEnvEffectManage.mIsFadeInRequested = TRUE;
-                *(s32 *) &gEnvEffectManage.mFadeRequestValue = 0x20;
+                gEnvEffectManage.mFadeRequestValue = 0x20;
             }
         }
         mIsFadedOut = FALSE;

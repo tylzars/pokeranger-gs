@@ -522,15 +522,15 @@ s32 SetSkyPlayerAnimSequenceSyscall(s32 *args) {
 }
 
 BOOL IsSkyPlayerSequenceUnfinishedSyscall(s32 *args) {
-    struct SkyContextPlayerView *view;
+    CSkyContext *context;
     BOOL isUnfinished;
 
-    view = (SkyContextPlayerView *) gCurrentSkyContext;
+    context = gCurrentSkyContext;
     isUnfinished = TRUE;
-    if (*args != view->mPlayerAnimSequence) {
+    if (*args != context->mPlayer.mAnimSequence) {
         return isUnfinished;
     }
-    if ((view->mPlayerFlags & SKY_PLAYER_ANIM_SEQUENCE_DONE) != 0) {
+    if ((context->mPlayer.mFlags & SKY_PLAYER_ANIM_SEQUENCE_DONE) != 0) {
         isUnfinished = FALSE;
     }
     return isUnfinished;

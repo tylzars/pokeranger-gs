@@ -233,7 +233,7 @@ s32 CSignScene::Update() {
     }
     mPulseFrames++;
     if (mPulseFrames % 8 == 0) {
-        s32 alpha = mCenterActor->mAlpha;
+        s32 alpha = mActors[SIGN_SCENE_ACTOR_CENTER].mActor->mAlpha;
         if (mIsAlphaFalling == FALSE) {
             alpha++;
             if (alpha > 10) {
@@ -247,7 +247,7 @@ s32 CSignScene::Update() {
                 alpha = 4;
             }
         }
-        mCenterActor->mAlpha = alpha;
+        mActors[SIGN_SCENE_ACTOR_CENTER].mActor->mAlpha = alpha;
     }
     mActorManage.UpdateActors(1);
     if (mState == SIGN_SCENE_STATE_INTRO) {
@@ -269,8 +269,8 @@ s32 CSignScene::Update() {
                 }
             } else {
                 gMessageWindow.CloseMessageWindow();
-                mBackAnimIndex = 1;
-                mBackActor->SetAnim(1 << mBackAnimIndex, 0);
+                mActors[SIGN_SCENE_ACTOR_BACK].mAnimIndex = 1;
+                mActors[SIGN_SCENE_ACTOR_BACK].mActor->SetAnim(1 << mActors[SIGN_SCENE_ACTOR_BACK].mAnimIndex, 0);
                 mState = SIGN_SCENE_STATE_LEAVE;
                 mTimer = 30;
                 soundManager->StopSeq(30);
@@ -418,9 +418,9 @@ s32 CSignScene::UpdateButtons() {
         mode = mMode;
         if (mode != 1 && mode != 2 && mode != 5) {
             if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) != 0) {
-                mBackAnimIndex = 1;
-                keyBackActor = mBackActor;
-                keyBackActor->SetAnim(1 << mBackAnimIndex, 0);
+                mActors[SIGN_SCENE_ACTOR_BACK].mAnimIndex = 1;
+                keyBackActor = mActors[SIGN_SCENE_ACTOR_BACK].mActor;
+                keyBackActor->SetAnim(1 << mActors[SIGN_SCENE_ACTOR_BACK].mAnimIndex, 0);
                 soundManager->StartSeqArc(SE_MEN_CLOSE_01);
                 mState = SIGN_SCENE_STATE_LEAVE;
                 mTimer = 0x1e;
@@ -435,9 +435,9 @@ s32 CSignScene::UpdateButtons() {
                 backX = touchPanel->mX;
                 backY = touchPanel->mY;
                 if (backX >= 0xe4 && backX <= 0x100 && backY >= 0 && backY <= 0x1c) {
-                    mBackAnimIndex = 1;
-                    touchBackActor = mBackActor;
-                    touchBackActor->SetAnim(1 << mBackAnimIndex, 0);
+                    mActors[SIGN_SCENE_ACTOR_BACK].mAnimIndex = 1;
+                    touchBackActor = mActors[SIGN_SCENE_ACTOR_BACK].mActor;
+                    touchBackActor->SetAnim(1 << mActors[SIGN_SCENE_ACTOR_BACK].mAnimIndex, 0);
                     soundManager->StartSeqArc(SE_MEN_CLOSE_01);
                     mState = SIGN_SCENE_STATE_LEAVE;
                     mTimer = 0x1e;
@@ -454,9 +454,9 @@ s32 CSignScene::UpdateButtons() {
             listX = touchPanel->mX;
             listY = touchPanel->mY;
             if (listX >= 0 && listX <= 0x1c && listY >= 0 && listY <= 0x1c) {
-                mListAnimIndex = 1;
-                listActor = mListActor;
-                listActor->SetAnim(1 << mListAnimIndex, 0);
+                mActors[SIGN_SCENE_ACTOR_LIST].mAnimIndex = 1;
+                listActor = mActors[SIGN_SCENE_ACTOR_LIST].mActor;
+                listActor->SetAnim(1 << mActors[SIGN_SCENE_ACTOR_LIST].mAnimIndex, 0);
                 soundManager->StartSeqArc(SE_MEN_OPEN_01);
                 mState = SIGN_SCENE_STATE_LEAVE;
                 mTimer = 0x1e;
@@ -646,15 +646,15 @@ void CSignScene::CreateActors(s32 unused) {
     actorManage = &mActorManage;
     actorManage->InitActors(0x20);
     MI_CpuFill8(&mCenterActorData, 0, 0xc);
-    MI_CpuFill8(&mCenterActor, 0, 0x18);
+    MI_CpuFill8(mActors, 0, sizeof(mActors));
     mCenterActorData = FindOrLoadActorData(fileIds.mIds.mFileIds[0], -1);
     mBackActorData = FindOrLoadActorData(fileIds.mIds.mFileIds[1], -1);
     mListActorData = FindOrLoadActorData(fileIds.mIds.mFileIds[2], -1);
-    mCenterAnimIndex = 0;
+    mActors[SIGN_SCENE_ACTOR_CENTER].mAnimIndex = 0;
     centerActor = mActorManage.AddActor(0, TRUE);
     if (centerActor) {
         centerActor->SetData(mCenterActorData, 0);
-        centerActor->SetAnim(1 << mCenterAnimIndex, 0);
+        centerActor->SetAnim(1 << mActors[SIGN_SCENE_ACTOR_CENTER].mAnimIndex, 0);
         centerActor->SetPositionXY(0x80000, 0x60000);
         centerActor->mAnimSpeed = 0;
         centerActor->Enable();
@@ -662,14 +662,14 @@ void CSignScene::CreateActors(s32 unused) {
         centerActor->mFixedSortKey = 0;
         centerActor->mAlpha = 4;
     }
-    mCenterActor = centerActor;
+    mActors[SIGN_SCENE_ACTOR_CENTER].mActor = centerActor;
     mIsAlphaFalling = FALSE;
     mPulseFrames = 0;
-    mBackAnimIndex = 0;
+    mActors[SIGN_SCENE_ACTOR_BACK].mAnimIndex = 0;
     backActor = mActorManage.AddActor(0, TRUE);
     if (backActor) {
         backActor->SetData(mBackActorData, 0);
-        backActor->SetAnim(1 << mBackAnimIndex, 0);
+        backActor->SetAnim(1 << mActors[SIGN_SCENE_ACTOR_BACK].mAnimIndex, 0);
         backActor->SetPositionXY(0xe6000, 0x2000);
         backActor->mAnimSpeed = 0;
         backActor->Enable();
@@ -679,19 +679,19 @@ void CSignScene::CreateActors(s32 unused) {
             backActor->Disable();
         }
     }
-    mBackActor = backActor;
-    mListAnimIndex = 0;
+    mActors[SIGN_SCENE_ACTOR_BACK].mActor = backActor;
+    mActors[SIGN_SCENE_ACTOR_LIST].mAnimIndex = 0;
     listActor = mActorManage.AddActor(0, TRUE);
     if (listActor) {
         listActor->SetData(mListActorData, 0);
-        listActor->SetAnim(1 << mListAnimIndex, 0);
+        listActor->SetAnim(1 << mActors[SIGN_SCENE_ACTOR_LIST].mAnimIndex, 0);
         listActor->SetPositionXY(0x2000, 0x2000);
         listActor->mAnimSpeed = 0;
         listActor->Enable();
         listActor->mUsesFixedSortKey = TRUE;
         listActor->mFixedSortKey = 0x5000;
     }
-    mListActor = listActor;
+    mActors[SIGN_SCENE_ACTOR_LIST].mActor = listActor;
 }
 
 struct ActorData *CSignScene::FindOrLoadActorData(s32 fileId, s32 kindMask) {

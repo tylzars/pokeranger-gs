@@ -9,7 +9,7 @@ struct EffectFadeSyscallArgs;
 
 struct EffectFadeSyscallArgs {
     /* 0 */ BOOL mIsFadeIn;
-    /* 4 */ CCapturePokemon *mPokemon;
+    /* 4 */ s32 mFadeValue;
 };
 
 struct SetEffectPairParamsSyscallArgs {

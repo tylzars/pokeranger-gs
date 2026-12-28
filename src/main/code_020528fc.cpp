@@ -1,4 +1,5 @@
 #include "main/code_020528fc.h"
+#include "main/code_02052d68.h"
 #include "main/code_02053858.h"
 #include "ov003/code_020d18d8.h"
 #include "main/code_02055f40.h"
@@ -793,7 +794,7 @@ BOOL CPokemonSkill::AdvanceLoad() {
                     mEffects[i].SetStateData(1, mainData);
                     mEffects[i].SetStateData(0, startData);
                     mEffects[i].SetStateData(2, endData);
-                    mEffects[i].mHitRadius = mEffectData->mStartHitRadius << 0xc;
+                    mEffects[i].mHitCircle.mRadius = mEffectData->mStartHitRadius << 0xc;
                     effect = &mEffects[i];
                     i++;
                     effect->mDrawImp.mAngle = 0;
@@ -1854,7 +1855,7 @@ CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct Circle
                 if (canHit != FALSE) {
                     motionKind = effect->mMotionKind;
                     if (motionKind != EFFECT_MOTION_RAY) {
-                        hitCircle = *(struct SkillHitCircle *) &effect->mHitX;
+                        hitCircle = *(struct SkillHitCircle *) &effect->mHitCircle;
                         if (hitCircle.mRadius != 0) {
                             distanceX = hitCircle.mCenter.mX - circle->mX;
                             if (distanceX < 0) {
@@ -1966,11 +1967,6 @@ struct PokemonSkillData *CCapturePokemonSkill::GetSkillData(s32 skillId) {
     gPokemonSkillDataTables.GetSkillData(skillId, 1);
 }
 
-struct PokemonSkillDataView {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mEffectDataIndex;
-};
-
 void RequestCaptureSkillFiles(s32 skillId, CCaptureActorDataManage *manage) {
     s32 launchNo;
     struct PokemonSkillEffectData *effectData;
@@ -1979,7 +1975,7 @@ void RequestCaptureSkillFiles(s32 skillId, CCaptureActorDataManage *manage) {
     s32 endNo;
 
     effectData = gPokemonSkillDataTables.GetEffectData(
-        ((struct PokemonSkillDataView *) gPokemonSkillDataTables.GetSkillData(skillId, 1))->mEffectDataIndex);
+        ((struct PokemonSkillData *) gPokemonSkillDataTables.GetSkillData(skillId, 1))->mEffectDataIndex);
     if (effectData) {
         launchNo = effectData->mLaunchGraphicNo;
         if (launchNo) {

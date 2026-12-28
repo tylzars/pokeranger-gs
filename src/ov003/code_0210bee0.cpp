@@ -895,7 +895,7 @@ void InitSkyPlayer(CSkyPlayer *actor, SkyCamera *camera, CActorDataManage *actor
     mode = context->mMode;
     actor->mMode = mode;
     if (mode == SKY_MODE_SKY) {
-        Vec2 startPosition = *(Vec2 *) &gSkyStartParams.mStartX;
+        Vec2 startPosition = gSkyStartParams.mStartPosition;
         actor->mMapPosition.x = startPosition.mX * 0x2200 / 0x100 - 0x1100 << 0xc;
         actor->mMapPosition.y = 0;
         actor->mMapPosition.z = startPosition.mY * 0x1980 / 0xc0 - 0xcc0 << 0xc;

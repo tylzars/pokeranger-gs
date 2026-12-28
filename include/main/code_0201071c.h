@@ -6,16 +6,12 @@
 #include "main/code_0200fbcc.h"
 
 struct ActorSaveState;
-struct ActorSaveEllipse;
-struct ActorSaveVelocity;
-struct ActorSaveGoal;
-struct ActorSaveStartPosition;
 struct ActorSavePosition {
-    /* 0 */ s32 pad_00[2];
+    /* 0 */ s32 mXY[2];
 };
 
 struct ActorSaveGoal {
-    /* 0 */ s32 pad_00[2];
+    /* 0 */ s32 mXY[2];
 };
 
 // What CActor::SaveState writes; larger actors add their own values after mAlpha.

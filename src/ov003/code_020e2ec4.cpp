@@ -52,13 +52,13 @@ void CCapturePlayer::InitResultValues() {
 
     s32 level = mLevel;
     if (level == 0x63) {
-        mNewLevel = 0x63;
-        mNewLevelPoints = 0;
-        mNewPointsNeeded = 1;
-        mPowerGain = 0;
-        mGaugeMaxGain = 0;
-        mIsLevelUp = FALSE;
-        mPointsBarRate = FIXED12_UNIT;
+        mLevelUpValues.mNewLevel = 0x63;
+        mLevelUpValues.mNewLevelPoints = 0;
+        mLevelUpValues.mNewPointsNeeded = 1;
+        mLevelUpValues.mPowerGain = 0;
+        mLevelUpValues.mGaugeMaxGain = 0;
+        mLevelUpValues.mIsLevelUp = FALSE;
+        mLevelUpValues.mPointsBarRate = FIXED12_UNIT;
         return;
     }
     points = mEarnedPoints + mLevelPoints;
@@ -79,32 +79,32 @@ void CCapturePlayer::InitResultValues() {
         }
         pointsNeeded = newRow->mPointsNeeded;
     }
-    mResultPoints = mEarnedPoints;
-    mNewLevel = level;
-    mNewLevelPoints = points;
-    mNewPointsNeeded = pointsNeeded;
-    mPowerGain = newRow->mPower - startRow->mPower;
-    mGaugeMaxGain = newRow->mGaugeMax - startRow->mGaugeMax;
-    mIsLevelUp = isLevelUp;
-    mShownLevelUps = 0;
-    mShownPoints = 0;
-    mShownPointsNeeded = startRow->mPointsNeeded;
-    mShownPowerGain = 0;
-    mShownGaugeMaxGain = 0;
+    mLevelUpValues.mResultPoints = mEarnedPoints;
+    mLevelUpValues.mNewLevel = level;
+    mLevelUpValues.mNewLevelPoints = points;
+    mLevelUpValues.mNewPointsNeeded = pointsNeeded;
+    mLevelUpValues.mPowerGain = newRow->mPower - startRow->mPower;
+    mLevelUpValues.mGaugeMaxGain = newRow->mGaugeMax - startRow->mGaugeMax;
+    mLevelUpValues.mIsLevelUp = isLevelUp;
+    mLevelUpValues.mShownLevelUps = 0;
+    mLevelUpValues.mShownPoints = 0;
+    mLevelUpValues.mShownPointsNeeded = startRow->mPointsNeeded;
+    mLevelUpValues.mShownPowerGain = 0;
+    mLevelUpValues.mShownGaugeMaxGain = 0;
     mBarPointsFx = mLevelPoints * FIXED12_UNIT;
     mCountedPointsFx = 0;
     pointsFx = mBarPointsFx;
-    neededFx = mShownPointsNeeded * FIXED12_UNIT;
-    mPointsBarRate = (((s64) pointsFx * FIXED12_UNIT) / neededFx);
-    fullBarFx = mShownPointsNeeded * FIXED12_UNIT;
+    neededFx = mLevelUpValues.mShownPointsNeeded * FIXED12_UNIT;
+    mLevelUpValues.mPointsBarRate = (((s64) pointsFx * FIXED12_UNIT) / neededFx);
+    fullBarFx = mLevelUpValues.mShownPointsNeeded * FIXED12_UNIT;
 // a full level of points takes 32 calls of UpdatePointCount
     mPointsPerFrameFx = (((s64) fullBarFx << 0xc) / 0x20000);
-    pointsLeft = mShownPointsNeeded - mLevelPoints;
+    pointsLeft = mLevelUpValues.mShownPointsNeeded - mLevelPoints;
     overflow = mEarnedPoints >= pointsLeft ? mEarnedPoints - pointsLeft : -1;
     mOverflowPoints = overflow;
-    mLevelPoints = mNewLevelPoints;
-    mIsSkipRequested = FALSE;
-    mIsResultDone = FALSE;
+    mLevelPoints = mLevelUpValues.mNewLevelPoints;
+    mLevelUpValues.mIsSkipRequested = FALSE;
+    mLevelUpValues.mIsResultDone = FALSE;
 }
 
 void CCapturePlayer::SkipPointCount() {
@@ -116,10 +116,10 @@ void CCapturePlayer::SkipPointCount() {
     s32 neededFx;
 
     gLevelTable.GetEntry(mLevel);
-    mLevel = mNewLevel;
-    mLevelPoints = mNewLevelPoints;
+    mLevel = mLevelUpValues.mNewLevel;
+    mLevelPoints = mLevelUpValues.mNewLevelPoints;
     row = gLevelTable.GetEntry(mLevel);
-    if (mIsLevelUp != FALSE) {
+    if (mLevelUpValues.mIsLevelUp != FALSE) {
         SetGaugeMax((row->mGaugeMax + mGaugeMaxBonus) & 0xff);
         gaugeMax = GetGaugeMax();
         gauge = mGauge;
@@ -127,17 +127,17 @@ void CCapturePlayer::SkipPointCount() {
         gauge->mMaxDigits.SetNumber(gaugeMax, TRUE);
         SetGaugeValueAndShow(GetGaugeMax());
     }
-    mShownLevelUps = (mIsLevelUp != FALSE) & 0xff;
-    mShownPoints = mResultPoints;
-    mShownPointsNeeded = mNewPointsNeeded;
-    mShownPowerGain = mPowerGain;
-    mShownGaugeMaxGain = mGaugeMaxGain;
-    pointsFx = mNewLevelPoints << 0xc;
+    mLevelUpValues.mShownLevelUps = (mLevelUpValues.mIsLevelUp != FALSE) & 0xff;
+    mLevelUpValues.mShownPoints = mLevelUpValues.mResultPoints;
+    mLevelUpValues.mShownPointsNeeded = mLevelUpValues.mNewPointsNeeded;
+    mLevelUpValues.mShownPowerGain = mLevelUpValues.mPowerGain;
+    mLevelUpValues.mShownGaugeMaxGain = mLevelUpValues.mGaugeMaxGain;
+    pointsFx = mLevelUpValues.mNewLevelPoints << 0xc;
     mBarPointsFx = pointsFx;
-    neededFx = mShownPointsNeeded << 0xc;
-    mPointsBarRate = (((s64) pointsFx << 0xc) / neededFx);
+    neededFx = mLevelUpValues.mShownPointsNeeded << 0xc;
+    mLevelUpValues.mPointsBarRate = (((s64) pointsFx << 0xc) / neededFx);
     if (mLevel == 0x63) {
-        mPointsBarRate = FIXED12_UNIT;
+        mLevelUpValues.mPointsBarRate = FIXED12_UNIT;
     }
 }
 
@@ -175,7 +175,7 @@ s32 CCapturePlayer::UpdatePointCount() {
     if (mOverflowPoints >= 0) {
         mBarPointsFx = mBarPointsFx + mPointsPerFrameFx;
         mCountedPointsFx = mCountedPointsFx + mPointsPerFrameFx;
-        pointsNeeded = mShownPointsNeeded;
+        pointsNeeded = mLevelUpValues.mShownPointsNeeded;
         pointsFx = mBarPointsFx;
         neededFx = pointsNeeded * FIXED12_UNIT;
         if (pointsFx >= pointsNeeded << 0xc) {
@@ -191,38 +191,39 @@ s32 CCapturePlayer::UpdatePointCount() {
             gauge->mGaugeMax = gaugeMax;
             gauge->mMaxDigits.SetNumber(gaugeMax, hasLeveledUp);
             SetGaugeValueAndShow(GetGaugeMax());
-            mShownLevelUps = mShownLevelUps + 1;
-            mShownPointsNeeded = nextRow->mPointsNeeded;
-            mShownPowerGain = mShownPowerGain + (u16) (nextRow->mPower - row->mPower);
-            mShownGaugeMaxGain = mShownGaugeMaxGain + (u16) (nextRow->mGaugeMax - row->mGaugeMax);
+            mLevelUpValues.mShownLevelUps = mLevelUpValues.mShownLevelUps + 1;
+            mLevelUpValues.mShownPointsNeeded = nextRow->mPointsNeeded;
+            mLevelUpValues.mShownPowerGain = mLevelUpValues.mShownPowerGain + (u16) (nextRow->mPower - row->mPower);
+            mLevelUpValues.mShownGaugeMaxGain =
+                mLevelUpValues.mShownGaugeMaxGain + (u16) (nextRow->mGaugeMax - row->mGaugeMax);
             overflow = mOverflowPoints;
             mEarnedPoints = overflow;
-            newNeeded = mShownPointsNeeded;
+            newNeeded = mLevelUpValues.mShownPointsNeeded;
             newOverflow = overflow > newNeeded ? overflow - newNeeded : -1;
             mOverflowPoints = newOverflow;
-            fullBarFx = mShownPointsNeeded << 0xc;
+            fullBarFx = mLevelUpValues.mShownPointsNeeded << 0xc;
             mPointsPerFrameFx = (((s64) fullBarFx << 0xc) / 0x20000);
-            mPointsBarRate = FIXED12_UNIT;
+            mLevelUpValues.mPointsBarRate = FIXED12_UNIT;
         } else {
-            mPointsBarRate = (((s64) pointsFx << 0xc) / neededFx);
+            mLevelUpValues.mPointsBarRate = (((s64) pointsFx << 0xc) / neededFx);
         }
     } else {
         mBarPointsFx = mBarPointsFx + mPointsPerFrameFx;
         mCountedPointsFx = mCountedPointsFx + mPointsPerFrameFx;
-        finalPoints = mNewLevelPoints;
+        finalPoints = mLevelUpValues.mNewLevelPoints;
         finalFx = finalPoints << 0xc;
         if (mBarPointsFx >= finalPoints << 0xc) {
             mBarPointsFx = finalFx;
             mEarnedPoints = hasLeveledUp;
         }
         barPointsFx = mBarPointsFx;
-        shownNeededFx = mShownPointsNeeded << 0xc;
-        mPointsBarRate = (((s64) barPointsFx << 0xc) / shownNeededFx);
+        shownNeededFx = mLevelUpValues.mShownPointsNeeded << 0xc;
+        mLevelUpValues.mPointsBarRate = (((s64) barPointsFx << 0xc) / shownNeededFx);
     }
     if (mEarnedPoints == 0) {
-        mShownPoints = mResultPoints;
+        mLevelUpValues.mShownPoints = mLevelUpValues.mResultPoints;
     } else {
-        mShownPoints = mResultPoints - mEarnedPoints + (mCountedPointsFx >> 0xc);
+        mLevelUpValues.mShownPoints = mLevelUpValues.mResultPoints - mEarnedPoints + (mCountedPointsFx >> 0xc);
     }
 // true is CAPTURE_POINT_COUNT_LEVEL_UP, false CAPTURE_POINT_COUNT_RUNNING
     return hasLeveledUp != FALSE;

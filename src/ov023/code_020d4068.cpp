@@ -122,7 +122,7 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, Vec2 offset, 
                     shot->SetStateData(2, extraData);
                 }
                 shot->SetupShot();
-                shot->mHitRadius = params->mHitRadius;
+                shot->mHitCircle.mRadius = params->mHitRadius;
                 shot->mSpeedY = params->mSpeed;
                 shot->mDamage = params->mDamage;
                 Vec2 position = SumVectors(*shooter->GetPosition(), offset);
@@ -145,7 +145,7 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, Vec2 offset, 
                         shot->mFlags |= WATER_SHOT_GROWING;
                         break;
                     case WATER_SHOT_KIND_DELAYED:
-                        shot->mHitRadius = params->mKindValueX >> 1;
+                        shot->mHitCircle.mRadius = params->mKindValueX >> 1;
                         shot->mNextState = WATER_SHOT_STATE_DELAYED;
                         break;
 // not reached: the laser kind takes the branch above

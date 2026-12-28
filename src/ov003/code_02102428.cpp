@@ -281,10 +281,10 @@ s32 RequestSkyGameSceneSyscall(s32 *args) {
     playerKind = gSkyStartParams.mPlayerKind;
     gSkyStartParams.mScriptIndex = scriptIndex;
     gSkyStartParams.mPlayerKind = playerKind;
-    gSkyStartParams.mStartX = startX / 0x2200 << 8 >> 0xc;
+    gSkyStartParams.mStartPosition.mX = startX / 0x2200 << 8 >> 0xc;
     target.mWords.mCoords[0] = startX;
     ((Vec3 *) &target)->z = startZ;
-    gSkyStartParams.mStartY = startZ / 0x1980 * 0xc0 >> 0xc;
+    gSkyStartParams.mStartPosition.mY = startZ / 0x1980 * 0xc0 >> 0xc;
     gSkyStartParams.mRunsStartFunction = 1;
     context->mNextState = SKY_STATE_EXIT;
     return 0;
@@ -692,7 +692,7 @@ s32 SetSkyFirstMarkerPositionSyscall(Vec2 *args) {
     x = args->mX << 0xc;
     y = args->mY << 0xc;
     if (x < 0) {
-        Vec2 startPosition = *(Vec2 *) &gSkyStartParams.mStartX;
+        Vec2 startPosition = gSkyStartParams.mStartPosition;
         x = startPosition.mX << 0xc;
         y = startPosition.mY << 0xc;
     }

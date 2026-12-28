@@ -11,19 +11,19 @@ void CCapturePokeAssistMaelstrom::Setup() {}
 void CCapturePokeAssistMaelstrom::Release() {}
 
 s32 CCapturePokeAssistMaelstrom::Update(s32 frames) {
-    struct SkyCapturePokemonView *pokemon;
+    CSkyCapturePokemon *pokemon;
     ActorIterator *iteratorPtr;
     ActorIterator iterator;
 
     iterator.Init(gCapturePokemonManage);
-    pokemon = (SkyCapturePokemonView *) iterator.Next();
+    pokemon = (CSkyCapturePokemon *) iterator.Next();
     if (pokemon) {
         iteratorPtr = &iterator;
         do {
             if (pokemon->mEnabled) {
                 pokemon->mSkyFlags = pokemon->mSkyFlags | SKY_CAPTURE_FLAG_PULLED;
             }
-            pokemon = (SkyCapturePokemonView *) iteratorPtr->Next();
+            pokemon = (CSkyCapturePokemon *) iteratorPtr->Next();
         } while (pokemon);
     }
     return 1;
@@ -41,19 +41,19 @@ s32 CCapturePokeAssistMaelstrom::ReturnZeroAfterRelease() {
 }
 
 void CCapturePokeAssistMaelstrom::Stop() {
-    struct SkyCapturePokemonView *pokemon;
+    CSkyCapturePokemon *pokemon;
     ActorIterator *iteratorPtr;
     ActorIterator iterator;
 
     iterator.Init(gCapturePokemonManage);
-    pokemon = (SkyCapturePokemonView *) iterator.Next();
+    pokemon = (CSkyCapturePokemon *) iterator.Next();
     if (pokemon) {
         iteratorPtr = &iterator;
         do {
             if (pokemon->mEnabled) {
                 pokemon->mSkyFlags = pokemon->mSkyFlags & ~SKY_CAPTURE_FLAG_PULLED;
             }
-            pokemon = (SkyCapturePokemonView *) iteratorPtr->Next();
+            pokemon = (CSkyCapturePokemon *) iteratorPtr->Next();
         } while (pokemon);
     }
     gEnvEffectManage.StopEffect(ENV_EFFECT_STORM, -1);

@@ -159,8 +159,8 @@ s32 RequestLinkConnect(void) {
     s32 ssid;
 
     ssid = GetConnectSsid();
-    if (WM_StartConnectEx(_Z19ConnectLinkCallbackP15WirelessMessage, (u16 *) GetBeaconBuffer(), (void *) ssid, (BOOL) 1,
-                          0) == WIRELESS_CALL_QUEUED) {
+    if (WM_StartConnectEx(_Z19ConnectLinkCallbackP15WirelessMessage, (WMBssDesc *) GetBeaconBuffer(), (void *) ssid,
+                          (BOOL) 1, 0) == WIRELESS_CALL_QUEUED) {
         return 1;
     }
     _Z12NopLinkErrori();

@@ -24,8 +24,8 @@ void CFieldToFreeSkyState::Proc(CFieldContext *context, s32 frameStep) {
     skyX = mapRow->mSkyStartX;
     gSkyStartParams.mScriptIndex = 0;
     gSkyStartParams.mPlayerKind = skyPlayerKind;
-    gSkyStartParams.mStartX = skyX;
-    gSkyStartParams.mStartY = skyY;
+    gSkyStartParams.mStartPosition.mX = skyX;
+    gSkyStartParams.mStartPosition.mY = skyY;
     gSkyStartParams.mRunsStartFunction = 1;
     removesPokemon = skyPlayerKind & 1;
     if (context->mNextSceneId < 0) {

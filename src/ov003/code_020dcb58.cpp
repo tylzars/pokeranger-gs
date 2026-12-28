@@ -92,11 +92,11 @@ void CCapturePlayer::Init(s32 isFullInit) {
         mStats.mCapturedPokemon[index].mX = 0;
         mStats.mCapturedPokemon[index].mY = 0;
     }
-    mShownLevelUps = 0;
-    mShownPointsNeeded = 0;
-    mShownPowerGain = 0;
-    mShownGaugeMaxGain = 0;
-    mEarnedPoints = mIsSkipRequested = mIsResultDone = FALSE;
+    mLevelUpValues.mShownLevelUps = 0;
+    mLevelUpValues.mShownPointsNeeded = 0;
+    mLevelUpValues.mShownPowerGain = 0;
+    mLevelUpValues.mShownGaugeMaxGain = 0;
+    mEarnedPoints = mLevelUpValues.mIsSkipRequested = mLevelUpValues.mIsResultDone = FALSE;
     mGauge = (*&gPlayerGauge);
     mAssistState = CAPTURE_ASSIST_NONE;
     mIsGaugeEmpty = FALSE;
@@ -2522,11 +2522,11 @@ s32 CCapturePlayer::CheckSkillHit() {
                         rayPtr = &ray;
                         circlePtr = &circle;
                         if (effect->mMotionKind != EFFECT_MOTION_RAY) {
-                            value = effect->mHitX;
-                            hitY = effect->mHitY;
+                            value = effect->mHitCircle.mX;
+                            hitY = effect->mHitCircle.mY;
                             circle.x = value;
                             circle.y = hitY;
-                            value = effect->mHitRadius;
+                            value = effect->mHitCircle.mRadius;
                             circle.z = value;
                             if (value != 0) {
                                 if (value < 0x14000) {

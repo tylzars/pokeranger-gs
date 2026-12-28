@@ -26,7 +26,7 @@ s32 BackupManager::UpdateTwoStageSave() {
                 mErrorCode = 0;
                 break;
             }
-            if (mCurrentBackup->Read(mHeaderOffset, mMagic, 0x1c, 0) == 0) {
+            if (mCurrentBackup->Read(mHeaderOffset, mHeader.mMagic, sizeof(mHeader), 0) == 0) {
                 mState = BACKUP_STATE_SAVE_FAILED;
                 mErrorCode = BACKUP_ERROR_HEADER_READ_START;
                 break;
@@ -42,28 +42,28 @@ s32 BackupManager::UpdateTwoStageSave() {
             if (mCurrentBackup->mResultCode == 0) {
                 u32 totalSize;
                 if (IsMagicValid() != 0) {
-                    if (IsChecksumValid(this, mMagic, 0x18, mHeaderChecksum) != 0) {
-                        mCopyOffsets[0] = mHeaderOffset + ((gBackupPageSize + 0x1b) & ~(gBackupPageSize - 1));
+                    if (IsChecksumValid(this, mHeader.mMagic, 0x18, mHeader.mHeaderChecksum) != 0) {
+                        mHeader.mCopyOffsets[0] = mHeaderOffset + ((gBackupPageSize + 0x1b) & ~(gBackupPageSize - 1));
                     } else {
                         mState = BACKUP_STATE_SAVE_FAILED;
                         mErrorCode = BACKUP_ERROR_HEADER_READ;
                     }
-                    mCopyIndex = (mCopyIndex + 1) % GetCopyCount(this, mTableIndex);
+                    mHeader.mCopyIndex = (mHeader.mCopyIndex + 1) % GetCopyCount(this, mTableIndex);
                 } else {
                     for (s32 i = 0; i < 8; i++) {
-                        mMagic[i] = gBackupMagic[i];
+                        mHeader.mMagic[i] = gBackupMagic[i];
                     }
                     u32 copyCount = GetCopyCount(this, mTableIndex);
                     for (u32 j = 0; j < copyCount; j++) {
-                        mCopyOffsets[j] = BACKUP_COPY_EMPTY;
-                        mCopyChecksums[j] = 0;
+                        mHeader.mCopyOffsets[j] = BACKUP_COPY_EMPTY;
+                        mHeader.mCopyChecksums[j] = 0;
                     }
-                    mCopyIndex = 0;
-                    mUnused52 = 0;
-                    mUnused56 = 0;
+                    mHeader.mCopyIndex = 0;
+                    mHeader.mUnused52 = 0;
+                    mHeader.mUnused56 = 0;
                 }
                 totalSize = gBackupTotalSize;
-                if (mDataSize + GetCopyOffset(mCopyIndex) > totalSize) {
+                if (mDataSize + GetCopyOffset(mHeader.mCopyIndex) > totalSize) {
                     mState = BACKUP_STATE_SAVE_FAILED;
                     mErrorCode = 0;
                 } else {
@@ -77,7 +77,7 @@ s32 BackupManager::UpdateTwoStageSave() {
             break;
         case BACKUP_STATE_WRITE_DATA:
             FillBuffer(0);
-            if (mCurrentBackup->Write(GetCopyOffset(mCopyIndex), mBuffer, mDataSize, 0) == 0) {
+            if (mCurrentBackup->Write(GetCopyOffset(mHeader.mCopyIndex), mBuffer, mDataSize, 0) == 0) {
                 mState = BACKUP_STATE_SAVE_FAILED;
                 mErrorCode = BACKUP_ERROR_DATA_WRITE_START;
                 break;
@@ -97,15 +97,15 @@ s32 BackupManager::UpdateTwoStageSave() {
             }
             break;
         case BACKUP_STATE_PREPARE_HEADER:
-            mCopyOffsets[mCopyIndex] = GetCopyOffset(mCopyIndex);
-            mCopyChecksums[mCopyIndex] = ComputeChecksum(this, mBuffer, mDataSize);
-            mHeaderChecksum = ComputeChecksum(this, mMagic, 0x18);
+            mHeader.mCopyOffsets[mHeader.mCopyIndex] = GetCopyOffset(mHeader.mCopyIndex);
+            mHeader.mCopyChecksums[mHeader.mCopyIndex] = ComputeChecksum(this, mBuffer, mDataSize);
+            mHeader.mHeaderChecksum = ComputeChecksum(this, mHeader.mMagic, 0x18);
             mState = BACKUP_STATE_WAIT_RESUME;
             mErrorCode = BACKUP_ERROR_NONE;
             result = BACKUP_RESULT_PAUSED;
             break;
         case BACKUP_STATE_RESUME_SAVE:
-            if (mCurrentBackup->Write(mHeaderOffset, mMagic, 0x1c, 0) == 0) {
+            if (mCurrentBackup->Write(mHeaderOffset, mHeader.mMagic, sizeof(mHeader), 0) == 0) {
                 mState = BACKUP_STATE_SAVE_FAILED;
                 mErrorCode = BACKUP_ERROR_HEADER_WRITE_START;
                 break;

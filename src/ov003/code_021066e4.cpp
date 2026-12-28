@@ -54,8 +54,8 @@ static inline void ResetCaptureSetup(struct CaptureSetup *setup) {
     setup->mMessageIndex = MSG_CAPTURE_OPENING_WILD;
 }
 #pragma opt_loop_invariants off
-static inline ActorAnim *GetTableGroupEntry(SkyCaptureGroupTable *table, s32 groupIndex, s32 entryIndex) {
-    ActorAnim *entries = table->mGroups[groupIndex].mPokemon;
+static inline SkyCaptureGroupPokemon *GetTableGroupEntry(SkyCaptureGroupTable *table, s32 groupIndex, s32 entryIndex) {
+    SkyCaptureGroupPokemon *entries = table->mGroups[groupIndex].mPokemon;
     return &entries[entryIndex];
 }
 
@@ -108,14 +108,12 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     for (s32 k = 0; k < 10; k++) {
         for (s32 entryIndex = 0; entryIndex < table->mGroups[k].mPokemonCount; entryIndex++) {
             skyContext->mCaptureContext->AddToActorDataList(
-                (gCapturePokemonTable.GetEntry(GetTableGroupEntry(table, k, entryIndex)->mDirectionKind))
-                        ->mActorNumber +
+                (gCapturePokemonTable.GetEntry(GetTableGroupEntry(table, k, entryIndex)->mPokemonId))->mActorNumber +
                     FILE_POKEMON_ACTOR_FIRST,
                 ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_NO_PLAIN_CELLS);
         }
     }
-    struct CapturePokemonParam *captureParam =
-        gCapturePokemonTable.GetEntry(table->mGroups[0].mPokemon[0].mDirectionKind);
+    struct CapturePokemonParam *captureParam = gCapturePokemonTable.GetEntry(table->mGroups[0].mPokemon[0].mPokemonId);
     mHasLongIntro = FALSE;
     skyContext->mFlags &= ~SKY_CONTEXT_BOSS;
     struct CaptureSetup *setup = &gCaptureData.mSetup;
@@ -149,7 +147,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     gSoundManager.LoadSeqGroup(GRP_FAN_ENCOUNT_01);
     gSoundManager.StartSeq(SEQ_FAN_ENCOUNT_01, 0);
     mUnusedVblankCount = SYSTEM_WORK_PTR->mVblankCount;
-    *(OSTick *) &mUnusedTick = OS_GetTick();
+    mUnusedTick = OS_GetTick();
     mState = SKY_BEFORE_STATE_START;
 }
 #pragma opt_loop_invariants reset
@@ -347,8 +345,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
         case SKY_BEFORE_STATE_BOSS_CRY:
             if (mStateFrames == 60) {
                 gSoundManager.StartStreamTwin(
-                    gPokeParamTable.GetEntry(gSkyCaptureGroupTable.mGroups[0].mPokemon[0].mDirectionKind)
-                        ->mBrowserNumber,
+                    gPokeParamTable.GetEntry(gSkyCaptureGroupTable.mGroups[0].mPokemon[0].mPokemonId)->mBrowserNumber,
                     64);
             }
             if (mStateFrames >= 120) {
@@ -381,16 +378,16 @@ void CSkyCaptureBeforeState::AddFirstGroupPokemon(CSkyContext *skyContext) {
     s32 count = groupTable->mGroups[0].mPokemonCount;
 
     for (s32 i = 0; i < count; i++) {
-        struct ActorAnim *groupEntry = &groupTable->mGroups[0].mPokemon[i];
+        struct SkyCaptureGroupPokemon *groupEntry = &groupTable->mGroups[0].mPokemon[i];
         struct CapturePokemonEntry pokemonEntry;
-        pokemonEntry.mPokemonId = groupEntry->mDirectionKind;
-        pokemonEntry.mGuardState = groupEntry->mLoops;
+        pokemonEntry.mPokemonId = groupEntry->mPokemonId;
+        pokemonEntry.mGuardState = groupEntry->mGuardState;
         pokemonEntry.mUnused08 = 0;
         CSkyCapturePokemon *pokemon = new CSkyCapturePokemon;
         CCapturePokemonNormalState *state = new CCapturePokemonNormalState;
         pokemonManage->AddPokemonActor(i, count, &pokemonEntry, state, pokemon);
-        pokemon->SetPosition((Vec2 *) &groupEntry->mCellBankIndex);
-        CActor *enemy = skyContext->mEnemyObjectManage->FindActor(groupEntry->mId | 0x10000000);
+        pokemon->SetPosition(&groupEntry->mPosition);
+        CActor *enemy = skyContext->mEnemyObjectManage->FindActor(groupEntry->mEnemyId | 0x10000000);
         if (enemy) {
             pokemon->SetFacingAngle(enemy->mFacingAngle);
             pokemon->mSkyFlags |= SKY_CAPTURE_FLAG_FACING_PENDING;
@@ -407,7 +404,7 @@ void CSkyCaptureBeforeState::ShowCaptureMessage() {
     const char *endText;
     char text[128];
 
-    browserNumber = gPokeParamTable.GetEntry(groupTable->mGroups[0].mPokemon[0].mDirectionKind)->mBrowserNumber;
+    browserNumber = gPokeParamTable.GetEntry(groupTable->mGroups[0].mPokemon[0].mPokemonId)->mBrowserNumber;
     messageFiles = &gMessageFiles;
     messageText = messageFiles->GetMessage(MESSAGE_FILE_CAPTURE_OPENING, groupTable->mMessageIndex);
     if (groupTable->mGroups[0].mPokemonCount > 1) {

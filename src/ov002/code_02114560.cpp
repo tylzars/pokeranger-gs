@@ -14,7 +14,7 @@
 CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
 
 void CCommuWaitingRoomContext::InitField(FieldMapParams *mapParams) {
-    CSkyEnvEffectManage *playerManage;
+    CCommuPlayerManage *playerManage;
     s32 aid;
     s32 i;
     s32 index;
@@ -55,7 +55,7 @@ void CCommuWaitingRoomContext::InitField(FieldMapParams *mapParams) {
     mSexOneActorData = playerDataManage->FindOrLoadData(
         FILE_FIELD_PLAYER_GIRL_ACTOR, 0x53,
         ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
-    playerManage = (CSkyEnvEffectManage *) &gCommuPlayerManage;
+    playerManage = &gCommuPlayerManage;
     aid = gCommuDataManager->GetAid();
     for (i = 0; i < 4; i++) {
         mPartnerDataManages[i].Init(1);

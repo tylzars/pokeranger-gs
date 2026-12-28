@@ -135,9 +135,9 @@ void CActorEffect::UpdateEffect(s32 elapsedFrames) {
     }
     if ((u32) ((mEffectState + 0xff) & 0xff) <= 2) {
         CActor::Update(elapsedFrames);
-        mHitX = GetPosition()->mX;
+        mHitCircle.mX = GetPosition()->mX;
         height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-        mHitY = GetPosition()->mY - height;
+        mHitCircle.mY = GetPosition()->mY - height;
     }
     UpdateFade();
     UpdateMotion(elapsedFrames);
@@ -698,7 +698,7 @@ void CActorEffect::StartScaleAnim() {
 void CActorEffect::RefreshHitCircle() {
     s32 height;
 
-    mHitX = GetPosition()->mX;
+    mHitCircle.mX = GetPosition()->mX;
     height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    mHitY = GetPosition()->mY - height;
+    mHitCircle.mY = GetPosition()->mY - height;
 }

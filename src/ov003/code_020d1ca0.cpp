@@ -285,7 +285,7 @@ void CCaptureContext::LoadGraphics() {
     } else {
         gEnvEffectManage.LoadWeatherEffects(4, 0x100);
         gEnvEffectManage.mIsFadeOutRequested = TRUE;
-        gEnvEffectManage.mFadeRequestValue = NULL;
+        gEnvEffectManage.mFadeRequestValue = 0;
     }
     gEnvEffectManage.AddEffect(ENV_EFFECT_CAPTURE_BOSS_CAUGHT);
     gEnvEffectManage.StopEffect(ENV_EFFECT_CAPTURE_BOSS_CAUGHT, -1);

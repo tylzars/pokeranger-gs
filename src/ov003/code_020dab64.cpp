@@ -504,11 +504,11 @@ s32 CCapturePichuSupport::CheckSkillHits() {
                 }
                 if (isLive != FALSE && effect->IsHitActive(0) != 0 && effect->mHitTimer == 0) {
                     CaptureHitCircle hitCircle;
-                    s32 y = effect->mHitY;
-                    s32 x = effect->mHitX;
+                    s32 y = effect->mHitCircle.mY;
+                    s32 x = effect->mHitCircle.mX;
                     hitCircle.mY = y;
                     hitCircle.mX = x;
-                    hitCircle.mRadius = effect->mHitRadius;
+                    hitCircle.mRadius = effect->mHitCircle.mRadius;
                     if (i == 3) {
                         hitCircle.mY -= 0x56000;
                         hitCircle.mY += FX_Mul(effect->mDrawImp.mScaleX, 0x50000);

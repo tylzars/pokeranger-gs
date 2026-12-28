@@ -80,6 +80,17 @@ public:
     /* 1c */ s32 mRequest;
 };
 
+// Read and written whole at mHeaderOffset.
+struct BackupHeader {
+    /* 00 */ u8 mMagic[0x8];
+    /* 08 */ s32 mCopyOffsets[2];
+    /* 10 */ u16 mCopyChecksums[2];
+    /* 14 */ u16 mCopyIndex;
+    /* 16 */ u16 mUnused52;
+    /* 18 */ u16 mHeaderChecksum;
+    /* 1a */ u16 mUnused56;
+};
+
 struct BackupManager {
     BackupManager(s32 useAsync);
     ~BackupManager();
@@ -108,13 +119,7 @@ struct BackupManager {
     /* 00 */ CBackupBase *mCurrentBackup;
     /* 04 */ CBackup mBackup;
     /* 1c */ CBackupSync mBackupSync;
-    /* 3c */ u8 mMagic[0x8];
-    /* 44 */ s32 mCopyOffsets[2];
-    /* 4c */ u16 mCopyChecksums[2];
-    /* 50 */ u16 mCopyIndex;
-    /* 52 */ u16 mUnused52;
-    /* 54 */ u16 mHeaderChecksum;
-    /* 56 */ u16 mUnused56;
+    /* 3c */ struct BackupHeader mHeader;
     /* 58 */ s32 mState;
     /* 5c */ u8 *mBuffer;
     /* 60 */ s32 mDataSize;

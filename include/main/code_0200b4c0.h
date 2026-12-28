@@ -8,13 +8,13 @@ struct OamAffineEntry;
 struct OamBuffer;
 struct CG2DCell;
 struct OamAffineEntry {
-    /* 00 */ u8 pad_00[0x6];
+    /* 00 */ u16 mOamAttr[3];
     /* 06 */ s16 mElement0;
-    /* 08 */ u8 pad_08[0x6];
+    /* 08 */ u16 mOamAttr1[3];
     /* 0e */ s16 mElement1;
-    /* 10 */ u8 pad_10[0x6];
+    /* 10 */ u16 mOamAttr2[3];
     /* 16 */ s16 mElement2;
-    /* 18 */ u8 pad_18[0x6];
+    /* 18 */ u16 mOamAttr3[3];
     /* 1e */ s16 mElement3;
 };
 

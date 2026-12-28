@@ -22,7 +22,7 @@ CMultiPlayQuestExperience::CMultiPlayQuestExperience() {
     mGaugeMaxGainCounter = NULL;
     mPowerGainCounter = NULL;
     mNeedsCountSeq = FALSE;
-    MI_CpuFill8(&mStartPoints, 0, 0x48);
+    MI_CpuFill8(&mCount, 0, sizeof(mCount));
     mMessages = &gMessageFiles;
 }
 
@@ -110,9 +110,9 @@ BOOL CMultiPlayQuestExperience::Update() {
     if (mScene->IsSeqPlaying(SEQ_FAN_CAP_LEVELUP) != FALSE) {
         return isDone;
     }
-    frames = mStepFrames;
+    frames = mCount.mStepFrames;
     if (frames >= 5) {
-        if (mLevelsRemaining <= 0 && mShownGauge == mEndGauge) {
+        if (mCount.mLevelsRemaining <= 0 && mCount.mShownGauge == mCount.mEndGauge) {
             Finish();
             isDone = TRUE;
         } else {
@@ -121,35 +121,35 @@ BOOL CMultiPlayQuestExperience::Update() {
                 mNeedsCountSeq = FALSE;
             }
             levelTable = &gMultiPlayLevelTable;
-            gauge = mShownGauge + 1;
-            mShownGauge = gauge;
+            gauge = mCount.mShownGauge + 1;
+            mCount.mShownGauge = gauge;
             if (gauge > 0x13) {
                 AddLevels(1);
-                needed = levelTable->GetLevelPointsNeeded(mShownLevel);
+                needed = levelTable->GetLevelPointsNeeded(mCount.mShownLevel);
                 neededFx = needed << 0xc;
-                mShownGainedPoints = mLevelEndGainedPoints;
-                mLevelEndGainedPoints = mLevelEndGainedPoints + (needed << 0xc);
-                mPointsPerCell = (((s64) neededFx << 0xc) / 0x13000);
+                mCount.mShownGainedPoints = mCount.mLevelEndGainedPoints;
+                mCount.mLevelEndGainedPoints = mCount.mLevelEndGainedPoints + (needed << 0xc);
+                mCount.mPointsPerCell = (((s64) neededFx << 0xc) / 0x13000);
                 if (needed > 0) {
-                    mShownPoints = 0;
-                    mShownGauge = 0;
+                    mCount.mShownPoints = 0;
+                    mCount.mShownGauge = 0;
                 } else {
-                    mShownGauge = 0x13;
-                    mShownPoints = 0;
+                    mCount.mShownGauge = 0x13;
+                    mCount.mShownPoints = 0;
                 }
                 RefreshLevel();
                 RefreshStatGains();
             } else {
-                needed = levelTable->GetLevelPointsNeeded(mShownLevel);
-                mShownPoints = needed * mShownGauge / 0x13;
-                mShownGainedPoints = mShownGainedPoints + mPointsPerCell;
+                needed = levelTable->GetLevelPointsNeeded(mCount.mShownLevel);
+                mCount.mShownPoints = needed * mCount.mShownGauge / 0x13;
+                mCount.mShownGainedPoints = mCount.mShownGainedPoints + mCount.mPointsPerCell;
             }
         }
-        mStepFrames = 0;
+        mCount.mStepFrames = 0;
         RefreshGauge();
         RefreshGainedPoints();
     } else {
-        mStepFrames = frames + 1;
+        mCount.mStepFrames = frames + 1;
     }
     return isDone;
 }
@@ -158,15 +158,15 @@ void CMultiPlayQuestExperience::Finish() {
     s32 remaining;
 
     mScene->StopSeqArc(SE_CAP_RESULT_03);
-    remaining = mLevelsRemaining;
+    remaining = mCount.mLevelsRemaining;
     if (remaining > 0) {
         AddLevels(remaining);
     }
-    mShownPoints = mEndPoints;
-    mShownLevel = mEndLevel;
-    mShownGauge = mEndGauge;
-    mShownGainedPoints = mEndGainedPoints << 0xc;
-    mStepFrames = 0;
+    mCount.mShownPoints = mCount.mEndPoints;
+    mCount.mShownLevel = mCount.mEndLevel;
+    mCount.mShownGauge = mCount.mEndGauge;
+    mCount.mShownGainedPoints = mCount.mEndGainedPoints << 0xc;
+    mCount.mStepFrames = 0;
     RefreshLevel();
     RefreshGauge();
     RefreshGainedPoints();
@@ -268,33 +268,34 @@ void CMultiPlayQuestExperience::CalcResult() {
         endGauge = pointsLeft * endGauge / endNeeded;
     }
     oldLevel = level;
-    mStartPoints = points;
-    mStartLevel = oldLevel;
-    mStartGauge = startGauge;
-    mStartGainedPoints = 0;
-    mEndPoints = pointsLeft;
-    mEndLevel = endLevel;
-    mEndGauge = endGauge;
-    mEndGainedPoints = gained;
-    mGaugeMaxGain = 0;
-    mPowerGain = 0;
+    mCount.mStartPoints = points;
+    mCount.mStartLevel = oldLevel;
+    mCount.mStartGauge = startGauge;
+    mCount.mStartGainedPoints = 0;
+    mCount.mEndPoints = pointsLeft;
+    mCount.mEndLevel = endLevel;
+    mCount.mEndGauge = endGauge;
+    mCount.mEndGainedPoints = gained;
+    mCount.mGaugeMaxGain = 0;
+    mCount.mPowerGain = 0;
     startNeededFx = startNeeded * FIXED12_UNIT;
-    mLevelsRemaining = mEndLevel - mStartLevel;
-    mShownPoints = mStartPoints;
-    mShownLevel = mStartLevel;
-    mShownGauge = mStartGauge;
-    mShownGainedPoints = mStartGainedPoints << 0xc;
-    mPointsPerCell = (((s64) startNeededFx << 0xc) / 0x13000);
-    mLevelEndGainedPoints = startNeeded - mStartPoints << 0xc;
-    mStepFrames = 0;
+    mCount.mLevelsRemaining = mCount.mEndLevel - mCount.mStartLevel;
+    mCount.mShownPoints = mCount.mStartPoints;
+    mCount.mShownLevel = mCount.mStartLevel;
+    mCount.mShownGauge = mCount.mStartGauge;
+    mCount.mShownGainedPoints = mCount.mStartGainedPoints << 0xc;
+    mCount.mPointsPerCell = (((s64) startNeededFx << 0xc) / 0x13000);
+    mCount.mLevelEndGainedPoints = startNeeded - mCount.mStartPoints << 0xc;
+    mCount.mStepFrames = 0;
 }
 
 void CMultiPlayQuestExperience::ShowStartValues() {
     mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_LEVEL_UP_MARK, FALSE);
-    mLevelCounter->SetValue(mStartLevel, FALSE);
-    ShowGainedPoints(mStartGainedPoints);
-    mMenuManager->SetComponentPosition(mScreen, QUEST_EXPERIENCE_MENU_BAR_START_MARK, (mStartGauge << 3) + 0x31, 0x5d);
-    SetGaugeCells(mStartGauge);
+    mLevelCounter->SetValue(mCount.mStartLevel, FALSE);
+    ShowGainedPoints(mCount.mStartGainedPoints);
+    mMenuManager->SetComponentPosition(mScreen, QUEST_EXPERIENCE_MENU_BAR_START_MARK, (mCount.mStartGauge << 3) + 0x31,
+                                       0x5d);
+    SetGaugeCells(mCount.mStartGauge);
     ShowStatGains(FALSE, 0, 0);
 }
 
@@ -355,22 +356,22 @@ void CMultiPlayQuestExperience::SetGainedPoints(s32 points) {
 }
 
 void CMultiPlayQuestExperience::RefreshLevel() {
-    mLevelCounter->SetValue(mShownLevel, FALSE);
+    mLevelCounter->SetValue(mCount.mShownLevel, FALSE);
 }
 
 void CMultiPlayQuestExperience::RefreshGauge() {
-    SetGaugeCells(mShownGauge);
+    SetGaugeCells(mCount.mShownGauge);
 }
 
 void CMultiPlayQuestExperience::RefreshGainedPoints() {
-    ShowGainedPoints(mShownGainedPoints >> 0xc);
+    ShowGainedPoints(mCount.mShownGainedPoints >> 0xc);
 }
 
 void CMultiPlayQuestExperience::RefreshStatGains() {
     BOOL isLevelUp;
 
-    isLevelUp = mShownLevel > mStartLevel;
-    ShowStatGains(isLevelUp, mGaugeMaxGain, mPowerGain);
+    isLevelUp = mCount.mShownLevel > mCount.mStartLevel;
+    ShowStatGains(isLevelUp, mCount.mGaugeMaxGain, mCount.mPowerGain);
 }
 
 void CMultiPlayQuestExperience::SetGaugeCells(s32 cellCount) {
@@ -409,13 +410,13 @@ void CMultiPlayQuestExperience::AddLevels(s32 levelCount) {
     s32 gaugeMax;
     s32 power;
 
-    mShownLevel = mShownLevel + levelCount;
-    mLevelsRemaining = mLevelsRemaining - levelCount;
+    mCount.mShownLevel = mCount.mShownLevel + levelCount;
+    mCount.mLevelsRemaining = mCount.mLevelsRemaining - levelCount;
     mMenuManager->SetButtonVisible(mScreen, QUEST_EXPERIENCE_MENU_LEVEL_UP_MARK, TRUE);
-    gaugeMax = gMultiPlayLevelTable.GetGaugeMax(mShownLevel);
-    mGaugeMaxGain = gaugeMax - gMultiPlayLevelTable.GetGaugeMax(mStartLevel);
-    power = gMultiPlayLevelTable.GetPower(mShownLevel);
-    mPowerGain = power - gMultiPlayLevelTable.GetPower(mStartLevel);
+    gaugeMax = gMultiPlayLevelTable.GetGaugeMax(mCount.mShownLevel);
+    mCount.mGaugeMaxGain = gaugeMax - gMultiPlayLevelTable.GetGaugeMax(mCount.mStartLevel);
+    power = gMultiPlayLevelTable.GetPower(mCount.mShownLevel);
+    mCount.mPowerGain = power - gMultiPlayLevelTable.GetPower(mCount.mStartLevel);
     mScene->StopSeqArc(SE_CAP_RESULT_03);
     mScene->StartSeqIfStopped(GRP_FAN_CAP_LEVELUP, SEQ_FAN_CAP_LEVELUP);
     mNeedsCountSeq = TRUE;

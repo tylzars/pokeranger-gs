@@ -6,6 +6,7 @@
 #include "main/code_02009488.h"
 #include "main/code_02056bc8.h"
 #include "ov002/code_0210e584.h"
+#include "ov002/code_02115438.h"
 #include "gx_inlines.h"
 #include "ov002/code_02114a78.h"
 #include "main/code_0205ea50.h"
@@ -80,7 +81,7 @@ void CCommuWaitingRoom::LoadResource() {
     mCommuDataManager = gCommuDataManager;
     gCommuData.mShowsPlayerText = TRUE;
     mContext = gFieldContext;
-    mState = (CFieldState *) &gCommuWaitingRoomState;
+    mState = &gCommuWaitingRoomState;
     mContext->mStateId = FIELD_STATE_COMMU_WAITING_ROOM;
     MapEnterParams sceneData;
     MIi_CpuClearFast(0, &sceneData, sizeof(sceneData));

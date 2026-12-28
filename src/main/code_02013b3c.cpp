@@ -256,7 +256,7 @@ void CLargeBmpMapBase::LoadFile(char *name, s32 isTall) {
     FS_OpenFile(&file, path);
     idx = 0;
     struct UncompReadBuffer *data = &gUncompReadBuffer;
-    buf[1] = (struct UncompReadBuffer *) &data->mSecondHalf;
+    buf[1] = (struct UncompReadBuffer *) data->mSecondHalf;
     buf[0] = data;
     size = 0x200;
     other = 1;

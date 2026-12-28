@@ -714,7 +714,7 @@ BOOL WhStartChild(void) {
     }
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
     isUsingKey = gWhChildWepKeyFunc != NULL;
-    result = WM_StartConnectEx(WhStartChildCallback, (u16 *) &gWhBssDesc, gWhSsid, 1, isUsingKey);
+    result = WM_StartConnectEx(WhStartChildCallback, &gWhBssDesc, gWhSsid, 1, isUsingKey);
     if (result == WIRELESS_CALL_QUEUED) {
         return TRUE;
     }

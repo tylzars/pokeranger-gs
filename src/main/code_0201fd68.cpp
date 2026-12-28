@@ -565,7 +565,7 @@ void SignRecognizer::InitMarkers() {
     mActorDataManage.Init(0x20);
     mActorManage.InitActors(0x20);
     MI_CpuFill8(&mPenMarkerData, 0, 0xc);
-    MI_CpuFill8(&mPenMarker, 0, 0x30);
+    MI_CpuFill8(&mPenMarker, 0, 3 * sizeof(SignMarker));
     mPenMarkerData = LoadMarkerData(FILE_SIGN_RECOGNIZER_PEN_MARKER_ACTOR, 0xf);
     penMarker = mActorManage.AddActor(0, TRUE);
     if (penMarker) {

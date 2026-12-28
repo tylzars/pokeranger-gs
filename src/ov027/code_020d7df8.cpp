@@ -400,9 +400,14 @@ s32 SendBinSender::CountSendBinReceivers(SendBinSenderWork *work) {
 }
 
 struct SendBinBodyKey {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mCrc;
-    /* 04 */ u8 pad_04[0x2];
+    /* 00 */ union {
+        u8 mMacAddress[6];
+        struct {
+            u8 mMacFirst[2];
+// overwrites mac bytes 2 and 3 once they are copied to mMacMiddleCopy
+            u16 mCrc;
+        };
+    };
     /* 06 */ u16 mMacMiddleCopy;
 };
 
@@ -421,7 +426,7 @@ void SendBinSender::EncryptSendBinBody(u8 *data, u8 *out) {
     if (crcTable != NULL) {
         FreeMemory(crcTable);
     }
-    OS_GetMacAddress(&key);
+    OS_GetMacAddress(key.mMacAddress);
     mask = 0xd679;
     i = 0;
     key.mMacMiddleCopy = key.mCrc;

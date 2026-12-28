@@ -4,6 +4,7 @@
 #include "code_02084568.h"
 #include "code_02085794.h"
 #include "code_020858dc.h"
+#include "code_02085554.h"
 #include "code_02087454.h"
 #include "code_02085554.h"
 
@@ -53,7 +54,7 @@ struct MBiParam {
     /* 518 */ u16 mSendBufferSize;
     /* 51a */ u16 mReceiveBufferSize;
     /* 51c */ void (*mCallback)(s32 result, void *message);
-    /* 520 */ u16 *mPInfo;
+    /* 520 */ WMBssDesc *mPInfo;
     /* 524 */ u16 mMode;
     /* 526 */ u16 mEndStarted;
     /* 528 */ u16 mMPStarted;

@@ -47,7 +47,7 @@ public:
     /* a32 */ s16 mAlphaFrameCount;
     /* a34 */ s16 mStartAlpha;
     /* a36 */ s16 mGoalAlpha;
-    /* a38 */ struct ActorDataView *mActorData;
+    /* a38 */ struct ActorData *mActorData;
     /* a3c */ u8 pad_a3c[0x4];
 };
 #define DEMO_SIGN_STATE_SCRIPT 0

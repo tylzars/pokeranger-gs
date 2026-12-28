@@ -88,7 +88,7 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
                     break;
                 }
                 mPlayer = player;
-                mLevelUp = (struct CaptureLevelUpValues *) &mPlayer->mIsSkipRequested;
+                mLevelUp = &mPlayer->mLevelUpValues;
                 InitValues();
                 mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
                 mMenuManager.StartLoadMenu(1, FILE_CAPTURE_RESULT_UPPER_MENU, 0x2000, 0x2000, 7, 0, 0);
@@ -150,8 +150,8 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
             }
             break;
         case CAPTURE_RESULT_STATE_BONUS:
-            if (player->mIsSkipRequested != FALSE) {
-                player->mIsSkipRequested = FALSE;
+            if (player->mLevelUpValues.mIsSkipRequested != FALSE) {
+                player->mLevelUpValues.mIsSkipRequested = FALSE;
                 if (mStep < CAPTURE_RESULT_BONUS_STEP_WAIT_STAMP) {
                     SkipBonusRows();
                 }
@@ -159,8 +159,8 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
             UpdateBonusPhase();
             break;
         case CAPTURE_RESULT_STATE_LEVEL_UP:
-            if (player->mIsSkipRequested != FALSE) {
-                player->mIsSkipRequested = FALSE;
+            if (player->mLevelUpValues.mIsSkipRequested != FALSE) {
+                player->mLevelUpValues.mIsSkipRequested = FALSE;
                 if (mStep < CAPTURE_RESULT_LEVEL_STEP_END_WAIT) {
                     SkipLevelUp(FALSE);
                 }
@@ -168,7 +168,7 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
             UpdateLevelUp();
             break;
         case CAPTURE_RESULT_STATE_END:
-            player->mIsResultDone = TRUE;
+            player->mLevelUpValues.mIsResultDone = TRUE;
             mState = CAPTURE_RESULT_STATE_WAIT_CLOSE;
             break;
         case CAPTURE_RESULT_STATE_WAIT_CLOSE:

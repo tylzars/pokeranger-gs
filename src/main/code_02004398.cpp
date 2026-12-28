@@ -227,7 +227,7 @@ s32 BackupManager::UpdateSave(s32 erase) {
                 mErrorCode = 0;
                 break;
             }
-            if (mCurrentBackup->Read(mHeaderOffset, mMagic, 0x1c, 0) == 0) {
+            if (mCurrentBackup->Read(mHeaderOffset, mHeader.mMagic, sizeof(mHeader), 0) == 0) {
                 mState = BACKUP_STATE_SAVE_FAILED;
                 mErrorCode = BACKUP_ERROR_HEADER_READ_START;
                 break;
@@ -242,34 +242,35 @@ s32 BackupManager::UpdateSave(s32 erase) {
             if (mCurrentBackup->mResultCode == 0) {
                 BOOL needsNewHeader = FALSE;
                 if (IsMagicValid() != 0) {
-                    if (IsChecksumValid(this, mMagic, 0x18, mHeaderChecksum) == 0) {
+                    if (IsChecksumValid(this, mHeader.mMagic, 0x18, mHeader.mHeaderChecksum) == 0) {
                         needsNewHeader = TRUE;
                     } else {
-                        mCopyOffsets[0] = mHeaderOffset + ((GetBackupPageSize() + 0x1b) & ~(GetBackupPageSize() - 1));
+                        mHeader.mCopyOffsets[0] =
+                            mHeaderOffset + ((GetBackupPageSize() + 0x1b) & ~(GetBackupPageSize() - 1));
                     }
                     if (erase == 0 && needsNewHeader == FALSE) {
-                        mCopyIndex = (mCopyIndex + 1) % GetCopyCount(this, mTableIndex);
+                        mHeader.mCopyIndex = (mHeader.mCopyIndex + 1) % GetCopyCount(this, mTableIndex);
                     }
                 } else {
                     needsNewHeader = TRUE;
                 }
                 if (needsNewHeader != FALSE) {
-                    MI_CpuFill8(mMagic, 0, 0x1c);
+                    MI_CpuFill8(&mHeader, 0, sizeof(mHeader));
                     for (s32 i = 0; i < 8; i++) {
-                        mMagic[i] = gBackupMagic[i];
+                        mHeader.mMagic[i] = gBackupMagic[i];
                     }
                     u32 copyCount = GetCopyCount(this, mTableIndex);
                     for (u32 j = 0; j < copyCount; j++) {
-                        mCopyOffsets[j] = BACKUP_COPY_EMPTY;
-                        mCopyChecksums[j] = 0;
+                        mHeader.mCopyOffsets[j] = BACKUP_COPY_EMPTY;
+                        mHeader.mCopyChecksums[j] = 0;
                     }
-                    mCopyIndex = 0;
-                    mUnused52 = 0;
-                    mUnused56 = 0;
+                    mHeader.mCopyIndex = 0;
+                    mHeader.mUnused52 = 0;
+                    mHeader.mUnused56 = 0;
                 }
                 if (needsNewHeader == FALSE) {
                     u32 totalSize = gBackupTotalSize;
-                    if (mDataSize + GetCopyOffset(mCopyIndex) > totalSize) {
+                    if (mDataSize + GetCopyOffset(mHeader.mCopyIndex) > totalSize) {
                         mState = BACKUP_STATE_SAVE_FAILED;
                         mErrorCode = 0;
                         break;
@@ -289,7 +290,7 @@ s32 BackupManager::UpdateSave(s32 erase) {
             break;
         case BACKUP_STATE_WRITE_DATA:
             FillBuffer(erase);
-            if (mCurrentBackup->Write(GetCopyOffset(mCopyIndex), mBuffer, mDataSize, 0) == 0) {
+            if (mCurrentBackup->Write(GetCopyOffset(mHeader.mCopyIndex), mBuffer, mDataSize, 0) == 0) {
                 mState = BACKUP_STATE_SAVE_FAILED;
                 mErrorCode = BACKUP_ERROR_DATA_WRITE_START;
                 break;
@@ -310,30 +311,30 @@ s32 BackupManager::UpdateSave(s32 erase) {
             break;
         case BACKUP_STATE_PREPARE_HEADER:
             if (erase != 0) {
-                mCopyChecksums[mCopyIndex] = 0;
-                mCopyOffsets[mCopyIndex] = BACKUP_COPY_EMPTY;
+                mHeader.mCopyChecksums[mHeader.mCopyIndex] = 0;
+                mHeader.mCopyOffsets[mHeader.mCopyIndex] = BACKUP_COPY_EMPTY;
                 s32 eraseCopyCount = GetCopyCount(this, mTableIndex);
                 if (eraseCopyCount < 1) {
                     eraseCopyCount = 1;
                 }
                 s32 copy;
                 for (copy = 0; copy < eraseCopyCount; copy++) {
-                    if (mCopyOffsets[copy] != BACKUP_COPY_EMPTY) {
+                    if (mHeader.mCopyOffsets[copy] != BACKUP_COPY_EMPTY) {
                         break;
                     }
                 }
                 if (copy >= eraseCopyCount) {
-                    MI_CpuFill8(mMagic, 0, 0x1c);
+                    MI_CpuFill8(&mHeader, 0, sizeof(mHeader));
                 } else {
-                    mCopyIndex = (mCopyIndex + (eraseCopyCount - 1)) % eraseCopyCount;
-                    mHeaderChecksum = ComputeChecksum(this, mMagic, 0x18);
+                    mHeader.mCopyIndex = (mHeader.mCopyIndex + (eraseCopyCount - 1)) % eraseCopyCount;
+                    mHeader.mHeaderChecksum = ComputeChecksum(this, mHeader.mMagic, 0x18);
                 }
             } else {
-                mCopyOffsets[mCopyIndex] = GetCopyOffset(mCopyIndex);
-                mCopyChecksums[mCopyIndex] = ComputeChecksum(this, mBuffer, mDataSize);
-                mHeaderChecksum = ComputeChecksum(this, mMagic, 0x18);
+                mHeader.mCopyOffsets[mHeader.mCopyIndex] = GetCopyOffset(mHeader.mCopyIndex);
+                mHeader.mCopyChecksums[mHeader.mCopyIndex] = ComputeChecksum(this, mBuffer, mDataSize);
+                mHeader.mHeaderChecksum = ComputeChecksum(this, mHeader.mMagic, 0x18);
             }
-            if (mCurrentBackup->Write(mHeaderOffset, mMagic, 0x1c, 0) == 0) {
+            if (mCurrentBackup->Write(mHeaderOffset, mHeader.mMagic, sizeof(mHeader), 0) == 0) {
                 mState = BACKUP_STATE_SAVE_FAILED;
                 mErrorCode = BACKUP_ERROR_HEADER_WRITE_START;
                 break;
@@ -385,7 +386,7 @@ s32 BackupManager::UpdateLoad() {
                 mErrorCode = 0;
                 break;
             }
-            if (mCurrentBackup->Read(mHeaderOffset, mMagic, 0x1c, 0) == 0) {
+            if (mCurrentBackup->Read(mHeaderOffset, mHeader.mMagic, sizeof(mHeader), 0) == 0) {
                 mState = BACKUP_STATE_LOAD_FAILED;
                 mErrorCode = BACKUP_ERROR_HEADER_READ_START;
                 break;
@@ -399,7 +400,7 @@ s32 BackupManager::UpdateLoad() {
             }
             if (mCurrentBackup->mResultCode == 0) {
                 if (IsMagicValid() != 0) {
-                    if (IsChecksumValid(this, mMagic, 0x18, mHeaderChecksum) != 0) {
+                    if (IsChecksumValid(this, mHeader.mMagic, 0x18, mHeader.mHeaderChecksum) != 0) {
                         if (mHeaderOnly != FALSE) {
                             mHeaderOnly = FALSE;
                             mState = BACKUP_STATE_LOAD_DONE;
@@ -423,10 +424,11 @@ s32 BackupManager::UpdateLoad() {
             break;
         case BACKUP_STATE_READ_DATA:
             if (mPrevCopyRequested != FALSE) {
-                mCopyIndex = (mCopyIndex + (GetCopyCount(this, mTableIndex) - 1)) % GetCopyCount(this, mTableIndex);
+                mHeader.mCopyIndex =
+                    (mHeader.mCopyIndex + (GetCopyCount(this, mTableIndex) - 1)) % GetCopyCount(this, mTableIndex);
                 mPrevCopyRequested = FALSE;
             }
-            if (mCurrentBackup->Read(mCopyOffsets[mCopyIndex], mBuffer, mDataSize, 0) == 0) {
+            if (mCurrentBackup->Read(mHeader.mCopyOffsets[mHeader.mCopyIndex], mBuffer, mDataSize, 0) == 0) {
                 mState = BACKUP_STATE_LOAD_FAILED;
                 mErrorCode = BACKUP_ERROR_DATA_READ_START;
                 break;
@@ -438,7 +440,7 @@ s32 BackupManager::UpdateLoad() {
                 break;
             }
             if (mCurrentBackup->mResultCode == 0) {
-                if (IsChecksumValid(this, mBuffer, mDataSize, mCopyChecksums[mCopyIndex]) != 0) {
+                if (IsChecksumValid(this, mBuffer, mDataSize, mHeader.mCopyChecksums[mHeader.mCopyIndex]) != 0) {
                     CopyBufferToRegions();
                     mState = BACKUP_STATE_LOAD_DONE;
                     mErrorCode = BACKUP_ERROR_NONE;
@@ -519,7 +521,7 @@ void BackupManager::CopyBufferToRegions() {
 BOOL BackupManager::IsMagicValid() {
 
     for (s32 i = 0; i < 8; i++) {
-        if ((s8) mMagic[i] != gBackupMagic[i]) {
+        if ((s8) mHeader.mMagic[i] != gBackupMagic[i]) {
             return FALSE;
         }
     }

@@ -215,7 +215,9 @@ struct CommuCaptureLeaderData {
 };
 
 struct CommuCaptureLeaderPayload {
-    /* 00 */ u8 pad_00[0x1a];
+    /* 00 */ struct CommuCaptureHeader mHeader;
+// The start of CommuCapturePayload::mMemberData, whose last two bytes mLeaderData skips.
+    /* 08 */ u8 mMemberDataBytes[0x12];
     /* 1a */ struct CommuCaptureLeaderData mLeaderData;
 };
 

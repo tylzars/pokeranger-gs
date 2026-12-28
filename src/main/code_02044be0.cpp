@@ -52,7 +52,7 @@ s32 CCommuMenu::AdvanceChoice() {
             touchY = touchY / 8 - 2;
             row = touchY;
             if (row < mItemCount && touchX > 0x18) {
-                if (touchX < GetStringLength(&mItems[row]) + 3 << 3) {
+                if (touchX < GetStringLength(mItems[row].mText) + 3 << 3) {
                     return mItems[row].mValue;
                 }
             }

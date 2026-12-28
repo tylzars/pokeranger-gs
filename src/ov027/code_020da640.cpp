@@ -4,7 +4,7 @@
 #include "ov027/code_020da458.h"
 
 void ClearChildTable(void) {
-    MI_CpuFill8(GetChildTable(), 0, 0x14);
+    MI_CpuFill8(GetChildTable(), 0, sizeof(struct LinkParentWork));
 }
 
 struct LinkTransfer *GetTransfer(void) {

@@ -272,13 +272,13 @@ s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args) {
         case POKEMON_SYSCALL_REQUEST_FADE_IN: {
             s32 pokemonWord = args->mPokemonWord;
             gEnvEffectManage.mIsFadeInRequested = TRUE;
-            gEnvEffectManage.mFadeRequestValue = (CCapturePokemon *) pokemonWord;
+            gEnvEffectManage.mFadeRequestValue = pokemonWord;
             break;
         }
         case POKEMON_SYSCALL_REQUEST_FADE_OUT: {
             s32 pokemonWord = args->mPokemonWord;
             gEnvEffectManage.mIsFadeOutRequested = TRUE;
-            gEnvEffectManage.mFadeRequestValue = (CCapturePokemon *) pokemonWord;
+            gEnvEffectManage.mFadeRequestValue = pokemonWord;
             break;
         }
         case POKEMON_SYSCALL_GET_POKEMON_LEFT_COUNT:

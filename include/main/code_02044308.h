@@ -6,7 +6,7 @@
 
 class CCommuDataManager;
 struct CommuMenuItem {
-    /* 00 */ s32 pad_00[8];
+    /* 00 */ char mText[0x20];
     /* 20 */ s32 mValue;
 };
 

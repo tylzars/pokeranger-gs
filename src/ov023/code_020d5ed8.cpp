@@ -25,7 +25,7 @@ WaterBackground::~WaterBackground() {
 }
 
 void WaterBackground::Reset() {
-    MI_CpuFill8(this, 0, 0x90);
+    MI_CpuFill8(this, 0, sizeof(mLayers));
     MIi_CpuClear16(0, mLineScrolls, sizeof(mLineScrolls));
     mUnusedC98 = 0;
     mLineScrollIndex = 0;

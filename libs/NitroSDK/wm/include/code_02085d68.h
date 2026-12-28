@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02085794.h"
+#include "code_02085554.h"
 
 typedef struct {
     /* 00 */ u16 mApiid;
@@ -18,7 +19,7 @@ extern "C" {
 #endif
 
 s32 WM_EndScan(WirelessMessageCallback callback);
-int WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, BOOL powerSave, u16 authMode);
+int WM_StartConnectEx(WirelessMessageCallback callback, WMBssDesc *pInfo, void *ssid, BOOL powerSave, u16 authMode);
 int WM_Disconnect(WirelessMessageCallback callback, u32 aid);
 
 #ifdef __cplusplus

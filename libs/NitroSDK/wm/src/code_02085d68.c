@@ -20,7 +20,7 @@ s32 WM_EndScan(WirelessMessageCallback callback) {
 }
 
 // Connects to the parent described by pInfo (command 12). Needs state 2.
-int WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, BOOL powerSave, u16 authMode) {
+int WM_StartConnectEx(WirelessMessageCallback callback, WMBssDesc *pInfo, void *ssid, BOOL powerSave, u16 authMode) {
     WMConnectMsg request;
     int result = WMi_CheckStateEx(1, WIRELESS_UNIT_STATE_POWERED_ON);
     WMArm9Buf *work;
@@ -30,7 +30,7 @@ int WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, 
     if (pInfo == 0) {
         return WIRELESS_RESULT_BAD_INPUT;
     }
-    DC_StoreRange(pInfo, pInfo[0] * 2);
+    DC_StoreRange(pInfo, pInfo->mLength * 2);
     work = GetSystemWork();
     work->mMyAid = 0;
     work->bitmap = 0;

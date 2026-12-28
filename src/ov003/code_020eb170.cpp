@@ -37,7 +37,7 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                 continue;
             }
             if (effect->mMotionKind != EFFECT_MOTION_RAY) {
-                CaptureHitCircle pos = *(CaptureHitCircle *) &effect->mHitX;
+                CaptureHitCircle pos = effect->mHitCircle;
                 hitMask = pokemonManage->GetCircleHitBits(&pos);
                 if (hitMask == 0) {
                     continue;
@@ -191,7 +191,7 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
                         }
                         if (effect->IsEffectActive() && effect->IsHitActive(0) != FALSE) {
                             if (effect->mMotionKind != EFFECT_MOTION_RAY) {
-                                CaptureHitCircle pos = *(CaptureHitCircle *) &effect->mHitX;
+                                CaptureHitCircle pos = effect->mHitCircle;
                                 if (pos.mRadius != 0) {
                                     assistActor = &mActor;
                                     if (assistActor->IsHitByCircle(&pos) != FALSE) {

@@ -7,14 +7,9 @@ struct BackupManager;
 class CMultiPlayMenuScene;
 struct BackupSlotBuffer;
 struct BackupSlotBody;
-struct BackupSlotData;
-struct BackupSlotData {
-    /* 0 */ u8 pad_00[0x1];
-};
-
 struct BackupSlotBody {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct BackupSlotData mData;
+    /* 10 */ u16 mCustomAreas[11];
 };
 
 // Values of BackupSlotBuffer::mState

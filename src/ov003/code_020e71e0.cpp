@@ -197,9 +197,9 @@ void CCaptureDeltaLine::Clear() {
 }
 
 void CCaptureDeltaLine::FindActorData() {
-    mActorData = (ActorDataView *) gCaptureActorDataManage.FindData(
-        FILE_STYLER_LINE_ACTOR, 0xff,
-        ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE | ACTOR_LOAD_NO_PLAIN_CELLS);
+    mActorData = gCaptureActorDataManage.FindData(FILE_STYLER_LINE_ACTOR, 0xff,
+                                                  ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                      ACTOR_LOAD_OMIT_PALETTE | ACTOR_LOAD_NO_PLAIN_CELLS);
 }
 
 void CDrawable::AddToRendererTwin() {

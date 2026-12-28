@@ -20,9 +20,6 @@ struct ActorCellBank;
 struct ActorAnim;
 struct ActorChars;
 struct ActorSaveState;
-struct ActorSaveEllipse;
-struct ActorSaveVelocity;
-struct ActorSaveStartPosition;
 struct PokeParam;
 struct TargetObjectParam;
 
@@ -38,16 +35,17 @@ struct ActorCellBank {
     /* 10 */ s32 mVramBlockSize;
 };
 
+// Parts of Mover that CActor::SaveState copies whole; the ellipse runs from mCenterX to mOrbitAnglePerCall.
 struct ActorSaveEllipse {
-    /* 0 */ s32 pad_00[5];
+    /* 0 */ s32 mMoverWords[5];
 };
 
 struct ActorSaveVelocity {
-    /* 0 */ s32 pad_00[2];
+    /* 0 */ s32 mXY[2];
 };
 
 struct ActorSaveStartPosition {
-    /* 0 */ s32 pad_00[2];
+    /* 0 */ s32 mXY[2];
 };
 
 class CCellData {

@@ -88,8 +88,8 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                     mStateFrames = waitFrames + 1;
                 } else if (context->IsAdvanceInputPressed() != FALSE) {
                     player = mPlayer;
-                    if (player->mIsResultDone == FALSE) {
-                        player->mIsSkipRequested = TRUE;
+                    if (player->mLevelUpValues.mIsResultDone == FALSE) {
+                        player->mLevelUpValues.mIsSkipRequested = TRUE;
                     } else {
                         improvedCount = context->mResultBonus.mImprovedPokemonCount;
                         if (improvedCount > 0) {

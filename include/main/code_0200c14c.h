@@ -16,7 +16,7 @@ struct TexturePalette;
 
 // A slot of the texture pool.
 struct TextureSlot {
-    u8 pad_00[0x28];
+    u8 mTextureStorage[0x28];
 };
 
 struct TexturePoolBlock {
@@ -63,7 +63,7 @@ struct TexVramManagerWork {
     void NopTexVramManagerWork();
     void ComputeWorkSize();
     void InitManager(s32 banks);
-    /* 000 */ u8 pad_00[0x200];
+    /* 000 */ u8 mManagerWork[0x200];
     /* 200 */ s32 mWorkSize;
 };
 
@@ -71,7 +71,7 @@ struct PlttVramManagerWork {
     void ComputeWorkSize();
     void NopPlttVramManagerWork();
     void InitManager(s32 banks);
-    /* 000 */ u8 pad_00[0x200];
+    /* 000 */ u8 mManagerWork[0x200];
     /* 200 */ s32 mWorkSize;
 };
 

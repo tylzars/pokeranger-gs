@@ -90,7 +90,7 @@ void CDemoLargeBmpMap::LoadFile(void *name) {
     index = 0;
     size = 0x200;
     other = 1;
-    buffers[1] = (struct UncompReadBuffer *) &readBuffer->mSecondHalf;
+    buffers[1] = (struct UncompReadBuffer *) readBuffer->mSecondHalf;
     buffers[0] = readBuffer;
     resultSlots = results;
     resultSlots[0] = index;

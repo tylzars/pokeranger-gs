@@ -23,7 +23,7 @@ void CDemoLine::Reset() {
 }
 
 void CDemoLine::FindActorData() {
-    mActorData = (struct ActorDataView *) gCurrentDemoContext->mActorDataManage.FindOrLoadData(
+    mActorData = gCurrentDemoContext->mActorDataManage.FindOrLoadData(
         FILE_STYLER_LINE_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
 }
 
@@ -152,8 +152,8 @@ static inline void DrawCircleVertices(s32 x, s32 y) {
 
 void CDemoLine::SubmitDraw(IDrawableListener *listener) {
     if (mPointCount >= 2) {
-        struct TextureView *texture = GetDataCharsTexture(mActorData, 0);
-        TexturePalette *palette = mActorData->mPalette;
+        CTextureBase *texture = mActorData->GetCharsTexture(0);
+        TexturePalette *palette = mActorData->mPalette.mPalette;
 
         reg_G3_TEXIMAGE_PARAM =
             (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;

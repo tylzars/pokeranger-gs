@@ -2,10 +2,17 @@
 
 #include "unk_plain_types.h"
 
+struct SkyCaptureGroupPokemon {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ u16 mPokemonId;
+    /* 6 */ u16 mGuardState;
+    /* 8 */ Vec2 mPosition;
+};
+
 struct SkyCaptureGroup {
     /* 00 */ s32 mPokemonCount;
     /* 04 */ s32 mSpawnLimit;
-    /* 08 */ struct ActorAnim mPokemon[8];
+    /* 08 */ struct SkyCaptureGroupPokemon mPokemon[8];
 };
 
 struct Vec2;

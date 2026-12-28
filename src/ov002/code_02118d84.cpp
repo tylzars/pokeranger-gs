@@ -2720,10 +2720,10 @@ s32 AddEffectAtSyscall(struct AddSkyEffectAtSyscallArgs *args) {
 }
 
 s32 RequestEffectFadeSyscall(struct EffectFadeSyscallArgs *args) {
-    CCapturePokemon *value;
+    s32 value;
     EnvEffectManage *effectManage;
 
-    value = args->mPokemon;
+    value = args->mFadeValue;
     effectManage = &gEnvEffectManage;
     if (args->mIsFadeIn == FALSE) {
         effectManage->mIsFadeOutRequested = TRUE;

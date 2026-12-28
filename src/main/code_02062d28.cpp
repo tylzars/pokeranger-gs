@@ -72,7 +72,7 @@ s32 CTutorialManage::UpdateScript() {
         if (isLoaded == FALSE) {
             return isLoaded;
         }
-        mScriptRunner.StartNamedFunction(mScript.GetScriptBlock(), &mFunctionName);
+        mScriptRunner.StartNamedFunction(mScript.GetScriptBlock(), mFunctionName);
         newFlags = mFlags & ~TUTORIAL_FLAG_SCRIPT_PENDING;
         mFlags = newFlags;
         return newFlags;
@@ -294,13 +294,13 @@ s32 CTutorialManage::StartScriptFunction(const char *name) {
     BOOL isLoaded;
     s32 flags;
 
-    MI_CpuFill8(&mFunctionName, 0, 0x20);
-    MI_CpuCopy8(name, &mFunctionName, GetStringLength(name));
+    MI_CpuFill8(mFunctionName, 0, sizeof(mFunctionName));
+    MI_CpuCopy8(name, mFunctionName, GetStringLength(name));
     mScriptRunner.Init(mScriptStack, 0x80);
     mScriptRunner.Reset();
     isLoaded = mScript.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded != FALSE) {
-        mScriptRunner.StartNamedFunction((mScript.GetScriptBlock()), &mFunctionName);
+        mScriptRunner.StartNamedFunction((mScript.GetScriptBlock()), mFunctionName);
         mFlags = mFlags & ~TUTORIAL_FLAG_SCRIPT_PENDING;
     }
     flags = mFlags | TUTORIAL_FLAG_RUNS_SCRIPT;

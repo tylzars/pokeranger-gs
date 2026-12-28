@@ -156,7 +156,7 @@ BOOL CCapturePlayer::ExecAssistCommand(CaptureAssistHitArgs *command) {
 }
 
 struct CaptureSupportHitArgs {
-    /* 00 */ u8 pad_00[0x2];
+    /* 00 */ u16 mSkillId;
     /* 02 */ u16 mDamage;
     /* 04 */ u16 mStatusDuration;
     /* 06 */ u8 mHitMask;

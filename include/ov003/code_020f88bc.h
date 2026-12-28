@@ -2,15 +2,6 @@
 
 #include "main/code_02010000.h"
 
-/* a circle for the hit tests: the centre and the radius */
-struct CaptureHitCircle : public Vec2 {
-    CaptureHitCircle() {}
-    CaptureHitCircle(const Vec2 &position) : Vec2(position) {}
-    CaptureHitCircle(const CaptureHitCircle &other) : Vec2(other), mRadius(other.mRadius) {}
-
-    /* 8 */ s32 mRadius;
-};
-
 class CCaptureActor : public CActor {
 public:
     CCaptureActor();

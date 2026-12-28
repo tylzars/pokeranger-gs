@@ -328,7 +328,7 @@ static inline BOOL IsSameMacAddress(u8 *macA, u8 *macB) {
            macA[5] == macB[5];
 }
 
-static inline int StartConnect(WirelessMessageCallback callback, u16 *pInfo, void *ssid) {
+static inline int StartConnect(WirelessMessageCallback callback, WMBssDesc *pInfo, void *ssid) {
     return WM_StartConnectEx(callback, pInfo, ssid, 1, 0);
 }
 
