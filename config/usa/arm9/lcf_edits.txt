@@ -1,4 +1,5 @@
 # place / alias / inner edits for the linker script, see tools/lcf_force_active.py.
+drop_unused .exceptix
 alias func_02079aec MI_SendGXCommandAsyncFast 0
 alias func_0207b2f4 SND_GetPlayerStatus 0
 alias func_02085004 WM_SetIndCallback 0
