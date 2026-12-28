@@ -114,6 +114,7 @@ src/ov002/code_020e0920.cpp:
 
 // provisional: file name and boundaries
 src/ov002/code_020e16a4.cpp:
+    complete
     .text       start:0x020e16a4 end:0x020e3004
     .init       start:0x0211ffdc end:0x0212003c
     .ctor       start:0x021207d4 end:0x021207d8

@@ -2091,7 +2091,7 @@ __sinit_code_020df740.cpp kind:function(arm,size=0x34) addr:0x0211feac local
 __sinit_code_020dfaa8.cpp kind:function(arm,size=0x38) addr:0x0211fee0 local
 __sinit_code_020dfef0.cpp kind:function(arm,size=0x60) addr:0x0211ff18 local
 __sinit_code_020e0920.cpp kind:function(arm,size=0x64) addr:0x0211ff78 local
-__sinit_ov002_0211ffdc kind:function(arm,size=0x60) addr:0x0211ffdc
+__sinit_code_020e16a4.cpp kind:function(arm,size=0x60) addr:0x0211ffdc local
 __sinit_code_020e3004.cpp kind:function(arm,size=0x2c) addr:0x0212003c local
 __sinit_code_020e34d4.cpp kind:function(arm,size=0x14) addr:0x02120068 local
 __sinit_code_020e35e4.cpp kind:function(arm,size=0x14) addr:0x0212007c local
@@ -2137,7 +2137,7 @@ __sinit_code_02115a64.cpp kind:function(arm,size=0x2c) addr:0x02120788 local
 .p__sinit_code_020dfaa8.cpp kind:data(word) addr:0x021207c8 local
 .p__sinit_code_020dfef0.cpp kind:data(word) addr:0x021207cc local
 .p__sinit_code_020e0920.cpp kind:data(word) addr:0x021207d0 local
-.p__sinit_ov002_0211ffdc kind:data(word) addr:0x021207d4
+.p__sinit_code_020e16a4.cpp kind:data(word) addr:0x021207d4 local
 .p__sinit_code_020e3004.cpp kind:data(word) addr:0x021207d8 local
 .p__sinit_code_020e34d4.cpp kind:data(word) addr:0x021207dc local
 .p__sinit_code_020e35e4.cpp kind:data(word) addr:0x021207e0 local
@@ -2269,9 +2269,9 @@ _ZTV24CFieldGetoffPokemonState kind:data(any) addr:0x02121120
 _ZTI25CFieldAuthoringEventState kind:data(any) addr:0x02121140 weak
 _ZTS25CFieldAuthoringEventState kind:data(any) addr:0x0212114c weak
 _ZTV25CFieldAuthoringEventState kind:data(any) addr:0x02121168
-@6168 kind:data(byte[23]) addr:0x02121188 local
-@6169 kind:data(byte[1]) addr:0x021211a0 local
-@6174 kind:data(byte[11]) addr:0x021211a4 local
+@6187 kind:data(byte[23]) addr:0x02121188 local
+@6188 kind:data(byte[1]) addr:0x021211a0 local
+@6193 kind:data(byte[11]) addr:0x021211a4 local
 _ZTI17CFieldToSignState kind:data(any) addr:0x021211b0 weak
 _ZTS17CFieldToSignState kind:data(any) addr:0x021211bc weak
 _ZTV17CFieldToSignState kind:data(any) addr:0x021211d0
@@ -2638,7 +2638,7 @@ gFieldRidePokemonState kind:bss(size=0x70) addr:0x02128b18
 @4841 kind:bss addr:0x02128b88 local
 gFieldGetoffPokemonState kind:bss(size=0x68) addr:0x02128b94
 gUnusedActorLoadCount kind:bss addr:0x02128bfc
-@5556 kind:bss addr:0x02128c04 local
+@5564 kind:bss addr:0x02128c04 local
 gFieldAuthoringEventState kind:bss(size=0x3a4) addr:0x02128c10
 @4723 kind:bss addr:0x02128fb4 local
 gFieldToSignState kind:bss(size=0x58) addr:0x02128fc0
