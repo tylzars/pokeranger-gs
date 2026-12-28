@@ -36,6 +36,7 @@
 #include "sound_ids.h"
 #include "upper_screen_base.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CCaptureUpperResultScreen::CCaptureUpperResultScreen() {}
 
@@ -70,8 +71,8 @@ void CCaptureUpperResultScreen::InitDisplay() {
 void CCaptureUpperResultScreen::InitScreen() {
     mLoadStep = CAPTURE_RESULT_LOAD_STEP_MESSAGES;
     mUnused23A0 = 0;
-    mMessageFile = (gMessageFiles.FindOrLoad(0x10000e9));
-    mNameMessageFile = (gMessageFiles.FindOrLoad(0x100010c));
+    mMessageFile = (gMessageFiles.FindOrLoad(MESSAGE_FILE_CAPTURE_RESULT));
+    mNameMessageFile = (gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES));
     gSoundManager.ResetToResultGroup();
     gSoundManager.LoadSeqGroup(GRP_FAN_CAP_BRIDGE);
     gSoundManager.StartSeq(SEQ_FAN_CAP_BRIDGE, 0);
@@ -148,8 +149,8 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
 
 void CCaptureUpperResultScreen::ReleaseScreen() {
     mMenuManager.Release();
-    gMessageFiles.Unload(0x10000e9);
-    gMessageFiles.Unload(0x100010c);
+    gMessageFiles.Unload(MESSAGE_FILE_CAPTURE_RESULT);
+    gMessageFiles.Unload(MESSAGE_FILE_POKEMON_NAMES);
 }
 
 s32 CCaptureUpperResultScreen::UpdateScreen() {
@@ -280,9 +281,10 @@ void CCaptureUpperResultScreen::SetupBonusRows() {
         bonusId = GetBonusId(resultBonus, index);
         if (bonusId != CAPTURE_BONUS_NONE) {
             mMenuManager.SetButtonPriority(1, row, 1);
-            mMenuManager.InitLabelTextBox(1, row + 8, row, 0x1000115, -1, -1);
-            mMenuManager.PrintLabelText(1, row + 8, gMessageFiles.GetMessage(0x10000e9, gResultBonusMessages[bonusId]),
-                                        2, 1, 5, 0, FALSE);
+            mMenuManager.InitLabelTextBox(1, row + 8, row, FONT_FILE_15, -1, -1);
+            mMenuManager.PrintLabelText(
+                1, row + 8, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, gResultBonusMessages[bonusId]), 2, 1,
+                5, 0, FALSE);
             points = resultBonus->GetCategoryPoints(index);
             menu = &mMenuManager;
             component = row + 0x1c;
@@ -313,16 +315,16 @@ void CCaptureUpperResultScreen::InitTextBoxes() {
     mMenuManager.SetButtonPriority(0, 0, 1);
     mMenuManager.SetButtonPriority(0, 2, 1);
     mMenuManager.SetButtonPriority(0, 3, 1);
-    mMenuManager.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 8, 3, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 9, 4, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 5, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 6, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 7, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 8, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 9, 4, FONT_FILE_15, -1, -1);
 }
 
 void CCaptureUpperResultScreen::PrintPanelLabels() {
-    mMenuManager.PrintLabelText(0, 6, gMessageFiles.GetMessage(0x10000e9, 0x1f), 2, 1, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 7, gMessageFiles.GetMessage(0x10000e9, 0x20), 2, 1, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 6, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x1f), 2, 1, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 7, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x20), 2, 1, 3, 0, FALSE);
 }
 
 #pragma opt_strength_reduction off
@@ -369,7 +371,8 @@ void CCaptureUpperResultScreen::InitSlideIn() {
 
 void CCaptureUpperResultScreen::InitPrompt() {
     mMenuManager.SetButtonsAndExtObjsVisible(0, FALSE);
-    mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 0x40, 3, 9, 1,
+                                FALSE);
 }
 
 void CCaptureUpperResultScreen::UpdateBonusPhase() {
@@ -810,7 +813,7 @@ void CCaptureUpperResultScreen::PrintPowerGain() {
         return;
     }
     mFlags = flags | CAPTURE_RESULT_FLAG_POWER_GAIN;
-    mMenuManager.PrintLabelText(0, 8, messages->GetMessage(0x10000e9, 0x21), 2, 1, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 8, messages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x21), 2, 1, 3, 0, FALSE);
 }
 
 void CCaptureUpperResultScreen::PrintGaugeMaxGain() {
@@ -823,7 +826,7 @@ void CCaptureUpperResultScreen::PrintGaugeMaxGain() {
     }
     mFlags = flags | CAPTURE_RESULT_FLAG_GAUGE_GAIN;
     gSaveData.GetLanguage();
-    mMenuManager.PrintLabelText(0, 9, messages->GetMessage(0x10000e9, 0x22), 2, 1, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 9, messages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x22), 2, 1, 3, 0, FALSE);
 }
 
 void CCaptureUpperResultScreen::UpdatePrompt() {
@@ -831,7 +834,8 @@ void CCaptureUpperResultScreen::UpdatePrompt() {
         return;
     }
     if (mContext->IsBlinkLit() != 0) {
-        mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 0x40, 3, 9, 1,
+                                    FALSE);
         mMenuManager.SetButtonVisible(0, 1, TRUE);
         return;
     }

@@ -40,6 +40,7 @@
 #include "code_02074a94.h"
 #include "code_02069ec0.h"
 #include "screen_data_unpack.h"
+#include "message_files.h"
 
 CSkyUpperFreeMap::CSkyUpperFreeMap() {
     mMapFileId = gCurrentSkyContext->mMapFileId;
@@ -130,7 +131,7 @@ SkyAreaMessage::SkyAreaMessage() : mFlags(0), mMessageIndex(-1), mFieldIndex(-1)
 SkyAreaMessage::~SkyAreaMessage() {}
 
 void SkyAreaMessage::Init() {
-    mMessage.InitText(0x1000115, 0);
+    mMessage.InitText(FONT_FILE_15, 0);
     mMessage.mAlpha = 0x10;
     mMessage.SetMessagePosition(0x40000, -0x12000, FALSE);
 }
@@ -188,7 +189,8 @@ void SkyAreaMessage::RequestShow(s32 messageIndex, s32 fieldIndex) {
         return;
     }
     if (mMessageIndex < 0) {
-        mMessage.PrintMessage((const u8 *) gMessageFiles.GetMessage(0x100010a, mMessageIndex = messageIndex), 1);
+        mMessage.PrintMessage(
+            (const u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_PLACE_NAMES, mMessageIndex = messageIndex), 1);
         mMessage.Enable();
     }
     mFlags |= SKY_AREA_MESSAGE_REQUESTED;

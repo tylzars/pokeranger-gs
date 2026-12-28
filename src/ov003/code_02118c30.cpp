@@ -23,6 +23,7 @@
 #include "upper_screen_base.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 void CStaffrollContext::Term() {
     s32 index;
@@ -160,14 +161,14 @@ StaffrollText::StaffrollText() : mBgOffsetY(0), mScrollY(0), mPrintedLineCount(0
 void StaffrollText::Init(LoadedMessageFile *messages) {
     mMessages = messages;
     mLineCount = messages->GetMessageCount();
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xc, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xc, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xc, TEXT_PALETTE_FILE_WHITE);
+    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xc, TEXT_PALETTE_FILE_WHITE);
     mMainText.SetupBg(3, 5, 1);
     mMainText.InitBoxes(1);
-    mMainText.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
+    mMainText.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, FONT_FILE_15, 0);
     mSubText.SetupBg(7, 5, 1);
     mSubText.InitBoxes(1);
-    mSubText.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
+    mSubText.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, FONT_FILE_15, 0);
 }
 
 void StaffrollText::Release() {

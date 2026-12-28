@@ -26,6 +26,7 @@
 #include "main/code_020620e8.h"
 #include "main/oam_entry.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 CFieldMenuScene::CFieldMenuScene() {
     SoundManager *sound = &gSoundManager;
@@ -104,7 +105,7 @@ void CFieldMenuScene::LoadResource() {
     self->mCanOpenMap = openBits & 8;
     self->mCanOpenDictionary = openBits & 0x10;
     self->mCanSuspend = openBits & 0x20;
-    messages->FindOrLoad(0x10000e5);
+    messages->FindOrLoad(MESSAGE_FILE_MAIN_MENU);
     self->mState = FIELD_MENU_SCENE_STATE_INPUT;
     self->mChosenItem = FIELD_MENU_ITEM_NONE;
     self->mMenuManager.Init(1, 0);
@@ -138,40 +139,47 @@ void CFieldMenuScene::LoadResource() {
     if (self->mCanSuspend == 0) {
         self->mMenuManager.QueueScreenCopy(0, 0x18);
     }
-    self->mMenuManager.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0xc, 1, 0x1000115, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0xd, 2, 0x1000115, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0xe, 3, 0x1000115, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0xf, 4, 0x1000115, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0x10, 5, 0x1000115, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0x12, 7, 0x1000115, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0x13, 8, 0x1000115, -1, -1);
-    self->mMenuManager.InitLabelTextBox(0, 0x14, 9, 0x1000115, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000e5, 1), 0x2a, 0, 1, 1, FALSE);
-    self->mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000e5, 3), 0x28, 0, 1, 1, FALSE);
+    self->mMenuManager.InitLabelTextBox(0, 0xb, 0, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0xc, 1, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0xd, 2, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0xe, 3, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0xf, 4, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0x10, 5, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0x11, 6, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0x12, 7, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0x13, 8, FONT_FILE_15, -1, -1);
+    self->mMenuManager.InitLabelTextBox(0, 0x14, 9, FONT_FILE_15, -1, -1);
+    self->mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 1), 0x2a, 0, 1, 1, FALSE);
+    self->mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 3), 0x28, 0, 1, 1, FALSE);
     if (self->mCanOpenStylerCustom != 0) {
-        self->mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000e5, 2), 0x28, 0, 1, 1, FALSE);
+        self->mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 2), 0x28, 0, 1, 1,
+                                          FALSE);
     }
     if (self->mCanOpenSignMemo != 0) {
-        self->mMenuManager.PrintLabelText(0, 0xe, messages->GetMessage(0x10000e5, 9), 0x28, 0, 1, 1, FALSE);
+        self->mMenuManager.PrintLabelText(0, 0xe, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 9), 0x28, 0, 1, 1,
+                                          FALSE);
     }
     if (self->mCanOpenQuest != 0) {
-        self->mMenuManager.PrintLabelText(0, 0xf, messages->GetMessage(0x10000e5, 4), 0x28, 0, 1, 1, FALSE);
+        self->mMenuManager.PrintLabelText(0, 0xf, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 4), 0x28, 0, 1, 1,
+                                          FALSE);
     }
     if (self->mCanOpenBrowser != 0) {
-        self->mMenuManager.PrintLabelText(0, 0x10, messages->GetMessage(0x10000e5, 5), 0x28, 0, 1, 1, FALSE);
+        self->mMenuManager.PrintLabelText(0, 0x10, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 5), 0x28, 0, 1, 1,
+                                          FALSE);
     }
     if (self->mCanOpenMap != 0) {
-        self->mMenuManager.PrintLabelText(0, 0x11, messages->GetMessage(0x10000e5, 6), 0x28, 0, 1, 1, FALSE);
+        self->mMenuManager.PrintLabelText(0, 0x11, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 6), 0x28, 0, 1, 1,
+                                          FALSE);
     }
     if (self->mCanOpenDictionary != 0) {
-        self->mMenuManager.PrintLabelText(0, 0x12, messages->GetMessage(0x10000e5, 7), 0x28, 0, 1, 1, FALSE);
+        self->mMenuManager.PrintLabelText(0, 0x12, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 7), 0x28, 0, 1, 1,
+                                          FALSE);
     }
     if (self->mCanSuspend != 0) {
-        self->mMenuManager.PrintLabelText(0, 0x13, messages->GetMessage(0x10000e5, 8), 0x29, 6, 1, 1, FALSE);
+        self->mMenuManager.PrintLabelText(0, 0x13, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 8), 0x29, 6, 1, 1,
+                                          FALSE);
     }
-    self->mMenuManager.PrintLabelText(0, 0x14, messages->GetMessage(0x10000e5, 0xa), 0x24, 2, 3, 1, FALSE);
+    self->mMenuManager.PrintLabelText(0, 0x14, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 0xa), 0x24, 2, 3, 1, FALSE);
     self->mPrevCursorIndex = -1;
     self->mCursorIndex = gSaveData.GetSceneArg(0);
     (self)->SetCursor();

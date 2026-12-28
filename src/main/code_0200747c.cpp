@@ -12,6 +12,7 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_020620e8.h"
 #include "screen_data_unpack.h"
+#include "message_files.h"
 
 void PrintHorizontalText(struct TextPrinter *printer, struct TextCanvas *textCanvas, s32 width, s32 left, s32 top,
                          s32 color, u8 *text, s32 centered) {
@@ -121,6 +122,6 @@ void InsertPokemonNameText(struct TextPrinter *printer) {
     printer->mText++;
     printer->mText++;
     printer->mReturnText = printer->mText;
-    printer->mText = (u8 *) gMessageFiles.GetMessage(0x100010c, messageIndex);
+    printer->mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_POKEMON_NAMES, messageIndex);
     printer->mIsInserting = TRUE;
 }

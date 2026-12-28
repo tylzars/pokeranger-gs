@@ -42,6 +42,7 @@
 #include "code_0206c0ec.h"
 #include "screen_data_unpack.h"
 #include "code_0206ca58.h"
+#include "message_files.h"
 
 static inline BOOL IsPlayerPathBlocked(CFieldContext *context, Vec2 *goal) {
     CFieldPlayer *player = context->GetPlayer(-1);
@@ -247,7 +248,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->SetAnim(1, 0);
             mState = GETOFF_STATE_WAIT_MESSAGE;
             gMessageWindow.SetMessageParam(0, mStreamIndex);
-            gMessageWindow.StartMessage(0x100010e, 25, 0, 1, 0, TRUE, 1, FALSE);
+            gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 25, 0, 1, 0, TRUE, 1, FALSE);
             break;
         case GETOFF_STATE_WAIT_MESSAGE:
             if (gMessageWindow.IsMessageActive() != 0) {

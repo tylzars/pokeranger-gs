@@ -27,6 +27,7 @@
 #include "main/oam_entry.h"
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 CStylerCustomScene::CStylerCustomScene() {
     mSoundManager = &gSoundManager;
@@ -156,7 +157,7 @@ void CStylerCustomScene::InitGraphics() {
 }
 
 void CStylerCustomScene::LoadResource() {
-    mMessageFiles->FindOrLoad(0x10000e7);
+    mMessageFiles->FindOrLoad(MESSAGE_FILE_STYLER_UPGRADE);
     mState = STYLER_CUSTOM_STATE_INPUT;
     mCursorColumn = -1;
     mCursorRow = -1;
@@ -181,7 +182,7 @@ void CStylerCustomScene::LoadResource() {
     mMenuManager.StartLoadMenu(0, 0x1381, 0x3320, 0x1000, 0x10, 1, 1);
     mMenuManager.StartLoadMenu(1, 0x1382, 0x800, 0x1000, 0, 1, 0);
     if (mIsTutorial == TRUE) {
-        mMessageFiles->FindOrLoad(0x100003e);
+        mMessageFiles->FindOrLoad(MESSAGE_FILE_STYLER_UPGRADE_HELP);
         mSavedPoints = mPoints;
         mPoints = 0x12c;
         mSavedLevel0 = mLevels[0];
@@ -472,32 +473,37 @@ s32 CStylerCustomScene::LookupNextLevel(s32 upgrade) {
 }
 
 void CStylerCustomScene::InitUpgradeList() {
-    mMenuManager.InitLabelTextBox(0, 0x47, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x48, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x49, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4a, 3, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4b, 4, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4c, 5, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4d, 6, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4e, 7, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x4f, 8, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x50, 9, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x52, 10, 0x1000115, -1, -1);
-    mMenuManager.PrintLabelText(0, 0x47, mMessageFiles->GetMessage(0x10000e7, 1), 6, 7, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 0x48, mMessageFiles->GetMessage(0x10000e7, 2), 2, 1, 11, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 0x49, mMessageFiles->GetMessage(0x10000e7, 3), 2, 1, 11, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 0x4a, mMessageFiles->GetMessage(0x10000e7, 4), 2, 1, 11, 0, FALSE);
+    mMenuManager.InitLabelTextBox(0, 0x47, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x48, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x49, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x4a, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x4b, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x4c, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x4d, 6, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x4e, 7, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x4f, 8, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x50, 9, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x52, 10, FONT_FILE_15, -1, -1);
+    mMenuManager.PrintLabelText(0, 0x47, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 1), 6, 7, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x48, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 2), 2, 1, 11, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x49, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 3), 2, 1, 11, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x4a, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 4), 2, 1, 11, 0, FALSE);
     if (mUpgradeSet == 1) {
-        mMenuManager.PrintLabelText(0, 0x4b, mMessageFiles->GetMessage(0x10000e7, 5), 2, 1, 11, 0, FALSE);
-        mMenuManager.PrintLabelText(0, 0x4c, mMessageFiles->GetMessage(0x10000e7, 6), 2, 1, 11, 0, FALSE);
-        mMenuManager.PrintLabelText(0, 0x4d, mMessageFiles->GetMessage(0x10000e7, 7), 2, 1, 11, 0, FALSE);
-        mMenuManager.PrintLabelText(0, 0x4e, mMessageFiles->GetMessage(0x10000e7, 8), 2, 1, 11, 0, FALSE);
+        mMenuManager.PrintLabelText(0, 0x4b, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 5), 2, 1, 11, 0,
+                                    FALSE);
+        mMenuManager.PrintLabelText(0, 0x4c, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 6), 2, 1, 11, 0,
+                                    FALSE);
+        mMenuManager.PrintLabelText(0, 0x4d, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 7), 2, 1, 11, 0,
+                                    FALSE);
+        mMenuManager.PrintLabelText(0, 0x4e, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 8), 2, 1, 11, 0,
+                                    FALSE);
     } else {
         for (s32 i = 3; i < 7; i++) {
             mMenuManager.QueueScreenCopy(0, i + 0x14);
         }
     }
-    mMenuManager.PrintLabelText(0, 0x52, mMessageFiles->GetMessage(0x10000e7, 11), 2, 5, 11, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x52, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 11), 2, 5, 11, 0,
+                                FALSE);
     DrawPoints();
     RefreshLevelButtons();
     DrawUpgradeRows();
@@ -528,18 +534,22 @@ void CStylerCustomScene::SetCursor(s32 column, s32 row) {
         if (prevRow >= 0 && prevRow < 7) {
             self->mMenuManager.QueueScreenCopy(0, prevRow + 0xd);
             self->mMenuManager.PrintLabelText(
-                0, prevRow + 0x48, (self->mMessageFiles->GetMessage(0x10000e7, prevRow + 2)), 2, 1, 0xb, 0, FALSE);
+                0, prevRow + 0x48, (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, prevRow + 2)), 2, 1,
+                0xb, 0, FALSE);
             self->mMenuManager.QueueScreenCopy(1, prevRow);
             self->mMenuManager.PrintLabelText(
-                1, prevRow + 0x2c, (self->mMessageFiles->GetMessage(0x10000e7, prevRow + 0x16)), 5, 1, 1, 0, FALSE);
+                1, prevRow + 0x2c, (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, prevRow + 0x16)), 5, 1,
+                1, 0, FALSE);
         }
         if (row < 7) {
             self->mMenuManager.QueueScreenCopy(0, row + 6);
-            self->mMenuManager.PrintLabelText(0, row + 0x48, (self->mMessageFiles->GetMessage(0x10000e7, row + 2)), 2,
-                                              1, 5, 0, FALSE);
+            self->mMenuManager.PrintLabelText(0, row + 0x48,
+                                              (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, row + 2)),
+                                              2, 1, 5, 0, FALSE);
             self->mMenuManager.QueueScreenCopy(1, row + 7);
-            self->mMenuManager.PrintLabelText(1, row + 0x2c, (self->mMessageFiles->GetMessage(0x10000e7, row + 0x16)),
-                                              5, 1, 5, 0, FALSE);
+            self->mMenuManager.PrintLabelText(
+                1, row + 0x2c, (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, row + 0x16)), 5, 1, 5, 0,
+                FALSE);
         }
     }
     if (row < 7) {
@@ -554,12 +564,13 @@ void CStylerCustomScene::SetCursor(s32 column, s32 row) {
     self->mMenuManager.ClearLabel(0, 0x52, 0);
     newRow = self->mCursorRow;
     if (newRow < 7) {
-        self->mMenuManager.PrintLabelText(0, 0x52, (self->mMessageFiles->GetMessage(0x10000e7, newRow + 0xb)), 2, 5,
-                                          0xb, 0, FALSE);
+        self->mMenuManager.PrintLabelText(
+            0, 0x52, (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, newRow + 0xb)), 2, 5, 0xb, 0, FALSE);
         return;
     }
     self->mMenuManager.PrintLabelText(
-        0, 0x52, (self->mMessageFiles->GetMessage(0x10000e7, newRow + 0xb + self->mCursorColumn)), 2, 5, 0xb, 0, FALSE);
+        0, 0x52, (self->mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, newRow + 0xb + self->mCursorColumn)), 2,
+        5, 0xb, 0, FALSE);
 }
 
 struct UpgradeRowRects {
@@ -899,11 +910,13 @@ void CStylerCustomScene::UpdateConfirm() {
                 mMenuManager.SetButtonVisible(0, 0x43, FALSE);
                 mMenuManager.SetButtonVisible(0, 0x44, FALSE);
                 mMenuManager.ClearLabel(0, 0x50, 0);
-                mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(0x10000e7, 10), 40, 6, 1, 1, FALSE);
+                mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 10), 40, 6,
+                                            1, 1, FALSE);
                 mMenuManager.QueueScreenCopy(0, 4);
                 mMenuManager.MoveComponentBy(0, 15, 0, -1);
                 mMenuManager.ClearLabel(0, 0x52, 0);
-                mMenuManager.PrintLabelText(0, 0x52, mMessageFiles->GetMessage(0x10000e7, 19), 2, 5, 11, 0, FALSE);
+                mMenuManager.PrintLabelText(0, 0x52, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 19), 2, 5,
+                                            11, 0, FALSE);
                 mState = STYLER_CUSTOM_STATE_INPUT;
             } else {
                 x = mMenuManager.GetComponentX(0, 0x44);
@@ -966,8 +979,10 @@ void CStylerCustomScene::ChangeUpgradeLevel() {
 void CStylerCustomScene::RefreshBottomButtons() {
     if (mSpentPoints > 0) {
         mMenuManager.SetButtonVisible(0, 0, FALSE);
-        mMenuManager.PrintLabelText(0, 0x4f, mMessageFiles->GetMessage(0x10000e7, 9), 0x28, 6, 1, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(0x10000e7, 0xa), 0x28, 6, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x4f, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 9), 0x28, 6, 1, 1,
+                                    FALSE);
+        mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0xa), 0x28, 6, 1, 1,
+                                    FALSE);
         mMenuManager.QueueScreenCopy(0, 1);
         mMenuManager.QueueScreenCopy(0, 4);
         mHasSpending = TRUE;
@@ -989,7 +1004,8 @@ void CStylerCustomScene::PressBottomButton() {
     if (mCursorColumn == 0) {
         mSoundManager->StartSeqArc(SE_MEN_TAP_CANCEL_01);
         mMenuManager.ClearLabel(0, 0x4f, 0);
-        mMenuManager.PrintLabelText(0, 0x4f, mMessageFiles->GetMessage(0x10000e7, 9), 0x28, 7, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x4f, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 9), 0x28, 7, 1, 1,
+                                    FALSE);
         mMenuManager.QueueScreenCopy(0, 2);
         x = mMenuManager.GetComponentX(0, 0xf);
         mMenuManager.SetComponentPosition(0, 0xf, x, mMenuManager.GetComponentY(0, 0xf) + 1);
@@ -1012,7 +1028,8 @@ void CStylerCustomScene::PressBottomButton() {
     }
     mSoundManager->StartSeqArc(SE_MEN_TOUCH_01);
     mMenuManager.ClearLabel(0, 0x50, 0);
-    mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(0x10000e7, 0xa), 0x28, 7, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0xa), 0x28, 7, 1, 1,
+                                FALSE);
     mMenuManager.QueueScreenCopy(0, 5);
     secondX = mMenuManager.GetComponentX(0, 0xf);
     mMenuManager.SetComponentPosition(0, 0xf, secondX, mMenuManager.GetComponentY(0, 0xf) + 1);
@@ -1021,7 +1038,8 @@ void CStylerCustomScene::PressBottomButton() {
     mMenuManager.SetComponentPosition(0, 0x43, -0x68, 0x40);
     mMenuManager.SetComponentPosition(0, 0x44, 0x100, 0x40);
     mMenuManager.ClearLabel(0, 0x52, 0);
-    mMenuManager.PrintLabelText(0, 0x52, mMessageFiles->GetMessage(0x10000e7, 0x14), 2, 5, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x52, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x14), 2, 5, 0xb, 0,
+                                FALSE);
     mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_IN;
     mDelayTimer = 0;
     mChoice = STYLER_CUSTOM_CHOICE_NONE;
@@ -1059,22 +1077,30 @@ void CStylerCustomScene::ApplyUpgrades() {
 }
 
 void CStylerCustomScene::InitStatusPanel() {
-    mMenuManager.InitLabelTextBox(1, 0x2b, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x2c, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x2d, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x2e, 3, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x2f, 4, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x30, 5, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x31, 6, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0x32, 7, 0x1000115, -1, -1);
-    mMenuManager.PrintLabelText(1, 0x2b, mMessageFiles->GetMessage(0x10000e7, 0x15), 0x50, 6, 3, 1, FALSE);
-    mMenuManager.PrintLabelText(1, 0x2c, mMessageFiles->GetMessage(0x10000e7, 0x16), 5, 1, 1, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 0x2d, mMessageFiles->GetMessage(0x10000e7, 0x17), 5, 1, 1, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 0x2e, mMessageFiles->GetMessage(0x10000e7, 0x18), 5, 1, 1, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 0x2f, mMessageFiles->GetMessage(0x10000e7, 0x19), 5, 1, 1, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 0x30, mMessageFiles->GetMessage(0x10000e7, 0x1a), 5, 1, 1, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 0x31, mMessageFiles->GetMessage(0x10000e7, 0x1b), 5, 1, 1, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 0x32, mMessageFiles->GetMessage(0x10000e7, 0x1c), 5, 1, 1, 0, FALSE);
+    mMenuManager.InitLabelTextBox(1, 0x2b, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 0x2c, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 0x2d, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 0x2e, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 0x2f, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 0x30, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 0x31, 6, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 0x32, 7, FONT_FILE_15, -1, -1);
+    mMenuManager.PrintLabelText(1, 0x2b, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x15), 0x50, 6, 3, 1,
+                                FALSE);
+    mMenuManager.PrintLabelText(1, 0x2c, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x16), 5, 1, 1, 0,
+                                FALSE);
+    mMenuManager.PrintLabelText(1, 0x2d, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x17), 5, 1, 1, 0,
+                                FALSE);
+    mMenuManager.PrintLabelText(1, 0x2e, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x18), 5, 1, 1, 0,
+                                FALSE);
+    mMenuManager.PrintLabelText(1, 0x2f, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x19), 5, 1, 1, 0,
+                                FALSE);
+    mMenuManager.PrintLabelText(1, 0x30, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x1a), 5, 1, 1, 0,
+                                FALSE);
+    mMenuManager.PrintLabelText(1, 0x31, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x1b), 5, 1, 1, 0,
+                                FALSE);
+    mMenuManager.PrintLabelText(1, 0x32, mMessageFiles->GetMessage(MESSAGE_FILE_STYLER_UPGRADE, 0x1c), 5, 1, 1, 0,
+                                FALSE);
     ClearStatIncreases();
     DrawStatIncreases();
     DrawStatusValues();
@@ -1269,7 +1295,7 @@ void CStylerCustomScene::UpdateTutorial() {
             return;
         case STYLER_CUSTOM_TUTORIAL_MESSAGE_FIRST:
             if (mTutorialFrames == 0) {
-                gMessageWindow.StartMessage(0x100003e, 1, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_STYLER_UPGRADE_HELP, 1, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
                 mMenuManager.SetButtonVisible(0, 0x45, TRUE);
                 mMenuManager.SetComponentPosition(0, 0x45, 122, 18);
@@ -1295,7 +1321,7 @@ void CStylerCustomScene::UpdateTutorial() {
             return;
         case STYLER_CUSTOM_TUTORIAL_MESSAGE_SECOND:
             if (mTutorialFrames == 0) {
-                gMessageWindow.StartMessage(0x100003e, 2, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_STYLER_UPGRADE_HELP, 2, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
                 mMenuManager.SetComponentPosition(0, 0x45, 208, 32);
                 mMenuManager.SetButtonAnimation(0, 0x45, 3);
@@ -1385,7 +1411,7 @@ void CStylerCustomScene::UpdateTutorial() {
             break;
         case STYLER_CUSTOM_TUTORIAL_MESSAGE_THIRD:
             if (mTutorialFrames == 0) {
-                gMessageWindow.StartMessage(0x100003e, 3, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_STYLER_UPGRADE_HELP, 3, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
                 mMenuManager.SetButtonVisible(0, 0x45, TRUE);
                 mMenuManager.SetComponentPosition(0, 0x45, 237, 32);
@@ -1474,7 +1500,7 @@ void CStylerCustomScene::UpdateTutorial() {
             break;
         case STYLER_CUSTOM_TUTORIAL_MESSAGE_FOURTH:
             if (mTutorialFrames == 0) {
-                gMessageWindow.StartMessage(0x100003e, 4, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_STYLER_UPGRADE_HELP, 4, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
                 return;
             }
@@ -1672,7 +1698,7 @@ void CStylerCustomScene::UpdateTutorial() {
             break;
         case STYLER_CUSTOM_TUTORIAL_MESSAGE_LAST:
             if (mTutorialFrames == 0) {
-                gMessageWindow.StartMessage(0x100003e, 5, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_STYLER_UPGRADE_HELP, 5, 0, 1, 0, FALSE, 1, FALSE);
                 mTutorialFrames = 1;
                 return;
             }

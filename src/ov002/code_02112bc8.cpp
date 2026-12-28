@@ -17,6 +17,7 @@
 #include "main/code_0203e6e4.h"
 #include "mi_memory.h"
 #include "code_020697b0.h"
+#include "message_files.h"
 
 const u8 gCommuPlayerTextMessageNumbers[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
 
@@ -52,8 +53,8 @@ void CCommuTextPrimitive::Init() {
     mScaleY = 0x1000;
     messageNumber = gCommuPlayerTextMessageNumbers[0];
     mScaleX = 0x1000;
-    CopyString(mPlayerName, gMessageFiles.GetMessage(0x1000112, messageNumber));
-    mFont = gFonts.FindFont(0x1000115);
+    CopyString(mPlayerName, gMessageFiles.GetMessage(MESSAGE_FILE_COMMU_FIELD, messageNumber));
+    mFont = gFonts.FindFont(FONT_FILE_15);
     InitTextCanvas();
     CreateTexture();
     DrawText(NULL);
@@ -154,7 +155,7 @@ void CCommuTextPrimitive::Update(s32 frameStep) {
                 } else {
                     messageNumber = gCommuPlayerTextMessageNumbers[command - COMMU_TEXT_FIRST_MESSAGE];
                     queue->mMessageTimer = 0x3c;
-                    text = gMessageFiles.GetMessage(0x1000112, messageNumber);
+                    text = gMessageFiles.GetMessage(MESSAGE_FILE_COMMU_FIELD, messageNumber);
                 }
                 DrawText(text);
                 QueueTextureTransfer();

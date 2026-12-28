@@ -41,6 +41,7 @@
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CFieldTeleportState gFieldTeleportState;
 
@@ -95,10 +96,10 @@ void CFieldTeleportState::Enter(CFieldContext *context) {
         mDestStartPoint = 0;
     }
     if (mDestMapId >= 0) {
-        messageWindow->StartMessage(0x100010e, 0x16, 0, 1, 0, TRUE, 1, FALSE);
+        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x16, 0, 1, 0, TRUE, 1, FALSE);
         mState = TELEPORT_STATE_WAIT_CHOICE;
     } else {
-        messageWindow->StartMessage(0x100010e, 0x11, 0, 1, 0, TRUE, 1, FALSE);
+        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x11, 0, 1, 0, TRUE, 1, FALSE);
         mState = TELEPORT_STATE_WAIT_REFUSAL;
     }
     gSaveData.SetSceneArg(0, (s16) mPokemon->mPokemonId);
@@ -446,7 +447,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mState = TELEPORT_STATE_SHOW_MESSAGE;
             break;
         case TELEPORT_STATE_SHOW_MESSAGE:
-            gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, TRUE, 1, FALSE);
+            gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x19, 0, 1, 0, TRUE, 1, FALSE);
             mState = TELEPORT_STATE_WAIT_MESSAGE;
             break;
         case TELEPORT_STATE_WAIT_MESSAGE:

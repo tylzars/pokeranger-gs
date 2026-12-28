@@ -24,6 +24,7 @@
 #include "main/code_0205f000.h"
 #include "main/code_020620e8.h"
 #include "main/oam_entry.h"
+#include "message_files.h"
 
 static char sNumberFormat[] = "%03d";
 
@@ -63,21 +64,21 @@ void PokemonDetail::ReadPokemonData() {
 }
 
 void PokemonDetail::InitTextBoxes() {
-    mMenuManager->InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 2, 2, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 3, 3, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 4, 4, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 5, 5, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 6, 6, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 7, 7, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 0xa, 8, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 0, 0, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 1, 1, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 2, 2, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 3, 3, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 4, 4, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 5, 5, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 6, 6, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 7, 7, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 0xa, 8, FONT_FILE_15, -1, -1);
 }
 
 void PokemonDetail::PrintHeadings() {
-    mMenuManager->PrintLabelText(1, 0, gMessageFiles.GetMessage(0x10000e4, 3), 0, 1, 3, 0, FALSE);
-    mMenuManager->PrintLabelText(1, 2, gMessageFiles.GetMessage(0x10000e4, 4), 0, 1, 3, 0, FALSE);
-    mMenuManager->PrintLabelText(1, 4, gMessageFiles.GetMessage(0x10000e4, 2), 0, 1, 3, 0, FALSE);
+    mMenuManager->PrintLabelText(1, 0, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 3), 0, 1, 3, 0, FALSE);
+    mMenuManager->PrintLabelText(1, 2, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 4), 0, 1, 3, 0, FALSE);
+    mMenuManager->PrintLabelText(1, 4, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 0, 1, 3, 0, FALSE);
 }
 
 void PokemonDetail::PrintPokemonText() {
@@ -87,42 +88,50 @@ void PokemonDetail::PrintPokemonText() {
 
     messages = &gMessageFiles;
     if (mBrowserState > BROWSER_ENTRY_LISTED) {
-        mMenuManager->PrintLabelText(1, 1, messages->GetMessage(0x1000109, mAssistRateIndex + 1), 0x26, 1, 1, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 1, messages->GetMessage(MESSAGE_FILE_ASSIST_RATES, mAssistRateIndex + 1), 0x26,
+                                     1, 1, 1, FALSE);
     }
     if (mBrowserState > BROWSER_ENTRY_MET) {
-        mMenuManager->PrintLabelText(1, 3, messages->GetMessage(0x1000106, mAssistKind + 1), 0x26, 1, 1, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 3, messages->GetMessage(MESSAGE_FILE_ASSIST_KINDS, mAssistKind + 1), 0x26, 1, 1,
+                                     1, FALSE);
     }
     if (mBrowserState > BROWSER_ENTRY_MET) {
-        mMenuManager->PrintLabelText(1, 5, messages->GetMessage(0x1000108, mFieldMoveKind + 1), 0x26, 1, 1, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 5, messages->GetMessage(MESSAGE_FILE_FIELD_MOVES, mFieldMoveKind + 1), 0x26, 1,
+                                     1, 1, FALSE);
     }
     if (mBrowserState > BROWSER_ENTRY_UNKNOWN) {
-        mMenuManager->PrintLabelText(1, 6, messages->GetMessage(0x100010c, mBrowserNumber), 0x22, 2, 1, 1, TRUE);
+        mMenuManager->PrintLabelText(1, 6, messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumber), 0x22, 2, 1,
+                                     1, TRUE);
     }
     number = LookupShownNumber(mPokemonId);
     if (mPokemonId >= 0x1f4) {
         number = gSaveData.GetMultiPartnerIndex() + 1;
         if (number == 0xdf) {
             number = 1;
-            mMenuManager->PrintLabelText(number, 7, messages->GetMessage(0x10000e4, 0x10), 0xe, 0, 7, 0, FALSE);
+            mMenuManager->PrintLabelText(number, 7, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 0x10), 0xe, 0, 7,
+                                         0, FALSE);
         } else {
-            mMenuManager->PrintLabelText(1, 7, messages->GetMessage(0x10000e4, 8), 0xe, 0, 7, 0, FALSE);
+            mMenuManager->PrintLabelText(1, 7, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 8), 0xe, 0, 7, 0,
+                                         FALSE);
         }
     } else if (number <= 0x12d) {
-        mMenuManager->PrintLabelText(1, 7, messages->GetMessage(0x10000e4, 5), 0xe, 0, 7, 0, FALSE);
+        mMenuManager->PrintLabelText(1, 7, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 5), 0xe, 0, 7, 0, FALSE);
     } else {
         number -= 0x12d;
-        mMenuManager->PrintLabelText(1, 7, messages->GetMessage(0x10000e4, 7), 0xe, 0, 7, 0, FALSE);
+        mMenuManager->PrintLabelText(1, 7, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 7), 0xe, 0, 7, 0, FALSE);
     }
     OS_SPrintf(numberText, sNumberFormat, number);
     mMenuManager->PrintLabelText(1, 7, numberText, 0x1b, 0, 7, 0, FALSE);
     if (mPokemonId >= 0x1f4) {
-        mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(0x100003d, 0x1f1), 4, 1, 0xb, 0, FALSE);
+        mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, 0x1f1), 4, 1, 0xb,
+                                     0, FALSE);
         return;
     }
     if (mBrowserState <= BROWSER_ENTRY_MET) {
         return;
     }
-    mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(0x100003d, mBrowserNumber), 4, 1, 0xb, 0, FALSE);
+    mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(MESSAGE_FILE_BROWSER_CAPTURE_HINTS, mBrowserNumber), 4, 1,
+                                 0xb, 0, FALSE);
 }
 
 void PokemonDetail::RefreshVisibility() {
@@ -268,6 +277,6 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
         mMenuManager->SetButtonVisible(1, 10, FALSE);
     }
     gFieldMapDataManage.GetRow(mapId);
-    mMenuManager->InitLabelTextBox(1, 12, 0, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 12, 0, FONT_FILE_15, -1, -1);
     mMenuManager->QueueScreenCopy(1, 12);
 }

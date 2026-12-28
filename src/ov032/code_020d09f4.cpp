@@ -25,6 +25,7 @@
 #include "main/code_020620e8.h"
 #include "ov027/code_020db65c_types.h"
 #include "cache_flush_and_invalidate.h"
+#include "message_files.h"
 
 void CDownloadMissionEndScene::LoadResource() {
     SaveData *saveData = &gSaveData;
@@ -56,8 +57,8 @@ void CDownloadMissionEndScene::LoadResource() {
     mSavedPlayClock[2] = gSaveData.GetBlock()->mIsPlayTimeFull;
     mMissionIndex = gSaveData.GetBlock()->mChapter - 0x2d;
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
-    gMessageFiles.FindOrLoad(0x100010e);
-    gMessageFiles.FindOrLoad(0x10000eb);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_FIELD_SYSTEM);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_SAVE);
     gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     mState = DOWNLOAD_END_STATE_LOAD;

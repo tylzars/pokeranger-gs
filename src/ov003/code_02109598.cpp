@@ -30,6 +30,7 @@
 #include "sound_ids.h"
 #include "upper_screen_base.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CSkyCaptureAddBrowserState::CSkyCaptureAddBrowserState() : mText(NULL) {}
 
@@ -43,7 +44,7 @@ void CSkyCaptureAddBrowserState::Enter(CSkyContext *context) {
     gSaveData.SetSceneArg(0, (s16) mAddList->mPokemonIds[0]);
     gSaveData.SetSceneArg(1, -0x100);
     gSaveData.SetSceneArg(2, (s16) (u16) context->mCaptureContext->mResultBonus.GetBrowserState());
-    context->LoadMessageFile(0x10000e4);
+    context->LoadMessageFile(MESSAGE_FILE_BROWSER_LABELS);
     context->mUpper.ChangeScreen(SKY_UPPER_SCREEN_CAPTURE_POKEMON);
     LoadBinaryFile(&mObjFiles.mCellFile, 0xa55);
     LoadBinaryFile(&mObjFiles.mAnimFile, 0xa56);
@@ -95,7 +96,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                 mObjFiles.UnloadPaletteFile();
                 mCell->mFiles = &mObjFiles;
                 mCell->SetAnimation(0, 0x1000, 0);
-                mMessageFile = gMessageFiles.FindOrLoad(0x10000e9);
+                mMessageFile = gMessageFiles.FindOrLoad(MESSAGE_FILE_CAPTURE_RESULT);
                 gSoundManager.StartSeqArc(SE_CAP_NEWPOKEGET_01);
                 SetState(SKY_ADD_BROWSER_STATE_OPEN_MESSAGE);
             }
@@ -105,9 +106,9 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                 if (gCurrentCaptureContext->IsSkyCapture() == 0) {
                     SetBgOffset(1, 0, 0);
                 }
-                gMessageWindow.StartMessage(0x10000e9, 0x26, 0, 1, 0, FALSE, 1, FALSE);
-                InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-                mText->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
+                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x26, 0, 1, 0, FALSE, 1, FALSE);
+                InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, FONT_FILE_15, 0, 0);
+                mText->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 1);
                 SetState(SKY_ADD_BROWSER_STATE_MESSAGE);
                 context->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
             }
@@ -183,7 +184,7 @@ void CSkyCaptureAddBrowserState::Leave(CSkyContext *context) {
     }
     mObjFiles.UnloadCellFile();
     mObjFiles.UnloadAnimFile();
-    gMessageFiles.Unload(0x10000e9);
+    gMessageFiles.Unload(MESSAGE_FILE_CAPTURE_RESULT);
     gBrowserTable.Unload();
 }
 

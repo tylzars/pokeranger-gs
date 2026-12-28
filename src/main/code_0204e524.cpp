@@ -17,6 +17,7 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_020620e8.h"
 #include "code_0206c0ec.h"
+#include "message_files.h"
 
 CCommuFieldUpperMap::CCommuFieldUpperMap() {
     mUnused2924 = -1;
@@ -46,7 +47,7 @@ void CommuMessageBar::Init(MenuManager *menuManager, CCommuDataManager *commuDat
     mFlags = 0;
     mStatusMessageIndex = -1;
     mRemainingCount = -1;
-    mMenuManager->InitLabelTextBox(1, 0x36, 0, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 0x36, 0, FONT_FILE_15, -1, -1);
 }
 
 void CommuMessageBar::Update() {
@@ -72,10 +73,10 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
     char iconBeforeGoalTwin[128];
 
     messages = &gMessageFiles;
-    prefix = messages->GetMessage(0x1000112, 8);
+    prefix = messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, 8);
     iconSpace = "            ";
-    goalText = targetPokemonId == 0 ? messages->GetMessage(0x1000112, targetKind + 5)
-                                    : messages->GetMessage(0x1000112, targetKind + 2);
+    goalText = targetPokemonId == 0 ? messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + 5)
+                                    : messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + 2);
     switch (gSaveData.GetLanguage()) {
         case 1:
         case 3:
@@ -87,7 +88,8 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
                 } else {
                     OS_SPrintf(iconAfterLine, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
                 }
-                mIconOffsetX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconAfterLine, 0) - 32;
+                mIconOffsetX =
+                    NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) iconAfterLine, 0) - 32;
                 OS_SPrintf(out, "%s", iconAfterLine);
             }
             break;
@@ -98,14 +100,15 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
             } else {
                 if (targetKind != 0) {
                     OS_SPrintf(iconBeforeLine, "%s%s%d%s%s%s", prefix, " ", count, iconSpace, goalText, "!");
-                    lineWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeLine, 0);
+                    lineWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) iconBeforeLine, 0);
                     OS_SPrintf(iconBeforeGoal, "%s", goalText);
-                    mIconOffsetX = lineWidth - 32 -
-                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeGoal, 0);
+                    mIconOffsetX =
+                        lineWidth - 32 -
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) iconBeforeGoal, 0);
                 } else {
                     OS_SPrintf(iconBeforeLine, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
                     mIconOffsetX =
-                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeLine, 0) - 32;
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) iconBeforeLine, 0) - 32;
                 }
                 OS_SPrintf(out, "%s", iconBeforeLine);
             }
@@ -117,15 +120,16 @@ void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokem
                 if (targetKind != 0) {
                     OS_SPrintf(iconBeforeLineTwin, "%s%s%d%s%s%s", prefix, " ", count, iconSpace, goalText, "!");
                     lineWidth =
-                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeLineTwin, 0);
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) iconBeforeLineTwin, 0);
                     OS_SPrintf(iconBeforeGoalTwin, "%s", goalText);
                     mIconOffsetX =
                         lineWidth - 32 -
-                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeGoalTwin, 0);
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) iconBeforeGoalTwin, 0);
                 } else {
                     OS_SPrintf(iconBeforeLineTwin, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
                     mIconOffsetX =
-                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) iconBeforeLineTwin, 0) - 32;
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) iconBeforeLineTwin, 0) -
+                        32;
                 }
                 OS_SPrintf(out, "%s", iconBeforeLineTwin);
             }
@@ -216,7 +220,7 @@ void CommuMessageBar::UpdateStatusText() {
     mRemainingCount = remaining;
     MessageFiles *messages = &gMessageFiles;
     if (messageIndex == 1) {
-        CopyString(mStatusText, messages->GetMessage(0x1000112, 1));
+        CopyString(mStatusText, messages->GetMessage(MESSAGE_FILE_COMMU_FIELD, 1));
     } else {
         textQuest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
         FormatQuestText(mStatusText, textQuest->mTargetKind, textQuest->mTargetPokemonId, (u16) remaining);
@@ -298,7 +302,7 @@ void CommuMessageBar::UpdateSlideIn() {
                     mHideTimer = 0;
                     text = gCommuData.mMessageText;
                 } else {
-                    text = gMessageFiles.GetMessage(0x1000112, mMessageIndex);
+                    text = gMessageFiles.GetMessage(MESSAGE_FILE_COMMU_FIELD, mMessageIndex);
                     mHideTimer = 0xb4;
                 }
             }

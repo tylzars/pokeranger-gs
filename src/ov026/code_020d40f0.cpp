@@ -33,6 +33,7 @@
 #include "main/oam_entry.h"
 #include "sound_ids.h"
 #include "code_02079c48.h"
+#include "message_files.h"
 
 CMultiPlayPartnerSelectScene::CMultiPlayPartnerSelectScene()
     : CMultiPlayScrollMenuScene(0), mSelectedIndex(0), mListedPokemonIds(NULL), mEntryCount(0), mListedCount(0),
@@ -65,10 +66,10 @@ void CMultiPlayPartnerSelectScene::LoadMenuResource() {
     listSize = rowCount * 0x4;
     mListedPokemonIds = (s32 *) AllocMemory(listSize, 4);
     MIi_CpuClearFast(0, mListedPokemonIds, listSize);
-    mMessages->FindOrLoad(0x10000fe);
-    mMessages->FindOrLoad(0x100010c);
-    mMessages->FindOrLoad(0x1000106);
-    mMessages->FindOrLoad(0x1000108);
+    mMessages->FindOrLoad(MESSAGE_FILE_PARTNER_MENU);
+    mMessages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
+    mMessages->FindOrLoad(MESSAGE_FILE_ASSIST_KINDS);
+    mMessages->FindOrLoad(MESSAGE_FILE_FIELD_MOVES);
     mMenuManager.StartLoadMenu(0, 0x1385, 0x3000, 0x4000, 0, 1, 0);
     InitTextBoxes();
     InitTouchRects();
@@ -162,23 +163,23 @@ s32 CMultiPlayPartnerSelectScene::GetTouchedRect() {
 void CMultiPlayPartnerSelectScene::InitTextBoxes() {
     s32 labelX;
 
-    mMenuManager.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xc, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x10, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x11, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x12, 3, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x13, 4, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x14, 5, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x15, 6, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x16, 7, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x17, 8, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x18, 9, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x19, 0xa, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1a, 0xb, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1b, 0xc, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1c, 0xd, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1d, 0xe, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 5, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 6, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xc, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x10, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x11, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x12, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x13, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x14, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x15, 6, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x16, 7, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x17, 8, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x18, 9, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x19, 0xa, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x1a, 0xb, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x1b, 0xc, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x1c, 0xd, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x1d, 0xe, FONT_FILE_15, -1, -1);
     labelX = mMenuManager.GetComponentX(0, 0xc);
     mMenuManager.SetComponentPosition(0, 0xc, labelX, mMenuManager.GetComponentY(0, 0xc) + 3);
 }
@@ -610,10 +611,10 @@ void CMultiPlayPartnerSelectScene::DrawRow(s32 row, s32 listIndex) {
         pokemonId = mListedPokemonIds[listIndex];
         partnerIndex = FindMultiPartnerIndex(pokemonId);
         if (pokemonId == POKEMON_ID_DEOXYS) {
-            prefix = mMessages->GetMessage(0x10000fe, 0x26);
+            prefix = mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x26);
             number = 1;
         } else {
-            prefix = mMessages->GetMessage(0x10000fe, 7);
+            prefix = mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 7);
             number = partnerIndex + 1;
         }
         OS_SPrintf(numberText, "%s%03d", prefix, number);
@@ -622,11 +623,12 @@ void CMultiPlayPartnerSelectScene::DrawRow(s32 row, s32 listIndex) {
         if (saveData->IsMultiPartnerUnlocked(partnerIndex) != 0) {
             mMenuManager.PrintLabelText(
                 0, 6,
-                (mMessages->GetMessage(0x100010c,
+                (mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES,
                                        gPokeParamTable.GetEntry(mListedPokemonIds[listIndex])->mBrowserNumber)),
                 0, textY, 1, 0, TRUE);
         } else {
-            mMenuManager.PrintLabelText(0, 6, mMessages->GetMessage(0x100010c, 0), 0, textY, 1, 0, FALSE);
+            mMenuManager.PrintLabelText(0, 6, mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, 0), 0, textY, 1, 0,
+                                        FALSE);
         }
         firstLevel = saveData->GetMultiPartnerFirstLevel(partnerIndex);
         secondLevel = saveData->GetMultiPartnerSecondLevel(partnerIndex);
@@ -692,8 +694,10 @@ void CMultiPlayPartnerSelectScene::RefreshChoiceButtons() {
     if (canChoose != 0) {
         unlockedOrManager->QueueScreenCopy(0, 0x4e);
         mMenuManager.QueueScreenCopy(0, 0x51);
-        mMenuManager.PrintLabelText(0, 0x10, (mMessages->GetMessage(0x10000fe, 0x17)), 0x28, 0, 1, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 0x11, (mMessages->GetMessage(0x10000fe, 0x18)), 0x28, 0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x10, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x17)), 0x28, 0, 1, 1,
+                                    FALSE);
+        mMenuManager.PrintLabelText(0, 0x11, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x18)), 0x28, 0, 1, 1,
+                                    FALSE);
     } else {
         unlockedOrManager->QueueScreenCopy(0, 0x50);
         mMenuManager.QueueScreenCopy(0, 0x53);
@@ -787,7 +791,8 @@ void CMultiPlayPartnerSelectScene::SetListShown(BOOL isShown) {
     } else {
         mMenuManager.QueueScreenCopy(0, 2);
         mMenuManager.QueueScreenCopy(0, 3);
-        mMenuManager.PrintLabelText(0, 0x13, (mMessages->GetMessage(0x10000fe, 0xc)), 0x38, 0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x13, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0xc)), 0x38, 0, 1, 1,
+                                    FALSE);
         GX_SetVisiblePlane(0x1a);
     }
     RefreshSelection();
@@ -849,7 +854,8 @@ void CMultiPlayPartnerSelectScene::PrintViewTitle(s32 viewKind) {
         return;
     }
     mMenuManager.ClearLabel(0, 0xc, 0);
-    mMenuManager.PrintLabelText(0, 0xc, (mMessages->GetMessage(0x10000fe, viewKind + 8)), 0x28, 1, 3, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0xc, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, viewKind + 8)), 0x28, 1, 3, 1,
+                                FALSE);
 }
 
 s32 CMultiPlayPartnerSelectScene::GetPressedTabView() {
@@ -886,7 +892,8 @@ void CMultiPlayPartnerSelectScene::ShowGroupCells() {
 
     for (i = 0; i < 9; i++) {
         mMenuManager.QueueScreenCopy(0, i + 4);
-        mMenuManager.PrintLabelText(0, i + 0x14, (mMessages->GetMessage(0x10000fe, i + 0xd)), 8, 0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, i + 0x14, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, i + 0xd)), 8, 0, 1,
+                                    1, FALSE);
     }
 }
 
@@ -959,10 +966,12 @@ void CMultiPlayPartnerSelectScene::MoveKindCursor(s32 rectIndex) {
     mMenuManager.ClearLabel(0, 0x12, 0);
     cursorIndex = mCursorIndex;
     if (mViewKind == PARTNER_VIEW_ASSIST) {
-        mMenuManager.PrintLabelText(0, 0x12, mMessages->GetMessage(0x1000106, cursorIndex - 0xb), 0x28, 0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x12, mMessages->GetMessage(MESSAGE_FILE_ASSIST_KINDS, cursorIndex - 0xb), 0x28,
+                                    0, 1, 1, FALSE);
         return;
     }
-    mMenuManager.PrintLabelText(0, 0x12, mMessages->GetMessage(0x1000108, cursorIndex - 0xa), 0x28, 0, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x12, mMessages->GetMessage(MESSAGE_FILE_FIELD_MOVES, cursorIndex - 0xa), 0x28, 0, 1,
+                                1, FALSE);
 }
 
 s32 CMultiPlayPartnerSelectScene::DrawLevelMark(u16 x, u16 y, BOOL hasFirst, BOOL hasSecond, BOOL hasThird) {

@@ -15,6 +15,7 @@
 #include "main/code_0205c000.h"
 #include "main/code_0205c3a4.h"
 #include "code_0206c0ec.h"
+#include "message_files.h"
 
 CFieldUpperTarget::CFieldUpperTarget() {}
 
@@ -173,11 +174,13 @@ s32 CFieldUpperTarget::LoadScreen() {
                     mMenuManager.SetButtonVisible(1, 59, TRUE);
                 }
             }
-            mMenuManager.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
-            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x10000e4, 1), 48, 5, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x10000e4, 2), 48, 17, 3, 1, FALSE);
-            mMenuManager.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
-            mMenuManager.PrintLabelText(1, 1, messages->GetMessage(0x100010d, mTargetNameNumber), 44, 1, 1, 1, FALSE);
+            mMenuManager.InitLabelTextBox(1, 0, 0, FONT_FILE_15, -1, -1);
+            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 1), 48, 5, 3, 1, FALSE);
+            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 48, 17, 3, 1,
+                                        FALSE);
+            mMenuManager.InitLabelTextBox(1, 1, 1, FONT_FILE_15, -1, -1);
+            mMenuManager.PrintLabelText(1, 1, messages->GetMessage(MESSAGE_FILE_TARGET_OBJECT_NAMES, mTargetNameNumber),
+                                        44, 1, 1, 1, FALSE);
             for (s32 i = 0; i < 7; i++) {
                 SetMatchMarkerVisible(i, FALSE);
                 SetPartyButtonVisible(i, FALSE);

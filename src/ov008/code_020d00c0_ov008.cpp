@@ -28,6 +28,7 @@
 #include "main/oam_entry.h"
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 CBrowserScene::CBrowserScene() {
     gSoundManager.ResetToMenuGroup();
@@ -124,33 +125,33 @@ void CBrowserScene::LoadResource() {
     mCursorIndex = 0;
     mPrevCursorIndex = -1;
     mNeedsViewDraw = FALSE;
-    messageFiles->FindOrLoad(0x1000105);
-    messageFiles->FindOrLoad(0x10000e4);
-    messageFiles->FindOrLoad(0x100010c);
-    messageFiles->FindOrLoad(0x1000106);
-    messageFiles->FindOrLoad(0x1000108);
-    messageFiles->FindOrLoad(0x1000109);
-    messageFiles->FindOrLoad(0x100003d);
+    messageFiles->FindOrLoad(MESSAGE_FILE_BROWSER_SORTING);
+    messageFiles->FindOrLoad(MESSAGE_FILE_BROWSER_LABELS);
+    messageFiles->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
+    messageFiles->FindOrLoad(MESSAGE_FILE_ASSIST_KINDS);
+    messageFiles->FindOrLoad(MESSAGE_FILE_FIELD_MOVES);
+    messageFiles->FindOrLoad(MESSAGE_FILE_ASSIST_RATES);
+    messageFiles->FindOrLoad(MESSAGE_FILE_BROWSER_CAPTURE_HINTS);
     mMenuManager.Init(1, 0);
     mMenuManager.StartLoadMenu(0, 0x1378, 0x2b00, 0x4000, 0, 1, 0);
-    mMenuManager.InitLabelTextBox(0, 29, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 30, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 13, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 14, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 15, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 16, 3, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 17, 4, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 18, 5, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 19, 6, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 20, 7, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 21, 8, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 22, 9, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 23, 10, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 24, 11, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 25, 12, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 26, 13, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 27, 14, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 28, 15, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 29, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 30, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 13, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 14, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 15, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 16, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 17, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 18, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 19, 6, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 20, 7, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 21, 8, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 22, 9, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 23, 10, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 24, 11, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 25, 12, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 26, 13, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 27, 14, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 28, 15, FONT_FILE_15, -1, -1);
     mMenuManager.SetComponentPosition(0, 13, mMenuManager.GetComponentX(0, 13), mMenuManager.GetComponentY(0, 13) + 1);
     mMenuManager.SetComponentPosition(0, 14, mMenuManager.GetComponentX(0, 14), mMenuManager.GetComponentY(0, 14) - 2);
     mMenuManager.SetComponentPosition(0, 15, mMenuManager.GetComponentX(0, 15), mMenuManager.GetComponentY(0, 15) - 2);
@@ -194,9 +195,11 @@ void CBrowserScene::LoadResource() {
         RedrawRows();
     }
     if (mListedViewKind == BROWSER_VIEW_LIST) {
-        mMenuManager.PrintLabelText(0, 14, messageFiles->GetMessage(0x1000105, 6), 40, 2, 5, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 14, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 6), 40, 2, 5, 1,
+                                    FALSE);
     } else {
-        mMenuManager.PrintLabelText(0, 14, messageFiles->GetMessage(0x1000105, 8), 40, 2, 5, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 14, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 8), 40, 2, 5, 1,
+                                    FALSE);
     }
     OS_SPrintf(countText, "%03d", mShownCount);
     mMenuManager.PrintLabelText(0, 15, countText, 16, 2, 5, 1, FALSE);
@@ -516,8 +519,9 @@ BOOL CBrowserScene::UpdateAssistView() {
     if (MoveCellCursor() != FALSE) {
         if (mPrevCursorIndex != mCursorIndex) {
             mMenuManager.ClearLabel(0, 0x10, 0);
-            mMenuManager.PrintLabelText(0, 0x10, ((gMessageFiles.GetMessage(0x1000106, mCursorIndex + 1))), 0x28, 2, 1,
-                                        1, FALSE);
+            mMenuManager.PrintLabelText(0, 0x10,
+                                        ((gMessageFiles.GetMessage(MESSAGE_FILE_ASSIST_KINDS, mCursorIndex + 1))), 0x28,
+                                        2, 1, 1, FALSE);
         }
         return TRUE;
     }
@@ -581,9 +585,9 @@ BOOL CBrowserScene::UpdateFieldMoveView() {
     if (MoveCellCursor() != FALSE) {
         if (mPrevCursorIndex != mCursorIndex) {
             mMenuManager.ClearLabel(0, 0x10, 0);
-            mMenuManager.PrintLabelText(0, 0x10,
-                                        (gMessageFiles.GetMessage(0x1000108, kinds.mKinds.mValues[mCursorIndex] + 1)),
-                                        0x28, 2, 1, 1, FALSE);
+            mMenuManager.PrintLabelText(
+                0, 0x10, (gMessageFiles.GetMessage(MESSAGE_FILE_FIELD_MOVES, kinds.mKinds.mValues[mCursorIndex] + 1)),
+                0x28, 2, 1, 1, FALSE);
         }
         return TRUE;
     }
@@ -776,20 +780,23 @@ s32 CBrowserScene::DrawRow(s32 row, s32 index) {
     number = LookupShownNumber(pokemonId);
     if (number <= 0x12d) {
         y = (row << 4) + 1;
-        mMenuManager.PrintLabelText(0, 0x1d, messageFiles->GetMessage(0x10000e4, 5), 6, y, 1, 0, FALSE);
+        mMenuManager.PrintLabelText(0, 0x1d, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 5), 6, y, 1, 0,
+                                    FALSE);
     } else {
         number -= 0x12d;
         y = (row << 4) + 1;
-        mMenuManager.PrintLabelText(0, 0x1d, messageFiles->GetMessage(0x10000e4, 7), 6, y, 1, 0, FALSE);
+        mMenuManager.PrintLabelText(0, 0x1d, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 7), 6, y, 1, 0,
+                                    FALSE);
     }
     OS_SPrintf(numberText, "%03d", number);
     mMenuManager.PrintLabelText(0, 0x1d, numberText, 0x13, y, 1, 0, FALSE);
     param = gPokeParamTable.GetEntry(pokemonId);
     s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState;
     browserState > BROWSER_ENTRY_UNKNOWN
-        ? mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, param->mBrowserNumber), 3, y, 1, 0,
-                                      TRUE)
-        : mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, 0), 3, y, 1, 0, FALSE);
+        ? mMenuManager.PrintLabelText(
+              0, 0x1e, messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, param->mBrowserNumber), 3, y, 1, 0, TRUE)
+        : mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, 0), 3, y, 1, 0,
+                                      FALSE);
     if (browserState <= BROWSER_ENTRY_MET) {
         return;
     }
@@ -838,9 +845,11 @@ void CBrowserScene::BuildList(s32 viewKind) {
     mMenuManager.ClearLabel(0, 0xe, 0);
     mMenuManager.ClearLabel(0, 0xf, 0);
     if (mListedViewKind == BROWSER_VIEW_LIST) {
-        mMenuManager.PrintLabelText(0, 0xe, messageFiles->GetMessage(0x1000105, 6), 0x28, 2, 5, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0xe, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 6), 0x28, 2, 5, 1,
+                                    FALSE);
     } else {
-        mMenuManager.PrintLabelText(0, 0xe, messageFiles->GetMessage(0x1000105, 8), 0x28, 2, 5, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0xe, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 8), 0x28, 2, 5, 1,
+                                    FALSE);
     }
     OS_SPrintf(countText, "%03d", mShownCount);
     mMenuManager.PrintLabelText(0, 0xf, countText, 0x10, 2, 5, 1, FALSE);
@@ -1080,9 +1089,11 @@ void CBrowserScene::DrawListViewText() {
     mMenuManager.SetScrollListEnabled(TRUE);
     GX_SetVisiblePlane(0x17);
     mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(0x1000105, mListedViewKind + 1), 0x28, 1, 3, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, mListedViewKind + 1),
+                                0x28, 1, 3, 1, FALSE);
     if (mCanOpenMap == TRUE) {
-        mMenuManager.PrintLabelText(0, 0x12, messageFiles->GetMessage(0x1000105, 5), 0x21, 2, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x12, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 5), 0x21, 2, 1, 1,
+                                    FALSE);
     }
     mMenuManager.ClearLabel(0, 0x10, 0);
     mMenuManager.ClearLabel(0, 0x11, 0);
@@ -1131,12 +1142,15 @@ void CBrowserScene::DrawGroupViewText() {
     messageFiles = &gMessageFiles;
     GX_SetVisiblePlane(0x1a);
     mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, messageFiles->GetMessage(0x1000105, 2), 0x28, 1, 3, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0xd, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 2), 0x28, 1, 3, 1,
+                                FALSE);
     mMenuManager.ClearLabel(0, 0x12, 0);
     mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.PrintLabelText(0, 0x11, messageFiles->GetMessage(0x1000105, 7), 0x20, 3, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x11, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 7), 0x20, 3, 1, 1,
+                                FALSE);
     for (i = 0; i < 9; i++) {
-        mMenuManager.PrintLabelText(0, i + 0x13, (messageFiles->GetMessage(0x1000105, i + 9)), 8, 3, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, i + 0x13, (messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, i + 9)), 8, 3,
+                                    1, 1, FALSE);
     }
 }
 
@@ -1174,11 +1188,14 @@ void CBrowserScene::DrawAssistViewText() {
 
     GX_SetVisiblePlane(0x1a);
     mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(0x1000105, 3), 0x28, 1, 3, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 3), 0x28, 1, 3, 1,
+                                FALSE);
     mMenuManager.ClearLabel(0, 0x12, 0);
     mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.PrintLabelText(0, 0x10, gMessageFiles.GetMessage(0x1000106, mCursorIndex + 1), 0x28, 2, 1, 1, FALSE);
-    mMenuManager.PrintLabelText(0, 0x11, gMessageFiles.GetMessage(0x1000105, 7), 0x20, 3, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x10, gMessageFiles.GetMessage(MESSAGE_FILE_ASSIST_KINDS, mCursorIndex + 1), 0x28, 2,
+                                1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x11, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 7), 0x20, 3, 1, 1,
+                                FALSE);
     for (i = 0; i < 0xa; i++) {
         mMenuManager.ClearLabel(0, i + 0x13, 0);
     }
@@ -1222,11 +1239,14 @@ void CBrowserScene::DrawFieldMoveViewText() {
 
     GX_SetVisiblePlane(0x1a);
     mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(0x1000105, 4), 0x28, 1, 3, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 4), 0x28, 1, 3, 1,
+                                FALSE);
     mMenuManager.ClearLabel(0, 0x12, 0);
     mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.PrintLabelText(0, 0x10, gMessageFiles.GetMessage(0x1000108, mCursorIndex + 1), 0x28, 2, 1, 1, FALSE);
-    mMenuManager.PrintLabelText(0, 0x11, gMessageFiles.GetMessage(0x1000105, 7), 0x20, 3, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x10, gMessageFiles.GetMessage(MESSAGE_FILE_FIELD_MOVES, mCursorIndex + 1), 0x28, 2,
+                                1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x11, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 7), 0x20, 3, 1, 1,
+                                FALSE);
     for (i = 0; i < 0xa; i++) {
         mMenuManager.ClearLabel(0, i + 0x13, 0);
     }
@@ -1249,7 +1269,8 @@ void CBrowserScene::RefreshMapButton() {
         return;
     }
     mCanOpenMap = TRUE;
-    mMenuManager.PrintLabelText(0, 0x12, gMessageFiles.GetMessage(0x1000105, 5), 0x21, 2, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x12, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 5), 0x21, 2, 1, 1,
+                                FALSE);
     mMenuManager.QueueScreenCopy(0, 0x9e);
 }
 
@@ -1312,7 +1333,8 @@ void CBrowserScene::PrintCompleteCount() {
 
     mMenuManager.ClearLabel(0, 0xe, 0);
     mMenuManager.ClearLabel(0, 0xf, 0);
-    mMenuManager.PrintLabelText(0, 0xe, gMessageFiles.GetMessage(0x1000105, 6), 0x28, 2, 5, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0xe, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 6), 0x28, 2, 5, 1,
+                                FALSE);
     OS_SPrintf(countText, "%03d", mCompleteCount);
     mMenuManager.PrintLabelText(0, 0xf, countText, 0x10, 2, 5, 1, FALSE);
 }

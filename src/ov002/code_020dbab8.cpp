@@ -46,6 +46,7 @@
 #include "sound_ids.h"
 #include "code_02074a94.h"
 #include "mi_memory.h"
+#include "message_files.h"
 
 CFieldTargetClearState gFieldTargetClearState;
 
@@ -602,7 +603,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
 }
 
 void CFieldTargetClearState::StartQuestion(s32 entry) {
-    gMessageWindow.StartMessage(0x100010e, entry, 0, 1, 0, TRUE, 1, FALSE);
+    gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, entry, 0, 1, 0, TRUE, 1, FALSE);
 }
 
 s32 CFieldTargetClearState::UpdateQuestion() {
@@ -1608,7 +1609,7 @@ void CFieldTargetClearState::StartPokemonExit(s32 unused, s32 unused2) {
         window->SetMessageParam(0, GetBrowserNumber(mPokemon[0]));
         entry = 0x19;
     }
-    window->StartMessage(0x100010e, entry, 0, 1, 0, TRUE, 1, FALSE);
+    window->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, entry, 0, 1, 0, TRUE, 1, FALSE);
     timer = 0x1e;
     timer += mPokemonCount * 0x3c;
     mWork.mExitTimer = timer;

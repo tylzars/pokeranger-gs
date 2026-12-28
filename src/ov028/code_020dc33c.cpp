@@ -29,6 +29,7 @@
 #include "sound_ids.h"
 #include "code_0206c0ec.h"
 #include "code_0206ca58.h"
+#include "message_files.h"
 
 const DemoMenuLine gDemoMenuLines[3] = {{0, 0x42, 4, 1}, {0, 0x66, 6, 1}, {0, 0xaa, 8, 1}};
 const DemoMenuLine gDemoSaveMenuLines[6] = {{0, 0xe, 5, 1},  {0x3c, 0x4b, 7, 1}, {0, 0x69, 4, 1},
@@ -43,10 +44,10 @@ void DemoMenu::PrintTexts() {
     char timeString[32];
     BOOL isShown;
 
-    gCurrentDemoContext->LoadMessageFile(0x10000e8);
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
+    gCurrentDemoContext->LoadMessageFile(MESSAGE_FILE_NEW_GAME);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, TEXT_PALETTE_FILE_WHITE);
+    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xe, TEXT_PALETTE_FILE_WHITE);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
     text = new CBGText();
     text->SetupBg(2, 4, 1);
     text->InitBoxes(1);
@@ -63,7 +64,7 @@ void DemoMenu::PrintTexts() {
         } while (index < 3);
         charOffset = PrintDemoMenuLines(this, text, gDemoSaveMenuLines, 6, 0xe0);
         FormatPlayTime(timeString);
-        text->InitBox(0, 9, 3, 0x10, 9, charOffset, -1, 0, 0xe, 0x1000115, 0);
+        text->InitBox(0, 9, 3, 0x10, 9, charOffset, -1, 0, 0xe, FONT_FILE_15, 0);
         string = timeString;
         text->PrintText(0, 4, 3, 1, string, 0);
     } else {
@@ -118,18 +119,18 @@ s32 PrintDemoMenuLines(DemoMenu *menu, CBGText *text, const DemoMenuLine *lines,
                 }
             }
         } else {
-            string = gMessageFiles.GetMessage(0x10000e8, messageId);
+            string = gMessageFiles.GetMessage(MESSAGE_FILE_NEW_GAME, messageId);
         }
-        width = (NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), 0, (const u8 *) string, NULL) + 0xf) / 0x10
+        width = (NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), 0, (const u8 *) string, NULL) + 0xf) / 0x10
                 << 1;
         height = (lines[lineIndex].mY & 7) > 4 ? 3 : 2;
         if (lines[lineIndex].mX == 0) {
             (text)->InitBox(0, width, height, 0x10 - (width >> 1), lines[lineIndex].mY >> 3, charOffset, -1, 0, 0xe,
-                            0x1000115, 0);
+                            FONT_FILE_15, 0);
             text->PrintText(0, width << 2, lines[lineIndex].mY & 7, lines[lineIndex].mColor, string, 1);
         } else {
             (text)->InitBox(0, width, height, lines[lineIndex].mX >> 3, lines[lineIndex].mY >> 3, charOffset, -1, 0,
-                            0xe, 0x1000115, 0);
+                            0xe, FONT_FILE_15, 0);
             text->PrintText(0, lines[lineIndex].mX & 7, lines[lineIndex].mY & 7, lines[lineIndex].mColor, string, 0);
         }
         charOffset += width + (width << 1);

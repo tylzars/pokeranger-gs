@@ -32,6 +32,7 @@
 #include "main/oam_entry.h"
 #include "ov027/code_020db65c_types.h"
 #include "cache_flush_and_invalidate.h"
+#include "message_files.h"
 
 static inline void SetVec2Values(struct Vec2 *vector, s32 x, s32 y) {
     vector->mX = x;
@@ -45,8 +46,8 @@ void CSaveBetweenChaptersScene::LoadResource() {
     char scriptName[32];
 
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
-    gMessageFiles.FindOrLoad(0x100010e);
-    gMessageFiles.FindOrLoad(0x10000eb);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_FIELD_SYSTEM);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_SAVE);
     gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     gSaveData.AddElapsedPlayTime(NULL, NULL);

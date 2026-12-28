@@ -26,6 +26,7 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_020620e8.h"
 #include "cache_flush_and_invalidate.h"
+#include "message_files.h"
 
 void CRetryScene::LoadResource() {
     CRetryScene *scene = this;
@@ -36,9 +37,9 @@ void CRetryScene::LoadResource() {
     gSaveData.ResetSaveData();
     gSoundManager.ResetSavedStates();
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
-    gMessageFiles.FindOrLoad(0x100010e);
-    gMessageFiles.FindOrLoad(0x10000eb);
-    gMessageFiles.FindOrLoad(0x10000e8);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_FIELD_SYSTEM);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_SAVE);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_NEW_GAME);
     gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     gScreenFaders.SetMinBrightness(0);
@@ -108,7 +109,7 @@ s32 CRetryScene::Update() {
         case RETRY_STATE_ASK:
             gScreenFaders.StartFadeIn(0, 0, 0);
             gScreenFaders.StartFadeIn(1, 0, 0);
-            messageWindow->StartMessage(0x100010e, 0x3f, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3f, 0, 1, 0, TRUE, 1, FALSE);
             mState = RETRY_STATE_WAIT_CHOICE;
             break;
         case RETRY_STATE_WAIT_CHOICE:
@@ -142,9 +143,9 @@ s32 CRetryScene::Update() {
                 gScreenFaders.StartFadeIn(1, 0, 0);
                 mEraseCount++;
                 if (mEraseCount <= 1) {
-                    messageWindow->StartMessage(0x10000e8, 0xf, 0, 1, 0, TRUE, 1, FALSE);
+                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xf, 0, 1, 0, TRUE, 1, FALSE);
                 } else {
-                    messageWindow->StartMessage(0x10000e8, 0x10, 0, 1, 0, TRUE, 1, FALSE);
+                    messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0x10, 0, 1, 0, TRUE, 1, FALSE);
                 }
                 mState = RETRY_STATE_WAIT_MESSAGE;
             }
@@ -165,7 +166,7 @@ s32 CRetryScene::Update() {
         case RETRY_STATE_ERROR_MESSAGE:
             gScreenFaders.StartFadeIn(0, 0, 0);
             gScreenFaders.StartFadeIn(1, 0, 0);
-            messageWindow->StartMessage(0x10000e8, 0xd, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 0, TRUE, 1, FALSE);
             mState = RETRY_STATE_HALT;
             break;
     }

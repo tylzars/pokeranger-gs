@@ -54,6 +54,7 @@
 #include "sound_ids.h"
 #include "code_02074a94.h"
 #include "code_02079c48.h"
+#include "message_files.h"
 
 void CFieldContext::SetFieldContext() {
     gFieldContext = this;
@@ -1153,8 +1154,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     if (params->mMessageFileNumber == FIELD_MAP_FILE_NONE) {
         mMapMessageFileId = 0xffff;
     } else {
-        gMessageFiles.FindOrLoad(params->mMessageFileNumber + 0x1000042);
-        mMapMessageFileId = params->mMessageFileNumber + 0x1000042;
+        gMessageFiles.FindOrLoad(params->mMessageFileNumber + MESSAGE_FILE_FIELD_EMPTY);
+        mMapMessageFileId = params->mMessageFileNumber + MESSAGE_FILE_FIELD_EMPTY;
     }
     if (params->mEventScriptNumber != FIELD_MAP_FILE_NONE) {
         mMapEventScript.Load(params->mEventScriptNumber + 0x1e6);
@@ -1829,9 +1830,9 @@ void CFieldContext::LoadChapterFiles(s32 chapter) {
     loadManage = gBinaryFileLoadManage;
     chapterRow = gChapterStartTable.GetEntry(chapter);
     loadManage->Load(&mChapterScript, chapterRow->mScriptNumber + 0x47d, mChapterScriptBuffer, 0);
-    mChapterMessageFile->Load(chapterRow->mMessageFileNumber + 0x1000003, mChapterMessageBuffer);
+    mChapterMessageFile->Load(chapterRow->mMessageFileNumber + MESSAGE_FILE_CHAPTER_FIRST, mChapterMessageBuffer);
     gMessageFiles.Add(mChapterMessageFile);
-    mChapterMessageFileId = chapterRow->mMessageFileNumber + 0x1000003;
+    mChapterMessageFileId = chapterRow->mMessageFileNumber + MESSAGE_FILE_CHAPTER_FIRST;
 }
 
 void CFieldContext::LoadDownloadedChapterFiles(s32 chapter) {
@@ -1843,9 +1844,9 @@ void CFieldContext::LoadDownloadedChapterFiles(s32 chapter) {
     scriptSize = gSaveData.GetBackupSlotBuffer()->mBodySize >> 8;
     MI_UncompressLZ8(gSaveData.GetBackupSlotBuffer(), mChapterScriptBuffer);
     mChapterScript.SetData(mChapterScriptBuffer, scriptSize, 1);
-    mChapterMessageFile->Load(chapterRow->mMessageFileNumber + 0x1000003, mChapterMessageBuffer);
+    mChapterMessageFile->Load(chapterRow->mMessageFileNumber + MESSAGE_FILE_CHAPTER_FIRST, mChapterMessageBuffer);
     gMessageFiles.Add(mChapterMessageFile);
-    mChapterMessageFileId = chapterRow->mMessageFileNumber + 0x1000003;
+    mChapterMessageFileId = chapterRow->mMessageFileNumber + MESSAGE_FILE_CHAPTER_FIRST;
 }
 
 void CFieldContext::UnloadChapterFiles() {

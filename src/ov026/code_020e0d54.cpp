@@ -32,6 +32,7 @@
 #include "ov003/code_020eb170.h"
 #include "sound_ids.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 // CMultiPlayQuestResultScene::mState
 #define QUEST_RESULT_STATE_RESET 0
@@ -235,9 +236,9 @@ void CMultiPlayQuestResultScene::LoadMenuResource() {
     self->mSecondMenuManager = menuManager;
     self->mSecondMenuManager->Init(1, 0);
     self->LoadSoundGroup(GRP_CAP_RESULT);
-    self->mMessages->FindOrLoad(0x100010c);
-    self->mMessages->FindOrLoad(0x10000f5);
-    self->mMessages->FindOrLoad(0x10000f6);
+    self->mMessages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
+    self->mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_RESULTS);
+    self->mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_SCORE);
     self->mMenuManager.StartLoadMenu(0, GetMultiQuestKind(self->mQuestId) + 0x138d, 0x4500, 0x4800, 0, 1, 0);
     self->mExperience.Init(self, self->mSecondMenuManager, 1);
     self->LoadActors();
@@ -361,10 +362,10 @@ void CMultiPlayQuestResultScene::SetState(s32 state, s32 isDelayed, s32 waitFram
 }
 
 void InitQuestResultTextBoxes(CMultiPlayMenuScene *scene) {
-    scene->mMenuManager.InitLabelTextBox(0, 1, 0, 0x1000115, -1, -1);
-    scene->mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
-    scene->mMenuManager.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
-    scene->mMenuManager.InitLabelTextBox(0, 8, 3, 0x1000115, -1, -1);
+    scene->mMenuManager.InitLabelTextBox(0, 1, 0, FONT_FILE_15, -1, -1);
+    scene->mMenuManager.InitLabelTextBox(0, 6, 1, FONT_FILE_15, -1, -1);
+    scene->mMenuManager.InitLabelTextBox(0, 7, 2, FONT_FILE_15, -1, -1);
+    scene->mMenuManager.InitLabelTextBox(0, 8, 3, FONT_FILE_15, -1, -1);
 }
 
 void NopQuestResultScene(void *scene) {}
@@ -387,7 +388,8 @@ void CMultiPlayQuestResultScene::InitStamperAndQuestText() {
             mMenuManager.SetButtonVisible(0, i + 0x1d, FALSE);
         }
     }
-    mMenuManager.PrintLabelText(0, 1, mMessages->GetMessage(0x10000f5, mQuestId), 0, 0, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 1, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_RESULTS, mQuestId), 0, 0, 0xb, 0,
+                                FALSE);
 }
 
 s32 CMultiPlayQuestResultScene::Update() {
@@ -681,17 +683,17 @@ void CMultiPlayQuestResultScene::Draw() {
 void CMultiPlayQuestResultScene::ShowTimeRow() {
     mMenuManager.SetButtonVisible(0, 0xe, TRUE);
     mTimeCounter->SetVisible(TRUE);
-    mMenuManager.PrintLabelText(0, 6, mMessages->GetMessage(0x10000f6, 1), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 6, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 1), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ShowCaptureRow() {
     mCaptureCounter->SetVisible(TRUE);
-    mMenuManager.PrintLabelText(0, 7, mMessages->GetMessage(0x10000f6, 2), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 7, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 2), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ShowPointsRow() {
     mPointsCounter->SetVisible(TRUE);
-    mMenuManager.PrintLabelText(0, 8, mMessages->GetMessage(0x10000f6, 0x11), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 8, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0x11), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestResultScene::ResetTopStampAnim() {

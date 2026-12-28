@@ -34,6 +34,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02079c48.h"
 #include "code_02079d64.h"
+#include "message_files.h"
 
 // CMultiPlayQuestDictionaryScene::mState
 #define DICTIONARY_STATE_LIST 0
@@ -115,16 +116,16 @@ void CMultiPlayQuestDictionaryScene::LoadMenuResource() {
     LoadSoundGroup(GRP_MENU_SYSTEM);
     StartSeqIfStopped(GRP_BGM_MENU, SEQ_BGM_MENU);
     mListedIds = new s32 *[2];
-    mMessages->FindOrLoad(0x10000ec);
-    mMessages->FindOrLoad(0x10000ed);
-    mMessages->FindOrLoad(0x10000ee);
-    mMessages->FindOrLoad(0x10000f4);
+    mMessages->FindOrLoad(MESSAGE_FILE_MISSION_HELP_TEXTS);
+    mMessages->FindOrLoad(MESSAGE_FILE_MISSION_HELP_MENU);
+    mMessages->FindOrLoad(MESSAGE_FILE_WIRELESS_HELP);
+    mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_TITLES);
     mMenuManager.StartLoadMenu(0, 0x1389, 0x3000, 0x800, 0, 1, 0);
     pictureText = new COBJText();
     mPictureText = pictureText;
     mPictureText->InitBoxes(0xa);
-    gPaletteFiles.UploadRowByFileId(TRUE, 1, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(TRUE, 1, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(TRUE, 1, 0xe, TEXT_PALETTE_FILE_WHITE);
+    gPaletteFiles.UploadRowByFileId(TRUE, 1, 0xf, TEXT_PALETTE_FILE_GRAY);
     InitLabelTextBoxes();
     InitLists();
     mMenuManager.SetButtonPriority(0, 0x17, 1);
@@ -156,14 +157,14 @@ void CMultiPlayQuestDictionaryScene::ReleaseMenuResource() {
 }
 
 void CMultiPlayQuestDictionaryScene::InitLabelTextBoxes() {
-    mMenuManager.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x19, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1a, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xd, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xe, 3, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xf, 4, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x10, 5, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xb, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x19, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x1a, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xd, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xe, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xf, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x10, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x11, 6, FONT_FILE_15, -1, -1);
 }
 
 void CMultiPlayQuestDictionaryScene::InitLists() {
@@ -171,13 +172,13 @@ void CMultiPlayQuestDictionaryScene::InitLists() {
     s32 entryBytes;
     s32 questBytes;
 
-    entryCount = mMessages->GetMessageCount(0x10000ee) - 1;
+    entryCount = mMessages->GetMessageCount(MESSAGE_FILE_WIRELESS_HELP) - 1;
     entryBytes = entryCount << 2;
     mEntryCount = entryCount;
     mListedIds[DICTIONARY_LIST_ENTRY] = (s32 *) AllocMemory(entryBytes, 4);
     MIi_CpuClearFast(0, mListedIds[DICTIONARY_LIST_ENTRY], entryBytes);
     CollectListedEntries();
-    mQuestCount = mMessages->GetMessageCount(0x10000f4);
+    mQuestCount = mMessages->GetMessageCount(MESSAGE_FILE_MULTI_QUEST_TITLES);
     questBytes = mQuestCount << 2;
     mListedIds[DICTIONARY_LIST_QUEST] = (s32 *) AllocMemory(questBytes, 4);
     MIi_CpuClearFast(0, mListedIds[DICTIONARY_LIST_QUEST], questBytes);
@@ -238,8 +239,8 @@ void CMultiPlayQuestDictionaryScene::PrintListRow(s32 row, s32 index) {
                 } else {
                     mMenuManager.QueueScreenCopy(0, row + 0x10);
                 }
-                mMenuManager.PrintLabelText(0, 0xb, (mMessages->GetMessage(0x10000ee, entry + 1)), 0, (row << 4) + 1, 1,
-                                            0, FALSE);
+                mMenuManager.PrintLabelText(0, 0xb, (mMessages->GetMessage(MESSAGE_FILE_WIRELESS_HELP, entry + 1)), 0,
+                                            (row << 4) + 1, 1, 0, FALSE);
                 break;
             case DICTIONARY_LIST_QUEST:
                 quest = mListedIds[listKind][index];
@@ -249,8 +250,8 @@ void CMultiPlayQuestDictionaryScene::PrintListRow(s32 row, s32 index) {
                 } else {
                     mMenuManager.QueueScreenCopy(0, row + 0x10);
                 }
-                mMenuManager.PrintLabelText(0, 0xb, mMessages->GetMessage(0x10000f4, quest), 0, (row << 4) + 1, 1, 0,
-                                            FALSE);
+                mMenuManager.PrintLabelText(0, 0xb, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, quest), 0,
+                                            (row << 4) + 1, 1, 0, FALSE);
                 break;
         }
     } else {
@@ -310,12 +311,16 @@ void CMultiPlayQuestDictionaryScene::PrintStateLabels() {
                 default:
                     return;
                 case DICTIONARY_LIST_ENTRY:
-                    mMenuManager.PrintLabelText(0, 0x19, mMessages->GetMessage(0x10000ed, 5), 0x20, 0, 3, 1, FALSE);
-                    mMenuManager.PrintLabelText(0, 0x1a, mMessages->GetMessage(0x10000ed, 1), 0x20, 0, 7, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 0x19, mMessages->GetMessage(MESSAGE_FILE_MISSION_HELP_MENU, 5), 0x20,
+                                                0, 3, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 0x1a, mMessages->GetMessage(MESSAGE_FILE_MISSION_HELP_MENU, 1), 0x20,
+                                                0, 7, 1, FALSE);
                     return;
                 case DICTIONARY_LIST_QUEST:
-                    mMenuManager.PrintLabelText(0, 0x19, mMessages->GetMessage(0x10000ed, 5), 0x20, 0, 7, 1, FALSE);
-                    mMenuManager.PrintLabelText(0, 0x1a, mMessages->GetMessage(0x10000ed, 1), 0x20, 0, 3, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 0x19, mMessages->GetMessage(MESSAGE_FILE_MISSION_HELP_MENU, 5), 0x20,
+                                                0, 7, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 0x1a, mMessages->GetMessage(MESSAGE_FILE_MISSION_HELP_MENU, 1), 0x20,
+                                                0, 3, 1, FALSE);
                     return;
             }
             break;
@@ -324,8 +329,9 @@ void CMultiPlayQuestDictionaryScene::PrintStateLabels() {
             mMenuManager.ClearLabel(0, 0xb, 0);
             mMenuManager.ClearLabel(0, 0x19, 0);
             mMenuManager.ClearLabel(0, 0x1a, 0);
-            title = mListKind == DICTIONARY_LIST_ENTRY ? mMessages->GetMessage(0x10000ee, mOpenedId + 1)
-                                                       : mMessages->GetMessage(0x10000f4, mOpenedId);
+            title = mListKind == DICTIONARY_LIST_ENTRY
+                        ? mMessages->GetMessage(MESSAGE_FILE_WIRELESS_HELP, mOpenedId + 1)
+                        : mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, mOpenedId);
             mMenuManager.PrintLabelText(0, 0xd, title, 0x60, 0, 3, 1, FALSE);
             PrintPage();
             break;
@@ -571,7 +577,8 @@ void CMultiPlayQuestDictionaryScene::PrintPage() {
     s32 pageNumber;
 
     mMenuManager.ClearLabel(0, 0x10, 0);
-    mMenuManager.PrintLabelText(0, 0x10, mMessages->GetMessage(0x10000ec, mPageIndex), 0, 0, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x10, mMessages->GetMessage(MESSAGE_FILE_MISSION_HELP_TEXTS, mPageIndex), 0, 0, 0xb,
+                                0, FALSE);
     if (HasPreviousPage() != FALSE) {
         mMenuManager.SetButtonVisible(0, 0x15, TRUE);
     } else {
@@ -586,7 +593,7 @@ void CMultiPlayQuestDictionaryScene::PrintPage() {
     pageOffset = mPageIndex - firstPage;
     pageCount = mLastPageIndex - firstPage + 1;
     pageNumber = pageOffset + 1;
-    OS_SPrintf(numberText, "%d%s%d", pageNumber, mMessages->GetMessage(0x10000ed, 4), pageCount);
+    OS_SPrintf(numberText, "%d%s%d", pageNumber, mMessages->GetMessage(MESSAGE_FILE_MISSION_HELP_MENU, 4), pageCount);
     mMenuManager.ClearLabel(0, 0x11, 0);
     mMenuManager.PrintLabelText(0, 0x11, numberText, 0x10, 0, 1, 1, FALSE);
     LoadPagePicture();
@@ -595,12 +602,14 @@ void CMultiPlayQuestDictionaryScene::PrintPage() {
 
 void CMultiPlayQuestDictionaryScene::PrintPageButtonLabels() {
     if (HasPreviousPage() != FALSE) {
-        mMenuManager.PrintLabelText(0, 0xe, mMessages->GetMessage(0x10000ed, 2), 0x34, 0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0xe, mMessages->GetMessage(MESSAGE_FILE_MISSION_HELP_MENU, 2), 0x34, 0, 1, 1,
+                                    FALSE);
     } else {
         mMenuManager.ClearLabel(0, 0xe, 0);
     }
     if (HasNextPage() != FALSE) {
-        mMenuManager.PrintLabelText(0, 0xf, mMessages->GetMessage(0x10000ed, 3), 0x34, 0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0xf, mMessages->GetMessage(MESSAGE_FILE_MISSION_HELP_MENU, 3), 0x34, 0, 1, 1,
+                                    FALSE);
         return;
     }
     mMenuManager.ClearLabel(0, 0xf, 0);
@@ -688,9 +697,10 @@ void CMultiPlayQuestDictionaryScene::AddPictureLabels() {
             break;
         }
         if (fileId == mPictureFileId) {
-            AddPictureLabel(gDictionaryPictureLabels[offset + 1], gDictionaryPictureLabels[offset + 2],
-                            (s32) mMessages->GetMessage(0x10000ed, gDictionaryPictureLabels[offset + 3]),
-                            gDictionaryPictureLabels[offset + 4], gDictionaryPictureLabels[offset + 5]);
+            AddPictureLabel(
+                gDictionaryPictureLabels[offset + 1], gDictionaryPictureLabels[offset + 2],
+                (s32) mMessages->GetMessage(MESSAGE_FILE_MISSION_HELP_MENU, gDictionaryPictureLabels[offset + 3]),
+                gDictionaryPictureLabels[offset + 4], gDictionaryPictureLabels[offset + 5]);
         }
         offset += 6;
     }
@@ -719,12 +729,13 @@ void CMultiPlayQuestDictionaryScene::AddPictureLabel(s32 x, s32 y, s32 text, s32
     COBJText *innerText;
 
     pictureText = mPictureText;
-    textWidth = pictureText->GetStringWidth(0x1000115, (void *) text);
+    textWidth = pictureText->GetStringWidth(FONT_FILE_15, (void *) text);
     s32 index = mPictureTextBoxCount;
     boxWidth = textWidth / 8 + 2;
     charIndex = mPictureTextCharIndex;
     backIndex = index + 1;
-    InitObjTextBox(mPictureText, index, 1, mPictureTextOam, boxWidth, 3, x, y, charIndex, -1, 0, 0xe, 0x1000115, 0, 0);
+    InitObjTextBox(mPictureText, index, 1, mPictureTextOam, boxWidth, 3, x, y, charIndex, -1, 0, 0xe, FONT_FILE_15, 0,
+                   0);
     mPictureTextOam = mPictureTextOam + (mPictureText->mObjBoxes[index].mOamCount << 3);
     box = &mPictureText->mBoxes[index];
     mPictureTextCharIndex = box->mWidth * box->mHeight + mPictureTextCharIndex;
@@ -737,7 +748,7 @@ void CMultiPlayQuestDictionaryScene::AddPictureLabel(s32 x, s32 y, s32 text, s32
         return;
     }
     InitObjTextBox(mPictureText, backIndex, 1, mPictureTextOam, boxWidth, 3, x, y, mPictureTextCharIndex, -1, 0, 0xe,
-                   0x1000115, 0, 0);
+                   FONT_FILE_15, 0, 0);
     mPictureTextOam = mPictureTextOam + (mPictureText->mObjBoxes[backIndex].mOamCount << 3);
     backBox = &mPictureText->mBoxes[backIndex];
     mPictureTextCharIndex = backBox->mWidth * backBox->mHeight + mPictureTextCharIndex;

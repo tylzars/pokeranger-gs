@@ -26,6 +26,7 @@
 #include "ov003/code_020edb9c.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CFieldUpperNormal::CFieldUpperNormal() {
     mMap = NULL;
@@ -163,8 +164,8 @@ s32 CFieldUpperNormal::LoadScreen() {
             mMap->InitShownArea(0x65, 2, 0xa0, 0x90);
             mLoadStep = NORMAL_SCREEN_LOAD_AREA_NAMES;
         case NORMAL_SCREEN_LOAD_AREA_NAMES:
-            mMenuManager.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 0, 0, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 1, 1, FONT_FILE_15, -1, -1);
             ShowAreaNamesAndMarker();
             mLoadStep = NORMAL_SCREEN_LOAD_MAP;
             SetPlayerIconVisible(gSaveData.mUpperPlayerIconVisible);
@@ -441,11 +442,12 @@ void CFieldUpperNormal::ShowAreaNamesAndMarker() {
     mMenuManager.ClearLabel(1, 0, 0);
     mMenuManager.ClearLabel(1, 1, 0);
     if (nameIndex != 0 && nameIndex >= 0) {
-        mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x100010a, nameIndex), 0x38, 0, 7, 1, FALSE);
+        mMenuManager.PrintLabelText(1, 0, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, nameIndex), 0x38, 0, 7, 1,
+                                    FALSE);
     }
     if (secondNameIndex != 0 && secondNameIndex >= 0) {
-        mMenuManager.PrintLabelText(1, 1, (messages->GetMessage(0x100010a, secondNameIndex + 0xd)), 0x38, 0, 1, 1,
-                                    FALSE);
+        mMenuManager.PrintLabelText(1, 1, (messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, secondNameIndex + 0xd)), 0x38,
+                                    0, 1, 1, FALSE);
     }
     PlaceAreaMarker();
 }

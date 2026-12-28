@@ -27,6 +27,7 @@
 #include "main/code_0205c000.h"
 #include "main/code_0205c3a4.h"
 #include "main/code_020620e8.h"
+#include "message_files.h"
 
 CFieldMenuSuspendScene::CFieldMenuSuspendScene() {
     mPartyList.SetMenuManager(&mMenuManager);
@@ -59,8 +60,8 @@ void CFieldMenuSuspendScene::LoadResource() {
     mState = FIELD_MENU_SUSPEND_STATE_FADE_IN;
     (gBinaryFileLoadManage)->SetAsync(0, "FieldMenuSuspendScene.cpp", 0x79, __FUNCTION__);
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
-    gMessageFiles.FindOrLoad(0x100010e);
-    gMessageFiles.FindOrLoad(0x10000eb);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_FIELD_SYSTEM);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_SAVE);
     gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     mMenuManager.Init(1, 0);

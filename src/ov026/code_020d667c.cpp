@@ -28,6 +28,7 @@
 #include "main/code_0205f000.h"
 #include "main/oam_entry.h"
 #include "code_02079d64.h"
+#include "message_files.h"
 
 CMultiPlayPartnerInfo::CMultiPlayPartnerInfo() {
     mMenuManager = NULL;
@@ -56,11 +57,11 @@ void CMultiPlayPartnerInfo::Init(MenuManager *menuManager, s32 isLevelUp) {
     gCapturePokemonTable.Load(1);
     gPokemonSkillTable.NopPokemonSkillTable();
     gPokemonSkillTable.Load();
-    mMessages->FindOrLoad(0x10000fd);
-    mMessages->FindOrLoad(0x10000fe);
-    mMessages->FindOrLoad(0x100010c);
-    mMessages->FindOrLoad(0x1000106);
-    mMessages->FindOrLoad(0x1000108);
+    mMessages->FindOrLoad(MESSAGE_FILE_PARTNER_CAPTURE_HINTS);
+    mMessages->FindOrLoad(MESSAGE_FILE_PARTNER_MENU);
+    mMessages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
+    mMessages->FindOrLoad(MESSAGE_FILE_ASSIST_KINDS);
+    mMessages->FindOrLoad(MESSAGE_FILE_FIELD_MOVES);
     mMenuManager->StartLoadMenu(1, 0x1386, 0x3500, 0x1000, 0, 1, 0);
     InitTextBoxes();
     LoadImages();
@@ -105,18 +106,18 @@ void CMultiPlayPartnerInfo::Release() {
 }
 
 void CMultiPlayPartnerInfo::InitTextBoxes() {
-    mMenuManager->InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 3, 2, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 4, 3, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 5, 4, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 6, 5, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 7, 6, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 8, 7, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 9, 8, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 0xa, 9, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 0x20, 0xa, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(1, 2, 0, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 0, 0, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 1, 1, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 3, 2, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 4, 3, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 5, 4, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 6, 5, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 7, 6, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 8, 7, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 9, 8, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 0xa, 9, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 0x20, 0xa, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 2, 0, FONT_FILE_15, -1, -1);
 }
 
 void CMultiPlayPartnerInfo::LoadImages() {
@@ -138,13 +139,13 @@ void CMultiPlayPartnerInfo::LoadImages() {
 }
 
 void CMultiPlayPartnerInfo::PrintHeadings() {
-    mMenuManager->PrintLabelText(1, 0, mMessages->GetMessage(0x10000fe, 0x19), 0x38, 0, 3, 1, FALSE);
-    mMenuManager->PrintLabelText(1, 1, mMessages->GetMessage(0x10000fe, 0x1a), 0x48, 0, 3, 1, FALSE);
-    mMenuManager->PrintLabelText(1, 4, mMessages->GetMessage(0x10000fe, 2), 0x28, 0, 1, 1, FALSE);
-    mMenuManager->PrintLabelText(1, 5, mMessages->GetMessage(0x10000fe, 5), 0x28, 0, 1, 1, FALSE);
-    mMenuManager->PrintLabelText(1, 6, mMessages->GetMessage(0x10000fe, 4), 0x28, 0, 1, 1, FALSE);
-    mMenuManager->PrintLabelText(1, 8, mMessages->GetMessage(0x10000fe, 1), 0x28, 0, 3, 1, FALSE);
-    mMenuManager->PrintLabelText(1, 0xa, mMessages->GetMessage(0x10000fe, 3), 0x28, 0, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 0, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x19), 0x38, 0, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 1, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x1a), 0x48, 0, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 4, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 2), 0x28, 0, 1, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 5, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 5), 0x28, 0, 1, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 6, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 4), 0x28, 0, 1, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 8, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 1), 0x28, 0, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 0xa, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 3), 0x28, 0, 3, 1, FALSE);
 }
 
 void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {

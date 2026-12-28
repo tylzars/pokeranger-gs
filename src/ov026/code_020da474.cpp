@@ -21,6 +21,7 @@
 #include "main/oam_entry.h"
 #include "cache_flush_and_invalidate.h"
 #include "mi_memory.h"
+#include "message_files.h"
 
 CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(FALSE), mState(0xc) {}
 
@@ -39,8 +40,8 @@ void CMultiPlayDeokisisCheckScene::LoadMenuResource() {
     MIi_CpuCopy16(&black, (void *) HW_BG_PLTT, 2);
     MIi_CpuCopy16(&black, (void *) HW_DB_BG_PLTT, 2);
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
-    self->mMessages->FindOrLoad(0x10000e8);
-    self->mMessages->FindOrLoad(0x100010e);
+    self->mMessages->FindOrLoad(MESSAGE_FILE_NEW_GAME);
+    self->mMessages->FindOrLoad(MESSAGE_FILE_FIELD_SYSTEM);
     gSoundManager.ResetToCommonGroup();
     self->mBgFiles.Unload();
     self->mBgFiles.mBg = 4;
@@ -114,13 +115,13 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
         case DEOKISIS_STATE_NO_DATA:
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             gScreenFaders.StartFadeIn(1, 0x1e, 1);
-            messageWindow->StartMessage(0x10000e8, 0xd, 0, 1, 1, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 1, TRUE, 1, FALSE);
             SetState(DEOKISIS_STATE_DONE);
             break;
         case DEOKISIS_STATE_BAD_DATA:
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             gScreenFaders.StartFadeIn(1, 0x1e, 1);
-            messageWindow->StartMessage(0x100010e, 0x3b, 0, 1, 1, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3b, 0, 1, 1, TRUE, 1, FALSE);
             SetState(DEOKISIS_STATE_WAIT_BAD_DATA);
             break;
         case DEOKISIS_STATE_WAIT_BAD_DATA:
@@ -136,7 +137,7 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
             SetState(DEOKISIS_STATE_ERASED);
             break;
         case DEOKISIS_STATE_ERASED:
-            messageWindow->StartMessage(0x100010e, 0x3c, 0, 1, 1, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3c, 0, 1, 1, TRUE, 1, FALSE);
             SetState(DEOKISIS_STATE_WAIT_ERASED);
             break;
         case DEOKISIS_STATE_WAIT_ERASED:

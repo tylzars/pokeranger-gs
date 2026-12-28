@@ -17,6 +17,7 @@
 #include "main/oam_entry.h"
 #include "ov003/code_020edb9c.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 const s16 gSkyMessageEndHalfHeights[4] = {7, 7, 6, 4};
 
@@ -34,8 +35,8 @@ void CSkyObjMessage::InitText(s32 fontId, s32 clearColor) {
     text = &mText;
     text->InitBoxes(1);
     textFont = mFontId;
-    InitObjTextBox(&mText, 0, 0, -0xf8fffd80, 0x20, 2, 0, 0, 0x280, mCharSpacing, 4, textFont == 0x1000115 ? 0xe : 0xf,
-                   textFont, mClearColor, 0);
+    InitObjTextBox(&mText, 0, 0, -0xf8fffd80, 0x20, 2, 0, 0, 0x280, mCharSpacing, 4,
+                   textFont == FONT_FILE_15 ? 0xe : 0xf, textFont, mClearColor, 0);
 }
 
 void CSkyObjMessage::ReleaseText() {

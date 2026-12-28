@@ -22,6 +22,7 @@
 #include "main/code_020620e8.h"
 #include "main/oam_entry.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene()
     : CMultiPlayScrollMenuScene(1), mSelectedIndex(0), mNeedsDetailsRedraw(FALSE) {}
@@ -81,9 +82,9 @@ void CMultiPlayQuestSelectScene::LoadMenuResource() {
     gCommuQuestTable.NopCommuQuestTable();
     SetCurrentHeap(heap);
     LoadSoundGroup(GRP_COM_SYSTEM);
-    mMessages->FindOrLoad(0x10000f2);
-    mMessages->FindOrLoad(0x10000f3);
-    mMessages->FindOrLoad(0x10000f4);
+    mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_TEXTS);
+    mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_MENU);
+    mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_TITLES);
     mMenuManager.StartLoadMenu(0, 0x1383, 0x1500, 0x1000, 0, 1, 0);
     mMenuManager.StartLoadMenu(1, 0x1384, 0x1500, 0x800, 0, 1, 0);
     mMenuManager.SetButtonPriority(0, 1, 1);
@@ -108,19 +109,19 @@ s32 CMultiPlayQuestSelectScene::GetSelectedQuestId() {
 }
 
 void CMultiPlayQuestSelectScene::InitTextBoxes() {
-    mMenuManager.InitLabelTextBox(0, 0xa, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 4, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xb, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 5, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 2, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 4, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 5, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 6, 3, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xa, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 4, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xb, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 5, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 2, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 4, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 5, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 6, 3, FONT_FILE_15, -1, -1);
 }
 
 void CMultiPlayQuestSelectScene::PrintFixedLabels() {
-    mMenuManager.PrintLabelText(1, 5, mMessages->GetMessage(0x10000f3, 3), 0, 0, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(1, 6, mMessages->GetMessage(0x10000f3, 4), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(1, 5, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 3), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(1, 6, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_MENU, 4), 0, 0, 3, 0, FALSE);
 }
 
 void CMultiPlayQuestSelectScene::UpdateMenu() {
@@ -181,14 +182,16 @@ void CMultiPlayQuestSelectScene::ShowQuestDetails(s32 questId) {
             break;
     }
     mMenuManager.ClearLabel(1, 2, 0);
-    mMenuManager.PrintLabelText(1, 2, mMessages->GetMessage(0x10000f4, questId), 0, 0, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(1, 2, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, questId), 0, 0, 1, 0,
+                                FALSE);
     textOffset = 0;
     menuManager = &mMenuManager;
     if (isCleared != FALSE) {
         textOffset = 0x19;
     }
     menuManager->ClearLabel(1, 4, 0);
-    mMenuManager.PrintLabelText(1, 4, (mMessages->GetMessage(0x10000f2, textOffset + questId)), 0, 0, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(1, 4, (mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TEXTS, textOffset + questId)), 0,
+                                0, 0xb, 0, FALSE);
     quest = gCommuQuestTable.GetQuest(questId);
     timeLimit = quest->mTimeLimit;
     mMinuteCounter.SetValue(timeLimit / 0x64, FALSE);

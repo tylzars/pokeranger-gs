@@ -32,6 +32,7 @@
 #include "upper_screen_base.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CCaptureResultState gCaptureResultState;
 
@@ -136,7 +137,7 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                 gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
                 ((gBinaryFileLoadManage))->SetAsync(1, "CaptureResultState.cpp", 0xdd, __FUNCTION__);
                 gMessageWindow.SetMessageParam(0, context->mResultBonus.mImprovedPokemonCount);
-                gMessageWindow.StartMessage(0x10000e9, 0x27, 0, 1, 0, FALSE, 0, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x27, 0, 1, 0, FALSE, 0, FALSE);
                 SetupBlinkingText();
                 context->SetBlinkMode(CAPTURE_BLINK_BLINKING);
                 mState = CAPTURE_SHOW_RESULT_IMPROVED_MESSAGE;
@@ -179,8 +180,8 @@ void CCaptureResultState::SetupBlinkingText() {
     if (((gCurrentCaptureContext))->IsSkyCapture() == FALSE) {
         SetBgOffset(1, 0, 0);
     }
-    InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-    message = gMessageFiles.GetMessage(0x10000e9, 0x23);
+    InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, FONT_FILE_15, 0, 0);
+    message = gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23);
     text = mText;
     text->PrintText(0, 0x40, 0, 9, message, 1);
 }

@@ -35,6 +35,7 @@
 #include "ov002/code_02105590.h"
 #include "sound_ids.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
     SaveData *saveData;
@@ -375,7 +376,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
-            messageWindow->StartMessage(0x100010e, 42, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 42, 0, 1, 0, TRUE, 1, FALSE);
             mState = PARTNER_ADD_STATE_IN_PARTY_SECOND_LEAVE;
             return;
         case PARTNER_ADD_STATE_IN_PARTY_SECOND_LEAVE: {
@@ -446,9 +447,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
             if (mAddResult == PARTNER_ADD_BLOCKED) {
-                messageWindow->StartMessage(0x100010e, 55, 0, 1, 0, TRUE, 1, FALSE);
+                messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 55, 0, 1, 0, TRUE, 1, FALSE);
             } else {
-                messageWindow->StartMessage(0x100010e, 41, 0, 1, 0, TRUE, 1, FALSE);
+                messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 41, 0, 1, 0, TRUE, 1, FALSE);
             }
             mState = PARTNER_ADD_STATE_REFUSE_SECOND_FLASH;
             return;
@@ -529,7 +530,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 return;
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
-            messageWindow->StartMessage(0x100010e, 40, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 40, 0, 1, 0, TRUE, 1, FALSE);
             mState = PARTNER_ADD_STATE_JOIN_SECOND_LEAVE;
             return;
         case PARTNER_ADD_STATE_JOIN_SECOND_LEAVE: {

@@ -42,6 +42,7 @@
 #include "ov027/code_020e03e4.h"
 #include "sound_ids.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CRangerNetScene::CRangerNetScene()
     : CMultiPlayMenuScene(TRUE), mBackupManager(NULL), mState(RANGER_NET_SCENE_INIT), mIsInputEnabled(FALSE),
@@ -1579,13 +1580,13 @@ void CRangerNetScene::ReleaseMenuResource() {
 }
 
 void CMultiPlayMenuScene::InitRangerNetLabels() {
-    mMenuManager.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 8, 3, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x1a, 4, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x16, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 5, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 6, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 7, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 8, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x1a, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x16, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 0, 0, FONT_FILE_15, -1, -1);
 }
 
 void CRangerNetScene::InitBlendClearAndViewport() {
@@ -2833,10 +2834,12 @@ void RangerNetPrompt::Show(s32 firstAction, s32 secondAction) {
     mSecondAction = secondAction;
     mMenuManager->SetButtonVisible(0, 0x1f, TRUE);
     mMenuManager->SetButtonAnimation(0, 0x1f, 6);
-    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(0x10000f9, 8), 0x2c, 0, 1, 1, FALSE);
+    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 8), 0x2c, 0, 1, 1,
+                                 FALSE);
     mMenuManager->SetButtonVisible(0, 0x20, TRUE);
     mMenuManager->SetButtonAnimation(0, 0x20, 8);
-    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(0x10000f9, 9), 0x8c, 0, 1, 1, FALSE);
+    mMenuManager->PrintLabelText(0, 0x1a, mMessageFiles->GetMessage(MESSAGE_FILE_RANGER_NET_MENU, 9), 0x8c, 0, 1, 1,
+                                 FALSE);
     mState = RANGER_NET_PROMPT_READY;
     mScene->ShowPromptCursor(FALSE);
 }

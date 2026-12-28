@@ -20,6 +20,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
 #include "code_0206c0ec.h"
+#include "message_files.h"
 
 u8 gWaterInitFunctionName[5] = "init";
 
@@ -138,8 +139,8 @@ void LoadWaterInfoText(s32 *messageId) {
 
     mainText = new CBGText();
     subText = new CBGText();
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
-    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
+    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xf, TEXT_PALETTE_FILE_GRAY);
     mainText->SetupBg(3, 0xf, 1);
     mainText->InitBoxes(2);
     subText->SetupBg(7, 0xf, 1);
@@ -193,12 +194,12 @@ s32 PrintWaterInfoLine(s32 *unused, CBGText *mainText, CBGText *subText, s32 col
     s32 textWidth;
     s32 top;
 
-    font = gFonts.FindFont(0x1000114);
-    message = gMessageFiles.GetMessage(0x100010f, messageId);
+    font = gFonts.FindFont(FONT_FILE_14_OTHER);
+    message = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_INPUT, messageId);
     top = 0x60 - ((textWidth = NNSi_G2dFontGetStringWidth(font, 0, (const u8 *) message, NULL)) % 2 + textWidth / 2);
-    mainText->InitBox(0, 2, 0x18, column, 0, prevCharNo + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    mainText->InitBox(0, 2, 0x18, column, 0, prevCharNo + 0x30, 0, 0, 0xf, FONT_FILE_14_OTHER, 0);
     mainText->PrintText(0, 0xe, top, color, message, 0);
-    subText->InitBox(0, 2, 0x18, column, 0, prevCharNo + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    subText->InitBox(0, 2, 0x18, column, 0, prevCharNo + 0x30, 0, 0, 0xf, FONT_FILE_14_OTHER, 0);
     subText->PrintText(0, 0xe, top, color, message, 0);
     return prevCharNo + 0x30;
 }

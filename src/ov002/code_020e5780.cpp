@@ -53,6 +53,7 @@
 #include "code_0206c0ec.h"
 #include "screen_data_unpack.h"
 #include "code_0206ca58.h"
+#include "message_files.h"
 
 CFieldPokePortState gFieldPokePortState;
 
@@ -121,7 +122,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             }
             return;
         case POKE_PORT_STATE_GREET:
-            messageWindow->SetName(0x100010b, 0x5a);
+            messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x60, 0, 1, 0, TRUE, 1, FALSE);
             mSpeakerActor->SetFacingAngle(0);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
@@ -267,7 +268,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             if (mTimer-- > 0) {
                 return;
             }
-            messageWindow->SetName(0x100010b, 0x5a);
+            messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x61, 0, 1, 0, TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = POKE_PORT_STATE_WAIT_ASK;
@@ -314,7 +315,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             return;
         }
         case POKE_PORT_STATE_ASK_TAKE:
-            messageWindow->SetName(0x100010b, 0x5a);
+            messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
             messageWindow->SetMessageParam(0, mPokemons[mSelectedIndex].mBrowserNumber);
             messageWindow->StartMessage(0x10000ae, 0x62, 0, 1, 0, TRUE, 1, FALSE);
             mSelectedActor->StartOutlineFlash(0x7e08, -1);
@@ -345,7 +346,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             if (mTimer-- > 0) {
                 return;
             }
-            messageWindow->SetName(0x100010b, 0x5a);
+            messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
             messageWindow->SetMessageParam(0, mPokemons[mSelectedIndex].mBrowserNumber);
             messageWindow->StartMessage(0x10000ae, 0x63, 0, 1, 0, TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
@@ -382,7 +383,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mState = POKE_PORT_STATE_ASK_PICK;
             return;
         case POKE_PORT_STATE_PARTY_FULL:
-            messageWindow->SetName(0x100010b, 0x5a);
+            messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x64, 0, 1, 0, TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = POKE_PORT_STATE_WAIT_PARTY_FULL;
@@ -396,7 +397,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mState = POKE_PORT_STATE_CLOSE;
             return;
         case POKE_PORT_STATE_NONE_LEFT:
-            messageWindow->SetName(0x100010b, 0x5a);
+            messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x5d, 0, 1, 0, TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = POKE_PORT_STATE_WAIT_NONE_LEFT;
@@ -501,7 +502,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             }
             return;
         case POKE_PORT_STATE_FAREWELL:
-            messageWindow->SetName(0x100010b, 0x5a);
+            messageWindow->SetName(MESSAGE_FILE_NPC_NAMES, 0x5a);
             if (mHasTakenPokemon) {
                 messageWindow->StartMessage(0x10000ae, 0x65, 0, 1, 0, TRUE, 1, FALSE);
             } else {

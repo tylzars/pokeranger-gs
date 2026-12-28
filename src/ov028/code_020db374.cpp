@@ -10,6 +10,7 @@
 #include "ov028/code_020d2854.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0206c0ec.h"
+#include "message_files.h"
 
 DemoBlinkingMessage::DemoBlinkingMessage() {}
 
@@ -27,8 +28,8 @@ void LoadDemoBlinkingMessage(DemoBlinkingMessage *message) {
     const char *text;
     s32 i;
 
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, TEXT_PALETTE_FILE_WHITE);
+    gPaletteFiles.UploadRowByFileId(FALSE, 1, 0xe, TEXT_PALETTE_FILE_WHITE);
     mainText = new CBGText();
     mainText->SetupBg(2, 2, 1);
     mainText->InitBoxes(1);
@@ -60,11 +61,11 @@ void LoadDemoBlinkingMessage(DemoBlinkingMessage *message) {
     bgFiles.UnloadCharFile();
     bgFiles.UnloadScreenFile();
     bgFiles.UnloadPaletteFile();
-    gCurrentDemoContext->LoadMessageFile(0x10000e8);
-    text = gMessageFiles.GetMessage(0x10000e8, 9);
-    mainText->InitBox(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
+    gCurrentDemoContext->LoadMessageFile(MESSAGE_FILE_NEW_GAME);
+    text = gMessageFiles.GetMessage(MESSAGE_FILE_NEW_GAME, 9);
+    mainText->InitBox(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, FONT_FILE_15, 0);
     mainText->PrintText(0, 0x80, 2, 1, text, 1);
-    subText->InitBox(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
+    subText->InitBox(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, FONT_FILE_15, 0);
     subText->PrintText(0, 0x80, 2, 1, text, 1);
     delete mainText;
     delete subText;

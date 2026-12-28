@@ -18,6 +18,7 @@
 #include "main/code_020218b4.h"
 #include "main/code_02022000.h"
 #include "cache_flush_and_invalidate.h"
+#include "message_files.h"
 
 CCommuErrorMessageScene::CCommuErrorMessageScene() {
     mState = COMMU_ERROR_STATE_START;
@@ -83,7 +84,7 @@ void CCommuErrorMessageScene::LoadResource() {
     mBgFiles.UnloadScreenFile();
     mBgFiles.UnloadPaletteFile();
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
-    gMessageFiles.FindOrLoad(0x1000112);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_COMMU_FIELD);
     gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     fileLoader->SetAsync(wasAsync, "BinaryFileLoadManage.h", 0x18a, "");
@@ -114,7 +115,7 @@ s32 CCommuErrorMessageScene::Update() {
         case COMMU_ERROR_STATE_START:
             faders->StartFadeIn(0, 0x1e, 1);
             faders->StartFadeIn(1, 0x1e, 1);
-            messageWindow->StartMessage(0x1000112, 0x16, 0, 1, 1, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_COMMU_FIELD, 0x16, 0, 1, 1, TRUE, 1, FALSE);
             mState = COMMU_ERROR_STATE_MESSAGE;
             break;
         case COMMU_ERROR_STATE_MESSAGE:

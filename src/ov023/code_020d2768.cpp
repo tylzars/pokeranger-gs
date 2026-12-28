@@ -17,6 +17,7 @@
 #include "ov003/code_020edb9c.h"
 #include "sound_ids.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CWaterInfoState gWaterInfoState;
 
@@ -31,20 +32,20 @@ void CWaterInfoState::Enter(CWaterContext *context) {
     mActor.SetData(context->mActorDataManage.FindOrLoadData(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), NULL);
     mActor.Enable();
     context->mBackground.Reset();
-    context->LoadMessageFile(0x100010f);
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
+    context->LoadMessageFile(MESSAGE_FILE_SIGN_INPUT);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
     mTexts[0].SetupBg(1, 2, 5);
     mTexts[0].InitBoxes(1);
-    mTexts[0].InitBox(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, 0x1000113, 0);
+    mTexts[0].InitBox(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, FONT_FILE_14, 0);
     mTexts[1].SetupBg(2, 4, 6);
     mTexts[1].InitBoxes(1);
-    mTexts[1].InitBox(0, 0xc, 0x18, 6, 0, 1, 0, 0, 0xf, 0x1000114, 0);
-    gFonts.FindFont(0x1000114);
+    mTexts[1].InitBox(0, 0xc, 0x18, 6, 0, 1, 0, 0, 0xf, FONT_FILE_14_OTHER, 0);
+    gFonts.FindFont(FONT_FILE_14_OTHER);
     messageFiles = &gMessageFiles;
     if (context->mProgress == WATER_PROGRESS_START) {
-        message = messageFiles->GetMessage(0x100010f, 1);
+        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, 1);
         mTexts[0].PrintText(0, 0x80, 0x40, 1, message, 1);
-        message = messageFiles->GetMessage(0x100010f, 2);
+        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, 2);
         mTexts[0].PrintText(0, 0x80, 0x50, 1, message, 1);
         PrintCenteredMessage(1, 0x60, 5);
         PrintCenteredMessage(1, 0x50, 6);
@@ -53,9 +54,9 @@ void CWaterInfoState::Enter(CWaterContext *context) {
         GX_SetVisiblePlane(3);
         mNextVisiblePlanes = 5;
     } else {
-        message = messageFiles->GetMessage(0x100010f, 5);
+        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, 5);
         mTexts[0].PrintText(0, 0x80, 0, 1, message, 1);
-        message = messageFiles->GetMessage(0x100010f, 6);
+        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, 6);
         mTexts[0].PrintText(0, 0x80, 0x10, 1, message, 1);
         PrintCenteredMessage(1, 0x20, 3);
         PrintCenteredMessage(1, 0x10, 4);
@@ -168,8 +169,8 @@ void CWaterInfoState::PrintCenteredMessage(s32 textIndex, s32 x, s32 messageInde
     const char *message;
     CBGText *text;
 
-    font = gFonts.FindFont(0x1000114);
-    message = gMessageFiles.GetMessage(0x100010f, messageIndex);
+    font = gFonts.FindFont(FONT_FILE_14_OTHER);
+    message = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_INPUT, messageIndex);
     text = &mTexts[textIndex];
     text->PrintText(0, x, GetWaterCenteredTextY(this, font, message), 1, message, 0);
 }

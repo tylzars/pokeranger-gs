@@ -20,6 +20,7 @@
 #include "main/oam_entry.h"
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
+#include "message_files.h"
 
 void ScrollList::SetScrollAndRow(s32 scroll, s32 row) {
     s32 i;
@@ -66,14 +67,14 @@ void MessageWindow::Init(s32 bgNumber, s32 soundSet, s32 setsPriority) {
     s32 j;
 
     isAsync = GetLoadManage()->mIsAsync;
-    gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xe, TEXT_PALETTE_FILE_WHITE);
+    gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
     gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0x5a, __FUNCTION__);
     text = &window->mMessageText;
     text->InitBoxes(3);
-    InitObjTextBox(&window->mMessageText, 0, 0, -0xf8fffd00, 0x1e, 4, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
-    InitObjTextBox(&window->mMessageText, 1, 0, -0xf8fffd00, 0x1e, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
-    InitObjTextBox(&window->mMessageText, 2, 0, -0xf8fffd00, 0xf, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
+    InitObjTextBox(&window->mMessageText, 0, 0, -0xf8fffd00, 0x1e, 4, 8, 0xc0, 0x300, 0, 4, 0xf, FONT_FILE_14, 0, 0);
+    InitObjTextBox(&window->mMessageText, 1, 0, -0xf8fffd00, 0x1e, 2, 8, 0xc0, 0x300, 0, 4, 0xf, FONT_FILE_14, 0, 0);
+    InitObjTextBox(&window->mMessageText, 2, 0, -0xf8fffd00, 0xf, 2, 8, 0xc0, 0x300, 0, 4, 0xf, FONT_FILE_14, 0, 0);
     maxOamCount = 0;
     window->mSoundSet = soundSet;
     maxArea = 0;
@@ -94,7 +95,7 @@ void MessageWindow::Init(s32 bgNumber, s32 soundSet, s32 setsPriority) {
     text = &window->mNameText;
     text->InitBoxes(1);
     InitObjTextBox(&window->mNameText, 0, 0, (maxOamCount << 3) + 0x7000300, 9, 2, 8, 0xc0, maxArea + 0x300, -1, 0, 0xe,
-                   0x1000115, 0, 0);
+                   FONT_FILE_15, 0, 0);
     window->mIsOpen = FALSE;
     window->WindowInit();
     NopMessageBanner(&window->mBanner);
@@ -554,12 +555,12 @@ void MessageWindow::WindowInit() {
     buttonFiles = &mObjFiles;
     mButtonCells[0].mFiles = buttonFiles;
     mButtonCells[1].mFiles = buttonFiles;
-    gMessageFiles.FindOrLoad(0x100010b);
-    gMessageFiles.FindOrLoad(0x100010c);
-    gMessageFiles.FindOrLoad(0x100010a);
-    gMessageFiles.FindOrLoad(0x100010d);
-    gMessageFiles.FindOrLoad(0x1000108);
-    gMessageFiles.FindOrLoad(0x1000107);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_NPC_NAMES);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_PLACE_NAMES);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_TARGET_OBJECT_NAMES);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_FIELD_MOVES);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_ETC_NAMES);
     gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0x36b, __FUNCTION__);
     mSkipsWaitAnim = FALSE;
 }
@@ -585,12 +586,12 @@ void MessageWindow::ReleaseMessageWindow() {
     mBanner.Release();
     mMessageText.Release();
     mNameText.Release();
-    gMessageFiles.Unload(0x100010b);
-    gMessageFiles.Unload(0x100010c);
-    gMessageFiles.Unload(0x100010a);
-    gMessageFiles.Unload(0x100010d);
-    gMessageFiles.Unload(0x1000108);
-    gMessageFiles.Unload(0x1000107);
+    gMessageFiles.Unload(MESSAGE_FILE_NPC_NAMES);
+    gMessageFiles.Unload(MESSAGE_FILE_POKEMON_NAMES);
+    gMessageFiles.Unload(MESSAGE_FILE_PLACE_NAMES);
+    gMessageFiles.Unload(MESSAGE_FILE_TARGET_OBJECT_NAMES);
+    gMessageFiles.Unload(MESSAGE_FILE_FIELD_MOVES);
+    gMessageFiles.Unload(MESSAGE_FILE_ETC_NAMES);
 }
 
 void MessageWindow::SetupLayout() {

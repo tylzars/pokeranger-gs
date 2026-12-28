@@ -15,6 +15,7 @@
 #include "ov003/code_020edb9c.h"
 #include "sound_ids.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CWaterGameOverState::CWaterGameOverState() {}
 
@@ -28,17 +29,17 @@ void CWaterGameOverState::Enter(CWaterContext *contextArg) {
 
     context->mEnableFlags = 0;
     context->mBackground.Reset();
-    context->LoadMessageFile(0x100010f);
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
+    context->LoadMessageFile(MESSAGE_FILE_SIGN_INPUT);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
     *(vu16 *) HW_BG_PLTT = 0;
     mText.SetupBg(2, 4, 6);
     mText.InitBoxes(1);
-    mText.InitBox(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, 0x1000114, 0);
-    font = gFonts.FindFont(0x1000114);
-    message = gMessageFiles.GetMessage(0x100010f, 0xe);
+    mText.InitBox(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, FONT_FILE_14_OTHER, 0);
+    font = gFonts.FindFont(FONT_FILE_14_OTHER);
+    message = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_INPUT, 0xe);
     width = NNSi_G2dFontGetStringWidth(font, 1, (const u8 *) message, NULL);
     mText.PrintText(0, 0x20, 0x60 - (width / 2 + width % 2), 1, message, 0);
-    secondMessage = gMessageFiles.GetMessage(0x100010f, 0xf);
+    secondMessage = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_INPUT, 0xf);
     secondWidth = NNSi_G2dFontGetStringWidth(font, 1, (const u8 *) secondMessage, NULL);
     mText.PrintText(0, 0x10, 0x60 - (secondWidth / 2 + secondWidth % 2), 1, secondMessage, 0);
     GX_SetVisiblePlane(4);

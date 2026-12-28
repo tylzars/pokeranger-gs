@@ -16,6 +16,7 @@
 #include "main/code_020620e8.h"
 #include "main/oam_entry.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(TRUE) {}
 
@@ -31,17 +32,20 @@ void CMultiPlayModeSelectScene::LoadMenuResource() {
     self->LoadSoundGroup(GRP_COM_SYSTEM);
     self->LoadSoundGroup(GRP_MENU_SYSTEM);
     self->StartSeqIfStopped(GRP_BGM_RANGERNET, SEQ_BGM_RANGERNET);
-    self->mMessages->FindOrLoad(0x1000111);
+    self->mMessages->FindOrLoad(MESSAGE_FILE_WIRELESS_CHOICES);
     self->mMenuManager.StartLoadMenu(0, 0x137f, 0x1500, 0x6000, 0, 1, 0);
     self->mMenuManager.StartLoadMenu(1, 0x1380, 0x300, 0x8000, 0, 1, 0);
     self->mMenuManager.SetButtonPriority(0, 1, 3);
     self->mMenuManager.SetButtonPriority(0, 2, 3);
-    self->mMenuManager.InitLabelTextBox(0, 4, 0, 0x1000115, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 4, self->mMessages->GetMessage(0x1000111, 3), 0x30, 0, 3, 1, FALSE);
-    self->mMenuManager.InitLabelTextBox(0, 5, 1, 0x1000115, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 5, self->mMessages->GetMessage(0x1000111, 4), 0x30, 0, 3, 1, FALSE);
-    self->mMenuManager.InitLabelTextBox(0, 6, 2, 0x1000115, -1, -1);
-    self->mMenuManager.PrintLabelText(0, 6, self->mMessages->GetMessage(0x1000111, 2), 0, 0, 0xb, 0, FALSE);
+    self->mMenuManager.InitLabelTextBox(0, 4, 0, FONT_FILE_15, -1, -1);
+    self->mMenuManager.PrintLabelText(0, 4, self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 3), 0x30, 0, 3,
+                                      1, FALSE);
+    self->mMenuManager.InitLabelTextBox(0, 5, 1, FONT_FILE_15, -1, -1);
+    self->mMenuManager.PrintLabelText(0, 5, self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 4), 0x30, 0, 3,
+                                      1, FALSE);
+    self->mMenuManager.InitLabelTextBox(0, 6, 2, FONT_FILE_15, -1, -1);
+    self->mMenuManager.PrintLabelText(0, 6, self->mMessages->GetMessage(MESSAGE_FILE_WIRELESS_CHOICES, 2), 0, 0, 0xb, 0,
+                                      FALSE);
     self->mMenuManager.SetComponentPosition(0, 7, 0x36, 0x27);
 }
 

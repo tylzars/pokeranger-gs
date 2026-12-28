@@ -29,6 +29,7 @@
 #include "code_02074a94.h"
 #include "code_02079c48.h"
 #include "code_02081844.h"
+#include "message_files.h"
 
 CSignMemoRegisterState gSignMemoRegisterState;
 
@@ -110,9 +111,9 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
             pokemonId = gSignMemoParamTable.GetPokemonId(context->mSignIndex);
             if (pokemonId > 0) {
                 gMessageWindow.SetMessageParam(0, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber);
-                gMessageWindow.StartMessage(0x1000104, 0x23, 0, 1, 0, TRUE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x23, 0, 1, 0, TRUE, 1, FALSE);
             } else {
-                gMessageWindow.StartMessage(0x1000104, 0x24, 0, 1, 0, TRUE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x24, 0, 1, 0, TRUE, 1, FALSE);
             }
             mState = SIGN_MEMO_STEP_RESULT_MESSAGE;
             return;

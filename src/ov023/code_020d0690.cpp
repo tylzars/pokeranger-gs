@@ -22,6 +22,7 @@
 #include "ov023/code_020d7ec0.h"
 #include "ov027/code_020db65c_types.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CWaterContext *gCurrentWaterContext;
 const u8 gWaterInfoMessageIds[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
@@ -92,7 +93,7 @@ void CWaterContext::LoadResources() {
     mEnvEffectManage->InitEffects(dataManage);
     course = gWaterSceneParams.mCourse;
     mScriptPlayer.Load(course + 0x508);
-    LoadMessageFile(0x100010f);
+    LoadMessageFile(MESSAGE_FILE_SIGN_INPUT);
     mInfoText.mMessageId = gWaterInfoMessageIds[course];
     LoadWaterInfoText(&mInfoText.mMessageId);
 }

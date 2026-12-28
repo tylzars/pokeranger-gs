@@ -13,6 +13,7 @@
 #include "main/oam_entry.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02079c48.h"
+#include "message_files.h"
 
 MenuManager::MenuManager() {
     s32 screen;
@@ -139,11 +140,11 @@ void MenuManager::CreateMenuBgText(s32 screen, s32 charOffset, s32 scrBase, s32 
 
 void MenuManager::UploadObjTextPalettes(s32 screen) {
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        gPaletteFiles.UploadRowByFileId(TRUE, screen, 0xe, 0x1000117);
-        gPaletteFiles.UploadRowByFileId(TRUE, screen, 0xf, 0x1000116);
+        gPaletteFiles.UploadRowByFileId(TRUE, screen, 0xe, TEXT_PALETTE_FILE_WHITE);
+        gPaletteFiles.UploadRowByFileId(TRUE, screen, 0xf, TEXT_PALETTE_FILE_GRAY);
         return;
     }
-    gPaletteFiles.UploadRowByFileId(TRUE, screen, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(TRUE, screen, 0xe, TEXT_PALETTE_FILE_WHITE);
 }
 
 BOOL MenuManager::AdvanceObjTextPalettes() {
@@ -154,7 +155,7 @@ BOOL MenuManager::AdvanceObjTextPalettes() {
         case MENU_PALETTE_FIRST_ROW:
             if (gPaletteFiles.IsReady() != 0) {
                 mTextPaletteState = MENU_PALETTE_SECOND_ROW;
-                gPaletteFiles.UploadRowByFileId(TRUE, mLoadScreen, 0xf, 0x1000116);
+                gPaletteFiles.UploadRowByFileId(TRUE, mLoadScreen, 0xf, TEXT_PALETTE_FILE_GRAY);
             }
             return FALSE;
         case MENU_PALETTE_SECOND_ROW:
@@ -170,11 +171,11 @@ BOOL MenuManager::AdvanceObjTextPalettes() {
 
 void MenuManager::UploadBgTextPalettes(s32 screen) {
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        gPaletteFiles.UploadRowByFileId(FALSE, screen, 0xe, 0x1000117);
-        gPaletteFiles.UploadRowByFileId(FALSE, screen, 0xf, 0x1000116);
+        gPaletteFiles.UploadRowByFileId(FALSE, screen, 0xe, TEXT_PALETTE_FILE_WHITE);
+        gPaletteFiles.UploadRowByFileId(FALSE, screen, 0xf, TEXT_PALETTE_FILE_GRAY);
         return;
     }
-    gPaletteFiles.UploadRowByFileId(FALSE, screen, 0xe, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(FALSE, screen, 0xe, TEXT_PALETTE_FILE_WHITE);
 }
 
 BOOL MenuManager::AdvanceBgTextPalettes() {
@@ -185,7 +186,7 @@ BOOL MenuManager::AdvanceBgTextPalettes() {
         case MENU_PALETTE_FIRST_ROW:
             if (gPaletteFiles.IsReady() != 0) {
                 mTextPaletteState = MENU_PALETTE_SECOND_ROW;
-                gPaletteFiles.UploadRowByFileId(FALSE, mLoadScreen, 0xf, 0x1000116);
+                gPaletteFiles.UploadRowByFileId(FALSE, mLoadScreen, 0xf, TEXT_PALETTE_FILE_GRAY);
             }
             return FALSE;
         case MENU_PALETTE_SECOND_ROW:

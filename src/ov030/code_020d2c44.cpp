@@ -32,6 +32,7 @@
 #include "sound_ids.h"
 #include "code_02074a94.h"
 #include "code_02081844.h"
+#include "message_files.h"
 
 CSignMemoInputState::CSignMemoInputState() {}
 
@@ -62,8 +63,8 @@ void CSignMemoInputState::Enter(CSignMemoContext *context) {
     mSignRecognizer->SetMemoMode();
     InitBgAndActors(context, 4);
     InitLines(context);
-    context->LoadMessageFile(0x1000104);
-    gMessageWindow.StartMessage(0x1000104, 0x21, 0, 1, 0, TRUE, 1, FALSE);
+    context->LoadMessageFile(MESSAGE_FILE_SIGN_MEMO);
+    gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x21, 0, 1, 0, TRUE, 1, FALSE);
     mShowsIntroMessage = TRUE;
     mSavedSignMode = gSaveData.GetSaveValue(0xf);
     mState = SIGN_MEMO_STEP_FADE_IN;

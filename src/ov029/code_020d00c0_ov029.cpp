@@ -31,6 +31,7 @@
 #include "main/code_020620e8.h"
 #include "main/oam_entry.h"
 #include "cache_flush_and_invalidate.h"
+#include "message_files.h"
 
 // each quest's list of the quests it needs; the first quest needs none and nothing reads its list
 s32 gFirstQuestList[1] = {-1};
@@ -232,8 +233,8 @@ void CMultiPlayToFieldScene::LoadResource() {
     mBgFiles.UnloadScreenFile();
     mBgFiles.UnloadPaletteFile();
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
-    gMessageFiles.FindOrLoad(0x100010e);
-    gMessageFiles.FindOrLoad(0x10000eb);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_FIELD_SYSTEM);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_SAVE);
     gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     gSaveData.AddElapsedPlayTime(NULL, NULL);

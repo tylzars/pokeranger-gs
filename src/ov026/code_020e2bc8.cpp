@@ -20,6 +20,7 @@
 #include "main/code_020620e8.h"
 #include "main/oam_entry.h"
 #include "ov027/code_020db65c_types.h"
+#include "message_files.h"
 
 CMultiPlaySealInfo::CMultiPlaySealInfo() : mMenuManager(NULL) {
     mOtherMemberCount = 0;
@@ -173,13 +174,13 @@ void CMultiPlaySealInfo::InitTextBoxes() {
     s32 plainTextBox;
     s32 j;
     textBox = 0;
-    mMenuManager->InitLabelTextBox(1, textBox++, 0, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(1, textBox++, 0, FONT_FILE_15, -1, -1);
     for (i = 0; i < 3; i++) {
-        mMenuManager->InitLabelTextBox(1, i + 0x1d, textBox++, 0x1000115, -1, -1);
+        mMenuManager->InitLabelTextBox(1, i + 0x1d, textBox++, FONT_FILE_15, -1, -1);
     }
     plainTextBox = 0;
     for (j = 0; j < 3; j++) {
-        mMenuManager->InitLabelTextBox(1, j + 1, plainTextBox++, 0x1000115, -1, -1);
+        mMenuManager->InitLabelTextBox(1, j + 1, plainTextBox++, FONT_FILE_15, -1, -1);
     }
 }
 
@@ -203,7 +204,7 @@ void CMultiPlaySealInfo::LoadIconObjects() {
 }
 
 void CMultiPlaySealInfo::PrintFixedLabels() {
-    mMenuManager->PrintLabelText(1, 0, mMessages->GetMessage(0x10000f6, 6), 0x38, 6, 3, 1, FALSE);
+    mMenuManager->PrintLabelText(1, 0, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 6), 0x38, 6, 3, 1, FALSE);
 }
 
 void CMultiPlaySealInfo::DrawMemberColumns() {

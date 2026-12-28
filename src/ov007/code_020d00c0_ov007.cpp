@@ -38,6 +38,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
 #include "code_02081844.h"
+#include "message_files.h"
 
 u8 gLoadResourceString[16] = "LoadResource";
 
@@ -139,10 +140,10 @@ void CSignScene::LoadResource() {
         }
     }
     MessageFiles *messageFiles = &gMessageFiles;
-    messageFiles->FindOrLoad(0x100010c);
+    messageFiles->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     if (mMode == 5) {
-        messageFiles->FindOrLoad(0x100003f);
-        messageFiles->FindOrLoad(0x100010b);
+        messageFiles->FindOrLoad(MESSAGE_FILE_SIGN_PRACTICE);
+        messageFiles->FindOrLoad(MESSAGE_FILE_NPC_NAMES);
     }
     LoadModeMenu();
     gSignSceneData.SetSignIndex(mSignIndex);
@@ -222,10 +223,10 @@ void CSignScene::ReleaseResource() {
     class MessageFiles *messageFiles;
 
     messageFiles = &gMessageFiles;
-    messageFiles->Unload(0x100010c);
+    messageFiles->Unload(MESSAGE_FILE_POKEMON_NAMES);
     if (mMode == 5) {
-        messageFiles->Unload(0x100003f);
-        messageFiles->Unload(0x100010b);
+        messageFiles->Unload(MESSAGE_FILE_SIGN_PRACTICE);
+        messageFiles->Unload(MESSAGE_FILE_NPC_NAMES);
     }
     mSignRecognizer.Stop();
     mSignRecognizer.Release();

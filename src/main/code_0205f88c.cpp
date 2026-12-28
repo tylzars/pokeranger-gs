@@ -17,12 +17,13 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_0201ab68.h"
 #include "main/code_020620e8.h"
+#include "message_files.h"
 
 void PartyListBase::Init() {
     MessageFiles *messages = &gMessageFiles;
 
-    messages->FindOrLoad(0x10000e4);
-    messages->FindOrLoad(0x100010c);
+    messages->FindOrLoad(MESSAGE_FILE_BROWSER_LABELS);
+    messages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     mPokemonCount = 0;
     for (s32 i = 0; i < 8; i++) {
         mBrowserNumbers[i] = -1;
@@ -94,19 +95,19 @@ void PartyListBase::Init() {
     for (s32 i = 0; i < mPokemonCount; i++) {
         mMenuManager->SetExtObjAnimation(1, i + 24, mAssistFiles[i], 0);
     }
-    mMenuManager->InitLabelTextBox(1, 41, 0, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(1, 41, 0, FONT_FILE_15, -1, -1);
     for (s32 i = 0; i < mPokemonCount; i++) {
-        mMenuManager->PrintLabelText(1, 41, messages->GetMessage(0x100010c, mBrowserNumbers[i]), 41, i * 22, 1, 1,
-                                     TRUE);
+        mMenuManager->PrintLabelText(1, 41, messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumbers[i]), 41,
+                                     i * 22, 1, 1, TRUE);
     }
     if (mPokemonCount < 8) {
-        mMenuManager->InitLabelTextBox(1, 42, 0, 0x1000115, -1, -1);
-        mMenuManager->InitLabelTextBox(1, 43, 1, 0x1000115, -1, -1);
-        mMenuManager->InitLabelTextBox(1, 44, 2, 0x1000115, -1, -1);
+        mMenuManager->InitLabelTextBox(1, 42, 0, FONT_FILE_15, -1, -1);
+        mMenuManager->InitLabelTextBox(1, 43, 1, FONT_FILE_15, -1, -1);
+        mMenuManager->InitLabelTextBox(1, 44, 2, FONT_FILE_15, -1, -1);
         SetRowVisible(7, FALSE);
-        mMenuManager->PrintLabelText(1, 42, messages->GetMessage(0x10000e4, 6), 41, 1, 7, 1, FALSE);
-        mMenuManager->PrintLabelText(1, 43, messages->GetMessage(0x10000e4, 2), 41, 1, 11, 1, FALSE);
-        mMenuManager->PrintLabelText(1, 44, messages->GetMessage(0x10000e4, 4), 37, 1, 11, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 42, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 6), 41, 1, 7, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 43, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 41, 1, 11, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 44, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 4), 37, 1, 11, 1, FALSE);
         s32 visiblePlanes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         GXS_SetVisiblePlane(visiblePlanes ^ 4);
     }
@@ -122,8 +123,8 @@ void PartyListBase::Init() {
 }
 
 void ReleasePartyList(void *list) {
-    gMessageFiles.Unload(0x10000e4);
-    gMessageFiles.Unload(0x100010c);
+    gMessageFiles.Unload(MESSAGE_FILE_BROWSER_LABELS);
+    gMessageFiles.Unload(MESSAGE_FILE_POKEMON_NAMES);
 }
 
 s32 PartyListBase::NopPartyList() {

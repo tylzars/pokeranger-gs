@@ -27,6 +27,7 @@
 #include "main/oam_entry.h"
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 CMapScene::CMapScene() {
     gSoundManager.ResetToMenuGroup();
@@ -151,8 +152,8 @@ void CMapScene::LoadResource() {
     mSelectedIndex = -1;
     mPressedIndex = -1;
     MessageFiles *messages = &gMessageFiles;
-    messages->FindOrLoad(0x10000e7);
-    messages->FindOrLoad(0x100010a);
+    messages->FindOrLoad(MESSAGE_FILE_STYLER_UPGRADE);
+    messages->FindOrLoad(MESSAGE_FILE_PLACE_NAMES);
     mMenuManager.Init(1, 0);
     mMenuManager.StartLoadMenu(0, 0x137a, 0x2220, 0x2c00, 0, 1, 0);
     mMenuManager.SetButtonPriority(0, 0, 2);
@@ -232,11 +233,13 @@ void CMapScene::LoadResource() {
         mMenuManager.SetButtonVisible(0, 10, FALSE);
     }
     s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mRegionNumber;
-    mMenuManager.InitLabelTextBox(0, 12, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 13, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 12, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 13, 1, FONT_FILE_15, -1, -1);
     if (mShowsPokemonDetail == FALSE) {
-        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x100010a, regionNumber), 52, 6, 7, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 13, messages->GetMessage(0x100010a, areaNumber + 13), 52, 6, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, 7, 1,
+                                    FALSE);
+        mMenuManager.PrintLabelText(0, 13, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 13), 52, 6, 1, 1,
+                                    FALSE);
     }
     if (mShowsPokemonDetail == FALSE) {
         mMenuManager.StartLoadMenu(1, 0x135d, 0, 0, 0, 1, 0);
@@ -248,12 +251,12 @@ void CMapScene::LoadResource() {
         } else {
             gBrowserTable.Load(0x9b5);
         }
-        messages->FindOrLoad(0x10000e4);
-        messages->FindOrLoad(0x100010c);
-        messages->FindOrLoad(0x1000106);
-        messages->FindOrLoad(0x1000108);
-        messages->FindOrLoad(0x1000109);
-        messages->FindOrLoad(0x100003d);
+        messages->FindOrLoad(MESSAGE_FILE_BROWSER_LABELS);
+        messages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
+        messages->FindOrLoad(MESSAGE_FILE_ASSIST_KINDS);
+        messages->FindOrLoad(MESSAGE_FILE_FIELD_MOVES);
+        messages->FindOrLoad(MESSAGE_FILE_ASSIST_RATES);
+        messages->FindOrLoad(MESSAGE_FILE_BROWSER_CAPTURE_HINTS);
         mPokemonDetail.Init();
         s32 pokemonId = gSaveData.GetSceneArg(5);
         mPokemonDetail.InitContents();
@@ -529,15 +532,17 @@ BOOL CMapScene::UpdateAreaButtons() {
         s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
         mMenuManager.ClearLabel(0, 12, 0);
         mMenuManager.ClearLabel(0, 13, 0);
-        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x100010a, regionNumber), 52, 6, 7, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, 7, 1,
+                                    FALSE);
         if (mSelectedIndex != 0 && mSelectedIndex != 1 && mSelectedIndex != 3) {
-            mMenuManager.PrintLabelText(0, 13, messages->GetMessage(0x100010a, areaNumber + 13), 52, 6, 1, 1, FALSE);
+            mMenuManager.PrintLabelText(0, 13, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 13), 52, 6,
+                                        1, 1, FALSE);
         }
     } else if (mapId == 99) {
         mMenuManager.ClearLabel(0, 12, 0);
         mMenuManager.ClearLabel(0, 13, 0);
-        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x100010a, 75), 52, 6, 7, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 13, messages->GetMessage(0x100010a, 76), 52, 6, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, 75), 52, 6, 7, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 13, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, 76), 52, 6, 1, 1, FALSE);
     }
     return FALSE;
 }

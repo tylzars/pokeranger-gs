@@ -23,13 +23,14 @@
 #include "ov003/code_020f3408.h"
 #include "upper_screen_base.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 void CCaptureUpperPokemonScreen::InitScreen() {
-    mNameMessages = gMessageFiles.FindOrLoad(0x100010c);
-    mAssistKindMessages = gMessageFiles.FindOrLoad(0x1000106);
-    mFieldMoveMessages = gMessageFiles.FindOrLoad(0x1000108);
-    mAssistRateMessages = gMessageFiles.FindOrLoad(0x1000109);
-    mDescriptionMessages = gMessageFiles.FindOrLoad(0x100003d);
+    mNameMessages = gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
+    mAssistKindMessages = gMessageFiles.FindOrLoad(MESSAGE_FILE_ASSIST_KINDS);
+    mFieldMoveMessages = gMessageFiles.FindOrLoad(MESSAGE_FILE_FIELD_MOVES);
+    mAssistRateMessages = gMessageFiles.FindOrLoad(MESSAGE_FILE_ASSIST_RATES);
+    mDescriptionMessages = gMessageFiles.FindOrLoad(MESSAGE_FILE_BROWSER_CAPTURE_HINTS);
     mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
     mIsDetailInited = FALSE;
 }
@@ -52,11 +53,11 @@ s32 CCaptureUpperPokemonScreen::LoadScreen() {
 void CCaptureUpperPokemonScreen::ReleaseScreen() {
     s32 index __attribute__((aligned(4)));
 
-    gMessageFiles.Unload(0x100010c);
-    gMessageFiles.Unload(0x1000106);
-    gMessageFiles.Unload(0x1000108);
-    gMessageFiles.Unload(0x1000109);
-    gMessageFiles.Unload(0x100003d);
+    gMessageFiles.Unload(MESSAGE_FILE_POKEMON_NAMES);
+    gMessageFiles.Unload(MESSAGE_FILE_ASSIST_KINDS);
+    gMessageFiles.Unload(MESSAGE_FILE_FIELD_MOVES);
+    gMessageFiles.Unload(MESSAGE_FILE_ASSIST_RATES);
+    gMessageFiles.Unload(MESSAGE_FILE_BROWSER_CAPTURE_HINTS);
     index = 0;
     do {
         (&mNameMessages)[index] = NULL;
@@ -114,8 +115,8 @@ void CapturePartyList::InitFromCapture() {
         mAssistKinds[mPokemonCount] = targetParam->mAssistKind;
         mPokemonCount++;
     }
-    mListMessages = gMessageFiles.FindOrLoad(0x10000e4);
-    mNameMessages = gMessageFiles.FindOrLoad(0x100010c);
+    mListMessages = gMessageFiles.FindOrLoad(MESSAGE_FILE_BROWSER_LABELS);
+    mNameMessages = gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     mLoadStep = CAPTURE_PARTY_LIST_LOAD_MESSAGES;
 }
 
@@ -183,10 +184,11 @@ s32 CapturePartyList::AdvanceLoad() {
                 for (s32 i = 0; i < mPokemonCount; i++) {
                     mMenuManager->SetExtObjAnimation(1, i + 0x18, mAssistFiles[i], 0);
                 }
-                mMenuManager->InitLabelTextBox(1, 0x29, 0, 0x1000115, -1, -1);
+                mMenuManager->InitLabelTextBox(1, 0x29, 0, FONT_FILE_15, -1, -1);
                 for (s32 i = 0; i < mPokemonCount; i++) {
-                    mMenuManager->PrintLabelText(1, 0x29, messages->GetMessage(0x100010c, mBrowserNumbers[i]), 0x29,
-                                                 i * 0x16 - 1, 1, 1, TRUE);
+                    mMenuManager->PrintLabelText(1, 0x29,
+                                                 messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumbers[i]),
+                                                 0x29, i * 0x16 - 1, 1, 1, TRUE);
                 }
                 if (mPokemonCount < 8) {
                     SetRowVisible(7, FALSE);

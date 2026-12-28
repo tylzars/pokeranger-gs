@@ -47,6 +47,7 @@
 #include "sound_ids.h"
 #include "upper_screen_base.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 struct CapturePokemonParam;
 
@@ -147,8 +148,8 @@ void CCaptureContext::InitResources() {
     }
     gScreenOamBuffers->Reset();
     gScreenOamBuffers[1].Reset();
-    gMessageFiles.FindOrLoad(0x1000001);
-    gMessageFiles.FindOrLoad(0x10000e4);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_COMMU_NOTICES);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_BROWSER_LABELS);
     if (IsSinglePlay() != 0) {
         gMessageWindow.Init(1, MESSAGE_SOUND_SET_CAPTURE, 1);
     } else {
@@ -384,10 +385,10 @@ void CCaptureContext::Term() {
             mCommuNotice = NULL;
         }
     }
-    gMessageFiles.Unload(0x10000e9);
-    gMessageFiles.Unload(0x100010e);
-    gMessageFiles.Unload(0x1000001);
-    gMessageFiles.Unload(0x10000e4);
+    gMessageFiles.Unload(MESSAGE_FILE_CAPTURE_RESULT);
+    gMessageFiles.Unload(MESSAGE_FILE_FIELD_SYSTEM);
+    gMessageFiles.Unload(MESSAGE_FILE_COMMU_NOTICES);
+    gMessageFiles.Unload(MESSAGE_FILE_BROWSER_LABELS);
     display = mBonusPointsDisplay;
     if (display != NULL) {
         delete mBonusPointsDisplay;

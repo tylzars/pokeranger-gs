@@ -30,6 +30,7 @@
 #include "main/oam_entry.h"
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 CNameEntryUsScene::CNameEntryUsScene() {
     gSoundManager.ResetToMenuGroup();
@@ -153,7 +154,7 @@ void CNameEntryUsScene::LoadResource() {
     MessageFiles *messages;
 
     messages = &gMessageFiles;
-    messages->FindOrLoad(0x10000ff);
+    messages->FindOrLoad(MESSAGE_FILE_KEYBOARD);
     mState = NAME_ENTRY_US_STATE_INPUT;
     mNameLength = 0;
     mCursorIndex = 0;
@@ -201,20 +202,20 @@ void CNameEntryUsScene::LoadResource() {
     mMenuManager.SetButtonVisible(0, NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK, FALSE);
     mMaxNameLength = 7;
     mMenuManager.SetButtonVisible(0, 85, FALSE);
-    mMenuManager.InitLabelTextBox(0, 78, 0, 0x1000115, 72, 16);
-    mMenuManager.InitLabelTextBox(0, 79, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 80, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 81, 3, 0x1000115, -1, -1);
-    mMenuManager.PrintLabelText(0, 80, messages->GetMessage(0x10000ff, 1), mMenuManager.GetComponentX(0, 8) + 3, 5, 1,
-                                0, FALSE);
-    mMenuManager.PrintLabelText(0, 80, messages->GetMessage(0x10000ff, 2), mMenuManager.GetComponentX(0, 9) + 3, 5, 1,
-                                0, FALSE);
-    mMenuManager.PrintLabelText(0, 80, messages->GetMessage(0x10000ff, 3), mMenuManager.GetComponentX(0, 10) + 1, 5, 1,
-                                0, FALSE);
-    mMenuManager.PrintLabelText(0, 81, messages->GetMessage(0x10000ff, 5), 52, 5, 1, 1, FALSE);
-    mMenuManager.InitLabelTextBox(0, 82, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 83, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 84, 2, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 78, 0, FONT_FILE_15, 72, 16);
+    mMenuManager.InitLabelTextBox(0, 79, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 80, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 81, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.PrintLabelText(0, 80, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 1),
+                                mMenuManager.GetComponentX(0, 8) + 3, 5, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 80, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 2),
+                                mMenuManager.GetComponentX(0, 9) + 3, 5, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 80, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 3),
+                                mMenuManager.GetComponentX(0, 10) + 1, 5, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 81, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 5), 52, 5, 1, 1, FALSE);
+    mMenuManager.InitLabelTextBox(0, 82, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 83, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 84, 2, FONT_FILE_15, -1, -1);
     if (GetOwnPlayerSex() == 1) {
         mMenuManager.SetButtonAnimation(0, 0, 1);
     }
@@ -690,19 +691,19 @@ void CNameEntryUsScene::DrawPageKeys() {
     messages = &gMessageFiles;
     mMenuManager.ClearLabel(0, 0x4f, 0);
     for (i = 0; i < 0x3c; i++) {
-        pageChars = messages->GetMessage(0x10000ff, mPageIndex + 8);
+        pageChars = messages->GetMessage(MESSAGE_FILE_KEYBOARD, mPageIndex + 8);
         x = mMenuManager.GetComponentX(0, i + 0xc);
         mMenuManager.PrintLabelChar(0, 0x4f, pageChars, x + 1, mMenuManager.GetComponentY(0, i + 0xc) - 0x26, 1, i + 1,
                                     1);
         mMenuManager.SetButtonAnimation(0, i + 0xc, mKeyAnimIds[mPageIndex][i]);
     }
     if (mPageIndex < 2) {
-        firstLabel = messages->GetMessage(0x10000ff, 6);
+        firstLabel = messages->GetMessage(MESSAGE_FILE_KEYBOARD, 6);
         firstX = mMenuManager.GetComponentX(0, NAME_ENTRY_US_BUTTON_VOICED_MARK);
         mMenuManager.PrintLabelText(0, 0x4f, firstLabel, firstX - 5,
                                     mMenuManager.GetComponentY(0, NAME_ENTRY_US_BUTTON_VOICED_MARK) - 0x26, 1, 0,
                                     FALSE);
-        secondLabel = messages->GetMessage(0x10000ff, 7);
+        secondLabel = messages->GetMessage(MESSAGE_FILE_KEYBOARD, 7);
         secondX = mMenuManager.GetComponentX(0, NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK);
         mMenuManager.PrintLabelText(0, 0x4f, secondLabel, secondX - 5,
                                     mMenuManager.GetComponentY(0, NAME_ENTRY_US_BUTTON_SEMI_VOICED_MARK) - 0x26, 1, 0,
@@ -733,7 +734,7 @@ void CNameEntryUsScene::SetNameChar(s32 position, s32 page, s32 charNumber) {
         return;
     }
     mMenuManager.ClearLabelArea(0, 0x4e, 0, menuManager->GetComponentX(0, slotId) - 0x48, 0, 0x10, 0x10);
-    pageChars = messages->GetMessage(0x10000ff, page + 8);
+    pageChars = messages->GetMessage(MESSAGE_FILE_KEYBOARD, page + 8);
     x = mMenuManager.GetComponentX(0, position + 1);
     mMenuManager.PrintLabelChar(0, 0x4e, pageChars, x - 0x3f, mMenuManager.GetComponentY(0, position + 1) - 0xe, 1,
                                 charNumber, 1);
@@ -805,7 +806,7 @@ void CNameEntryUsScene::StoreName() {
             char *out = name;
             do {
                 s8 *chars = (s8 *) mMenuManager.GetLabelChar(
-                    0, 0x4e, messages->GetMessage(0x10000ff, mNameChars[i].mX + 8), mNameChars[i].mY);
+                    0, 0x4e, messages->GetMessage(MESSAGE_FILE_KEYBOARD, mNameChars[i].mX + 8), mNameChars[i].mY);
                 charIndex = 0;
                 while (TRUE) {
                     letter = chars[charIndex];
@@ -853,7 +854,7 @@ void CNameEntryUsScene::TryOpenConfirm() {
         x = mMenuManager.GetComponentX(0, 0x4d);
         mMenuManager.SetComponentPosition(0, 0x4d, x, mMenuManager.GetComponentY(0, 0x4d) + 1);
         mMenuManager.ClearLabel(0, 0x51, 0);
-        mMenuManager.PrintLabelText(0, 0x51, messages->GetMessage(0x10000ff, 5), 0x34, 6, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x51, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 5), 0x34, 6, 1, 1, FALSE);
         mState = NAME_ENTRY_US_STATE_CONFIRM;
         StoreName();
         mConfirmStep = NAME_ENTRY_US_STEP_SHOW;
@@ -864,10 +865,10 @@ void CNameEntryUsScene::TryOpenConfirm() {
         saveData = &gSaveData;
         GX_SetVisiblePlane(0x1f);
         save = saveData->GetBlock();
-        OS_SPrintf(prompt, "%s%s", save->mPlayerName, messages->GetMessage(0x10000ff, 0xe));
+        OS_SPrintf(prompt, "%s%s", save->mPlayerName, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 0xe));
         mMenuManager.PrintLabelText(0, 0x52, prompt, 0x60, 0, 0xb, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 0x53, messages->GetMessage(0x10000ff, 0xf), 0x20, 0, 1, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 0x54, messages->GetMessage(0x10000ff, 0x10), 0x20, 0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x53, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 0xf), 0x20, 0, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x54, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 0x10), 0x20, 0, 1, 1, FALSE);
         return;
     }
     sound->StartSeqArc(SE_MEN_TAP_NG_01);

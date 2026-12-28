@@ -30,6 +30,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
 #include "mi_memory.h"
+#include "message_files.h"
 
 CSignMemoListState gSignMemoListState;
 
@@ -76,7 +77,7 @@ void CSignMemoListState::Enter(CSignMemoContext *context) {
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     GX_SetVisiblePlane(0x3);
-    gCurrentSignMemoContext->LoadMessageFile(0x100010c);
+    gCurrentSignMemoContext->LoadMessageFile(MESSAGE_FILE_POKEMON_NAMES);
     mUnused08 = 0;
     mSelectedIndex = context->mSelectedIndex;
     mScroll = context->mScroll;
@@ -169,9 +170,9 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
                 mLabelText.ClearBox(0, 0);
                 class MessageFiles *messageFiles = &gMessageFiles;
                 if (mSelectedIndex < mSignCount) {
-                    mLabelText.PrintText(0, 0x28, 7, 1, messageFiles->GetMessage(0x1000104, 0x26), 1);
+                    mLabelText.PrintText(0, 0x28, 7, 1, messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x26), 1);
                 } else {
-                    mLabelText.PrintText(0, 0x28, 7, 1, messageFiles->GetMessage(0x1000104, 0x29), 1);
+                    mLabelText.PrintText(0, 0x28, 7, 1, messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x29), 1);
                 }
 // the next step (SIGN_MEMO_LIST_STEP_DECIDE) and the row count of the copied rectangle
                 s32 nextStep = 3;
@@ -369,22 +370,22 @@ void CSignMemoListState::InitTexts() {
     const void *prompt;
     CBGText *labelTextAgain;
 
-    gCurrentSignMemoContext->LoadMessageFile(0x1000104);
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
+    gCurrentSignMemoContext->LoadMessageFile(MESSAGE_FILE_SIGN_MEMO);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, TEXT_PALETTE_FILE_WHITE);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
     mSignText.SetupBg(2, 4, 3);
     signText = &mSignText;
     signText->InitBoxes(1);
-    mSignText.InitBox(0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, 0x1000115, 0);
+    mSignText.InitBox(0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, FONT_FILE_15, 0);
     mLabelText.SetupBg(2, 5, 3);
     labelText = &mLabelText;
     labelText->InitBoxes(3);
-    mLabelText.InitBox(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
-    mLabelText.InitBox(1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
-    prompt = gMessageFiles.GetMessage(0x1000104, 0x25);
+    mLabelText.InitBox(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, FONT_FILE_15, 0);
+    mLabelText.InitBox(1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, FONT_FILE_15, 0);
+    prompt = gMessageFiles.GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x25);
     labelTextAgain = &mLabelText;
     labelTextAgain->PrintText(1, 0x33, 7, 3, prompt, 1);
-    mLabelText.InitBox(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
+    mLabelText.InitBox(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, FONT_FILE_15, 0);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xc | 0x4400;
 }
 
@@ -501,17 +502,18 @@ void CSignMemoListState::PrintSelectedTexts(s32 entryIndex) {
         if (pokemonId == 0) {
             pokemonId = gSaveData.GetMultiPartnerPokemonId();
         }
-        message = messageFiles->GetMessage(0x100010c, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber);
+        message =
+            messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber);
         mLabelText.ClearBox(2, 0);
         CopyUppercase((s8 *) message, upperName, -1);
         mLabelText.PrintText(2, 0x2c, 5, 1, upperName, 1);
         s32 canEdit = (gCurrentSignMemoContext->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
         if (canEdit == 1) {
-            message = messageFiles->GetMessage(0x1000104, 0x26);
+            message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x26);
             mLabelText.ClearBox(0, 0);
             mLabelText.PrintText(0, 0x28, 6, 1, message, 1);
         }
-        message = messageFiles->GetMessage(0x1000104, gSignMemoParamTable.GetMessageIndex(signIndex));
+        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, gSignMemoParamTable.GetMessageIndex(signIndex));
         mSignText.ClearBox(0, 0);
         mSignText.PrintText(0, 0x80, 0, 1, message, 1);
         return;
@@ -520,8 +522,8 @@ void CSignMemoListState::PrintSelectedTexts(s32 entryIndex) {
     if (canEdit == 1) {
         mLabelText.ClearBox(2, 0);
         mSignText.ClearBox(0, 0);
-        mSignText.PrintText(0, 0x80, 0, 1, messageFiles->GetMessage(0x1000104, 0x28), 1);
-        message = messageFiles->GetMessage(0x1000104, 0x29);
+        mSignText.PrintText(0, 0x80, 0, 1, messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x28), 1);
+        message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x29);
         mLabelText.ClearBox(0, 0);
         mLabelText.PrintText(0, 0x28, 6, 1, message, 1);
     }

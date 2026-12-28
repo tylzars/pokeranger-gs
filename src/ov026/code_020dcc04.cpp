@@ -36,6 +36,7 @@
 #include "sound_ids.h"
 #include "code_02074a94.h"
 #include "code_02079c48.h"
+#include "message_files.h"
 
 // CMultiPlayQuestStartScene::mState
 #define QUEST_START_STATE_START 0
@@ -86,7 +87,7 @@ void CMultiPlayQuestStartScene::InitGraphics() {
 
 void CMultiPlayQuestStartScene::ReleaseResource() {
     mMenuManager.Release();
-    mMessages->Unload(0x10000f4);
+    mMessages->Unload(MESSAGE_FILE_MULTI_QUEST_TITLES);
     ReleaseMenuResource();
 }
 
@@ -155,15 +156,16 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     SetCurrentHeap(heap);
     LoadSoundGroup(GRP_EVE_POSEBOY_01);
     LoadSoundGroup(GRP_EVE_POSEGIRL_01);
-    mMessages->FindOrLoad(0x1000112);
-    mMessages->FindOrLoad(0x10000f4);
+    mMessages->FindOrLoad(MESSAGE_FILE_COMMU_FIELD);
+    mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_TITLES);
     mMenuManager.StartLoadMenu(0, 0x138c, 0x1500, 0x1800, 0, 1, 0);
     paletteSrc = ((GetMultiQuestKind(mQuestId) << 1) * 4 << 2) + HW_BG_PLTT;
     MIi_CpuCopy32((void *) paletteSrc, (void *) HW_BG_PLTT, 0x20);
-    mMenuManager.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 5, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 6, 1, FONT_FILE_15, -1, -1);
     mMenuManager.SetComponentPosition(0, 5, 0x28, 0x39);
-    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f4, mQuestId), 0x58, 0, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_TITLES, mQuestId), 0x58, 0, 1, 1,
+                                FALSE);
     s32 timeLimit = gCommuQuestTable.GetQuest(mQuestId)->mTimeLimit;
     s32 seconds = timeLimit / 100 * 60 + timeLimit % 100;
     mTimeCounter = new CAnimatedTimeCounter(&mMenuManager, 0, 0, 1, 0, 2, 3, 0, seconds, 60);
@@ -365,16 +367,16 @@ void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 
     const char *prefix;
     char *iconGap;
 
-    prefix = mMessages->GetMessage(0x1000112, 8);
+    prefix = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, 8);
     iconGap = "            ";
     if (pokemonId == 0) {
-        kindText = mMessages->GetMessage(0x1000112, targetKind + 5);
+        kindText = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + 5);
         mMenuManager.SetExtObjVisible(0, 7, FALSE);
         mMenuManager.SetButtonVisible(0, 9, FALSE);
     } else {
         s32 iconOffset;
 
-        kindText = mMessages->GetMessage(0x1000112, targetKind + 2);
+        kindText = mMessages->GetMessage(MESSAGE_FILE_COMMU_FIELD, targetKind + 2);
         mMenuManager.SetExtObjVisible(0, 7, TRUE);
         mMenuManager.SetButtonVisible(0, 9, TRUE);
         iconOffset = gPokeParamTable.GetEntry(pokemonId)->mIconNumber << 2;
@@ -396,7 +398,7 @@ void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 
                 } else {
                     OS_SPrintf(line, "%s%s%d%s%s", prefix, " ", targetCount, iconGap, "!");
                 }
-                mTargetIconX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) line, 0) / 2 + 0x60;
+                mTargetIconX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) line, 0) / 2 + 0x60;
                 mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0xc4, 1);
                 mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0xc4, 1);
                 OS_SPrintf(text, "%s", line);
@@ -414,14 +416,14 @@ void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 
                     s32 textWidth;
 
                     OS_SPrintf(line, "%s%s%d%s%s%s", prefix, " ", targetCount, iconGap, kindText, "!");
-                    textWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) line, 0);
+                    textWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) line, 0);
                     OS_SPrintf(kindCopy, "%s", kindText);
                     mTargetIconX = textWidth / 2 + 0x60 -
-                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) kindCopy, 0);
+                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) kindCopy, 0);
                 } else {
                     OS_SPrintf(line, "%s%s%d%s%s", prefix, " ", targetCount, iconGap, "!");
                     mTargetIconX =
-                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) line, 0) / 2 + 0x60;
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) line, 0) / 2 + 0x60;
                 }
                 mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0xc4, 1);
                 mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0xc4, 1);
@@ -439,14 +441,14 @@ void CMultiPlayQuestStartScene::BuildTargetText(char *text, s32 targetKind, s32 
                     s32 textWidth;
 
                     OS_SPrintf(line, "%s%s%d%s%s%s", prefix, " ", targetCount, iconGap, kindText, "!");
-                    textWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) line, 0);
+                    textWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) line, 0);
                     OS_SPrintf(kindCopy, "%s", kindText);
                     mTargetIconX = textWidth / 2 + 0x60 -
-                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) kindCopy, 0);
+                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) kindCopy, 0);
                 } else {
                     OS_SPrintf(line, "%s%s%d%s%s", prefix, " ", targetCount, iconGap, "!");
                     mTargetIconX =
-                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) line, 0) / 2 + 0x60;
+                        NNSi_G2dFontGetStringWidth(gFonts.FindFont(FONT_FILE_15), -1, (u8 *) line, 0) / 2 + 0x60;
                 }
                 mMenuManager.StartComponentMove(0, 7, mTargetIconX, 0xc4, 1);
                 mMenuManager.StartComponentMove(0, 9, mTargetIconX, 0xc4, 1);

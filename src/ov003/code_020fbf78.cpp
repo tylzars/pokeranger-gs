@@ -39,6 +39,7 @@
 #include "sound_ids.h"
 #include "upper_screen_base.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 struct CapturePokemonParam;
 
@@ -129,8 +130,8 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
                 gMessageWindow.LoadReleaseButton();
                 gBinaryFileLoadManage->SetAsync(1, "CaptureCheckReleaseState.cpp", 0xee, __FUNCTION__);
-                mMessageFile = gMessageFiles.FindOrLoad(0x10000e9);
-                mRecoveryMessageFile = gMessageFiles.FindOrLoad(0x100010e);
+                mMessageFile = gMessageFiles.FindOrLoad(MESSAGE_FILE_CAPTURE_RESULT);
+                mRecoveryMessageFile = gMessageFiles.FindOrLoad(MESSAGE_FILE_FIELD_SYSTEM);
                 mReleaseFrames = 0;
                 mReleaseState = CAPTURE_RELEASE_STATE_LOAD_MESSAGE;
             }
@@ -140,7 +141,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 if (gCurrentCaptureContext->IsSkyCapture() == FALSE) {
                     SetBgOffset(1, 0, 0);
                 }
-                gMessageWindow.StartMessage(0x10000e9, 0x24, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x24, 0, 1, 0, FALSE, 1, FALSE);
                 mPokemonActor->Enable();
                 mReleaseFrames = 0;
                 mReleaseState = CAPTURE_RELEASE_STATE_ASK_PARTY;
@@ -176,7 +177,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 gMessageWindow.LoadYesNoButton();
             }
             if (mReleaseFrames == 20) {
-                gMessageWindow.StartMessage(0x10000e9, 0x25, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x25, 0, 1, 0, FALSE, 1, FALSE);
                 mReleaseFrames = 0;
                 mReleaseState = CAPTURE_RELEASE_STATE_ASK_RECOVER;
             }
@@ -298,7 +299,7 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
                 }
                 if (mReleaseFrames == 0xa) {
                     mMoveOffStep = CAPTURE_MOVE_OFF_STEP_START;
-                    gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, FALSE, 1, FALSE);
+                    gMessageWindow.StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x19, 0, 1, 0, FALSE, 1, FALSE);
                     mRecoveryStep = CAPTURE_RECOVERY_STEP_MOVE_OFF;
                 }
             }

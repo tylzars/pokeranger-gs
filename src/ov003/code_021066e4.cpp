@@ -35,6 +35,7 @@
 #include "sound_ids.h"
 #include "upper_screen_base.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 struct CapturePokemonParam;
 
@@ -153,7 +154,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     for (u32 fileIndex = 0; fileIndex < 2; fileIndex++) {
         mLoadingMessageFiles[fileIndex] = NULL;
     }
-    struct LoadedMessageFile *messageFile = gMessageFiles.FindOrLoad(0x100010c);
+    struct LoadedMessageFile *messageFile = gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     if (messageFile->TryFinishLoad() == FALSE) {
         mLoadingMessageFiles[0] = messageFile;
     }
@@ -162,7 +163,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
         mLoadingMessageFiles[1] = messageFile;
     }
     mMessage.SetupActor(actorDataManage);
-    mMessage.InitText(0x1000115, 0);
+    mMessage.InitText(FONT_FILE_15, 0);
     SetupSkyCapture(skyContext->mCaptureContext);
     gSoundManager.LoadSeqGroup(GRP_FAN_ENCOUNT_01);
     gSoundManager.StartSeq(SEQ_FAN_ENCOUNT_01, 0);
@@ -433,9 +434,9 @@ void CSkyCaptureBeforeState::ShowCaptureMessage() {
             messageText = messageFiles->GetMessage(0x1000000, 0x13);
         }
     }
-    nameText = messageFiles->GetMessage(0x100010c, browserNumber);
+    nameText = messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, browserNumber);
     if (groupTable->mGroups[0].mPokemonCount > 1) {
-        nameText = messageFiles->GetMessage(0x100010c, 0x1f0);
+        nameText = messageFiles->GetMessage(MESSAGE_FILE_POKEMON_NAMES, 0x1f0);
     }
     switch (gSaveData.GetLanguage()) {
         case 1:

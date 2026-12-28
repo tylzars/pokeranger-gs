@@ -33,6 +33,7 @@
 #include "upper_screen_base.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CCaptureAddBrowserState gCaptureAddBrowserState;
 
@@ -99,7 +100,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                 mObjFiles.UnloadPaletteFile();
                 mCell.mFiles = &mObjFiles;
                 mCell.SetAnimation(0, 0x1000, 0);
-                mMessageFile = gMessageFiles.FindOrLoad(0x10000e9);
+                mMessageFile = gMessageFiles.FindOrLoad(MESSAGE_FILE_CAPTURE_RESULT);
                 gSoundManager.StartSeqArc(SE_CAP_NEWPOKEGET_01);
                 SetState(CAPTURE_ADD_BROWSER_STATE_OPEN_MESSAGE);
             }
@@ -109,9 +110,9 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                 if (gCurrentCaptureContext->IsSkyCapture() == FALSE) {
                     SetBgOffset(1, 0, 0);
                 }
-                gMessageWindow.StartMessage(0x10000e9, 0x26, 0, 1, 0, FALSE, 0, FALSE);
-                InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-                mText->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
+                gMessageWindow.StartMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x26, 0, 1, 0, FALSE, 0, FALSE);
+                InitObjTextBox(mText, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, FONT_FILE_15, 0, 0);
+                mText->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x23), 1);
                 SetState(CAPTURE_ADD_BROWSER_STATE_MESSAGE);
                 context->SetBlinkMode(CAPTURE_BLINK_BLINKING);
             }
@@ -194,7 +195,7 @@ void CCaptureAddBrowserState::Leave(CCaptureContext *context) {
     }
     mObjFiles.UnloadCellFile();
     mObjFiles.UnloadAnimFile();
-    gMessageFiles.Unload(0x10000e9);
+    gMessageFiles.Unload(MESSAGE_FILE_CAPTURE_RESULT);
 }
 
 s32 CCaptureAddBrowserState::UpdateAfterVBlank() {

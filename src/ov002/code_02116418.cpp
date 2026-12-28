@@ -45,6 +45,7 @@
 #include "ov002/code_020f88ac.h"
 #include "sound_ids.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CReleaseScene::CReleaseScene() {
     SoundManager *soundManager = &gSoundManager;
@@ -100,7 +101,7 @@ void CReleaseScene::LoadResource() {
     mSlotCount = 0;
     mState = RELEASE_STATE_SELECT;
     mLeavingCount = 0;
-    gMessageFiles.FindOrLoad(0x10000e3);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_RELEASE);
     for (s32 slot = 0; slot < 8; slot++) {
         mSelectedObjectIds[slot] = 0;
         mPokemonIds[slot] = 0;
@@ -109,9 +110,9 @@ void CReleaseScene::LoadResource() {
     CreatePokemonActors();
     CreateUiActors();
     if (mPartyCount > 0) {
-        gMessageWindow.StartMessage(0x10000e3, 1, 0, 1, 0, FALSE, 1, FALSE);
+        gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, 1, 0, 1, 0, FALSE, 1, FALSE);
     } else {
-        gMessageWindow.StartMessage(0x10000e3, 3, 0, 1, 0, FALSE, 1, FALSE);
+        gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, 3, 0, 1, 0, FALSE, 1, FALSE);
     }
     for (s32 partySlot = 0; partySlot < 8; partySlot++) {
         pokemonId = gSaveData.GetPartyPokemonId(partySlot, -1);

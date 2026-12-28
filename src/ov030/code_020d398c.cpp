@@ -35,6 +35,7 @@
 #include "code_02074a94.h"
 #include "code_02079c48.h"
 #include "code_02081844.h"
+#include "message_files.h"
 
 CSignMemoNewState::CSignMemoNewState() {}
 
@@ -118,9 +119,9 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             pokemonId = gSignMemoParamTable.GetPokemonId(memoContext->mSignIndex);
             if (pokemonId > 0) {
                 gMessageWindow.SetMessageParam(0, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber);
-                gMessageWindow.StartMessage(0x1000104, 0x23, 0, 1, 0, TRUE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x23, 0, 1, 0, TRUE, 1, FALSE);
             } else {
-                gMessageWindow.StartMessage(0x1000104, 0x24, 0, 1, 0, TRUE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x24, 0, 1, 0, TRUE, 1, FALSE);
             }
             self->mState = SIGN_MEMO_STEP_RESULT_MESSAGE;
             return;
@@ -181,14 +182,14 @@ void CSignMemoNewState::PrintResultTexts() {
     CBGText *text;
     const void *message;
 
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, TEXT_PALETTE_FILE_WHITE);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
     text = new CBGText();
     text->SetupBg(2, 6, 3);
     text->InitBoxes(1);
-    text->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
-    message =
-        messageFiles->GetMessage(0x1000104, gSignMemoParamTable.GetMessageIndex(gSignMemoContextObject.mSignIndex));
+    text->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, FONT_FILE_15, 0);
+    message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO,
+                                       gSignMemoParamTable.GetMessageIndex(gSignMemoContextObject.mSignIndex));
     text->PrintText(0, 0x80, 0, 1, message, 1);
     delete text;
 }

@@ -28,6 +28,7 @@
 #include "main/oam_entry.h"
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 CSubMap002Scene::CSubMap002Scene() {
     gSoundManager.ResetToMenuGroup();
@@ -113,8 +114,8 @@ void CSubMap002Scene::LoadResource() {
     mSelectedIndex = -1;
     mPressedIndex = -1;
     MessageFiles *messages = &gMessageFiles;
-    messages->FindOrLoad(0x10000e7);
-    messages->FindOrLoad(0x100010a);
+    messages->FindOrLoad(MESSAGE_FILE_STYLER_UPGRADE);
+    messages->FindOrLoad(MESSAGE_FILE_PLACE_NAMES);
     mMenuManager.Init(1, 0);
     mMenuManager.StartLoadMenu(0, 0x137c, 0x2220, 0x3000, 0, 1, 0);
     mHidesFirstAreas = gSaveData.GetSaveValue(1);
@@ -138,8 +139,8 @@ void CSubMap002Scene::LoadResource() {
             }
         }
     }
-    mMenuManager.InitLabelTextBox(0, 12, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 13, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 12, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 13, 1, FONT_FILE_15, -1, -1);
     s32 areaButtons[7] = {4, 5, 6, 8, 7, 9, 10};
     u16 mapId = gSaveData.GetBlock()->mMapId;
     s32 areaNumber = gFieldMapDataManage.GetRow(mapId)->mAreaNumber;
@@ -153,13 +154,15 @@ void CSubMap002Scene::LoadResource() {
         if (gSaveData.GetPlayerSex() == 1) {
             mMenuManager.SetButtonAnimation(0, 14, 1);
         }
-        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x100010a, regionNumber), 52, 6, 7, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 52, 6, 7, 1,
+                                    FALSE);
         if (mShowsPokemonDetail == 0) {
-            mMenuManager.PrintLabelText(0, 13, messages->GetMessage(0x100010a, areaNumber + 13), 52, 6, 1, 1, FALSE);
+            mMenuManager.PrintLabelText(0, 13, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 13), 52, 6,
+                                        1, 1, FALSE);
         }
     } else {
         mMenuManager.SetButtonVisible(0, 14, FALSE);
-        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x100010a, 3), 52, 6, 7, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, 3), 52, 6, 7, 1, FALSE);
     }
     if (mShowsPokemonDetail == 0) {
         mMarkerScreen.Init(1);
@@ -170,12 +173,12 @@ void CSubMap002Scene::LoadResource() {
         } else {
             gBrowserTable.Load(0x9b5);
         }
-        messages->FindOrLoad(0x10000e4);
-        messages->FindOrLoad(0x100010c);
-        messages->FindOrLoad(0x1000106);
-        messages->FindOrLoad(0x1000108);
-        messages->FindOrLoad(0x1000109);
-        messages->FindOrLoad(0x100003d);
+        messages->FindOrLoad(MESSAGE_FILE_BROWSER_LABELS);
+        messages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
+        messages->FindOrLoad(MESSAGE_FILE_ASSIST_KINDS);
+        messages->FindOrLoad(MESSAGE_FILE_FIELD_MOVES);
+        messages->FindOrLoad(MESSAGE_FILE_ASSIST_RATES);
+        messages->FindOrLoad(MESSAGE_FILE_BROWSER_CAPTURE_HINTS);
         mPokemonDetail.Init();
         s32 pokemonId = gSaveData.GetSceneArg(5);
         mPokemonDetail.InitContents();
@@ -331,6 +334,8 @@ void CSubMap002Scene::UpdateAreaButtons() {
     s32 regionNumber = gFieldMapDataManage.GetRow(mapId)->mRegionNumber;
     mMenuManager.ClearLabel(0, 0xc, 0);
     mMenuManager.ClearLabel(0, 0xd, 0);
-    (&mMenuManager)->PrintLabelText(0, 0xc, msg->GetMessage(0x100010a, regionNumber), 0x34, 6, 7, 1, FALSE);
-    (&mMenuManager)->PrintLabelText(0, 0xd, (msg->GetMessage(0x100010a, areaNumber + 0xd)), 0x34, 6, 1, 1, FALSE);
+    (&mMenuManager)
+        ->PrintLabelText(0, 0xc, msg->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 0x34, 6, 7, 1, FALSE);
+    (&mMenuManager)
+        ->PrintLabelText(0, 0xd, (msg->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 0xd)), 0x34, 6, 1, 1, FALSE);
 }

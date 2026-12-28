@@ -43,6 +43,7 @@
 #include "upper_screen_base.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 struct PokeParam;
 
@@ -108,13 +109,13 @@ void CaptureCommuNotice::Init() {
     }
     text = &mText;
     text->InitBoxes(3);
-    gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xf, 0x1000117);
+    gPaletteFiles.UploadRowByFileId(TRUE, 0, 0xf, TEXT_PALETTE_FILE_WHITE);
     oamStart = 0x50;
     charIndex = 0x10c;
     boxY = 0x60;
     for (box = 0; box < 3; box++) {
         InitObjTextBox(&mText, box, 0, (oamStart << 3) + 0x7000000, 0x1c, 2, 0x10, boxY, charIndex, -1, 2, 0xf,
-                       0x1000115, 0, 0);
+                       FONT_FILE_15, 0, 0);
         oamStart += mText.mObjBoxes[box].mOamCount;
         textBox = &mText.mBoxes[box];
         boxText = &mText;
@@ -186,7 +187,7 @@ void CaptureCommuNotice::PrintPlayerMessage(s32 box, s32 playerIndex) {
     char buffer[72];
 
     playerName = gCommuDataManager->GetPlayerName(playerIndex);
-    OS_SPrintf(buffer, gCommuNoticeNameFormat, playerName, gMessageFiles.GetMessage(0x1000001, 1));
+    OS_SPrintf(buffer, gCommuNoticeNameFormat, playerName, gMessageFiles.GetMessage(MESSAGE_FILE_COMMU_NOTICES, 1));
     text = &mText;
     text->PrintText(box, 0x70, 0, 1, buffer, 1);
 }
@@ -256,7 +257,7 @@ void CCaptureBeforeState::Leave(CCaptureContext *context) {
     bgControl.SetControl(&bgParams);
     reg_G2_BG1OFS = 0;
     gMessageFiles.Unload(0x1000000);
-    gMessageFiles.Unload(0x100010c);
+    gMessageFiles.Unload(MESSAGE_FILE_POKEMON_NAMES);
     if (context->IsSinglePlay() != FALSE) {
         gMessageWindow.Init(1, MESSAGE_SOUND_SET_CAPTURE, 1);
     }
@@ -405,12 +406,12 @@ void CCaptureBeforeState::PrintCaptureMessage(CCaptureContext *context) {
     char buffer[128];
 
     gMessageFiles.FindOrLoad(0x1000000);
-    gMessageFiles.FindOrLoad(0x100010c);
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000117);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_WHITE);
     bgText = new CBGText;
     bgText->SetupBg(2, 1, 3);
     bgText->InitBoxes(1);
-    bgText->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
+    bgText->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, FONT_FILE_15, 0);
     pokemonManage = gCapturePokemonManage;
     browserNumber = gPokeParamTable.GetEntry((pokemonManage->GetActor(0))->mPokemonId)->mBrowserNumber;
     messages = &gMessageFiles;
@@ -424,9 +425,9 @@ void CCaptureBeforeState::PrintCaptureMessage(CCaptureContext *context) {
             messageText = messages->GetMessage(0x1000000, 0x13);
         }
     }
-    nameText = messages->GetMessage(0x100010c, browserNumber);
+    nameText = messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, browserNumber);
     if (pokemonManage->CountPokemonLeft() > 1) {
-        nameText = messages->GetMessage(0x100010c, 0x1f0);
+        nameText = messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, 0x1f0);
     }
     switch (gSaveData.GetLanguage()) {
         case 1:

@@ -23,6 +23,7 @@
 #include "code_02074a94.h"
 #include "code_02079c48.h"
 #include "code_02081844.h"
+#include "message_files.h"
 
 CSignMemoOverwriteState gSignMemoOverwriteState;
 
@@ -89,7 +90,7 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             if (fader->IsFading(0) != 0) {
                 return;
             }
-            gMessageWindow.StartMessage(0x1000104, 0x22, 0, 1, 0, TRUE, 1, FALSE);
+            gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x22, 0, 1, 0, TRUE, 1, FALSE);
             mState = SIGN_MEMO_STEP_RESULT_MESSAGE;
             break;
         case SIGN_MEMO_STEP_RESULT_MESSAGE:
@@ -187,20 +188,20 @@ void CSignMemoOverwriteState::PrintResultTexts() {
     const void *newCaption;
 
     messageFiles = &gMessageFiles;
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, 0x1000117);
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xe, TEXT_PALETTE_FILE_WHITE);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xf, TEXT_PALETTE_FILE_GRAY);
     text = new CBGText();
     text->SetupBg(2, 6, 3);
     text->InitBoxes(1);
-    text->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
-    signMessage =
-        messageFiles->GetMessage(0x1000104, gSignMemoParamTable.GetMessageIndex((*&gSignMemoContextObject).mSignIndex));
+    text->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, FONT_FILE_15, 0);
+    signMessage = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO,
+                                           gSignMemoParamTable.GetMessageIndex((*&gSignMemoContextObject).mSignIndex));
     text->PrintText(0, 0x80, 0, 1, signMessage, 1);
-    text->InitBox(0, 0x10, 2, 0x10, 5, 0x41, -1, 0, 0xe, 0x1000115, 0);
-    oldCaption = messageFiles->GetMessage(0x1000104, 0x27);
+    text->InitBox(0, 0x10, 2, 0x10, 5, 0x41, -1, 0, 0xe, FONT_FILE_15, 0);
+    oldCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x27);
     text->PrintText(0, 0x40, 2, 1, oldCaption, 1);
-    text->InitBox(0, 0x10, 2, 0, 5, 0x61, -1, 0, 0xe, 0x1000115, 0);
-    newCaption = messageFiles->GetMessage(0x1000104, 0x2a);
+    text->InitBox(0, 0x10, 2, 0, 5, 0x61, -1, 0, 0xe, FONT_FILE_15, 0);
+    newCaption = messageFiles->GetMessage(MESSAGE_FILE_SIGN_MEMO, 0x2a);
     text->PrintText(0, 0x40, 2, 1, newCaption, 1);
     delete text;
 }

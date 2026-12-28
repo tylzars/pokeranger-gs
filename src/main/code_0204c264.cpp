@@ -40,6 +40,7 @@
 #include "code_02074a94.h"
 #include "mi_memory.h"
 #include "code_0206c0ec.h"
+#include "message_files.h"
 
 s32 gCommuMapRight = 254;
 s32 gCommuMapLeft = 105;
@@ -187,7 +188,7 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
         case COMMU_UPPER_STEP_LOAD_MESSAGES: {
             s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            mKindIconNumbers[4] = (s32) gMessageFiles.FindOrLoad(0x1000112);
+            mKindIconNumbers[4] = (s32) gMessageFiles.FindOrLoad(MESSAGE_FILE_COMMU_FIELD);
             mLoadStep = COMMU_UPPER_STEP_WAIT_MESSAGES;
             gHeaps.SetCurrent(heapIndex);
         }
@@ -252,7 +253,7 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
                     mGaugeEndButtons[i] = (CMenuButton *) menu->FindComponent(gCommuGaugeButtonIds[i * 2 + 1]);
                     mGaugeButtons[i]->mCell.mPriority = 2;
                     mGaugeEndButtons[i]->mCell.mPriority = 2;
-                    mMenuManager->InitLabelTextBox(1, gCommuNameLabelIds[i], i, 0x1000115, -1, -1);
+                    mMenuManager->InitLabelTextBox(1, gCommuNameLabelIds[i], i, FONT_FILE_15, -1, -1);
                     mMapButtons[i] = (CMenuButton *) menu->FindComponent(gCommuPlayerMapIconIds[i]);
                     mMapButtons[i]->mCell.mPriority = 2;
                     mMapButtons[i]->mVisible = FALSE;
@@ -332,7 +333,7 @@ CFieldPlayer *CFieldContext::GetPlayer(s32 index) {
 }
 
 void CCommuFieldUpperNormal::ReleaseScreen() {
-    gMessageFiles.Unload(0x1000112);
+    gMessageFiles.Unload(MESSAGE_FILE_COMMU_FIELD);
     if (mMap) {
         mMap->Release();
     }

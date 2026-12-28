@@ -36,6 +36,7 @@
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CFieldChargeState::CFieldChargeState() {}
 
@@ -67,10 +68,10 @@ void CFieldChargeState::Enter(CFieldContext *contextArg) {
     gaugeMax = context->GetPlayerGaugeMax(-1);
     windowPosition = 1;
     if (gauge >= gaugeMax) {
-        messageWindow->StartMessage(0x100010e, 0x18, 0, windowPosition, 0, TRUE, 1, FALSE);
+        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x18, 0, windowPosition, 0, TRUE, 1, FALSE);
         nextState = CHARGE_STATE_WAIT_REFUSAL;
     } else {
-        messageWindow->StartMessage(0x100010e, 0x17, 0, windowPosition, 0, TRUE, 1, FALSE);
+        messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x17, 0, windowPosition, 0, TRUE, 1, FALSE);
         nextState = CHARGE_STATE_WAIT_CHOICE;
     }
     mState = nextState;
@@ -210,7 +211,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mPlayerGauge->IsValueEffectPlaying() != 0) {
                 return;
             }
-            messageWindow->StartMessage(0x100010e, 0x19, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x19, 0, 1, 0, TRUE, 1, FALSE);
             context->SetGauge((u8) (mNewGaugeValue > 0xff ? 0xff : mNewGaugeValue), -1);
             mPokemon->Enable();
             mActor->Disable();

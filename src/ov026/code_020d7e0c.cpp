@@ -32,6 +32,7 @@
 #include "main/oam_entry.h"
 #include "sound_ids.h"
 #include "code_02079d64.h"
+#include "message_files.h"
 
 CMultiPlayLevelUpScene::CMultiPlayLevelUpScene() : CMultiPlayMenuScene(TRUE), mPokemonId(-1), mPartnerIndex(0) {
     mSelectedRow = LEVEL_UP_ROW_NONE;
@@ -113,7 +114,7 @@ void CMultiPlayLevelUpScene::LoadMenuResource() {
     self->LoadSoundGroup(GRP_COM_SYSTEM);
     self->LoadSoundGroup(GRP_MENU_SYSTEM);
     self->StartSeqIfStopped(GRP_BGM_MENU, SEQ_BGM_MENU);
-    self->mMessages->FindOrLoad(0x10000fe);
+    self->mMessages->FindOrLoad(MESSAGE_FILE_PARTNER_MENU);
     self->mMenuManager.StartLoadMenu(0, 0x13b0, 0x3350, 0x1000, 0, 1, 0);
     pokemonId = gSaveData.GetSceneArg(0);
     self->mPokemonId = pokemonId;
@@ -194,20 +195,20 @@ void CMultiPlayLevelUpScene::ReleaseMenuResource() {
 }
 
 void CMultiPlayLevelUpScene::InitTextBoxes() {
-    mMenuManager.InitLabelTextBox(0, 0x23, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x24, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x25, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x26, 3, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x27, 4, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x28, 5, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x29, 6, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x23, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x24, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x25, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x26, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x27, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x28, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x29, 6, FONT_FILE_15, -1, -1);
 }
 
 void CMultiPlayLevelUpScene::PrintHeadings() {
-    mMenuManager.PrintLabelText(0, 0x23, mMessages->GetMessage(0x10000fe, 0x20), 0, 0, 3, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 0x24, mMessages->GetMessage(0x10000fe, 2), 0, 0, 0xb, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000fe, 5), 0, 0, 0xb, 0, FALSE);
-    mMenuManager.PrintLabelText(0, 0x26, mMessages->GetMessage(0x10000fe, 4), 0, 0, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x23, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x20), 0, 0, 3, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x24, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 2), 0, 0, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 5), 0, 0, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x26, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 4), 0, 0, 0xb, 0, FALSE);
 }
 
 void CMultiPlayLevelUpScene::UpdateMenu() {
@@ -598,12 +599,14 @@ void CMultiPlayLevelUpScene::RefreshRows() {
 
     for (i = 0; i < 3; i++) {
         if (i == mSelectedRow) {
-            mMenuManager.PrintLabelText(0, i + 0x24, mMessages->GetMessage(0x10000fe, gLevelUpRowMessageIds[i]), 0, 0,
-                                        5, 0, FALSE);
+            mMenuManager.PrintLabelText(0, i + 0x24,
+                                        mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, gLevelUpRowMessageIds[i]), 0,
+                                        0, 5, 0, FALSE);
             mMenuManager.QueueScreenCopy(0, i + 4);
         } else {
-            mMenuManager.PrintLabelText(0, i + 0x24, mMessages->GetMessage(0x10000fe, gLevelUpRowMessageIds[i]), 0, 0,
-                                        0xb, 0, FALSE);
+            mMenuManager.PrintLabelText(0, i + 0x24,
+                                        mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, gLevelUpRowMessageIds[i]), 0,
+                                        0, 0xb, 0, FALSE);
             mMenuManager.QueueScreenCopy(0, i + 7);
         }
         canRaise = CanRaiseLevel(i);
@@ -646,12 +649,15 @@ void CMultiPlayLevelUpScene::PrintGuide() {
     if (row == LEVEL_UP_ROW_NONE) {
         cursorIndex = mCursorIndex;
         if (cursorIndex == LEVEL_UP_CURSOR_RESET) {
-            mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(0x10000fe, 0x24), 0, 0, 0xb, 0, FALSE);
+            mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x24), 0, 0, 0xb, 0,
+                                        FALSE);
         } else if (cursorIndex == LEVEL_UP_CURSOR_APPLY) {
-            mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(0x10000fe, 0x25), 0, 0, 0xb, 0, FALSE);
+            mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x25), 0, 0, 0xb, 0,
+                                        FALSE);
         }
     } else {
-        mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(0x10000fe, row + 0x1d), 0, 0, 0xb, 0, FALSE);
+        mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, row + 0x1d), 0, 0, 0xb, 0,
+                                    FALSE);
     }
     mPromptKind = LEVEL_UP_PROMPT_NONE;
 }
@@ -669,7 +675,8 @@ void CMultiPlayLevelUpScene::PrintPromptMessage(s32 promptKind) {
     } else {
         messageIndex = 0x23;
     }
-    mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(0x10000fe, messageIndex), 0, 0, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x29, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, messageIndex), 0, 0, 0xb, 0,
+                                FALSE);
 }
 
 BOOL CMultiPlayLevelUpScene::CanRaiseLevel(s32 row) {
@@ -886,7 +893,8 @@ void CMultiPlayLevelUpScene::RefreshBottomButtons() {
             } else {
                 mMenuManager.QueueScreenCopy(0, 0);
             }
-            mMenuManager.PrintLabelText(0, 0x27, mMessages->GetMessage(0x10000fe, 0x22), 0x28, resetTextY, 1, 1, FALSE);
+            mMenuManager.PrintLabelText(0, 0x27, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x22), 0x28,
+                                        resetTextY, 1, 1, FALSE);
             mDrawnResetPressed = mIsResetPressed;
         }
         if (mNeedsButtonRedraw != FALSE || mIsApplyPressed != mDrawnApplyPressed) {
@@ -899,7 +907,8 @@ void CMultiPlayLevelUpScene::RefreshBottomButtons() {
             } else {
                 menuManager->QueueScreenCopy(0, 2);
             }
-            mMenuManager.PrintLabelText(0, 0x28, mMessages->GetMessage(0x10000fe, 0x17), 0x28, applyTextY, 1, 1, FALSE);
+            mMenuManager.PrintLabelText(0, 0x28, mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0x17), 0x28,
+                                        applyTextY, 1, 1, FALSE);
             mDrawnApplyPressed = mIsApplyPressed;
         }
         mMenuManager.SetButtonVisible(0, 6, FALSE);

@@ -26,6 +26,7 @@
 #include "main/code_020620e8.h"
 #include "main/oam_entry.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 CQuestScene::CQuestScene() {
     gSoundManager.ResetToMenuGroup();
@@ -131,12 +132,12 @@ void CQuestScene::InitGraphics() {
 
 void CQuestScene::LoadResource() {
     MessageFiles *messages = &gMessageFiles;
-    messages->FindOrLoad(0x1000100);
-    messages->FindOrLoad(0x1000101);
-    messages->FindOrLoad(0x1000102);
-    messages->FindOrLoad(0x1000103);
-    messages->FindOrLoad(0x100010a);
-    messages->FindOrLoad(0x100010b);
+    messages->FindOrLoad(MESSAGE_FILE_QUEST_REQUESTS);
+    messages->FindOrLoad(MESSAGE_FILE_QUEST_MENU);
+    messages->FindOrLoad(MESSAGE_FILE_QUEST_PROGRESS);
+    messages->FindOrLoad(MESSAGE_FILE_QUEST_TITLES);
+    messages->FindOrLoad(MESSAGE_FILE_PLACE_NAMES);
+    messages->FindOrLoad(MESSAGE_FILE_NPC_NAMES);
     mState = QUEST_SCENE_STATE_FADE_IN;
     mListKind = QUEST_LIST_ALL;
     mSelectedQuest = 0;
@@ -157,22 +158,22 @@ void CQuestScene::LoadResource() {
     mIconFiles = mMenuManager.LoadObjFiles(1, iconFileOffset + 0xd96, iconFileOffset + 0xd95, iconFileOffset + 0xd97,
                                            iconFileOffset + 0xd98, 1, 1);
     mMenuManager.SetExtObjAnimation(1, 1, mIconFiles, 0);
-    mMenuManager.InitLabelTextBox(0, 14, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 9, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 10, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 11, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 12, 3, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 13, 4, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 14, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 9, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 10, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 11, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 12, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 13, 4, FONT_FILE_15, -1, -1);
     mMenuManager.SetComponentPosition(0, 9, mMenuManager.GetComponentX(0, 9), mMenuManager.GetComponentY(0, 9) - 2);
     mMenuManager.SetComponentPosition(0, 10, mMenuManager.GetComponentX(0, 10), mMenuManager.GetComponentY(0, 10) - 2);
     mMenuManager.SetComponentPosition(0, 11, mMenuManager.GetComponentX(0, 11), mMenuManager.GetComponentY(0, 11) - 2);
     mMenuManager.SetComponentPosition(0, 12, mMenuManager.GetComponentX(0, 12), mMenuManager.GetComponentY(0, 12) - 2);
-    mMenuManager.InitLabelTextBox(1, 2, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 3, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 4, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 5, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 6, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(1, 7, 3, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 2, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 3, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 4, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 5, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 6, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(1, 7, 3, FONT_FILE_15, -1, -1);
     mMenuManager.SetComponentPosition(1, 3, mMenuManager.GetComponentX(1, 3), mMenuManager.GetComponentY(1, 3) - 1);
     BuildList(mListKind);
     mMenuManager.CreateScrollList(7, mListedCount, 0x100, 16, 40, 0xd0, 0x70, 5, 6, 7, 8, 3);
@@ -180,11 +181,11 @@ void CQuestScene::LoadResource() {
     for (s32 row = 0; row < 7; row++) {
         DrawRow(row, row);
     }
-    mMenuManager.PrintLabelText(0, 9, messages->GetMessage(0x1000101, 2), 38, 3, 5, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 9, messages->GetMessage(MESSAGE_FILE_QUEST_MENU, 2), 38, 3, 5, 1, FALSE);
     char text[4];
     OS_SPrintf(text, "%02d", mOngoingCount);
     mMenuManager.PrintLabelText(0, 10, text, 14, 3, 5, 1, FALSE);
-    mMenuManager.PrintLabelText(0, 11, messages->GetMessage(0x1000101, 3), 36, 3, 5, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 11, messages->GetMessage(MESSAGE_FILE_QUEST_MENU, 3), 36, 3, 5, 1, FALSE);
     OS_SPrintf(text, "%02d", mDoneCount);
     mMenuManager.PrintLabelText(0, 12, text, 12, 3, 5, 1, FALSE);
     ShowListKind(mListKind);
@@ -362,8 +363,8 @@ void CQuestScene::DrawRow(s32 row, s32 listIndex) {
         } else {
             mMenuManager.QueueScreenCopy(0, row);
         }
-        mMenuManager.PrintLabelText(0, 0xe, (messages->GetMessage(0x1000103, quest + 1)), 4, (row << 4) + 1, 1, 0,
-                                    FALSE);
+        mMenuManager.PrintLabelText(0, 0xe, (messages->GetMessage(MESSAGE_FILE_QUEST_TITLES, quest + 1)), 4,
+                                    (row << 4) + 1, 1, 0, FALSE);
         return;
     }
     mMenuManager.QueueScreenCopy(0, row);
@@ -476,7 +477,8 @@ s32 gQuestMarkerPositions[124] = {
 
 void CQuestScene::ShowListKind(s32 listKind) {
     mMenuManager.ClearLabel(0, 0xd, 0);
-    mMenuManager.PrintLabelText(0, 0xd, (gMessageFiles.GetMessage(0x1000101, listKind + 1)), 0x28, 2, 3, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0xd, (gMessageFiles.GetMessage(MESSAGE_FILE_QUEST_MENU, listKind + 1)), 0x28, 2, 3,
+                                1, FALSE);
     switch (listKind) {
         case QUEST_LIST_ALL:
             mMenuManager.SetButtonAnimation(0, 0, 0);
@@ -588,16 +590,21 @@ void CQuestScene::PrintQuestDetails() {
     markerIndex = gFieldMapDataManage.GetRow(quest->mMapId)->mAreaNumber << 1;
     mMenuManager.SetComponentPosition(1, 0, markerPositions[markerIndex], markerPositions[markerIndex + 1] + 0x38);
     SetQuestButtonVisible(&mMenuManager, 1, 0, TRUE);
-    PrintLabelTextWrapper(&mMenuManager, 1, 2, messages->GetMessage(0x1000103, mSelectedQuest + 1), 0x58, 2, 1, 1, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 3, (messages->GetMessage(0x1000100, mSelectedQuest + 1)), 4, 0, 0xb, 0, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 2, messages->GetMessage(MESSAGE_FILE_QUEST_TITLES, mSelectedQuest + 1),
+                          0x58, 2, 1, 1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 3, (messages->GetMessage(MESSAGE_FILE_QUEST_REQUESTS, mSelectedQuest + 1)),
+                          4, 0, 0xb, 0, 0);
     questIndex = mSelectedQuest;
-    PrintLabelTextWrapper(&mMenuManager, 1, 4,
-                          (messages->GetMessage(0x1000102, progress + (questIndex + (questIndex << 2) + 1))), 4, 0, 0xb,
-                          0, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 5, messages->GetMessage(0x100010a, regionNumber), 0x30, 1, 7, 1, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 6, (messages->GetMessage(0x100010a, areaNumber + 0xd)), 0x30, 0, 1, 1, 0);
-    PrintLabelTextWrapper(&mMenuManager, 1, 7, messages->GetMessage(0x100010b, quest->mMessageNumber), 0x23, 1, 1, 1,
-                          0);
+    PrintLabelTextWrapper(
+        &mMenuManager, 1, 4,
+        (messages->GetMessage(MESSAGE_FILE_QUEST_PROGRESS, progress + (questIndex + (questIndex << 2) + 1))), 4, 0, 0xb,
+        0, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 5, messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, regionNumber), 0x30, 1, 7,
+                          1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 6, (messages->GetMessage(MESSAGE_FILE_PLACE_NAMES, areaNumber + 0xd)), 0x30,
+                          0, 1, 1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 7, messages->GetMessage(MESSAGE_FILE_NPC_NAMES, quest->mMessageNumber),
+                          0x23, 1, 1, 1, 0);
     mRegionNumber = gFieldMapDataManage.GetRow(quest->mMapId)->mRegionNumber;
     DrawRegion();
 }

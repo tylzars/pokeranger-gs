@@ -26,6 +26,7 @@
 #include "main/code_020620e8.h"
 #include "main/oam_entry.h"
 #include "cache_flush_and_invalidate.h"
+#include "message_files.h"
 
 void CDownloadMissionRestartScene::LoadResource() {
     u32 chapter;
@@ -41,10 +42,10 @@ void CDownloadMissionRestartScene::LoadResource() {
     gChapterStartTable.GetEntry(mMissionIndex + 0x2d);
     mState = DOWNLOAD_RESTART_STATE_LOAD;
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
-    gMessageFiles.FindOrLoad(0x100010e);
-    gMessageFiles.FindOrLoad(0x10000eb);
-    gMessageFiles.FindOrLoad(0x10000e8);
-    gMessageFiles.FindOrLoad(0x10000f9);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_FIELD_SYSTEM);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_SAVE);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_NEW_GAME);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_RANGER_NET_MENU);
     gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     mBgFiles.Unload();
@@ -118,7 +119,7 @@ s32 CDownloadMissionRestartScene::Update() {
             return SCENE_ID_FIELD;
         case DOWNLOAD_RESTART_STATE_ERASE:
             GetBackupScript()->StartErase(mMissionIndex + 2);
-            messageWindow->StartMessage(0x100010e, 0x3d, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x3d, 0, 1, 0, TRUE, 1, FALSE);
             gScreenFaders.StartFadeIn(0, 5, 0);
             gScreenFaders.StartFadeIn(1, 5, 0);
             mState = DOWNLOAD_RESTART_STATE_WAIT_ERASE;
@@ -139,7 +140,7 @@ s32 CDownloadMissionRestartScene::Update() {
             mState = DOWNLOAD_RESTART_STATE_FADE_OUT;
             break;
         case DOWNLOAD_RESTART_STATE_ERROR_MESSAGE:
-            messageWindow->StartMessage(0x10000e8, 0xd, 0, 1, 0, TRUE, 1, FALSE);
+            messageWindow->StartMessage(MESSAGE_FILE_NEW_GAME, 0xd, 0, 1, 0, TRUE, 1, FALSE);
             gScreenFaders.StartFadeIn(0, 5, 0);
             gScreenFaders.StartFadeIn(1, 5, 0);
             mState = DOWNLOAD_RESTART_STATE_HALT;

@@ -37,6 +37,7 @@
 #include "main/code_02022000.h"
 #include "main/code_0205b768.h"
 #include "code_0206ca58.h"
+#include "message_files.h"
 
 void *gVramThreadStack;
 
@@ -101,11 +102,11 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     AllocRangerNetMissionRecord();
     gSoundManager.Init();
     gFonts.InitFonts(3);
-    gFonts.LoadFont(0, 0x1000115);
-    gFonts.LoadFont(1, 0x1000113);
-    gFonts.LoadFont(2, 0x1000114);
-    gPaletteFiles.LoadPaletteFile(0, 0x1000116);
-    gPaletteFiles.LoadPaletteFile(1, 0x1000117);
+    gFonts.LoadFont(0, FONT_FILE_15);
+    gFonts.LoadFont(1, FONT_FILE_14);
+    gFonts.LoadFont(2, FONT_FILE_14_OTHER);
+    gPaletteFiles.LoadPaletteFile(0, TEXT_PALETTE_FILE_GRAY);
+    gPaletteFiles.LoadPaletteFile(1, TEXT_PALETTE_FILE_WHITE);
     gMessageFiles.Init();
     gSignSceneData.SetSignIndex(-1);
     GetBackupScript()->Init();

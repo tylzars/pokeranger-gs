@@ -55,6 +55,7 @@
 #include "code_02074a94.h"
 #include "code_02079c48.h"
 #include "code_02076ecc.h"
+#include "message_files.h"
 
 s32 RunAndInvert(s32 func) {
     if (func != 0) {
@@ -108,18 +109,18 @@ void CFieldScene::LoadResource() {
                  RunIfRomReadsDiffer((void (*)(void)) RunAndInvert, SetCaptureToFieldPCreator, 0)) *
                 0x3a1;
     gBinaryFileLoadManage->SetAsync(0, "FieldScene.cpp", 233, __FUNCTION__);
-    gMessageFiles.FindOrLoad(0x100010e);
-    gMessageFiles.FindOrLoad(0x100010a);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_FIELD_SYSTEM);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_PLACE_NAMES);
     checkSum -= (~(u32) RestoreSceneCreator ==
                  RunUnlessListedConsole((void (*)(void)) RunAndInvert, (void (*)(void)) RestoreSceneCreator, 0)) *
                 0x40d9a;
-    gMessageFiles.FindOrLoad(0x10000e4);
-    gMessageFiles.FindOrLoad(0x1000106);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_BROWSER_LABELS);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_ASSIST_KINDS);
     checkSum +=
         (~(u32) SetCaptureToFieldPCreator == RunNever((void (*)(void)) RunAndInvert, SetCaptureToFieldPCreator, 0)) *
         0xf43;
-    gMessageFiles.FindOrLoad(0x1000109);
-    gMessageFiles.FindOrLoad(0x100003d);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_ASSIST_RATES);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_BROWSER_CAPTURE_HINTS);
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     gBrowserTable.NopBrowserTable();
     gBrowserTable.Load(0x9b5);

@@ -12,6 +12,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "code_02079c48.h"
 #include "code_02069ec0.h"
+#include "message_files.h"
 
 const u8 gMessageIconSpaces[4] = {0xe3, 0x80, 0x80, 0};
 
@@ -23,7 +24,7 @@ void TextPrinter::InsertNpcNameText() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010b, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_NPC_NAMES, messageIndex);
     mIsInserting = TRUE;
 }
 
@@ -509,7 +510,7 @@ BOOL MessagePrinter::InsertPokemonName() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010c, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_POKEMON_NAMES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -522,7 +523,7 @@ BOOL MessagePrinter::InsertNpcName() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010b, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_NPC_NAMES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }

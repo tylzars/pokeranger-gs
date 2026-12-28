@@ -26,6 +26,7 @@
 #include "ov026/code_020e2a08_ov026.h"
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 #define TRADE_CURSOR_LAST_CATCH 0xa
 #define TRADE_CURSOR_SEND 0xb
@@ -233,8 +234,8 @@ void CMultiPlayTradeScene::SetVisiblePlanes() {
 void CMultiPlayTradeScene::LoadMenuResource() {
     LoadSoundGroup(GRP_COM_SYSTEM);
     StartSeqIfStopped(GRP_BGM_RANGERNET, SEQ_BGM_RANGERNET);
-    mMessages->FindOrLoad(0x100010c);
-    mMessages->FindOrLoad(0x10000f6);
+    mMessages->FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
+    mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_SCORE);
     mMenuManager.StartLoadMenu(0, 0x1388, 0x3000, 0x1000, 0, 1, 0);
     InitTextBoxes();
     LoadIconObjects();
@@ -263,16 +264,16 @@ void CMultiPlayTradeScene::InitTextBoxes() {
     s32 i;
     s32 textBox = 0;
 
-    mMenuManager.InitLabelTextBox(0, 0x17, textBox++, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x17, textBox++, FONT_FILE_15, -1, -1);
     for (i = 0; i < 3; i++) {
-        mMenuManager.InitLabelTextBox(0, i + 0x18, textBox++, 0x1000115, -1, -1);
+        mMenuManager.InitLabelTextBox(0, i + 0x18, textBox++, FONT_FILE_15, -1, -1);
     }
-    mMenuManager.InitLabelTextBox(0, 0x1b, textBox++, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x1b, textBox++, FONT_FILE_15, -1, -1);
     for (i = 0; i < 8; i++) {
-        mMenuManager.InitLabelTextBox(0, i + 0x1c, textBox++, 0x1000115, -1, -1);
+        mMenuManager.InitLabelTextBox(0, i + 0x1c, textBox++, FONT_FILE_15, -1, -1);
     }
-    mMenuManager.InitLabelTextBox(0, 0x24, textBox++, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x25, textBox, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x24, textBox++, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x25, textBox, FONT_FILE_15, -1, -1);
 }
 
 void CMultiPlayTradeScene::LoadIconObjects() {
@@ -342,8 +343,8 @@ void CMultiPlayTradeScene::InitLockedMarks() {
 
 void CMultiPlayTradeScene::PrintFixedLabels() {
     mMenuManager.ClearLabel(0, 0x1b, 0);
-    mMenuManager.PrintLabelText(0, 0x1b, mMessages->GetMessage(0x10000f6, 0xc), mLabelPositions[8], mLabelPositions[9],
-                                3, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x1b, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xc), mLabelPositions[8],
+                                mLabelPositions[9], 3, 1, FALSE);
 }
 
 void CMultiPlayTradeScene::ShowCatches() {
@@ -363,7 +364,8 @@ void CMultiPlayTradeScene::ShowCatches() {
         s32 assistOffset = pokeParam->mAssistKind << 2;
         mMenuManager.ReloadObjFiles(0, mAssistIconFiles[i], assistOffset + 0xe02, assistOffset + 0xe01,
                                     assistOffset + 0xe03, assistOffset + 0xe04, -2);
-        mMenuManager.PrintLabelText(0, i + 0x1c, mMessages->GetMessage(0x100010c, pokeParam->mBrowserNumber),
+        mMenuManager.PrintLabelText(0, i + 0x1c,
+                                    mMessages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, pokeParam->mBrowserNumber),
                                     mLabelPositions[j], mLabelPositions[j + 1], 1, 1, TRUE);
     }
     for (; count < 8; count++) {
@@ -432,33 +434,33 @@ void CMultiPlayTradeScene::RefreshButtonsAndGuide() {
     mMenuManager.SetButtonAnimation(0, 0x28, 0);
     if (mSelectFlags.HasAny()) {
         mMenuManager.SetButtonVisible(0, 5, TRUE);
-        mMenuManager.PrintLabelText(0, 0x24, mMessages->GetMessage(0x10000f6, 0xf), mLabelPositions[26],
-                                    mLabelPositions[27], 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x24, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xf),
+                                    mLabelPositions[26], mLabelPositions[27], 1, 1, FALSE);
         mMenuManager.SetButtonVisible(0, 6, TRUE);
-        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xd), mLabelPositions[28],
-                                    mLabelPositions[29], 1, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, 0xa), mLabelPositions[0],
-                                    mLabelPositions[1], 0xb, 0, FALSE);
+        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xd),
+                                    mLabelPositions[28], mLabelPositions[29], 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xa),
+                                    mLabelPositions[0], mLabelPositions[1], 0xb, 0, FALSE);
     } else if (mIsFinished != FALSE) {
         mMenuManager.SetButtonVisible(0, 0x28, TRUE);
-        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xe), mLabelPositions[28],
-                                    mLabelPositions[29], 1, 1, FALSE);
-        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, 9), mLabelPositions[0],
-                                    mLabelPositions[1], 0xb, 0, FALSE);
+        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xe),
+                                    mLabelPositions[28], mLabelPositions[29], 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 9),
+                                    mLabelPositions[0], mLabelPositions[1], 0xb, 0, FALSE);
     } else {
         s32 messageIndex;
 
         mMenuManager.SetButtonVisible(0, 6, TRUE);
-        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xd), mLabelPositions[28],
-                                    mLabelPositions[29], 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xd),
+                                    mLabelPositions[28], mLabelPositions[29], 1, 1, FALSE);
         messageIndex = 8;
         if (mOwnCatches.GetCount() == 0) {
             messageIndex = 0xb;
         } else if (mSelectedMemberIndex != TRADE_MEMBER_NONE) {
             messageIndex = 0xa;
         }
-        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(0x10000f6, messageIndex), mLabelPositions[0],
-                                    mLabelPositions[1], 0xb, 0, FALSE);
+        mMenuManager.PrintLabelText(0, 0x17, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, messageIndex),
+                                    mLabelPositions[0], mLabelPositions[1], 0xb, 0, FALSE);
     }
 }
 
@@ -647,8 +649,8 @@ l_end:
 
 void CMultiPlayTradeScene::PrintCancelFinishLabel() {
     mMenuManager.ClearLabel(0, 0x25, 0);
-    mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(0x10000f6, 0xe), mLabelPositions[28],
-                                mLabelPositions[29], 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x25, mMessages->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0xe),
+                                mLabelPositions[28], mLabelPositions[29], 1, 1, FALSE);
 }
 
 BOOL CMultiPlayTradeScene::UpdateKeyInput() {

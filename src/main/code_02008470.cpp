@@ -8,6 +8,7 @@
 #include "main/code_02001000.h"
 #include "main/code_020023ac.h"
 #include "main/code_02009000.h"
+#include "message_files.h"
 
 PaletteFiles gPaletteFiles;
 
@@ -20,7 +21,7 @@ BOOL MessagePrinter::InsertTagF() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010a, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_PLACE_NAMES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -33,7 +34,7 @@ BOOL MessagePrinter::InsertTagT() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010d, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_TARGET_OBJECT_NAMES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -46,7 +47,7 @@ BOOL MessagePrinter::InsertTagZ() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x1000108, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_FIELD_MOVES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -59,7 +60,7 @@ BOOL MessagePrinter::InsertTagX() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x1000107, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_ETC_NAMES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -94,7 +95,7 @@ BOOL MessagePrinter::InsertPokemonNameByIndex() {
     messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010c, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_POKEMON_NAMES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -109,7 +110,7 @@ BOOL MessagePrinter::InsertNpcNameByIndex() {
     messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010b, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_NPC_NAMES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -124,7 +125,7 @@ BOOL MessagePrinter::InsertTagFByIndex() {
     messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010a, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_PLACE_NAMES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -139,7 +140,7 @@ BOOL MessagePrinter::InsertTagTByIndex() {
     messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x100010d, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_TARGET_OBJECT_NAMES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -154,7 +155,7 @@ BOOL MessagePrinter::InsertTagZByIndex() {
     messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x1000108, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_FIELD_MOVES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }
@@ -169,7 +170,7 @@ BOOL MessagePrinter::InsertTagXByIndex() {
     messageIndex += ReadScriptNibble(&mText);
     mText++;
     mReturnText = mText;
-    mText = (u8 *) gMessageFiles.GetMessage(0x1000107, messageIndex);
+    mText = (u8 *) gMessageFiles.GetMessage(MESSAGE_FILE_ETC_NAMES, messageIndex);
     mIsInserting = TRUE;
     return FALSE;
 }

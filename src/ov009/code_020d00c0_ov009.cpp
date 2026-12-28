@@ -31,6 +31,7 @@
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02079c48.h"
+#include "message_files.h"
 
 CDictionaryScene::CDictionaryScene() {
     gSoundManager.ResetToMenuGroup();
@@ -119,10 +120,10 @@ void CDictionaryScene::InitGraphics() {
 }
 
 void CDictionaryScene::LoadResource() {
-    gMessageFiles.FindOrLoad(0x10000de);
-    gMessageFiles.FindOrLoad(0x10000df);
-    gMessageFiles.FindOrLoad(0x10000e0);
-    gMessageFiles.FindOrLoad(0x10000e1);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_GLOSSARY_TEXTS);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_GLOSSARY_MENU);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_GLOSSARY_TITLES);
+    gMessageFiles.FindOrLoad(MESSAGE_FILE_GLOSSARY_CAPTIONS);
     mState = DICTIONARY_SCENE_STATE_FADE_IN;
     mListKind = 0;
     mIsEntryOpen = FALSE;
@@ -140,14 +141,14 @@ void CDictionaryScene::LoadResource() {
     mMenuManager.Init(1, 0);
     mMenuManager.mAdvancesBgTextOffset = FALSE;
     mMenuManager.StartLoadMenu(0, 0x137e, 0x19c0, 0x800, 0, 1, 0);
-    mMenuManager.InitLabelTextBox(0, 0xa, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xc, 1, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xd, 2, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xe, 3, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0xf, 4, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x10, 5, 0x1000115, -1, -1);
-    mMenuManager.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xa, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xb, 0, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xc, 1, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xd, 2, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xe, 3, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xf, 4, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x10, 5, FONT_FILE_15, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x11, 6, FONT_FILE_15, -1, -1);
     mMenuManager.SetComponentPosition(0, 0xf, mMenuManager.GetComponentX(0, 0xf),
                                       mMenuManager.GetComponentY(0, 0xf) - 1);
     mMenuManager.SetComponentPosition(0, 0x10, mMenuManager.GetComponentX(0, 0x10),
@@ -258,7 +259,8 @@ void CDictionaryScene::DrawRowName(s32 row, s32 listIndex) {
     if (mListedCount <= row) {
         return;
     }
-    mMenuManager.PrintLabelText(0, 0xa, messages->GetMessage(0x10000e0, entry), 0, (row << 4) + 1, 1, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0xa, messages->GetMessage(MESSAGE_FILE_GLOSSARY_TITLES, entry), 0, (row << 4) + 1, 1,
+                                0, FALSE);
 }
 
 void CDictionaryScene::DrawRowFrame(s32 row, s32 listIndex) {
@@ -342,25 +344,34 @@ void CDictionaryScene::ShowListKind(s32 listKind) {
             mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, 5);
             mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, 4);
             mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, 4);
-            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000df, 1), 0x20, 3, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, FALSE);
+            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 3, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 7, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 7, 1,
+                                        FALSE);
             break;
         case 1:
             mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, 4);
             mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, 5);
             mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, 4);
-            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000df, 2), 0x20, 3, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, FALSE);
+            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 7, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 3, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 7, 1,
+                                        FALSE);
             break;
         case 2:
             mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_FIRST, 4);
             mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_SECOND, 4);
             mMenuManager.SetButtonAnimation(0, DICTIONARY_BUTTON_LIST_THIRD, 5);
-            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000df, 3), 0x20, 3, 3, 1, FALSE);
+            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 7, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 7, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 3, 1,
+                                        FALSE);
             break;
     }
 }
@@ -614,9 +625,9 @@ void CDictionaryScene::ShowNextPage() {
     if (mPageId == gNextPageRanges[(mSelectedEntry << 1) + 1]) {
         mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_NEXT_PAGE, FALSE);
     }
-    mMenuManager.PrintLabelText(0, 0xf, messages->GetMessage(0x10000df, 4), 0x28, 1, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0xf, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 4), 0x28, 1, 1, 1, FALSE);
     mMenuManager.ClearLabel(0, 0x11, 0);
-    mMenuManager.PrintLabelText(0, 0x11, messages->GetMessage(0x10000df, 6), 0x10, 4, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x11, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 6), 0x10, 4, 1, 1, FALSE);
     rangeIndex = mSelectedEntry << 1;
     ranges = gNextPageRanges;
     firstPage = ranges[rangeIndex];
@@ -631,7 +642,8 @@ void CDictionaryScene::ShowNextPage() {
     OS_SPrintf(text, "%d", pageCount);
     mMenuManager.PrintLabelText(0, 0x11, text, 0x13, 4, 1, 0, FALSE);
     mMenuManager.ClearLabel(0, 0x12, 0);
-    mMenuManager.PrintLabelText(0, 0x12, messages->GetMessage(0x10000de, mPageId), 0, 0, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x12, messages->GetMessage(MESSAGE_FILE_GLOSSARY_TEXTS, mPageId), 0, 0, 0xb, 0,
+                                FALSE);
     LoadPicture(gNextPagePictureIds[mPageId]);
 }
 
@@ -719,10 +731,10 @@ void CDictionaryScene::ShowPrevPage() {
         mMenuManager.SetButtonVisible(0, DICTIONARY_BUTTON_PREV_PAGE, FALSE);
     }
     if (gPrevPageRanges[(mSelectedEntry << 1) + 1] != 0) {
-        mMenuManager.PrintLabelText(0, 0x10, messages->GetMessage(0x10000df, 5), 0x28, 1, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x10, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 5), 0x28, 1, 1, 1, FALSE);
     }
     mMenuManager.ClearLabel(0, 0x11, 0);
-    mMenuManager.PrintLabelText(0, 0x11, messages->GetMessage(0x10000df, 6), 0x10, 4, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x11, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 6), 0x10, 4, 1, 1, FALSE);
     rangeIndex = mSelectedEntry << 1;
     ranges = gPrevPageRanges;
     firstPage = ranges[rangeIndex];
@@ -738,7 +750,8 @@ void CDictionaryScene::ShowPrevPage() {
     OS_SPrintf(text, "%d", pageCount);
     mMenuManager.PrintLabelText(0, 0x11, text, 0x13, 4, 1, 0, FALSE);
     mMenuManager.ClearLabel(0, 0x12, 0);
-    mMenuManager.PrintLabelText(0, 0x12, messages->GetMessage(0x10000de, mPageId), 0, 0, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x12, messages->GetMessage(MESSAGE_FILE_GLOSSARY_TEXTS, mPageId), 0, 0, 0xb, 0,
+                                FALSE);
     LoadPicture(gPrevPagePictureIds[mPageId]);
 }
 
@@ -793,23 +806,32 @@ void CDictionaryScene::SetupListView() {
     mMenuManager.ClearLabel(0, 0x12, 0);
     switch (mListKind) {
         case 0:
-            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000df, 1), 0x20, 3, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, FALSE);
+            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 3, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 7, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 7, 1,
+                                        FALSE);
             break;
         case 1:
-            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000df, 2), 0x20, 3, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000df, 3), 0x20, 3, 7, 1, FALSE);
+            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 7, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 3, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 7, 1,
+                                        FALSE);
             break;
         case 2:
-            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(0x10000df, 1), 0x20, 3, 7, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(0x10000df, 2), 0x20, 3, 7, 1, FALSE);
-            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(0x10000df, 3), 0x20, 3, 3, 1, FALSE);
+            mMenuManager.PrintLabelText(0, 0xb, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 1), 0x20, 3, 7, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xc, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 2), 0x20, 3, 7, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(0, 0xd, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 3), 0x20, 3, 3, 1,
+                                        FALSE);
             break;
     }
     MIi_CpuClearFast(0, G2_GetBG0ScrPtr(), 0x800);
-    mMenuManager.InitLabelTextBox(0, 0xa, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0xa, 0, FONT_FILE_15, -1, -1);
     mMenuManager.ClearLabel(0, 0xa, 0);
     for (i = 0; i < 0x10; i++) {
         DrawRowName(i, mRowListIndices[i]);
@@ -897,10 +919,11 @@ void CDictionaryScene::SetupEntryView() {
     mMenuManager.ClearLabel(0, 0xc, 0);
     mMenuManager.ClearLabel(0, 0xd, 0);
     if (gViewPageRanges[(mSelectedEntry << 1) + 1] != 0) {
-        mMenuManager.PrintLabelText(0, 0x10, messages->GetMessage(0x10000df, 5), 0x28, 1, 1, 1, FALSE);
+        mMenuManager.PrintLabelText(0, 0x10, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 5), 0x28, 1, 1, 1, FALSE);
     }
-    mMenuManager.PrintLabelText(0, 0xe, messages->GetMessage(0x10000e0, mSelectedEntry), 0x58, 2, 3, 1, FALSE);
-    mMenuManager.PrintLabelText(0, 0x11, messages->GetMessage(0x10000df, 6), 0x10, 4, 1, 1, FALSE);
+    mMenuManager.PrintLabelText(0, 0xe, messages->GetMessage(MESSAGE_FILE_GLOSSARY_TITLES, mSelectedEntry), 0x58, 2, 3,
+                                1, FALSE);
+    mMenuManager.PrintLabelText(0, 0x11, messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, 6), 0x10, 4, 1, 1, FALSE);
     rangeIndex = mSelectedEntry << 1;
     lastPage = gViewPageRanges[rangeIndex + 1];
     pageCount = 1;
@@ -912,9 +935,10 @@ void CDictionaryScene::SetupEntryView() {
     OS_SPrintf(text, "%d", pageCount);
     mMenuManager.PrintLabelText(0, 0x11, text, 0x13, 4, 1, 0, FALSE);
     MIi_CpuClearFast(0, G2_GetBG0ScrPtr(), 0x800);
-    mMenuManager.InitLabelTextBox(0, 0x12, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 0x12, 1, FONT_FILE_15, -1, -1);
     mMenuManager.ClearLabel(0, 0x12, 0);
-    mMenuManager.PrintLabelText(0, 0x12, messages->GetMessage(0x10000de, mPageId), 0, 0, 0xb, 0, FALSE);
+    mMenuManager.PrintLabelText(0, 0x12, messages->GetMessage(MESSAGE_FILE_GLOSSARY_TEXTS, mPageId), 0, 0, 0xb, 0,
+                                FALSE);
 }
 
 void CDictionaryScene::LoadPicture(s32 fileId) {
@@ -962,21 +986,22 @@ void CDictionaryScene::DrawCaptions() {
         }
         if (mPictureFileId == gPictureCaptions[i]) {
             AddCaption(gPictureCaptions[i + 1], gPictureCaptions[i + 2],
-                       messages->GetMessage(0x10000e1, gPictureCaptions[i + 3]), gPictureCaptions[i + 4],
-                       gPictureCaptions[i + 5]);
+                       messages->GetMessage(MESSAGE_FILE_GLOSSARY_CAPTIONS, gPictureCaptions[i + 3]),
+                       gPictureCaptions[i + 4], gPictureCaptions[i + 5]);
         }
         i += 6;
     }
 }
 
 void CDictionaryScene::AddCaption(s32 x, s32 y, const char *text, s32 color, BOOL hasFrame) {
-    s32 textWidth = mObjText->GetStringWidth(0x1000115, (void *) text);
+    s32 textWidth = mObjText->GetStringWidth(FONT_FILE_15, (void *) text);
     s32 boxWidth = textWidth / 8 + 2;
     s32 frameBoxIndex;
     s32 boxIndex = mCaptionBoxCount;
     frameBoxIndex = boxIndex + 1;
 
-    InitObjTextBox(mObjText, boxIndex, 1, mNextOamAddr, boxWidth, 3, x, y, mNextCharIndex, -1, 0, 0xe, 0x1000115, 0, 0);
+    InitObjTextBox(mObjText, boxIndex, 1, mNextOamAddr, boxWidth, 3, x, y, mNextCharIndex, -1, 0, 0xe, FONT_FILE_15, 0,
+                   0);
     mNextOamAddr += mObjText->mObjBoxes[boxIndex].mOamCount << 3;
     struct TextBox *textBox = &mObjText->mBoxes[boxIndex];
     mNextCharIndex += textBox->mWidth * textBox->mHeight;
@@ -986,8 +1011,8 @@ void CDictionaryScene::AddCaption(s32 x, s32 y, const char *text, s32 color, BOO
     if (hasFrame == 0) {
         return;
     }
-    InitObjTextBox(mObjText, frameBoxIndex, 1, mNextOamAddr, boxWidth, 3, x, y, mNextCharIndex, -1, 0, 0xe, 0x1000115,
-                   0, 0);
+    InitObjTextBox(mObjText, frameBoxIndex, 1, mNextOamAddr, boxWidth, 3, x, y, mNextCharIndex, -1, 0, 0xe,
+                   FONT_FILE_15, 0, 0);
     mNextOamAddr += mObjText->mObjBoxes[frameBoxIndex].mOamCount << 3;
     textBox = &mObjText->mBoxes[frameBoxIndex];
     mNextCharIndex += textBox->mWidth * textBox->mHeight;

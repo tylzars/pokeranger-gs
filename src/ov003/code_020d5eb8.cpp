@@ -28,6 +28,7 @@
 #include "upper_screen_base.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CCaptureUpperNormalScreen::CCaptureUpperNormalScreen() {}
 
@@ -66,8 +67,8 @@ void CCaptureUpperNormalScreen::InitDisplay() {
 
 void CCaptureUpperNormalScreen::InitScreen() {
     mLoadStep = CAPTURE_NORMAL_LOAD_STEP_MESSAGES;
-    mMessageFile = gMessageFiles.FindOrLoad(0x10000ea);
-    mNameMessageFile = gMessageFiles.FindOrLoad(0x100010c);
+    mMessageFile = gMessageFiles.FindOrLoad(MESSAGE_FILE_BROWSER_ADD);
+    mNameMessageFile = gMessageFiles.FindOrLoad(MESSAGE_FILE_POKEMON_NAMES);
     for (s32 i = 0; i < 4; i++) {
         mPokemonIds[i] = POKEMON_ID_NONE;
         mPokemonCounts[i] = 0;
@@ -212,8 +213,8 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
 
 void CCaptureUpperNormalScreen::ReleaseScreen() {
     mMenuManager.Release();
-    gMessageFiles.Unload(0x10000ea);
-    gMessageFiles.Unload(0x100010c);
+    gMessageFiles.Unload(MESSAGE_FILE_BROWSER_ADD);
+    gMessageFiles.Unload(MESSAGE_FILE_POKEMON_NAMES);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
@@ -327,13 +328,13 @@ void CCaptureUpperNormalScreen::InitTextBoxes() {
     s32 row;
 
     boxIndex = 0;
-    mMenuManager.InitLabelTextBox(1, 0x33, boxIndex++, 0x1000115, -1, -1);
-    mMenuManager.PrintLabelText(1, 0x33, gMessageFiles.GetMessage(0x10000ea, 1), 0x28, 1, 3, 1, FALSE);
+    mMenuManager.InitLabelTextBox(1, 0x33, boxIndex++, FONT_FILE_15, -1, -1);
+    mMenuManager.PrintLabelText(1, 0x33, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_ADD, 1), 0x28, 1, 3, 1, FALSE);
     mMenuManager.SetButtonPriority(1, 0, 1);
     struct CaptureUpperRowComponents *components = gCaptureUpperRowComponents;
     row = 0;
     for (; row < 4; row++) {
-        mMenuManager.InitLabelTextBox(1, components->mRestComponentIds[3], boxIndex, 0x1000115, -1, -1);
+        mMenuManager.InitLabelTextBox(1, components->mRestComponentIds[3], boxIndex, FONT_FILE_15, -1, -1);
         boxIndex++;
         components++;
     }
@@ -355,8 +356,8 @@ void CCaptureUpperNormalScreen::PrintPokemonNames() {
         if (pokemonId != POKEMON_ID_NONE) {
             mMenuManager.PrintLabelText(
                 1, components->mRestComponentIds[3],
-                messages->GetMessage(0x100010c, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber), 0x20, 1, 1, 1,
-                TRUE);
+                messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber),
+                0x20, 1, 1, 1, TRUE);
         }
         components++;
     }

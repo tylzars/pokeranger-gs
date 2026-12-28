@@ -26,6 +26,7 @@
 #include "ov028/code_020d4e70.h"
 #include "ov028/code_020dab74.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 CDemoErrorState::CDemoErrorState() {}
 
@@ -47,8 +48,8 @@ void CDemoErrorState::Enter(CDemoContext *context) {
     GX_SetBankForOBJ(VRAM_BANK_B);
     context->mShowsLowerHalf = FALSE;
     context->mFlags = context->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
-    context->LoadMessageFile(0x100010e);
-    context->LoadMessageFile(0x10000e8);
+    context->LoadMessageFile(MESSAGE_FILE_FIELD_SYSTEM);
+    context->LoadMessageFile(MESSAGE_FILE_NEW_GAME);
     gMessageWindow.Init(3, MESSAGE_SOUND_SET_COMMON, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     BOOL hasFailed = FALSE;
@@ -96,15 +97,15 @@ void CDemoErrorState::Enter(CDemoContext *context) {
     }
     if (hasFailed == TRUE) {
         if (context->mIsErase == TRUE) {
-            messageFileId = 0x100010e;
+            messageFileId = MESSAGE_FILE_FIELD_SYSTEM;
             messageIndex = 0x39;
         } else {
-            messageFileId = 0x10000e8;
+            messageFileId = MESSAGE_FILE_NEW_GAME;
             messageIndex = 0xd;
         }
         nextState = DEMO_ERROR_STATE_STOPPED;
     } else {
-        messageFileId = 0x10000e8;
+        messageFileId = MESSAGE_FILE_NEW_GAME;
         nextState = DEMO_ERROR_STATE_WAIT_INPUT;
     }
     mFadedInState = nextState;

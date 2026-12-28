@@ -22,6 +22,7 @@
 #include "ov003/code_020edb9c.h"
 #include "upper_screen_base.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
     s32 pokemonId;
@@ -50,8 +51,9 @@ void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
         }
         mMenuManager.PrintLabelText(
             1, components->mRestComponentIds[3],
-            (messages->GetMessage(0x100010c, (gPokeParamTable.GetEntry(mPokemonIds[row]))->mBrowserNumber)), 0x20, 1, 1,
-            1, TRUE);
+            (messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES,
+                                  (gPokeParamTable.GetEntry(mPokemonIds[row]))->mBrowserNumber)),
+            0x20, 1, 1, 1, TRUE);
         rows[row].mIsShown = TRUE;
         return;
     }

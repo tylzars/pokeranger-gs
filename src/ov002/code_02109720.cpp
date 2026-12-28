@@ -17,6 +17,7 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_020620e8.h"
 #include "ov027/code_020db65c_types.h"
+#include "message_files.h"
 
 CFieldUpperLobby::CFieldUpperLobby() {}
 
@@ -106,24 +107,32 @@ s32 CFieldUpperLobby::LoadScreen() {
             mMenuManager.SetExtObjAnimation(1, 0x21, mPartnerImageFiles, 0);
             mMenuManager.SetExtObjAnimation(1, 0x1f, mAssistIconFiles, 0);
             mMenuManager.SetExtObjAnimation(1, 0x20, mFieldMoveIconFiles, 0);
-            mMenuManager.InitLabelTextBox(1, 0x22, 0, 0x1000115, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x23, 1, 0x1000115, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x24, 2, 0x1000115, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x25, 3, 0x1000115, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x26, 4, 0x1000115, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x27, 5, 0x1000115, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x28, 6, 0x1000115, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x29, 7, 0x1000115, -1, -1);
-            mMenuManager.InitLabelTextBox(1, 0x2a, 8, 0x1000115, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 0x22, 0, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 0x23, 1, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 0x24, 2, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 0x25, 3, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 0x26, 4, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 0x27, 5, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 0x28, 6, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 0x29, 7, FONT_FILE_15, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 0x2a, 8, FONT_FILE_15, -1, -1);
             mMenuManager.PrintLabelText(1, 0x22, gSaveData.GetBlock()->mPlayerName, 0x24, 0, 7, 1, FALSE);
-            mMenuManager.PrintLabelText(1, 0x23, messages->GetMessage(0x10000e4, 10), 2, 1, 1, 0, FALSE);
-            mMenuManager.PrintLabelText(1, 0x24, messages->GetMessage(0x10000e4, 11), 2, 1, 1, 0, FALSE);
-            mMenuManager.PrintLabelText(1, 0x25, messages->GetMessage(0x10000e4, 12), 2, 0, 3, 0, FALSE);
-            mMenuManager.PrintLabelText(1, 0x26, messages->GetMessage(0x10000e4, 9), 0x3b, 2, 3, 1, FALSE);
-            mMenuManager.PrintLabelText(1, 0x27, messages->GetMessage(0x10000e4, 13), 0x29, 6, 1, 1, FALSE);
-            mMenuManager.PrintLabelText(1, 0x28, messages->GetMessage(0x10000e4, 14), 0x29, 6, 1, 1, FALSE);
-            mMenuManager.PrintLabelText(1, 0x29, messages->GetMessage(0x10000e4, 15), 0x29, 6, 1, 1, FALSE);
-            mMenuManager.PrintLabelText(1, 0x2a, messages->GetMessage(0x100010c, mBrowserNumber), 0x21, 3, 1, 1, TRUE);
+            mMenuManager.PrintLabelText(1, 0x23, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 10), 2, 1, 1, 0,
+                                        FALSE);
+            mMenuManager.PrintLabelText(1, 0x24, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 11), 2, 1, 1, 0,
+                                        FALSE);
+            mMenuManager.PrintLabelText(1, 0x25, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 12), 2, 0, 3, 0,
+                                        FALSE);
+            mMenuManager.PrintLabelText(1, 0x26, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 9), 0x3b, 2, 3, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(1, 0x27, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 13), 0x29, 6, 1, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(1, 0x28, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 14), 0x29, 6, 1, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(1, 0x29, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 15), 0x29, 6, 1, 1,
+                                        FALSE);
+            mMenuManager.PrintLabelText(1, 0x2a, messages->GetMessage(MESSAGE_FILE_POKEMON_NAMES, mBrowserNumber), 0x21,
+                                        3, 1, 1, TRUE);
             mMenuManager.QueueScreenCopy(1, GetBlockPlayerSex(gSaveData.GetBlock()));
             mMenuManager.SetButtonAnimation(1, 2, mMultiPlayPoints / 10000 % 10);
             mMenuManager.SetButtonAnimation(1, 3, mMultiPlayPoints / 1000 % 10);

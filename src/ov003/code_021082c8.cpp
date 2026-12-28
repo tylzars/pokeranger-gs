@@ -39,6 +39,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02074a94.h"
 #include "mi_memory.h"
+#include "message_files.h"
 
 CSkyMenuState gSkyMenuState;
 
@@ -56,7 +57,7 @@ void CSkyMenuState::Enter(CSkyContext *context) {
     context->mFlags &= ~SKY_CONTEXT_PARTS_UPDATE;
     ListPlaces();
     context->mSelectedPlaceId = mPlaces[0].mPlaceId;
-    context->LoadMessageFile(0x100010e);
+    context->LoadMessageFile(MESSAGE_FILE_FIELD_SYSTEM);
     mSelectedIndex = 0;
     mListCenterY = (mPlaceCount << 4) + 0x20 >> 1;
     mCursorPos.mX = 0x38000;
@@ -73,7 +74,7 @@ void CSkyMenuState::StartLoad() {
     menu->mText.SetupBg(3, 5, 1);
     text = &menu->mText;
     text->InitBoxes(1);
-    menu->mText.InitBox(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
+    menu->mText.InitBox(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, FONT_FILE_15, 0);
     menu->mBgFiles.mBg = 3;
     menu->mBgFiles.LoadFile(&menu->mBgFiles.mCharFile, 0x2519, NULL);
     menu->mBgFiles.LoadFile(&menu->mBgFiles.mPaletteFile, 0x251a, NULL);
@@ -131,7 +132,8 @@ BOOL CSkyMenuState::TryFinishLoad() {
     messageFiles = &gMessageFiles;
     places = mPlaces;
     for (s32 i = 0; i < mPlaceCount; i++) {
-        mText.PrintText(0, 0, i * 16 + 1, 1, messageFiles->GetMessage(0x100010a, places[i].mNameIndex), 0);
+        mText.PrintText(0, 0, i * 16 + 1, 1, messageFiles->GetMessage(MESSAGE_FILE_PLACE_NAMES, places[i].mNameIndex),
+                        0);
     }
     charOffset = 0x2000;
     paletteOffset = 0x100;
@@ -174,8 +176,9 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
             lastIndex = mSelectedIndex;
             switch (UpdateInput()) {
                 case SKY_MENU_INPUT_DECIDE:
-                    mText.PrintText(0, 0, mSelectedIndex * 16 + 1, 5,
-                                    gMessageFiles.GetMessage(0x100010a, mPlaces[mSelectedIndex].mNameIndex), 0);
+                    mText.PrintText(
+                        0, 0, mSelectedIndex * 16 + 1, 5,
+                        gMessageFiles.GetMessage(MESSAGE_FILE_PLACE_NAMES, mPlaces[mSelectedIndex].mNameIndex), 0);
                     mWaitTimer = 20;
                     mState = SKY_MENU_STATE_DECIDE_WAIT;
                     break;
@@ -221,7 +224,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
             mWaitTimer--;
             if (mWaitTimer <= 0) {
                 messageWindow->SetMessageParam(0, mPlaces[mSelectedIndex].mNameIndex);
-                messageWindow->StartMessage(0x100010e, 0x15, 0, 1, 0, TRUE, 1, FALSE);
+                messageWindow->StartMessage(MESSAGE_FILE_FIELD_SYSTEM, 0x15, 0, 1, 0, TRUE, 1, FALSE);
                 mResizeFrames = 0;
                 mState = SKY_MENU_STATE_CONFIRM;
             }
@@ -237,8 +240,9 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
                     skyContext->mScriptPlayer.StartFunction("descent");
                     mState = SKY_MENU_STATE_DESCEND;
                 } else {
-                    mText.PrintText(0, 0, mSelectedIndex * 16 + 1, 1,
-                                    gMessageFiles.GetMessage(0x100010a, mPlaces[mSelectedIndex].mNameIndex), 0);
+                    mText.PrintText(
+                        0, 0, mSelectedIndex * 16 + 1, 1,
+                        gMessageFiles.GetMessage(MESSAGE_FILE_PLACE_NAMES, mPlaces[mSelectedIndex].mNameIndex), 0);
                     mResizeFrames = 0;
                     mState = SKY_MENU_STATE_REOPEN;
                 }

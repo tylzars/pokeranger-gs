@@ -22,6 +22,7 @@
 #include "main/oam_entry.h"
 #include "ov027/code_020db65c_types.h"
 #include "sound_ids.h"
+#include "message_files.h"
 
 CMultiPlayQuestExperience::CMultiPlayQuestExperience() {
     mScene = NULL;
@@ -51,9 +52,9 @@ void CMultiPlayQuestExperience::Init(CMultiPlayMenuScene *scene, MenuManager *me
     mScene = scene;
     mMenuManager = menuManager;
     mScreen = screen;
-    mMessages->FindOrLoad(0x10000e9);
-    mMessages->FindOrLoad(0x10000f6);
-    mMessages->FindOrLoad(0x10000ef);
+    mMessages->FindOrLoad(MESSAGE_FILE_CAPTURE_RESULT);
+    mMessages->FindOrLoad(MESSAGE_FILE_MULTI_QUEST_SCORE);
+    mMessages->FindOrLoad(MESSAGE_FILE_QUEST_FAILURE);
     mMenuManager->StartLoadMenu(mScreen, 0x13b1, 0x3500, 0x400, 0, 1, 0);
     levelCounter = new CDoubleDigitCounter();
     mLevelCounter = levelCounter;
@@ -195,16 +196,18 @@ void CMultiPlayQuestExperience::SetVisiblePlanes() {
 }
 
 void CMultiPlayQuestExperience::InitTextBoxes() {
-    mMenuManager->InitLabelTextBox(mScreen, 4, 0, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(mScreen, 5, 1, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(mScreen, 7, 2, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(mScreen, 6, 3, 0x1000115, -1, -1);
-    mMenuManager->InitLabelTextBox(mScreen, 0x29, 4, 0x1000115, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, 4, 0, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, 5, 1, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, 7, 2, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, 6, 3, FONT_FILE_15, -1, -1);
+    mMenuManager->InitLabelTextBox(mScreen, 0x29, 4, FONT_FILE_15, -1, -1);
 }
 
 void CMultiPlayQuestExperience::PrintFixedLabels() {
-    mMenuManager->PrintLabelText(mScreen, 4, mMessages->GetMessage(0x10000e9, 0x1f), 0x40, 0, 3, 1, FALSE);
-    mMenuManager->PrintLabelText(mScreen, 5, mMessages->GetMessage(0x10000e9, 0x20), 0, 0, 3, 0, FALSE);
+    mMenuManager->PrintLabelText(mScreen, 4, mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x1f), 0x40, 0, 3, 1,
+                                 FALSE);
+    mMenuManager->PrintLabelText(mScreen, 5, mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x20), 0, 0, 3, 0,
+                                 FALSE);
 }
 
 void CMultiPlayQuestExperience::CalcResult() {
@@ -337,8 +340,8 @@ void CMultiPlayQuestExperience::ShowNextButton(BOOL isShown, BOOL isResultScene)
 
     if (isShown != FALSE) {
         messageFiles = mMessages;
-        text = isResultScene != FALSE ? messageFiles->GetMessage(0x10000f6, 0x13)
-                                      : messageFiles->GetMessage(0x10000ef, 0x1e);
+        text = isResultScene != FALSE ? messageFiles->GetMessage(MESSAGE_FILE_MULTI_QUEST_SCORE, 0x13)
+                                      : messageFiles->GetMessage(MESSAGE_FILE_QUEST_FAILURE, 0x1e);
         mMenuManager->SetButtonVisible(mScreen, 0x28, TRUE);
         mMenuManager->PrintLabelText(mScreen, 0x29, text, 0x38, 0, 1, 1, FALSE);
         return;
@@ -389,8 +392,10 @@ void CMultiPlayQuestExperience::ShowStatGains(BOOL isShown, s32 gaugeMaxGain, s3
     mGaugeMaxGainCounter->SetVisible(isShown);
     mPowerGainCounter->SetVisible(isShown);
     if (isShown != FALSE) {
-        mMenuManager->PrintLabelText(mScreen, 6, mMessages->GetMessage(0x10000e9, 0x22), 0, 0, 3, 0, FALSE);
-        mMenuManager->PrintLabelText(mScreen, 7, mMessages->GetMessage(0x10000e9, 0x21), 0, 0, 3, 0, FALSE);
+        mMenuManager->PrintLabelText(mScreen, 6, mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x22), 0, 0, 3, 0,
+                                     FALSE);
+        mMenuManager->PrintLabelText(mScreen, 7, mMessages->GetMessage(MESSAGE_FILE_CAPTURE_RESULT, 0x21), 0, 0, 3, 0,
+                                     FALSE);
         mGaugeMaxGainCounter->SetValue(gaugeMaxGain, TRUE);
         mPowerGainCounter->SetValue(powerGain, TRUE);
         return;

@@ -35,6 +35,7 @@
 #include "sound_ids.h"
 #include "upper_screen_base.h"
 #include "code_02074a94.h"
+#include "message_files.h"
 
 SkyControls::SkyControls() {
     mFlags = 0;
@@ -371,7 +372,7 @@ void ReleaseSkyCaption(SkyCaption *caption) {
 }
 
 void InitSkyCaption(SkyCaption *caption) {
-    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xc, 0x1000116);
+    gPaletteFiles.UploadRowByFileId(FALSE, 0, 0xc, TEXT_PALETTE_FILE_GRAY);
     caption->mText.SetupBg(3, 5, 1);
     caption->mText.InitBoxes(1);
 }
@@ -423,7 +424,7 @@ void SkyCaption::Print(u32 fileId, s32 messageIndex, s32 x, s32 y) {
     BOOL isCentered;
 
     textX = x;
-    mText.InitBox(0, 0x20, 2, 0, y >> 3, mNextCharNo, 0, 2, 0xc, 0x1000113, 0);
+    mText.InitBox(0, 0x20, 2, 0, y >> 3, mNextCharNo, 0, 2, 0xc, FONT_FILE_14, 0);
     text = gMessageFiles.GetMessage(fileId, messageIndex);
     isCentered = FALSE;
     if (textX == 0) {
