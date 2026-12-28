@@ -2,7 +2,7 @@
 
 #include "code_0208ec14.h"
 
-#define ISDIGIT(c) (((c) < 0 || (c) >= 128) ? 0 : (gCharTypeMap[c] & 8))
+#define IS_DIGIT(c) (((c) < 0 || (c) >= 128) ? 0 : (gCharTypeMap[c] & 8))
 
 #ifdef __cplusplus
 extern "C" {

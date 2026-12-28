@@ -118,8 +118,8 @@ BOOL TP_GetUserInfo(TPCalibrateParam *calibrate) {
     u8 dotX1 = info->mDx1, dotY1 = info->mDy1, dotX2 = info->mDx2, dotY2 = info->mDy2;
     if ((rawX1 == 0 && rawX2 == 0 && rawY1 == 0 && rawY2 == 0) ||
         TP_CalcCalibrateParam(calibrate, rawX1, rawY1, dotX1, dotY1, rawX2, rawY2, dotX2, dotY2) != 0) {
-        calibrate->x0 = 0;
-        calibrate->y0 = 0;
+        calibrate->originX = 0;
+        calibrate->originY = 0;
         calibrate->xDotSize = 0;
         calibrate->yDotSize = 0;
         return TRUE;
@@ -141,13 +141,13 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param) {
         reg_CP_DIVCNT = 0;
         reg_CP_DIV_NUMER_L = 0x10000000;
         reg_CP_DIV_DENOM = (u32) xd;
-        gTouchPanelState.cal.x0 = param->x0;
+        gTouchPanelState.cal.originX = param->originX;
         gTouchPanelState.cal.xDotSize = param->xDotSize;
         while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
         }
         gTouchPanelState.cal.xDotSizeInv = reg_CP_DIV_RESULT_L;
     } else {
-        gTouchPanelState.cal.x0 = 0;
+        gTouchPanelState.cal.originX = 0;
         gTouchPanelState.cal.xDotSize = 0;
         gTouchPanelState.cal.xDotSizeInv = 0;
     }
@@ -156,13 +156,13 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param) {
         reg_CP_DIVCNT = 0;
         reg_CP_DIV_NUMER_L = 0x10000000;
         reg_CP_DIV_DENOM = (u32) yd;
-        gTouchPanelState.cal.y0 = param->y0;
+        gTouchPanelState.cal.originY = param->originY;
         gTouchPanelState.cal.yDotSize = param->yDotSize;
         while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
         }
         gTouchPanelState.cal.yDotSizeInv = reg_CP_DIV_RESULT_L;
     } else {
-        gTouchPanelState.cal.y0 = 0;
+        gTouchPanelState.cal.originY = 0;
         gTouchPanelState.cal.yDotSize = 0;
         gTouchPanelState.cal.yDotSizeInv = 0;
     }

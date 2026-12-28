@@ -44,7 +44,7 @@ int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
             OS_RestoreInterrupts(enabled);
             return 1;
         }
-        calibrate->x0 = value;
+        calibrate->originX = value;
     }
     while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
     }
@@ -59,7 +59,7 @@ int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
         if (value >= 0x8000 || value < -0x8000) {
             return 1;
         }
-        calibrate->y0 = value;
+        calibrate->originY = value;
     }
     return 0;
 }
@@ -72,7 +72,7 @@ void TP_GetCalibratedPoint(TPData *disp, const TPData *raw) {
         *disp = *raw;
         return;
     }
-    calibration = &gTouchPanelState.cal.x0;
+    calibration = &gTouchPanelState.cal.originX;
     disp->touch = raw->touch;
     disp->validity = raw->validity;
     if (raw->touch == 0) {

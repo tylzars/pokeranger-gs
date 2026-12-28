@@ -293,9 +293,9 @@ void CSkyMenuState::Draw() {
     DrawOamsToOamBuffer(&mCells[1], GetObjCharVramMode(), gScreenOamBuffers, &mCursorPos);
 }
 
-static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {
-    reg_G2_WIN0H = ((x1 << 8) & 0xff00) | (x2 & 0xff);
-    reg_G2_WIN0V = ((y1 << 8) & 0xff00) | (y2 & 0xff);
+static inline void SetMainWnd0Position(int left, int top, int right, int bottom) {
+    reg_G2_WIN0H = ((left << 8) & 0xff00) | (right & 0xff);
+    reg_G2_WIN0V = ((top << 8) & 0xff00) | (bottom & 0xff);
 }
 void CSkyMenuState::UpdateAfterVBlank() {
     s32 unused;

@@ -41,28 +41,28 @@ void CCaptureCircle::Release() {
 
 void CCaptureCircle::ComputeBounds() {
     CCaptureCircle *obj = this;
-    s32 x0;
-    s32 x1;
-    s32 y0;
-    s32 y1;
-    x0 = x1 = obj->mSegments[0].mStart.mX;
-    y0 = y1 = obj->mSegments[0].mStart.mY;
+    s32 minX;
+    s32 maxX;
+    s32 minY;
+    s32 maxY;
+    minX = maxX = obj->mSegments[0].mStart.mX;
+    minY = maxY = obj->mSegments[0].mStart.mY;
     for (u32 i = 1; i < obj->mSegmentCount; i++) {
-        if (x0 > obj->mSegments[i].mStart.mX) {
-            x0 = obj->mSegments[i].mStart.mX;
-        } else if (x1 < obj->mSegments[i].mStart.mX) {
-            x1 = obj->mSegments[i].mStart.mX;
+        if (minX > obj->mSegments[i].mStart.mX) {
+            minX = obj->mSegments[i].mStart.mX;
+        } else if (maxX < obj->mSegments[i].mStart.mX) {
+            maxX = obj->mSegments[i].mStart.mX;
         }
-        if (y0 > obj->mSegments[i].mStart.mY) {
-            y0 = obj->mSegments[i].mStart.mY;
-        } else if (y1 < obj->mSegments[i].mStart.mY) {
-            y1 = obj->mSegments[i].mStart.mY;
+        if (minY > obj->mSegments[i].mStart.mY) {
+            minY = obj->mSegments[i].mStart.mY;
+        } else if (maxY < obj->mSegments[i].mStart.mY) {
+            maxY = obj->mSegments[i].mStart.mY;
         }
     }
-    obj->mBoundsLeft = x0;
-    obj->mBoundsTop = y0;
-    obj->mBoundsWidth = x1 - x0;
-    obj->mBoundsHeight = y1 - y0;
+    obj->mBoundsLeft = minX;
+    obj->mBoundsTop = minY;
+    obj->mBoundsWidth = maxX - minX;
+    obj->mBoundsHeight = maxY - minY;
 }
 
 static inline BOOL RectValuesContainPoint(s32 *bounds, struct Vec2 *point) {

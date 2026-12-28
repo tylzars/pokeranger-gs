@@ -311,23 +311,23 @@ s32 ResampleStrokesByAngle(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 m
                     angle = FX_Atan2Idx(point[1].mY - point->mY << 0xc, point[1].mX - point->mX << 0xc);
                 }
             } else {
-                s16 x0 = prev.mX;
-                s16 y0 = prev.mY;
+                s16 prevX = prev.mX;
+                s16 prevY = prev.mY;
 
-                if (CalcAxisDistanceSum(point, x0, y0) >= 6) {
+                if (CalcAxisDistanceSum(point, prevX, prevY) >= 6) {
                     if (isFirst) {
                         if (i + 1 < count && !IsStrokeEndMarker(&point[1])) {
                             s16 turn =
                                 angle - FX_Atan2Idx(point[1].mY - point->mY << 0xc, point[1].mX - point->mX << 0xc);
                             if (AbsInt(turn) >= threshold) {
-                                angle = FX_Atan2Idx(point->mY - y0 << 0xc, point->mX - x0 << 0xc);
+                                angle = FX_Atan2Idx(point->mY - prevY << 0xc, point->mX - prevX << 0xc);
                                 indices[resultCount] = i;
                                 resultCount++;
                             }
                         }
                         isFirst = 0;
                     } else {
-                        s32 next = FX_Atan2Idx(point->mY - y0 << 0xc, point->mX - x0 << 0xc);
+                        s32 next = FX_Atan2Idx(point->mY - prevY << 0xc, point->mX - prevX << 0xc);
                         s16 turn = angle - next;
                         if (AbsInt(turn) >= threshold) {
                             angle = next;

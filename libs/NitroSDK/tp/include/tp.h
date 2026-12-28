@@ -20,8 +20,8 @@ typedef struct {
 
 // Linear map from raw touch coordinates to screen pixels.
 typedef struct {
-    /* 00 */ s16 x0;
-    /* 02 */ s16 y0;
+    /* 00 */ s16 originX;
+    /* 02 */ s16 originY;
     /* 04 */ s16 xDotSize;
     /* 06 */ s16 yDotSize;
 } TPCalibrateParam;
@@ -64,7 +64,7 @@ typedef struct {
     /* 14 */ TPData *buf;
     /* 18 */ u16 bufSize;
     /* 1c */ struct TPiCalibrateParam {
-        s32 x0, xDotSize, xDotSizeInv, y0, yDotSize, yDotSizeInv;
+        s32 originX, xDotSize, xDotSizeInv, originY, yDotSize, yDotSizeInv;
     } cal;
     /* 34 */ u16 calibrate;
     /* 36 */ u16 state;

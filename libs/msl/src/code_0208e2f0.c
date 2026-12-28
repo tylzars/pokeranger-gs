@@ -149,7 +149,7 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
         }
         character = *++cursor;
     } else {
-        while (ISDIGIT(character)) {
+        while (IS_DIGIT(character)) {
             spec.width = spec.width * 10 + (character - '0');
             character = *++cursor;
         }
@@ -169,7 +169,7 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
                 spec.prec_set = 0;
             }
         } else {
-            while (ISDIGIT(character)) {
+            while (IS_DIGIT(character)) {
                 spec.prec = spec.prec * 10 + (character - '0');
                 character = *++cursor;
             }

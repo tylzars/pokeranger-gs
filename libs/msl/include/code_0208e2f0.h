@@ -3,7 +3,7 @@
 #include "types.h"
 #include "formatted_text_to_buffer.h"
 
-#define ISUPPER(c) (((c) < 0 || (c) >= 128) ? 0 : (gCharTypeMap[c] & 0x200))
+#define IS_UPPER_LETTER(c) (((c) < 0 || (c) >= 128) ? 0 : (gCharTypeMap[c] & 0x200))
 
 #ifdef __cplusplus
 extern "C" {

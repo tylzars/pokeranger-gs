@@ -69,10 +69,10 @@ s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s
                 s32 k;
                 s32 max;
                 u16 start;
-                s32 x0;
-                s32 y0;
-                s32 x1;
-                s32 y1;
+                s32 startX;
+                s32 startY;
+                s32 endX;
+                s32 endY;
                 s32 dx;
                 s32 dy;
                 s32 lineOffset;
@@ -91,13 +91,13 @@ s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s
                 }
                 count--;
                 if (end - start > 1) {
-                    x0 = points[start].mX;
-                    y0 = points[start].mY;
-                    x1 = points[end].mX;
-                    y1 = points[end].mY;
-                    dx = x1 - x0;
-                    dy = y1 - y0;
-                    lineOffset = -(x0 * y1 - x1 * y0);
+                    startX = points[start].mX;
+                    startY = points[start].mY;
+                    endX = points[end].mX;
+                    endY = points[end].mY;
+                    dx = endX - startX;
+                    dy = endY - startY;
+                    lineOffset = -(startX * endY - endX * startY);
                     max = -1;
                     found = -1;
                     px = -1;

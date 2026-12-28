@@ -226,13 +226,13 @@ int wcslen(const u16 *string) {
 
 // magnitude with the sign bit of sign.
 double copysign(double magnitude, double sign) {
-    __HI(magnitude) = (__HI(magnitude) & 0x7fffffff) | (__HI(sign) & 0x80000000);
+    HIGH_WORD(magnitude) = (HIGH_WORD(magnitude) & 0x7fffffff) | (HIGH_WORD(sign) & 0x80000000);
     return magnitude;
 }
 
 // Clears the sign bit of value.
 double fabs(double value) {
-    __HI(value) &= 0x7fffffff;
+    HIGH_WORD(value) &= 0x7fffffff;
     return value;
 }
 
@@ -242,8 +242,8 @@ double frexp(double value, int *exponentOut) {
     int highWord;
     int lowWord;
 
-    highWord = __HI(value);
-    lowWord = __LO(value);
+    highWord = HIGH_WORD(value);
+    lowWord = LOW_WORD(value);
     absHigh = highWord & 0x7fffffff;
     *exponentOut = 0;
     if (absHigh >= DOUBLE_EXPONENT_MASK || (absHigh | lowWord) == 0) {
@@ -251,12 +251,12 @@ double frexp(double value, int *exponentOut) {
     }
     if (absHigh < 0x100000) {
         value *= 18014398509481984.0;
-        highWord = __HI(value);
+        highWord = HIGH_WORD(value);
         absHigh = highWord & 0x7fffffff;
         *exponentOut = -54;
     }
     *exponentOut += (absHigh >> 20) - 1022;
-    __HI(value) = (highWord & 0x800fffff) | 0x3fe00000;
+    HIGH_WORD(value) = (highWord & 0x800fffff) | 0x3fe00000;
     return value;
 }
 
@@ -265,15 +265,15 @@ double scalbn(double x, int power) {
     if (DoubleFpClassify(x) <= FP_INFINITE || x == 0.0) {
         return x;
     }
-    hx = __HI(x);
-    lx = __LO(x);
+    hx = HIGH_WORD(x);
+    lx = LOW_WORD(x);
     k = (hx & DOUBLE_EXPONENT_MASK) >> 20;
     if (k == 0) {
         if ((lx | (hx & 0x7fffffff)) == 0) {
             return x;
         }
         x *= 18014398509481984.0;
-        hx = __HI(x);
+        hx = HIGH_WORD(x);
         k = ((hx & DOUBLE_EXPONENT_MASK) >> 20) - 54;
         if (power < -50000) {
             return 1.0e-300 * x;
@@ -287,7 +287,7 @@ double scalbn(double x, int power) {
         return 1.0e+300 * copysign(1.0e+300, x);
     }
     if (k > 0) {
-        __HI(x) = (hx & 0x800fffff) | (k << 20);
+        HIGH_WORD(x) = (hx & 0x800fffff) | (k << 20);
         return x;
     }
     if (k <= -54) {
@@ -298,7 +298,7 @@ double scalbn(double x, int power) {
         }
     }
     k += 54;
-    __HI(x) = (hx & 0x800fffff) | (k << 20);
+    HIGH_WORD(x) = (hx & 0x800fffff) | (k << 20);
     return x * 5.55111512312578270212e-17;
 }
 
@@ -635,17 +635,17 @@ int PopCount64(unsigned long long x) {
 }
 
 int DoubleSignBit(double x) {
-    return __HI(x) & 0x80000000;
+    return HIGH_WORD(x) & 0x80000000;
 }
 
 int DoubleFpClassify(double x) {
-    int hx = __HI(x);
+    int hx = HIGH_WORD(x);
     int exponentBits = hx & DOUBLE_EXPONENT_MASK;
     switch (exponentBits) {
         case DOUBLE_EXPONENT_MASK:
-            return ((hx & DOUBLE_HIGH_MANTISSA_MASK) != 0 || __LO(x) != 0) ? FP_NAN : FP_INFINITE;
+            return ((hx & DOUBLE_HIGH_MANTISSA_MASK) != 0 || LOW_WORD(x) != 0) ? FP_NAN : FP_INFINITE;
         case 0:
-            return ((hx & DOUBLE_HIGH_MANTISSA_MASK) != 0 || __LO(x) != 0) ? FP_SUBNORMAL : FP_ZERO;
+            return ((hx & DOUBLE_HIGH_MANTISSA_MASK) != 0 || LOW_WORD(x) != 0) ? FP_SUBNORMAL : FP_ZERO;
     }
     return FP_NORMAL;
 }

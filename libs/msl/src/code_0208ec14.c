@@ -281,7 +281,7 @@ void RoundDigitText(DecDigits *record, int keepCount) {
 }
 
 static inline int IsUpperChar(int character) {
-    return ISUPPER(character);
+    return IS_UPPER_LETTER(character);
 }
 
 char *FormatFloat(double x, char *end, FmtSpec spec) {
@@ -319,14 +319,14 @@ char *FormatFloat(double x, char *end, FmtSpec spec) {
         case 'I':
             if (x < 0.0) {
                 cursor = end - 5;
-                if (ISUPPER(conv)) {
+                if (IS_UPPER_LETTER(conv)) {
                     __memcpy(cursor, "-INF", 5);
                 } else {
                     __memcpy(cursor, "-inf", 5);
                 }
             } else {
                 cursor = end - 4;
-                if (ISUPPER(conv)) {
+                if (IS_UPPER_LETTER(conv)) {
                     __memcpy(cursor, "INF", 4);
                 } else {
                     __memcpy(cursor, "inf", 4);
@@ -336,14 +336,14 @@ char *FormatFloat(double x, char *end, FmtSpec spec) {
         case 'N':
             if (decDigits.sign) {
                 cursor = end - 5;
-                if (ISUPPER(conv)) {
+                if (IS_UPPER_LETTER(conv)) {
                     __memcpy(cursor, "-NAN", 5);
                 } else {
                     __memcpy(cursor, "-nan", 5);
                 }
             } else {
                 cursor = end - 4;
-                if (ISUPPER(conv)) {
+                if (IS_UPPER_LETTER(conv)) {
                     __memcpy(cursor, "NAN", 4);
                 } else {
                     __memcpy(cursor, "nan", 4);

@@ -56,7 +56,7 @@ s32 fwide(FILE *stream, s32 mode);
 }
 #endif
 
-#define __HI(x) *(1 + (int *) &x)
+#define HIGH_WORD(x) *(1 + (int *) &x)
 
 #ifdef __cplusplus
 extern "C" {
@@ -159,7 +159,7 @@ void DoubleToAsciiDigits(const DecForm *form, double x, DecDigits *record);
 
 #define FP_SUBNORMAL 5
 
-#define __LO(x) *(int *) &x
+#define LOW_WORD(x) *(int *) &x
 
 #ifdef __cplusplus
 extern "C" {

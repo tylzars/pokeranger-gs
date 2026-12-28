@@ -1053,8 +1053,8 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     CBinaryFileLoadManage *loadManage;
     struct CActorDataManage *dataManage;
     s32 behaviorOrHasRects;
-    s32 x1;
-    s32 y1;
+    s32 fixedX;
+    s32 fixedY;
 
     gNpcCollisions.mFirst = gTargetBlockCollisions.mFirst = gTargetAreaCollisions.mFirst = NULL;
     mMapKind = params->mMapKind;
@@ -1067,10 +1067,10 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     }
     mMapId = params->mMapId;
     mMapScreenFileId = params->mUpperScreenFileId;
-    y1 = params->mStartY << 12;
-    x1 = params->mStartX << 12;
-    position.mX = x1;
-    position.mY = y1;
+    fixedY = params->mStartY << 12;
+    fixedX = params->mStartX << 12;
+    position.mX = fixedX;
+    position.mY = fixedY;
     if (params->mStartPointNumber >= 0 && params->mStartPointNumber < 9) {
         CMapPlacementDataLayerActor *startLayer =
             (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_START_POINT);
@@ -1198,10 +1198,10 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 targetObject->SetTouchRect(objectParam->mBodyX, objectParam->mBodyY, objectParam->mBodyWidth,
                                            objectParam->mBodyHeight);
                 targetObject->SetShadowScale(objectParam->mShadowScaleX, objectParam->mShadowScaleY);
-                y1 = objectParam->mShadowY << 12;
-                x1 = objectParam->mShadowX << 12;
-                targetObject->mShadowOffset.mX = x1;
-                targetObject->mShadowOffset.mY = y1;
+                fixedY = objectParam->mShadowY << 12;
+                fixedX = objectParam->mShadowX << 12;
+                targetObject->mShadowOffset.mX = fixedX;
+                targetObject->mShadowOffset.mY = fixedY;
                 targetObject->mParamFlags = 0;
                 targetObject->mParamFlags |= objectParam->mFlags;
                 targetObject->InitAreaCollision(objectParam->mAreaX, objectParam->mAreaY, objectParam->mAreaWidth,

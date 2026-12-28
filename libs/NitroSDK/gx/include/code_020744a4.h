@@ -29,7 +29,7 @@ u32 G2_GetBG2CharPtr(void);
 u32 G2S_GetBG2CharPtr(void);
 u32 G2_GetBG3CharPtr(void);
 u32 G2S_GetBG3CharPtr(void);
-void G2x_SetBGyAffine_(vu16 *reg, const s32 *mtx, s32 centerX, s32 centerY, s32 x1, s32 y1);
+void G2x_SetBGyAffine_(vu16 *reg, const s32 *mtx, s32 centerX, s32 centerY, s32 offsetX, s32 offsetY);
 void G2x_SetBlendAlpha_(vu16 *reg, u32 plane1, int plane2, u32 ev1, int ev2);
 void G2x_SetBlendBrightness_(vu16 *reg, u32 plane, s32 brightness);
 

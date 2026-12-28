@@ -128,7 +128,7 @@ void CEnvEffectEmitPrim::Setup(void *data) {
         mDepthCount = 0x10;
     }
     if (mParamRecord->mPulseKind != 0) {
-        // InitPulseRamp is called with the value mUnk_26 in place of an object
+        // InitPulseRamp is called with the value mPulseKind in place of an object
         ((CEnvEffectEmitPrim *) mParamRecord->mPulseKind)->InitPulseRamp(mParamRecord->mFadeOutAlpha, &mFade, 0);
         if (mParamRecord->mSortsByY != 0) {
             mSortsByY = TRUE;
