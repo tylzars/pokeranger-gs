@@ -129,9 +129,9 @@ void StoreUsbScanEntries(WMStartScanExCallback *scanResult) {
             scan = gUsbScan;
             for (j = 0; j < 16; j++) {
                 if (memcmp(bssDesc->mBssid, scan->mEntries[j].mBssid, 6) == 0) {
-                    if (scan->mEntries[j].mFlag == 0 && (bssDesc->mSsid[9] & 1)) {
+                    if (scan->mEntries[j].mGranted == 0 && (bssDesc->mSsid[9] & 1)) {
                         if (scan->mResultCallback) {
-                            scan->mResultCallback(USB_SCAN_RESULT_FLAGGED);
+                            scan->mResultCallback(USB_SCAN_RESULT_GRANTED);
                         }
                         return;
                     }
@@ -141,7 +141,7 @@ void StoreUsbScanEntries(WMStartScanExCallback *scanResult) {
             for (j = 0; j < 16; j++) {
                 if (memcmp(scan->mEntries[j].mBssid, gUsbScanEmptyBssid, 6) == 0) {
                     MI_CpuCopy8(bssDesc->mBssid, scan->mEntries[j].mBssid, sizeof(scan->mEntries[j].mBssid));
-                    gUsbScan->mEntries[j].mFlag = (bssDesc->mSsid[9] & 1) ? 1 : 0;
+                    gUsbScan->mEntries[j].mGranted = (bssDesc->mSsid[9] & 1) ? 1 : 0;
                     break;
                 }
             }
@@ -175,14 +175,14 @@ void CheckUsbScanEntries(WMStartScanExCallback *scanResult) {
             if (memcmp(bssDesc->mSsid, gUsbSsidPrefix, 8) == 0 && (bssDesc->mSsid[9] & 1)) {
                 for (j = 0; j < 16; j++) {
                     if (memcmp(bssDesc->mBssid, usbScan->mEntries[j].mBssid, 6) == 0) {
-                        if (usbScan->mEntries[j].mFlag != 0) {
+                        if (usbScan->mEntries[j].mGranted != 0) {
                             break;
                         }
                         if (!usbScan->mResultCallback) {
-                            usbScan->mPendingResult = USB_SCAN_RESULT_FLAGGED;
+                            usbScan->mPendingResult = USB_SCAN_RESULT_GRANTED;
                             return;
                         }
-                        usbScan->mResultCallback(USB_SCAN_RESULT_FLAGGED);
+                        usbScan->mResultCallback(USB_SCAN_RESULT_GRANTED);
                         return;
                     }
                 }
@@ -208,7 +208,7 @@ void AdvanceUsbScanReport(TaskEntry *task, void *arg) {
     flagSetFound = FALSE;
     for (i = 0; i < 16; i++) {
         if (memcmp(scan->mEntries[i].mBssid, gUsbScanEmptyBssid, 6) != 0) {
-            if (scan->mEntries[i].mFlag != 0) {
+            if (scan->mEntries[i].mGranted != 0) {
                 flagSetFound = TRUE;
             } else {
                 flagClearFound = TRUE;
@@ -221,7 +221,7 @@ void AdvanceUsbScanReport(TaskEntry *task, void *arg) {
         }
     } else if (flagSetFound) {
         if (scan->mResultCallback) {
-            scan->mResultCallback(USB_SCAN_RESULT_FLAGGED);
+            scan->mResultCallback(USB_SCAN_RESULT_GRANTED);
         }
     } else if (!flagClearFound) {
         if (scan->mResultCallback) {

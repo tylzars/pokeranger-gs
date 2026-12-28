@@ -16,18 +16,18 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-u8 gYb5MultiShowNext;
+u8 gEraseConfirmShowNext;
 
-void SetupYb5Multi(void) {
-    gYb5MultiShowNext = 0;
-    LoadYb5MultiFileAndSetBgCnt();
+void SetupEraseConfirm(void) {
+    gEraseConfirmShowNext = 0;
+    LoadEraseConfirmFileAndSetBgCnt();
     LoadHlScr(0x12);
     ShowSubScreenMessage(WIFI_MSG_ERASE_ALL_WARNING, -1, 0);
     PrintMessage(WIFI_MSG_ASK_ERASE_ID);
-    SetUpdateFunction(StartYb5MultiFadeIn);
+    SetUpdateFunction(StartEraseConfirmFadeIn);
 }
 
-void LoadYb5MultiFileAndSetBgCnt(void) {
+void LoadEraseConfirmFileAndSetBgCnt(void) {
     LoadFileToVram("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
@@ -36,16 +36,16 @@ void LoadYb5MultiFileAndSetBgCnt(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void StartYb5MultiFadeIn(void) {
+void StartEraseConfirmFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(1, GX_PLANEMASK_BG0);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateYb5MultiFadeIn);
+    SetUpdateFunction(UpdateEraseConfirmFadeIn);
 }
 
-void UpdateYb5MultiFadeIn(void) {
+void UpdateEraseConfirmFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
@@ -53,24 +53,24 @@ void UpdateYb5MultiFadeIn(void) {
         return;
     }
     CreateSlideButtonsForMenuPair(3);
-    SetUpdateFunction(UpdateYb5MultiButtonsIn);
+    SetUpdateFunction(UpdateEraseConfirmButtonsIn);
 }
 
-void UpdateYb5MultiButtonsIn(void) {
+void UpdateEraseConfirmButtonsIn(void) {
     if (GetButtonResult() == BUTTON_RESULT_NOT_READY) {
         return;
     }
     EnableButtonTouch();
-    SetUpdateFunction(UpdateYb5Multi);
+    SetUpdateFunction(UpdateEraseConfirm);
 }
 
-void UpdateYb5Multi(void) {
-    UpdateYb5MultiInput();
-    UpdateYb5MultiNop();
-    UpdateYb5MultiResult();
+void UpdateEraseConfirm(void) {
+    UpdateEraseConfirmInput();
+    UpdateEraseConfirmNop();
+    UpdateEraseConfirmResult();
 }
 
-void UpdateYb5MultiInput(void) {
+void UpdateEraseConfirmInput(void) {
     if (AreKeysPressed(PAD_KEY_A)) {
         SetButtonResultIfNone(1);
     }
@@ -79,72 +79,72 @@ void UpdateYb5MultiInput(void) {
     }
 }
 
-void UpdateYb5MultiNop(void) {}
+void UpdateEraseConfirmNop(void) {}
 
-void UpdateYb5MultiResult(void) {
+void UpdateEraseConfirmResult(void) {
     switch (GetButtonResult()) {
         case 0:
             StartSoundSeq(SOUND_SEQ_CANCEL);
-            SetUpdateFunction(StartYb5MultiClose);
+            SetUpdateFunction(StartEraseConfirmClose);
             break;
         case 1:
             StartSoundSeq(SOUND_SEQ_DECIDE);
             CreateMessageBox(WIFI_MSG_ASK_ERASE_AGAIN, 0, 1, -1, 0);
             DisableButtonTouch();
-            SetUpdateFunction(UpdateYb5MultiMessageResult);
+            SetUpdateFunction(UpdateEraseConfirmMessageResult);
             break;
     }
 }
 
-void StartYb5MultiClose(void) {
+void StartEraseConfirmClose(void) {
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateYb5MultiFadeOut);
+    SetUpdateFunction(UpdateEraseConfirmFadeOut);
 }
 
-void UpdateYb5MultiFadeOut(void) {
+void UpdateEraseConfirmFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
     StartSlideButtonsOut();
-    if (gYb5MultiShowNext == 0) {
+    if (gEraseConfirmShowNext == 0) {
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     }
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-    SetUpdateFunction(UpdateYb5MultiRelease);
+    SetUpdateFunction(UpdateEraseConfirmRelease);
 }
 
-void UpdateYb5MultiRelease(void) {
+void UpdateEraseConfirmRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) != 0) {
         return;
     }
-    if (gYb5MultiShowNext == 0 && IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
+    if (gEraseConfirmShowNext == 0 && IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
     if (IsSlideButtonsNotSlidingOut() == FALSE) {
         return;
     }
     ReleaseBgTextCanvasOfScreen(0);
-    if (gYb5MultiShowNext == 0) {
+    if (gEraseConfirmShowNext == 0) {
         HideSubScreenMessage();
         ClearDispcntBits(1, GX_PLANEMASK_BG0);
     }
     ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    if (gYb5MultiShowNext == 0) {
+    if (gEraseConfirmShowNext == 0) {
         SetPrimaryMenuPair(0, 1);
         SetUpdateFunction(SetupOptMenu);
         return;
     }
     SetPrimaryMenuPair(0, 1);
-    SetUpdateFunction(SetupYb5MultiNext);
+    SetUpdateFunction(SetupEraseDone);
 }
 
-void UpdateYb5MultiMessageResult(void) {
+void UpdateEraseConfirmMessageResult(void) {
     switch (GetMessageBoxResult()) {
         case 1:
             StartSoundSeq(SOUND_SEQ_CONFIRM);
-            gYb5MultiShowNext = 1;
+            gEraseConfirmShowNext = 1;
             break;
         case 0:
             StartSoundSeq(SOUND_SEQ_CANCEL);
@@ -153,12 +153,12 @@ void UpdateYb5MultiMessageResult(void) {
             return;
     }
     CloseMessageBox();
-    SetUpdateFunction(UpdateYb5MultiMessageClose);
+    SetUpdateFunction(UpdateEraseConfirmMessageClose);
 }
 
-void UpdateYb5MultiMessageClose(void) {
+void UpdateEraseConfirmMessageClose(void) {
     if (IsMessageBoxOpen() != FALSE) {
         return;
     }
-    SetUpdateFunction(StartYb5MultiClose);
+    SetUpdateFunction(StartEraseConfirmClose);
 }

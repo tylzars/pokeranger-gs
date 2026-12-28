@@ -5,7 +5,7 @@
 #include "code_022ab20c.h"
 #include "code_022a9fb4.h"
 
-#define AP_CAPA_LEVEL_ENCRYPTED_MATCHED 2
+#define AP_CAPA_LEVEL_UNSUPPORTED 2
 // Bit of WMBssDesc.mCapaInfo that sets EntrySummary.mBit4Set.
 #define AP_SCAN_CAPA_INFO_ENCRYPTED 0x10
 

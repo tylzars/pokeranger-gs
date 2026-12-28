@@ -12,14 +12,14 @@
 #include "gx_inlines.h"
 #include "ov004/wifi_messages.h"
 
-void SetupTimedMessage(void) {
-    gTimedMessageFrames = 0;
-    LoadTimedMessageFileAndSetBgCnt();
+void SetupTransferCancelled(void) {
+    gTransferCancelledFrames = 0;
+    LoadTransferCancelledFileAndSetBgCnt();
     PrintMessage(WIFI_MSG_TRANSFER_CANCELED);
-    SetUpdateFunction(StartTimedMessageFadeIn);
+    SetUpdateFunction(StartTransferCancelledFadeIn);
 }
 
-void LoadTimedMessageFileAndSetBgCnt(void) {
+void LoadTransferCancelledFileAndSetBgCnt(void) {
     LoadFileToVram("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
@@ -27,36 +27,36 @@ void LoadTimedMessageFileAndSetBgCnt(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void StartTimedMessageFadeIn(void) {
+void StartTransferCancelledFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateTimedMessageFadeIn);
+    SetUpdateFunction(UpdateTransferCancelledFadeIn);
 }
 
-u8 gTimedMessageFrames;
+u8 gTransferCancelledFrames;
 
-void UpdateTimedMessageFadeIn(void) {
-    if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0 && IsChildWaitSessionReleased() != FALSE) {
-        SetUpdateFunction(UpdateTimedMessage);
+void UpdateTransferCancelledFadeIn(void) {
+    if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0 && IsTransferSessionReleased() != FALSE) {
+        SetUpdateFunction(UpdateTransferCancelled);
     }
 }
 
-void UpdateTimedMessage(void) {
-    UpdateTimedMessageFrames();
-    UpdateTimedMessageNop();
+void UpdateTransferCancelled(void) {
+    UpdateTransferCancelledFrames();
+    UpdateTransferCancelledNop();
 }
 
-void UpdateTimedMessageNop(void) {}
+void UpdateTransferCancelledNop(void) {}
 
-void StartTimedMessageFadeOut(void) {
+void StartTransferCancelledFadeOut(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-    SetUpdateFunction(UpdateTimedMessageRelease);
+    SetUpdateFunction(UpdateTransferCancelledRelease);
 }
 
-void UpdateTimedMessageRelease(void) {
+void UpdateTransferCancelledRelease(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if ((fadeSlotBusy == 0) &&
@@ -70,9 +70,9 @@ void UpdateTimedMessageRelease(void) {
     }
 }
 
-void UpdateTimedMessageFrames(void) {
-    gTimedMessageFrames++;
-    if (gTimedMessageFrames >= 120) {
-        SetUpdateFunction(StartTimedMessageFadeOut);
+void UpdateTransferCancelledFrames(void) {
+    gTransferCancelledFrames++;
+    if (gTransferCancelledFrames >= 120) {
+        SetUpdateFunction(StartTransferCancelledFadeOut);
     }
 }

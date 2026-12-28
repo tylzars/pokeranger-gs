@@ -5,9 +5,9 @@
 // Values of gUsbExitKind: not leaving yet, on to the next screen, back to the access points, or back to the multi
 // screen.
 #define USB_EXIT_KIND_NONE 0
-#define USB_EXIT_KIND_NEXT 1
+#define USB_EXIT_KIND_DONE 1
 #define USB_EXIT_KIND_AP 2
-#define USB_EXIT_KIND_XB3_MULTI 3
+#define USB_EXIT_KIND_INSTALL 3
 extern u8 gUsbExitKind;
 
 BOOL UsbPAD_DetectFold(void);

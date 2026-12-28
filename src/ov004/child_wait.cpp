@@ -17,21 +17,21 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-BOOL ChildWaitPAD_DetectFold(void) {
+BOOL TransferWaitPAD_DetectFold(void) {
     return ((*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0);
 }
 
-void SetupChildWait(void) {
-    CreateChildWaitSession(ChildWaitResultCallback);
-    gChildWaitResult = 0;
-    LoadChildWaitFileAndSetBgCnt();
+void SetupTransferWait(void) {
+    CreateTransferSession(TransferWaitResultCallback);
+    gTransferWaitResult = 0;
+    LoadTransferWaitFileAndSetBgCnt();
     PrintMessage(WIFI_MSG_TRANSFER_AWAIT_DS);
     CreateAnimatedIcon(0);
     StartSoundSeq(SOUND_SEQ_WAITING);
-    SetUpdateFunction(StartChildWaitFadeIn);
+    SetUpdateFunction(StartTransferWaitFadeIn);
 }
 
-void LoadChildWaitFileAndSetBgCnt(void) {
+void LoadTransferWaitFileAndSetBgCnt(void) {
     LoadFileToVram("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
@@ -40,124 +40,124 @@ void LoadChildWaitFileAndSetBgCnt(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void StartChildWaitFadeIn(void) {
+void StartTransferWaitFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateChildWaitFadeIn);
+    SetUpdateFunction(UpdateTransferWaitFadeIn);
 }
 
-void UpdateChildWaitFadeIn(void) {
+void UpdateTransferWaitFadeIn(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
     if (fadeSlotBusy == 0) {
         CreateSlideButtonsForMenuPair(1);
-        SetUpdateFunction(UpdateChildWaitButtonsIn);
+        SetUpdateFunction(UpdateTransferWaitButtonsIn);
     }
 }
 
-void UpdateChildWaitButtonsIn(void) {
+void UpdateTransferWaitButtonsIn(void) {
     if (GetButtonResult() != BUTTON_RESULT_NOT_READY) {
-        SetUpdateFunction(UpdateChildWait);
+        SetUpdateFunction(UpdateTransferWait);
     }
 }
 
-void UpdateChildWait(void) {
-    UpdateChildWaitInput();
-    UpdateChildWaitNop();
-    UpdateChildWaitResult();
+void UpdateTransferWait(void) {
+    UpdateTransferWaitInput();
+    UpdateTransferWaitNop();
+    UpdateTransferWaitResult();
 }
 
-void UpdateChildWaitInput(void) {
+void UpdateTransferWaitInput(void) {
     int checkResult;
     checkResult = AreKeysPressed(PAD_KEY_B);
     if (checkResult != 0) {
         SetButtonResultIfNone(0);
         return;
     }
-    checkResult = ChildWaitPAD_DetectFold();
+    checkResult = TransferWaitPAD_DetectFold();
     if (checkResult != 0) {
         SetButtonResultIfNone(0);
     }
 }
 
-void UpdateChildWaitNop(void) {}
+void UpdateTransferWaitNop(void) {}
 
-void UpdateChildWaitResult(void) {
+void UpdateTransferWaitResult(void) {
     int buttonResult;
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StopSoundSeq();
         StartSoundSeq(SOUND_SEQ_CANCEL);
-        SetUpdateFunction(StartChildWaitClose);
+        SetUpdateFunction(StartTransferWaitClose);
     }
 }
 
-u8 gChildWaitResult;
+u8 gTransferWaitResult;
 
-void StartChildWaitClose(void) {
-    if (gChildWaitResult == 0) {
-        StartChildWaitStop();
+void StartTransferWaitClose(void) {
+    if (gTransferWaitResult == 0) {
+        StartTransferStop();
     }
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateChildWaitFadeOut);
+    SetUpdateFunction(UpdateTransferWaitFadeOut);
 }
 
-void UpdateChildWaitFadeOut(void) {
+void UpdateTransferWaitFadeOut(void) {
     int checkResult;
     checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if ((checkResult == 0) &&
-        ((gChildWaitResult != 0 || (checkResult = IsChildWaitSessionReleased(), checkResult != 0)))) {
+        ((gTransferWaitResult != 0 || (checkResult = IsTransferSessionReleased(), checkResult != 0)))) {
         StartSlideButtonsOut();
-        if (gChildWaitResult == 0) {
+        if (gTransferWaitResult == 0) {
             StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
         }
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                                  GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-        SetUpdateFunction(UpdateChildWaitRelease);
+        SetUpdateFunction(UpdateTransferWaitRelease);
     }
 }
 
-void UpdateChildWaitRelease(void) {
+void UpdateTransferWaitRelease(void) {
     int checkResult;
     checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
     if (((checkResult == 0) &&
-         (((gChildWaitResult != 0 ||
+         (((gTransferWaitResult != 0 ||
             (checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB), checkResult == 0)) &&
            (checkResult = IsSlideButtonsNotSlidingOut(), checkResult != 0)))) &&
-        ((gChildWaitResult != 0 || (checkResult = IsChildWaitSessionReleased(), checkResult != 0)))) {
+        ((gTransferWaitResult != 0 || (checkResult = IsTransferSessionReleased(), checkResult != 0)))) {
         ReleaseAnimatedIcon();
         ReleaseBgTextCanvasOfScreen(0);
-        if (gChildWaitResult == 0) {
+        if (gTransferWaitResult == 0) {
             HideSubScreenMessage();
             ClearDispcntBits(1, GX_PLANEMASK_BG0);
         }
         ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-        if (gChildWaitResult == 0) {
+        if (gTransferWaitResult == 0) {
             SetPrimaryMenuPair(0, 1);
             SetUpdateFunction(SetupOptMenu);
             return;
         }
-        if (gChildWaitResult == 2) {
+        if (gTransferWaitResult == 2) {
             SetPrimaryMenuPair(0, 1);
-            SetUpdateFunction(SetupChildWaitMessage);
+            SetUpdateFunction(SetupTransferFailed);
             return;
         }
         SetPrimaryMenuPair(0, 1);
-        SetUpdateFunction(SetupJb5Move);
+        SetUpdateFunction(SetupTransferConfirm);
     }
 }
 
-void ChildWaitResultCallback(int eventCode) {
+void TransferWaitResultCallback(int eventCode) {
     StopSoundSeq();
     if (eventCode == 0) {
-        gChildWaitResult = 1;
+        gTransferWaitResult = 1;
         StartSoundSeq(SOUND_SEQ_SUCCESS);
     } else {
-        gChildWaitResult = 2;
+        gTransferWaitResult = 2;
         StartSoundSeq(SOUND_SEQ_FAILURE);
     }
-    SetChildWaitCallback(NULL);
-    SetUpdateFunction(StartChildWaitClose);
+    SetTransferCallback(NULL);
+    SetUpdateFunction(StartTransferWaitClose);
 }

@@ -21,23 +21,23 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-BOOL ExchangeSearchPAD_DetectFold(void) {
+BOOL SimpleStartSearchPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
 }
 
-void SetupExchangeSearch(void) {
-    gExchangeSearchShowNext = FALSE;
-    LoadExchangeSearchFilesAndSetBgCnt();
+void SetupSimpleStartSearch(void) {
+    gSimpleStartSearchShowNext = FALSE;
+    LoadSimpleStartSearchFilesAndSetBgCnt();
     LoadHlSetScr();
     ShowSubScreenMessage(WIFI_MSG_CONNECT_SIMPLE_START, -1, 0);
     CreateObjectsForMenuPair(2);
     PrintMessage(WIFI_MSG_PLEASE_WAIT);
     CreateAnimatedIcon(0);
     StartSoundSeq(SOUND_SEQ_WAITING);
-    SetUpdateFunction(StartExchangeSearchFadeIn);
+    SetUpdateFunction(StartSimpleStartSearchFadeIn);
 }
 
-void LoadExchangeSearchFilesAndSetBgCnt(void) {
+void LoadSimpleStartSearchFilesAndSetBgCnt(void) {
     LoadFileToVram("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
     LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
     LoadFileToVram("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
@@ -48,95 +48,95 @@ void LoadExchangeSearchFilesAndSetBgCnt(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void StartExchangeSearchFadeIn(void) {
+void StartSimpleStartSearchFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(1, GX_PLANEMASK_BG0);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateExchangeSearchFadeIn);
+    SetUpdateFunction(UpdateSimpleStartSearchFadeIn);
 }
 
-void UpdateExchangeSearchFadeIn(void) {
+void UpdateSimpleStartSearchFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0 &&
         IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0) {
-        StartExchangeWithStatusRecord();
+        StartSimpleStartWithStatusRecord();
         CreateSlideButtonsForMenuPair(1);
-        SetUpdateFunction(UpdateExchangeSearchButtonsIn);
+        SetUpdateFunction(UpdateSimpleStartSearchButtonsIn);
     }
 }
 
-void UpdateExchangeSearchButtonsIn(void) {
+void UpdateSimpleStartSearchButtonsIn(void) {
     int buttonResult;
     buttonResult = GetButtonResult();
     if (buttonResult != BUTTON_RESULT_NOT_READY) {
         EnableButtonTouch();
-        SetUpdateFunction(UpdateExchangeSearch);
+        SetUpdateFunction(UpdateSimpleStartSearch);
     }
 }
 
-void UpdateExchangeSearch(void) {
+void UpdateSimpleStartSearch(void) {
     OS_Sleep(0xa);
-    UpdateExchangeSearchOutcome();
-    UpdateExchangeSearchInput();
-    UpdateExchangeSearchNop();
-    UpdateExchangeSearchResult();
+    UpdateSimpleStartSearchOutcome();
+    UpdateSimpleStartSearchInput();
+    UpdateSimpleStartSearchNop();
+    UpdateSimpleStartSearchResult();
 }
 
-void UpdateExchangeSearchInput(void) {
+void UpdateSimpleStartSearchInput(void) {
     int queryResult;
     queryResult = AreKeysPressed(PAD_KEY_B);
     if (queryResult != 0) {
         SetButtonResultIfNone(0);
         return;
     }
-    queryResult = ExchangeSearchPAD_DetectFold();
+    queryResult = SimpleStartSearchPAD_DetectFold();
     if (queryResult != 0) {
         SetButtonResultIfNone(0);
     }
 }
 
-void UpdateExchangeSearchNop(void) {}
+void UpdateSimpleStartSearchNop(void) {}
 
-void UpdateExchangeSearchResult(void) {
+void UpdateSimpleStartSearchResult(void) {
     int buttonResult;
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StopSoundSeq();
         StartSoundSeq(SOUND_SEQ_CANCEL);
-        SetUpdateFunction(StartExchangeSearchClose);
+        SetUpdateFunction(StartSimpleStartSearchClose);
     }
 }
 
-void StartExchangeSearchClose(void) {
+void StartSimpleStartSearchClose(void) {
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateExchangeSearchFadeOut);
+    SetUpdateFunction(UpdateSimpleStartSearchFadeOut);
 }
 
-u8 gExchangeSearchShowNext;
+u8 gSimpleStartSearchShowNext;
 
-void UpdateExchangeSearchFadeOut(void) {
+void UpdateSimpleStartSearchFadeOut(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if (fadeSlotBusy == 0) {
-        if (gExchangeSearchShowNext == FALSE) {
+        if (gSimpleStartSearchShowNext == FALSE) {
             StartSlideButtonsOut();
         }
-        if (gExchangeSearchShowNext == FALSE) {
+        if (gSimpleStartSearchShowNext == FALSE) {
             StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
         }
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                                  GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-        SetUpdateFunction(UpdateExchangeSearchRelease);
+        SetUpdateFunction(UpdateSimpleStartSearchRelease);
     }
 }
 
-void UpdateExchangeSearchRelease(void) {
+void UpdateSimpleStartSearchRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) != 0) {
         return;
     }
-    if (gExchangeSearchShowNext == FALSE && IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
+    if (gSimpleStartSearchShowNext == FALSE && IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
     if (IsSlideButtonsNotSlidingOut() == FALSE) {
@@ -144,57 +144,57 @@ void UpdateExchangeSearchRelease(void) {
     }
     ReleaseAnimatedIcon();
     ReleaseBgTextCanvasOfScreen(0);
-    if (gExchangeSearchShowNext == FALSE) {
+    if (gSimpleStartSearchShowNext == FALSE) {
         HideSubScreenMessage();
         ClearDispcntBits(1, GX_PLANEMASK_BG0);
     }
     ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    if (gExchangeSearchShowNext == FALSE) {
-        StopExchangeWithStatusRecord();
+    if (gSimpleStartSearchShowNext == FALSE) {
+        StopSimpleStartWithStatusRecord();
         SetPrimaryMenuPair(2, 1);
         SetUpdateFunction(SetupWay);
         return;
     }
     SetPrimaryMenuPair(0, 0);
-    SetUpdateFunction(SetupExchangeEntry);
+    SetUpdateFunction(SetupSimpleStartEntry);
 }
 
-void UpdateExchangeSearchOutcome(void) {
+void UpdateSimpleStartSearchOutcome(void) {
     s32 outcome;
 
-    outcome = GetExchangeOutcome();
+    outcome = GetSimpleStartOutcome();
     switch (outcome) {
         default:
             return;
-        case EXCHANGE_OUTCOME_SEARCH_ROUND_DONE:
-            gExchangeSearchShowNext = TRUE;
-            SetUpdateFunction(StartExchangeSearchClose);
+        case SIMPLE_START_OUTCOME_SEARCH_ROUND_DONE:
+            gSimpleStartSearchShowNext = TRUE;
+            SetUpdateFunction(StartSimpleStartSearchClose);
             return;
-        case EXCHANGE_OUTCOME_ENDED_WITHOUT_RESULT:
-            gExchangeSearchShowNext = FALSE;
+        case SIMPLE_START_OUTCOME_ENDED_WITHOUT_RESULT:
+            gSimpleStartSearchShowNext = FALSE;
             StopSoundSeq();
             StartSoundSeq(SOUND_SEQ_ERROR);
             CreateMessageBox(WIFI_MSG_SIMPLE_START_FAILED, 1, 1, -1, 0);
             DisableButtonTouch();
-            SetUpdateFunction(UpdateExchangeSearchMessageResult);
+            SetUpdateFunction(UpdateSimpleStartSearchMessageResult);
             return;
     }
 }
 
-void UpdateExchangeSearchMessageResult(void) {
+void UpdateSimpleStartSearchMessageResult(void) {
     int messageAnswer;
     messageAnswer = GetMessageBoxResult();
     if (messageAnswer == 0) {
         StartSoundSeq(SOUND_SEQ_DECIDE);
         CloseMessageBox();
-        SetUpdateFunction(UpdateExchangeSearchMessageClose);
+        SetUpdateFunction(UpdateSimpleStartSearchMessageClose);
     }
 }
 
-void UpdateExchangeSearchMessageClose(void) {
+void UpdateSimpleStartSearchMessageClose(void) {
     int messageOpen;
     messageOpen = IsMessageBoxOpen();
     if (messageOpen == 0) {
-        SetUpdateFunction(StartExchangeSearchClose);
+        SetUpdateFunction(StartSimpleStartSearchClose);
     }
 }

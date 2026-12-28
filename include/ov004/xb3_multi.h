@@ -1,32 +1,32 @@
 #pragma once
 
-void SetupXb3Multi(void);
-void LoadXb3MultiFilesAndSetBgCnt(void);
-void StartXb3MultiFadeIn(void);
+void SetupUsbInstall(void);
+void LoadUsbInstallFilesAndSetBgCnt(void);
+void StartUsbInstallFadeIn(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateXb3MultiFadeIn(void);
+void UpdateUsbInstallFadeIn(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void UpdateXb3MultiButtonsIn(void);
-void UpdateXb3Multi(void);
-void UpdateXb3MultiInput(void);
-void UpdateXb3MultiNop(void);
-void UpdateXb3MultiResult(void);
-void StartXb3MultiClose(void);
-void UpdateXb3MultiFadeOut(void);
+void UpdateUsbInstallButtonsIn(void);
+void UpdateUsbInstall(void);
+void UpdateUsbInstallInput(void);
+void UpdateUsbInstallNop(void);
+void UpdateUsbInstallResult(void);
+void StartUsbInstallClose(void);
+void UpdateUsbInstallFadeOut(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateXb3MultiRelease(void);
+void UpdateUsbInstallRelease(void);
 
 #ifdef __cplusplus
 }

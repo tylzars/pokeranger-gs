@@ -153,13 +153,13 @@ void StoreApScanEntries(WMStartScanExCallback *scanResult) {
                 elementCount = otherElements.mCount;
                 for (elementIndex = 0; elementIndex < elementCount; elementIndex++) {
                     if (otherElements.mElement[elementIndex].mId == AP_SCAN_ELEMENT_ID_ANY_BODY) {
-                        entries[entryIndex].mCapaLevel = AP_CAPA_LEVEL_ENCRYPTED_MATCHED;
+                        entries[entryIndex].mCapaLevel = AP_CAPA_LEVEL_UNSUPPORTED;
                         break;
                     }
                     if (otherElements.mElement[elementIndex].mId == AP_SCAN_ELEMENT_ID_PREFIXED_BODY &&
                         otherElements.mElement[elementIndex].mLength >= 4 &&
                         memcmp(otherElements.mElement[elementIndex].mBody, gOtherElementPrefix, 4) == 0) {
-                        entries[entryIndex].mCapaLevel = AP_CAPA_LEVEL_ENCRYPTED_MATCHED;
+                        entries[entryIndex].mCapaLevel = AP_CAPA_LEVEL_UNSUPPORTED;
                         break;
                     }
                 }

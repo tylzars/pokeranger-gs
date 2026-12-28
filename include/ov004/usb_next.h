@@ -2,27 +2,27 @@
 
 #include "types.h"
 
-extern char gUsbNextXb4MultiNscName[];
-extern u8 gUsbNextFrames;
+extern char gUsbDoneXb4MultiNscName[];
+extern u8 gUsbDoneFrames;
 
-void SetupUsbNext(void);
-void LoadUsbNextFileAndSetBgCnt(void);
-void StartUsbNextFadeIn(void);
-void UpdateUsbNextFadeIn(void);
-void UpdateUsbNext(void);
-void UpdateUsbNextNop(void);
-void StartUsbNextFadeOut(void);
+void SetupUsbDone(void);
+void LoadUsbDoneFileAndSetBgCnt(void);
+void StartUsbDoneFadeIn(void);
+void UpdateUsbDoneFadeIn(void);
+void UpdateUsbDone(void);
+void UpdateUsbDoneNop(void);
+void StartUsbDoneFadeOut(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateUsbNextRelease(void);
+void UpdateUsbDoneRelease(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-extern u8 gXb3MultiChosen;
+extern u8 gUsbInstallChosen;
 
-void UpdateUsbNextFrames(void);
+void UpdateUsbDoneFrames(void);

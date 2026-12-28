@@ -2,29 +2,29 @@
 
 #include "types.h"
 
-extern u8 gOptMenuMessageShowNext;
+extern u8 gTransferWarningShowNext;
 
-void SetupOptMenuMessage(void);
-void LoadOptMenuMessageFileAndSetBgCnt(void);
-void StartOptMenuMessageFadeIn(void);
+void SetupTransferWarning(void);
+void LoadTransferWarningFileAndSetBgCnt(void);
+void StartTransferWarningFadeIn(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateOptMenuMessageFadeIn(void);
+void UpdateTransferWarningFadeIn(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-extern u8 gTimedMessageFrames;
+extern u8 gTransferCancelledFrames;
 
-void UpdateOptMenuMessageButtonsIn(void);
-void UpdateOptMenuMessage(void);
-void UpdateOptMenuMessageInput(void);
-void UpdateOptMenuMessageNop(void);
-void UpdateOptMenuMessageResult(void);
-void StartOptMenuMessageClose(void);
-void UpdateOptMenuMessageFadeOut(void);
-void UpdateOptMenuMessageRelease(void);
+void UpdateTransferWarningButtonsIn(void);
+void UpdateTransferWarning(void);
+void UpdateTransferWarningInput(void);
+void UpdateTransferWarningNop(void);
+void UpdateTransferWarningResult(void);
+void StartTransferWarningClose(void);
+void UpdateTransferWarningFadeOut(void);
+void UpdateTransferWarningRelease(void);

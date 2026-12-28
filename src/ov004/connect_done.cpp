@@ -55,7 +55,7 @@ u8 gConnectDoneFrames;
 
 void StartConnectDoneFadeOut(void) {
     int secondaryPairSecond[1];
-    GetSecondaryMenuPair(NULL, secondaryPairSecond);
+    GetScreenArgs(NULL, secondaryPairSecond);
     if (secondaryPairSecond[0] != 0) {
         StartMenuPairObjectsSlideOut();
     }
@@ -77,13 +77,13 @@ void UpdateConnectDoneRelease(void) {
         ClearDispcntBits(1, GX_PLANEMASK_BG0);
         ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         SetPrimaryMenuPair(2, 1);
-        GetSecondaryMenuPair(NULL, secondaryPairSecond);
+        GetScreenArgs(NULL, secondaryPairSecond);
         if (secondaryPairSecond[0] == 0) {
-            SetSecondaryMenuPair(0, 0);
-            SetUpdateFunction(CreateJb3List);
+            SetScreenArgs(0, 0);
+            SetUpdateFunction(CreateSettingList);
             return;
         }
-        SetUpdateFunction(SetupJb2Menu);
+        SetUpdateFunction(SetupTopMenu);
     }
 }
 
@@ -91,7 +91,7 @@ void UpdateConnectDoneFrames(void) {
     s32 secondaryPairSecond;
     gConnectDoneFrames++;
     if (gConnectDoneFrames >= 0xb4) {
-        GetSecondaryMenuPair(NULL, &secondaryPairSecond);
+        GetScreenArgs(NULL, &secondaryPairSecond);
         switch (GetMode()) {
             case 0:
                 break;

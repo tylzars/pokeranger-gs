@@ -51,7 +51,7 @@ void CreateApList(void) {
     s32 secondaryPairFirst;
 
     gApList = (ApList *) AllocZeroedExpHeapBlock(sizeof(*gApList), 4);
-    GetSecondaryMenuPair(&secondaryPairFirst, NULL);
+    GetScreenArgs(&secondaryPairFirst, NULL);
     if (secondaryPairFirst == 0) {
         gApListSelectedRow = AP_LIST_ROW_FIRST_VISIBLE;
         gApListScrollY = 0;
@@ -320,7 +320,7 @@ void UpdateApListResult(void) {
                 break;
             }
             entryIndex = gApListSelectedRow + FX_DivS32(gApListScrollY, 0x1c);
-            if (gApList->mEntries[entryIndex].mCapaLevel == AP_CAPA_LEVEL_ENCRYPTED_MATCHED) {
+            if (gApList->mEntries[entryIndex].mCapaLevel == AP_CAPA_LEVEL_UNSUPPORTED) {
                 StartSoundSeq(SOUND_SEQ_ERROR);
                 DisableScrollBarInput();
                 DisableButtonTouch();
@@ -413,11 +413,11 @@ void UpdateApListRelease(void) {
         capaApList = gApList;
         if (capaApList->mEntries[capaApList->mEntryIndex].mCapaLevel != AP_CAPA_LEVEL_NOT_ENCRYPTED) {
             SetPrimaryMenuPair(0, 1);
-            SetSecondaryMenuPair(1, 1);
+            SetScreenArgs(1, 1);
             SetUpdateFunction(CreateEdit);
         } else {
             SetPrimaryMenuPair(0, 1);
-            SetSecondaryMenuPair(0, 1);
+            SetScreenArgs(0, 1);
             SetUpdateFunction(SetupConnectMessage);
         }
     }

@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-extern char gValueRecordsNextXb4MultiNscName[];
-extern u8 gValueRecordsNextFrames;
+extern char gAossDoneXb4MultiNscName[];
+extern u8 gAossDoneFrames;
 
-void SetupValueRecordsNext(void);
-s32 LoadValueRecordsNextFileAndSetBgCnt(void);
-void StartValueRecordsNextFadeIn(void);
-void UpdateValueRecordsNextFadeIn(void);
-void UpdateValueRecordsNext(void);
-void UpdateValueRecordsNextNop(void);
-void StartValueRecordsNextFadeOut(void);
+void SetupAossDone(void);
+s32 LoadAossDoneFileAndSetBgCnt(void);
+void StartAossDoneFadeIn(void);
+void UpdateAossDoneFadeIn(void);
+void UpdateAossDone(void);
+void UpdateAossDoneNop(void);
+void StartAossDoneFadeOut(void);

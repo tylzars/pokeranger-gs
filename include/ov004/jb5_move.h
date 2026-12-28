@@ -1,14 +1,23 @@
 #pragma once
 
-void SetupJb5Move(void);
-void LoadJb5MoveFileAndSetBgCnt(void);
-void StartJb5MoveFadeIn(void);
-void UpdateJb5MoveFadeIn(void);
-void UpdateJb5MoveMessageIn(void);
-void UpdateJb5MoveMessage(void);
-void UpdateJb5MoveMessageInputNop(void);
-void UpdateJb5MoveMessageNop(void);
-void UpdateJb5MoveMessageClose(void);
-void UpdateJb5MoveFadeOut(void);
-void UpdateJb5MoveRelease(void);
-void Jb5MoveChildWaitCallback(void);
+#include "types.h"
+
+void SetupTransferConfirm(void);
+void LoadTransferConfirmFileAndSetBgCnt(void);
+void StartTransferConfirmFadeIn(void);
+void UpdateTransferConfirmFadeIn(void);
+void UpdateTransferConfirmMessageIn(void);
+void UpdateTransferConfirmMessage(void);
+void UpdateTransferConfirmMessageInputNop(void);
+void UpdateTransferConfirmMessageNop(void);
+void UpdateTransferConfirmMessageClose(void);
+void UpdateTransferConfirmFadeOut(void);
+void UpdateTransferConfirmRelease(void);
+void TransferConfirmCallback(void);
+
+struct TransferConfirmState {
+    /* 0 */ u8 mTransferEvent;
+    /* 1 */ u8 mShowNext;
+};
+
+extern struct TransferConfirmState gTransferConfirmState;

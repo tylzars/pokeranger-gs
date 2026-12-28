@@ -68,10 +68,10 @@ void CreateApEntryObjects(void) {
             setType = 3;
         } else {
             positionIndex = entryIndex + 3;
-            gApState.mAp->mResetButtonObjects[entryIndex] = CreateOamRangeFromNceImage(screen, 0x11, 1);
-            SetOamRangePosition(gApState.mAp->mResetButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
+            gApState.mAp->mEraseButtonObjects[entryIndex] = CreateOamRangeFromNceImage(screen, 0x11, 1);
+            SetOamRangePosition(gApState.mAp->mEraseButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
                                 gApObjectPositions[positionIndex].mX, gApObjectPositions[positionIndex].mY);
-            SetOamRangePriority(gApState.mAp->mResetButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES, 3);
+            SetOamRangePriority(gApState.mAp->mEraseButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES, 3);
         }
         gApState.mAp->mEntryIconObjects[entryIndex] = CreateOamRangeFromNceImage(0, gApEntryImageIds[setType], 1);
         SetOamRangePosition(gApState.mAp->mEntryIconObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
@@ -183,8 +183,8 @@ void UpdateApResult(void) {
         case 1:
             gApState.mAp->mCloseKind = AP_CLOSE_KIND_SELECTED;
             selectedIndex = gApState.mSelectedIndex;
-            if (selectedIndex >= AP_SELECTED_FIRST_RESET) {
-                entryIndex = selectedIndex - AP_SELECTED_FIRST_RESET;
+            if (selectedIndex >= AP_SELECTED_FIRST_ERASE) {
+                entryIndex = selectedIndex - AP_SELECTED_FIRST_ERASE;
                 if (GetApEntrySetType(entryIndex) == AP_SET_TYPE_EMPTY) {
                     StartSoundSeq(SOUND_SEQ_ERROR);
                     SetButtonResult(BUTTON_RESULT_NONE);
@@ -224,7 +224,7 @@ void UpdateApFadeOut(void) {
         return;
     }
     if (gApState.mAp->mCloseKind == AP_CLOSE_KIND_SELECTED &&
-        (gApState.mSelectedIndex == AP_SELECTED_MULTI || GetApWorkCopy()->mEntry.mSetType != AP_SET_TYPE_EMPTY)) {
+        (gApState.mSelectedIndex == AP_SELECTED_USB || GetApWorkCopy()->mEntry.mSetType != AP_SET_TYPE_EMPTY)) {
         StartSlideButtonsOut();
     }
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
@@ -259,7 +259,7 @@ void UpdateApRelease(void) {
         }
     }
     for (buttonIndex = 0; buttonIndex < 3; buttonIndex++) {
-        buttonObject = gApState.mAp->mResetButtonObjects[buttonIndex];
+        buttonObject = gApState.mAp->mEraseButtonObjects[buttonIndex];
         if (buttonObject != NULL) {
             DeleteOamRange(buttonObject);
         }
@@ -272,7 +272,7 @@ void UpdateApRelease(void) {
     ClearDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     if (gApState.mAp->mCloseKind == AP_CLOSE_KIND_BACK) {
         SetPrimaryMenuPair(0, 0);
-        SetUpdateFunction(SetupJb2Menu);
+        SetUpdateFunction(SetupTopMenu);
     } else {
         selectedIndex = gApState.mSelectedIndex;
         switch (selectedIndex) {
@@ -283,14 +283,14 @@ void UpdateApRelease(void) {
                 if (GetApWorkCopy()->mEntry.mSetType == AP_SET_TYPE_EMPTY) {
                     SetUpdateFunction(SetupWay);
                 } else {
-                    SetSecondaryMenuPair(0, 0);
-                    SetJb3ListMode(0);
-                    SetUpdateFunction(CreateJb3List);
+                    SetScreenArgs(0, 0);
+                    SetSettingListMode(0);
+                    SetUpdateFunction(CreateSettingList);
                 }
                 break;
-            case AP_SELECTED_MULTI:
+            case AP_SELECTED_USB:
                 SetPrimaryMenuPair(2, 1);
-                SetUpdateFunction(SetupXb3Multi);
+                SetUpdateFunction(SetupUsbInstall);
                 break;
         }
     }
@@ -301,7 +301,7 @@ void PlaceApSelection(void) {
     u32 selectedIndex;
 
     selectedIndex = gApState.mSelectedIndex;
-    if (selectedIndex < AP_SELECTED_FIRST_RESET) {
+    if (selectedIndex < AP_SELECTED_FIRST_ERASE) {
         PlaceSelectionCorners(gApSelectionRects[selectedIndex].mX, gApSelectionRects[selectedIndex].mRight,
                               gApSelectionRects[selectedIndex].mY, gApSelectionRects[selectedIndex].mBottom);
         return;
@@ -329,9 +329,9 @@ void MoveApSelection(s32 direction) {
             } else if (direction == 2) {
                 gApState.mSelectedIndex = moved;
             } else if (direction == 1) {
-                gApState.mSelectedIndex = AP_SELECTED_MULTI;
+                gApState.mSelectedIndex = AP_SELECTED_USB;
             } else {
-                gApState.mSelectedIndex = AP_SELECTED_FIRST_RESET;
+                gApState.mSelectedIndex = AP_SELECTED_FIRST_ERASE;
             }
             break;
         case AP_SELECTED_SECOND_ENTRY:
@@ -341,9 +341,9 @@ void MoveApSelection(s32 direction) {
             } else if (direction == 2) {
                 gApState.mSelectedIndex = AP_SELECTED_THIRD_ENTRY;
             } else if (direction == 1) {
-                gApState.mSelectedIndex = AP_SELECTED_MULTI;
+                gApState.mSelectedIndex = AP_SELECTED_USB;
             } else {
-                gApState.mSelectedIndex = AP_SELECTED_SECOND_RESET;
+                gApState.mSelectedIndex = AP_SELECTED_SECOND_ERASE;
             }
             break;
         case AP_SELECTED_THIRD_ENTRY:
@@ -353,14 +353,14 @@ void MoveApSelection(s32 direction) {
             } else if (direction == 2) {
                 gApState.mSelectedIndex = AP_SELECTED_FIRST_ENTRY;
             } else if (direction == 1) {
-                gApState.mSelectedIndex = AP_SELECTED_MULTI;
+                gApState.mSelectedIndex = AP_SELECTED_USB;
             } else {
-                gApState.mSelectedIndex = AP_SELECTED_THIRD_RESET;
+                gApState.mSelectedIndex = AP_SELECTED_THIRD_ERASE;
             }
             break;
-        case AP_SELECTED_MULTI:
+        case AP_SELECTED_USB:
             rememberedIndex = gApState.mAp->mRememberedEntryIndex;
-            resetSelectedIndex = rememberedIndex + AP_SELECTED_FIRST_RESET;
+            resetSelectedIndex = rememberedIndex + AP_SELECTED_FIRST_ERASE;
             if (direction == 1) {
                 gApState.mSelectedIndex = resetSelectedIndex;
             } else if (direction == 3) {
@@ -369,40 +369,40 @@ void MoveApSelection(s32 direction) {
                 moved = 0;
             }
             break;
-        case AP_SELECTED_FIRST_RESET:
+        case AP_SELECTED_FIRST_ERASE:
             gApState.mAp->mRememberedEntryIndex = AP_SELECTED_FIRST_ENTRY;
             if (direction == 0) {
-                gApState.mSelectedIndex = AP_SELECTED_THIRD_RESET;
+                gApState.mSelectedIndex = AP_SELECTED_THIRD_ERASE;
             } else if (direction == 2) {
-                gApState.mSelectedIndex = AP_SELECTED_SECOND_RESET;
+                gApState.mSelectedIndex = AP_SELECTED_SECOND_ERASE;
             } else if (direction == 1) {
                 gApState.mSelectedIndex = AP_SELECTED_FIRST_ENTRY;
             } else {
-                gApState.mSelectedIndex = AP_SELECTED_MULTI;
+                gApState.mSelectedIndex = AP_SELECTED_USB;
             }
             break;
-        case AP_SELECTED_SECOND_RESET:
+        case AP_SELECTED_SECOND_ERASE:
             gApState.mAp->mRememberedEntryIndex = moved;
             if (direction == 0) {
-                gApState.mSelectedIndex = AP_SELECTED_FIRST_RESET;
+                gApState.mSelectedIndex = AP_SELECTED_FIRST_ERASE;
             } else if (direction == 2) {
-                gApState.mSelectedIndex = AP_SELECTED_THIRD_RESET;
+                gApState.mSelectedIndex = AP_SELECTED_THIRD_ERASE;
             } else if (direction == 1) {
                 gApState.mSelectedIndex = moved;
             } else {
-                gApState.mSelectedIndex = AP_SELECTED_MULTI;
+                gApState.mSelectedIndex = AP_SELECTED_USB;
             }
             break;
-        case AP_SELECTED_THIRD_RESET:
+        case AP_SELECTED_THIRD_ERASE:
             gApState.mAp->mRememberedEntryIndex = AP_SELECTED_THIRD_ENTRY;
             if (direction == 0) {
-                gApState.mSelectedIndex = AP_SELECTED_SECOND_RESET;
+                gApState.mSelectedIndex = AP_SELECTED_SECOND_ERASE;
             } else if (direction == 2) {
-                gApState.mSelectedIndex = AP_SELECTED_FIRST_RESET;
+                gApState.mSelectedIndex = AP_SELECTED_FIRST_ERASE;
             } else if (direction == 1) {
                 gApState.mSelectedIndex = AP_SELECTED_THIRD_ENTRY;
             } else {
-                gApState.mSelectedIndex = AP_SELECTED_MULTI;
+                gApState.mSelectedIndex = AP_SELECTED_USB;
             }
             break;
     }
@@ -416,36 +416,36 @@ void MoveApSelection(s32 direction) {
 void SetApSelectedButtonImage(void) {
     s32 entryIndex;
 
-    entryIndex = gApState.mSelectedIndex - AP_SELECTED_FIRST_RESET;
-    CopyNceImageToOamEntries(0, 0x32, GetOamRangeEntry(gApState.mAp->mResetButtonObjects[entryIndex], 0));
-    SetOamRangePosition(gApState.mAp->mResetButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
+    entryIndex = gApState.mSelectedIndex - AP_SELECTED_FIRST_ERASE;
+    CopyNceImageToOamEntries(0, 0x32, GetOamRangeEntry(gApState.mAp->mEraseButtonObjects[entryIndex], 0));
+    SetOamRangePosition(gApState.mAp->mEraseButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
                         gApObjectPositions[entryIndex + 3].mX, gApObjectPositions[entryIndex + 3].mY);
-    SetOamRangePriority(gApState.mAp->mResetButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES, 3);
+    SetOamRangePriority(gApState.mAp->mEraseButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES, 3);
 }
 
 void UpdateApMessageResult(void) {
     s32 entryIndex;
     s32 messageAnswer;
 
-    entryIndex = gApState.mSelectedIndex - AP_SELECTED_FIRST_RESET;
+    entryIndex = gApState.mSelectedIndex - AP_SELECTED_FIRST_ERASE;
     messageAnswer = GetMessageBoxResult();
     switch (messageAnswer) {
         case 1:
             StartSoundSeq(SOUND_SEQ_CONFIRM);
-            ResetApEntry(entryIndex);
+            EraseApEntry(entryIndex);
             CopyNceImageToOamEntries(0, 0x56, GetOamRangeEntry(gApState.mAp->mEntryIconObjects[entryIndex], 0));
             SetOamRangePosition(gApState.mAp->mEntryIconObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
                                 gApObjectPositions[entryIndex].mX, gApObjectPositions[entryIndex].mY);
             SetOamRangePriority(gApState.mAp->mEntryIconObjects[entryIndex], OAM_RANGE_ALL_ENTRIES, 3);
-            DeleteOamRange(gApState.mAp->mResetButtonObjects[entryIndex]);
-            gApState.mAp->mResetButtonObjects[entryIndex] = NULL;
+            DeleteOamRange(gApState.mAp->mEraseButtonObjects[entryIndex]);
+            gApState.mAp->mEraseButtonObjects[entryIndex] = NULL;
             break;
         case 0:
             StartSoundSeq(SOUND_SEQ_CANCEL);
-            CopyNceImageToOamEntries(0, 0x11, GetOamRangeEntry(gApState.mAp->mResetButtonObjects[entryIndex], 0));
-            SetOamRangePosition(gApState.mAp->mResetButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
+            CopyNceImageToOamEntries(0, 0x11, GetOamRangeEntry(gApState.mAp->mEraseButtonObjects[entryIndex], 0));
+            SetOamRangePosition(gApState.mAp->mEraseButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
                                 gApObjectPositions[entryIndex + 3].mX, gApObjectPositions[entryIndex + 3].mY);
-            SetOamRangePriority(gApState.mAp->mResetButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES, 3);
+            SetOamRangePriority(gApState.mAp->mEraseButtonObjects[entryIndex], OAM_RANGE_ALL_ENTRIES, 3);
             break;
         default:
             return;
@@ -471,13 +471,13 @@ void RequestApSelectionPalette(void) {
     s32 selectedEntryIndex;
     s32 setType;
 
-    if (selectedIndex > AP_SELECTED_MULTI) {
+    if (selectedIndex > AP_SELECTED_USB) {
         return;
     }
     paletteRow = paletteRows[selectedIndex];
     RequestBgPaletteRowCopy(gApState.mAp->mYbBgStep11Ncl, paletteRow, paletteRow);
     selectedEntryIndex = gApState.mSelectedIndex;
-    if (selectedEntryIndex == AP_SELECTED_MULTI) {
+    if (selectedEntryIndex == AP_SELECTED_USB) {
         return;
     }
     setType = GetApEntrySetType(selectedEntryIndex);

@@ -2,27 +2,27 @@
 
 #include "types.h"
 
-BOOL ExchangeKeyPAD_DetectFold(void);
-void SetupExchangeKey(void);
-void LoadExchangeKeyFileAndSetBgCnt(void);
-void StartExchangeKeyFadeIn(void);
-void UpdateExchangeKeyFadeIn(void);
-void UpdateExchangeKeyButtonsIn(void);
-void UpdateExchangeKey(void);
-void UpdateExchangeKeyInput(void);
-void UpdateExchangeKeyNop(void);
-void UpdateExchangeKeyResult(void);
-void StartExchangeKeyClose(void);
-void UpdateExchangeKeyFadeOut(void);
+BOOL SimpleStartKeyPAD_DetectFold(void);
+void SetupSimpleStartKey(void);
+void LoadSimpleStartKeyFileAndSetBgCnt(void);
+void StartSimpleStartKeyFadeIn(void);
+void UpdateSimpleStartKeyFadeIn(void);
+void UpdateSimpleStartKeyButtonsIn(void);
+void UpdateSimpleStartKey(void);
+void UpdateSimpleStartKeyInput(void);
+void UpdateSimpleStartKeyNop(void);
+void UpdateSimpleStartKeyResult(void);
+void StartSimpleStartKeyClose(void);
+void UpdateSimpleStartKeyFadeOut(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateExchangeKeyRelease(void);
+void UpdateSimpleStartKeyRelease(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void UpdateExchangeKeyOutcome(void);
+void UpdateSimpleStartKeyOutcome(void);

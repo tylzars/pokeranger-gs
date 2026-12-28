@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-void SetupJb4Error(void);
+void SetupConnectError(void);
 
 #ifdef __cplusplus
 }
@@ -28,25 +28,25 @@ extern "C" {
 }
 #endif
 
-void SetJb4ErrorCode(u32 errorCode);
+void SetConnectErrorCode(u32 errorCode);
 
-struct Jb4ErrorLayout {
+struct ConnectErrorLayout {
     /* 0 */ u8 mFontIndices[6];
     /* 6 */ u8 pad_06[0x2];
     /* 8 */ u16 mMessageRect[4];
 };
-extern const struct Jb4ErrorLayout gJb4ErrorFontIndices;
-extern const struct ObjectPosition gJb4ErrorCodePositions[7];
-extern s32 gJb4ErrorCode;
-void LoadJb4ErrorFileAndSetBgCnt(void);
-void PrintJb4Error(void);
-void StartJb4ErrorFadeIn(void);
-void UpdateJb4ErrorFadeIn(void);
-void UpdateJb4ErrorButtonsIn(void);
-void UpdateJb4Error(void);
-void UpdateJb4ErrorInput(void);
-void UpdateJb4ErrorNop(void);
-void UpdateJb4ErrorResult(void);
-void StartJb4ErrorClose(void);
-void UpdateJb4ErrorFadeOut(void);
-void UpdateJb4ErrorRelease(void);
+extern const struct ConnectErrorLayout gConnectErrorFontIndices;
+extern const struct ObjectPosition gConnectErrorCodePositions[7];
+extern s32 gConnectErrorCode;
+void LoadConnectErrorFileAndSetBgCnt(void);
+void PrintConnectError(void);
+void StartConnectErrorFadeIn(void);
+void UpdateConnectErrorFadeIn(void);
+void UpdateConnectErrorButtonsIn(void);
+void UpdateConnectError(void);
+void UpdateConnectErrorInput(void);
+void UpdateConnectErrorNop(void);
+void UpdateConnectErrorResult(void);
+void StartConnectErrorClose(void);
+void UpdateConnectErrorFadeOut(void);
+void UpdateConnectErrorRelease(void);

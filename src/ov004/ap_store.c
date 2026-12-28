@@ -211,23 +211,23 @@ void WriteApWorkCopy(void) {
     WriteApEntryToNvram(workCopy->mEntryIndex);
 }
 
-void WriteApWorkFromExchangeResult(const ExchangeResult *exchangeResult) {
+void WriteApWorkFromSimpleStartResult(const SimpleStartResult *simpleStartResult) {
     ApStore *const store = gApStore;
     s32 keyLength;
     s32 keyIndex;
 
     MI_CpuFill8(&store->mWorkCopy.mEntry, 0, 0xef);
-    MI_CpuCopy8(exchangeResult, store->mWorkCopy.mEntry.mSsids, sizeof(*store->mWorkCopy.mEntry.mSsids));
-    switch (exchangeResult->mKind) {
-        case EXCHANGE_RESULT_KIND_WEP_KEY_5_BYTES:
+    MI_CpuCopy8(simpleStartResult, store->mWorkCopy.mEntry.mSsids, sizeof(*store->mWorkCopy.mEntry.mSsids));
+    switch (simpleStartResult->mKind) {
+        case SIMPLE_START_RESULT_KIND_WEP_KEY_5_BYTES:
             keyLength = 5;
             store->mWorkCopy.mEntry.mWepMode = AP_WEP_MODE_KEY_5_BYTES;
             break;
-        case EXCHANGE_RESULT_KIND_WEP_KEY_13_BYTES:
+        case SIMPLE_START_RESULT_KIND_WEP_KEY_13_BYTES:
             keyLength = 0xd;
             store->mWorkCopy.mEntry.mWepMode = AP_WEP_MODE_KEY_13_BYTES;
             break;
-        case EXCHANGE_RESULT_KIND_WEP_KEY_16_BYTES:
+        case SIMPLE_START_RESULT_KIND_WEP_KEY_16_BYTES:
             keyLength = 0x10;
             store->mWorkCopy.mEntry.mWepMode = AP_WEP_MODE_KEY_16_BYTES;
             break;
@@ -238,9 +238,9 @@ void WriteApWorkFromExchangeResult(const ExchangeResult *exchangeResult) {
     }
     store->mWorkCopy.mEntry.mWepNotation = 0;
     for (keyIndex = 0; keyIndex < 4; keyIndex++) {
-        MI_CpuCopy8(exchangeResult->mValueBytes[keyIndex], store->mWorkCopy.mEntry.mWepKeys[keyIndex], keyLength);
+        MI_CpuCopy8(simpleStartResult->mValueBytes[keyIndex], store->mWorkCopy.mEntry.mWepKeys[keyIndex], keyLength);
     }
-    store->mWorkCopy.mEntry.mSetType = AP_SET_TYPE_EXCHANGED;
+    store->mWorkCopy.mEntry.mSetType = AP_SET_TYPE_SIMPLE_START;
     MI_CpuFill8(store->mWorkCopy.mNetmask, 0, sizeof(store->mWorkCopy.mNetmask));
     store->mWorkCopy.mIpNone = TRUE;
     store->mWorkCopy.mDnsNone = TRUE;
@@ -275,7 +275,7 @@ struct ApStore *GetApStore(void) {
     return gApStore;
 }
 
-void ResetApEntry(int entryIndex) {
+void EraseApEntry(int entryIndex) {
     ApEntry *entry;
     entry = &gApStore->mPages[entryIndex].mEntry;
     MI_CpuFill8(entry, 0, sizeof(ApEntry) - 1);
@@ -283,7 +283,7 @@ void ResetApEntry(int entryIndex) {
     WriteApEntryToNvram(entryIndex);
 }
 
-void ResetApEntries(void) {
+void EraseApEntries(void) {
     s32 i;
     u8 *packedWifiInfo;
     s32 pageIndex;

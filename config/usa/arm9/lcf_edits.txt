@@ -2093,8 +2093,8 @@ alias _Z19func_ov004_02281748z InitLanguageAndMode 0
 alias _Z15InitApplicationz InitApplication 0
 alias _Z19func_ov004_0228188cz InitGraphics 0
 alias _Z19func_ov004_02281b04z ReleaseApplication 0
-alias _Z12PrintJb5Infoz PrintJb5Info 0
-alias _Z18StartJb5InfoFadeInz StartJb5InfoFadeIn 0
+alias _Z15PrintSystemInfoz PrintSystemInfo 0
+alias _Z21StartSystemInfoFadeInz StartSystemInfoFadeIn 0
 alias _Z19func_ov004_02290e18z CreateSoundData 0
 alias _Z19func_ov004_02290ee8z ReleaseSoundData 0
 alias _Z16InitTextCanvasesz InitTextCanvases 0

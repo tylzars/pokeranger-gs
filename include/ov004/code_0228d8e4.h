@@ -5,9 +5,9 @@
 struct WayState;
 // Values of gWayState.mSelectedIndex and mSavedIndex, the highlighted way.
 #define WAY_SELECTED_AP_SCAN 0
-#define WAY_SELECTED_VALUE_RECORDS 1
-#define WAY_SELECTED_EXCHANGE_SEARCH 2
-#define WAY_SELECTED_JB3_LIST 3
+#define WAY_SELECTED_AOSS 1
+#define WAY_SELECTED_SIMPLE_START_SEARCH 2
+#define WAY_SELECTED_SETTING_LIST 3
 
 // The way screen: saved and selected index, whether a way was chosen, and its palette file.
 struct WayState {

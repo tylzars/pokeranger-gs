@@ -2,16 +2,16 @@
 
 #include "types.h"
 
-extern u8 gExchangeResultFrames;
+extern u8 gSimpleStartDoneFrames;
 
-void UpdateExchangeKeyMessageResult(void);
-void UpdateExchangeKeyMessageClose(void);
-void SetupExchangeResult(void);
-void LoadExchangeResultFileAndSetBgCnt(void);
-void StartExchangeResultFadeIn(void);
-void UpdateExchangeResultFadeIn(void);
-void UpdateExchangeResult(void);
-void UpdateExchangeResultNop(void);
-void StartExchangeResultFadeOut(void);
-void UpdateExchangeResultRelease(void);
-void UpdateExchangeResultFrames(void);
+void UpdateSimpleStartKeyMessageResult(void);
+void UpdateSimpleStartKeyMessageClose(void);
+void SetupSimpleStartDone(void);
+void LoadSimpleStartDoneFileAndSetBgCnt(void);
+void StartSimpleStartDoneFadeIn(void);
+void UpdateSimpleStartDoneFadeIn(void);
+void UpdateSimpleStartDone(void);
+void UpdateSimpleStartDoneNop(void);
+void StartSimpleStartDoneFadeOut(void);
+void UpdateSimpleStartDoneRelease(void);
+void UpdateSimpleStartDoneFrames(void);

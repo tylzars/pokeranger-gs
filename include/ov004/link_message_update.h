@@ -1,30 +1,30 @@
 #pragma once
 
-void SetupLinkMessage(void);
-void LoadLinkMessageFileAndSetBgCnt(void);
-void StartLinkMessageFadeIn(void);
+void SetupTransferProgress(void);
+void LoadTransferProgressFileAndSetBgCnt(void);
+void StartTransferProgressFadeIn(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateLinkMessageFadeIn(void);
+void UpdateTransferProgressFadeIn(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void UpdateLinkMessage(void);
-void UpdateLinkMessageInputNop(void);
-void UpdateLinkMessageNop(void);
-void StartLinkMessageFadeOut(void);
+void UpdateTransferProgress(void);
+void UpdateTransferProgressInputNop(void);
+void UpdateTransferProgressNop(void);
+void StartTransferProgressFadeOut(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateLinkMessageRelease(void);
-void LinkMessageResultCallback(int callbackResult);
+void UpdateTransferProgressRelease(void);
+void TransferProgressResultCallback(int callbackResult);
 
 #ifdef __cplusplus
 }

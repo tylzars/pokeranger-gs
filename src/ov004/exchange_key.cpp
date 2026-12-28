@@ -20,20 +20,20 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-BOOL ExchangeKeyPAD_DetectFold(void) {
+BOOL SimpleStartKeyPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
 }
 
-void SetupExchangeKey(void) {
-    gExchangeKeyShowNext = FALSE;
-    LoadExchangeKeyFileAndSetBgCnt();
+void SetupSimpleStartKey(void) {
+    gSimpleStartKeyShowNext = FALSE;
+    LoadSimpleStartKeyFileAndSetBgCnt();
     LoadHlSetScr();
     PrintMessage(WIFI_MSG_SIMPLE_START_PRESS_AGAIN);
     CreateAnimatedIcon(2);
-    SetUpdateFunction(StartExchangeKeyFadeIn);
+    SetUpdateFunction(StartSimpleStartKeyFadeIn);
 }
 
-void LoadExchangeKeyFileAndSetBgCnt(void) {
+void LoadSimpleStartKeyFileAndSetBgCnt(void) {
     LoadFileToVram("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
@@ -42,138 +42,138 @@ void LoadExchangeKeyFileAndSetBgCnt(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void StartExchangeKeyFadeIn(void) {
+void StartSimpleStartKeyFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateExchangeKeyFadeIn);
+    SetUpdateFunction(UpdateSimpleStartKeyFadeIn);
 }
 
-void UpdateExchangeKeyFadeIn(void) {
+void UpdateSimpleStartKeyFadeIn(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
     if (fadeSlotBusy == 0) {
         CreateSlideButtonsForMenuPair(1);
-        SetUpdateFunction(UpdateExchangeKeyButtonsIn);
+        SetUpdateFunction(UpdateSimpleStartKeyButtonsIn);
     }
 }
 
-void UpdateExchangeKeyButtonsIn(void) {
+void UpdateSimpleStartKeyButtonsIn(void) {
     int buttonResult;
     buttonResult = GetButtonResult();
     if (buttonResult != BUTTON_RESULT_NOT_READY) {
         EnableButtonTouch();
-        SetUpdateFunction(UpdateExchangeKey);
+        SetUpdateFunction(UpdateSimpleStartKey);
     }
 }
 
-void UpdateExchangeKey(void) {
+void UpdateSimpleStartKey(void) {
     OS_Sleep(0xa);
-    UpdateExchangeKeyOutcome();
-    UpdateExchangeKeyInput();
-    UpdateExchangeKeyNop();
-    UpdateExchangeKeyResult();
+    UpdateSimpleStartKeyOutcome();
+    UpdateSimpleStartKeyInput();
+    UpdateSimpleStartKeyNop();
+    UpdateSimpleStartKeyResult();
 }
 
-void UpdateExchangeKeyInput(void) {
+void UpdateSimpleStartKeyInput(void) {
     int checkResult;
     checkResult = AreKeysPressed(PAD_KEY_B);
     if (checkResult != 0) {
         SetButtonResultIfNone(0);
         return;
     }
-    checkResult = ExchangeKeyPAD_DetectFold();
+    checkResult = SimpleStartKeyPAD_DetectFold();
     if (checkResult != 0) {
         SetButtonResultIfNone(0);
     }
 }
 
-void UpdateExchangeKeyNop(void) {}
+void UpdateSimpleStartKeyNop(void) {}
 
-void UpdateExchangeKeyResult(void) {
+void UpdateSimpleStartKeyResult(void) {
     int buttonResult;
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StopSoundSeq();
         StartSoundSeq(SOUND_SEQ_CANCEL);
-        SetUpdateFunction(StartExchangeKeyClose);
+        SetUpdateFunction(StartSimpleStartKeyClose);
     }
 }
 
-void StartExchangeKeyClose(void) {
+void StartSimpleStartKeyClose(void) {
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateExchangeKeyFadeOut);
+    SetUpdateFunction(UpdateSimpleStartKeyFadeOut);
 }
 
-void UpdateExchangeKeyFadeOut(void) {
+void UpdateSimpleStartKeyFadeOut(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if (fadeSlotBusy == 0) {
         StartSlideButtonsOut();
-        if (gExchangeKeyShowNext == FALSE) {
+        if (gSimpleStartKeyShowNext == FALSE) {
             StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
         }
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                                  GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-        SetUpdateFunction(UpdateExchangeKeyRelease);
+        SetUpdateFunction(UpdateSimpleStartKeyRelease);
     }
 }
 
-u8 gExchangeKeyShowNext;
+u8 gSimpleStartKeyShowNext;
 
-void UpdateExchangeKeyRelease(void) {
+void UpdateSimpleStartKeyRelease(void) {
     int checkResult;
     checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
     if ((checkResult == 0) &&
-        (((gExchangeKeyShowNext != FALSE ||
+        (((gSimpleStartKeyShowNext != FALSE ||
            (checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB), checkResult == 0)) &&
           (checkResult = IsSlideButtonsNotSlidingOut(), checkResult != 0)))) {
         ReleaseAnimatedIcon();
         ReleaseBgTextCanvasOfScreen(0);
-        if (gExchangeKeyShowNext == FALSE) {
+        if (gSimpleStartKeyShowNext == FALSE) {
             HideSubScreenMessage();
             ClearDispcntBits(1, GX_PLANEMASK_BG0);
         }
-        StopExchangeWithStatusRecord();
-        if (gExchangeKeyShowNext == FALSE) {
+        StopSimpleStartWithStatusRecord();
+        if (gSimpleStartKeyShowNext == FALSE) {
             SetPrimaryMenuPair(2, 1);
             SetUpdateFunction(SetupWay);
             return;
         }
         SetPrimaryMenuPair(0, 0);
-        SetUpdateFunction(SetupExchangeResult);
+        SetUpdateFunction(SetupSimpleStartDone);
     }
 }
 
-void UpdateExchangeKeyOutcome(void) {
+void UpdateSimpleStartKeyOutcome(void) {
     s32 outcome;
 
-    outcome = GetExchangeOutcome();
+    outcome = GetSimpleStartOutcome();
     switch (outcome) {
         default:
             return;
-        case EXCHANGE_OUTCOME_RESULT_USABLE:
-            gExchangeKeyShowNext = TRUE;
+        case SIMPLE_START_OUTCOME_RESULT_USABLE:
+            gSimpleStartKeyShowNext = TRUE;
             StopSoundSeq();
-            StoreExchangeResultForAp();
-            SetUpdateFunction(StartExchangeKeyClose);
+            StoreSimpleStartResultForAp();
+            SetUpdateFunction(StartSimpleStartKeyClose);
             return;
-        case EXCHANGE_OUTCOME_ENDED_WITHOUT_RESULT:
-            gExchangeKeyShowNext = FALSE;
+        case SIMPLE_START_OUTCOME_ENDED_WITHOUT_RESULT:
+            gSimpleStartKeyShowNext = FALSE;
             StopSoundSeq();
             StartSoundSeq(SOUND_SEQ_ERROR);
             CreateMessageBox(WIFI_MSG_SIMPLE_START_FAILED, 1, 1, -1, 0);
             DisableButtonTouch();
-            SetUpdateFunction(UpdateExchangeKeyMessageResult);
+            SetUpdateFunction(UpdateSimpleStartKeyMessageResult);
             return;
-        case EXCHANGE_OUTCOME_UNUSABLE_RESULT:
-            gExchangeKeyShowNext = FALSE;
+        case SIMPLE_START_OUTCOME_UNUSABLE_RESULT:
+            gSimpleStartKeyShowNext = FALSE;
             StopSoundSeq();
             StartSoundSeq(SOUND_SEQ_FAILURE);
             CreateMessageBox(WIFI_MSG_SECURITY_NOT_SUPPORTED, 1, 1, -1, 0);
             DisableButtonTouch();
-            SetUpdateFunction(UpdateExchangeKeyMessageResult);
+            SetUpdateFunction(UpdateSimpleStartKeyMessageResult);
             return;
     }
 }

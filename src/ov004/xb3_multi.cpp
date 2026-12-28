@@ -18,17 +18,17 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-void SetupXb3Multi(void) {
-    gXb3MultiChosen = FALSE;
-    LoadXb3MultiFilesAndSetBgCnt();
+void SetupUsbInstall(void) {
+    gUsbInstallChosen = FALSE;
+    LoadUsbInstallFilesAndSetBgCnt();
     LoadHlScr(8);
     ShowSubScreenMessage(WIFI_MSG_USB_SOLD_SEPARATELY, -1, 0);
     CreateObjectsForMenuPair(1);
     PrintMessage(WIFI_MSG_USB_INSTALL_AND_INSERT);
-    SetUpdateFunction(StartXb3MultiFadeIn);
+    SetUpdateFunction(StartUsbInstallFadeIn);
 }
 
-void LoadXb3MultiFilesAndSetBgCnt(void) {
+void LoadUsbInstallFilesAndSetBgCnt(void) {
     LoadFileToVram("char/jbBgStep2.ncg.l", GX_LoadBG2Char);
     LoadFileToVram("char/ybBgStep2.ncl.l", GX_LoadBGPltt);
     LoadFileToVram("char/xb3Multi.nsc.l", GX_LoadBG2Scr);
@@ -39,42 +39,42 @@ void LoadXb3MultiFilesAndSetBgCnt(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void StartXb3MultiFadeIn(void) {
+void StartUsbInstallFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(1, GX_PLANEMASK_BG0);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateXb3MultiFadeIn);
+    SetUpdateFunction(UpdateUsbInstallFadeIn);
 }
 
-u8 gXb3MultiChosen;
+u8 gUsbInstallChosen;
 
-void UpdateXb3MultiFadeIn(void) {
+void UpdateUsbInstallFadeIn(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if ((fadeSlotBusy == 0) &&
         (fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN), fadeSlotBusy == 0)) {
         CreateSlideButtonsForMenuPair(6);
-        SetUpdateFunction(UpdateXb3MultiButtonsIn);
+        SetUpdateFunction(UpdateUsbInstallButtonsIn);
     }
 }
 
-void UpdateXb3MultiButtonsIn(void) {
+void UpdateUsbInstallButtonsIn(void) {
     if (GetButtonResult() == BUTTON_RESULT_NOT_READY) {
         return;
     }
     EnableButtonTouch();
-    SetUpdateFunction(UpdateXb3Multi);
+    SetUpdateFunction(UpdateUsbInstall);
 }
 
-void UpdateXb3Multi(void) {
-    UpdateXb3MultiInput();
-    UpdateXb3MultiNop();
-    UpdateXb3MultiResult();
+void UpdateUsbInstall(void) {
+    UpdateUsbInstallInput();
+    UpdateUsbInstallNop();
+    UpdateUsbInstallResult();
 }
 
-void UpdateXb3MultiInput(void) {
+void UpdateUsbInstallInput(void) {
     BOOL keysPressed;
 
     if (AreKeysPressed(PAD_KEY_A)) {
@@ -87,9 +87,9 @@ void UpdateXb3MultiInput(void) {
     SetButtonResultIfNone(0);
 }
 
-void UpdateXb3MultiNop(void) {}
+void UpdateUsbInstallNop(void) {}
 
-void UpdateXb3MultiResult(void) {
+void UpdateUsbInstallResult(void) {
     switch (GetButtonResult()) {
         default:
             return;
@@ -98,45 +98,45 @@ void UpdateXb3MultiResult(void) {
             break;
         case 1:
             StartSoundSeq(SOUND_SEQ_DECIDE);
-            gXb3MultiChosen = TRUE;
+            gUsbInstallChosen = TRUE;
             break;
     }
-    SetUpdateFunction(StartXb3MultiClose);
+    SetUpdateFunction(StartUsbInstallClose);
 }
 
-void StartXb3MultiClose(void) {
+void StartUsbInstallClose(void) {
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateXb3MultiFadeOut);
+    SetUpdateFunction(UpdateUsbInstallFadeOut);
 }
 
-void UpdateXb3MultiFadeOut(void) {
+void UpdateUsbInstallFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
     StartSlideButtonsOut();
-    if (gXb3MultiChosen == FALSE) {
+    if (gUsbInstallChosen == FALSE) {
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     }
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-    SetUpdateFunction(UpdateXb3MultiRelease);
+    SetUpdateFunction(UpdateUsbInstallRelease);
 }
 
-void UpdateXb3MultiRelease(void) {
+void UpdateUsbInstallRelease(void) {
     int queryResult;
     queryResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
     if ((queryResult == 0) &&
-        (((gXb3MultiChosen != FALSE ||
+        (((gUsbInstallChosen != FALSE ||
            (queryResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB), queryResult == 0)) &&
           (queryResult = IsSlideButtonsNotSlidingOut(), queryResult != 0)))) {
         ReleaseBgTextCanvasOfScreen(0);
-        if (gXb3MultiChosen == FALSE) {
+        if (gUsbInstallChosen == FALSE) {
             HideSubScreenMessage();
             ClearDispcntBits(1, GX_PLANEMASK_BG0);
         }
         ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-        if (gXb3MultiChosen == FALSE) {
+        if (gUsbInstallChosen == FALSE) {
             SetPrimaryMenuPair(2, 1);
             SetUpdateFunction(CreateAp);
             return;

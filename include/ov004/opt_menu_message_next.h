@@ -1,22 +1,22 @@
 #pragma once
 
-void SetupOptMenuMessageNext(void);
-void OptMenuMessageNextSetBgPriorities(void);
-void StartOptMenuMessageNextFadeIn(void);
-void UpdateOptMenuMessageNextFadeIn(void);
-void UpdateOptMenuMessageNextButtonsIn(void);
-void UpdateOptMenuMessageNext(void);
-void UpdateOptMenuMessageNextInput(void);
-void UpdateOptMenuMessageNextNop(void);
-void UpdateOptMenuMessageNextResult(void);
-void StartOptMenuMessageNextClose(void);
+void SetupTransferNotice(void);
+void TransferNoticeSetBgPriorities(void);
+void StartTransferNoticeFadeIn(void);
+void UpdateTransferNoticeFadeIn(void);
+void UpdateTransferNoticeButtonsIn(void);
+void UpdateTransferNotice(void);
+void UpdateTransferNoticeInput(void);
+void UpdateTransferNoticeNop(void);
+void UpdateTransferNoticeResult(void);
+void StartTransferNoticeClose(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateOptMenuMessageNextFadeOut(void);
-void UpdateOptMenuMessageNextRelease(void);
+void UpdateTransferNoticeFadeOut(void);
+void UpdateTransferNoticeRelease(void);
 
 #ifdef __cplusplus
 }

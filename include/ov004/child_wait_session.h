@@ -3,44 +3,44 @@
 #include "ov004/child_wait_session_object.h"
 #include "code_02085794.h"
 
-// Values of ChildWaitSessionState.mState.
+// Values of TransferSessionState.mState.
 enum {
-    CHILD_WAIT_STATE_IDLE = 1,
-    CHILD_WAIT_STATE_WH_START,
-    CHILD_WAIT_STATE_MULTIBOOT_START,
-    CHILD_WAIT_STATE_MULTIBOOT_WAIT,
-    CHILD_WAIT_STATE_CHILD_JOINED,
-    CHILD_WAIT_STATE_DOWNLOADING,
-    CHILD_WAIT_STATE_DATA_CONNECT,
-    CHILD_WAIT_STATE_DATA_SHARING,
-    CHILD_WAIT_STATE_SHARING_HANDSHAKE_ACKED,
-    CHILD_WAIT_STATE_SHARING_BLOCK_ACKED,
-    CHILD_WAIT_STATE_FINAL_REPLY,
-    CHILD_WAIT_STATE_FINAL_REPLY_DONE,
-    CHILD_WAIT_STATE_CHILD_LEFT,
-    CHILD_WAIT_STATE_STOP_MULTIBOOT = 16,
-    CHILD_WAIT_STATE_STOP_MULTIBOOT_WAIT,
-    CHILD_WAIT_STATE_DOWNLOAD_STARTED_NONE,
-    CHILD_WAIT_STATE_END_WH_WAIT,
-    CHILD_WAIT_STATE_END_WH_DONE,
-    CHILD_WAIT_STATE_CLOSE_NO_RESTART_FINALIZE,
-    CHILD_WAIT_STATE_CLOSE_NO_RESTART_WAIT,
-    CHILD_WAIT_STATE_CLOSE_NO_RESTART_DONE,
-    CHILD_WAIT_STATE_CLOSE_RESTARTABLE_FINALIZE,
-    CHILD_WAIT_STATE_CLOSE_RESTARTABLE_WAIT,
-    CHILD_WAIT_STATE_CLOSE_RESTARTABLE_DONE,
-    CHILD_WAIT_STATE_ABORT_FINALIZE,
-    CHILD_WAIT_STATE_ABORT_WAIT,
-    CHILD_WAIT_STATE_ABORT_DONE,
-    CHILD_WAIT_STATE_FINALIZE_ONLY,
-    CHILD_WAIT_STATE_ERROR,
-    CHILD_WAIT_STATE_STOP_FINALIZE,
-    CHILD_WAIT_STATE_STOP_WAIT,
-    CHILD_WAIT_STATE_ENDED,
+    TRANSFER_STATE_IDLE = 1,
+    TRANSFER_STATE_WH_START,
+    TRANSFER_STATE_MULTIBOOT_START,
+    TRANSFER_STATE_MULTIBOOT_WAIT,
+    TRANSFER_STATE_CHILD_JOINED,
+    TRANSFER_STATE_DOWNLOADING,
+    TRANSFER_STATE_DATA_CONNECT,
+    TRANSFER_STATE_DATA_SHARING,
+    TRANSFER_STATE_SHARING_HANDSHAKE_ACKED,
+    TRANSFER_STATE_SHARING_BLOCK_ACKED,
+    TRANSFER_STATE_FINAL_REPLY,
+    TRANSFER_STATE_FINAL_REPLY_DONE,
+    TRANSFER_STATE_CHILD_LEFT,
+    TRANSFER_STATE_STOP_MULTIBOOT = 16,
+    TRANSFER_STATE_STOP_MULTIBOOT_WAIT,
+    TRANSFER_STATE_DOWNLOAD_STARTED_NONE,
+    TRANSFER_STATE_END_WH_WAIT,
+    TRANSFER_STATE_END_WH_DONE,
+    TRANSFER_STATE_CLOSE_NO_RESTART_FINALIZE,
+    TRANSFER_STATE_CLOSE_NO_RESTART_WAIT,
+    TRANSFER_STATE_CLOSE_NO_RESTART_DONE,
+    TRANSFER_STATE_CLOSE_RESTARTABLE_FINALIZE,
+    TRANSFER_STATE_CLOSE_RESTARTABLE_WAIT,
+    TRANSFER_STATE_CLOSE_RESTARTABLE_DONE,
+    TRANSFER_STATE_ABORT_FINALIZE,
+    TRANSFER_STATE_ABORT_WAIT,
+    TRANSFER_STATE_ABORT_DONE,
+    TRANSFER_STATE_FINALIZE_ONLY,
+    TRANSFER_STATE_ERROR,
+    TRANSFER_STATE_STOP_FINALIZE,
+    TRANSFER_STATE_STOP_WAIT,
+    TRANSFER_STATE_ENDED,
 };
 
-// The parameters of a child wait session: file paths, game name and introduction text, game id and handshake byte.
-typedef struct ChildWaitParams {
+// The parameters of a transfer session: file paths, game name and introduction text, game id and handshake byte.
+typedef struct TransferParams {
     /* 00 */ char *mRomFilePathp;
     /* 04 */ void *mGameNamep;
     /* 08 */ void *mGameIntroductionp;
@@ -49,17 +49,17 @@ typedef struct ChildWaitParams {
     /* 14 */ u32 mGgid;
     /* 18 */ u8 mHandshakeByte;
     /* 19 */ u8 pad_19[3];
-} ChildWaitParams;
+} TransferParams;
 
-// Calls of the step in CHILD_WAIT_STATE_MULTIBOOT_WAIT needed before a stop request is accepted there.
-#define CHILD_WAIT_MULTIBOOT_INIT_FRAME_COUNT 6
-extern ChildWaitSessionState *gChildWaitSessionState;
+// Calls of the step in TRANSFER_STATE_MULTIBOOT_WAIT needed before a stop request is accepted there.
+#define TRANSFER_MULTIBOOT_INIT_FRAME_COUNT 6
+extern TransferSessionState *gTransferSessionState;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void InitChildWaitSession(ChildWaitSessionState *session, ChildWaitParams *params);
+void InitTransferSession(TransferSessionState *session, TransferParams *params);
 
 #ifdef __cplusplus
 }
@@ -69,28 +69,28 @@ void InitChildWaitSession(ChildWaitSessionState *session, ChildWaitParams *param
 extern "C" {
 #endif
 
-BOOL StopChildWaitSession(void);
+BOOL StopTransferSession(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-// Values of ChildWaitSessionState.mRequest.
+// Values of TransferSessionState.mRequest.
 enum {
-    CHILD_WAIT_REQUEST_NONE,
-    CHILD_WAIT_REQUEST_START,
-    CHILD_WAIT_REQUEST_STOP,
+    TRANSFER_REQUEST_NONE,
+    TRANSFER_REQUEST_START,
+    TRANSFER_REQUEST_STOP,
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void ResetChildWaitSessionState(void);
-BOOL StartChildWaitSession(void);
-BOOL StartChildWaitDownload(void);
-void AdvanceChildWaitState(void);
-void GetChildWaitStateChange(u8 *stateOut, u8 *changedOut);
+void ResetTransferSessionState(void);
+BOOL StartTransferSession(void);
+BOOL StartTransferDownload(void);
+void AdvanceTransferState(void);
+void GetTransferStateChange(u8 *stateOut, u8 *changedOut);
 
 #ifdef __cplusplus
 }
@@ -100,28 +100,28 @@ void GetChildWaitStateChange(u8 *stateOut, u8 *changedOut);
 extern "C" {
 #endif
 
-void *GetChildWaitChildUser(void);
+void *GetTransferChildUser(void);
 
 #ifdef __cplusplus
 }
 #endif
 
 enum {
-    CHILD_WAIT_CODE_NONE = 0,
-    CHILD_WAIT_CODE_BLOCK_ACK = 0x10,
-    CHILD_WAIT_CODE_BLOCK_ACK_NO_ADVANCE = 0x20,
-    CHILD_WAIT_CODE_FINAL_REPLY = 0x40,
-    CHILD_WAIT_CODE_CLOSE_NO_RESTART = 0x50,
-    CHILD_WAIT_CODE_CLOSE_RESTARTABLE = 0x60,
-    CHILD_WAIT_CODE_HANDSHAKE_REQUEST = 0xbc,
-    CHILD_WAIT_CODE_HANDSHAKE_ACK = 0xbd,
+    TRANSFER_CODE_NONE = 0,
+    TRANSFER_CODE_BLOCK_ACK = 0x10,
+    TRANSFER_CODE_BLOCK_ACK_NO_ADVANCE = 0x20,
+    TRANSFER_CODE_FINAL_REPLY = 0x40,
+    TRANSFER_CODE_CLOSE_NO_RESTART = 0x50,
+    TRANSFER_CODE_CLOSE_RESTARTABLE = 0x60,
+    TRANSFER_CODE_HANDSHAKE_REQUEST = 0xbc,
+    TRANSFER_CODE_HANDSHAKE_ACK = 0xbd,
 };
 
 // mStallCount value above which the session aborts, and the number of blocks mBlockNumber counts
-// before it wraps (ChildWaitSessionState).
-#define CHILD_WAIT_STALL_ABORT_LIMIT 0x1e0
+// before it wraps (TransferSessionState).
+#define TRANSFER_STALL_ABORT_LIMIT 0x1e0
 
-#define CHILD_WAIT_BLOCK_COUNT 0x24
+#define TRANSFER_BLOCK_COUNT 0x24
 
 #define MULTIBOOT_PARENT_STATE_ENDED 0
 
@@ -150,7 +150,7 @@ enum {
     WIRELESS_CONNECT_MODE_END_MP_FIRST_ALSO = 5,
 };
 
-static inline ChildWaitSharedEntry *GetChildWaitSharedEntry(ChildWaitSessionState *session, u32 entryIndex) {
+static inline TransferSharedEntry *GetTransferSharedEntry(TransferSessionState *session, u32 entryIndex) {
     return &session->mSharedEntries[entryIndex];
 }
 
@@ -158,18 +158,18 @@ static inline ChildWaitSharedEntry *GetChildWaitSharedEntry(ChildWaitSessionStat
 extern "C" {
 #endif
 
-void AdvanceChildWaitWhStart(void);
-void InitChildWaitMultiBoot(void);
-void AdvanceChildWaitMultiBoot(void);
-void StartChildWaitDataConnect(void);
-void AdvanceChildWaitDataSharing(void);
-void AdvanceChildWaitAfterReply(void);
-BOOL EndChildWaitWh(void);
+void AdvanceTransferWhStart(void);
+void InitTransferMultiBoot(void);
+void AdvanceTransferMultiBoot(void);
+void StartTransferDataConnect(void);
+void AdvanceTransferDataSharing(void);
+void AdvanceTransferAfterReply(void);
+BOOL EndTransferWh(void);
 u32 AcceptMatchingWhChild(WirelessMessage *event);
-void ClearChildWaitSharedEntries(void);
-void ExchangeChildWaitSharedEntries(u16 code, u16 value, u8 *payload);
-void ReadChildWaitReply(void);
-u16 GetChildWaitReplyCode(void);
+void ClearTransferSharedEntries(void);
+void ExchangeTransferSharedEntries(u16 code, u16 value, u8 *payload);
+void ReadTransferReply(void);
+u16 GetTransferReplyCode(void);
 
 #ifdef __cplusplus
 }

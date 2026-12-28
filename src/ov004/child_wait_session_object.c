@@ -8,141 +8,140 @@
 #include "code_020792f0.h"
 #include "ov004/wifi_messages.h"
 
-ChildWaitParams gChildWaitParams = {
+TransferParams gTransferParams = {
     "dwc:/move/child.srl", NULL, NULL, "dwc:/move/banner.char", "dwc:/move/banner.plt", 345, 0,
 };
-ChildWaitSession *gChildWaitSession;
+TransferSession *gTransferSession;
 
-void CreateChildWaitSession(void (*callback)(s32)) {
-    ChildWaitParams params;
+void CreateTransferSession(void (*callback)(s32)) {
+    TransferParams params;
 
-    gChildWaitSession = AllocZeroedExpHeapBlock(sizeof(ChildWaitSession), 0x20);
-    gChildWaitSession->mCallback = callback;
-    gChildWaitSession->mEventPending = 0;
-    gChildWaitSession->mStopRequested = 0;
-    params = gChildWaitParams;
+    gTransferSession = AllocZeroedExpHeapBlock(sizeof(TransferSession), 0x20);
+    gTransferSession->mCallback = callback;
+    gTransferSession->mEventPending = 0;
+    gTransferSession->mStopRequested = 0;
+    params = gTransferParams;
     params.mGameNamep = GetMessageEntry(gMessages, WIFI_MSG_GAME_NAME);
     params.mGameIntroductionp = GetMessageEntry(gMessages, WIFI_MSG_GAME_INTRODUCTION);
     params.mHandshakeByte = GetHandshakeByte();
-    InitChildWaitSession(&gChildWaitSession->mSessionView, &params);
-    if (StartChildWaitSession() == FALSE) {
+    InitTransferSession(&gTransferSession->mSessionView, &params);
+    if (StartTransferSession() == FALSE) {
         OS_Terminate();
     }
-    gChildWaitSession->mStepTask = AddTask(TASK_LIST_MAIN, AdvanceChildWaitSession, NULL, 0x78);
+    gTransferSession->mStepTask = AddTask(TASK_LIST_MAIN, AdvanceTransferSession, NULL, 0x78);
 }
 
-void StartChildWaitStop(void) {
-    AddTask(TASK_LIST_MAIN, &AdvanceChildWaitStop, NULL, 0x78);
+void StartTransferStop(void) {
+    AddTask(TASK_LIST_MAIN, &AdvanceTransferStop, NULL, 0x78);
 }
 
-void AdvanceChildWaitStop(TaskEntry *task, void *arg) {
+void AdvanceTransferStop(TaskEntry *task, void *arg) {
     int result;
-    result = StopChildWaitSession();
+    result = StopTransferSession();
     if (result != 0) {
-        gChildWaitSession->mStopRequested = 1;
+        gTransferSession->mStopRequested = 1;
         RequestTaskRemoval(TASK_LIST_MAIN, task);
     }
 }
 
-BOOL IsChildWaitSessionReleased(void) {
-    if (gChildWaitSession == NULL) {
+BOOL IsTransferSessionReleased(void) {
+    if (gTransferSession == NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-void SetChildWaitCallback(void *callback) {
-    gChildWaitSession->mCallback = callback;
+void SetTransferCallback(void *callback) {
+    gTransferSession->mCallback = callback;
 }
 
-void ConfirmChildWaitUser(void) {
-    StartChildWaitDownload();
+void ConfirmTransferUser(void) {
+    StartTransferDownload();
 }
 
 MBUserInfo *GetChildUserBuffer(void) {
-    return &gChildWaitSession->mChildUser;
+    return &gTransferSession->mChildUser;
 }
 
 static inline void MI_CpuCopy16(const void *source, void *destination, u32 size) {
     MIi_CpuCopy16(source, destination, size);
 }
 
-void AdvanceChildWaitSession(TaskEntry *task, void *arg) {
+void AdvanceTransferSession(TaskEntry *task, void *arg) {
     u8 state;
     u8 changed;
 
-    AdvanceChildWaitState();
-    if (gChildWaitSession->mEventPending != 0 && gChildWaitSession->mStopRequested == 0) {
-        if (gChildWaitSession->mCallback == NULL) {
+    AdvanceTransferState();
+    if (gTransferSession->mEventPending != 0 && gTransferSession->mStopRequested == 0) {
+        if (gTransferSession->mCallback == NULL) {
             return;
         }
-        gChildWaitSession->mCallback(0);
+        gTransferSession->mCallback(0);
         return;
     }
-    GetChildWaitStateChange(&state, &changed);
+    GetTransferStateChange(&state, &changed);
     switch (state) {
-        case CHILD_WAIT_STATE_IDLE:
-        case CHILD_WAIT_STATE_WH_START:
-        case CHILD_WAIT_STATE_MULTIBOOT_START:
-        case CHILD_WAIT_STATE_MULTIBOOT_WAIT:
+        case TRANSFER_STATE_IDLE:
+        case TRANSFER_STATE_WH_START:
+        case TRANSFER_STATE_MULTIBOOT_START:
+        case TRANSFER_STATE_MULTIBOOT_WAIT:
             break;
-        case CHILD_WAIT_STATE_CHILD_JOINED:
+        case TRANSFER_STATE_CHILD_JOINED:
             if (changed == 0) {
                 return;
             }
-            MI_CpuCopy16(GetChildWaitChildUser(), &gChildWaitSession->mChildUser,
-                         sizeof(gChildWaitSession->mChildUser));
-            if (gChildWaitSession->mCallback == NULL) {
-                gChildWaitSession->mEventPending = 1;
+            MI_CpuCopy16(GetTransferChildUser(), &gTransferSession->mChildUser, sizeof(gTransferSession->mChildUser));
+            if (gTransferSession->mCallback == NULL) {
+                gTransferSession->mEventPending = 1;
                 return;
             }
-            gChildWaitSession->mCallback(0);
+            gTransferSession->mCallback(0);
             return;
-        case CHILD_WAIT_STATE_CHILD_LEFT:
+        case TRANSFER_STATE_CHILD_LEFT:
             if (changed == 0) {
                 return;
             }
-            if (gChildWaitSession->mCallback == NULL) {
-                gChildWaitSession->mEventPending = 1;
+            if (gTransferSession->mCallback == NULL) {
+                gTransferSession->mEventPending = 1;
                 return;
             }
-            gChildWaitSession->mCallback(1);
+            gTransferSession->mCallback(1);
             return;
-        case CHILD_WAIT_STATE_END_WH_DONE:
-        case CHILD_WAIT_STATE_CLOSE_NO_RESTART_DONE:
+        case TRANSFER_STATE_END_WH_DONE:
+        case TRANSFER_STATE_CLOSE_NO_RESTART_DONE:
             if (changed == 0) {
                 return;
             }
-            if (gChildWaitSession->mCallback == NULL) {
-                gChildWaitSession->mEventPending = 1;
+            if (gTransferSession->mCallback == NULL) {
+                gTransferSession->mEventPending = 1;
                 return;
             }
-            gChildWaitSession->mCallback(3);
+            gTransferSession->mCallback(3);
             return;
-        case CHILD_WAIT_STATE_CLOSE_RESTARTABLE_DONE:
-        case CHILD_WAIT_STATE_ABORT_DONE:
+        case TRANSFER_STATE_CLOSE_RESTARTABLE_DONE:
+        case TRANSFER_STATE_ABORT_DONE:
             if (changed == 0) {
                 return;
             }
-            if (gChildWaitSession->mCallback == NULL) {
-                gChildWaitSession->mEventPending = 1;
+            if (gTransferSession->mCallback == NULL) {
+                gTransferSession->mEventPending = 1;
                 return;
             }
-            gChildWaitSession->mCallback(4);
+            gTransferSession->mCallback(4);
             return;
-        case CHILD_WAIT_STATE_FINAL_REPLY_DONE:
+        case TRANSFER_STATE_FINAL_REPLY_DONE:
             if (changed == 0) {
                 return;
             }
-            if (gChildWaitSession->mCallback == NULL) {
-                gChildWaitSession->mEventPending = 1;
+            if (gTransferSession->mCallback == NULL) {
+                gTransferSession->mEventPending = 1;
                 return;
             }
-            gChildWaitSession->mCallback(2);
+            gTransferSession->mCallback(2);
             return;
-        case CHILD_WAIT_STATE_ENDED:
+        case TRANSFER_STATE_ENDED:
             RequestTaskRemoval(TASK_LIST_MAIN, task);
-            FreeExpHeapBlockAndClearPointer(&gChildWaitSession);
+            FreeExpHeapBlockAndClearPointer(&gTransferSession);
             return;
     }
 }

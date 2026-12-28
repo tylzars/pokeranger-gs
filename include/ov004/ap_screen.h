@@ -11,10 +11,10 @@ struct ApState;
 #define AP_SELECTED_FIRST_ENTRY 0
 #define AP_SELECTED_SECOND_ENTRY 1
 #define AP_SELECTED_THIRD_ENTRY 2
-#define AP_SELECTED_MULTI 3
-#define AP_SELECTED_FIRST_RESET 4
-#define AP_SELECTED_SECOND_RESET 5
-#define AP_SELECTED_THIRD_RESET 6
+#define AP_SELECTED_USB 3
+#define AP_SELECTED_FIRST_ERASE 4
+#define AP_SELECTED_SECOND_ERASE 5
+#define AP_SELECTED_THIRD_ERASE 6
 // Values of ApScreen.mCloseKind: how the screen was left; BACK also slides the menu pair objects out.
 #define AP_CLOSE_KIND_NONE 0
 #define AP_CLOSE_KIND_SELECTED 1
@@ -25,7 +25,7 @@ struct ApState;
 struct ApScreen {
     /* 00 */ void *mYbBgStep11Ncl;
     /* 04 */ OamRange *mEntryIconObjects[3];
-    /* 10 */ OamRange *mResetButtonObjects[3];
+    /* 10 */ OamRange *mEraseButtonObjects[3];
     /* 1c */ u8 mRememberedEntryIndex;
     /* 1d */ u8 mCloseKind;
 };

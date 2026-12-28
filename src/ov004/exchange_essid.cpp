@@ -26,58 +26,58 @@
 #include "code_0208e2f0.h"
 #include "string.h"
 
-SOCConfig gExchangeSocketConfig = {{0, 0, 0, 1},
-                                   (SocketAllocFn) CallAllocFunctionWithMutex,
-                                   (SocketFreeFn) CallFreeFunctionWithMutex,
-                                   0,
-                                   0xb000a8c0,
-                                   0xffffff,
-                                   0xc800a8c0,
-                                   0x2000a8c0,
-                                   0,
-                                   0x1000,
-                                   0x1000,
-                                   0,
-                                   0,
-                                   {0},
-                                   "NINTENDO-DS",
-                                   4};
+SOCConfig gSimpleStartSocketConfig = {{0, 0, 0, 1},
+                                      (SocketAllocFn) CallAllocFunctionWithMutex,
+                                      (SocketFreeFn) CallFreeFunctionWithMutex,
+                                      0,
+                                      0xb000a8c0,
+                                      0xffffff,
+                                      0xc800a8c0,
+                                      0x2000a8c0,
+                                      0,
+                                      0x1000,
+                                      0x1000,
+                                      0,
+                                      0,
+                                      {0},
+                                      "NINTENDO-DS",
+                                      4};
 u8 gReceivedTextNonEmpty;
-u8 *gExchangeSearchEssid;
+u8 *gSimpleStartSearchEssid;
 void *gAllocatedBuffer;
 s32 gReplyIncludesMacAddress;
-WMBssDesc *gExchangeConnectRecord;
-s32 gExchangeWcmState;
-WCMWepDesc *gExchangeConnectBlock;
+WMBssDesc *gSimpleStartConnectRecord;
+s32 gSimpleStartWcmState;
+WCMWepDesc *gSimpleStartConnectBlock;
 void *gThreadStack;
 WMBssDesc *gRawEntries;
-WCMConfig *gExchangeWcmConfig;
+WCMConfig *gSimpleStartWcmConfig;
 s32 gEventReadIndex;
 s32 gEventWriteIndex;
-s32 gExchangeConnected;
-s32 gExchangeSearchOption;
+s32 gSimpleStartConnected;
+s32 gSimpleStartSearchOption;
 s32 gBodyLength;
 s32 gSelectedEntryIndex;
-WCMWork *gExchangeWcmWork;
+WCMWork *gSimpleStartWcmWork;
 s32 gPacketLength;
-u8 *gExchangeSearchAddress;
-s32 gExchangeStatus;
-s32 gExchangeState;
+u8 *gSimpleStartSearchAddress;
+s32 gSimpleStartStatus;
+s32 gSimpleStartState;
 s32 gThreadStarted;
 s32 gStopRequested;
 s32 gSocketsStarted;
-ExchangeAllocFunc gAllocFunction;
-ExchangeFreeFunc gFreeFunction;
-s32 gExchangeWiFiInitCalled;
-ExchangeEventCallback gExchangeEventCallback;
-ExchangeStatusCallback gStatusCallback;
-s32 gExchangeResultCode;
+SimpleStartAllocFunc gAllocFunction;
+SimpleStartFreeFunc gFreeFunction;
+s32 gSimpleStartWiFiInitCalled;
+SimpleStartEventCallback gSimpleStartEventCallback;
+SimpleStartStatusCallback gStatusCallback;
+s32 gSimpleStartResultCode;
 u8 *gAlignedBuffer;
 s32 gEntryCountMax;
-s32 gExchangeConnectOption;
+s32 gSimpleStartConnectOption;
 s32 gEvents[4];
 OSMutex gAllocMutex;
-u8 gExchangeSearchAddressBytes[8];
+u8 gSimpleStartSearchAddressBytes[8];
 u8 gSecondKeyReceivedPart[0x20];
 s32 gStartEntryCount = 0x40;
 u32 gTimeoutAtMs = 0xffffffff;
@@ -85,13 +85,13 @@ u32 gThreadStackSize = 0x800;
 s32 gFormatAddressesFlag = 1;
 u8 *gFirstReplyItemBuffer = &gBodyBuffer[8];
 char gSixAsterisksString[] = "******";
-ExchangeResultItems gExchangeResultItems;
+SimpleStartResultItems gSimpleStartResultItems;
 u8 gMacAddress[6];
 u8 gSelectedEntryAddress[6];
 char gSelectedEntryName[36];
-ExchangeResult gExchangeResult;
+SimpleStartResult gSimpleStartResult;
 u8 gFirstKey[0x10];
-u8 gExchangeSearchEssidBytes[32];
+u8 gSimpleStartSearchEssidBytes[32];
 u8 gPacketBuffer[2048];
 const u32 gKeyRoundConstants[10] = {0x1000000,  0x2000000,  0x4000000,  0x8000000,  0x10000000,
                                     0x20000000, 0x40000000, 0x80000000, 0x1b000000, 0x36000000};
@@ -400,221 +400,227 @@ const u32 gReversedTableByte2[256] = {
 u8 gHashPadding[64] = {0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                        0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                        0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-OSThread gExchangeThread;
+OSThread gSimpleStartThread;
 
 #pragma thumb on
 
-void ExchangeWcmNotifyCallback(WCMNotice *notice) {
+void SimpleStartWcmNotifyCallback(WCMNotice *notice) {
     if (notice == NULL) {
         return;
     }
     switch (notice->mNotify) {
         case WIFI_NOTIFY_STARTUP_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gExchangeWcmState == EXCHANGE_WCM_STATE_RETURNING_TO_IDLE) {
-                    gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                    if (gExchangeEventCallback != NULL) {
-                        gExchangeEventCallback(EXCHANGE_EVENT_STARTUP_DONE, 0);
+                if (gSimpleStartWcmState == CONNECTION_WCM_STATE_RETURNING_TO_IDLE) {
+                    gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                    if (gSimpleStartEventCallback != NULL) {
+                        gSimpleStartEventCallback(CONNECTION_EVENT_STARTUP_DONE, 0);
                     }
-                } else if (gExchangeWcmState == EXCHANGE_WCM_STATE_SEARCH_PENDING) {
-                    if (WCM_SearchAsync(gExchangeSearchAddress, gExchangeSearchEssid, gExchangeSearchOption) != 3) {
-                        gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                        if (gExchangeEventCallback != NULL) {
-                            gExchangeEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                } else if (gSimpleStartWcmState == CONNECTION_WCM_STATE_SEARCH_PENDING) {
+                    if (WCM_SearchAsync(gSimpleStartSearchAddress, gSimpleStartSearchEssid, gSimpleStartSearchOption) !=
+                        3) {
+                        gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                        if (gSimpleStartEventCallback != NULL) {
+                            gSimpleStartEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gExchangeWcmState == EXCHANGE_WCM_STATE_CONNECT_PENDING) {
-                    if (WCM_ConnectAsync(gExchangeConnectRecord, gExchangeConnectBlock, gExchangeConnectOption) != 3) {
-                        gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                        if (gExchangeEventCallback != NULL) {
-                            gExchangeEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                } else if (gSimpleStartWcmState == CONNECTION_WCM_STATE_CONNECT_PENDING) {
+                    if (WCM_ConnectAsync(gSimpleStartConnectRecord, gSimpleStartConnectBlock,
+                                         gSimpleStartConnectOption) != 3) {
+                        gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                        if (gSimpleStartEventCallback != NULL) {
+                            gSimpleStartEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
                 }
             } else {
-                gExchangeWcmState = EXCHANGE_WCM_STATE_INITIALIZED;
-                if (gExchangeEventCallback != NULL) {
-                    gExchangeEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                gSimpleStartWcmState = CONNECTION_WCM_STATE_INITIALIZED;
+                if (gSimpleStartEventCallback != NULL) {
+                    gSimpleStartEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_SCAN_START_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gExchangeWcmState == EXCHANGE_WCM_STATE_SEARCH_PENDING) {
-                    gExchangeWcmState = EXCHANGE_WCM_STATE_SEARCHING;
-                    if (gExchangeEventCallback != NULL) {
-                        gExchangeEventCallback(EXCHANGE_EVENT_SEARCH_STARTED, 0);
+                if (gSimpleStartWcmState == CONNECTION_WCM_STATE_SEARCH_PENDING) {
+                    gSimpleStartWcmState = CONNECTION_WCM_STATE_SEARCHING;
+                    if (gSimpleStartEventCallback != NULL) {
+                        gSimpleStartEventCallback(CONNECTION_EVENT_SEARCH_STARTED, 0);
                     }
                 }
             } else {
-                gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                if (gExchangeEventCallback != NULL) {
-                    gExchangeEventCallback(EXCHANGE_EVENT_SEARCH_START_FAILED, 0);
+                gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                if (gSimpleStartEventCallback != NULL) {
+                    gSimpleStartEventCallback(CONNECTION_EVENT_SEARCH_START_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_CONNECT_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gExchangeWcmState == EXCHANGE_WCM_STATE_CONNECT_PENDING) {
-                    gExchangeWcmState = EXCHANGE_WCM_STATE_CONNECTED;
-                    if (gExchangeEventCallback != NULL) {
-                        gExchangeEventCallback(EXCHANGE_EVENT_CONNECTED, 0);
+                if (gSimpleStartWcmState == CONNECTION_WCM_STATE_CONNECT_PENDING) {
+                    gSimpleStartWcmState = CONNECTION_WCM_STATE_CONNECTED;
+                    if (gSimpleStartEventCallback != NULL) {
+                        gSimpleStartEventCallback(CONNECTION_EVENT_CONNECTED, 0);
                     }
                 }
             } else {
-                gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                if (gExchangeEventCallback != NULL) {
-                    gExchangeEventCallback(EXCHANGE_EVENT_CONNECT_FAILED, 0);
+                gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                if (gSimpleStartEventCallback != NULL) {
+                    gSimpleStartEventCallback(CONNECTION_EVENT_CONNECT_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_SCAN_STOP_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gExchangeWcmState == EXCHANGE_WCM_STATE_RETURNING_TO_IDLE) {
-                    gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                    if (gExchangeEventCallback != NULL) {
-                        gExchangeEventCallback(EXCHANGE_EVENT_SEARCH_STOPPED, 0);
+                if (gSimpleStartWcmState == CONNECTION_WCM_STATE_RETURNING_TO_IDLE) {
+                    gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                    if (gSimpleStartEventCallback != NULL) {
+                        gSimpleStartEventCallback(CONNECTION_EVENT_SEARCH_STOPPED, 0);
                     }
-                } else if (gExchangeWcmState == EXCHANGE_WCM_STATE_SEARCH_PENDING) {
-                    if (WCM_SearchAsync(gExchangeSearchAddress, gExchangeSearchEssid, gExchangeSearchOption) != 3) {
-                        gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                        if (gExchangeEventCallback != NULL) {
-                            gExchangeEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                } else if (gSimpleStartWcmState == CONNECTION_WCM_STATE_SEARCH_PENDING) {
+                    if (WCM_SearchAsync(gSimpleStartSearchAddress, gSimpleStartSearchEssid, gSimpleStartSearchOption) !=
+                        3) {
+                        gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                        if (gSimpleStartEventCallback != NULL) {
+                            gSimpleStartEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gExchangeWcmState == EXCHANGE_WCM_STATE_CLEANING_UP) {
+                } else if (gSimpleStartWcmState == CONNECTION_WCM_STATE_CLEANING_UP) {
                     if (WCM_CleanupAsync() != 3) {
-                        gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                        if (gExchangeEventCallback != NULL) {
-                            gExchangeEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                        gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                        if (gSimpleStartEventCallback != NULL) {
+                            gSimpleStartEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gExchangeWcmState == EXCHANGE_WCM_STATE_CONNECT_PENDING) {
-                    if (WCM_ConnectAsync(gExchangeConnectRecord, gExchangeConnectBlock, gExchangeConnectOption) != 3) {
-                        gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                        if (gExchangeEventCallback != NULL) {
-                            gExchangeEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                } else if (gSimpleStartWcmState == CONNECTION_WCM_STATE_CONNECT_PENDING) {
+                    if (WCM_ConnectAsync(gSimpleStartConnectRecord, gSimpleStartConnectBlock,
+                                         gSimpleStartConnectOption) != 3) {
+                        gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                        if (gSimpleStartEventCallback != NULL) {
+                            gSimpleStartEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
                 }
             } else {
-                gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                if (gExchangeEventCallback != NULL) {
-                    gExchangeEventCallback(EXCHANGE_EVENT_SEARCH_STOP_FAILED, 0);
+                gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                if (gSimpleStartEventCallback != NULL) {
+                    gSimpleStartEventCallback(CONNECTION_EVENT_SEARCH_STOP_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_DISCONNECT_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gExchangeWcmState == EXCHANGE_WCM_STATE_RETURNING_TO_IDLE) {
-                    gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                    if (gExchangeEventCallback != NULL) {
-                        gExchangeEventCallback(EXCHANGE_EVENT_DISCONNECTED, 0);
+                if (gSimpleStartWcmState == CONNECTION_WCM_STATE_RETURNING_TO_IDLE) {
+                    gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                    if (gSimpleStartEventCallback != NULL) {
+                        gSimpleStartEventCallback(CONNECTION_EVENT_DISCONNECTED, 0);
                     }
-                } else if (gExchangeWcmState == EXCHANGE_WCM_STATE_SEARCH_PENDING) {
-                    if (WCM_SearchAsync(gExchangeSearchAddress, gExchangeSearchEssid, gExchangeSearchOption) != 3) {
-                        gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                        if (gExchangeEventCallback != NULL) {
-                            gExchangeEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                } else if (gSimpleStartWcmState == CONNECTION_WCM_STATE_SEARCH_PENDING) {
+                    if (WCM_SearchAsync(gSimpleStartSearchAddress, gSimpleStartSearchEssid, gSimpleStartSearchOption) !=
+                        3) {
+                        gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                        if (gSimpleStartEventCallback != NULL) {
+                            gSimpleStartEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gExchangeWcmState == EXCHANGE_WCM_STATE_CLEANING_UP) {
+                } else if (gSimpleStartWcmState == CONNECTION_WCM_STATE_CLEANING_UP) {
                     if (WCM_CleanupAsync() != 3) {
-                        gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                        if (gExchangeEventCallback != NULL) {
-                            gExchangeEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                        gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                        if (gSimpleStartEventCallback != NULL) {
+                            gSimpleStartEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gExchangeWcmState == EXCHANGE_WCM_STATE_CONNECT_PENDING) {
-                    if (WCM_ConnectAsync(gExchangeConnectRecord, gExchangeConnectBlock, gExchangeConnectOption) != 3) {
-                        gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                        if (gExchangeEventCallback != NULL) {
-                            gExchangeEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                } else if (gSimpleStartWcmState == CONNECTION_WCM_STATE_CONNECT_PENDING) {
+                    if (WCM_ConnectAsync(gSimpleStartConnectRecord, gSimpleStartConnectBlock,
+                                         gSimpleStartConnectOption) != 3) {
+                        gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                        if (gSimpleStartEventCallback != NULL) {
+                            gSimpleStartEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gExchangeWcmState == EXCHANGE_WCM_STATE_CONNECTED) {
-                    gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
+                } else if (gSimpleStartWcmState == CONNECTION_WCM_STATE_CONNECTED) {
+                    gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
                 }
             } else {
-                gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                if (gExchangeEventCallback != NULL) {
-                    gExchangeEventCallback(EXCHANGE_EVENT_DISCONNECT_FAILED, 0);
+                gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                if (gSimpleStartEventCallback != NULL) {
+                    gSimpleStartEventCallback(CONNECTION_EVENT_DISCONNECT_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_CLEANUP_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gExchangeWcmState == EXCHANGE_WCM_STATE_CLEANING_UP) {
+                if (gSimpleStartWcmState == CONNECTION_WCM_STATE_CLEANING_UP) {
                     WCM_Finish();
-                    gExchangeWcmState = EXCHANGE_WCM_STATE_STOPPED;
-                    if (gExchangeEventCallback != NULL) {
-                        gExchangeEventCallback(EXCHANGE_EVENT_CLEANUP_DONE, 0);
+                    gSimpleStartWcmState = CONNECTION_WCM_STATE_STOPPED;
+                    if (gSimpleStartEventCallback != NULL) {
+                        gSimpleStartEventCallback(CONNECTION_EVENT_CLEANUP_DONE, 0);
                     }
                 }
             } else {
-                gExchangeWcmState = EXCHANGE_WCM_STATE_IDLE;
-                if (gExchangeEventCallback != NULL) {
-                    gExchangeEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                gSimpleStartWcmState = CONNECTION_WCM_STATE_IDLE;
+                if (gSimpleStartEventCallback != NULL) {
+                    gSimpleStartEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_SEARCH_FOUND:
-            if (gExchangeWcmState == EXCHANGE_WCM_STATE_SEARCHING) {
-                if (gExchangeEventCallback != NULL) {
-                    gExchangeEventCallback(EXCHANGE_EVENT_SEARCH_FOUND, 0);
+            if (gSimpleStartWcmState == CONNECTION_WCM_STATE_SEARCHING) {
+                if (gSimpleStartEventCallback != NULL) {
+                    gSimpleStartEventCallback(CONNECTION_EVENT_SEARCH_FOUND, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_SCAN_ROUND:
-            if (gExchangeEventCallback != NULL) {
-                gExchangeEventCallback(EXCHANGE_EVENT_SCAN_ROUND, 0);
+            if (gSimpleStartEventCallback != NULL) {
+                gSimpleStartEventCallback(CONNECTION_EVENT_SCAN_ROUND, 0);
             }
             break;
         case WIFI_NOTIFY_TERMINATE_REQUEST:
-            gExchangeWcmState = EXCHANGE_WCM_STATE_STOPPED;
-            if (gExchangeEventCallback != NULL) {
-                gExchangeEventCallback(EXCHANGE_EVENT_LINK_TERMINATING, 0);
+            gSimpleStartWcmState = CONNECTION_WCM_STATE_STOPPED;
+            if (gSimpleStartEventCallback != NULL) {
+                gSimpleStartEventCallback(CONNECTION_EVENT_LINK_TERMINATING, 0);
             }
             break;
         case WIFI_NOTIFY_NONE:
         default:
-            if (gExchangeEventCallback != NULL) {
-                gExchangeEventCallback(EXCHANGE_EVENT_OTHER_NOTICE, 0);
+            if (gSimpleStartEventCallback != NULL) {
+                gSimpleStartEventCallback(CONNECTION_EVENT_OTHER_NOTICE, 0);
             }
             break;
     }
 }
 
-BOOL StartExchangeReturnToIdle(void) {
-    switch (gExchangeWcmState) {
-        case EXCHANGE_WCM_STATE_SEARCHING:
+BOOL StartSimpleStartReturnToIdle(void) {
+    switch (gSimpleStartWcmState) {
+        case CONNECTION_WCM_STATE_SEARCHING:
             if (WCM_SearchAsync(NULL, NULL, 0) == 3) {
                 break;
             }
             return FALSE;
-        case EXCHANGE_WCM_STATE_CONNECTED:
+        case CONNECTION_WCM_STATE_CONNECTED:
             if (WCM_DisconnectAsync() == 3) {
                 break;
             }
             return FALSE;
-        case EXCHANGE_WCM_STATE_INITIALIZED:
-            if (WCM_StartupAsync(gExchangeWcmConfig, ExchangeWcmNotifyCallback) == 3) {
+        case CONNECTION_WCM_STATE_INITIALIZED:
+            if (WCM_StartupAsync(gSimpleStartWcmConfig, SimpleStartWcmNotifyCallback) == 3) {
                 break;
             }
             return FALSE;
-        case EXCHANGE_WCM_STATE_STOPPED:
-        case EXCHANGE_WCM_STATE_CLEANING_UP:
-        case EXCHANGE_WCM_STATE_IDLE:
-        case EXCHANGE_WCM_STATE_RETURNING_TO_IDLE:
-        case EXCHANGE_WCM_STATE_SEARCH_PENDING:
-        case EXCHANGE_WCM_STATE_CONNECT_PENDING:
+        case CONNECTION_WCM_STATE_STOPPED:
+        case CONNECTION_WCM_STATE_CLEANING_UP:
+        case CONNECTION_WCM_STATE_IDLE:
+        case CONNECTION_WCM_STATE_RETURNING_TO_IDLE:
+        case CONNECTION_WCM_STATE_SEARCH_PENDING:
+        case CONNECTION_WCM_STATE_CONNECT_PENDING:
         default:
             return FALSE;
     }
     return TRUE;
 }
 
-s32 CopyExchangeScanRecords(WMBssDesc *output, s32 maxCount) {
+s32 CopySimpleStartScanRecords(WMBssDesc *output, s32 maxCount) {
     WMBssDesc *cursor;
     s32 count;
     s32 recordIndex;
@@ -639,44 +645,44 @@ s32 CopyExchangeScanRecords(WMBssDesc *output, s32 maxCount) {
     return count;
 }
 
-BOOL StartExchangeSearch(const u8 *address, const u8 *essid, s32 essidLength, s32 option) {
+BOOL StartSimpleStartSearch(const u8 *address, const u8 *essid, s32 essidLength, s32 option) {
     OSIntrMode savedInterrupts;
     s32 i;
     u8 *cursor;
 
     savedInterrupts = OS_DisableInterrupts();
-    gExchangeSearchOption = option;
-    gExchangeSearchAddress = gExchangeSearchAddressBytes;
+    gSimpleStartSearchOption = option;
+    gSimpleStartSearchAddress = gSimpleStartSearchAddressBytes;
     if (address != NULL) {
-        cursor = gExchangeSearchAddressBytes;
+        cursor = gSimpleStartSearchAddressBytes;
         for (i = 0; i < 6; i++) {
             *cursor++ = *address++;
         }
     } else {
-        MI_CpuFill8(gExchangeSearchAddressBytes, 0xff, 6);
-        gExchangeSearchAddress = (u8 *) WCM_Bssid_Any;
+        MI_CpuFill8(gSimpleStartSearchAddressBytes, 0xff, 6);
+        gSimpleStartSearchAddress = (u8 *) WCM_Bssid_Any;
     }
-    gExchangeSearchEssid = gExchangeSearchEssidBytes;
+    gSimpleStartSearchEssid = gSimpleStartSearchEssidBytes;
     if (essid != NULL && essidLength > 0 && essidLength < 0x20) {
-        cursor = gExchangeSearchEssidBytes;
+        cursor = gSimpleStartSearchEssidBytes;
         for (i = 0; i < essidLength; i++) {
             *cursor++ = *essid++;
         }
         for (; i < 0x20; i++) {
-            gExchangeSearchEssidBytes[i] = 0;
+            gSimpleStartSearchEssidBytes[i] = 0;
         }
     } else {
-        MI_CpuFill8(gExchangeSearchEssidBytes, 0xff, sizeof(gExchangeSearchEssidBytes));
-        gExchangeSearchEssid = (u8 *) WCM_Essid_Any;
+        MI_CpuFill8(gSimpleStartSearchEssidBytes, 0xff, sizeof(gSimpleStartSearchEssidBytes));
+        gSimpleStartSearchEssid = (u8 *) WCM_Essid_Any;
     }
-    if (gExchangeWcmState == EXCHANGE_WCM_STATE_IDLE) {
-        if (WCM_SearchAsync(gExchangeSearchAddressBytes, gExchangeSearchEssid, gExchangeSearchOption) == 3) {
-            gExchangeWcmState = EXCHANGE_WCM_STATE_SEARCH_PENDING;
+    if (gSimpleStartWcmState == CONNECTION_WCM_STATE_IDLE) {
+        if (WCM_SearchAsync(gSimpleStartSearchAddressBytes, gSimpleStartSearchEssid, gSimpleStartSearchOption) == 3) {
+            gSimpleStartWcmState = CONNECTION_WCM_STATE_SEARCH_PENDING;
             OS_RestoreInterrupts(savedInterrupts);
             return TRUE;
         }
-    } else if (StartExchangeReturnToIdle() == TRUE) {
-        gExchangeWcmState = EXCHANGE_WCM_STATE_SEARCH_PENDING;
+    } else if (StartSimpleStartReturnToIdle() == TRUE) {
+        gSimpleStartWcmState = CONNECTION_WCM_STATE_SEARCH_PENDING;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
@@ -684,13 +690,13 @@ BOOL StartExchangeSearch(const u8 *address, const u8 *essid, s32 essidLength, s3
     return FALSE;
 }
 
-BOOL DisconnectExchange(void) {
+BOOL DisconnectSimpleStart(void) {
     OSIntrMode savedInterrupts;
 
     savedInterrupts = OS_DisableInterrupts();
-    if (gExchangeWcmState == EXCHANGE_WCM_STATE_CONNECTED) {
+    if (gSimpleStartWcmState == CONNECTION_WCM_STATE_CONNECTED) {
         if (WCM_DisconnectAsync() == 3) {
-            gExchangeWcmState = EXCHANGE_WCM_STATE_RETURNING_TO_IDLE;
+            gSimpleStartWcmState = CONNECTION_WCM_STATE_RETURNING_TO_IDLE;
             OS_RestoreInterrupts(savedInterrupts);
             return TRUE;
         }
@@ -699,21 +705,21 @@ BOOL DisconnectExchange(void) {
     return FALSE;
 }
 
-BOOL CleanupExchangeWcm(void) {
+BOOL CleanupSimpleStartWcm(void) {
     OSIntrMode savedInterrupts;
 
     savedInterrupts = OS_DisableInterrupts();
-    if (gExchangeWcmState == EXCHANGE_WCM_STATE_IDLE) {
+    if (gSimpleStartWcmState == CONNECTION_WCM_STATE_IDLE) {
         if (WCM_CleanupAsync() != 3) {
             OS_RestoreInterrupts(savedInterrupts);
             return FALSE;
         }
-        gExchangeWcmState = EXCHANGE_WCM_STATE_CLEANING_UP;
+        gSimpleStartWcmState = CONNECTION_WCM_STATE_CLEANING_UP;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
-    if (StartExchangeReturnToIdle() == TRUE) {
-        gExchangeWcmState = EXCHANGE_WCM_STATE_CLEANING_UP;
+    if (StartSimpleStartReturnToIdle() == TRUE) {
+        gSimpleStartWcmState = CONNECTION_WCM_STATE_CLEANING_UP;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
@@ -721,25 +727,25 @@ BOOL CleanupExchangeWcm(void) {
     return FALSE;
 }
 
-BOOL ConnectExchangeToEntry(WMBssDesc *entry, WCMWepDesc *wepDesc, s32 option) {
+BOOL ConnectSimpleStartToEntry(WMBssDesc *entry, WCMWepDesc *wepDesc, s32 option) {
     OSIntrMode savedInterrupts;
 
     savedInterrupts = OS_DisableInterrupts();
-    gExchangeConnectOption = option;
+    gSimpleStartConnectOption = option;
     if (wepDesc != NULL) {
-        MI_CpuCopy8(wepDesc, gExchangeConnectBlock, 0x60);
+        MI_CpuCopy8(wepDesc, gSimpleStartConnectBlock, 0x60);
     } else {
-        MI_CpuFill8(gExchangeConnectBlock, 0, 0x60);
+        MI_CpuFill8(gSimpleStartConnectBlock, 0, 0x60);
     }
-    MIi_CpuCopy32(entry, gExchangeConnectRecord, sizeof(*gExchangeConnectRecord));
-    if (StartExchangeReturnToIdle() == TRUE) {
-        gExchangeWcmState = EXCHANGE_WCM_STATE_CONNECT_PENDING;
+    MIi_CpuCopy32(entry, gSimpleStartConnectRecord, sizeof(*gSimpleStartConnectRecord));
+    if (StartSimpleStartReturnToIdle() == TRUE) {
+        gSimpleStartWcmState = CONNECTION_WCM_STATE_CONNECT_PENDING;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
-    if (gExchangeWcmState == EXCHANGE_WCM_STATE_IDLE) {
-        if (WCM_ConnectAsync(gExchangeConnectRecord, gExchangeConnectBlock, gExchangeConnectOption) == 3) {
-            gExchangeWcmState = EXCHANGE_WCM_STATE_CONNECT_PENDING;
+    if (gSimpleStartWcmState == CONNECTION_WCM_STATE_IDLE) {
+        if (WCM_ConnectAsync(gSimpleStartConnectRecord, gSimpleStartConnectBlock, gSimpleStartConnectOption) == 3) {
+            gSimpleStartWcmState = CONNECTION_WCM_STATE_CONNECT_PENDING;
             OS_RestoreInterrupts(savedInterrupts);
             return TRUE;
         }
@@ -748,32 +754,32 @@ BOOL ConnectExchangeToEntry(WMBssDesc *entry, WCMWepDesc *wepDesc, s32 option) {
     return FALSE;
 }
 
-BOOL InitExchangeWcm(ExchangeEventCallback callback, u8 *buffer, s32 size) {
+BOOL InitSimpleStartWcm(SimpleStartEventCallback callback, u8 *buffer, s32 size) {
     OSIntrMode savedInterrupts;
 
     savedInterrupts = OS_DisableInterrupts();
-    gExchangeConnectBlock = (WCMWepDesc *) buffer;
-    gExchangeWcmConfig = (WCMConfig *) (((u32) buffer + 0x63) & ~3);
-    gExchangeWcmWork = (WCMWork *) (((u32) gExchangeWcmConfig + 0x2f) & ~0x1f);
-    gExchangeConnectRecord = (WMBssDesc *) (((u32) gExchangeWcmWork + 0x231f) & ~0x1f);
-    gExchangeWcmConfig->mPbdBuffer = (u8 *) (((u32) gExchangeConnectRecord + 0xdf) & ~0x1f);
-    gExchangeWcmConfig->mNbdBuffer = buffer + size - gExchangeWcmConfig->mPbdBuffer;
-    gExchangeWcmConfig->mNbdMode = 0;
-    gExchangeWcmConfig->mDmaNo = EXCHANGE_WCM_DMA_NO;
-    gExchangeEventCallback = callback;
-    if (gExchangeWcmState == EXCHANGE_WCM_STATE_STOPPED) {
-        if (WCM_Init(gExchangeWcmWork, 0x2300) != 0) {
+    gSimpleStartConnectBlock = (WCMWepDesc *) buffer;
+    gSimpleStartWcmConfig = (WCMConfig *) (((u32) buffer + 0x63) & ~3);
+    gSimpleStartWcmWork = (WCMWork *) (((u32) gSimpleStartWcmConfig + 0x2f) & ~0x1f);
+    gSimpleStartConnectRecord = (WMBssDesc *) (((u32) gSimpleStartWcmWork + 0x231f) & ~0x1f);
+    gSimpleStartWcmConfig->mPbdBuffer = (u8 *) (((u32) gSimpleStartConnectRecord + 0xdf) & ~0x1f);
+    gSimpleStartWcmConfig->mNbdBuffer = buffer + size - gSimpleStartWcmConfig->mPbdBuffer;
+    gSimpleStartWcmConfig->mNbdMode = 0;
+    gSimpleStartWcmConfig->mDmaNo = CONNECTION_WCM_DMA_NO;
+    gSimpleStartEventCallback = callback;
+    if (gSimpleStartWcmState == CONNECTION_WCM_STATE_STOPPED) {
+        if (WCM_Init(gSimpleStartWcmWork, 0x2300) != 0) {
             OS_RestoreInterrupts(savedInterrupts);
             return FALSE;
         }
-        gExchangeWcmState = EXCHANGE_WCM_STATE_INITIALIZED;
+        gSimpleStartWcmState = CONNECTION_WCM_STATE_INITIALIZED;
     }
-    if (gExchangeWcmState == EXCHANGE_WCM_STATE_INITIALIZED) {
-        if (WCM_StartupAsync(gExchangeWcmConfig, ExchangeWcmNotifyCallback) != 3) {
+    if (gSimpleStartWcmState == CONNECTION_WCM_STATE_INITIALIZED) {
+        if (WCM_StartupAsync(gSimpleStartWcmConfig, SimpleStartWcmNotifyCallback) != 3) {
             OS_RestoreInterrupts(savedInterrupts);
             return FALSE;
         }
-        gExchangeWcmState = EXCHANGE_WCM_STATE_RETURNING_TO_IDLE;
+        gSimpleStartWcmState = CONNECTION_WCM_STATE_RETURNING_TO_IDLE;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
@@ -781,8 +787,8 @@ BOOL InitExchangeWcm(ExchangeEventCallback callback, u8 *buffer, s32 size) {
     return FALSE;
 }
 
-s32 GetExchangeWcmState(void) {
-    return gExchangeWcmState;
+s32 GetSimpleStartWcmState(void) {
+    return gSimpleStartWcmState;
 }
 
 void *CallAllocFunctionWithMutex(s32 unused, s32 size) {
@@ -859,7 +865,7 @@ void EnqueueEvent(void *event) {
     EnqueueEventEx((s32) event, 0);
 }
 
-s32 InitExchangeWiFi(s32 entryCount) {
+s32 InitSimpleStartWiFi(s32 entryCount) {
     s32 waiting;
     s32 result;
     s32 event;
@@ -877,17 +883,17 @@ s32 InitExchangeWiFi(s32 entryCount) {
     gAlignedBuffer = (u8 *) (u32) (((u64) gAllocatedBuffer + 0x1f) & ~0x1f);
     bufferSize = entriesSize + 0x2490;
     gRawEntries = (WMBssDesc *) (u32) (((u64) (gAlignedBuffer + bufferSize) + 0x1f) & ~0x1f);
-    if (InitExchangeWcm(EnqueueEventEx, gAlignedBuffer, bufferSize) == FALSE) {
+    if (InitSimpleStartWcm(EnqueueEventEx, gAlignedBuffer, bufferSize) == FALSE) {
         return -2;
     }
     do {
         OS_Sleep(10);
         while ((event = DequeueEvent()) != 0) {
             switch (event) {
-                case EXCHANGE_EVENT_SCAN_ROUND:
-                case EXCHANGE_EVENT_SEARCH_FOUND:
+                case CONNECTION_EVENT_SCAN_ROUND:
+                case CONNECTION_EVENT_SEARCH_FOUND:
                     break;
-                case EXCHANGE_EVENT_STARTUP_DONE:
+                case CONNECTION_EVENT_STARTUP_DONE:
                     waiting = 0;
                     result = 1;
                     break;
@@ -901,20 +907,20 @@ s32 InitExchangeWiFi(s32 entryCount) {
     return result;
 }
 
-s32 ReleaseExchangeWiFi(void) {
+s32 ReleaseSimpleStartWiFi(void) {
     s32 waiting;
     s32 event;
 
     waiting = 1;
-    if (CleanupExchangeWcm() != FALSE) {
+    if (CleanupSimpleStartWcm() != FALSE) {
         do {
             OS_Sleep(10);
             while ((event = DequeueEvent()) != 0) {
                 switch (event) {
-                    case EXCHANGE_EVENT_SCAN_ROUND:
-                    case EXCHANGE_EVENT_SEARCH_FOUND:
+                    case CONNECTION_EVENT_SCAN_ROUND:
+                    case CONNECTION_EVENT_SEARCH_FOUND:
                         break;
-                    case EXCHANGE_EVENT_CLEANUP_DONE:
+                    case CONNECTION_EVENT_CLEANUP_DONE:
                         waiting = 0;
                         break;
                     default:
@@ -931,7 +937,7 @@ s32 ReleaseExchangeWiFi(void) {
     return 1;
 }
 
-s32 ConnectExchangeAndStartSockets(void) {
+s32 ConnectSimpleStartAndStartSockets(void) {
     s32 waiting;
     s32 result;
     WMBssDesc *entry;
@@ -944,11 +950,11 @@ s32 ConnectExchangeAndStartSockets(void) {
     if (entry == NULL) {
         return 0;
     }
-    if (ConnectExchangeToEntry(entry, NULL, 0x30000) == FALSE) {
+    if (ConnectSimpleStartToEntry(entry, NULL, 0x30000) == FALSE) {
         return -2;
     }
     OS_CreateAlarm(&alarm);
-    OS_SetAlarm(&alarm, 0x3fec42, EnqueueEvent, (void *) EXCHANGE_EVENT_CONNECT_TIMEOUT);
+    OS_SetAlarm(&alarm, 0x3fec42, EnqueueEvent, (void *) CONNECTION_EVENT_CONNECT_TIMEOUT);
     do {
         if (GetTickMilliseconds() >= gTimeoutAtMs) {
             result = -3;
@@ -961,20 +967,20 @@ s32 ConnectExchangeAndStartSockets(void) {
         OS_Sleep(10);
         while ((event = DequeueEvent()) != 0) {
             switch (event) {
-                case EXCHANGE_EVENT_SCAN_ROUND:
-                case EXCHANGE_EVENT_SEARCH_FOUND:
-                case EXCHANGE_EVENT_CONNECT_TIMEOUT:
-                case EXCHANGE_EVENT_SEARCH_TIMEOUT:
+                case CONNECTION_EVENT_SCAN_ROUND:
+                case CONNECTION_EVENT_SEARCH_FOUND:
+                case CONNECTION_EVENT_CONNECT_TIMEOUT:
+                case CONNECTION_EVENT_SEARCH_TIMEOUT:
                     break;
-                case EXCHANGE_EVENT_CONNECTED:
+                case CONNECTION_EVENT_CONNECTED:
                     waiting = 0;
                     result = 1;
                     break;
-                case EXCHANGE_EVENT_CONNECT_FAILED:
+                case CONNECTION_EVENT_CONNECT_FAILED:
                     if (gStopRequested != 0) {
                         waiting = 0;
                         result = -8;
-                    } else if (ConnectExchangeToEntry(entry, NULL, 0x30000) == FALSE) {
+                    } else if (ConnectSimpleStartToEntry(entry, NULL, 0x30000) == FALSE) {
                         return result;
                     }
                     break;
@@ -988,8 +994,8 @@ s32 ConnectExchangeAndStartSockets(void) {
     while (DequeueEvent() != 0) {
     }
     if (result > 0) {
-        gExchangeConnected = 1;
-        if (SOC_Startup(&gExchangeSocketConfig) < 0) {
+        gSimpleStartConnected = 1;
+        if (SOC_Startup(&gSimpleStartSocketConfig) < 0) {
             result = -2;
         } else {
             gSocketsStarted = 1;
@@ -998,21 +1004,21 @@ s32 ConnectExchangeAndStartSockets(void) {
     return result;
 }
 
-void DisconnectExchangeAndStopSockets(void) {
+void DisconnectSimpleStartAndStopSockets(void) {
     s32 waiting;
     s32 event;
 
     waiting = 1;
-    if (gExchangeConnected != 0) {
-        if (DisconnectExchange() != FALSE) {
+    if (gSimpleStartConnected != 0) {
+        if (DisconnectSimpleStart() != FALSE) {
             do {
                 OS_Sleep(10);
                 while ((event = DequeueEvent()) != 0) {
                     switch (event) {
-                        case EXCHANGE_EVENT_SCAN_ROUND:
-                        case EXCHANGE_EVENT_SEARCH_FOUND:
+                        case CONNECTION_EVENT_SCAN_ROUND:
+                        case CONNECTION_EVENT_SEARCH_FOUND:
                             break;
-                        case EXCHANGE_EVENT_DISCONNECTED:
+                        case CONNECTION_EVENT_DISCONNECTED:
                             waiting = 0;
                             break;
                         default:
@@ -1022,7 +1028,7 @@ void DisconnectExchangeAndStopSockets(void) {
                 }
             } while (waiting != 0);
         }
-        gExchangeConnected = 0;
+        gSimpleStartConnected = 0;
     }
     if (gSocketsStarted != 0) {
         gSocketsStarted = 0;
@@ -1061,7 +1067,7 @@ BOOL FindNewlyOpenEntry(EntrySummaryList *current, EntrySummaryList *previous, s
                     break;
                 }
                 if (nameLength == 1 &&
-                    (currentEntry->mSsid[0] == 0 || currentEntry->mSsid[0] == EXCHANGE_SSID_SPACE_CHAR)) {
+                    (currentEntry->mSsid[0] == 0 || currentEntry->mSsid[0] == SIMPLE_START_SSID_SPACE_CHAR)) {
                     break;
                 }
                 if (memcmp(currentName, previousEntry->mSsid, strlen(currentName)) == 0 &&
@@ -1154,12 +1160,12 @@ s32 SearchAndStoreNewlyOpenEntry(void) {
         if (GetTickMilliseconds() >= gTimeoutAtMs) {
             break;
         }
-        if (StartExchangeSearch(NULL, NULL, 0, 0x30bffe) == FALSE) {
+        if (StartSimpleStartSearch(NULL, NULL, 0, 0x30bffe) == FALSE) {
             countOrResult = -2;
             goto freeLists;
         }
         OS_CreateAlarm(&alarm);
-        OS_SetAlarm(&alarm, 0xffb10, EnqueueEvent, (void *) EXCHANGE_EVENT_SEARCH_TIMEOUT);
+        OS_SetAlarm(&alarm, 0xffb10, EnqueueEvent, (void *) CONNECTION_EVENT_SEARCH_TIMEOUT);
         waiting = 1;
         countOrResult = 0;
         do {
@@ -1169,36 +1175,36 @@ s32 SearchAndStoreNewlyOpenEntry(void) {
             }
             while ((eventOrCount = DequeueEvent()) != 0) {
                 switch (eventOrCount) {
-                    case EXCHANGE_EVENT_SEARCH_TIMEOUT:
+                    case CONNECTION_EVENT_SEARCH_TIMEOUT:
                         waiting = 0;
                         break;
-                    case EXCHANGE_EVENT_SEARCH_FOUND:
-                        eventOrCount = CopyExchangeScanRecords(gRawEntries, gEntryCountMax);
+                    case CONNECTION_EVENT_SEARCH_FOUND:
+                        eventOrCount = CopySimpleStartScanRecords(gRawEntries, gEntryCountMax);
                         if (eventOrCount > countOrResult) {
                             countOrResult = eventOrCount;
                             OS_CancelAlarm(&alarm);
-                            OS_SetAlarm(&alarm, 0xffb10, EnqueueEvent, (void *) EXCHANGE_EVENT_SEARCH_TIMEOUT);
+                            OS_SetAlarm(&alarm, 0xffb10, EnqueueEvent, (void *) CONNECTION_EVENT_SEARCH_TIMEOUT);
                         }
                         break;
-                    case EXCHANGE_EVENT_SEARCH_STOPPED:
+                    case CONNECTION_EVENT_SEARCH_STOPPED:
                         waiting = 0;
                         break;
-                    case EXCHANGE_EVENT_SCAN_ROUND:
-                    case EXCHANGE_EVENT_SEARCH_STARTED:
-                    case EXCHANGE_EVENT_CONNECT_TIMEOUT:
+                    case CONNECTION_EVENT_SCAN_ROUND:
+                    case CONNECTION_EVENT_SEARCH_STARTED:
+                    case CONNECTION_EVENT_CONNECT_TIMEOUT:
                         break;
                     case 0:
-                    case EXCHANGE_EVENT_OTHER_NOTICE:
-                    case EXCHANGE_EVENT_REQUEST_FAILED:
-                    case EXCHANGE_EVENT_LINK_TERMINATING:
-                    case EXCHANGE_EVENT_STARTUP_DONE:
+                    case CONNECTION_EVENT_OTHER_NOTICE:
+                    case CONNECTION_EVENT_REQUEST_FAILED:
+                    case CONNECTION_EVENT_LINK_TERMINATING:
+                    case CONNECTION_EVENT_STARTUP_DONE:
                     case 7:
-                    case EXCHANGE_EVENT_SEARCH_START_FAILED:
-                    case EXCHANGE_EVENT_SEARCH_STOP_FAILED:
-                    case EXCHANGE_EVENT_CONNECTED:
-                    case EXCHANGE_EVENT_CONNECT_FAILED:
-                    case EXCHANGE_EVENT_DISCONNECTED:
-                    case EXCHANGE_EVENT_DISCONNECT_FAILED:
+                    case CONNECTION_EVENT_SEARCH_START_FAILED:
+                    case CONNECTION_EVENT_SEARCH_STOP_FAILED:
+                    case CONNECTION_EVENT_CONNECTED:
+                    case CONNECTION_EVENT_CONNECT_FAILED:
+                    case CONNECTION_EVENT_DISCONNECTED:
+                    case CONNECTION_EVENT_DISCONNECT_FAILED:
                     case 16:
                     case 17:
                     default:
@@ -1232,7 +1238,7 @@ s32 SearchAndStoreNewlyOpenEntry(void) {
             }
         }
         currentList->mCount = countOrResult;
-        if (gExchangeStatus != EXCHANGE_STATUS_STARTED &&
+        if (gSimpleStartStatus != SIMPLE_START_STATUS_STARTED &&
             FindNewlyOpenEntry(currentList, previousList, &changedIndex) != FALSE) {
             entry = &currentList->mEntries[changedIndex];
             gSelectedEntryIndex = changedIndex;
@@ -1242,7 +1248,7 @@ s32 SearchAndStoreNewlyOpenEntry(void) {
             break;
         }
         memcpy(previousList, currentList, listSize);
-        gExchangeStatus = EXCHANGE_STATUS_SEARCH_ROUND_DONE;
+        gSimpleStartStatus = SIMPLE_START_STATUS_SEARCH_ROUND_DONE;
         CallStatusCallback();
     }
     if (round >= 30 || GetTickMilliseconds() > gTimeoutAtMs) {
@@ -1282,7 +1288,7 @@ s32 SendBytesToAllOnesAddress(s32 descriptor, void *data, s32 size) {
     address.mLen = 8;
     address.mFamily = SOCKET_FAMILY_IPV4;
     address.mAddr = -1;
-    address.mPort = EXCHANGE_SOCKET_PORT;
+    address.mPort = SIMPLE_START_SOCKET_PORT;
     SOC_U32to4U8(SOCL_GetHostID(), hostAddress);
     return SendBytesToAddress(descriptor, &address, hostAddress, data, size);
 }
@@ -1291,7 +1297,7 @@ s32 SendBytesToAllOnesAddressWrapper(s32 descriptor, void *unused, void *data, s
     return SendBytesToAllOnesAddress(descriptor, data, size);
 }
 
-u8 *ReadExchangePacketAndCheckSum(u8 *packet, s32 *kind, s32 *length) {
+u8 *ReadSimpleStartPacketAndCheckSum(u8 *packet, s32 *kind, s32 *length) {
     u32 sum;
     u8 *end;
     u8 *cursor;
@@ -1336,7 +1342,7 @@ u8 *ReadFirstItem(u8 *body, s32 *type, s32 *length) {
     return ReadNextItem(&cursor, items + SwapHalfwordBytes(rawBodyLength), type, length);
 }
 
-s32 BuildExchangePacket(u8 *packet, s32 kind, u8 *body, s32 length, void *key) {
+s32 BuildSimpleStartPacket(u8 *packet, s32 kind, u8 *body, s32 length, void *key) {
     u8 *end;
     u32 sum;
     u8 *cursor;
@@ -1411,7 +1417,7 @@ s32 BuildSingleItemBody(u8 *out, s32 type, void *value, s32 length) {
 
 enum PayloadLength { PAYLOAD_LENGTH_NONE, PAYLOAD_LENGTH_ONE };
 
-BOOL ParseAndCheckFirstExchangePacket(u8 *packet, s32 *replyIncludesMacAddress) {
+BOOL ParseAndCheckFirstSimpleStartPacket(u8 *packet, s32 *replyIncludesMacAddress) {
     s32 kind;
     s32 length;
     s32 type;
@@ -1424,7 +1430,7 @@ BOOL ParseAndCheckFirstExchangePacket(u8 *packet, s32 *replyIncludesMacAddress) 
     s32 item5Value;
     enum PayloadLength payloadLength;
 
-    payload = ReadExchangePacketAndCheckSum(packet, &kind, &length);
+    payload = ReadSimpleStartPacketAndCheckSum(packet, &kind, &length);
     item1Value = 0;
     item5Value = 0;
     cursor = payload;
@@ -1445,7 +1451,7 @@ BOOL ParseAndCheckFirstExchangePacket(u8 *packet, s32 *replyIncludesMacAddress) 
             case 2:
                 item2Value = SwapHalfwordBytes(*(u16 *) item);
                 break;
-            case EXCHANGE_ITEM_ASKS_MAC:
+            case SIMPLE_START_ITEM_ASKS_MAC:
                 item5Value = SwapHalfwordBytes(*(u16 *) item);
                 break;
         }
@@ -1461,12 +1467,12 @@ BOOL ParseAndCheckFirstExchangePacket(u8 *packet, s32 *replyIncludesMacAddress) 
     return TRUE;
 }
 
-s32 ReadExchangePacketPayloadOfKind(u8 *packet, s32 kind, u8 *output, void *key) {
+s32 ReadSimpleStartPacketPayloadOfKind(u8 *packet, s32 kind, u8 *output, void *key) {
     s32 packetKind;
     s32 length;
     u8 *payload;
 
-    payload = ReadExchangePacketAndCheckSum(packet, &packetKind, &length);
+    payload = ReadSimpleStartPacketAndCheckSum(packet, &packetKind, &length);
     if (payload == NULL) {
         return 0;
     }
@@ -1490,13 +1496,13 @@ s32 BuildFirstReplyPacket(u8 *packet) {
     cursor = AppendItem(gFirstReplyItemBuffer, 1, &itemValue, 2);
     cursor = AppendItem(cursor, 2, &itemValue, 2);
     if (gReplyIncludesMacAddress != 0) {
-        cursor = AppendItem(cursor, EXCHANGE_ITEM_ASKS_MAC, &itemValue, 2);
+        cursor = AppendItem(cursor, SIMPLE_START_ITEM_ASKS_MAC, &itemValue, 2);
     }
     cursor = AppendItem(cursor, 3, sevenBytes, 7);
     if (gReplyIncludesMacAddress != 0) {
-        cursor = AppendItem(cursor, EXCHANGE_ITEM_MAC_ADDRESS, gMacAddress, 6);
+        cursor = AppendItem(cursor, SIMPLE_START_ITEM_MAC_ADDRESS, gMacAddress, 6);
     }
-    return BuildExchangePacket(packet, 2, gBodyBuffer, cursor - gFirstReplyItemBuffer + 8, NULL);
+    return BuildSimpleStartPacket(packet, 2, gBodyBuffer, cursor - gFirstReplyItemBuffer + 8, NULL);
 }
 
 s32 GetMacAddress(void *address) {
@@ -1531,7 +1537,7 @@ s32 StoreMacAddressAndBuildKey(u8 *key, SOCSockAddrIn *unused) {
     return 1;
 }
 
-s32 ParseExchangeResultPacketItems(u8 *body) {
+s32 ParseSimpleStartResultPacketItems(u8 *body) {
     s32 found;
     u8 *items;
     s32 bodyLength;
@@ -1548,19 +1554,19 @@ s32 ParseExchangeResultPacketItems(u8 *body) {
     bodyLength = SwapHalfwordBytes(((struct BlockHeader *) body)->mType);
     while ((value = ReadNextItem(&cursor, items + bodyLength, &type, &length)) != NULL) {
         switch (type) {
-            case EXCHANGE_ITEM_RECORD_TEXT:
-                __builtin__clear(gExchangeResultItems.mRecord.mText, 0x20);
-                memcpy(gExchangeResultItems.mRecord.mText, value, length);
+            case SIMPLE_START_ITEM_RECORD_TEXT:
+                __builtin__clear(gSimpleStartResultItems.mRecord.mText, 0x20);
+                memcpy(gSimpleStartResultItems.mRecord.mText, value, length);
                 found = 1;
                 break;
-            case EXCHANGE_ITEM_CONTENTS_KIND:
-                gExchangeResultItems.mRecord.mItem202Value = SwapHalfwordBytes(*(u16 *) value);
+            case SIMPLE_START_ITEM_CONTENTS_KIND:
+                gSimpleStartResultItems.mRecord.mItem202Value = SwapHalfwordBytes(*(u16 *) value);
                 break;
-            case EXCHANGE_ITEM_STORE_AS_HEX: {
+            case SIMPLE_START_ITEM_STORE_AS_HEX: {
                 u16 rawValue = *(u16 *) value;
 
                 for (index = 0; index < 4; index++) {
-                    gExchangeResultItems.mValues[index].mStoreAsHex = SwapHalfwordBytes(rawValue);
+                    gSimpleStartResultItems.mValues[index].mStoreAsHex = SwapHalfwordBytes(rawValue);
                 }
                 break;
             }
@@ -1568,31 +1574,32 @@ s32 ParseExchangeResultPacketItems(u8 *body) {
                 u16 rawValue = *(u16 *) value;
 
                 for (index = 0; index < 4; index++) {
-                    gExchangeResultItems.mValues[index].mItem204Value = SwapHalfwordBytes(rawValue);
+                    gSimpleStartResultItems.mValues[index].mItem204Value = SwapHalfwordBytes(rawValue);
                 }
                 break;
             }
             case 0x205:
-                gExchangeResultItems.mRecord.mItem205Value = SwapHalfwordBytes(*(u16 *) value);
+                gSimpleStartResultItems.mRecord.mItem205Value = SwapHalfwordBytes(*(u16 *) value);
                 break;
-            case EXCHANGE_ITEM_VALUE_TEXT_FIRST:
-            case EXCHANGE_ITEM_VALUE_TEXT_FIRST + 1:
-            case EXCHANGE_ITEM_VALUE_TEXT_FIRST + 2:
-            case EXCHANGE_ITEM_VALUE_TEXT_FIRST + 3:
-                memset(gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText, 0,
-                       sizeof(gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText));
-                if (gExchangeResultItems.mValues[0].mStoreAsHex == 1) {
-                    hexCursor = gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText;
+            case SIMPLE_START_ITEM_VALUE_TEXT_FIRST:
+            case SIMPLE_START_ITEM_VALUE_TEXT_FIRST + 1:
+            case SIMPLE_START_ITEM_VALUE_TEXT_FIRST + 2:
+            case SIMPLE_START_ITEM_VALUE_TEXT_FIRST + 3:
+                memset(gSimpleStartResultItems.mValues[type - SIMPLE_START_ITEM_VALUE_TEXT_FIRST].mText, 0,
+                       sizeof(gSimpleStartResultItems.mValues[type - SIMPLE_START_ITEM_VALUE_TEXT_FIRST].mText));
+                if (gSimpleStartResultItems.mValues[0].mStoreAsHex == 1) {
+                    hexCursor = gSimpleStartResultItems.mValues[type - SIMPLE_START_ITEM_VALUE_TEXT_FIRST].mText;
                     for (index = 0; index < length; index++) {
                         hexCursor += FormatByteAsHex(hexCursor, *(s8 *) value++);
                     }
                 } else {
-                    memcpy(gExchangeResultItems.mValues[type - EXCHANGE_ITEM_VALUE_TEXT_FIRST].mText, value, length);
+                    memcpy(gSimpleStartResultItems.mValues[type - SIMPLE_START_ITEM_VALUE_TEXT_FIRST].mText, value,
+                           length);
                 }
                 break;
-            case EXCHANGE_ITEM_WORDS:
-                __builtin__clear(&gExchangeResultItems.mItem20a, 0x48);
-                memcpy(&gExchangeResultItems.mItem20a, value, length);
+            case SIMPLE_START_ITEM_WORDS:
+                __builtin__clear(&gSimpleStartResultItems.mItem20a, 0x48);
+                memcpy(&gSimpleStartResultItems.mItem20a, value, length);
                 break;
         }
     }
@@ -1650,55 +1657,55 @@ BOOL ParseHexText(u8 *output, char *text, s32 length) {
     return TRUE;
 }
 
-s32 FillExchangeResultFromItems(void) {
+s32 FillSimpleStartResultFromItems(void) {
     s32 result;
     s32 valueIndex;
 
     result = 1;
-    strcpy(gExchangeResult.mText, gExchangeResultItems.mRecord.mText);
-    switch (gExchangeResultItems.mRecord.mItem202Value) {
+    strcpy(gSimpleStartResult.mText, gSimpleStartResultItems.mRecord.mText);
+    switch (gSimpleStartResultItems.mRecord.mItem202Value) {
         case RESULT_ITEM202_NONE:
-            gExchangeResult.mKind = EXCHANGE_RESULT_KIND_NONE;
+            gSimpleStartResult.mKind = SIMPLE_START_RESULT_KIND_NONE;
             break;
         case RESULT_ITEM202_VALUE_TEXTS:
-            if (gExchangeResultItems.mRecord.mItem205Value == 0) {
+            if (gSimpleStartResultItems.mRecord.mItem205Value == 0) {
                 result = -7;
                 break;
             }
-            gExchangeResult.mItem205Value = gExchangeResultItems.mRecord.mItem205Value;
+            gSimpleStartResult.mItem205Value = gSimpleStartResultItems.mRecord.mItem205Value;
             for (valueIndex = 0; valueIndex < 4; valueIndex++) {
                 char valueBuffer[0x21];
                 char *valueText = valueBuffer;
 
-                memcpy(valueBuffer, gExchangeResultItems.mValues[valueIndex].mText,
-                       sizeof(gExchangeResultItems.mValues[valueIndex].mText));
+                memcpy(valueBuffer, gSimpleStartResultItems.mValues[valueIndex].mText,
+                       sizeof(gSimpleStartResultItems.mValues[valueIndex].mText));
                 valueBuffer[0x20] = 0;
                 switch (strlen(valueBuffer)) {
                     case 0:
                         break;
                     case 5:
-                        gExchangeResult.mKind = EXCHANGE_RESULT_KIND_WEP_KEY_5_BYTES;
-                        __memcpy(gExchangeResult.mValueBytes[valueIndex], valueText, 5);
+                        gSimpleStartResult.mKind = SIMPLE_START_RESULT_KIND_WEP_KEY_5_BYTES;
+                        __memcpy(gSimpleStartResult.mValueBytes[valueIndex], valueText, 5);
                         break;
                     case 10:
-                        gExchangeResult.mKind = EXCHANGE_RESULT_KIND_WEP_KEY_5_BYTES;
-                        ParseHexText(gExchangeResult.mValueBytes[valueIndex], valueText, 10);
+                        gSimpleStartResult.mKind = SIMPLE_START_RESULT_KIND_WEP_KEY_5_BYTES;
+                        ParseHexText(gSimpleStartResult.mValueBytes[valueIndex], valueText, 10);
                         break;
                     case 13:
-                        gExchangeResult.mKind = EXCHANGE_RESULT_KIND_WEP_KEY_13_BYTES;
-                        __memcpy(gExchangeResult.mValueBytes[valueIndex], valueText, 13);
+                        gSimpleStartResult.mKind = SIMPLE_START_RESULT_KIND_WEP_KEY_13_BYTES;
+                        __memcpy(gSimpleStartResult.mValueBytes[valueIndex], valueText, 13);
                         break;
                     case 26:
-                        gExchangeResult.mKind = EXCHANGE_RESULT_KIND_WEP_KEY_13_BYTES;
-                        ParseHexText(gExchangeResult.mValueBytes[valueIndex], valueText, 26);
+                        gSimpleStartResult.mKind = SIMPLE_START_RESULT_KIND_WEP_KEY_13_BYTES;
+                        ParseHexText(gSimpleStartResult.mValueBytes[valueIndex], valueText, 26);
                         break;
                     case 16:
-                        gExchangeResult.mKind = EXCHANGE_RESULT_KIND_WEP_KEY_16_BYTES;
-                        __memcpy(gExchangeResult.mValueBytes[valueIndex], valueText, 16);
+                        gSimpleStartResult.mKind = SIMPLE_START_RESULT_KIND_WEP_KEY_16_BYTES;
+                        __memcpy(gSimpleStartResult.mValueBytes[valueIndex], valueText, 16);
                         break;
                     case 32:
-                        gExchangeResult.mKind = EXCHANGE_RESULT_KIND_WEP_KEY_16_BYTES;
-                        ParseHexText(gExchangeResult.mValueBytes[valueIndex], valueText, 32);
+                        gSimpleStartResult.mKind = SIMPLE_START_RESULT_KIND_WEP_KEY_16_BYTES;
+                        ParseHexText(gSimpleStartResult.mValueBytes[valueIndex], valueText, 32);
                         break;
                     default:
                         result = -7;
@@ -1707,12 +1714,12 @@ s32 FillExchangeResultFromItems(void) {
             }
             break;
         case RESULT_ITEM202_WORDS_A:
-            gExchangeResult.mKind = EXCHANGE_RESULT_KIND_WORDS_A;
-            __memcpy(&gExchangeResult.mItem20aWords, &gExchangeResultItems.mItem20a, 0x40);
+            gSimpleStartResult.mKind = SIMPLE_START_RESULT_KIND_WORDS_A;
+            __memcpy(&gSimpleStartResult.mItem20aWords, &gSimpleStartResultItems.mItem20a, 0x40);
             break;
         case RESULT_ITEM202_WORDS_B:
-            gExchangeResult.mKind = EXCHANGE_RESULT_KIND_WORDS_B;
-            __memcpy(&gExchangeResult.mItem20aWords, &gExchangeResultItems.mItem20a, 0x40);
+            gSimpleStartResult.mKind = SIMPLE_START_RESULT_KIND_WORDS_B;
+            __memcpy(&gSimpleStartResult.mItem20aWords, &gSimpleStartResultItems.mItem20a, 0x40);
             break;
         default:
             result = -7;
@@ -1721,7 +1728,7 @@ s32 FillExchangeResultFromItems(void) {
     return result;
 }
 
-s32 RunExchange(void) {
+s32 RunSimpleStart(void) {
     s32 descriptor;
     u32 stamp;
     s32 done;
@@ -1738,31 +1745,31 @@ s32 RunExchange(void) {
     stamp = 0;
     retryCount = 0;
     done = 0;
-    gExchangeState = EXCHANGE_STEP_SEARCH_ENTRY;
+    gSimpleStartState = SIMPLE_START_STEP_SEARCH_ENTRY;
     while (!done && gStopRequested == 0) {
         OS_Sleep(500);
-        switch (gExchangeState) {
+        switch (gSimpleStartState) {
             case 0:
                 break;
-            case EXCHANGE_STEP_SEARCH_ENTRY:
+            case SIMPLE_START_STEP_SEARCH_ENTRY:
                 result = SearchAndStoreNewlyOpenEntry();
                 if (result != 1) {
                     done = 1;
                     break;
                 }
-                gExchangeStatus = EXCHANGE_STATUS_ENTRY_FOUND;
+                gSimpleStartStatus = SIMPLE_START_STATUS_ENTRY_FOUND;
                 CallStatusCallback();
-                gExchangeState = EXCHANGE_STEP_CONNECT;
+                gSimpleStartState = SIMPLE_START_STEP_CONNECT;
                 break;
-            case EXCHANGE_STEP_CONNECT:
-                result = ConnectExchangeAndStartSockets();
+            case SIMPLE_START_STEP_CONNECT:
+                result = ConnectSimpleStartAndStartSockets();
                 if (result != 1) {
                     done = 1;
                     break;
                 }
-                gExchangeState = EXCHANGE_STEP_OPEN_SOCKET;
+                gSimpleStartState = SIMPLE_START_STEP_OPEN_SOCKET;
                 break;
-            case EXCHANGE_STEP_OPEN_SOCKET:
+            case SIMPLE_START_STEP_OPEN_SOCKET:
                 descriptor = SOC_Socket(2, 2, 0);
                 if (descriptor < 0) {
                     result = -2;
@@ -1772,7 +1779,7 @@ s32 RunExchange(void) {
                 __builtin__clear(&bindAddress, 8);
                 bindAddress.mLen = 8;
                 bindAddress.mFamily = SOCKET_FAMILY_IPV4;
-                bindAddress.mPort = EXCHANGE_SOCKET_PORT;
+                bindAddress.mPort = SIMPLE_START_SOCKET_PORT;
                 bindAddress.mAddr = 0;
                 result = SOC_Bind(descriptor, &bindAddress);
                 if (result < 0) {
@@ -1780,9 +1787,9 @@ s32 RunExchange(void) {
                     done = 1;
                     break;
                 }
-                gExchangeState = EXCHANGE_STEP_WAIT_FIRST_PACKET;
+                gSimpleStartState = SIMPLE_START_STEP_WAIT_FIRST_PACKET;
                 break;
-            case EXCHANGE_STEP_WAIT_FIRST_PACKET:
+            case SIMPLE_START_STEP_WAIT_FIRST_PACKET:
                 if (GetTickMilliseconds() >= gTimeoutAtMs) {
                     SOC_Close(descriptor);
                     result = -3;
@@ -1792,20 +1799,20 @@ s32 RunExchange(void) {
                 peerAddress.mLen = 8;
                 StoreMacAddressAndBuildKey(gFirstKey, &peerAddress);
                 if (SOC_RecvFrom(descriptor, gPacketBuffer, 0x800, 4, &peerAddress) > 0 &&
-                    ParseAndCheckFirstExchangePacket(gPacketBuffer, &gReplyIncludesMacAddress)) {
+                    ParseAndCheckFirstSimpleStartPacket(gPacketBuffer, &gReplyIncludesMacAddress)) {
                     gTimeoutAtMs = GetTickMilliseconds() + 30000;
-                    gExchangeState = EXCHANGE_STEP_SEND_FIRST_REPLY;
-                    gExchangeStatus = EXCHANGE_STATUS_FIRST_PACKET_ACCEPTED;
+                    gSimpleStartState = SIMPLE_START_STEP_SEND_FIRST_REPLY;
+                    gSimpleStartStatus = SIMPLE_START_STATUS_FIRST_PACKET_ACCEPTED;
                     CallStatusCallback();
                 }
                 break;
-            case EXCHANGE_STEP_SEND_FIRST_REPLY:
+            case SIMPLE_START_STEP_SEND_FIRST_REPLY:
                 gPacketLength = BuildFirstReplyPacket(gPacketBuffer);
                 SendBytesToAllOnesAddressWrapper(descriptor, &peerAddress, gPacketBuffer, gPacketLength);
                 stamp = GetTickMilliseconds();
-                gExchangeState = EXCHANGE_STEP_WAIT_SECOND_KEY;
+                gSimpleStartState = SIMPLE_START_STEP_WAIT_SECOND_KEY;
                 break;
-            case EXCHANGE_STEP_WAIT_SECOND_KEY:
+            case SIMPLE_START_STEP_WAIT_SECOND_KEY:
                 if (GetTickMilliseconds() >= gTimeoutAtMs) {
                     SOC_Close(descriptor);
                     result = -4;
@@ -1813,46 +1820,46 @@ s32 RunExchange(void) {
                     break;
                 }
                 if (SOC_RecvFrom(descriptor, gPacketBuffer, 0x800, 4, &peerAddress) > 0 &&
-                    ReadExchangePacketPayloadOfKind(gPacketBuffer, 3, gBodyBuffer, gFirstKey)) {
+                    ReadSimpleStartPacketPayloadOfKind(gPacketBuffer, 3, gBodyBuffer, gFirstKey)) {
                     u8 *value = ReadFirstItem(gBodyBuffer, &itemType, &itemLength);
-                    if (itemType == EXCHANGE_ITEM_SECOND_KEY) {
+                    if (itemType == SIMPLE_START_ITEM_SECOND_KEY) {
                         now = GetTickMilliseconds();
                         __memcpy(gSecondKeyReceivedPart, value, 8);
                         ComputeHash(&gSecondKeyReceivedPart[8], (u8 *) &now, 4);
                         retryCount = 0;
-                        gExchangeState = EXCHANGE_STEP_SEND_HASHED_KEY_PART;
-                        gExchangeStatus = EXCHANGE_STATUS_SECOND_KEY_RECEIVED;
+                        gSimpleStartState = SIMPLE_START_STEP_SEND_HASHED_KEY_PART;
+                        gSimpleStartStatus = SIMPLE_START_STATUS_SECOND_KEY_RECEIVED;
                         gTimeoutAtMs = -1;
                         CallStatusCallback();
                     }
-                    if (itemType != EXCHANGE_ITEM_SECOND_KEY) {
+                    if (itemType != SIMPLE_START_ITEM_SECOND_KEY) {
                         break;
                     }
                 } else if (GetTickMilliseconds() >= stamp + 1000) {
-                    gExchangeState = EXCHANGE_STEP_SEND_FIRST_REPLY;
+                    gSimpleStartState = SIMPLE_START_STEP_SEND_FIRST_REPLY;
                 }
                 break;
-            case EXCHANGE_STEP_SEND_HASHED_KEY_PART:
+            case SIMPLE_START_STEP_SEND_HASHED_KEY_PART:
                 gBodyLength =
-                    BuildSingleItemBody(gBodyBuffer, EXCHANGE_ITEM_HASHED_KEY_PART, &gSecondKeyReceivedPart[8], 8);
-                gPacketLength = BuildExchangePacket(gPacketBuffer, 4, gBodyBuffer, gBodyLength, gFirstKey);
+                    BuildSingleItemBody(gBodyBuffer, SIMPLE_START_ITEM_HASHED_KEY_PART, &gSecondKeyReceivedPart[8], 8);
+                gPacketLength = BuildSimpleStartPacket(gPacketBuffer, 4, gBodyBuffer, gBodyLength, gFirstKey);
                 SendBytesToAllOnesAddressWrapper(descriptor, &peerAddress, gPacketBuffer, gPacketLength);
                 stamp = GetTickMilliseconds();
-                __builtin__clear(&gExchangeResultItems, sizeof(ExchangeResultItems));
-                gExchangeState = EXCHANGE_STEP_WAIT_RESULT;
+                __builtin__clear(&gSimpleStartResultItems, sizeof(SimpleStartResultItems));
+                gSimpleStartState = SIMPLE_START_STEP_WAIT_RESULT;
                 break;
-            case EXCHANGE_STEP_WAIT_RESULT:
+            case SIMPLE_START_STEP_WAIT_RESULT:
                 if (SOC_RecvFrom(descriptor, gPacketBuffer, 0x800, 4, &peerAddress) > 0) {
                     gBodyLength =
-                        ReadExchangePacketPayloadOfKind(gPacketBuffer, 5, gBodyBuffer, gSecondKeyReceivedPart);
-                    if (gBodyLength != 0 && ParseExchangeResultPacketItems(gBodyBuffer)) {
-                        if (gExchangeResultItems.mRecord.mText[0] != 0) {
+                        ReadSimpleStartPacketPayloadOfKind(gPacketBuffer, 5, gBodyBuffer, gSecondKeyReceivedPart);
+                    if (gBodyLength != 0 && ParseSimpleStartResultPacketItems(gBodyBuffer)) {
+                        if (gSimpleStartResultItems.mRecord.mText[0] != 0) {
                             gReceivedTextNonEmpty = 1;
                         } else {
                             gReceivedTextNonEmpty = 0;
                         }
                         retryCount = 0;
-                        gExchangeState = EXCHANGE_STEP_SEND_RESULT_REPLY;
+                        gSimpleStartState = SIMPLE_START_STEP_SEND_RESULT_REPLY;
                         break;
                     }
                 }
@@ -1863,30 +1870,32 @@ s32 RunExchange(void) {
                         done = 1;
                         break;
                     }
-                    gExchangeState = EXCHANGE_STEP_SEND_HASHED_KEY_PART;
+                    gSimpleStartState = SIMPLE_START_STEP_SEND_HASHED_KEY_PART;
                 }
                 break;
-            case EXCHANGE_STEP_SEND_RESULT_REPLY:
-                gBodyLength = BuildSingleItemBody(gBodyBuffer, EXCHANGE_ITEM_TEXT_RECEIVED, &gReceivedTextNonEmpty, 1);
-                gPacketLength = BuildExchangePacket(gPacketBuffer, 6, gBodyBuffer, gBodyLength, gSecondKeyReceivedPart);
-                if (GetExchangeWcmState() != EXCHANGE_WCM_STATE_CONNECTED) {
+            case SIMPLE_START_STEP_SEND_RESULT_REPLY:
+                gBodyLength =
+                    BuildSingleItemBody(gBodyBuffer, SIMPLE_START_ITEM_TEXT_RECEIVED, &gReceivedTextNonEmpty, 1);
+                gPacketLength =
+                    BuildSimpleStartPacket(gPacketBuffer, 6, gBodyBuffer, gBodyLength, gSecondKeyReceivedPart);
+                if (GetSimpleStartWcmState() != CONNECTION_WCM_STATE_CONNECTED) {
                     stamp = GetTickMilliseconds() + 1000;
                     retryCount = 10;
-                    gExchangeState = EXCHANGE_STEP_WAIT_RESEND_RESULT_REPLY;
+                    gSimpleStartState = SIMPLE_START_STEP_WAIT_RESEND_RESULT_REPLY;
                     break;
                 }
                 SendBytesToAllOnesAddressWrapper(descriptor, &peerAddress, gPacketBuffer, gPacketLength);
                 stamp = GetTickMilliseconds();
-                gExchangeState = EXCHANGE_STEP_WAIT_RESEND_RESULT_REPLY;
+                gSimpleStartState = SIMPLE_START_STEP_WAIT_RESEND_RESULT_REPLY;
                 break;
-            case EXCHANGE_STEP_WAIT_RESEND_RESULT_REPLY:
+            case SIMPLE_START_STEP_WAIT_RESEND_RESULT_REPLY:
                 if (GetTickMilliseconds() >= stamp + 1000) {
                     if (++retryCount >= 10) {
                         done = 1;
-                        result = FillExchangeResultFromItems();
+                        result = FillSimpleStartResultFromItems();
                         break;
                     }
-                    gExchangeState = EXCHANGE_STEP_SEND_RESULT_REPLY;
+                    gSimpleStartState = SIMPLE_START_STEP_SEND_RESULT_REPLY;
                 }
                 break;
         }
@@ -1900,16 +1909,16 @@ s32 RunExchange(void) {
     return result;
 }
 
-void RunExchangeThread(void *unused) {
+void RunSimpleStartThread(void *unused) {
     s32 result;
 
-    result = RunExchange();
-    gExchangeResultCode = result;
-    DisconnectExchangeAndStopSockets();
+    result = RunSimpleStart();
+    gSimpleStartResultCode = result;
+    DisconnectSimpleStartAndStopSockets();
     if (result == 1) {
-        gExchangeStatus = EXCHANGE_STATUS_SUCCEEDED;
+        gSimpleStartStatus = SIMPLE_START_STATUS_SUCCEEDED;
     } else {
-        gExchangeStatus = EXCHANGE_STATUS_ENDED_WITHOUT_RESULT;
+        gSimpleStartStatus = SIMPLE_START_STATUS_ENDED_WITHOUT_RESULT;
     }
     gTimeoutAtMs = -1;
     CallStatusCallback();
@@ -2573,98 +2582,100 @@ s32 FormatMacAddress(char *output, u8 *address) {
     return cursor - start;
 }
 
-s32 StartExchange(u32 priority, s32 entryCount, ExchangeStatusCallback callback, ExchangeAllocFunc allocFunction,
-                  ExchangeFreeFunc freeFunction, u32 stackSize) {
+s32 StartSimpleStart(u32 priority, s32 entryCount, SimpleStartStatusCallback callback,
+                     SimpleStartAllocFunc allocFunction, SimpleStartFreeFunc freeFunction, u32 stackSize) {
     s32 result;
 
-    if (gExchangeStatus >= EXCHANGE_STATUS_STARTED && gExchangeStatus <= EXCHANGE_STATUS_SECOND_KEY_RECEIVED) {
+    if (gSimpleStartStatus >= SIMPLE_START_STATUS_STARTED &&
+        gSimpleStartStatus <= SIMPLE_START_STATUS_SECOND_KEY_RECEIVED) {
         return -10;
     }
     gStartEntryCount = entryCount;
-    gExchangeStatus = EXCHANGE_STATUS_ENDED_WITHOUT_RESULT;
+    gSimpleStartStatus = SIMPLE_START_STATUS_ENDED_WITHOUT_RESULT;
     gStatusCallback = callback;
     gAllocFunction = allocFunction;
     gFreeFunction = freeFunction;
     gThreadStackSize = stackSize;
-    result = InitExchangeWiFi(entryCount);
-    gExchangeWiFiInitCalled = 1;
+    result = InitSimpleStartWiFi(entryCount);
+    gSimpleStartWiFiInitCalled = 1;
     if (result < 0) {
-        gExchangeResultCode = result;
+        gSimpleStartResultCode = result;
         return result;
     }
     gThreadStack = gAllocFunction(gThreadStackSize);
     if (gThreadStack == NULL) {
-        gExchangeResultCode = -1;
+        gSimpleStartResultCode = -1;
         return -1;
     }
     if (OS_IsThreadAvailable() != 1) {
-        gExchangeResultCode = -9;
+        gSimpleStartResultCode = -9;
         return -9;
     }
-    OS_CreateThread(&gExchangeThread, RunExchangeThread, NULL, (u8 *) gThreadStack + (gThreadStackSize & ~7),
+    OS_CreateThread(&gSimpleStartThread, RunSimpleStartThread, NULL, (u8 *) gThreadStack + (gThreadStackSize & ~7),
                     gThreadStackSize, priority);
-    gExchangeStatus = EXCHANGE_STATUS_STARTED;
+    gSimpleStartStatus = SIMPLE_START_STATUS_STARTED;
     gTimeoutAtMs = GetTickMilliseconds() + 60000;
     gStopRequested = 0;
-    __builtin__clear(&gExchangeResult, sizeof(ExchangeResult));
+    __builtin__clear(&gSimpleStartResult, sizeof(SimpleStartResult));
     CallStatusCallback();
-    OS_WakeupThreadDirect(&gExchangeThread);
+    OS_WakeupThreadDirect(&gSimpleStartThread);
     gThreadStarted = 1;
     return 1;
 }
 
-s32 StopExchange(void) {
+s32 StopSimpleStart(void) {
     s32 oldStatus;
     s32 result;
 
     if (gThreadStarted != 0) {
-        oldStatus = gExchangeStatus;
+        oldStatus = gSimpleStartStatus;
         gStopRequested = 1;
-        while (gExchangeStatus >= EXCHANGE_STATUS_STARTED && gExchangeStatus <= EXCHANGE_STATUS_SECOND_KEY_RECEIVED) {
+        while (gSimpleStartStatus >= SIMPLE_START_STATUS_STARTED &&
+               gSimpleStartStatus <= SIMPLE_START_STATUS_SECOND_KEY_RECEIVED) {
             OS_Sleep(100);
         }
         OS_Sleep(500);
-        while (!OS_IsThreadTerminated(&gExchangeThread)) {
-            OS_WakeupThreadDirect(&gExchangeThread);
-            OS_JoinThread(&gExchangeThread);
+        while (!OS_IsThreadTerminated(&gSimpleStartThread)) {
+            OS_WakeupThreadDirect(&gSimpleStartThread);
+            OS_JoinThread(&gSimpleStartThread);
         }
         if (gThreadStack != NULL) {
             gFreeFunction(gThreadStack);
             gThreadStack = NULL;
         }
         gThreadStarted = 0;
-        if (oldStatus != gExchangeStatus) {
+        if (oldStatus != gSimpleStartStatus) {
             CallStatusCallback();
         }
     }
-    if (gExchangeWiFiInitCalled > 0) {
-        result = ReleaseExchangeWiFi();
-        gExchangeWiFiInitCalled = 0;
+    if (gSimpleStartWiFiInitCalled > 0) {
+        result = ReleaseSimpleStartWiFi();
+        gSimpleStartWiFiInitCalled = 0;
         return result;
     }
     return -10;
 }
 
-s32 GetExchangeStatus(ExchangeStatus *status) {
-    status->mStatus = gExchangeStatus;
+s32 GetSimpleStartStatus(SimpleStartStatus *status) {
+    status->mStatus = gSimpleStartStatus;
     if (gTimeoutAtMs == -1) {
         status->mTimeoutMillisecondsRemaining = -1;
     } else {
         status->mTimeoutMillisecondsRemaining = gTimeoutAtMs - GetTickMilliseconds();
     }
-    status->mResultCode = gExchangeResultCode;
+    status->mResultCode = gSimpleStartResultCode;
     return 1;
 }
 
-s32 CopyExchangeResult(ExchangeResult *output) {
-    memcpy(output, &gExchangeResult, sizeof(ExchangeResult));
+s32 CopySimpleStartResult(SimpleStartResult *output) {
+    memcpy(output, &gSimpleStartResult, sizeof(SimpleStartResult));
     return 1;
 }
 
 void CallStatusCallback(void) {
-    ExchangeStatus status;
+    SimpleStartStatus status;
 
-    GetExchangeStatus(&status);
+    GetSimpleStartStatus(&status);
     gStatusCallback(&status);
 }
 

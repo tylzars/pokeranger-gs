@@ -20,7 +20,7 @@ void SetupConnectMessage(void) {
     s32 secondaryPairSecond;
 
     ReleaseApScan();
-    GetSecondaryMenuPair(NULL, &secondaryPairSecond);
+    GetScreenArgs(NULL, &secondaryPairSecond);
     LoadConnectMessageFileAndSetBgCnt();
     ShowSubScreenMessage(WIFI_MSG_TEST_IN_PROGRESS, -1, 0);
     if (secondaryPairSecond != 2) {
@@ -53,7 +53,7 @@ void UpdateConnectMessageFadeIn(void) {
     s32 secondaryPairSecond;
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0 &&
         IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0) {
-        GetSecondaryMenuPair(NULL, &secondaryPairSecond);
+        GetScreenArgs(NULL, &secondaryPairSecond);
         CreateMessageBox(messageIds.mMessageIndices[secondaryPairSecond], 1, 1, -1, 0);
         SetUpdateFunction(UpdateConnectMessage);
     }

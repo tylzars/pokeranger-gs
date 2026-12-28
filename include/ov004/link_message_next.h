@@ -1,14 +1,14 @@
 #pragma once
 
-void SetupLinkMessageNext(void);
+void SetupTransferDone(void);
 void SetBgPriorities(void);
-void StartLinkMessageNextFadeIn(void);
-void UpdateLinkMessageNextFadeIn(void);
-void UpdateLinkMessageNextButtonsIn(void);
-void UpdateLinkMessageNext(void);
-void UpdateLinkMessageNextInput(void);
-void UpdateLinkMessageNextNop(void);
-void UpdateLinkMessageNextResult(void);
-void StartLinkMessageNextClose(void);
-void UpdateLinkMessageNextFadeOut(void);
-void UpdateLinkMessageNextPowerOff(void);
+void StartTransferDoneFadeIn(void);
+void UpdateTransferDoneFadeIn(void);
+void UpdateTransferDoneButtonsIn(void);
+void UpdateTransferDone(void);
+void UpdateTransferDoneInput(void);
+void UpdateTransferDoneNop(void);
+void UpdateTransferDoneResult(void);
+void StartTransferDoneClose(void);
+void UpdateTransferDoneFadeOut(void);
+void UpdateTransferDonePowerOff(void);

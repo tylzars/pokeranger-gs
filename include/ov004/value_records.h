@@ -2,49 +2,49 @@
 
 #include "ov004/edit_keyboard_create.h"
 
-extern u8 gValueRecordsShowNext;
-extern u16 gValueRecordsFrames;
-extern TaskEntry *gValueRecordsRequestTask;
+extern u8 gAossShowNext;
+extern u16 gAossFrames;
+extern TaskEntry *gAossRequestTask;
 
-s32 ValueRecordsPAD_DetectFold(void);
-void SetupValueRecords(void);
-s32 LoadValueRecordsFilesAndSetBgCnt(void);
-void StartValueRecordsFadeIn(void);
-void UpdateValueRecordsFadeIn(void);
-void UpdateValueRecordsButtonsIn(void);
-void UpdateValueRecords(void);
-void UpdateValueRecordsInput(void);
-void UpdateValueRecordsNop(void);
-void UpdateValueRecordsResult(void);
+s32 AossPAD_DetectFold(void);
+void SetupAoss(void);
+s32 LoadAossFilesAndSetBgCnt(void);
+void StartAossFadeIn(void);
+void UpdateAossFadeIn(void);
+void UpdateAossButtonsIn(void);
+void UpdateAoss(void);
+void UpdateAossInput(void);
+void UpdateAossNop(void);
+void UpdateAossResult(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void StartValueRecordsClose(void);
+void StartAossClose(void);
 #ifdef __cplusplus
 }
 #endif
-void UpdateValueRecordsFadeOut(void);
+void UpdateAossFadeOut(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateValueRecordsRelease(void);
-void UpdateValueRecordsDuringRequest(TaskEntry *task, void *arg);
+void UpdateAossRelease(void);
+void UpdateAossDuringRequest(TaskEntry *task, void *arg);
 
 #ifdef __cplusplus
 }
 #endif
 
-void UpdateValueRecordsMessageResult(void);
-void UpdateValueRecordsMessageClose(void);
-void UpdateValueRecordsFrames(void);
+void UpdateAossMessageResult(void);
+void UpdateAossMessageClose(void);
+void UpdateAossFrames(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void StartValueRecordsCloseWithoutNext(void);
+void StartAossCloseWithoutNext(void);
 
 #ifdef __cplusplus
 }

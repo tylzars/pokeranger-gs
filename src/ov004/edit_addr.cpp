@@ -37,7 +37,7 @@ void CreateEditAddr(void) {
     s32 secondaryPairFirst;
 
     gEditAddr = (EditAddr *) AllocZeroedExpHeapBlock(sizeof(*gEditAddr), 4);
-    GetSecondaryMenuPair(&secondaryPairFirst, NULL);
+    GetScreenArgs(&secondaryPairFirst, NULL);
     textFuncs[secondaryPairFirst]((char *) gEditAddr->mText);
     EditAddr *editAddr = gEditAddr;
     if (memcmp(editAddr->mText, gEditAddrZeroGroupText, 3) != 0) {
@@ -274,13 +274,13 @@ void ReleaseEditAddr(void) {
     LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
     ClearDispcntBits(1, GX_PLANEMASK_BG0);
     ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    GetSecondaryMenuPair(&secondaryPair, NULL);
+    GetScreenArgs(&secondaryPair, NULL);
     if (secondaryPair >= 3) {
         secondaryPair++;
     }
     SetPrimaryMenuPair(2, 1);
-    SetSecondaryMenuPair(0, secondaryPair + 3);
-    SetUpdateFunction(CreateJb3List);
+    SetScreenArgs(0, secondaryPair + 3);
+    SetUpdateFunction(CreateSettingList);
     FreeExpHeapBlockAndClearPointer(&gEditAddr);
 }
 
@@ -343,7 +343,7 @@ void UpdateEditAddrMessageClose(void) {
             SetUpdateFunction(UpdateEditAddrFadeIn);
             return;
         }
-        GetSecondaryMenuPair(&secondaryPairFirst, NULL);
+        GetScreenArgs(&secondaryPairFirst, NULL);
         storeFuncs.mFuncs[secondaryPairFirst](gEditAddr->mText);
         SetUpdateFunction(ReleaseEditAddr);
     }
@@ -391,7 +391,7 @@ BOOL IsEditAddrTextValid(void) {
         }
     }
     ParseAddressText((char *) gEditAddr->mText, addressBytes);
-    GetSecondaryMenuPair(&secondaryPair, NULL);
+    GetScreenArgs(&secondaryPair, NULL);
     if (secondaryPair == 1) {
         zeroSeen = 0;
         for (partIndex = 0; partIndex < 4; partIndex++) {

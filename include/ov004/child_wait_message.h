@@ -2,46 +2,43 @@
 
 #include "types.h"
 
-void SetupChildWaitMessage(void);
-void LoadChildWaitMessageFileAndSetBgCnt(void);
+void SetupTransferFailed(void);
+void LoadTransferFailedFileAndSetBgCnt(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void StartChildWaitMessageFadeIn(void);
+void StartTransferFailedFadeIn(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void UpdateChildWaitMessageFadeIn(void);
+void UpdateTransferFailedFadeIn(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateChildWaitMessageButtonsIn(void);
+void UpdateTransferFailedButtonsIn(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void UpdateChildWaitMessage(void);
-void UpdateChildWaitMessageInput(void);
-void UpdateChildWaitMessageNop(void);
-void UpdateChildWaitMessageResult(void);
-void StartChildWaitMessageClose(void);
+void UpdateTransferFailed(void);
+void UpdateTransferFailedInput(void);
+void UpdateTransferFailedNop(void);
+void UpdateTransferFailedResult(void);
+void StartTransferFailedClose(void);
 
-struct Jb5MoveState;
-
-struct Jb5MoveState {
-    /* 0 */ u8 mChildWaitEvent;
+struct TransferFailedState {
+    /* 0 */ u8 mSubScreenShown;
     /* 1 */ u8 mShowNext;
 };
 
-extern struct Jb5MoveState gJb5MoveState;
-extern u8 gChildWaitResult;
+extern struct TransferFailedState gTransferFailedState;
 
-void UpdateChildWaitMessageFadeOut(void);
-void UpdateChildWaitMessageRelease(void);
+void UpdateTransferFailedFadeOut(void);
+void UpdateTransferFailedRelease(void);

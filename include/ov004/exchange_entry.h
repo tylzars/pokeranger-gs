@@ -2,34 +2,34 @@
 
 #include "types.h"
 
-extern u8 gExchangeEntryShowNext;
+extern u8 gSimpleStartEntryShowNext;
 
-BOOL ExchangeEntryPAD_DetectFold(void);
-void SetupExchangeEntry(void);
+BOOL SimpleStartEntryPAD_DetectFold(void);
+void SetupSimpleStartEntry(void);
 
-void LoadExchangeEntryFileAndSetBgCnt(void);
-void StartExchangeEntryFadeIn(void);
-void UpdateExchangeEntryFadeIn(void);
-void UpdateExchangeEntryButtonsIn(void);
-void UpdateExchangeEntry(void);
-void UpdateExchangeEntryInput(void);
-void UpdateExchangeEntryNop(void);
-void UpdateExchangeEntryResult(void);
-void StartExchangeEntryClose(void);
+void LoadSimpleStartEntryFileAndSetBgCnt(void);
+void StartSimpleStartEntryFadeIn(void);
+void UpdateSimpleStartEntryFadeIn(void);
+void UpdateSimpleStartEntryButtonsIn(void);
+void UpdateSimpleStartEntry(void);
+void UpdateSimpleStartEntryInput(void);
+void UpdateSimpleStartEntryNop(void);
+void UpdateSimpleStartEntryResult(void);
+void StartSimpleStartEntryClose(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateExchangeEntryFadeOut(void);
+void UpdateSimpleStartEntryFadeOut(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-extern u8 gExchangeKeyShowNext;
+extern u8 gSimpleStartKeyShowNext;
 
-void UpdateExchangeEntryRelease(void);
-void UpdateExchangeEntryOutcome(void);
-void UpdateExchangeEntryMessageResult(void);
-void UpdateExchangeEntryMessageClose(void);
+void UpdateSimpleStartEntryRelease(void);
+void UpdateSimpleStartEntryOutcome(void);
+void UpdateSimpleStartEntryMessageResult(void);
+void UpdateSimpleStartEntryMessageClose(void);

@@ -10,9 +10,9 @@ extern const Rect gOptMenuSelectionRects[];
 // gOptMenuSelectedIndex value of the entry for the info screen.
 #define OPT_MENU_SELECTED_INFO 0
 // gOptMenuSelectedIndex value of the entry for the yb5Multi screen.
-#define OPT_MENU_SELECTED_MULTI 1
+#define OPT_MENU_SELECTED_ERASE 1
 // gOptMenuSelectedIndex value of the entry for the message screen.
-#define OPT_MENU_SELECTED_MESSAGE 2
+#define OPT_MENU_SELECTED_TRANSFER 2
 extern u8 gOptMenuSelectedIndex;
 extern u8 gOptMenuEntryChosen;
 extern void *gYbBgOption1Ncl;

@@ -4,19 +4,19 @@
 extern "C" {
 #endif
 
-void SetupJb5Info(void);
-void LoadJb5InfoFileAndSetBgCnt(void);
-void PrintJb5Info(void);
-void StartJb5InfoFadeIn(void);
-void UpdateJb5InfoFadeIn(void);
-void UpdateJb5InfoButtonsIn(void);
-void UpdateJb5Info(void);
-void UpdateJb5InfoInput(void);
-void UpdateJb5InfoResult(void);
-void StartJb5InfoClose(void);
-void UpdateJb5InfoFadeOut(void);
-void UpdateJb5InfoRelease(void);
-void UpdateJb5InfoNop(void);
+void SetupSystemInfo(void);
+void LoadSystemInfoFileAndSetBgCnt(void);
+void PrintSystemInfo(void);
+void StartSystemInfoFadeIn(void);
+void UpdateSystemInfoFadeIn(void);
+void UpdateSystemInfoButtonsIn(void);
+void UpdateSystemInfo(void);
+void UpdateSystemInfoInput(void);
+void UpdateSystemInfoResult(void);
+void StartSystemInfoClose(void);
+void UpdateSystemInfoFadeOut(void);
+void UpdateSystemInfoRelease(void);
+void UpdateSystemInfoNop(void);
 
 #ifdef __cplusplus
 }

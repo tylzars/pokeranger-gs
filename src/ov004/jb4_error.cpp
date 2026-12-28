@@ -16,20 +16,20 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-s32 gJb4ErrorCode;
+s32 gConnectErrorCode;
 
-void SetupJb4Error(void) {
-    LoadJb4ErrorFileAndSetBgCnt();
-    PrintJb4Error();
-    SetUpdateFunction(StartJb4ErrorFadeIn);
+void SetupConnectError(void) {
+    LoadConnectErrorFileAndSetBgCnt();
+    PrintConnectError();
+    SetUpdateFunction(StartConnectErrorFadeIn);
 }
 
 const u8 gEditAddrCharX[4][3] = {{0x31, 0x3d, 0x49}, {0x5a, 0x66, 0x72}, {0x83, 0x8f, 0x9b}, {0xac, 0xb8, 0xc4}};
-const struct ObjectPosition gJb4ErrorCodePositions[7] = {{0x62, 0x22}, {0x62, 0x22}, {0x3d, 0x22}, {0x65, 0x22},
-                                                         {0x6c, 0x22}, {0x34, 0x22}, {0x4e, 0x22}};
-const Jb4ErrorLayout gJb4ErrorFontIndices = {{0, 1, 1, 1, 1, 1}, {0}, {0xd, 0x3c, 0xe6, 0x5e}};
+const struct ObjectPosition gConnectErrorCodePositions[7] = {{0x62, 0x22}, {0x62, 0x22}, {0x3d, 0x22}, {0x65, 0x22},
+                                                             {0x6c, 0x22}, {0x34, 0x22}, {0x4e, 0x22}};
+const ConnectErrorLayout gConnectErrorFontIndices = {{0, 1, 1, 1, 1, 1}, {0}, {0xd, 0x3c, 0xe6, 0x5e}};
 
-void LoadJb4ErrorFileAndSetBgCnt(void) {
+void LoadConnectErrorFileAndSetBgCnt(void) {
     LoadFileToVram("char/jb4Error.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
@@ -38,7 +38,7 @@ void LoadJb4ErrorFileAndSetBgCnt(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void PrintJb4Error(void) {
+void PrintConnectError(void) {
     s32 errorCode;
     s32 messageIndex;
     struct BgTextCanvas *textCanvas;
@@ -49,8 +49,8 @@ void PrintJb4Error(void) {
     u16 codeText[8];
     char narrowText[8];
 
-    GetSecondaryMenuPair(NULL, &secondaryPairSecond);
-    errorCode = gJb4ErrorCode;
+    GetScreenArgs(NULL, &secondaryPairSecond);
+    errorCode = gConnectErrorCode;
     messageIndex =
         errorCode >= -20099   ? 0
         : errorCode >= -20100 ? WIFI_MSG_CONNECT_FAILED_CALL
@@ -87,12 +87,12 @@ void PrintJb4Error(void) {
         : errorCode >= -52999 ? 0
         : errorCode >= -53299 ? WIFI_MSG_CONNECT_FAILED_CALL
                               : 0;
-    textCanvas = InitBgTextCanvas(0, gJb4ErrorFontIndices.mFontIndices[GetLanguageIndex()]);
+    textCanvas = InitBgTextCanvas(0, gConnectErrorFontIndices.mFontIndices[GetLanguageIndex()]);
     messageEntry = GetMessageEntry(gMessages, messageIndex);
-    OS_SNPrintf(narrowText, 8, "%d", -gJb4ErrorCode);
+    OS_SNPrintf(narrowText, 8, "%d", -gConnectErrorCode);
     CopyNarrowToWideString(codeText, (u8 *) narrowText, 8);
-    textY = gJb4ErrorCodePositions[GetLanguageIndex()].mY;
-    textX = gJb4ErrorCodePositions[GetLanguageIndex()].mX;
+    textY = gConnectErrorCodePositions[GetLanguageIndex()].mY;
+    textX = gConnectErrorCodePositions[GetLanguageIndex()].mX;
     DrawCharsCentered(textCanvas, textX, textY, 2, 0xa, codeText, 0);
     if (messageIndex != 0) {
         DrawCanvasTextRect(&textCanvas->mCanvas, 0xd, 0x3c, 0xe6, 0x5e, 2, GetLanguageTextFlags(), messageEntry);
@@ -100,37 +100,37 @@ void PrintJb4Error(void) {
     RequestBgTextCanvasUpload(textCanvas);
 }
 
-void StartJb4ErrorFadeIn(void) {
+void StartConnectErrorFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateJb4ErrorFadeIn);
+    SetUpdateFunction(UpdateConnectErrorFadeIn);
 }
 
-void UpdateJb4ErrorFadeIn(void) {
+void UpdateConnectErrorFadeIn(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if ((fadeSlotBusy == 0) &&
         (fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN), fadeSlotBusy == 0)) {
         CreateSlideButtonsForMenuPair(4);
-        SetUpdateFunction(UpdateJb4ErrorButtonsIn);
+        SetUpdateFunction(UpdateConnectErrorButtonsIn);
     }
 }
 
-void UpdateJb4ErrorButtonsIn(void) {
+void UpdateConnectErrorButtonsIn(void) {
     if (GetButtonResult() != BUTTON_RESULT_NOT_READY) {
         EnableButtonTouch();
-        SetUpdateFunction(UpdateJb4Error);
+        SetUpdateFunction(UpdateConnectError);
     }
 }
 
-void UpdateJb4Error(void) {
-    UpdateJb4ErrorInput();
-    UpdateJb4ErrorNop();
-    UpdateJb4ErrorResult();
+void UpdateConnectError(void) {
+    UpdateConnectErrorInput();
+    UpdateConnectErrorNop();
+    UpdateConnectErrorResult();
 }
 
-void UpdateJb4ErrorInput(void) {
+void UpdateConnectErrorInput(void) {
     int keysPressed;
     keysPressed = AreKeysPressed(PAD_KEY_A);
     if (keysPressed != 0) {
@@ -138,24 +138,24 @@ void UpdateJb4ErrorInput(void) {
     }
 }
 
-void UpdateJb4ErrorNop(void) {}
+void UpdateConnectErrorNop(void) {}
 
-void UpdateJb4ErrorResult(void) {
+void UpdateConnectErrorResult(void) {
     int buttonResult;
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StartSoundSeq(SOUND_SEQ_DECIDE);
-        SetUpdateFunction(StartJb4ErrorClose);
+        SetUpdateFunction(StartConnectErrorClose);
     }
 }
 
-void StartJb4ErrorClose(void) {
+void StartConnectErrorClose(void) {
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateJb4ErrorFadeOut);
+    SetUpdateFunction(UpdateConnectErrorFadeOut);
 }
 
-void UpdateJb4ErrorFadeOut(void) {
+void UpdateConnectErrorFadeOut(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if (fadeSlotBusy == 0) {
@@ -163,11 +163,11 @@ void UpdateJb4ErrorFadeOut(void) {
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                                  GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-        SetUpdateFunction(UpdateJb4ErrorRelease);
+        SetUpdateFunction(UpdateConnectErrorRelease);
     }
 }
 
-void UpdateJb4ErrorRelease(void) {
+void UpdateConnectErrorRelease(void) {
     int checkResult;
     int secondaryPair[1];
     checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
@@ -178,19 +178,19 @@ void UpdateJb4ErrorRelease(void) {
         HideSubScreenMessage();
         ClearDispcntBits(1, GX_PLANEMASK_BG0);
         ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-        GetSecondaryMenuPair(NULL, secondaryPair);
+        GetScreenArgs(NULL, secondaryPair);
         if (secondaryPair[0] != 0) {
             SetPrimaryMenuPair(2, 1);
             SetUpdateFunction(CreateAp);
             return;
         }
         SetPrimaryMenuPair(2, 0);
-        SetSecondaryMenuPair(0, 0);
-        SetJb3ListMode(0);
-        SetUpdateFunction(CreateJb3List);
+        SetScreenArgs(0, 0);
+        SetSettingListMode(0);
+        SetUpdateFunction(CreateSettingList);
     }
 }
 
-void SetJb4ErrorCode(u32 errorCode) {
-    gJb4ErrorCode = errorCode;
+void SetConnectErrorCode(u32 errorCode) {
+    gConnectErrorCode = errorCode;
 }

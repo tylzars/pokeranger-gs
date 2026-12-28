@@ -139,7 +139,7 @@ void UpdateUsbRelease(void) {
         ReleaseUsbScan();
         ReleaseAnimatedIcon();
         ReleaseBgTextCanvasOfScreen(0);
-        if (gUsbExitKind == USB_EXIT_KIND_AP || gUsbExitKind == USB_EXIT_KIND_XB3_MULTI) {
+        if (gUsbExitKind == USB_EXIT_KIND_AP || gUsbExitKind == USB_EXIT_KIND_INSTALL) {
             HideSubScreenMessage();
             ClearDispcntBits(1, GX_PLANEMASK_BG0);
         }
@@ -147,12 +147,12 @@ void UpdateUsbRelease(void) {
         if (gUsbExitKind == USB_EXIT_KIND_AP) {
             SetPrimaryMenuPair(2, 1);
             SetUpdateFunction(CreateAp);
-        } else if (gUsbExitKind == USB_EXIT_KIND_XB3_MULTI) {
+        } else if (gUsbExitKind == USB_EXIT_KIND_INSTALL) {
             SetPrimaryMenuPair(2, 1);
-            SetUpdateFunction(SetupXb3Multi);
+            SetUpdateFunction(SetupUsbInstall);
         } else {
             SetPrimaryMenuPair(0, 0);
-            SetUpdateFunction(SetupUsbNext);
+            SetUpdateFunction(SetupUsbDone);
         }
     }
 }
@@ -163,15 +163,15 @@ void UsbEventCallback(u32 eventCode) {
     }
     switch (eventCode) {
         case USB_SCAN_RESULT_NONE:
-            gUsbExitKind = USB_EXIT_KIND_XB3_MULTI;
+            gUsbExitKind = USB_EXIT_KIND_INSTALL;
             StopSoundSeq();
             StartSoundSeq(SOUND_SEQ_FAILURE);
             CreateMessageBox(WIFI_MSG_USB_NOT_FOUND, 1, 1, -1, 0);
             DisableButtonTouch();
             SetUpdateFunction(UpdateUsbMessageResult);
             return;
-        case USB_SCAN_RESULT_FLAGGED:
-            gUsbExitKind = USB_EXIT_KIND_NEXT;
+        case USB_SCAN_RESULT_GRANTED:
+            gUsbExitKind = USB_EXIT_KIND_DONE;
             StopSoundSeq();
             SetUpdateFunction(StartUsbClose);
             return;
@@ -210,11 +210,11 @@ void UpdateUsbMessageClose(void) {
 void UpdateUsbChoiceMessageResult(void) {
     switch (GetMessageBoxResult()) {
         case 1:
-            gUsbExitKind = USB_EXIT_KIND_XB3_MULTI;
+            gUsbExitKind = USB_EXIT_KIND_INSTALL;
             StartSoundSeq(SOUND_SEQ_DECIDE);
             break;
         case 0:
-            gUsbExitKind = USB_EXIT_KIND_NEXT;
+            gUsbExitKind = USB_EXIT_KIND_DONE;
             StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         default:
@@ -228,7 +228,7 @@ void UpdateUsbChoiceMessageClose(void) {
     int messageOpen;
     messageOpen = IsMessageBoxOpen();
     if (messageOpen == 0) {
-        if (gUsbExitKind == USB_EXIT_KIND_NEXT) {
+        if (gUsbExitKind == USB_EXIT_KIND_DONE) {
             SetUpdateFunction(StartUsbClose);
             return;
         }

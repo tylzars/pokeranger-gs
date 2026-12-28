@@ -8,54 +8,53 @@
 #include "code_020792f0.h"
 
 const u8 gNintendoDsItemBytes[12] = "NINTENDO-DS";
-u8 gValueRecordsRequestSucceeded;
-ValueRecordsRequest *gValueRecordsRequest;
+u8 gAossRequestSucceeded;
+AossRequest *gAossRequest;
 
-void InitValueRecordsRequest(void) {
-    ValueRecordsRequestItem item;
-    ValueRecordsRequest *request;
+void InitAossRequest(void) {
+    AossRequestItem item;
+    AossRequest *request;
 
-    gValueRecordsRequest = AllocZeroedExpHeapBlock(sizeof(ValueRecordsRequest), 4);
-    gValueRecordsRequestSucceeded = 0;
+    gAossRequest = AllocZeroedExpHeapBlock(sizeof(AossRequest), 4);
+    gAossRequestSucceeded = 0;
     MIi_CpuClear16(0, &item, sizeof(item));
     item.mItemType = ESSID_ITEM_TYPE_DEVICE_NAME;
     item.mItemLength = sizeof(gNintendoDsItemBytes);
     MI_CpuCopy8(gNintendoDsItemBytes, item.mItemBytes, sizeof(gNintendoDsItemBytes));
-    gValueRecordsRequest->mWantedRecordMask = VALUE_RECORD_MASK_KEY_SET_FIRST | VALUE_RECORD_MASK_KEY_SET_SECOND;
-    request = gValueRecordsRequest;
+    gAossRequest->mWantedRecordMask = AOSS_RECORD_MASK_KEY_SET_FIRST | AOSS_RECORD_MASK_KEY_SET_SECOND;
+    request = gAossRequest;
     request->mItem = item;
     request->mScanRetryLimit = 1;
-    gValueRecordsRequest->mScanRetryDelayMs = -1;
-    gValueRecordsRequest->mSendAttemptLimit = 1;
-    gValueRecordsRequest->mSendAttemptDelayMs = -1;
-    gValueRecordsRequest->mReceiveTimeoutMs = -1;
-    OS_GetMacAddress(gValueRecordsRequest->mMacAddress);
+    gAossRequest->mScanRetryDelayMs = -1;
+    gAossRequest->mSendAttemptLimit = 1;
+    gAossRequest->mSendAttemptDelayMs = -1;
+    gAossRequest->mReceiveTimeoutMs = -1;
+    OS_GetMacAddress(gAossRequest->mMacAddress);
     if (InitEssidWiFi(EssidAllocExpHeapBlockWrapper, EssidFreeExpHeapBlockWrapper) != 0) {
         OS_Terminate();
     }
 }
 
-void ReleaseValueRecordsRequest(int succeeded) {
+void ReleaseAossRequest(int succeeded) {
     ReleaseEssidWiFi();
-    if (succeeded != 0 && gValueRecordsRequest->mResultCode == VALUE_RECORDS_RESULT_OK &&
-        gValueRecordsRequestSucceeded == 1) {
-        WriteApWorkFromAossResult(gValueRecordsRequest->mRecordBytes);
+    if (succeeded != 0 && gAossRequest->mResultCode == AOSS_RESULT_OK && gAossRequestSucceeded == 1) {
+        WriteApWorkFromAossResult(gAossRequest->mRecordBytes);
     }
-    FreeExpHeapBlockAndClearPointer(&gValueRecordsRequest);
+    FreeExpHeapBlockAndClearPointer(&gAossRequest);
 }
 
-u32 RunValueRecordsRequestForStatus(void) {
+u32 RunAossRequestForStatus(void) {
     u32 resultCode;
 
-    if (RunValueRecordsRequest(gValueRecordsRequest) == 0) {
-        gValueRecordsRequestSucceeded = 1;
-        return VALUE_RECORDS_STATUS_SUCCEEDED;
+    if (RunAossRequest(gAossRequest) == 0) {
+        gAossRequestSucceeded = 1;
+        return AOSS_STATUS_SUCCEEDED;
     }
-    resultCode = gValueRecordsRequest->mResultCode;
-    if (resultCode == VALUE_RECORDS_RESULT_NO_ENTRY_FOUND || (u8) (resultCode + 0xfd) <= 2) {
-        return VALUE_RECORDS_STATUS_RETRY;
+    resultCode = gAossRequest->mResultCode;
+    if (resultCode == AOSS_RESULT_NO_ENTRY_FOUND || (u8) (resultCode + 0xfd) <= 2) {
+        return AOSS_STATUS_RETRY;
     }
-    return VALUE_RECORDS_STATUS_FAILED;
+    return AOSS_STATUS_FAILED;
 }
 
 void *EssidAllocExpHeapBlockWrapper(u32 size) {

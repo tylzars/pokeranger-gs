@@ -209,12 +209,12 @@ void GetPrimaryMenuPair(s32 *first, s32 *second) {
     }
 }
 
-void SetSecondaryMenuPair(u32 first, u32 second) {
+void SetScreenArgs(u32 first, u32 second) {
     gMenuPairs[2] = first;
     gMenuPairs[3] = second;
 }
 
-void GetSecondaryMenuPair(s32 *first, s32 *second) {
+void GetScreenArgs(s32 *first, s32 *second) {
     if (first) {
         *first = gMenuPairs[2];
     }

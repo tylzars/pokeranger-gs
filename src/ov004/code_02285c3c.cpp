@@ -8,7 +8,7 @@
 #include "ov004/sub_screen_message.h"
 #include "gx_inlines.h"
 
-void UpdateValueRecordsNextRelease(void) {
+void UpdateAossDoneRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
@@ -20,17 +20,17 @@ void UpdateValueRecordsNextRelease(void) {
     ClearDispcntBits(1, GX_PLANEMASK_BG0);
     ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     SetPrimaryMenuPair(0, 0);
-    SetSecondaryMenuPair(0, 1);
+    SetScreenArgs(0, 1);
     SetUpdateFunction(SetupConnectMessage);
 }
 
-void UpdateValueRecordsNextFrames(void) {
+void UpdateAossDoneFrames(void) {
     s32 frames;
 
-    frames = gValueRecordsNextFrames + 1;
-    gValueRecordsNextFrames = frames;
-    if (gValueRecordsNextFrames < 0x78) {
+    frames = gAossDoneFrames + 1;
+    gAossDoneFrames = frames;
+    if (gAossDoneFrames < 0x78) {
         return;
     }
-    SetUpdateFunction(StartValueRecordsNextFadeOut);
+    SetUpdateFunction(StartAossDoneFadeOut);
 }

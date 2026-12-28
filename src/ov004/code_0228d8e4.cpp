@@ -24,13 +24,13 @@
 
 const s8 gWayMoveTargets[2][4][4] = {
     {{-1, -2, -1, -2},
-     {WAY_SELECTED_JB3_LIST, WAY_SELECTED_AP_SCAN, WAY_SELECTED_JB3_LIST, WAY_SELECTED_AP_SCAN},
+     {WAY_SELECTED_SETTING_LIST, WAY_SELECTED_AP_SCAN, WAY_SELECTED_SETTING_LIST, WAY_SELECTED_AP_SCAN},
      {-1, -1, -1, -1},
-     {WAY_SELECTED_VALUE_RECORDS, WAY_SELECTED_AP_SCAN, WAY_SELECTED_VALUE_RECORDS, WAY_SELECTED_AP_SCAN}},
+     {WAY_SELECTED_AOSS, WAY_SELECTED_AP_SCAN, WAY_SELECTED_AOSS, WAY_SELECTED_AP_SCAN}},
     {{-1, -2, -1, -2},
-     {WAY_SELECTED_JB3_LIST, WAY_SELECTED_AP_SCAN, WAY_SELECTED_EXCHANGE_SEARCH, WAY_SELECTED_AP_SCAN},
-     {WAY_SELECTED_VALUE_RECORDS, WAY_SELECTED_AP_SCAN, WAY_SELECTED_JB3_LIST, WAY_SELECTED_AP_SCAN},
-     {WAY_SELECTED_EXCHANGE_SEARCH, WAY_SELECTED_AP_SCAN, WAY_SELECTED_VALUE_RECORDS, WAY_SELECTED_AP_SCAN}}};
+     {WAY_SELECTED_SETTING_LIST, WAY_SELECTED_AP_SCAN, WAY_SELECTED_SIMPLE_START_SEARCH, WAY_SELECTED_AP_SCAN},
+     {WAY_SELECTED_AOSS, WAY_SELECTED_AP_SCAN, WAY_SELECTED_SETTING_LIST, WAY_SELECTED_AP_SCAN},
+     {WAY_SELECTED_SIMPLE_START_SEARCH, WAY_SELECTED_AP_SCAN, WAY_SELECTED_AOSS, WAY_SELECTED_AP_SCAN}}};
 const Rect gWayTouchRects[2][4] = {
     {{8, 0x20, 0xf8, 0x5c}, {8, 0x64, 0x7e, 0xa0}, {0, 0, 0, 0}, {0x83, 0x64, 0xf8, 0xa0}},
     {{8, 0x20, 0xf8, 0x5c}, {8, 0x64, 0x64, 0xa0}, {0x68, 0x64, 0xc4, 0xa0}, {0xc8, 0x64, 0xf8, 0xa0}}};
@@ -43,14 +43,14 @@ void SetupWay(void) {
     workCopy = GetApWorkCopy();
     gWayState.mChosen = FALSE;
     if (gWayState.mSavedIndex == WAY_SELECTED_AP_SCAN) {
-        gWayState.mSavedIndex = WAY_SELECTED_VALUE_RECORDS;
+        gWayState.mSavedIndex = WAY_SELECTED_AOSS;
     }
     if (GetLanguageIndex() != 0) {
-        if (gWayState.mSelectedIndex == WAY_SELECTED_EXCHANGE_SEARCH) {
+        if (gWayState.mSelectedIndex == WAY_SELECTED_SIMPLE_START_SEARCH) {
             gWayState.mSelectedIndex = WAY_SELECTED_AP_SCAN;
         }
-        if (gWayState.mSavedIndex == WAY_SELECTED_EXCHANGE_SEARCH) {
-            gWayState.mSavedIndex = WAY_SELECTED_VALUE_RECORDS;
+        if (gWayState.mSavedIndex == WAY_SELECTED_SIMPLE_START_SEARCH) {
+            gWayState.mSavedIndex = WAY_SELECTED_AOSS;
         }
     }
     LoadWayFilesAndSetBgCnt();
@@ -216,19 +216,19 @@ void UpdateWayRelease(void) {
             SetPrimaryMenuPair(2, 1);
             SetUpdateFunction(SetupApScan);
             break;
-        case WAY_SELECTED_VALUE_RECORDS:
+        case WAY_SELECTED_AOSS:
             SetPrimaryMenuPair(2, 1);
-            SetUpdateFunction(SetupValueRecords);
+            SetUpdateFunction(SetupAoss);
             break;
-        case WAY_SELECTED_EXCHANGE_SEARCH:
+        case WAY_SELECTED_SIMPLE_START_SEARCH:
             SetPrimaryMenuPair(2, 1);
-            SetUpdateFunction(SetupExchangeSearch);
+            SetUpdateFunction(SetupSimpleStartSearch);
             break;
-        case WAY_SELECTED_JB3_LIST:
+        case WAY_SELECTED_SETTING_LIST:
             SetPrimaryMenuPair(2, 0);
-            SetSecondaryMenuPair(0, 0);
-            SetJb3ListMode(1);
-            SetUpdateFunction(CreateJb3List);
+            SetScreenArgs(0, 0);
+            SetSettingListMode(1);
+            SetUpdateFunction(CreateSettingList);
             break;
     }
 }

@@ -3,19 +3,19 @@
 #include "ov004/edit_keyboard_create.h"
 #include "code_02087454.h"
 
-// One entry of the child wait session: a code, a value and the payload bytes.
-typedef struct ChildWaitSharedEntry {
+// One entry of the transfer session: a code, a value and the payload bytes.
+typedef struct TransferSharedEntry {
     /* 00 */ u16 mCode;
     /* 02 */ u16 mValue;
     /* 04 */ u8 mPayload[0x40];
-} ChildWaitSharedEntry;
+} TransferSharedEntry;
 
-// The session view of the child wait session: its shared entries, block number, channel, state, handshake and multiboot
+// The session view of the transfer session: its shared entries, block number, channel, state, handshake and multiboot
 // game registry.
-typedef struct ChildWaitSessionState {
-    /* 000 */ ChildWaitSharedEntry mSendEntryStorage;
+typedef struct TransferSessionState {
+    /* 000 */ TransferSharedEntry mSendEntryStorage;
     /* 044 */ u8 pad_44[0xbc];
-    /* 100 */ ChildWaitSharedEntry mSharedEntries[2];
+    /* 100 */ TransferSharedEntry mSharedEntries[2];
     /* 188 */ u8 pad_188[0x78];
     /* 200 */ u16 mBlockNumber;
     /* 202 */ u16 mUnused202;
@@ -37,15 +37,15 @@ typedef struct ChildWaitSessionState {
     /* aa8 */ u8 mUnk_aa8[4];
     /* aac */ u8 mRequest;
     /* aad */ u8 mUnk_aad[3];
-    /* ab0 */ ChildWaitSharedEntry *mSendEntry;
+    /* ab0 */ TransferSharedEntry *mSendEntry;
     /* ab4 */ MBGameRegistry mGameRegistry;
     /* af0 */ u8 pad_af0[0x10];
     /* b00 */ u8 mMultiBootParent[4];
-} ChildWaitSessionState;
+} TransferSessionState;
 
-// The child wait session: the session view, the child user, the event callback, step task and event and stop flags.
-typedef struct ChildWaitSession {
-    /* 00000 */ ChildWaitSessionState mSessionView;
+// The transfer session: the session view, the child user, the event callback, step task and event and stop flags.
+typedef struct TransferSession {
+    /* 00000 */ TransferSessionState mSessionView;
     /* 00b04 */ u8 mMultiBootParentTail[0x1e280 - 0xb04];
     /* 1e280 */ MBUserInfo mChildUser;
     /* 1e296 */ u8 pad_1e296[0x2];
@@ -53,22 +53,22 @@ typedef struct ChildWaitSession {
     /* 1e29c */ TaskEntry *mStepTask;
     /* 1e2a0 */ u8 mEventPending;
     /* 1e2a1 */ u8 mStopRequested;
-} ChildWaitSession;
+} TransferSession;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern ChildWaitSession *gChildWaitSession;
+extern TransferSession *gTransferSession;
 
-void CreateChildWaitSession(void (*callback)(s32));
-void StartChildWaitStop(void);
-void AdvanceChildWaitStop(TaskEntry *task, void *arg);
-BOOL IsChildWaitSessionReleased(void);
-void SetChildWaitCallback(void *callback);
-void ConfirmChildWaitUser(void);
+void CreateTransferSession(void (*callback)(s32));
+void StartTransferStop(void);
+void AdvanceTransferStop(TaskEntry *task, void *arg);
+BOOL IsTransferSessionReleased(void);
+void SetTransferCallback(void *callback);
+void ConfirmTransferUser(void);
 MBUserInfo *GetChildUserBuffer(void);
-void AdvanceChildWaitSession(TaskEntry *task, void *arg);
+void AdvanceTransferSession(TaskEntry *task, void *arg);
 
 #ifdef __cplusplus
 }

@@ -4,8 +4,8 @@
 extern "C" {
 #endif
 
-void UpdateValueRecordsNextRelease(void);
-void UpdateValueRecordsNextFrames(void);
+void UpdateAossDoneRelease(void);
+void UpdateAossDoneFrames(void);
 
 #ifdef __cplusplus
 }

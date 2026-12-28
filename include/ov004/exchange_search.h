@@ -6,36 +6,36 @@
 extern "C" {
 #endif
 
-void UpdateExchangeSearchFadeIn(void);
+void UpdateSimpleStartSearchFadeIn(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void UpdateExchangeSearchButtonsIn(void);
-void UpdateExchangeSearch(void);
-void UpdateExchangeSearchInput(void);
-void UpdateExchangeSearchNop(void);
-void UpdateExchangeSearchResult(void);
-void StartExchangeSearchClose(void);
+void UpdateSimpleStartSearchButtonsIn(void);
+void UpdateSimpleStartSearch(void);
+void UpdateSimpleStartSearchInput(void);
+void UpdateSimpleStartSearchNop(void);
+void UpdateSimpleStartSearchResult(void);
+void StartSimpleStartSearchClose(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateExchangeSearchFadeOut(void);
+void UpdateSimpleStartSearchFadeOut(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void UpdateExchangeSearchRelease(void);
-void UpdateExchangeSearchOutcome(void);
-void UpdateExchangeSearchMessageResult(void);
-void UpdateExchangeSearchMessageClose(void);
+void UpdateSimpleStartSearchRelease(void);
+void UpdateSimpleStartSearchOutcome(void);
+void UpdateSimpleStartSearchMessageResult(void);
+void UpdateSimpleStartSearchMessageClose(void);
 
-extern u8 gExchangeSearchShowNext;
-BOOL ExchangeSearchPAD_DetectFold(void);
-void SetupExchangeSearch(void);
-void LoadExchangeSearchFilesAndSetBgCnt(void);
-void StartExchangeSearchFadeIn(void);
+extern u8 gSimpleStartSearchShowNext;
+BOOL SimpleStartSearchPAD_DetectFold(void);
+void SetupSimpleStartSearch(void);
+void LoadSimpleStartSearchFilesAndSetBgCnt(void);
+void StartSimpleStartSearchFadeIn(void);

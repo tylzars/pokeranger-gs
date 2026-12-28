@@ -55,7 +55,7 @@ void WriteApWorkCopy(void);
 extern "C" {
 #endif
 
-void WriteApWorkFromExchangeResult(const ExchangeResult *exchangeResult);
+void WriteApWorkFromSimpleStartResult(const SimpleStartResult *simpleStartResult);
 
 #ifdef __cplusplus
 }
@@ -87,7 +87,7 @@ struct ApStore *GetApStore(void);
 
 enum {
     AP_SET_TYPE_ENTERED,
-    AP_SET_TYPE_EXCHANGED = 2,
+    AP_SET_TYPE_SIMPLE_START = 2,
     AP_SET_TYPE_EMPTY = 0xff,
 };
 
@@ -95,7 +95,7 @@ enum {
 extern "C" {
 #endif
 
-void ResetApEntry(int entryIndex);
+void EraseApEntry(int entryIndex);
 
 #ifdef __cplusplus
 }
@@ -146,7 +146,7 @@ u8 GetApEntrySetType(int entryIndex);
 extern "C" {
 #endif
 
-void ResetApEntries(void);
+void EraseApEntries(void);
 
 #ifdef __cplusplus
 }

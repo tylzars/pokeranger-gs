@@ -21,23 +21,23 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-const Rect gJb2MenuRects[2] = {{8, 0x20, 0xac, 0xa0}, {0xb4, 0x20, 0xf8, 0xa0}};
-const Rect gJb2MenuSelectionRects[2] = {{6, 0x1e, 0x9e, 0x92}, {0xb2, 0x1e, 0xea, 0x92}};
-u8 gJb2MenuSelectedIndex;
+const Rect gTopMenuRects[2] = {{8, 0x20, 0xac, 0xa0}, {0xb4, 0x20, 0xf8, 0xa0}};
+const Rect gTopMenuSelectionRects[2] = {{6, 0x1e, 0x9e, 0x92}, {0xb2, 0x1e, 0xea, 0x92}};
+u8 gTopMenuSelectedIndex;
 void *gYbBgStep11Ncl;
 
-void SetupJb2Menu(void) {
-    LoadJb2MenuFilesAndSetBgCnt();
+void SetupTopMenu(void) {
+    LoadTopMenuFilesAndSetBgCnt();
     LoadHlScr(0);
     ShowSubScreenMessage(WIFI_MSG_TAP_SELECTION, -1, 0);
     LoadMenuPairScreenMap(4);
     PlaceSelectionCorners(
-        gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mX, gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mRight,
-        gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mY, gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mBottom);
-    SetUpdateFunction(StartJb2MenuFadeIn);
+        gTopMenuSelectionRects[gTopMenuSelectedIndex].mX, gTopMenuSelectionRects[gTopMenuSelectedIndex].mRight,
+        gTopMenuSelectionRects[gTopMenuSelectedIndex].mY, gTopMenuSelectionRects[gTopMenuSelectedIndex].mBottom);
+    SetUpdateFunction(StartTopMenuFadeIn);
 }
 
-void LoadJb2MenuFilesAndSetBgCnt(void) {
+void LoadTopMenuFilesAndSetBgCnt(void) {
     char path[] = "char/ybBgStep11.ncl.l";
 
     LoadFileToVram("char/jbBgStep1.ncg.l", GX_LoadBG2Char);
@@ -50,15 +50,15 @@ void LoadJb2MenuFilesAndSetBgCnt(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void StartJb2MenuFadeIn(void) {
+void StartTopMenuFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(1, GX_PLANEMASK_BG0);
     CombineDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateJb2MenuFadeIn);
+    SetUpdateFunction(UpdateTopMenuFadeIn);
 }
 
-void UpdateJb2MenuFadeIn(void) {
+void UpdateTopMenuFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
@@ -66,34 +66,34 @@ void UpdateJb2MenuFadeIn(void) {
         return;
     }
     CreateSlideButtonsForMenuPair(0);
-    SetUpdateFunction(UpdateJb2MenuButtonsIn);
+    SetUpdateFunction(UpdateTopMenuButtonsIn);
 }
 
-void UpdateJb2MenuButtonsIn(void) {
+void UpdateTopMenuButtonsIn(void) {
     if (GetButtonResult() == BUTTON_RESULT_NOT_READY) {
         return;
     }
     EnableButtonTouch();
-    SetUpdateFunction(UpdateJb2Menu);
+    SetUpdateFunction(UpdateTopMenu);
 }
 
-void UpdateJb2Menu(void) {
-    UpdateJb2MenuInput();
-    UpdateJb2MenuNop();
-    UpdateJb2MenuResult();
+void UpdateTopMenu(void) {
+    UpdateTopMenuInput();
+    UpdateTopMenuNop();
+    UpdateTopMenuResult();
 }
 
-void UpdateJb2MenuInput(void) {
+void UpdateTopMenuInput(void) {
     u32 rectIndex;
 
     for (rectIndex = 0; rectIndex < 2; rectIndex++) {
-        if (IsTouchPressedInRect(&gJb2MenuRects[rectIndex])) {
+        if (IsTouchPressedInRect(&gTopMenuRects[rectIndex])) {
             SetButtonResultIfNone(1);
-            gJb2MenuSelectedIndex = rectIndex;
-            PlaceSelectionCorners(gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mX,
-                                  gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mRight,
-                                  gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mY,
-                                  gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mBottom);
+            gTopMenuSelectedIndex = rectIndex;
+            PlaceSelectionCorners(gTopMenuSelectionRects[gTopMenuSelectedIndex].mX,
+                                  gTopMenuSelectionRects[gTopMenuSelectedIndex].mRight,
+                                  gTopMenuSelectionRects[gTopMenuSelectedIndex].mY,
+                                  gTopMenuSelectionRects[gTopMenuSelectedIndex].mBottom);
             return;
         }
     }
@@ -102,19 +102,19 @@ void UpdateJb2MenuInput(void) {
     } else if (AreKeysPressed(PAD_KEY_B)) {
         SetButtonResultIfNone(0);
     } else if (AreKeysPressedOrRepeated(PAD_KEY_DIRECTION_UP)) {
-        MoveJb2MenuSelection(1);
+        MoveTopMenuSelection(1);
     } else if (AreKeysPressedOrRepeated(PAD_KEY_DIRECTION_DOWN)) {
-        MoveJb2MenuSelection(3);
+        MoveTopMenuSelection(3);
     } else if (AreKeysPressedOrRepeated(PAD_KEY_DIRECTION_LEFT)) {
-        MoveJb2MenuSelection(0);
+        MoveTopMenuSelection(0);
     } else if (AreKeysPressedOrRepeated(PAD_KEY_DIRECTION_RIGHT)) {
-        MoveJb2MenuSelection(2);
+        MoveTopMenuSelection(2);
     }
 }
 
-void UpdateJb2MenuNop(void) {}
+void UpdateTopMenuNop(void) {}
 
-void UpdateJb2MenuResult(void) {
+void UpdateTopMenuResult(void) {
     switch (GetButtonResult()) {
         case 0:
             StartSoundSeq(SOUND_SEQ_CANCEL);
@@ -122,29 +122,29 @@ void UpdateJb2MenuResult(void) {
             break;
         case 1:
             StartSoundSeq(SOUND_SEQ_DECIDE);
-            RequestJb2MenuPaletteRowCopy();
-            SetUpdateFunction(StartJb2MenuClose);
+            RequestTopMenuPaletteRowCopy();
+            SetUpdateFunction(StartTopMenuClose);
             break;
     }
 }
 
-void StartJb2MenuClose(void) {
+void StartTopMenuClose(void) {
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateJb2MenuFadeOut);
+    SetUpdateFunction(UpdateTopMenuFadeOut);
 }
 
-void UpdateJb2MenuFadeOut(void) {
+void UpdateTopMenuFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-    SetUpdateFunction(UpdateJb2MenuRelease);
+    SetUpdateFunction(UpdateTopMenuRelease);
 }
 
-void UpdateJb2MenuRelease(void) {
+void UpdateTopMenuRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
@@ -156,7 +156,7 @@ void UpdateJb2MenuRelease(void) {
     DeleteLoadedFile(gYbBgStep11Ncl);
     ClearDispcntBits(1, GX_PLANEMASK_BG0);
     ClearDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    switch (gJb2MenuSelectedIndex) {
+    switch (gTopMenuSelectedIndex) {
         case 0:
             SetPrimaryMenuPair(1, 0);
             SetUpdateFunction(CreateAp);
@@ -168,21 +168,21 @@ void UpdateJb2MenuRelease(void) {
     }
 }
 
-void MoveJb2MenuSelection(s32 direction) {
+void MoveTopMenuSelection(s32 direction) {
     if (direction == 1 || direction == 3) {
         return;
     }
-    gJb2MenuSelectedIndex ^= 1;
+    gTopMenuSelectedIndex ^= 1;
     StartSoundSeq(SOUND_SEQ_CURSOR);
     PlaceSelectionCorners(
-        gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mX, gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mRight,
-        gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mY, gJb2MenuSelectionRects[gJb2MenuSelectedIndex].mBottom);
+        gTopMenuSelectionRects[gTopMenuSelectedIndex].mX, gTopMenuSelectionRects[gTopMenuSelectedIndex].mRight,
+        gTopMenuSelectionRects[gTopMenuSelectedIndex].mY, gTopMenuSelectionRects[gTopMenuSelectedIndex].mBottom);
 }
 
-void RequestJb2MenuPaletteRowCopy(void) {
+void RequestTopMenuPaletteRowCopy(void) {
     u8 paletteRows[2] = {1, 2};
     s32 row;
 
-    row = paletteRows[gJb2MenuSelectedIndex];
+    row = paletteRows[gTopMenuSelectedIndex];
     RequestBgPaletteRowCopy(gYbBgStep11Ncl, row, row);
 }

@@ -28,164 +28,164 @@ void EssidWcmNotifyCallback(WCMNotice *notice) {
     switch (notice->mNotify) {
         case WIFI_NOTIFY_STARTUP_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gEssidWcmState == EXCHANGE_WCM_STATE_RETURNING_TO_IDLE) {
-                    gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                if (gEssidWcmState == CONNECTION_WCM_STATE_RETURNING_TO_IDLE) {
+                    gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                     if (gEssidEventCallback != NULL) {
-                        gEssidEventCallback(EXCHANGE_EVENT_STARTUP_DONE, 0);
+                        gEssidEventCallback(CONNECTION_EVENT_STARTUP_DONE, 0);
                     }
-                } else if (gEssidWcmState == EXCHANGE_WCM_STATE_SEARCH_PENDING) {
+                } else if (gEssidWcmState == CONNECTION_WCM_STATE_SEARCH_PENDING) {
                     if (WCM_SearchAsync(gEssidSearchAddress, gEssidSearchEssid, gEssidSearchOption) != 3) {
-                        gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                        gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                         if (gEssidEventCallback != NULL) {
-                            gEssidEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                            gEssidEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gEssidWcmState == EXCHANGE_WCM_STATE_CONNECT_PENDING) {
+                } else if (gEssidWcmState == CONNECTION_WCM_STATE_CONNECT_PENDING) {
                     if (WCM_ConnectAsync(gEssidConnectRecord, gEssidConnectBlock, gEssidConnectOption) != 3) {
-                        gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                        gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                         if (gEssidEventCallback != NULL) {
-                            gEssidEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                            gEssidEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
                 }
             } else {
-                gEssidWcmState = EXCHANGE_WCM_STATE_INITIALIZED;
+                gEssidWcmState = CONNECTION_WCM_STATE_INITIALIZED;
                 if (gEssidEventCallback != NULL) {
-                    gEssidEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                    gEssidEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_SCAN_START_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gEssidWcmState == EXCHANGE_WCM_STATE_SEARCH_PENDING) {
-                    gEssidWcmState = EXCHANGE_WCM_STATE_SEARCHING;
+                if (gEssidWcmState == CONNECTION_WCM_STATE_SEARCH_PENDING) {
+                    gEssidWcmState = CONNECTION_WCM_STATE_SEARCHING;
                     if (gEssidEventCallback != NULL) {
-                        gEssidEventCallback(EXCHANGE_EVENT_SEARCH_STARTED, 0);
+                        gEssidEventCallback(CONNECTION_EVENT_SEARCH_STARTED, 0);
                     }
                 }
             } else {
-                gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                 if (gEssidEventCallback != NULL) {
-                    gEssidEventCallback(EXCHANGE_EVENT_SEARCH_START_FAILED, 0);
+                    gEssidEventCallback(CONNECTION_EVENT_SEARCH_START_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_CONNECT_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gEssidWcmState == EXCHANGE_WCM_STATE_CONNECT_PENDING) {
-                    gEssidWcmState = EXCHANGE_WCM_STATE_CONNECTED;
+                if (gEssidWcmState == CONNECTION_WCM_STATE_CONNECT_PENDING) {
+                    gEssidWcmState = CONNECTION_WCM_STATE_CONNECTED;
                     if (gEssidEventCallback != NULL) {
-                        gEssidEventCallback(EXCHANGE_EVENT_CONNECTED, 0);
+                        gEssidEventCallback(CONNECTION_EVENT_CONNECTED, 0);
                     }
                 }
             } else {
-                gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                 if (gEssidEventCallback != NULL) {
-                    gEssidEventCallback(EXCHANGE_EVENT_CONNECT_FAILED, 0);
+                    gEssidEventCallback(CONNECTION_EVENT_CONNECT_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_SCAN_STOP_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gEssidWcmState == EXCHANGE_WCM_STATE_RETURNING_TO_IDLE) {
-                    gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                if (gEssidWcmState == CONNECTION_WCM_STATE_RETURNING_TO_IDLE) {
+                    gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                     if (gEssidEventCallback != NULL) {
-                        gEssidEventCallback(EXCHANGE_EVENT_SEARCH_STOPPED, 0);
+                        gEssidEventCallback(CONNECTION_EVENT_SEARCH_STOPPED, 0);
                     }
-                } else if (gEssidWcmState == EXCHANGE_WCM_STATE_SEARCH_PENDING) {
+                } else if (gEssidWcmState == CONNECTION_WCM_STATE_SEARCH_PENDING) {
                     if (WCM_SearchAsync(gEssidSearchAddress, gEssidSearchEssid, gEssidSearchOption) != 3) {
-                        gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                        gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                         if (gEssidEventCallback != NULL) {
-                            gEssidEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                            gEssidEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gEssidWcmState == EXCHANGE_WCM_STATE_CLEANING_UP) {
+                } else if (gEssidWcmState == CONNECTION_WCM_STATE_CLEANING_UP) {
                     if (WCM_CleanupAsync() != 3) {
-                        gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                        gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                         if (gEssidEventCallback != NULL) {
-                            gEssidEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                            gEssidEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gEssidWcmState == EXCHANGE_WCM_STATE_CONNECT_PENDING) {
+                } else if (gEssidWcmState == CONNECTION_WCM_STATE_CONNECT_PENDING) {
                     if (WCM_ConnectAsync(gEssidConnectRecord, gEssidConnectBlock, gEssidConnectOption) != 3) {
-                        gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                        gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                         if (gEssidEventCallback != NULL) {
-                            gEssidEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                            gEssidEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
                 }
             } else {
-                gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                 if (gEssidEventCallback != NULL) {
-                    gEssidEventCallback(EXCHANGE_EVENT_SEARCH_STOP_FAILED, 0);
+                    gEssidEventCallback(CONNECTION_EVENT_SEARCH_STOP_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_DISCONNECT_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gEssidWcmState == EXCHANGE_WCM_STATE_RETURNING_TO_IDLE) {
-                    gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                if (gEssidWcmState == CONNECTION_WCM_STATE_RETURNING_TO_IDLE) {
+                    gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                     if (gEssidEventCallback != NULL) {
-                        gEssidEventCallback(EXCHANGE_EVENT_DISCONNECTED, 0);
+                        gEssidEventCallback(CONNECTION_EVENT_DISCONNECTED, 0);
                     }
-                } else if (gEssidWcmState == EXCHANGE_WCM_STATE_SEARCH_PENDING) {
+                } else if (gEssidWcmState == CONNECTION_WCM_STATE_SEARCH_PENDING) {
                     if (WCM_SearchAsync(gEssidSearchAddress, gEssidSearchEssid, gEssidSearchOption) != 3) {
-                        gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                        gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                         if (gEssidEventCallback != NULL) {
-                            gEssidEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                            gEssidEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gEssidWcmState == EXCHANGE_WCM_STATE_CLEANING_UP) {
+                } else if (gEssidWcmState == CONNECTION_WCM_STATE_CLEANING_UP) {
                     if (WCM_CleanupAsync() != 3) {
-                        gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                        gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                         if (gEssidEventCallback != NULL) {
-                            gEssidEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                            gEssidEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
-                } else if (gEssidWcmState == EXCHANGE_WCM_STATE_CONNECT_PENDING) {
+                } else if (gEssidWcmState == CONNECTION_WCM_STATE_CONNECT_PENDING) {
                     if (WCM_ConnectAsync(gEssidConnectRecord, gEssidConnectBlock, gEssidConnectOption) != 3) {
-                        gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                        gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                         if (gEssidEventCallback != NULL) {
-                            gEssidEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                            gEssidEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                         }
                     }
                 } else {
-                    gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                    gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                 }
             } else {
-                gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                 if (gEssidEventCallback != NULL) {
-                    gEssidEventCallback(EXCHANGE_EVENT_DISCONNECT_FAILED, 0);
+                    gEssidEventCallback(CONNECTION_EVENT_DISCONNECT_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_CLEANUP_REQUEST:
             if (notice->mResult == WIFI_REPORT_SUCCEEDED) {
-                if (gEssidWcmState == EXCHANGE_WCM_STATE_CLEANING_UP) {
+                if (gEssidWcmState == CONNECTION_WCM_STATE_CLEANING_UP) {
                     WCM_Finish();
-                    gEssidWcmState = EXCHANGE_WCM_STATE_STOPPED;
+                    gEssidWcmState = CONNECTION_WCM_STATE_STOPPED;
                     if (gEssidEventCallback != NULL) {
-                        gEssidEventCallback(EXCHANGE_EVENT_CLEANUP_DONE, 0);
+                        gEssidEventCallback(CONNECTION_EVENT_CLEANUP_DONE, 0);
                     }
                 }
             } else {
-                gEssidWcmState = EXCHANGE_WCM_STATE_IDLE;
+                gEssidWcmState = CONNECTION_WCM_STATE_IDLE;
                 if (gEssidEventCallback != NULL) {
-                    gEssidEventCallback(EXCHANGE_EVENT_REQUEST_FAILED, 0);
+                    gEssidEventCallback(CONNECTION_EVENT_REQUEST_FAILED, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_SEARCH_FOUND:
-            if (gEssidWcmState == EXCHANGE_WCM_STATE_SEARCHING) {
+            if (gEssidWcmState == CONNECTION_WCM_STATE_SEARCHING) {
                 if (gEssidEventCallback != NULL) {
-                    gEssidEventCallback(EXCHANGE_EVENT_SEARCH_FOUND, 0);
+                    gEssidEventCallback(CONNECTION_EVENT_SEARCH_FOUND, 0);
                 }
             }
             break;
         case WIFI_NOTIFY_NONE:
         default:
             if (gEssidEventCallback != NULL) {
-                gEssidEventCallback(EXCHANGE_EVENT_OTHER_NOTICE, 0);
+                gEssidEventCallback(CONNECTION_EVENT_OTHER_NOTICE, 0);
             }
             break;
     }
@@ -193,27 +193,27 @@ void EssidWcmNotifyCallback(WCMNotice *notice) {
 
 BOOL StartEssidReturnToIdle(void) {
     switch (gEssidWcmState) {
-        case EXCHANGE_WCM_STATE_SEARCHING:
+        case CONNECTION_WCM_STATE_SEARCHING:
             if (WCM_SearchAsync(NULL, NULL, 0) == 3) {
                 break;
             }
             return FALSE;
-        case EXCHANGE_WCM_STATE_CONNECTED:
+        case CONNECTION_WCM_STATE_CONNECTED:
             if (WCM_DisconnectAsync() == 3) {
                 break;
             }
             return FALSE;
-        case EXCHANGE_WCM_STATE_INITIALIZED:
+        case CONNECTION_WCM_STATE_INITIALIZED:
             if (WCM_StartupAsync(gEssidWcmConfig, EssidWcmNotifyCallback) == 3) {
                 break;
             }
             return FALSE;
-        case EXCHANGE_WCM_STATE_STOPPED:
-        case EXCHANGE_WCM_STATE_CLEANING_UP:
-        case EXCHANGE_WCM_STATE_IDLE:
-        case EXCHANGE_WCM_STATE_RETURNING_TO_IDLE:
-        case EXCHANGE_WCM_STATE_SEARCH_PENDING:
-        case EXCHANGE_WCM_STATE_CONNECT_PENDING:
+        case CONNECTION_WCM_STATE_STOPPED:
+        case CONNECTION_WCM_STATE_CLEANING_UP:
+        case CONNECTION_WCM_STATE_IDLE:
+        case CONNECTION_WCM_STATE_RETURNING_TO_IDLE:
+        case CONNECTION_WCM_STATE_SEARCH_PENDING:
+        case CONNECTION_WCM_STATE_CONNECT_PENDING:
         default:
             return FALSE;
     }
@@ -274,14 +274,14 @@ BOOL StartEssidSearch(const u8 *address, const u8 *essid, s32 essidLength, s32 o
         MI_CpuFill8(gEssidSearchEssidBytes, 0xff, sizeof(gEssidSearchEssidBytes));
         gEssidSearchEssid = (u8 *) WCM_Essid_Any;
     }
-    if (gEssidWcmState == EXCHANGE_WCM_STATE_IDLE) {
+    if (gEssidWcmState == CONNECTION_WCM_STATE_IDLE) {
         if (WCM_SearchAsync(gEssidSearchAddress, gEssidSearchEssid, gEssidSearchOption) == 3) {
-            gEssidWcmState = EXCHANGE_WCM_STATE_SEARCH_PENDING;
+            gEssidWcmState = CONNECTION_WCM_STATE_SEARCH_PENDING;
             OS_RestoreInterrupts(savedInterrupts);
             return TRUE;
         }
     } else if (StartEssidReturnToIdle() == TRUE) {
-        gEssidWcmState = EXCHANGE_WCM_STATE_SEARCH_PENDING;
+        gEssidWcmState = CONNECTION_WCM_STATE_SEARCH_PENDING;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
@@ -293,8 +293,8 @@ BOOL EndEssidSearch(void) {
     s32 savedInterrupts;
 
     savedInterrupts = OS_DisableInterrupts();
-    if (gEssidWcmState == EXCHANGE_WCM_STATE_SEARCHING && WCM_SearchAsync(NULL, NULL, 0) == 3) {
-        gEssidWcmState = EXCHANGE_WCM_STATE_RETURNING_TO_IDLE;
+    if (gEssidWcmState == CONNECTION_WCM_STATE_SEARCHING && WCM_SearchAsync(NULL, NULL, 0) == 3) {
+        gEssidWcmState = CONNECTION_WCM_STATE_RETURNING_TO_IDLE;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
@@ -306,8 +306,8 @@ BOOL DisconnectEssid(void) {
     s32 savedInterrupts;
 
     savedInterrupts = OS_DisableInterrupts();
-    if (gEssidWcmState == EXCHANGE_WCM_STATE_CONNECTED && WCM_DisconnectAsync() == 3) {
-        gEssidWcmState = EXCHANGE_WCM_STATE_RETURNING_TO_IDLE;
+    if (gEssidWcmState == CONNECTION_WCM_STATE_CONNECTED && WCM_DisconnectAsync() == 3) {
+        gEssidWcmState = CONNECTION_WCM_STATE_RETURNING_TO_IDLE;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
@@ -319,17 +319,17 @@ BOOL CleanupEssidWcm(void) {
     s32 savedInterrupts;
 
     savedInterrupts = OS_DisableInterrupts();
-    if (gEssidWcmState == EXCHANGE_WCM_STATE_IDLE) {
+    if (gEssidWcmState == CONNECTION_WCM_STATE_IDLE) {
         if (WCM_CleanupAsync() != 3) {
             OS_RestoreInterrupts(savedInterrupts);
             return FALSE;
         }
-        gEssidWcmState = EXCHANGE_WCM_STATE_CLEANING_UP;
+        gEssidWcmState = CONNECTION_WCM_STATE_CLEANING_UP;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
     if (StartEssidReturnToIdle() == TRUE) {
-        gEssidWcmState = EXCHANGE_WCM_STATE_CLEANING_UP;
+        gEssidWcmState = CONNECTION_WCM_STATE_CLEANING_UP;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
@@ -349,13 +349,13 @@ BOOL ConnectEssidToEntry(WMBssDesc *entry, WCMWepDesc *wepDesc, s32 option) {
     }
     MIi_CpuCopy32(entry, gEssidConnectRecord, sizeof(*gEssidConnectRecord));
     if (StartEssidReturnToIdle() == TRUE) {
-        gEssidWcmState = EXCHANGE_WCM_STATE_CONNECT_PENDING;
+        gEssidWcmState = CONNECTION_WCM_STATE_CONNECT_PENDING;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
-    if (gEssidWcmState == EXCHANGE_WCM_STATE_IDLE &&
+    if (gEssidWcmState == CONNECTION_WCM_STATE_IDLE &&
         WCM_ConnectAsync(gEssidConnectRecord, gEssidConnectBlock, gEssidConnectOption) == 3) {
-        gEssidWcmState = EXCHANGE_WCM_STATE_CONNECT_PENDING;
+        gEssidWcmState = CONNECTION_WCM_STATE_CONNECT_PENDING;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }
@@ -374,21 +374,21 @@ BOOL InitEssidWcm(void (*callback)(s32, s32), u8 *buffer, s32 size) {
     gEssidWcmConfig->mPbdBuffer = (u8 *) (((u32) gEssidConnectRecord + 0xdf) & ~0x1f);
     gEssidWcmConfig->mNbdBuffer = buffer + size - gEssidWcmConfig->mPbdBuffer;
     gEssidWcmConfig->mNbdMode = 0;
-    gEssidWcmConfig->mDmaNo = EXCHANGE_WCM_DMA_NO;
+    gEssidWcmConfig->mDmaNo = CONNECTION_WCM_DMA_NO;
     gEssidEventCallback = callback;
-    if (gEssidWcmState == EXCHANGE_WCM_STATE_STOPPED) {
+    if (gEssidWcmState == CONNECTION_WCM_STATE_STOPPED) {
         if (WCM_Init(gEssidWcmWork, 0x2300) != 0) {
             OS_RestoreInterrupts(savedInterrupts);
             return FALSE;
         }
-        gEssidWcmState = EXCHANGE_WCM_STATE_INITIALIZED;
+        gEssidWcmState = CONNECTION_WCM_STATE_INITIALIZED;
     }
-    if (gEssidWcmState == EXCHANGE_WCM_STATE_INITIALIZED) {
+    if (gEssidWcmState == CONNECTION_WCM_STATE_INITIALIZED) {
         if (WCM_StartupAsync(gEssidWcmConfig, EssidWcmNotifyCallback) != 3) {
             OS_RestoreInterrupts(savedInterrupts);
             return FALSE;
         }
-        gEssidWcmState = EXCHANGE_WCM_STATE_RETURNING_TO_IDLE;
+        gEssidWcmState = CONNECTION_WCM_STATE_RETURNING_TO_IDLE;
         OS_RestoreInterrupts(savedInterrupts);
         return TRUE;
     }

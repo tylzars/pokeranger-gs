@@ -19,15 +19,15 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-void SetupJb5Info(void) {
-    LoadJb5InfoFileAndSetBgCnt();
+void SetupSystemInfo(void) {
+    LoadSystemInfoFileAndSetBgCnt();
     LoadHlScr(0x11);
     ShowSubScreenMessage(WIFI_MSG_SYSTEM_INFO, -1, 0);
-    PrintJb5Info();
-    SetUpdateFunction(StartJb5InfoFadeIn);
+    PrintSystemInfo();
+    SetUpdateFunction(StartSystemInfoFadeIn);
 }
 
-void LoadJb5InfoFileAndSetBgCnt(void) {
+void LoadSystemInfoFileAndSetBgCnt(void) {
     LoadFileToVram("char/jb5Info.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
@@ -36,7 +36,7 @@ void LoadJb5InfoFileAndSetBgCnt(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void PrintJb5Info(void) {
+void PrintSystemInfo(void) {
     struct BgTextCanvas *canvas;
     u64 userId;
     s32 groupIndex;
@@ -73,16 +73,16 @@ void PrintJb5Info(void) {
     RequestBgTextCanvasUpload(canvas);
 }
 
-void StartJb5InfoFadeIn(void) {
+void StartSystemInfoFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(1, GX_PLANEMASK_BG0);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateJb5InfoFadeIn);
+    SetUpdateFunction(UpdateSystemInfoFadeIn);
 }
 
-void UpdateJb5InfoFadeIn(void) {
+void UpdateSystemInfoFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
@@ -90,45 +90,45 @@ void UpdateJb5InfoFadeIn(void) {
         return;
     }
     CreateSlideButtonsForMenuPair(2);
-    SetUpdateFunction(UpdateJb5InfoButtonsIn);
+    SetUpdateFunction(UpdateSystemInfoButtonsIn);
 }
 
-void UpdateJb5InfoButtonsIn(void) {
+void UpdateSystemInfoButtonsIn(void) {
     if (GetButtonResult() == BUTTON_RESULT_NOT_READY) {
         return;
     }
     EnableButtonTouch();
-    SetUpdateFunction(UpdateJb5Info);
+    SetUpdateFunction(UpdateSystemInfo);
 }
 
-void UpdateJb5Info(void) {
-    UpdateJb5InfoInput();
-    UpdateJb5InfoNop();
-    UpdateJb5InfoResult();
+void UpdateSystemInfo(void) {
+    UpdateSystemInfoInput();
+    UpdateSystemInfoNop();
+    UpdateSystemInfoResult();
 }
 
-void UpdateJb5InfoInput(void) {
+void UpdateSystemInfoInput(void) {
     if (AreKeysPressed(PAD_KEY_B)) {
         SetButtonResultIfNone(0);
     }
 }
 
-void UpdateJb5InfoNop(void) {}
+void UpdateSystemInfoNop(void) {}
 
-void UpdateJb5InfoResult(void) {
+void UpdateSystemInfoResult(void) {
     if (GetButtonResult() == 0) {
         StartSoundSeq(SOUND_SEQ_CANCEL);
-        SetUpdateFunction(StartJb5InfoClose);
+        SetUpdateFunction(StartSystemInfoClose);
     }
 }
 
-void StartJb5InfoClose(void) {
+void StartSystemInfoClose(void) {
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateJb5InfoFadeOut);
+    SetUpdateFunction(UpdateSystemInfoFadeOut);
 }
 
-void UpdateJb5InfoFadeOut(void) {
+void UpdateSystemInfoFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
@@ -136,10 +136,10 @@ void UpdateJb5InfoFadeOut(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-    SetUpdateFunction(UpdateJb5InfoRelease);
+    SetUpdateFunction(UpdateSystemInfoRelease);
 }
 
-void UpdateJb5InfoRelease(void) {
+void UpdateSystemInfoRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0 &&
         IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0 && IsSlideButtonsNotSlidingOut() != FALSE) {
         ReleaseBgTextCanvasOfScreen(0);

@@ -5,7 +5,7 @@
 #include "ov004/code_022969a4.h"
 #include "ov004/rect.h"
 
-void CreateJb3List(void);
+void CreateSettingList(void);
 
 #ifdef __cplusplus
 extern "C" {
@@ -59,15 +59,15 @@ extern "C" {
 extern "C" {
 #endif
 
-void SetJb3ListMode(u8 mode);
+void SetSettingListMode(u8 mode);
 
 #ifdef __cplusplus
 }
 #endif
 
-struct Jb3List;
-struct Jb3ListState;
-struct Jb3List {
+struct SettingList;
+struct SettingListState;
+struct SettingList {
     /* 00 */ TaskEntry *mIdTimerTask;
     /* 04 */ u8 mIdTimer[4];
     /* 08 */ u8 *mJb3ListBackNsc;
@@ -90,94 +90,94 @@ struct Jb3List {
     /* 46 */ u8 mScrollBarLimitSoundPlayed;
     /* 47 */ u8 mKeyLimitSoundPlayed;
 };
-struct Jb3ListState {
+struct SettingListState {
     /* 0 */ u8 mSelectedId;
     /* 1 */ u8 mMode;
     /* 2 */ u8 mSelectedRow;
     /* 3 */ u8 pad_03[0x1];
     /* 4 */ u16 mScrollY;
     /* 6 */ u8 pad_06[0x2];
-    /* 8 */ struct Jb3List *mList;
+    /* 8 */ struct SettingList *mList;
 };
-extern const s8 gJb3ListDigitColumns[];
-extern struct Jb3ListState gJb3ListState;
-void LoadJb3ListFilesAndSetBgCnt(void);
-void ResetJb3ListScrollAndSelection(void);
-void StartJb3ListFadeIn(void);
-void UpdateJb3ListFadeIn(void);
-void UpdateJb3List(void);
-void UpdateJb3ListInput(void);
+extern const s8 gSettingListDigitColumns[];
+extern struct SettingListState gSettingListState;
+void LoadSettingListFilesAndSetBgCnt(void);
+void ResetSettingListScrollAndSelection(void);
+void StartSettingListFadeIn(void);
+void UpdateSettingListFadeIn(void);
+void UpdateSettingList(void);
+void UpdateSettingListInput(void);
 // The ids of the three buttons that do not scroll.
-#define JB3_ID_CONNECT 0xb
-#define JB3_ID_SAVE 0xc
-#define JB3_ID_BACK 0xd
+#define SETTING_LIST_ID_CONNECT 0xb
+#define SETTING_LIST_ID_SAVE 0xc
+#define SETTING_LIST_ID_BACK 0xd
 // Entry indexes of the list rows.
-#define JB3_ENTRY_SSID 0
-#define JB3_ENTRY_WEP_KEY 1
-#define JB3_ENTRY_IP_MODE 2
-#define JB3_ENTRY_IP_ADDRESS 3
-#define JB3_ENTRY_NETMASK 4
-#define JB3_ENTRY_GATEWAY 5
-#define JB3_ENTRY_DNS_MODE 6
-#define JB3_ENTRY_DNS_FIRST 7
-#define JB3_ENTRY_DNS_SECOND 8
+#define SETTING_LIST_ENTRY_SSID 0
+#define SETTING_LIST_ENTRY_WEP_KEY 1
+#define SETTING_LIST_ENTRY_IP_MODE 2
+#define SETTING_LIST_ENTRY_IP_ADDRESS 3
+#define SETTING_LIST_ENTRY_NETMASK 4
+#define SETTING_LIST_ENTRY_GATEWAY 5
+#define SETTING_LIST_ENTRY_DNS_MODE 6
+#define SETTING_LIST_ENTRY_DNS_FIRST 7
+#define SETTING_LIST_ENTRY_DNS_SECOND 8
 // Calls a dragged scroll bar waits between redraws.
-#define JB3_LIST_SCROLL_TIMER_FRAMES 4
+#define SETTING_LIST_SCROLL_TIMER_FRAMES 4
 // Frames a touched IP or DNS choice stays pressed.
-#define JB3_LIST_ID_PRESSED_FRAMES 0x14
-#define JB3_ID_IP_NONE 2
-#define JB3_ID_IP_NOT_NONE 3
-#define JB3_ID_DNS_NONE 7
-#define JB3_ID_DNS_NOT_NONE 8
-#define JB3_ID_NONE 14
-BOOL UpdateJb3ListHit(void);
-extern const u8 gJb3ListEntryIndexById[];
-void StartJb3ListIdAction(u32 listId);
-void SetJb3ListIpNone(s32 newValue);
-void SetJb3ListDnsNone(s32 newValue);
-void UpdateJb3ListScrollInput(void);
-void StartJb3ListClose(void);
-void UpdateJb3ListFadeOut(void);
+#define SETTING_LIST_ID_PRESSED_FRAMES 0x14
+#define SETTING_LIST_ID_IP_NONE 2
+#define SETTING_LIST_ID_IP_NOT_NONE 3
+#define SETTING_LIST_ID_DNS_NONE 7
+#define SETTING_LIST_ID_DNS_NOT_NONE 8
+#define SETTING_LIST_ID_NONE 14
+BOOL UpdateSettingListHit(void);
+extern const u8 gSettingListEntryIndexById[];
+void StartSettingListIdAction(u32 listId);
+void SetSettingListIpNone(s32 newValue);
+void SetSettingListDnsNone(s32 newValue);
+void UpdateSettingListScrollInput(void);
+void StartSettingListClose(void);
+void UpdateSettingListFadeOut(void);
 extern const u16 gJb3ListBackNscOffsets[];
-void UpdateJb3ListRelease(void);
-struct Jb3List *RefreshJb3List(void);
-void PrintJb3ListEntryText(s32 entryIndex, s32 row);
-s32 SetupJb3ListEntryCells(s32 entryIndex, s32 row);
-#define JB3_ID_SSID 0
-#define JB3_ID_WEP_KEY 1
-#define JB3_ID_IP_ADDRESS 4
-#define JB3_ID_NETMASK 5
-#define JB3_ID_GATEWAY 6
-#define JB3_ID_DNS_FIRST 9
-#define JB3_ID_DNS_SECOND 10
-BOOL IsJb3ListIdEnabled(u32 listId);
-extern const u8 gJb3ListCellImageIds[][3];
-s32 SetupJb3ListCell(s32 cellKind, s32 cellState, s32 row);
-void PrintJb3ListEntryString(u8 *bytes, s32 row);
-void PrintJb3ListEntryBytes(u8 *bytes, s32 row);
-struct Jb3List *RefreshJb3ListRowPositions(void);
+void UpdateSettingListRelease(void);
+struct SettingList *RefreshSettingList(void);
+void PrintSettingListEntryText(s32 entryIndex, s32 row);
+s32 SetupSettingListEntryCells(s32 entryIndex, s32 row);
+#define SETTING_LIST_ID_SSID 0
+#define SETTING_LIST_ID_WEP_KEY 1
+#define SETTING_LIST_ID_IP_ADDRESS 4
+#define SETTING_LIST_ID_NETMASK 5
+#define SETTING_LIST_ID_GATEWAY 6
+#define SETTING_LIST_ID_DNS_FIRST 9
+#define SETTING_LIST_ID_DNS_SECOND 10
+BOOL IsSettingListIdEnabled(u32 listId);
+extern const u8 gSettingListCellImageIds[][3];
+s32 SetupSettingListCell(s32 cellKind, s32 cellState, s32 row);
+void PrintSettingListEntryString(u8 *bytes, s32 row);
+void PrintSettingListEntryBytes(u8 *bytes, s32 row);
+struct SettingList *RefreshSettingListRowPositions(void);
 // An OriginSizeRect as an array, which the rectangles of the list are copied as.
 struct OriginSizeArray {
     /* 0 */ u16 mOriginSize[4];
 };
-extern const u8 gJb3ListPaletteRows[];
-extern const Rect gJb3ListFixedRects[];
-extern const Rect gJb3ListSelectionRects[];
-extern const u8 gJb3ListIdByEntryIndex[];
-extern const u8 gJb3ListBg2OffsetByEntry[];
-u32 GetJb3ListHitId(void);
-s32 GetJb3ListRowOfEntryIndex(s32 entryIndex);
-s32 GetJb3ListEntryIndexOfRow(s32 row);
-void AdvanceJb3ListScrollYDecrease(TaskEntry *taskEntry, void *arg);
-void AdvanceJb3ListScrollYIncrease(TaskEntry *taskEntry, void *arg);
-void WriteJb3ListBgOffset(void);
-void PlaceJb3ListSelectionPair(void);
-void SetJb3ListSelectedIdFromRow(void);
-void SetJb3ListSelectedId(u32 listId);
-void MoveJb3ListSelection(s32 direction);
-TaskEntry *RequestJb3ListPaletteRowCopy(void);
-void AdvanceJb3ListIdTimers(void);
-void StartJb3ListIdTimer(void);
-BOOL IsJb3ListRecordValid(void);
-void UpdateJb3ListMessageResult(void);
-void UpdateJb3ListMessageClose(void);
+extern const u8 gSettingListPaletteRows[];
+extern const Rect gSettingListFixedRects[];
+extern const Rect gSettingListSelectionRects[];
+extern const u8 gSettingListIdByEntryIndex[];
+extern const u8 gSettingListBg2OffsetByEntry[];
+u32 GetSettingListHitId(void);
+s32 GetSettingListRowOfEntryIndex(s32 entryIndex);
+s32 GetSettingListEntryIndexOfRow(s32 row);
+void AdvanceSettingListScrollYDecrease(TaskEntry *taskEntry, void *arg);
+void AdvanceSettingListScrollYIncrease(TaskEntry *taskEntry, void *arg);
+void WriteSettingListBgOffset(void);
+void PlaceSettingListSelectionPair(void);
+void SetSettingListSelectedIdFromRow(void);
+void SetSettingListSelectedId(u32 listId);
+void MoveSettingListSelection(s32 direction);
+TaskEntry *RequestSettingListPaletteRowCopy(void);
+void AdvanceSettingListIdTimers(void);
+void StartSettingListIdTimer(void);
+BOOL IsSettingListRecordValid(void);
+void UpdateSettingListMessageResult(void);
+void UpdateSettingListMessageClose(void);

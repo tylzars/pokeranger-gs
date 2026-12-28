@@ -16,14 +16,14 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-void SetupChildWaitMessage(void) {
-    LoadChildWaitMessageFileAndSetBgCnt();
+void SetupTransferFailed(void) {
+    LoadTransferFailedFileAndSetBgCnt();
     PrintMessage(WIFI_MSG_ASK_TRANSFER_AGAIN);
-    gChildWaitMessageState.mSubScreenShown = ShowSubScreenMessage(WIFI_MSG_TRANSFER_ABOUT, -1, 0);
-    SetUpdateFunction(StartChildWaitMessageFadeIn);
+    gTransferFailedState.mSubScreenShown = ShowSubScreenMessage(WIFI_MSG_TRANSFER_ABOUT, -1, 0);
+    SetUpdateFunction(StartTransferFailedFadeIn);
 }
 
-void LoadChildWaitMessageFileAndSetBgCnt(void) {
+void LoadTransferFailedFileAndSetBgCnt(void) {
     LoadFileToVram("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
@@ -32,43 +32,43 @@ void LoadChildWaitMessageFileAndSetBgCnt(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-struct ChildWaitMessageState gChildWaitMessageState;
+struct TransferFailedState gTransferFailedState;
 
-void StartChildWaitMessageFadeIn(void) {
+void StartTransferFailedFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    if (gChildWaitMessageState.mSubScreenShown != 0) {
+    if (gTransferFailedState.mSubScreenShown != 0) {
         StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
         CombineDispcntBits(1, GX_PLANEMASK_BG0);
     }
-    SetUpdateFunction(UpdateChildWaitMessageFadeIn);
+    SetUpdateFunction(UpdateTransferFailedFadeIn);
 }
 
-void UpdateChildWaitMessageFadeIn(void) {
+void UpdateTransferFailedFadeIn(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if ((fadeSlotBusy == 0) &&
         (fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN), fadeSlotBusy == 0)) {
         CreateSlideButtonsForMenuPair(3);
-        SetUpdateFunction(UpdateChildWaitMessageButtonsIn);
+        SetUpdateFunction(UpdateTransferFailedButtonsIn);
     }
 }
 
-void UpdateChildWaitMessageButtonsIn(void) {
-    if (GetButtonResult() != BUTTON_RESULT_NOT_READY && IsChildWaitSessionReleased() != FALSE) {
+void UpdateTransferFailedButtonsIn(void) {
+    if (GetButtonResult() != BUTTON_RESULT_NOT_READY && IsTransferSessionReleased() != FALSE) {
         EnableButtonTouch();
-        SetUpdateFunction(UpdateChildWaitMessage);
+        SetUpdateFunction(UpdateTransferFailed);
     }
 }
 
-void UpdateChildWaitMessage(void) {
-    UpdateChildWaitMessageInput();
-    UpdateChildWaitMessageNop();
-    UpdateChildWaitMessageResult();
+void UpdateTransferFailed(void) {
+    UpdateTransferFailedInput();
+    UpdateTransferFailedNop();
+    UpdateTransferFailedResult();
 }
 
-void UpdateChildWaitMessageInput(void) {
+void UpdateTransferFailedInput(void) {
     int allKeysPressed;
     allKeysPressed = AreKeysPressed(PAD_KEY_A);
     if (allKeysPressed != 0) {
@@ -80,44 +80,44 @@ void UpdateChildWaitMessageInput(void) {
     }
 }
 
-void UpdateChildWaitMessageNop(void) {}
+void UpdateTransferFailedNop(void) {}
 
-void UpdateChildWaitMessageResult(void) {
+void UpdateTransferFailedResult(void) {
     switch (GetButtonResult()) {
         case 1:
-            gChildWaitMessageState.mShowNext = 1;
+            gTransferFailedState.mShowNext = 1;
             StartSoundSeq(SOUND_SEQ_DECIDE);
             break;
         case 0:
-            gChildWaitMessageState.mShowNext = 0;
+            gTransferFailedState.mShowNext = 0;
             StartSoundSeq(SOUND_SEQ_CANCEL);
             break;
         default:
             return;
     }
-    SetUpdateFunction(StartChildWaitMessageClose);
+    SetUpdateFunction(StartTransferFailedClose);
 }
 
-void StartChildWaitMessageClose(void) {
+void StartTransferFailedClose(void) {
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateChildWaitMessageFadeOut);
+    SetUpdateFunction(UpdateTransferFailedFadeOut);
 }
 
-void UpdateChildWaitMessageFadeOut(void) {
+void UpdateTransferFailedFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
         return;
     }
     StartSlideButtonsOut();
-    if (gChildWaitMessageState.mShowNext == 0) {
+    if (gTransferFailedState.mShowNext == 0) {
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     }
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-    SetUpdateFunction(UpdateChildWaitMessageRelease);
+    SetUpdateFunction(UpdateTransferFailedRelease);
 }
 
-void UpdateChildWaitMessageRelease(void) {
+void UpdateTransferFailedRelease(void) {
     s32 firstFadeSlotBusy;
     s32 secondFadeSlotBusy;
     s32 slideButtonsDone;
@@ -135,16 +135,16 @@ void UpdateChildWaitMessageRelease(void) {
         return;
     }
     ReleaseBgTextCanvasOfScreen(0);
-    if (gChildWaitMessageState.mShowNext == 0) {
+    if (gTransferFailedState.mShowNext == 0) {
         HideSubScreenMessage();
         ClearDispcntBits(1, GX_PLANEMASK_BG0);
     }
     ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    if (gChildWaitMessageState.mShowNext == 0) {
+    if (gTransferFailedState.mShowNext == 0) {
         SetPrimaryMenuPair(0, 1);
         SetUpdateFunction(SetupOptMenu);
         return;
     }
     SetPrimaryMenuPair(0, 1);
-    SetUpdateFunction(SetupChildWait);
+    SetUpdateFunction(SetupTransferWait);
 }

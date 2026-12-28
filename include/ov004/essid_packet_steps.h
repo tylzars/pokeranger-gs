@@ -5,9 +5,9 @@
 #include "code_0229fcb8.h"
 #include "code_022a0224.h"
 
-#define VALUE_RECORDS_STATUS_RETRY 0
-#define VALUE_RECORDS_STATUS_SUCCEEDED 1
-#define VALUE_RECORDS_STATUS_FAILED 2
+#define AOSS_STATUS_RETRY 0
+#define AOSS_STATUS_SUCCEEDED 1
+#define AOSS_STATUS_FAILED 2
 #define ESSID_REQUEST_STEP_ITEM_CHAIN 0
 #define ESSID_REQUEST_STEP_WANTED_MASK 1
 #define ESSID_REQUEST_STEP_FINISH 2
@@ -25,11 +25,11 @@
 #define ESSID_ERROR_ITEM_CHAIN_BAD_COUNT 0x16
 #define ESSID_ERROR_REPLY_STATUS_OTHER 0x18
 #define ESSID_ERROR_SEND_FAILED_BASE 0x1000
-#define VALUE_RECORD_MASK_KEY_SET_FIRST 1
-#define VALUE_RECORD_MASK_KEY_SET_SECOND 2
-#define VALUE_RECORD_MASK_SINGLE_VALUE_FIRST 4
-#define VALUE_RECORD_MASK_SINGLE_VALUE_SECOND 8
-#define VALUE_RECORD_MASK_ALL 0xf
+#define AOSS_RECORD_MASK_KEY_SET_FIRST 1
+#define AOSS_RECORD_MASK_KEY_SET_SECOND 2
+#define AOSS_RECORD_MASK_SINGLE_VALUE_FIRST 4
+#define AOSS_RECORD_MASK_SINGLE_VALUE_SECOND 8
+#define AOSS_RECORD_MASK_ALL 0xf
 #define ESSID_REQUEST_DEFAULT_COUNT 10
 #define ESSID_REQUEST_DEFAULT_DELAY_MS 100
 #define ESSID_REQUEST_OWN_ADDRESS 0xc0a80b65
@@ -50,36 +50,36 @@
 // Bits of mFlags of a packet header
 #define ESSID_PACKET_FLAG_ENCRYPTED 1
 #define ESSID_PACKET_FLAG_ACCEPTS_KEY_STREAM 0x10
-// ValueRecordsRequestItem.mItemType
+// AossRequestItem.mItemType
 #define ESSID_ITEM_TYPE_DEVICE_NAME 0x50
 #define PACKET_ITEM_TRAILER 0x60
 #define SLOT_BYTES_ITEM 0x70
 // SOCSockAddrIn.mFamily of an IPv4 socket.
 #define SOCKET_FAMILY_IPV4 2
 
-typedef struct ValueRecordsRequestItem {
+typedef struct AossRequestItem {
     /* 000 */ u8 mItemType;
     /* 002 */ u16 mItemLength;
     /* 004 */ u8 mItemBytes[0x100];
-} ValueRecordsRequestItem;
+} AossRequestItem;
 
 enum {
-    VALUE_RECORDS_RESULT_OK,
-    VALUE_RECORDS_RESULT_NO_ENTRY_FOUND,
-    VALUE_RECORDS_RESULT_SEVERAL_ENTRIES_FOUND,
-    VALUE_RECORDS_RESULT_NO_VALID_REPLY_ITEM_CHAIN,
-    VALUE_RECORDS_RESULT_NO_VALID_REPLY_WANTED_MASK,
-    VALUE_RECORDS_RESULT_NO_VALID_REPLY_FINISH,
-    VALUE_RECORDS_RESULT_BAD_RECORDS,
-    VALUE_RECORDS_RESULT_REPLY_STATUS_FIRST,
-    VALUE_RECORDS_RESULT_REPLY_STATUS_SECOND,
-    VALUE_RECORDS_RESULT_FAILED = 0xf,
+    AOSS_RESULT_OK,
+    AOSS_RESULT_NO_ENTRY_FOUND,
+    AOSS_RESULT_SEVERAL_ENTRIES_FOUND,
+    AOSS_RESULT_NO_VALID_REPLY_ITEM_CHAIN,
+    AOSS_RESULT_NO_VALID_REPLY_WANTED_MASK,
+    AOSS_RESULT_NO_VALID_REPLY_FINISH,
+    AOSS_RESULT_BAD_RECORDS,
+    AOSS_RESULT_REPLY_STATUS_FIRST,
+    AOSS_RESULT_REPLY_STATUS_SECOND,
+    AOSS_RESULT_FAILED = 0xf,
 };
 
-typedef struct ValueRecordsRequest {
+typedef struct AossRequest {
 
     /* 000 */ u16 mWantedRecordMask;
-    /* 002 */ ValueRecordsRequestItem mItem;
+    /* 002 */ AossRequestItem mItem;
     /* 106 */ s16 mScanRetryLimit;
     /* 108 */ s16 mScanRetryDelayMs;
     /* 10a */ s16 mSendAttemptLimit;
@@ -88,7 +88,7 @@ typedef struct ValueRecordsRequest {
     /* 110 */ u8 mMacAddress[6];
     /* 116 */ u8 mResultCode;
     /* 117 */ u8 mRecordBytes[0x154];
-} ValueRecordsRequest;
+} AossRequest;
 
 typedef struct RequestState {
     /* 00 */ u8 *mItemBytes;
@@ -289,17 +289,17 @@ typedef struct SingleValueRecord {
     /* 30 */ u8 mValue[0x40];
 } SingleValueRecord;
 
-typedef struct FourValueRecord {
+typedef struct FourWepKeyRecord {
     /* 000 */ u8 pad_000[4];
     /* 004 */ u32 mValueLength;
     /* 008 */ u8 mString[0x28];
     /* 030 */ u8 mWepKeys[4][0x40];
-} FourValueRecord;
+} FourWepKeyRecord;
 
 typedef struct ParsedItems {
     /* 000 */ u8 pad_000[8];
-    /* 008 */ FourValueRecord mFourValueRecord0;
-    /* 138 */ FourValueRecord mFourValueRecord1;
+    /* 008 */ FourWepKeyRecord mFourWepKeyRecord0;
+    /* 138 */ FourWepKeyRecord mFourWepKeyRecord1;
     /* 268 */ SingleValueRecord mSingleValueRecord0;
     /* 2d8 */ SingleValueRecord mSingleValueRecord1;
     /* 348 */ u8 pad_348[8];
@@ -340,14 +340,14 @@ extern u8 gItemSlots[5][0x80];
 extern u32 gCrcTable[0x100];
 extern ParsedItems gParsedItems[2];
 
-s32 RunValueRecordsRequest(ValueRecordsRequest *req);
-s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req);
+s32 RunAossRequest(AossRequest *req);
+s32 RunAossRequestSteps(AossRequest *req);
 u32 GetNextAddressInMask(u32 addr, u32 mask);
 void ReleaseEssidEntryLists(void);
-void InitRequestState(ValueRecordsRequest *req);
+void InitRequestState(AossRequest *req);
 void SetErrorCode(s32 code);
 s32 GetErrorCode(void);
-s32 CheckAndCopyValueRecordsToRequest(ValueRecordsRequest *request);
+s32 CheckAndCopyAossRecordsToRequest(AossRequest *request);
 s32 CheckBytesInRange0x20To0x7f(const u8 *bytes, s32 count);
 s32 CheckSingleEssidAossEntry(EssidEntryList *entryList);
 s32 FillEssidAossAndMelcoRequest(EssidMelcoRequest *request);
@@ -362,7 +362,7 @@ s32 CheckTagAgainstSavedBytesOrFirstRequest(s32 kind, const u8 *tag);
 s32 XorSwapAndCheckTag(PacketTag *expectedTag, PacketTag *incomingTag);
 s32 ParseItemChain(PacketItem *firstItem, u8 *slots);
 u32 ReadLittleEndianValue(const u8 *bytes, s32 count);
-s32 ParseFourValueItems(PacketItem *container, FourValueRecord *record);
+s32 ParseFourWepKeyItems(PacketItem *container, FourWepKeyRecord *record);
 s32 ParseSingleValueItems(PacketItem *container, SingleValueRecord *record);
 s32 CopyFirstItemValueIfSlotBytes(PacketItem *container, u8 *output);
 s32 FindItemAndParseSubItems(s32 index, PacketItem *item, s32 remaining, ParsedItems *parsedItems, u8 *slots);

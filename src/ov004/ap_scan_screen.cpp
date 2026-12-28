@@ -100,12 +100,12 @@ void UpdateApScanFrames(void) {
         return;
     }
     for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-        if (entries[entryIndex].mCapaLevel != AP_CAPA_LEVEL_ENCRYPTED_MATCHED) {
+        if (entries[entryIndex].mCapaLevel != AP_CAPA_LEVEL_UNSUPPORTED) {
             break;
         }
     }
     if (entryIndex == entryCount) {
-        gApScanState.mKind = AP_SCAN_KIND_ALL_CAPA_LEVEL_2;
+        gApScanState.mKind = AP_SCAN_KIND_ALL_UNSUPPORTED;
         CreateMessageBox(WIFI_MSG_SECURITY_NOT_SUPPORTED, 1, 1, -1, 0);
         StartSoundSeq(SOUND_SEQ_FAILURE);
         DisableButtonTouch();
@@ -181,7 +181,7 @@ void UpdateApScanRelease(void) {
             return;
         }
         SetPrimaryMenuPair(0, 1);
-        SetSecondaryMenuPair(0, 0);
+        SetScreenArgs(0, 0);
         SetUpdateFunction(CreateApList);
     }
 }

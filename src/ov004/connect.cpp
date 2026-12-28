@@ -42,7 +42,7 @@ void SetupConnect(void) {
 
     gConnectSucceeded = FALSE;
     LoadConnectFilesAndSetBgCnt();
-    GetSecondaryMenuPair(NULL, &secondaryPairSecond);
+    GetScreenArgs(NULL, &secondaryPairSecond);
     if (secondaryPairSecond == 0) {
         ShowSubScreenMessage(WIFI_MSG_TEST_IN_PROGRESS, -1, 0);
     }
@@ -76,7 +76,7 @@ void StartConnectRequest(void) {
 
     workCopy = GetApWorkCopy();
     MIi_CpuCopy32(&gConnectParamsTemplate, &connectParams, 0xc);
-    GetSecondaryMenuPair(NULL, &secondaryPairSecond);
+    GetScreenArgs(NULL, &secondaryPairSecond);
     if (secondaryPairSecond == 2) {
         connectParams.mConnectType = AUTO_CONNECT_TYPE_NWCUSBAP_SSID;
     } else {
@@ -94,7 +94,7 @@ void StartConnectFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    GetSecondaryMenuPair(NULL, secondaryPairSecond);
+    GetScreenArgs(NULL, secondaryPairSecond);
     if (secondaryPairSecond[0] == 0) {
         StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
         CombineDispcntBits(1, GX_PLANEMASK_BG0);
@@ -149,7 +149,7 @@ void UpdateConnectRelease(void) {
     ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     if (gConnectSucceeded == FALSE) {
         SetPrimaryMenuPair(0, 1);
-        SetUpdateFunction(SetupJb4Error);
+        SetUpdateFunction(SetupConnectError);
     } else {
         SetPrimaryMenuPair(0, 1);
         SetUpdateFunction(SetupConnectDone);
@@ -175,7 +175,7 @@ void AdvanceConnectRequest(TaskEntry *entry, void *arg) {
         if (errorCode >= -10) {
             errorCode = -50199;
         }
-        SetJb4ErrorCode(errorCode);
+        SetConnectErrorCode(errorCode);
         StartSoundSeq(SOUND_SEQ_FAILURE);
     }
     SetUpdateFunction(StartConnectFadeOut);

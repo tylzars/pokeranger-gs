@@ -7,7 +7,7 @@
 // Codes UsbScan.mResultCallback gets: no entries, only entries with the flag set, or both kinds. FLAGGED is also
 // reported at once when a stored entry shows the flag.
 #define USB_SCAN_RESULT_NONE 0
-#define USB_SCAN_RESULT_FLAGGED 1
+#define USB_SCAN_RESULT_GRANTED 1
 #define USB_SCAN_RESULT_MIXED 2
 
 #ifdef __cplusplus
@@ -34,7 +34,7 @@ void SetUsbScanCallback(void (*callback)(u32));
 struct UsbScan;
 struct UsbScanEntry {
     /* 0 */ u8 mBssid[6];
-    /* 6 */ u8 mFlag;
+    /* 6 */ u8 mGranted;
 };
 struct UsbScan {
     /* 0000 */ u8 pad_00[0xf00];

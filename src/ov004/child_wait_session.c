@@ -9,198 +9,198 @@
 #include "code_02078944.h"
 #include "code_020792f0.h"
 
-ChildWaitSessionState *gChildWaitSessionState;
+TransferSessionState *gTransferSessionState;
 
-void InitChildWaitSession(ChildWaitSessionState *session, ChildWaitParams *params) {
-    gChildWaitSessionState = session;
+void InitTransferSession(TransferSessionState *session, TransferParams *params) {
+    gTransferSessionState = session;
     InitMultiBootParent(session->mMultiBootParent);
-    gChildWaitSessionState->mTgid = 0;
-    gChildWaitSessionState->mChannel = 0;
-    gChildWaitSessionState->mState = CHILD_WAIT_STATE_IDLE;
-    gChildWaitSessionState->mPrevState = CHILD_WAIT_STATE_IDLE;
-    gChildWaitSessionState->mEndWaitFrames = 0;
-    ClearChildWaitSharedEntries();
-    gChildWaitSessionState->mGameRegistry.mRomFilePathp = params->mRomFilePathp;
-    gChildWaitSessionState->mGameRegistry.mGameNamep = params->mGameNamep;
-    gChildWaitSessionState->mGameRegistry.mGameIntroductionp = params->mGameIntroductionp;
-    gChildWaitSessionState->mGameRegistry.mIconCharPathp = params->mBannerCharFilePathp;
-    gChildWaitSessionState->mGameRegistry.mIconPalettePathp = params->mBannerPaletteFilePathp;
-    gChildWaitSessionState->mGameRegistry.mGgid = params->mGgid;
-    gChildWaitSessionState->mHandshakeByte = params->mHandshakeByte;
-    gChildWaitSessionState->mGameRegistry.mMaxPlayerNum = 2;
+    gTransferSessionState->mTgid = 0;
+    gTransferSessionState->mChannel = 0;
+    gTransferSessionState->mState = TRANSFER_STATE_IDLE;
+    gTransferSessionState->mPrevState = TRANSFER_STATE_IDLE;
+    gTransferSessionState->mEndWaitFrames = 0;
+    ClearTransferSharedEntries();
+    gTransferSessionState->mGameRegistry.mRomFilePathp = params->mRomFilePathp;
+    gTransferSessionState->mGameRegistry.mGameNamep = params->mGameNamep;
+    gTransferSessionState->mGameRegistry.mGameIntroductionp = params->mGameIntroductionp;
+    gTransferSessionState->mGameRegistry.mIconCharPathp = params->mBannerCharFilePathp;
+    gTransferSessionState->mGameRegistry.mIconPalettePathp = params->mBannerPaletteFilePathp;
+    gTransferSessionState->mGameRegistry.mGgid = params->mGgid;
+    gTransferSessionState->mHandshakeByte = params->mHandshakeByte;
+    gTransferSessionState->mGameRegistry.mMaxPlayerNum = 2;
     OS_GetTick();
-    ReadNvramEntries(gChildWaitSessionState->mNvramEntries);
+    ReadNvramEntries(gTransferSessionState->mNvramEntries);
     OS_GetTick();
-    gChildWaitSessionState->mRecords[1] = GetApStore();
+    gTransferSessionState->mRecords[1] = GetApStore();
 }
 
-BOOL StopChildWaitSession(void) {
-    ChildWaitSessionState *session;
+BOOL StopTransferSession(void) {
+    TransferSessionState *session;
     s32 state;
 
-    session = gChildWaitSessionState;
+    session = gTransferSessionState;
     state = session->mState;
-    if (state == CHILD_WAIT_STATE_IDLE || state == CHILD_WAIT_STATE_END_WH_DONE ||
-        state == CHILD_WAIT_STATE_CLOSE_NO_RESTART_DONE || state == CHILD_WAIT_STATE_CLOSE_RESTARTABLE_DONE ||
-        state == CHILD_WAIT_STATE_ABORT_DONE) {
-        session->mState = CHILD_WAIT_STATE_ENDED;
-        gChildWaitSessionState->mRequest = CHILD_WAIT_REQUEST_NONE;
+    if (state == TRANSFER_STATE_IDLE || state == TRANSFER_STATE_END_WH_DONE ||
+        state == TRANSFER_STATE_CLOSE_NO_RESTART_DONE || state == TRANSFER_STATE_CLOSE_RESTARTABLE_DONE ||
+        state == TRANSFER_STATE_ABORT_DONE) {
+        session->mState = TRANSFER_STATE_ENDED;
+        gTransferSessionState->mRequest = TRANSFER_REQUEST_NONE;
         return TRUE;
     }
-    if (state == CHILD_WAIT_STATE_MULTIBOOT_WAIT || state == CHILD_WAIT_STATE_CHILD_JOINED ||
-        state == CHILD_WAIT_STATE_DOWNLOADING || state == CHILD_WAIT_STATE_CHILD_LEFT) {
-        if (state == CHILD_WAIT_STATE_MULTIBOOT_WAIT &&
-            session->mMultiBootInitFrames < CHILD_WAIT_MULTIBOOT_INIT_FRAME_COUNT) {
+    if (state == TRANSFER_STATE_MULTIBOOT_WAIT || state == TRANSFER_STATE_CHILD_JOINED ||
+        state == TRANSFER_STATE_DOWNLOADING || state == TRANSFER_STATE_CHILD_LEFT) {
+        if (state == TRANSFER_STATE_MULTIBOOT_WAIT &&
+            session->mMultiBootInitFrames < TRANSFER_MULTIBOOT_INIT_FRAME_COUNT) {
             return FALSE;
         }
         MB_EndToIdle();
-        gChildWaitSessionState->mState = CHILD_WAIT_STATE_STOP_MULTIBOOT;
-        gChildWaitSessionState->mRequest = CHILD_WAIT_REQUEST_STOP;
+        gTransferSessionState->mState = TRANSFER_STATE_STOP_MULTIBOOT;
+        gTransferSessionState->mRequest = TRANSFER_REQUEST_STOP;
         return TRUE;
     }
-    if ((u32) ((state + (256 - CHILD_WAIT_STATE_SHARING_HANDSHAKE_ACKED)) & 0xff) <= 1) {
-        session->mState = CHILD_WAIT_STATE_STOP_FINALIZE;
+    if ((u32) ((state + (256 - TRANSFER_STATE_SHARING_HANDSHAKE_ACKED)) & 0xff) <= 1) {
+        session->mState = TRANSFER_STATE_STOP_FINALIZE;
         return TRUE;
     }
-    if (state == CHILD_WAIT_STATE_FINAL_REPLY_DONE) {
-        session->mState = CHILD_WAIT_STATE_ENDED;
+    if (state == TRANSFER_STATE_FINAL_REPLY_DONE) {
+        session->mState = TRANSFER_STATE_ENDED;
         return TRUE;
     }
     return FALSE;
 }
 
-void ResetChildWaitSessionState(void) {
-    SetWhGgid(gChildWaitSessionState->mGameRegistry.mGgid);
-    gChildWaitSessionState->mState = CHILD_WAIT_STATE_IDLE;
-    gChildWaitSessionState->mTgid = WM_GetNextTgid();
-    MI_CpuCopy8(gChildWaitSessionState->mRecords[1], gChildWaitSessionState->mApStoreFirstBlockCopy,
-                sizeof(gChildWaitSessionState->mApStoreFirstBlockCopy));
-    gChildWaitSessionState->mHandshakeDone = FALSE;
-    gChildWaitSessionState->mStallCount = 0;
-    gChildWaitSessionState->mTgid++;
+void ResetTransferSessionState(void) {
+    SetWhGgid(gTransferSessionState->mGameRegistry.mGgid);
+    gTransferSessionState->mState = TRANSFER_STATE_IDLE;
+    gTransferSessionState->mTgid = WM_GetNextTgid();
+    MI_CpuCopy8(gTransferSessionState->mRecords[1], gTransferSessionState->mApStoreFirstBlockCopy,
+                sizeof(gTransferSessionState->mApStoreFirstBlockCopy));
+    gTransferSessionState->mHandshakeDone = FALSE;
+    gTransferSessionState->mStallCount = 0;
+    gTransferSessionState->mTgid++;
 }
 
-BOOL StartChildWaitSession(void) {
-    if (gChildWaitSessionState->mState == CHILD_WAIT_STATE_IDLE ||
-        gChildWaitSessionState->mState == CHILD_WAIT_STATE_CLOSE_RESTARTABLE_DONE ||
-        gChildWaitSessionState->mState == CHILD_WAIT_STATE_ABORT_DONE) {
-        ResetChildWaitSessionState();
+BOOL StartTransferSession(void) {
+    if (gTransferSessionState->mState == TRANSFER_STATE_IDLE ||
+        gTransferSessionState->mState == TRANSFER_STATE_CLOSE_RESTARTABLE_DONE ||
+        gTransferSessionState->mState == TRANSFER_STATE_ABORT_DONE) {
+        ResetTransferSessionState();
         ClearWhAndInitialize();
-        gChildWaitSessionState->mState = CHILD_WAIT_STATE_WH_START;
+        gTransferSessionState->mState = TRANSFER_STATE_WH_START;
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL StartChildWaitDownload(void) {
-    if (gChildWaitSessionState->mState == CHILD_WAIT_STATE_CHILD_JOINED) {
-        gChildWaitSessionState->mState = CHILD_WAIT_STATE_DOWNLOADING;
+BOOL StartTransferDownload(void) {
+    if (gTransferSessionState->mState == TRANSFER_STATE_CHILD_JOINED) {
+        gTransferSessionState->mState = TRANSFER_STATE_DOWNLOADING;
         StartMultiBootDownloads();
         return TRUE;
     }
     return FALSE;
 }
 
-void AdvanceChildWaitState(void) {
-    switch (gChildWaitSessionState->mState) {
-        case CHILD_WAIT_STATE_IDLE:
-            if (gChildWaitSessionState->mRequest == CHILD_WAIT_REQUEST_START) {
-                gChildWaitSessionState->mRequest = CHILD_WAIT_REQUEST_NONE;
-                StartChildWaitSession();
+void AdvanceTransferState(void) {
+    switch (gTransferSessionState->mState) {
+        case TRANSFER_STATE_IDLE:
+            if (gTransferSessionState->mRequest == TRANSFER_REQUEST_START) {
+                gTransferSessionState->mRequest = TRANSFER_REQUEST_NONE;
+                StartTransferSession();
                 return;
             }
-            if (gChildWaitSessionState->mRequest == CHILD_WAIT_REQUEST_STOP) {
-                gChildWaitSessionState->mRequest = CHILD_WAIT_REQUEST_NONE;
-                gChildWaitSessionState->mState = CHILD_WAIT_STATE_ENDED;
+            if (gTransferSessionState->mRequest == TRANSFER_REQUEST_STOP) {
+                gTransferSessionState->mRequest = TRANSFER_REQUEST_NONE;
+                gTransferSessionState->mState = TRANSFER_STATE_ENDED;
             }
             return;
-        case CHILD_WAIT_STATE_WH_START:
-            AdvanceChildWaitWhStart();
+        case TRANSFER_STATE_WH_START:
+            AdvanceTransferWhStart();
             return;
-        case CHILD_WAIT_STATE_MULTIBOOT_START:
-            InitChildWaitMultiBoot();
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_MULTIBOOT_WAIT;
+        case TRANSFER_STATE_MULTIBOOT_START:
+            InitTransferMultiBoot();
+            gTransferSessionState->mState = TRANSFER_STATE_MULTIBOOT_WAIT;
             return;
-        case CHILD_WAIT_STATE_MULTIBOOT_WAIT:
-            gChildWaitSessionState->mMultiBootInitFrames++;
-            AdvanceChildWaitMultiBoot();
+        case TRANSFER_STATE_MULTIBOOT_WAIT:
+            gTransferSessionState->mMultiBootInitFrames++;
+            AdvanceTransferMultiBoot();
             return;
-        case CHILD_WAIT_STATE_CHILD_JOINED:
-        case CHILD_WAIT_STATE_DOWNLOADING:
-            AdvanceChildWaitMultiBoot();
+        case TRANSFER_STATE_CHILD_JOINED:
+        case TRANSFER_STATE_DOWNLOADING:
+            AdvanceTransferMultiBoot();
             return;
-        case CHILD_WAIT_STATE_DATA_CONNECT:
-            StartChildWaitDataConnect();
+        case TRANSFER_STATE_DATA_CONNECT:
+            StartTransferDataConnect();
             return;
-        case CHILD_WAIT_STATE_DATA_SHARING:
-        case CHILD_WAIT_STATE_SHARING_HANDSHAKE_ACKED:
-        case CHILD_WAIT_STATE_SHARING_BLOCK_ACKED:
-            AdvanceChildWaitDataSharing();
+        case TRANSFER_STATE_DATA_SHARING:
+        case TRANSFER_STATE_SHARING_HANDSHAKE_ACKED:
+        case TRANSFER_STATE_SHARING_BLOCK_ACKED:
+            AdvanceTransferDataSharing();
             return;
-        case CHILD_WAIT_STATE_FINAL_REPLY:
-            AdvanceChildWaitAfterReply();
+        case TRANSFER_STATE_FINAL_REPLY:
+            AdvanceTransferAfterReply();
             return;
-        case CHILD_WAIT_STATE_STOP_MULTIBOOT:
-            gChildWaitSessionState->mEndWaitFrames = 0;
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_STOP_MULTIBOOT_WAIT;
+        case TRANSFER_STATE_STOP_MULTIBOOT:
+            gTransferSessionState->mEndWaitFrames = 0;
+            gTransferSessionState->mState = TRANSFER_STATE_STOP_MULTIBOOT_WAIT;
             return;
-        case CHILD_WAIT_STATE_STOP_MULTIBOOT_WAIT:
-            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
-                EndChildWaitWh();
+        case TRANSFER_STATE_STOP_MULTIBOOT_WAIT:
+            if (gTransferSessionState->mEndWaitFrames++ > 0x1e) {
+                EndTransferWh();
             }
             return;
-        case CHILD_WAIT_STATE_DOWNLOAD_STARTED_NONE:
+        case TRANSFER_STATE_DOWNLOAD_STARTED_NONE:
             MB_EndToIdle();
-            gChildWaitSessionState->mEndWaitFrames = 0;
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_WAIT;
+            gTransferSessionState->mEndWaitFrames = 0;
+            gTransferSessionState->mState = TRANSFER_STATE_CLOSE_NO_RESTART_WAIT;
             return;
-        case CHILD_WAIT_STATE_END_WH_WAIT:
-            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
+        case TRANSFER_STATE_END_WH_WAIT:
+            if (gTransferSessionState->mEndWaitFrames++ > 0x1e) {
                 if (GetWhState() == WH_STATE_IDLE) {
                     EndWh();
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_END_WH_DONE;
+                    gTransferSessionState->mState = TRANSFER_STATE_END_WH_DONE;
                 }
             }
             return;
-        case CHILD_WAIT_STATE_CLOSE_NO_RESTART_FINALIZE:
+        case TRANSFER_STATE_CLOSE_NO_RESTART_FINALIZE:
             FinalizeWh();
-            gChildWaitSessionState->mEndWaitFrames = 0;
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_WAIT;
+            gTransferSessionState->mEndWaitFrames = 0;
+            gTransferSessionState->mState = TRANSFER_STATE_CLOSE_NO_RESTART_WAIT;
             return;
-        case CHILD_WAIT_STATE_CLOSE_NO_RESTART_WAIT:
-            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
+        case TRANSFER_STATE_CLOSE_NO_RESTART_WAIT:
+            if (gTransferSessionState->mEndWaitFrames++ > 0x1e) {
                 if (GetWhState() == WH_STATE_IDLE) {
                     EndWh();
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_DONE;
+                    gTransferSessionState->mState = TRANSFER_STATE_CLOSE_NO_RESTART_DONE;
                 }
             }
             return;
-        case CHILD_WAIT_STATE_CLOSE_RESTARTABLE_FINALIZE:
+        case TRANSFER_STATE_CLOSE_RESTARTABLE_FINALIZE:
             FinalizeWh();
-            gChildWaitSessionState->mEndWaitFrames = 0;
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_RESTARTABLE_WAIT;
+            gTransferSessionState->mEndWaitFrames = 0;
+            gTransferSessionState->mState = TRANSFER_STATE_CLOSE_RESTARTABLE_WAIT;
             return;
-        case CHILD_WAIT_STATE_CLOSE_RESTARTABLE_WAIT:
-            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
+        case TRANSFER_STATE_CLOSE_RESTARTABLE_WAIT:
+            if (gTransferSessionState->mEndWaitFrames++ > 0x1e) {
                 if (GetWhState() == WH_STATE_IDLE) {
                     EndWh();
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_RESTARTABLE_DONE;
+                    gTransferSessionState->mState = TRANSFER_STATE_CLOSE_RESTARTABLE_DONE;
                 }
             }
             return;
-        case CHILD_WAIT_STATE_ABORT_FINALIZE:
+        case TRANSFER_STATE_ABORT_FINALIZE:
             FinalizeWh();
-            gChildWaitSessionState->mEndWaitFrames = 0;
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_WAIT;
+            gTransferSessionState->mEndWaitFrames = 0;
+            gTransferSessionState->mState = TRANSFER_STATE_ABORT_WAIT;
             return;
-        case CHILD_WAIT_STATE_ABORT_WAIT:
-            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
+        case TRANSFER_STATE_ABORT_WAIT:
+            if (gTransferSessionState->mEndWaitFrames++ > 0x1e) {
                 if (GetWhState() == WH_STATE_IDLE) {
                     EndWh();
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_DONE;
+                    gTransferSessionState->mState = TRANSFER_STATE_ABORT_DONE;
                     return;
                 } else {
-                    u32 stateFrames = gChildWaitSessionState->mEndWaitFrames;
+                    u32 stateFrames = gTransferSessionState->mEndWaitFrames;
 
                     if (stateFrames % 0x1e == 1 && stateFrames > 0x37) {
                         FinalizeWh();
@@ -208,54 +208,54 @@ void AdvanceChildWaitState(void) {
                 }
             }
             return;
-        case CHILD_WAIT_STATE_STOP_FINALIZE:
+        case TRANSFER_STATE_STOP_FINALIZE:
             FinalizeWh();
-            gChildWaitSessionState->mEndWaitFrames = 0;
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_STOP_WAIT;
+            gTransferSessionState->mEndWaitFrames = 0;
+            gTransferSessionState->mState = TRANSFER_STATE_STOP_WAIT;
             return;
-        case CHILD_WAIT_STATE_STOP_WAIT:
-            if (gChildWaitSessionState->mEndWaitFrames++ > 0x1e) {
+        case TRANSFER_STATE_STOP_WAIT:
+            if (gTransferSessionState->mEndWaitFrames++ > 0x1e) {
                 if (GetWhState() == WH_STATE_IDLE) {
                     EndWh();
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ENDED;
+                    gTransferSessionState->mState = TRANSFER_STATE_ENDED;
                 }
             }
             return;
-        case CHILD_WAIT_STATE_FINALIZE_ONLY:
+        case TRANSFER_STATE_FINALIZE_ONLY:
             FinalizeWh();
             return;
-        case CHILD_WAIT_STATE_ENDED:
+        case TRANSFER_STATE_ENDED:
             return;
     }
 }
 
-void GetChildWaitStateChange(u8 *stateOut, u8 *changedOut) {
-    *stateOut = gChildWaitSessionState->mState;
-    if (gChildWaitSessionState->mState != gChildWaitSessionState->mPrevState) {
+void GetTransferStateChange(u8 *stateOut, u8 *changedOut) {
+    *stateOut = gTransferSessionState->mState;
+    if (gTransferSessionState->mState != gTransferSessionState->mPrevState) {
         *changedOut = TRUE;
     } else {
         *changedOut = FALSE;
     }
-    gChildWaitSessionState->mPrevState = gChildWaitSessionState->mState;
+    gTransferSessionState->mPrevState = gTransferSessionState->mState;
 }
 
-void *GetChildWaitChildUser(void) {
+void *GetTransferChildUser(void) {
     return MB_CommGetChildUser(1);
 }
 
-void AdvanceChildWaitWhStart(void) {
+void AdvanceTransferWhStart(void) {
     switch (GetWhState()) {
         case WH_STATE_IDLE:
             StartWhChannelSearch();
             return;
         case WH_STATE_MEASURE_CHANNEL:
-            gChildWaitSessionState->mChannel = DecideWhChannel();
-            gChildWaitSessionState->mMultiBootInitFrames = 0;
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_MULTIBOOT_START;
+            gTransferSessionState->mChannel = DecideWhChannel();
+            gTransferSessionState->mMultiBootInitFrames = 0;
+            gTransferSessionState->mState = TRANSFER_STATE_MULTIBOOT_START;
             return;
         case WH_STATE_STOP:
-            gChildWaitSessionState->mMultiBootInitFrames = 0;
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_MULTIBOOT_START;
+            gTransferSessionState->mMultiBootInitFrames = 0;
+            gTransferSessionState->mState = TRANSFER_STATE_MULTIBOOT_START;
             return;
         case WH_STATE_ERROR:
             StartWhResetOrFail();
@@ -268,28 +268,28 @@ void AdvanceChildWaitWhStart(void) {
     }
 }
 
-void InitChildWaitMultiBoot(void) {
-    InitMultiBootParentComm(gChildWaitSessionState->mGameRegistry.mGgid, gChildWaitSessionState->mTgid);
+void InitTransferMultiBoot(void) {
+    InitMultiBootParentComm(gTransferSessionState->mGameRegistry.mGgid, gTransferSessionState->mTgid);
 }
 
-void AdvanceChildWaitMultiBoot(void) {
+void AdvanceTransferMultiBoot(void) {
     switch (GetMultiBootParentState()) {
         case MULTIBOOT_PARENT_STATE_INITIALIZED:
-            StartMultiBootParentFromIdle(&gChildWaitSessionState->mGameRegistry, gChildWaitSessionState->mChannel);
+            StartMultiBootParentFromIdle(&gTransferSessionState->mGameRegistry, gTransferSessionState->mChannel);
             return;
         case MULTIBOOT_PARENT_STATE_ACCEPTING_CHILDREN:
             if (GetMultiBootChildMask(MULTIBOOT_CHILD_MASK_DOWNLOAD_PENDING) != 0) {
-                gChildWaitSessionState->mState = CHILD_WAIT_STATE_CHILD_JOINED;
+                gTransferSessionState->mState = TRANSFER_STATE_CHILD_JOINED;
                 return;
             }
             if (GetMultiBootChildMask(MULTIBOOT_CHILD_MASK_DOWNLOAD_STARTED) != 0 ||
                 GetMultiBootChildMask(MULTIBOOT_CHILD_MASK_SEND_COMPLETE) != 0) {
-                gChildWaitSessionState->mState = CHILD_WAIT_STATE_DOWNLOADING;
+                gTransferSessionState->mState = TRANSFER_STATE_DOWNLOADING;
                 return;
             }
-            if (gChildWaitSessionState->mState == CHILD_WAIT_STATE_CHILD_JOINED) {
+            if (gTransferSessionState->mState == TRANSFER_STATE_CHILD_JOINED) {
                 if (GetMultiBootChildMask(MULTIBOOT_CHILD_MASK_DOWNLOAD_PENDING) == 0) {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_CHILD_LEFT;
+                    gTransferSessionState->mState = TRANSFER_STATE_CHILD_LEFT;
                     return;
                 }
             }
@@ -299,19 +299,19 @@ void AdvanceChildWaitMultiBoot(void) {
                 StartMultiBootBootRequests();
                 return;
             }
-            if ((u8) (gChildWaitSessionState->mState + (256 - CHILD_WAIT_STATE_DOWNLOADING)) <= 1) {
+            if ((u8) (gTransferSessionState->mState + (256 - TRANSFER_STATE_DOWNLOADING)) <= 1) {
                 if (GetMultiBootChildMask(MULTIBOOT_CHILD_MASK_DOWNLOAD_STARTED) == 0) {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_DOWNLOAD_STARTED_NONE;
+                    gTransferSessionState->mState = TRANSFER_STATE_DOWNLOAD_STARTED_NONE;
                     return;
                 }
             }
             break;
         case MULTIBOOT_PARENT_STATE_BOOTED:
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_DATA_CONNECT;
+            gTransferSessionState->mState = TRANSFER_STATE_DATA_CONNECT;
             return;
         case MULTIBOOT_PARENT_STATE_FAILED:
             StartMultiBootEndToIdle();
-            gChildWaitSessionState->mState = CHILD_WAIT_STATE_IDLE;
+            gTransferSessionState->mState = TRANSFER_STATE_IDLE;
             return;
         case MULTIBOOT_PARENT_STATE_ENDED:
             switch (GetWhState()) {
@@ -319,82 +319,82 @@ void AdvanceChildWaitMultiBoot(void) {
                     EndWh();
                     return;
                 case WH_STATE_STOP:
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ERROR;
+                    gTransferSessionState->mState = TRANSFER_STATE_ERROR;
                     return;
                 case WH_STATE_BUSY:
                     break;
                 default:
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ERROR;
+                    gTransferSessionState->mState = TRANSFER_STATE_ERROR;
                     break;
             }
             break;
     }
 }
 
-void StartChildWaitDataConnect(void) {
-    ClearChildWaitSharedEntries();
+void StartTransferDataConnect(void) {
+    ClearTransferSharedEntries();
     SetWhConnectCallback(AcceptMatchingWhChild);
-    gChildWaitSessionState->mState = CHILD_WAIT_STATE_DATA_SHARING;
+    gTransferSessionState->mState = TRANSFER_STATE_DATA_SHARING;
 }
 
-void AdvanceChildWaitDataSharing(void) {
+void AdvanceTransferDataSharing(void) {
     u16 blockNumber;
     s32 blockIndex;
 
     switch (GetWhState()) {
         case WH_STATE_IDLE:
-            StartWhParentConnect(WIRELESS_CONNECT_MODE_DATA_SHARING, gChildWaitSessionState->mTgid + 1,
-                                 gChildWaitSessionState->mChannel);
+            StartWhParentConnect(WIRELESS_CONNECT_MODE_DATA_SHARING, gTransferSessionState->mTgid + 1,
+                                 gTransferSessionState->mChannel);
             break;
         case WH_STATE_CONNECTED:
         case WH_STATE_DATA_SHARING:
         case WH_STATE_KEY_SHARING:
-            blockNumber = gChildWaitSessionState->mBlockNumber;
+            blockNumber = gTransferSessionState->mBlockNumber;
             blockIndex = blockNumber % 16;
-            ExchangeChildWaitSharedEntries(CHILD_WAIT_CODE_NONE, blockNumber,
-                                           gChildWaitSessionState->mRecords[1] + (blockIndex << 6));
-            ReadChildWaitReply();
-            if (gChildWaitSessionState->mState != CHILD_WAIT_STATE_ABORT_FINALIZE) {
-                if (gChildWaitSessionState->mStallCount > CHILD_WAIT_STALL_ABORT_LIMIT) {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
+            ExchangeTransferSharedEntries(TRANSFER_CODE_NONE, blockNumber,
+                                          gTransferSessionState->mRecords[1] + (blockIndex << 6));
+            ReadTransferReply();
+            if (gTransferSessionState->mState != TRANSFER_STATE_ABORT_FINALIZE) {
+                if (gTransferSessionState->mStallCount > TRANSFER_STALL_ABORT_LIMIT) {
+                    gTransferSessionState->mState = TRANSFER_STATE_ABORT_FINALIZE;
                     return;
                 }
-                if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_BLOCK_ACK ||
-                    GetChildWaitReplyCode() == CHILD_WAIT_CODE_BLOCK_ACK_NO_ADVANCE) {
-                    GetChildWaitReplyCode();
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_SHARING_BLOCK_ACKED;
-                } else if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_FINAL_REPLY) {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_FINAL_REPLY;
-                } else if (GetChildWaitReplyCode() == 0xff) {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
-                } else if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_CLOSE_NO_RESTART) {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_NO_RESTART_FINALIZE;
-                } else if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_CLOSE_RESTARTABLE) {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_CLOSE_RESTARTABLE_FINALIZE;
-                } else if (GetChildWaitReplyCode() == 0x70) {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
-                } else if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_NONE) {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_DATA_SHARING;
-                } else if (GetChildWaitReplyCode() == CHILD_WAIT_CODE_HANDSHAKE_ACK) {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_SHARING_HANDSHAKE_ACKED;
+                if (GetTransferReplyCode() == TRANSFER_CODE_BLOCK_ACK ||
+                    GetTransferReplyCode() == TRANSFER_CODE_BLOCK_ACK_NO_ADVANCE) {
+                    GetTransferReplyCode();
+                    gTransferSessionState->mState = TRANSFER_STATE_SHARING_BLOCK_ACKED;
+                } else if (GetTransferReplyCode() == TRANSFER_CODE_FINAL_REPLY) {
+                    gTransferSessionState->mState = TRANSFER_STATE_FINAL_REPLY;
+                } else if (GetTransferReplyCode() == 0xff) {
+                    gTransferSessionState->mState = TRANSFER_STATE_ABORT_FINALIZE;
+                } else if (GetTransferReplyCode() == TRANSFER_CODE_CLOSE_NO_RESTART) {
+                    gTransferSessionState->mState = TRANSFER_STATE_CLOSE_NO_RESTART_FINALIZE;
+                } else if (GetTransferReplyCode() == TRANSFER_CODE_CLOSE_RESTARTABLE) {
+                    gTransferSessionState->mState = TRANSFER_STATE_CLOSE_RESTARTABLE_FINALIZE;
+                } else if (GetTransferReplyCode() == 0x70) {
+                    gTransferSessionState->mState = TRANSFER_STATE_ABORT_FINALIZE;
+                } else if (GetTransferReplyCode() == TRANSFER_CODE_NONE) {
+                    gTransferSessionState->mState = TRANSFER_STATE_DATA_SHARING;
+                } else if (GetTransferReplyCode() == TRANSFER_CODE_HANDSHAKE_ACK) {
+                    gTransferSessionState->mState = TRANSFER_STATE_SHARING_HANDSHAKE_ACKED;
                 } else {
-                    gChildWaitSessionState->mState = CHILD_WAIT_STATE_ERROR;
+                    gTransferSessionState->mState = TRANSFER_STATE_ERROR;
                 }
             }
             break;
     }
 }
 
-void AdvanceChildWaitAfterReply(void) {
-    gChildWaitSessionState->mState = CHILD_WAIT_STATE_FINAL_REPLY_DONE;
+void AdvanceTransferAfterReply(void) {
+    gTransferSessionState->mState = TRANSFER_STATE_FINAL_REPLY_DONE;
 }
 
-BOOL EndChildWaitWh(void) {
+BOOL EndTransferWh(void) {
     int whState;
     whState = GetWhState();
     if (whState == WH_STATE_IDLE) {
         EndWh();
-        gChildWaitSessionState->mState = CHILD_WAIT_STATE_IDLE;
+        gTransferSessionState->mState = TRANSFER_STATE_IDLE;
         return TRUE;
     }
     return FALSE;
@@ -405,83 +405,83 @@ u32 AcceptMatchingWhChild(WirelessMessage *event) {
     if (aid == 0) {
         return 0;
     }
-    gChildWaitSessionState->mRecords[aid - 1] = GetMultiBootChildRecord(aid);
+    gTransferSessionState->mRecords[aid - 1] = GetMultiBootChildRecord(aid);
     return 1;
 }
 
-void ClearChildWaitSharedEntries(void) {
-    MI_CpuFill8(gChildWaitSessionState->mSharedEntries, 0, 0x100);
-    MI_CpuFill8(gChildWaitSessionState, 0, 0x100);
-    gChildWaitSessionState->mSendEntry = &gChildWaitSessionState->mSendEntryStorage;
+void ClearTransferSharedEntries(void) {
+    MI_CpuFill8(gTransferSessionState->mSharedEntries, 0, 0x100);
+    MI_CpuFill8(gTransferSessionState, 0, 0x100);
+    gTransferSessionState->mSendEntry = &gTransferSessionState->mSendEntryStorage;
 }
 
-void ExchangeChildWaitSharedEntries(u16 code, u16 value, u8 *payload) {
+void ExchangeTransferSharedEntries(u16 code, u16 value, u8 *payload) {
     u16 aid;
 
-    if (gChildWaitSessionState->mHandshakeDone == TRUE) {
-        gChildWaitSessionState->mSendEntry->mCode = code;
-        gChildWaitSessionState->mSendEntry->mValue = value;
-        MI_CpuCopy8(payload, gChildWaitSessionState->mSendEntry->mPayload,
-                    sizeof(gChildWaitSessionState->mSendEntry->mPayload));
+    if (gTransferSessionState->mHandshakeDone == TRUE) {
+        gTransferSessionState->mSendEntry->mCode = code;
+        gTransferSessionState->mSendEntry->mValue = value;
+        MI_CpuCopy8(payload, gTransferSessionState->mSendEntry->mPayload,
+                    sizeof(gTransferSessionState->mSendEntry->mPayload));
     } else {
-        gChildWaitSessionState->mStallCount = gChildWaitSessionState->mStallCount + 1;
-        gChildWaitSessionState->mSendEntry->mCode = CHILD_WAIT_CODE_HANDSHAKE_REQUEST;
-        gChildWaitSessionState->mSendEntry->mPayload[0] = gChildWaitSessionState->mHandshakeByte;
+        gTransferSessionState->mStallCount = gTransferSessionState->mStallCount + 1;
+        gTransferSessionState->mSendEntry->mCode = TRANSFER_CODE_HANDSHAKE_REQUEST;
+        gTransferSessionState->mSendEntry->mPayload[0] = gTransferSessionState->mHandshakeByte;
     }
     if (GetWhState() == WH_STATE_DATA_SHARING) {
-        if (StepWhDataSharing(gChildWaitSessionState) == FALSE) {
-            gChildWaitSessionState->mStallCount = gChildWaitSessionState->mStallCount + 4;
+        if (StepWhDataSharing(gTransferSessionState) == FALSE) {
+            gTransferSessionState->mStallCount = gTransferSessionState->mStallCount + 4;
             return;
         }
-        if (gChildWaitSessionState->mHandshakeDone == FALSE) {
-            gChildWaitSessionState->mStallCount = gChildWaitSessionState->mStallCount + 1;
+        if (gTransferSessionState->mHandshakeDone == FALSE) {
+            gTransferSessionState->mStallCount = gTransferSessionState->mStallCount + 1;
         } else {
-            gChildWaitSessionState->mStallCount = 0;
+            gTransferSessionState->mStallCount = 0;
             if (GetWhConnectedMask() != 3) {
-                gChildWaitSessionState->mState = CHILD_WAIT_STATE_ABORT_FINALIZE;
+                gTransferSessionState->mState = TRANSFER_STATE_ABORT_FINALIZE;
                 return;
             }
         }
         for (aid = 0; aid < 2; aid++) {
             u8 *sharedData = GetWhSharedDataAddress(aid);
             if (sharedData != NULL) {
-                MI_CpuCopy8(sharedData, &gChildWaitSessionState->mSharedEntries[aid],
-                            sizeof(gChildWaitSessionState->mSharedEntries[aid]));
-                gChildWaitSessionState->mEntryPresent[aid] = TRUE;
+                MI_CpuCopy8(sharedData, &gTransferSessionState->mSharedEntries[aid],
+                            sizeof(gTransferSessionState->mSharedEntries[aid]));
+                gTransferSessionState->mEntryPresent[aid] = TRUE;
             } else {
-                gChildWaitSessionState->mEntryPresent[aid] = FALSE;
+                gTransferSessionState->mEntryPresent[aid] = FALSE;
             }
         }
     }
 }
 
-void ReadChildWaitReply(void) {
+void ReadTransferReply(void) {
     s32 entryIndex;
-    ChildWaitSessionState *session;
-    ChildWaitSharedEntry *entry;
+    TransferSessionState *session;
+    TransferSharedEntry *entry;
 
     for (entryIndex = 0; entryIndex < 16; entryIndex++) {
-        session = gChildWaitSessionState;
+        session = gTransferSessionState;
         if (session->mEntryPresent[entryIndex] != 0) {
-            entry = GetChildWaitSharedEntry(session, entryIndex);
+            entry = GetTransferSharedEntry(session, entryIndex);
             if (entryIndex == 1) {
                 if (session->mHandshakeDone == TRUE) {
-                    if (entry->mCode != CHILD_WAIT_CODE_BLOCK_ACK) {
+                    if (entry->mCode != TRANSFER_CODE_BLOCK_ACK) {
                         return;
                     }
                     session->mReplyCount = session->mReplyCount + 1;
-                    if ((gChildWaitSessionState->mReplyCount & 1) == 0) {
-                        gChildWaitSessionState->mBlockNumber = gChildWaitSessionState->mBlockNumber + 1;
-                        if (gChildWaitSessionState->mBlockNumber >= CHILD_WAIT_BLOCK_COUNT) {
-                            gChildWaitSessionState->mBlockNumber = 0;
+                    if ((gTransferSessionState->mReplyCount & 1) == 0) {
+                        gTransferSessionState->mBlockNumber = gTransferSessionState->mBlockNumber + 1;
+                        if (gTransferSessionState->mBlockNumber >= TRANSFER_BLOCK_COUNT) {
+                            gTransferSessionState->mBlockNumber = 0;
                         }
                     }
                 } else {
-                    session->mUnused202 = CHILD_WAIT_CODE_HANDSHAKE_REQUEST;
-                    if (entry->mCode == CHILD_WAIT_CODE_HANDSHAKE_ACK) {
-                        gChildWaitSessionState->mHandshakeDone = TRUE;
-                        gChildWaitSessionState->mBlockNumber = 0;
-                        gChildWaitSessionState->mReplyCount = 0;
+                    session->mUnused202 = TRANSFER_CODE_HANDSHAKE_REQUEST;
+                    if (entry->mCode == TRANSFER_CODE_HANDSHAKE_ACK) {
+                        gTransferSessionState->mHandshakeDone = TRUE;
+                        gTransferSessionState->mBlockNumber = 0;
+                        gTransferSessionState->mReplyCount = 0;
                     }
                 }
             }
@@ -489,6 +489,6 @@ void ReadChildWaitReply(void) {
     }
 }
 
-u16 GetChildWaitReplyCode(void) {
-    return gChildWaitSessionState->mSharedEntries[1].mCode;
+u16 GetTransferReplyCode(void) {
+    return gTransferSessionState->mSharedEntries[1].mCode;
 }

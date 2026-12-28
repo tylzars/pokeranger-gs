@@ -94,7 +94,7 @@ void SelectFirstScreenByMode(void) {
         switch (GetMode()) {
             case 0:
                 SetPrimaryMenuPair(0, 1);
-                SetUpdateFunction(SetupJb2Menu);
+                SetUpdateFunction(SetupTopMenu);
                 break;
             case 1:
                 SetPrimaryMenuPair(1, 1);

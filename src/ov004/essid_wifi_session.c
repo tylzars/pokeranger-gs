@@ -98,16 +98,16 @@ s32 InitEssidWiFi(void *(*alloc)(u32), void (*release)(void *)) {
         do {
             OS_ReceiveMessage(&gMessageQueue, &msg, 1);
             switch ((u32) msg) {
-                case EXCHANGE_EVENT_SCAN_ROUND:
-                case EXCHANGE_EVENT_SEARCH_FOUND:
+                case CONNECTION_EVENT_SCAN_ROUND:
+                case CONNECTION_EVENT_SEARCH_FOUND:
                     break;
-                case EXCHANGE_EVENT_STARTUP_DONE:
+                case CONNECTION_EVENT_STARTUP_DONE:
                     return 0;
-                case EXCHANGE_EVENT_SEARCH_STARTED:
-                case EXCHANGE_EVENT_SEARCH_STOPPED:
-                case EXCHANGE_EVENT_CONNECTED:
-                case EXCHANGE_EVENT_CONNECT_FAILED:
-                case EXCHANGE_EVENT_DISCONNECT_FAILED:
+                case CONNECTION_EVENT_SEARCH_STARTED:
+                case CONNECTION_EVENT_SEARCH_STOPPED:
+                case CONNECTION_EVENT_CONNECTED:
+                case CONNECTION_EVENT_CONNECT_FAILED:
+                case CONNECTION_EVENT_DISCONNECT_FAILED:
                 default:
                     running = FALSE;
                     break;
@@ -134,20 +134,20 @@ s32 ReleaseEssidWiFi(void) {
     do {
         OS_ReceiveMessage(&gMessageQueue, &msg, 1);
         switch ((u32) msg) {
-            case EXCHANGE_EVENT_SCAN_ROUND:
-            case EXCHANGE_EVENT_SEARCH_FOUND:
+            case CONNECTION_EVENT_SCAN_ROUND:
+            case CONNECTION_EVENT_SEARCH_FOUND:
                 break;
-            case EXCHANGE_EVENT_CLEANUP_DONE:
+            case CONNECTION_EVENT_CLEANUP_DONE:
                 running = FALSE;
                 result = 0;
                 gEssidFreeFunction(gEssidWorkBuffer);
                 break;
-            case EXCHANGE_EVENT_SEARCH_STARTED:
-            case EXCHANGE_EVENT_SEARCH_STOPPED:
-            case EXCHANGE_EVENT_CONNECTED:
-            case EXCHANGE_EVENT_CONNECT_FAILED:
-            case EXCHANGE_EVENT_CONNECT_TIMEOUT:
-            case EXCHANGE_EVENT_SEARCH_TIMEOUT:
+            case CONNECTION_EVENT_SEARCH_STARTED:
+            case CONNECTION_EVENT_SEARCH_STOPPED:
+            case CONNECTION_EVENT_CONNECTED:
+            case CONNECTION_EVENT_CONNECT_FAILED:
+            case CONNECTION_EVENT_CONNECT_TIMEOUT:
+            case CONNECTION_EVENT_SEARCH_TIMEOUT:
             default:
                 running = FALSE;
                 break;
@@ -168,7 +168,7 @@ s32 DisconnectEssidAndWait(void) {
     if (DisconnectEssid() != FALSE) {
         do {
             OS_ReceiveMessage(&gMessageQueue, &msg, 1);
-            if ((u32) msg == EXCHANGE_EVENT_DISCONNECTED) {
+            if ((u32) msg == CONNECTION_EVENT_DISCONNECTED) {
                 running = FALSE;
                 result = 0;
             } else {
@@ -201,11 +201,11 @@ s32 ScanEssidEntries(EssidEntryList **out) {
     buffer = scan;
     if (StartEssidSearch(NULL, NULL, 0, 0x30bffe) != FALSE) {
         OS_CreateAlarm(&timer);
-        OS_SetAlarm(&timer, 0x3fec42, AlarmSendQueueMessage, EXCHANGE_EVENT_SEARCH_TIMEOUT);
+        OS_SetAlarm(&timer, 0x3fec42, AlarmSendQueueMessage, CONNECTION_EVENT_SEARCH_TIMEOUT);
         do {
             OS_ReceiveMessage(&gMessageQueue, &msg, 1);
             switch ((u32) msg) {
-                case EXCHANGE_EVENT_SEARCH_TIMEOUT:
+                case CONNECTION_EVENT_SEARCH_TIMEOUT:
                     if (endRequested == FALSE) {
                         if (foundEventCount != 0) {
                             count = CopyEssidScanRecords(scan, 0x40);
@@ -216,7 +216,7 @@ s32 ScanEssidEntries(EssidEntryList **out) {
                         endRequested = TRUE;
                     }
                     break;
-                case EXCHANGE_EVENT_SEARCH_FOUND:
+                case CONNECTION_EVENT_SEARCH_FOUND:
                     if (endRequested == FALSE) {
                         if (foundEventCount < 8) {
                             foundEventCount++;
@@ -229,16 +229,16 @@ s32 ScanEssidEntries(EssidEntryList **out) {
                         }
                     }
                     break;
-                case EXCHANGE_EVENT_SEARCH_STOPPED:
+                case CONNECTION_EVENT_SEARCH_STOPPED:
                     running = FALSE;
                     result = 0;
                     break;
-                case EXCHANGE_EVENT_SCAN_ROUND:
-                case EXCHANGE_EVENT_SEARCH_STARTED:
-                case EXCHANGE_EVENT_CONNECT_TIMEOUT:
+                case CONNECTION_EVENT_SCAN_ROUND:
+                case CONNECTION_EVENT_SEARCH_STARTED:
+                case CONNECTION_EVENT_CONNECT_TIMEOUT:
                     break;
-                case EXCHANGE_EVENT_CONNECTED:
-                case EXCHANGE_EVENT_CONNECT_FAILED:
+                case CONNECTION_EVENT_CONNECTED:
+                case CONNECTION_EVENT_CONNECT_FAILED:
                 default:
                     goto cleanup;
             }
@@ -303,22 +303,22 @@ s32 RunEssidMelcoRequest(EssidMelcoRequest *request, EssidEntryList *out) {
     if (StartEssidSearch(NULL, request->mEssid, request->mEssidLength, 0x30bffe) != FALSE) {
         retries = 0;
         OS_CreateAlarm(&timer);
-        OS_SetAlarm(&timer, 0x3fec42, AlarmSendQueueMessage, EXCHANGE_EVENT_CONNECT_TIMEOUT);
+        OS_SetAlarm(&timer, 0x3fec42, AlarmSendQueueMessage, CONNECTION_EVENT_CONNECT_TIMEOUT);
         while (running != 0) {
             OS_ReceiveMessage(&gMessageQueue, (void **) &msg, 1);
             switch (msg) {
-                case EXCHANGE_EVENT_SCAN_ROUND:
-                case EXCHANGE_EVENT_SEARCH_STARTED:
+                case CONNECTION_EVENT_SCAN_ROUND:
+                case CONNECTION_EVENT_SEARCH_STARTED:
                     break;
-                case EXCHANGE_EVENT_CONNECT_TIMEOUT:
+                case CONNECTION_EVENT_CONNECT_TIMEOUT:
                     if (foundHandled == FALSE) {
                         running = FALSE;
                     }
                     break;
-                case EXCHANGE_EVENT_SEARCH_TIMEOUT:
+                case CONNECTION_EVENT_SEARCH_TIMEOUT:
                     (void) msg;
                     break;
-                case EXCHANGE_EVENT_SEARCH_FOUND:
+                case CONNECTION_EVENT_SEARCH_FOUND:
                     if (foundHandled == FALSE) {
                         OS_CancelAlarm(&timer);
                         if (CopyEssidScanRecords(&gMelcoRecord, 1) != 1) {
@@ -335,17 +335,17 @@ s32 RunEssidMelcoRequest(EssidMelcoRequest *request, EssidEntryList *out) {
                         }
                     }
                     break;
-                case EXCHANGE_EVENT_SEARCH_STOPPED:
+                case CONNECTION_EVENT_SEARCH_STOPPED:
                     SetRecordEssidFromRequest(request, &gMelcoRecord);
                     if (ConnectEssidToEntry(&gMelcoRecord, (WCMWepDesc *) gMelcoBlock, flags) == FALSE) {
                         running = FALSE;
                     }
                     break;
-                case EXCHANGE_EVENT_CONNECTED:
+                case CONNECTION_EVENT_CONNECTED:
                     result = 0;
                     running = FALSE;
                     break;
-                case EXCHANGE_EVENT_CONNECT_FAILED:
+                case CONNECTION_EVENT_CONNECT_FAILED:
                     retries++;
                     if (retries < 3) {
                         if (ConnectEssidToEntry(&gMelcoRecord, (WCMWepDesc *) gMelcoBlock, flags) == FALSE) {

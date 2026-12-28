@@ -21,24 +21,24 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-s32 ValueRecordsPAD_DetectFold(void) {
+s32 AossPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
 }
 
-void SetupValueRecords(void) {
-    gValueRecordsFrames = 0;
-    LoadValueRecordsFilesAndSetBgCnt();
+void SetupAoss(void) {
+    gAossFrames = 0;
+    LoadAossFilesAndSetBgCnt();
     LoadHlSetScr();
     ShowSubScreenMessage(WIFI_MSG_CONNECT_AOSS, -1, 0);
     CreateObjectsForMenuPair(2);
     PrintMessage(WIFI_MSG_AOSS_PRESS_BUTTON);
     CreateAnimatedIcon(0);
-    InitValueRecordsRequest();
+    InitAossRequest();
     StartSoundSeq(SOUND_SEQ_WAITING);
-    SetUpdateFunction(StartValueRecordsFadeIn);
+    SetUpdateFunction(StartAossFadeIn);
 }
 
-s32 LoadValueRecordsFilesAndSetBgCnt(void) {
+s32 LoadAossFilesAndSetBgCnt(void) {
     s32 bg2Cnt;
 
     LoadFileToVram("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
@@ -53,181 +53,181 @@ s32 LoadValueRecordsFilesAndSetBgCnt(void) {
     return bg2Cnt;
 }
 
-void StartValueRecordsFadeIn(void) {
+void StartAossFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(1, GX_PLANEMASK_BG0);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateValueRecordsFadeIn);
+    SetUpdateFunction(UpdateAossFadeIn);
 }
 
-void UpdateValueRecordsFadeIn(void) {
+void UpdateAossFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0 &&
         IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0) {
         CreateSlideButtonsForMenuPair(1);
-        SetUpdateFunction(UpdateValueRecordsButtonsIn);
+        SetUpdateFunction(UpdateAossButtonsIn);
     }
 }
 
-void UpdateValueRecordsButtonsIn(void) {
+void UpdateAossButtonsIn(void) {
     if (GetButtonResult() != BUTTON_RESULT_NOT_READY) {
-        gValueRecordsRequestTask = AddTask(TASK_LIST_VBLANK, UpdateValueRecordsDuringRequest, NULL, 0x78);
-        SetUpdateFunction(UpdateValueRecords);
+        gAossRequestTask = AddTask(TASK_LIST_VBLANK, UpdateAossDuringRequest, NULL, 0x78);
+        SetUpdateFunction(UpdateAoss);
     }
 }
 
-void UpdateValueRecords(void) {
-    UpdateValueRecordsInput();
-    UpdateValueRecordsNop();
-    UpdateValueRecordsResult();
-    switch (RunValueRecordsRequestForStatus()) {
-        case VALUE_RECORDS_STATUS_RETRY:
+void UpdateAoss(void) {
+    UpdateAossInput();
+    UpdateAossNop();
+    UpdateAossResult();
+    switch (RunAossRequestForStatus()) {
+        case AOSS_STATUS_RETRY:
             return;
-        case VALUE_RECORDS_STATUS_SUCCEEDED:
-            if (gValueRecordsRequestTask == NULL) {
+        case AOSS_STATUS_SUCCEEDED:
+            if (gAossRequestTask == NULL) {
                 return;
             }
-            gValueRecordsShowNext = 1;
-            RemoveTaskEntryWrapper(TASK_LIST_VBLANK, gValueRecordsRequestTask);
-            gValueRecordsRequestTask = NULL;
-            SetUpdateFunction(UpdateValueRecordsFrames);
+            gAossShowNext = 1;
+            RemoveTaskEntryWrapper(TASK_LIST_VBLANK, gAossRequestTask);
+            gAossRequestTask = NULL;
+            SetUpdateFunction(UpdateAossFrames);
             break;
-        case VALUE_RECORDS_STATUS_FAILED:
-            if (gValueRecordsRequestTask == NULL) {
+        case AOSS_STATUS_FAILED:
+            if (gAossRequestTask == NULL) {
                 return;
             }
             StopSoundSeq();
             CreateMessageBox(WIFI_MSG_AOSS_FAILED, 1, 1, -1, 0);
             StartSoundSeq(SOUND_SEQ_ERROR);
             DisableButtonTouch();
-            RemoveTaskEntryWrapper(TASK_LIST_VBLANK, gValueRecordsRequestTask);
-            gValueRecordsRequestTask = NULL;
-            SetUpdateFunction(UpdateValueRecordsMessageResult);
+            RemoveTaskEntryWrapper(TASK_LIST_VBLANK, gAossRequestTask);
+            gAossRequestTask = NULL;
+            SetUpdateFunction(UpdateAossMessageResult);
             break;
     }
 }
 
-void UpdateValueRecordsInput(void) {
+void UpdateAossInput(void) {
     if (AreKeysPressed(PAD_KEY_B) != FALSE) {
         SetButtonResultIfNone(0);
         return;
     }
-    if (ValueRecordsPAD_DetectFold() == 0) {
+    if (AossPAD_DetectFold() == 0) {
         return;
     }
     SetButtonResultIfNone(0);
 }
 
-void UpdateValueRecordsNop(void) {}
+void UpdateAossNop(void) {}
 
-void UpdateValueRecordsResult(void) {
+void UpdateAossResult(void) {
     TaskEntry *requestTask;
 
     if (GetButtonResult() != 0) {
         return;
     }
-    requestTask = gValueRecordsRequestTask;
+    requestTask = gAossRequestTask;
     if (requestTask == NULL) {
         return;
     }
     RequestTaskRemoval(TASK_LIST_VBLANK, requestTask);
-    gValueRecordsRequestTask = NULL;
+    gAossRequestTask = NULL;
     DisableButtonTouch();
-    SetUpdateFunction(StartValueRecordsCloseWithoutNext);
+    SetUpdateFunction(StartAossCloseWithoutNext);
 }
 
-void StartValueRecordsClose(void) {
+void StartAossClose(void) {
     DisableButtonTouch();
-    if (gValueRecordsRequestTask != NULL) {
-        RemoveTaskEntryWrapper(TASK_LIST_VBLANK, gValueRecordsRequestTask);
+    if (gAossRequestTask != NULL) {
+        RemoveTaskEntryWrapper(TASK_LIST_VBLANK, gAossRequestTask);
     }
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateValueRecordsFadeOut);
+    SetUpdateFunction(UpdateAossFadeOut);
 }
 
-void UpdateValueRecordsFadeOut(void) {
+void UpdateAossFadeOut(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if (fadeSlotBusy == 0) {
         StartSlideButtonsOut();
-        if (gValueRecordsShowNext == 0) {
+        if (gAossShowNext == 0) {
             StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
         }
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                                  GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-        SetUpdateFunction(UpdateValueRecordsRelease);
+        SetUpdateFunction(UpdateAossRelease);
     }
 }
 
-u8 gValueRecordsShowNext;
-u16 gValueRecordsFrames;
-TaskEntry *gValueRecordsRequestTask;
+u8 gAossShowNext;
+u16 gAossFrames;
+TaskEntry *gAossRequestTask;
 
-void UpdateValueRecordsRelease(void) {
+void UpdateAossRelease(void) {
     int checkResult;
     checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
     if ((checkResult == 0) &&
-        (((gValueRecordsShowNext != 0 ||
+        (((gAossShowNext != 0 ||
            (checkResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB), checkResult == 0)) &&
           (checkResult = IsSlideButtonsNotSlidingOut(), checkResult != 0)))) {
-        ReleaseValueRecordsRequest((gValueRecordsShowNext != 0));
+        ReleaseAossRequest((gAossShowNext != 0));
         ReleaseAnimatedIcon();
         ReleaseBgTextCanvasOfScreen(0);
-        if (gValueRecordsShowNext == 0) {
+        if (gAossShowNext == 0) {
             HideSubScreenMessage();
             ClearDispcntBits(1, GX_PLANEMASK_BG0);
         }
         ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-        if (gValueRecordsShowNext == 0) {
+        if (gAossShowNext == 0) {
             SetPrimaryMenuPair(2, 1);
             SetUpdateFunction(SetupWay);
             return;
         }
         SetPrimaryMenuPair(0, 0);
-        SetUpdateFunction(SetupValueRecordsNext);
+        SetUpdateFunction(SetupAossDone);
     }
 }
 
-void UpdateValueRecordsDuringRequest(TaskEntry *task, void *arg) {
+void UpdateAossDuringRequest(TaskEntry *task, void *arg) {
     UpdateKeyTouchInput();
     RunTasksAndRemoveRequested(TASK_LIST_MAIN);
-    UpdateValueRecordsInput();
-    UpdateValueRecordsResult();
+    UpdateAossInput();
+    UpdateAossResult();
 }
 
-void UpdateValueRecordsMessageResult(void) {
+void UpdateAossMessageResult(void) {
     int messageAnswer;
     messageAnswer = GetMessageBoxResult();
     if (messageAnswer == 0) {
         StartSoundSeq(SOUND_SEQ_DECIDE);
         CloseMessageBox();
-        SetUpdateFunction(UpdateValueRecordsMessageClose);
+        SetUpdateFunction(UpdateAossMessageClose);
     }
 }
 
-void UpdateValueRecordsMessageClose(void) {
+void UpdateAossMessageClose(void) {
     int messageOpen;
     messageOpen = IsMessageBoxOpen();
     if (messageOpen == 0) {
-        SetUpdateFunction(StartValueRecordsClose);
+        SetUpdateFunction(StartAossClose);
     }
 }
 
-void UpdateValueRecordsFrames(void) {
-    UpdateValueRecordsInput();
-    UpdateValueRecordsNop();
-    UpdateValueRecordsResult();
-    gValueRecordsFrames = gValueRecordsFrames + 1;
-    if (gValueRecordsFrames >= 0x438) {
+void UpdateAossFrames(void) {
+    UpdateAossInput();
+    UpdateAossNop();
+    UpdateAossResult();
+    gAossFrames = gAossFrames + 1;
+    if (gAossFrames >= 0x438) {
         StopSoundSeq();
-        SetUpdateFunction(StartValueRecordsClose);
+        SetUpdateFunction(StartAossClose);
     }
 }
 
-void StartValueRecordsCloseWithoutNext(void) {
+void StartAossCloseWithoutNext(void) {
     StopSoundSeq();
     StartSoundSeq(SOUND_SEQ_CANCEL);
-    gValueRecordsShowNext = 0;
-    SetUpdateFunction(StartValueRecordsClose);
+    gAossShowNext = 0;
+    SetUpdateFunction(StartAossClose);
 }

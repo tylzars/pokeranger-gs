@@ -2,41 +2,32 @@
 
 #include "types.h"
 
-void SetupTimedMessage(void);
-void LoadTimedMessageFileAndSetBgCnt(void);
-void StartTimedMessageFadeIn(void);
+void SetupTransferCancelled(void);
+void LoadTransferCancelledFileAndSetBgCnt(void);
+void StartTransferCancelledFadeIn(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateTimedMessageFadeIn(void);
+void UpdateTransferCancelledFadeIn(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-void UpdateTimedMessage(void);
-void UpdateTimedMessageNop(void);
-void StartTimedMessageFadeOut(void);
+void UpdateTransferCancelled(void);
+void UpdateTransferCancelledNop(void);
+void StartTransferCancelledFadeOut(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void UpdateTimedMessageRelease(void);
+void UpdateTransferCancelledRelease(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-struct ChildWaitMessageState;
-
-struct ChildWaitMessageState {
-    /* 0 */ u8 mSubScreenShown;
-    /* 1 */ u8 mShowNext;
-};
-
-extern struct ChildWaitMessageState gChildWaitMessageState;
-
-void UpdateTimedMessageFrames(void);
+void UpdateTransferCancelledFrames(void);

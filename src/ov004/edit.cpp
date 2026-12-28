@@ -34,7 +34,7 @@ void CreateEdit(void) {
     s32 secondaryPairSecond;
 
     gEdit = (Edit *) AllocZeroedExpHeapBlock(sizeof(*gEdit), 4);
-    GetSecondaryMenuPair(&secondaryPairFirst, &secondaryPairSecond);
+    GetScreenArgs(&secondaryPairFirst, &secondaryPairSecond);
     if (secondaryPairFirst == 0) {
         CopyApWorkSsid(gEdit->mText);
         gEdit->mCharCount = GetStringLengthWithLimit(gEdit->mText, EDIT_TEXT_MAX_CHARS);
@@ -202,7 +202,7 @@ void UpdateEditKeyboardOut(void) {
         SetUpdateFunction(UpdateEditInvalidMessageResult);
         return;
     }
-    GetSecondaryMenuPair(NULL, &secondaryPairSecond);
+    GetScreenArgs(NULL, &secondaryPairSecond);
     CreateMessageBox(messageIds[secondaryPairSecond], 2, 1, -1, 0);
     SetUpdateFunction(UpdateEditMessageResult);
 }
@@ -217,18 +217,18 @@ void UpdateEditRelease(void) {
     LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
     ClearDispcntBits(1, GX_PLANEMASK_BG0);
     ClearDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    GetSecondaryMenuPair(&secondaryPairFirst, &secondaryPairSecond);
+    GetScreenArgs(&secondaryPairFirst, &secondaryPairSecond);
     if (secondaryPairSecond == 0) {
         SetPrimaryMenuPair(2, 1);
-        SetSecondaryMenuPair(0, secondaryPairFirst);
-        SetUpdateFunction(CreateJb3List);
+        SetScreenArgs(0, secondaryPairFirst);
+        SetUpdateFunction(CreateSettingList);
     } else if (gEdit->mResult == EDIT_RESULT_CANCELED) {
         SetPrimaryMenuPair(0, 1);
-        SetSecondaryMenuPair(1, 0);
+        SetScreenArgs(1, 0);
         SetUpdateFunction(CreateApList);
     } else {
         SetPrimaryMenuPair(0, 0);
-        SetSecondaryMenuPair(0, 1);
+        SetScreenArgs(0, 1);
         SetUpdateFunction(SetupConnectMessage);
     }
     FreeExpHeapBlockAndClearPointer(&gEdit);
@@ -316,7 +316,7 @@ void UpdateEditMessageClose(void) {
         gEdit->mOamEntry->mAttr01 = gEdit->mOamEntry->mAttr01 & OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK;
         SetUpdateFunction(UpdateEditFadeIn);
     } else {
-        GetSecondaryMenuPair(&secondaryPairFirst, NULL);
+        GetScreenArgs(&secondaryPairFirst, NULL);
         storeFuncs[secondaryPairFirst](gEdit->mText);
         SetUpdateFunction(UpdateEditRelease);
     }
@@ -334,11 +334,11 @@ BOOL IsEditTextValid(void) {
     s32 secondaryPairFirst;
     s32 secondaryPairSecond;
 
-    GetSecondaryMenuPair(&secondaryPairFirst, &secondaryPairSecond);
+    GetScreenArgs(&secondaryPairFirst, &secondaryPairSecond);
     if (secondaryPairSecond == 1) {
         ShowSubScreenMessage(WIFI_MSG_WEP_KEY_NEEDED, -1, 0);
     }
-    GetSecondaryMenuPair(&secondaryPairFirst, &secondaryPairSecond);
+    GetScreenArgs(&secondaryPairFirst, &secondaryPairSecond);
     if (secondaryPairFirst == 0) {
         return gEdit->mText[0] != 0;
     }

@@ -11,10 +11,10 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-void SetupLinkMessageNext(void) {
+void SetupTransferDone(void) {
     SetBgPriorities();
     PrintMessage(WIFI_MSG_TRANSFER_DONE);
-    SetUpdateFunction(StartLinkMessageNextFadeIn);
+    SetUpdateFunction(StartTransferDoneFadeIn);
 }
 
 void SetBgPriorities(void) {
@@ -25,36 +25,36 @@ void SetBgPriorities(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void StartLinkMessageNextFadeIn(void) {
+void StartTransferDoneFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateLinkMessageNextFadeIn);
+    SetUpdateFunction(UpdateTransferDoneFadeIn);
 }
 
-void UpdateLinkMessageNextFadeIn(void) {
+void UpdateTransferDoneFadeIn(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
     if (fadeSlotBusy == 0) {
         CreateSlideButtonsForMenuPair(5);
-        SetUpdateFunction(UpdateLinkMessageNextButtonsIn);
+        SetUpdateFunction(UpdateTransferDoneButtonsIn);
     }
 }
 
-void UpdateLinkMessageNextButtonsIn(void) {
+void UpdateTransferDoneButtonsIn(void) {
     if (GetButtonResult() != BUTTON_RESULT_NOT_READY) {
         EnableButtonTouch();
-        SetUpdateFunction(UpdateLinkMessageNext);
+        SetUpdateFunction(UpdateTransferDone);
     }
 }
 
-void UpdateLinkMessageNext(void) {
-    UpdateLinkMessageNextInput();
-    UpdateLinkMessageNextNop();
-    UpdateLinkMessageNextResult();
+void UpdateTransferDone(void) {
+    UpdateTransferDoneInput();
+    UpdateTransferDoneNop();
+    UpdateTransferDoneResult();
 }
 
-void UpdateLinkMessageNextInput(void) {
+void UpdateTransferDoneInput(void) {
     int allKeysPressed;
     allKeysPressed = AreKeysPressed(PAD_KEY_A);
     if (allKeysPressed != 0) {
@@ -62,34 +62,34 @@ void UpdateLinkMessageNextInput(void) {
     }
 }
 
-void UpdateLinkMessageNextNop(void) {}
+void UpdateTransferDoneNop(void) {}
 
-void UpdateLinkMessageNextResult(void) {
+void UpdateTransferDoneResult(void) {
     int buttonResult;
     buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StartSoundSeq(SOUND_SEQ_DECIDE);
-        SetUpdateFunction(StartLinkMessageNextClose);
+        SetUpdateFunction(StartTransferDoneClose);
     }
 }
 
-void StartLinkMessageNextClose(void) {
+void StartTransferDoneClose(void) {
     DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    SetUpdateFunction(UpdateLinkMessageNextFadeOut);
+    SetUpdateFunction(UpdateTransferDoneFadeOut);
 }
 
-void UpdateLinkMessageNextFadeOut(void) {
+void UpdateTransferDoneFadeOut(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if (fadeSlotBusy == 0) {
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 0x3f, 0x40);
         StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x3f, 0x40);
-        SetUpdateFunction(UpdateLinkMessageNextPowerOff);
+        SetUpdateFunction(UpdateTransferDonePowerOff);
     }
 }
 
-void UpdateLinkMessageNextPowerOff(void) {
+void UpdateTransferDonePowerOff(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
     if ((fadeSlotBusy == 0) &&

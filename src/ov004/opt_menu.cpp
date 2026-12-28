@@ -194,20 +194,20 @@ void UpdateOptMenuRelease(void) {
         ClearDispcntBits(0, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         if (gOptMenuEntryChosen == 0) {
             SetPrimaryMenuPair(0, 0);
-            SetUpdateFunction(SetupJb2Menu);
+            SetUpdateFunction(SetupTopMenu);
         } else {
             switch (gOptMenuSelectedIndex) {
                 case OPT_MENU_SELECTED_INFO:
                     SetPrimaryMenuPair(0, 1);
-                    SetUpdateFunction(SetupJb5Info);
+                    SetUpdateFunction(SetupSystemInfo);
                     break;
-                case OPT_MENU_SELECTED_MULTI:
+                case OPT_MENU_SELECTED_ERASE:
                     SetPrimaryMenuPair(0, 1);
-                    SetUpdateFunction(SetupYb5Multi);
+                    SetUpdateFunction(SetupEraseConfirm);
                     break;
-                case OPT_MENU_SELECTED_MESSAGE:
+                case OPT_MENU_SELECTED_TRANSFER:
                     SetPrimaryMenuPair(0, 1);
-                    SetUpdateFunction(SetupOptMenuMessage);
+                    SetUpdateFunction(SetupTransferWarning);
                     break;
             }
         }

@@ -11,21 +11,21 @@
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"
 
-char gValueRecordsNextXb4MultiNscName[20] = "char/xb4Multi.nsc.l";
+char gAossDoneXb4MultiNscName[20] = "char/xb4Multi.nsc.l";
 
-void SetupValueRecordsNext(void) {
-    gValueRecordsNextFrames = 0;
-    LoadValueRecordsNextFileAndSetBgCnt();
+void SetupAossDone(void) {
+    gAossDoneFrames = 0;
+    LoadAossDoneFileAndSetBgCnt();
     LoadHlSetScr();
     PrintMessage(WIFI_MSG_AOSS_COMPLETE);
     StartSoundSeq(SOUND_SEQ_SUCCESS);
-    SetUpdateFunction(StartValueRecordsNextFadeIn);
+    SetUpdateFunction(StartAossDoneFadeIn);
 }
 
-s32 LoadValueRecordsNextFileAndSetBgCnt(void) {
+s32 LoadAossDoneFileAndSetBgCnt(void) {
     s32 bg2Cnt;
 
-    LoadFileToVram(gValueRecordsNextXb4MultiNscName, GX_LoadBG2Scr);
+    LoadFileToVram(gAossDoneXb4MultiNscName, GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
@@ -34,32 +34,32 @@ s32 LoadValueRecordsNextFileAndSetBgCnt(void) {
     return bg2Cnt;
 }
 
-void StartValueRecordsNextFadeIn(void) {
+void StartAossDoneFadeIn(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
     CombineDispcntBits(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
-    SetUpdateFunction(UpdateValueRecordsNextFadeIn);
+    SetUpdateFunction(UpdateAossDoneFadeIn);
 }
 
-void UpdateValueRecordsNextFadeIn(void) {
+void UpdateAossDoneFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) != 0) {
         return;
     }
-    SetUpdateFunction(UpdateValueRecordsNext);
+    SetUpdateFunction(UpdateAossDone);
 }
 
-void UpdateValueRecordsNext(void) {
-    UpdateValueRecordsNextFrames();
-    UpdateValueRecordsNextNop();
+void UpdateAossDone(void) {
+    UpdateAossDoneFrames();
+    UpdateAossDoneNop();
 }
 
-void UpdateValueRecordsNextNop(void) {}
+void UpdateAossDoneNop(void) {}
 
-void StartValueRecordsNextFadeOut(void) {
+void StartAossDoneFadeOut(void) {
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, GX_PLANEMASK_BG0, 8);
     StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN,
                              GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, 8);
-    SetUpdateFunction(UpdateValueRecordsNextRelease);
+    SetUpdateFunction(UpdateAossDoneRelease);
 }
 
-u8 gValueRecordsNextFrames;
+u8 gAossDoneFrames;

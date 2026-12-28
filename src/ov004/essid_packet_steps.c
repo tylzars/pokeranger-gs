@@ -48,7 +48,7 @@ u8 gItemSlots[5][0x80];
 u32 gCrcTable[0x100];
 ParsedItems gParsedItems[2];
 
-s32 RunValueRecordsRequest(ValueRecordsRequest *req) {
+s32 RunAossRequest(AossRequest *req) {
     s32 status;
     s32 ret;
     if (req->mScanRetryLimit == 0 || req->mScanRetryLimit < -1 || req->mScanRetryDelayMs < -1 ||
@@ -63,18 +63,18 @@ s32 RunValueRecordsRequest(ValueRecordsRequest *req) {
         status = -1;
     }
     if (status == -1) {
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
     gRequestPacketBuffer = CallEssidAllocFunction(sizeof(*gRequestPacketBuffer));
     if (gRequestPacketBuffer == NULL) {
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
     ReportStateChange(-1);
-    ret = RunValueRecordsRequestSteps(req);
+    ret = RunAossRequestSteps(req);
     CallEssidFreeFunction(gRequestPacketBuffer);
     ReleaseEssidEntryLists();
     if (gSocketDescriptor != -1) {
@@ -83,7 +83,7 @@ s32 RunValueRecordsRequest(ValueRecordsRequest *req) {
     return ret;
 }
 
-s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
+s32 RunAossRequestSteps(AossRequest *req) {
     PacketTag tags[3];
     EssidMelcoRequest melcoRequest;
     SendPacketScratch sendScratch;
@@ -132,9 +132,9 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
         timeout = 2000;
     }
     InitRequestState(req);
-    if ((gRequestState.mWantedRecordMask & VALUE_RECORD_MASK_KEY_SET_FIRST) != VALUE_RECORD_MASK_KEY_SET_FIRST) {
+    if ((gRequestState.mWantedRecordMask & AOSS_RECORD_MASK_KEY_SET_FIRST) != AOSS_RECORD_MASK_KEY_SET_FIRST) {
         SetErrorCode(ESSID_ERROR_FIRST_RECORD_NOT_WANTED);
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
@@ -146,13 +146,13 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
             gScannedEssidList = NULL;
         }
         if (ScanEssidEntries(&gScannedEssidList) == -1) {
-            req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+            req->mResultCode = AOSS_RESULT_FAILED;
             ReleaseEssidEntryLists();
             return -1;
         }
         result = CheckSingleEssidAossEntry(gScannedEssidList);
         if (result == 4) {
-            req->mResultCode = VALUE_RECORDS_RESULT_SEVERAL_ENTRIES_FOUND;
+            req->mResultCode = AOSS_RESULT_SEVERAL_ENTRIES_FOUND;
             ReleaseEssidEntryLists();
             return -1;
         }
@@ -160,7 +160,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
             break;
         }
         if (retryCount >= scanRetry.mCount) {
-            req->mResultCode = VALUE_RECORDS_RESULT_NO_ENTRY_FOUND;
+            req->mResultCode = AOSS_RESULT_NO_ENTRY_FOUND;
             ReleaseEssidEntryLists();
             return -1;
         }
@@ -170,13 +170,13 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
     ReportStateChange(1);
     FillBytes2(&melcoRequest, 0, sizeof(melcoRequest));
     if (FillEssidAossAndMelcoRequest(&melcoRequest) != 0) {
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
     gRequestedEssidList = CallEssidAllocFunction(0x58);
     if (gRequestedEssidList == NULL) {
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
@@ -184,7 +184,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
     for (retryCount = 0; retryCount < scanRetry.mCount; retryCount++) {
         result = RunEssidMelcoRequest(&melcoRequest, gRequestedEssidList);
         if (result == -1) {
-            req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+            req->mResultCode = AOSS_RESULT_FAILED;
             ReleaseEssidEntryLists();
             return -1;
         }
@@ -196,13 +196,13 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
         EssidSleepWrapper(scanRetry.mDelayMs);
     }
     if (retryCount == scanRetry.mCount) {
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
     if (StartSocketsWithAddress(ESSID_REQUEST_OWN_ADDRESS, 0xffffff00, ESSID_REQUEST_OWN_ADDRESS) != 0) {
         SetErrorCode(ESSID_ERROR_START_SOCKETS);
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
@@ -210,13 +210,13 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
     FillPacketTags(3, tags, req->mMacAddress);
     gSocketDescriptor = OpenSocket(2, 2, 0);
     if (gSocketDescriptor < 0) {
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
     if (SocketReturnArgument(gSocketDescriptor, 0xffff, 1, &value, 4) < 0) {
         SetErrorCode(ESSID_ERROR_SOCKET_OPTION);
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
@@ -225,7 +225,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
     bindAddress.mAddr = SwapBytes32(ESSID_REQUEST_OWN_ADDRESS);
     bindAddress.mPort = PacketSwapBytes16(0x5790);
     if (BindSocket(gSocketDescriptor, &bindAddress, sizeof(bindAddress)) < 0) {
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
@@ -241,13 +241,13 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                 }
                 gSocketDescriptor = -1;
                 if (StopSocketsAndDisconnectEssid() != 0) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
                 gScannedEssidList = CallEssidAllocFunction(sizeof(*gScannedEssidList));
                 if (gScannedEssidList == NULL) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
@@ -258,13 +258,13 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                     }
                     scanResult = ScanEssidEntries(&gScannedEssidList);
                     if (scanResult == -1) {
-                        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                        req->mResultCode = AOSS_RESULT_FAILED;
                         ReleaseEssidEntryLists();
                         return -1;
                     }
                     result = CheckSingleEssidAossEntry(gScannedEssidList);
                     if (result == 4) {
-                        req->mResultCode = VALUE_RECORDS_RESULT_SEVERAL_ENTRIES_FOUND;
+                        req->mResultCode = AOSS_RESULT_SEVERAL_ENTRIES_FOUND;
                         ReleaseEssidEntryLists();
                         return -1;
                     }
@@ -272,7 +272,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                         break;
                     }
                     if (retryCount >= scanRetry.mCount) {
-                        req->mResultCode = VALUE_RECORDS_RESULT_NO_ENTRY_FOUND;
+                        req->mResultCode = AOSS_RESULT_NO_ENTRY_FOUND;
                         ReleaseEssidEntryLists();
                         return -1;
                     }
@@ -280,13 +280,13 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                     retryCount++;
                 }
                 if (scanResult == -1) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
                 gRequestedEssidList = CallEssidAllocFunction(0x58);
                 if (gRequestedEssidList == NULL) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
@@ -294,7 +294,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                 for (retryCount = 0; retryCount < scanRetry.mCount; retryCount++) {
                     result = RunEssidMelcoRequest(&melcoRequest, gRequestedEssidList);
                     if (result == -1) {
-                        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                        req->mResultCode = AOSS_RESULT_FAILED;
                         ReleaseEssidEntryLists();
                         return -1;
                     }
@@ -306,14 +306,14 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                     EssidSleepWrapper(scanRetry.mDelayMs);
                 }
                 if (retryCount == scanRetry.mCount) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
                 addr = GetNextAddressInMask(gRequestState.mDestinationAddress, gRequestState.mAddressMask);
                 if (StartSocketsWithAddress(addr, gRequestState.mAddressMask, addr) != 0) {
                     SetErrorCode(ESSID_ERROR_START_SOCKETS);
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
@@ -321,13 +321,13 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                 ReleaseEssidEntryLists();
                 gSocketDescriptor = OpenSocket(2, 2, 0);
                 if (gSocketDescriptor < 0) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
                 if (SocketReturnArgument(gSocketDescriptor, 0xffff, 1, &value, 4) < 0) {
                     SetErrorCode(ESSID_ERROR_SOCKET_OPTION);
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
@@ -336,14 +336,14 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                 bindAddress.mAddr = SwapBytes32(addr);
                 bindAddress.mPort = PacketSwapBytes16(0x5790);
                 if (BindSocket(gSocketDescriptor, &bindAddress, sizeof(bindAddress)) < 0) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
             }
             if (ReportStateAndSendPacketForMode(step, &sendScratch, tags, gSocketDescriptor) == -1) {
                 SetErrorCode(step + ESSID_ERROR_SEND_FAILED_BASE);
-                req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                req->mResultCode = AOSS_RESULT_FAILED;
                 ReleaseEssidEntryLists();
                 return -1;
             }
@@ -388,7 +388,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                 }
                 gSocketDescriptor = -1;
                 if (StopSocketsAndDisconnectEssid() != 0) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
@@ -400,13 +400,13 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                         gScannedEssidList = NULL;
                     }
                     if (ScanEssidEntries(&gScannedEssidList) == -1) {
-                        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                        req->mResultCode = AOSS_RESULT_FAILED;
                         ReleaseEssidEntryLists();
                         return -1;
                     }
                     result = CheckSingleEssidAossEntry(gScannedEssidList);
                     if (result == 4) {
-                        req->mResultCode = VALUE_RECORDS_RESULT_SEVERAL_ENTRIES_FOUND;
+                        req->mResultCode = AOSS_RESULT_SEVERAL_ENTRIES_FOUND;
                         ReleaseEssidEntryLists();
                         return -1;
                     }
@@ -414,7 +414,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                         break;
                     }
                     if (retryCount >= scanRetry.mCount) {
-                        req->mResultCode = VALUE_RECORDS_RESULT_NO_ENTRY_FOUND;
+                        req->mResultCode = AOSS_RESULT_NO_ENTRY_FOUND;
                         ReleaseEssidEntryLists();
                         return -1;
                     }
@@ -423,7 +423,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                 }
                 gRequestedEssidList = CallEssidAllocFunction(0x58);
                 if (gRequestedEssidList == NULL) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
@@ -431,7 +431,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                 for (retryCount = 0; retryCount < scanRetry.mCount; retryCount++) {
                     result = RunEssidMelcoRequest(&melcoRequest, gRequestedEssidList);
                     if (result == -1) {
-                        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                        req->mResultCode = AOSS_RESULT_FAILED;
                         ReleaseEssidEntryLists();
                         return -1;
                     }
@@ -443,26 +443,26 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                     EssidSleepWrapper(scanRetry.mDelayMs);
                 }
                 if (retryCount == scanRetry.mCount) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
                 if (StartSocketsWithAddress(addr, gRequestState.mAddressMask, addr) != 0) {
                     SetErrorCode(ESSID_ERROR_START_SOCKETS);
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
                 ReleaseEssidEntryLists();
                 gSocketDescriptor = OpenSocket(2, 2, 0);
                 if (gSocketDescriptor < 0) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
                 if (SocketReturnArgument(gSocketDescriptor, 0xffff, 1, &value, 4) < 0) {
                     SetErrorCode(ESSID_ERROR_SOCKET_OPTION);
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
@@ -471,7 +471,7 @@ s32 RunValueRecordsRequestSteps(ValueRecordsRequest *req) {
                 bindAddress.mAddr = SwapBytes32(addr);
                 bindAddress.mPort = PacketSwapBytes16(0x5790);
                 if (BindSocket(gSocketDescriptor, &bindAddress, sizeof(bindAddress)) < 0) {
-                    req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+                    req->mResultCode = AOSS_RESULT_FAILED;
                     ReleaseEssidEntryLists();
                     return -1;
                 }
@@ -499,37 +499,37 @@ cleanup:
     }
     gSocketDescriptor = -1;
     if (StopSocketsAndDisconnectEssid() != 0) {
-        req->mResultCode = VALUE_RECORDS_RESULT_FAILED;
+        req->mResultCode = AOSS_RESULT_FAILED;
         ReleaseEssidEntryLists();
         return -1;
     }
     if (ret != 0) {
         switch (GetErrorCode()) {
             case ESSID_ERROR_NO_VALID_REPLY_ITEM_CHAIN:
-                result = VALUE_RECORDS_RESULT_NO_VALID_REPLY_ITEM_CHAIN;
+                result = AOSS_RESULT_NO_VALID_REPLY_ITEM_CHAIN;
                 break;
             case ESSID_ERROR_NO_VALID_REPLY_WANTED_MASK:
-                result = VALUE_RECORDS_RESULT_NO_VALID_REPLY_WANTED_MASK;
+                result = AOSS_RESULT_NO_VALID_REPLY_WANTED_MASK;
                 break;
             case ESSID_ERROR_NO_VALID_REPLY_FINISH:
-                result = VALUE_RECORDS_RESULT_NO_VALID_REPLY_FINISH;
+                result = AOSS_RESULT_NO_VALID_REPLY_FINISH;
                 break;
             case ESSID_ERROR_REPLY_STATUS_FIRST:
-                result = VALUE_RECORDS_RESULT_REPLY_STATUS_FIRST;
+                result = AOSS_RESULT_REPLY_STATUS_FIRST;
                 break;
             case ESSID_ERROR_REPLY_STATUS_SECOND:
-                result = VALUE_RECORDS_RESULT_REPLY_STATUS_SECOND;
+                result = AOSS_RESULT_REPLY_STATUS_SECOND;
                 break;
             default:
-                result = VALUE_RECORDS_RESULT_FAILED;
+                result = AOSS_RESULT_FAILED;
                 break;
         }
         req->mResultCode = result;
         ReleaseEssidEntryLists();
         return -1;
     }
-    if (CheckAndCopyValueRecordsToRequest(req) != 0) {
-        req->mResultCode = VALUE_RECORDS_RESULT_BAD_RECORDS;
+    if (CheckAndCopyAossRecordsToRequest(req) != 0) {
+        req->mResultCode = AOSS_RESULT_BAD_RECORDS;
         ReleaseEssidEntryLists();
         return -1;
     }
@@ -556,13 +556,13 @@ void ReleaseEssidEntryLists(void) {
     }
 }
 
-void InitRequestState(ValueRecordsRequest *req) {
+void InitRequestState(AossRequest *req) {
     FillBytes2(gSavedTagBytes, 0, 8);
     gErrorCode = ESSID_ERROR_NONE;
     FillBytes2(&gRequestState, 0, 0x1c);
     gRequestState.mItemBytes = req->mItem.mItemBytes;
     gRequestState.mItemLength = req->mItem.mItemLength;
-    gRequestState.mWantedRecordMask = req->mWantedRecordMask & VALUE_RECORD_MASK_ALL;
+    gRequestState.mWantedRecordMask = req->mWantedRecordMask & AOSS_RECORD_MASK_ALL;
     gRequestState.mItemType = req->mItem.mItemType;
     gRequestState.mFoundRecordMask = 0;
     gRequestState.mDestinationAddress = ESSID_REQUEST_DEFAULT_DESTINATION_ADDRESS;
@@ -577,10 +577,10 @@ s32 GetErrorCode(void) {
     return gErrorCode;
 }
 
-s32 CheckAndCopyValueRecordsToRequest(ValueRecordsRequest *request) {
+s32 CheckAndCopyAossRecordsToRequest(AossRequest *request) {
     u8 *recordBytes = request->mRecordBytes;
-    FourValueRecord *firstFourValueRecord = &gParsedItems[0].mFourValueRecord0;
-    FourValueRecord *secondFourValueRecord = &gParsedItems[0].mFourValueRecord1;
+    FourWepKeyRecord *firstWepKeyRecord = &gParsedItems[0].mFourWepKeyRecord0;
+    FourWepKeyRecord *secondWepKeyRecord = &gParsedItems[0].mFourWepKeyRecord1;
     SingleValueRecord *firstSingleValueRecord = &gParsedItems[0].mSingleValueRecord0;
     SingleValueRecord *secondSingleValueRecord = &gParsedItems[0].mSingleValueRecord1;
     if (recordBytes == NULL) {
@@ -588,29 +588,29 @@ s32 CheckAndCopyValueRecordsToRequest(ValueRecordsRequest *request) {
     }
     request->mWantedRecordMask = gRequestState.mWantedRecordMask & gRequestState.mFoundRecordMask;
     FillBytes2(recordBytes, 0, 0x154);
-    if (request->mWantedRecordMask & VALUE_RECORD_MASK_KEY_SET_FIRST) {
-        CopyBytes(recordBytes, firstFourValueRecord->mWepKeys[0], firstFourValueRecord->mValueLength);
-        CopyBytes(recordBytes + 6, firstFourValueRecord->mWepKeys[1], firstFourValueRecord->mValueLength);
-        CopyBytes(recordBytes + 0xc, firstFourValueRecord->mWepKeys[2], firstFourValueRecord->mValueLength);
-        CopyBytes(recordBytes + 0x12, firstFourValueRecord->mWepKeys[3], firstFourValueRecord->mValueLength);
-        if (CheckBytesInRange0x20To0x7f(firstFourValueRecord->mString,
-                                        GetStringLength2(firstFourValueRecord->mString)) != 0) {
+    if (request->mWantedRecordMask & AOSS_RECORD_MASK_KEY_SET_FIRST) {
+        CopyBytes(recordBytes, firstWepKeyRecord->mWepKeys[0], firstWepKeyRecord->mValueLength);
+        CopyBytes(recordBytes + 6, firstWepKeyRecord->mWepKeys[1], firstWepKeyRecord->mValueLength);
+        CopyBytes(recordBytes + 0xc, firstWepKeyRecord->mWepKeys[2], firstWepKeyRecord->mValueLength);
+        CopyBytes(recordBytes + 0x12, firstWepKeyRecord->mWepKeys[3], firstWepKeyRecord->mValueLength);
+        if (CheckBytesInRange0x20To0x7f(firstWepKeyRecord->mString, GetStringLength2(firstWepKeyRecord->mString)) !=
+            0) {
             goto fail;
         }
-        CopyBytes(recordBytes + 0x18, firstFourValueRecord->mString, GetStringLength2(firstFourValueRecord->mString));
+        CopyBytes(recordBytes + 0x18, firstWepKeyRecord->mString, GetStringLength2(firstWepKeyRecord->mString));
     }
-    if (request->mWantedRecordMask & VALUE_RECORD_MASK_KEY_SET_SECOND) {
-        CopyBytes(recordBytes + 0x39, secondFourValueRecord->mWepKeys[0], secondFourValueRecord->mValueLength);
-        CopyBytes(recordBytes + 0x47, secondFourValueRecord->mWepKeys[1], secondFourValueRecord->mValueLength);
-        CopyBytes(recordBytes + 0x55, secondFourValueRecord->mWepKeys[2], secondFourValueRecord->mValueLength);
-        CopyBytes(recordBytes + 0x63, secondFourValueRecord->mWepKeys[3], secondFourValueRecord->mValueLength);
-        if (CheckBytesInRange0x20To0x7f(secondFourValueRecord->mString,
-                                        GetStringLength2(secondFourValueRecord->mString)) != 0) {
+    if (request->mWantedRecordMask & AOSS_RECORD_MASK_KEY_SET_SECOND) {
+        CopyBytes(recordBytes + 0x39, secondWepKeyRecord->mWepKeys[0], secondWepKeyRecord->mValueLength);
+        CopyBytes(recordBytes + 0x47, secondWepKeyRecord->mWepKeys[1], secondWepKeyRecord->mValueLength);
+        CopyBytes(recordBytes + 0x55, secondWepKeyRecord->mWepKeys[2], secondWepKeyRecord->mValueLength);
+        CopyBytes(recordBytes + 0x63, secondWepKeyRecord->mWepKeys[3], secondWepKeyRecord->mValueLength);
+        if (CheckBytesInRange0x20To0x7f(secondWepKeyRecord->mString, GetStringLength2(secondWepKeyRecord->mString)) !=
+            0) {
             goto fail;
         }
-        CopyBytes(recordBytes + 0x71, secondFourValueRecord->mString, GetStringLength2(secondFourValueRecord->mString));
+        CopyBytes(recordBytes + 0x71, secondWepKeyRecord->mString, GetStringLength2(secondWepKeyRecord->mString));
     }
-    if (request->mWantedRecordMask & VALUE_RECORD_MASK_SINGLE_VALUE_FIRST) {
+    if (request->mWantedRecordMask & AOSS_RECORD_MASK_SINGLE_VALUE_FIRST) {
         if (CheckBytesInRange0x20To0x7f(firstSingleValueRecord->mValue, firstSingleValueRecord->mValueLength - 1) !=
             0) {
             goto fail;
@@ -623,7 +623,7 @@ s32 CheckAndCopyValueRecordsToRequest(ValueRecordsRequest *request) {
         CopyBytes(recordBytes + 0xd2, firstSingleValueRecord->mString,
                   GetStringLength2(firstSingleValueRecord->mString));
     }
-    if (request->mWantedRecordMask & VALUE_RECORD_MASK_SINGLE_VALUE_SECOND) {
+    if (request->mWantedRecordMask & AOSS_RECORD_MASK_SINGLE_VALUE_SECOND) {
         if (CheckBytesInRange0x20To0x7f(secondSingleValueRecord->mValue, secondSingleValueRecord->mValueLength - 1) !=
             0) {
             goto fail;
@@ -636,7 +636,7 @@ s32 CheckAndCopyValueRecordsToRequest(ValueRecordsRequest *request) {
         CopyBytes(recordBytes + 0x133, secondSingleValueRecord->mString,
                   GetStringLength2(secondSingleValueRecord->mString));
     }
-    request->mResultCode = VALUE_RECORDS_RESULT_OK;
+    request->mResultCode = AOSS_RESULT_OK;
     return 0;
 fail:
     FillBytes2(recordBytes, 0, 0x154);
@@ -1019,7 +1019,7 @@ u32 ReadLittleEndianValue(const u8 *bytes, s32 count) {
     return value;
 }
 
-s32 ParseFourValueItems(PacketItem *container, FourValueRecord *record) {
+s32 ParseFourWepKeyItems(PacketItem *container, FourWepKeyRecord *record) {
     PacketItem *item = (PacketItem *) container->mValue;
     u32 length;
     while (1) {
@@ -1178,20 +1178,20 @@ s32 FindItemAndParseSubItems(s32 index, PacketItem *item, s32 remaining, ParsedI
     do {
         switch (item->mType) {
             case GROUP_SUB_ITEM_WEP_KEYS_5_BYTES:
-                result = ParseFourValueItems(item, &parsed->mFourValueRecord0);
-                foundMask |= VALUE_RECORD_MASK_KEY_SET_FIRST;
+                result = ParseFourWepKeyItems(item, &parsed->mFourWepKeyRecord0);
+                foundMask |= AOSS_RECORD_MASK_KEY_SET_FIRST;
                 break;
             case GROUP_SUB_ITEM_WEP_KEYS_13_BYTES:
-                result = ParseFourValueItems(item, &parsed->mFourValueRecord1);
-                foundMask |= VALUE_RECORD_MASK_KEY_SET_SECOND;
+                result = ParseFourWepKeyItems(item, &parsed->mFourWepKeyRecord1);
+                foundMask |= AOSS_RECORD_MASK_KEY_SET_SECOND;
                 break;
             case GROUP_SUB_ITEM_SINGLE_VALUE_RECORD0:
                 result = ParseSingleValueItems(item, &parsed->mSingleValueRecord0);
-                foundMask |= VALUE_RECORD_MASK_SINGLE_VALUE_FIRST;
+                foundMask |= AOSS_RECORD_MASK_SINGLE_VALUE_FIRST;
                 break;
             case GROUP_SUB_ITEM_SINGLE_VALUE_RECORD1:
                 result = ParseSingleValueItems(item, &parsed->mSingleValueRecord1);
-                foundMask |= VALUE_RECORD_MASK_SINGLE_VALUE_SECOND;
+                foundMask |= AOSS_RECORD_MASK_SINGLE_VALUE_SECOND;
                 break;
             case GROUP_SUB_ITEM_SLOT_BYTES:
                 result = CopyFirstItemValueIfSlotBytes(item, slotBytes);

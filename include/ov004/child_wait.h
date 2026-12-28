@@ -2,26 +2,28 @@
 
 #include "types.h"
 
-BOOL ChildWaitPAD_DetectFold(void);
-void SetupChildWait(void);
-void LoadChildWaitFileAndSetBgCnt(void);
-void StartChildWaitFadeIn(void);
-void UpdateChildWaitFadeIn(void);
-void UpdateChildWaitButtonsIn(void);
-void UpdateChildWait(void);
-void UpdateChildWaitInput(void);
-void UpdateChildWaitNop(void);
-void UpdateChildWaitResult(void);
+BOOL TransferWaitPAD_DetectFold(void);
+void SetupTransferWait(void);
+void LoadTransferWaitFileAndSetBgCnt(void);
+void StartTransferWaitFadeIn(void);
+void UpdateTransferWaitFadeIn(void);
+void UpdateTransferWaitButtonsIn(void);
+void UpdateTransferWait(void);
+void UpdateTransferWaitInput(void);
+void UpdateTransferWaitNop(void);
+void UpdateTransferWaitResult(void);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void StartChildWaitClose(void);
-void UpdateChildWaitFadeOut(void);
-void UpdateChildWaitRelease(void);
-void ChildWaitResultCallback(int eventCode);
+void StartTransferWaitClose(void);
+void UpdateTransferWaitFadeOut(void);
+void UpdateTransferWaitRelease(void);
+void TransferWaitResultCallback(int eventCode);
 
 #ifdef __cplusplus
 }
 #endif
+
+extern u8 gTransferWaitResult;
