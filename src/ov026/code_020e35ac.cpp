@@ -213,7 +213,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
 }
 
 void CMultiPlayTradeScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(0x1f);
+    GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
     SetSealInfoVisiblePlanes(&mSealInfo);
 }
 
@@ -503,11 +503,11 @@ BOOL CMultiPlayTradeScene::SelectMember(s32 memberIndex, s32 redrawsSealInfo) {
             if (clearsCursor != FALSE) {
                 ClearCursor();
             }
-            GX_SetVisiblePlane(0x1f);
+            GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 3, 0xe, 9, 7);
         } else {
             SetCursor(selectedIndex);
-            GX_SetVisiblePlane(0x1d);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
         }
         RefreshView(redrawsSealInfo);

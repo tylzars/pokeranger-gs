@@ -15,6 +15,7 @@
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CPlayerSelectScene::CPlayerSelectScene() {
     mSelectedIndex = -1;
@@ -31,14 +32,14 @@ void CPlayerSelectScene::InitGraphics() {
     gDisplaySystem.InitPalettePool(0x20);
     GX_SetBankForBG(VRAM_BANK_D);
     GX_SetBankForOBJ(VRAM_BANK_E);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0x400;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
-    GX_SetVisiblePlane(0x7);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2);
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_MENU, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 3, 0xd, 0x1d, 2);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
@@ -46,7 +47,7 @@ void CPlayerSelectScene::InitGraphics() {
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetVisiblePlane(2);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG1);
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     *(vu16 *) HW_BG_PLTT = 0;
@@ -108,7 +109,8 @@ void CPlayerSelectScene::CreateActors() {
     i = 0;
     row = gPlayerSelectActors;
     for (; i < 9; i++) {
-        actorData = mActorDataManage.FindOrLoadData(row->mFileId, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+        actorData = mActorDataManage.FindOrLoadData(row->mFileId, 0xffff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS,
+                                                    0, 0, 0, 0, 0, 0);
         actor = AddActor(NULL, TRUE);
         actor->SetData(actorData, NULL);
         actor->SetAnim(row->mAnim, 0);

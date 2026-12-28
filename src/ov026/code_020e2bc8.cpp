@@ -21,7 +21,7 @@ CMultiPlaySealInfo::CMultiPlaySealInfo() : mMenuManager(NULL) {
 CMultiPlaySealInfo::~CMultiPlaySealInfo() {}
 
 void SetSealInfoVisiblePlanes(void *sealInfo) {
-    GXS_SetVisiblePlane(0x1f);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_ALL);
 }
 
 void CMultiPlaySealInfo::Init(MenuManager *menuManager, s32 *memberAids, s32 memberCount) {

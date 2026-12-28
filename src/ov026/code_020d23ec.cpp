@@ -54,10 +54,10 @@ void CMultiPlayQuestDictionaryScene::SetupVram() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E | VRAM_BANK_F | VRAM_BANK_G);
     GX_SetBankForLCDC(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     GX_SetBankForSubBG(VRAM_BANK_C);
     GX_SetBankForSubOBJ(VRAM_BANK_D);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
 }
 
 void CMultiPlayQuestDictionaryScene::SetSubBgControls() {
@@ -88,7 +88,7 @@ void CMultiPlayQuestDictionaryScene::SetSubBgControls() {
 }
 
 void CMultiPlayQuestDictionaryScene::SetVisiblePlanes() {
-    GXS_SetVisiblePlane(0x18);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
 }
 
 void CMultiPlayQuestDictionaryScene::LoadMenuResource() {
@@ -362,9 +362,9 @@ void CMultiPlayQuestDictionaryScene::Draw() {
 void CMultiPlayQuestDictionaryScene::UpdateMenu() {
     if (mNeedsRedraw != FALSE) {
         if (mState == DICTIONARY_STATE_LIST) {
-            GX_SetVisiblePlane(0x17);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
         } else {
-            GX_SetVisiblePlane(0x18);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
         }
         PrintStateLabels();
         mMenuManager.SetButtonAnimation(0, 0, 0);

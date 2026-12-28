@@ -3,6 +3,7 @@
 #include "main/code_02056bc8.h"
 #include "main/code_0206149c.h"
 #include "main/code_02023f64.h"
+#include "actor_load_flags.h"
 
 CWaterEnemyObject *FindWaterEnemyObject(s32 enemyId) {
     return (CWaterEnemyObject *) gWaterContextObject.mEnemyObjectManage->FindActor(enemyId | 0x10000000);
@@ -96,7 +97,7 @@ s32 LoadWaterActorDataSyscall(s32 *args) {
     dataId = *args;
     dataManage = &gWaterContextObject.mActorDataManage;
     if (dataManage) {
-        dataManage->FindOrLoadData(dataId, 0xff, 5, 0, 0, 0, 0, 0, 0);
+        dataManage->FindOrLoadData(dataId, 0xff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }

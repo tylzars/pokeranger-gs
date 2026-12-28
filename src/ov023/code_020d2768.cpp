@@ -9,6 +9,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CWaterInfoState gWaterInfoState;
 
@@ -19,8 +20,10 @@ void CWaterInfoState::Enter(CWaterContext *context) {
     const char *message;
 
     context->mEnableFlags = 0;
-    GXS_SetVisiblePlane(1);
-    mActor.SetData(context->mActorDataManage.FindOrLoadData(FILE_WATER_INFO_ACTOR, 0xffff, 5, 0, 0, 0, 0, 0, 0), NULL);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    mActor.SetData(context->mActorDataManage.FindOrLoadData(
+                       FILE_WATER_INFO_ACTOR, 0xffff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0),
+                   NULL);
     mActor.Enable();
     context->mBackground.Reset();
     context->LoadMessageFile(MESSAGE_FILE_SIGN_INPUT);
@@ -42,7 +45,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
         PrintCenteredMessage(1, 0x50, 6);
         mActor.SetAnim(2, 0);
         mActor.SetPositionXY(0x50000, 0x80000);
-        GX_SetVisiblePlane(3);
+        GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1);
         mNextVisiblePlanes = 5;
     } else {
         message = messageFiles->GetMessage(MESSAGE_FILE_SIGN_INPUT, 5);
@@ -53,7 +56,7 @@ void CWaterInfoState::Enter(CWaterContext *context) {
         PrintCenteredMessage(1, 0x10, 4);
         mActor.SetAnim(1, 0);
         mActor.SetPositionXY(0x60000, 0x70000);
-        GX_SetVisiblePlane(5);
+        GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2);
         mNextVisiblePlanes = 3;
     }
     *(vu16 *) HW_BG_PLTT = 0;
@@ -98,7 +101,7 @@ void CWaterInfoState::Proc(CWaterContext *context, s32 frames) {
                     mState = WATER_INFO_STATE_START_FADE_OUT;
                 } else {
                     mWaitFrames = 0;
-                    GX_SetVisiblePlane(8);
+                    GX_SetVisiblePlane(VISIBLE_PLANE_BG3);
                     mState = WATER_INFO_STATE_SHOW_INFO_TEXT;
                 }
             }
@@ -121,8 +124,8 @@ void CWaterInfoState::Proc(CWaterContext *context, s32 frames) {
         case WATER_INFO_STATE_FADE_OUT:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 if (context->mProgress == WATER_PROGRESS_START) {
-                    GX_SetVisiblePlane(1);
-                    GXS_SetVisiblePlane(8);
+                    GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
+                    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3);
                     context->mNextState = WATER_STATE_EVENT;
                 } else if (context->mNextSceneId < 0) {
                     context->mNextSceneId = SCENE_ID_SKY_TO_FIELD;

@@ -9,6 +9,7 @@
 #include "code_02079c48.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CSignMemoOverwriteState gSignMemoOverwriteState;
 
@@ -18,7 +19,7 @@ void CSignMemoOverwriteState::Enter(CSignMemoContext *context) {
     GX_ResetBankForSubBG();
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubOBJ(VRAM_BANK_D);
-    GXS_SetVisiblePlane(0x10);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
     CSignMemoInputState::Enter(context);
     mCaptureBank = 2;
     gSaveData.SetSaveValue(0xf, gSignMemoParamTable.GetSignMode(context->mSignIndex));
@@ -50,7 +51,7 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             mLine.RefreshCenterOffset();
             LoadResultScreenMap();
             PrintResultTexts();
-            GX_SetVisiblePlane(0x7);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2);
             GX_ResetBankForSubBG();
             GX_SetBankForLCDC(VRAM_BANK_C);
             mCaptureFlags |= 1;
@@ -63,8 +64,8 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             }
             GX_SetBankForSubBG(VRAM_BANK_C);
             (mActorManage.GetActor(1))->Disable();
-            GX_SetVisiblePlane(0x19);
-            GXS_SetVisiblePlane(0x4);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+            GXS_SetVisiblePlane(VISIBLE_PLANE_BG2);
             gFieldCaptureLine.mColor = 0x7fff;
             fader->StartFadeIn(0, 0xf, 1);
             fader->StartFadeIn(1, 0xf, 1);
@@ -105,7 +106,7 @@ void CSignMemoOverwriteState::Proc(CSignMemoContext *context, s32 elapsed) {
             if (fader->IsFading(0) != 0) {
                 return;
             }
-            GXS_SetVisiblePlane(0x10);
+            GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
             mSignRecognizer->DiscardStroke();
             (mActorManage.GetActor(1))->Enable();
             fader->StartFadeIn(0, 0xf, 1);
@@ -139,7 +140,8 @@ void CSignMemoOverwriteState::InitLines(CSignMemoContext *context) {
     struct ActorData *lineData;
     s32 signIndex;
 
-    lineData = context->mActorDataManage.FindOrLoadData(FILE_FIELD_CAPTURE_LINE_ACTOR, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    lineData = context->mActorDataManage.FindOrLoadData(
+        FILE_FIELD_CAPTURE_LINE_ACTOR, 0xff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     mOldLine.Reset();
     mOldLine.SetData(lineData);
     mOldLine.mScale = 0x666;

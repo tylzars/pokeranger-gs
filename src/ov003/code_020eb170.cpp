@@ -6,6 +6,7 @@
 #include "main/code_02003060.h"
 #include "ov003/code_020da4c8.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 static inline CCaptureActor *FindPokemonWrapper(s32 pokemonManage, s32 index) {
     return ((CCapturePokemonManage *) pokemonManage)->FindPokemon(index);
@@ -329,14 +330,17 @@ BOOL CapturePartyAssistManage::SetupEffectActors() {
     if (mIsEffectReady != FALSE) {
         return TRUE;
     }
-    if (mActorDataManage->FindData(FILE_CAPTURED_EFFECT_ACTOR, 0xff, 0x45) == NULL) {
+    if (mActorDataManage->FindData(FILE_CAPTURED_EFFECT_ACTOR, 0xff,
+                                   ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS) == NULL) {
         return FALSE;
     }
-    shadowData = mActorDataManage->FindData(FILE_SHADOW_ACTOR, 1, 0x45);
+    shadowData = mActorDataManage->FindData(FILE_SHADOW_ACTOR, 1,
+                                            ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
     if (shadowData == NULL) {
         return FALSE;
     }
-    hitData = mActorDataManage->FindData(FILE_CAPTURE_HIT_EFFECT_ACTOR, 0xff, 0x45);
+    hitData = mActorDataManage->FindData(FILE_CAPTURE_HIT_EFFECT_ACTOR, 0xff,
+                                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
     if (hitData == NULL) {
         return FALSE;
     }

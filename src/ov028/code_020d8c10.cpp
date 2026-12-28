@@ -15,7 +15,7 @@ void CDemoWaterState::Enter(CDemoContext *contextParam) {
     mMap.SetSortKeys(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     visiblePlanes = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(visiblePlanes | 2);
+    GX_SetVisiblePlane(visiblePlanes | VISIBLE_PLANE_BG1);
     context->mFlags = context->mFlags | DEMO_FLAG_KEEP_STREAM;
     context->mScriptPlayer.StartFunction((s8 *) "water_scene");
     mState = DEMO_WATER_STATE_SCRIPT;

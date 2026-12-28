@@ -11,6 +11,7 @@
 #include "code_0206cc18.h"
 #include "sound_ids.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 typedef enum { GX_BG_COLORMODE_16 = 0, GX_BG_COLORMODE_256 = 1 } GXBGColorMode;
 
@@ -875,7 +876,8 @@ void InitSkyPlayer(CSkyPlayer *actor, SkyCamera *camera, CActorDataManage *actor
     CSkyContext *context;
 
     actor->mIsVariant = (gSkyStartParams.mPlayerKind & 1) != 0;
-    actor->RequestData(actorDataManage, gSkyPlayerActorDataIds[gSkyStartParams.mPlayerKind], -0x100, 5);
+    actor->RequestData(actorDataManage, gSkyPlayerActorDataIds[gSkyStartParams.mPlayerKind], -0x100,
+                       ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     actor->mFlags = 0;
     actor->StartAnimSequence(0);
     actor->mCamera = camera;
@@ -1131,7 +1133,8 @@ void CSkyPlayer::UpdateHitTimer() {
 void CSkyPlayer::StartHitEffect() {
     struct ActorData *data;
 
-    data = gCurrentSkyContext->mActorDataManage.FindData(FILE_SKY_PLAYER_HIT_EFFECT_ACTOR, -1, 5);
+    data = gCurrentSkyContext->mActorDataManage.FindData(FILE_SKY_PLAYER_HIT_EFFECT_ACTOR, -1,
+                                                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     if (data == NULL) {
         return;
     }

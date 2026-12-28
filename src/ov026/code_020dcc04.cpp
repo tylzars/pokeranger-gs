@@ -16,6 +16,7 @@
 #include "code_02079c48.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 // CMultiPlayQuestStartScene::mState
 #define QUEST_START_STATE_START 0
@@ -117,11 +118,11 @@ void CMultiPlayQuestStartScene::SetupVram() {
     GX_SetBankForBG(VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
 }
 
 void CMultiPlayQuestStartScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(0x19);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
 }
 
 void CMultiPlayQuestStartScene::LoadMenuResource() {
@@ -171,7 +172,8 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     }
     for (s32 i = 0; i < mMemberCount; i++) {
         struct ActorData *actorData = mActorDataManage.FindOrLoadData(
-            mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac, 0x21, 0x2c, 0, 0, 0, 0, 0, 0);
+            mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? 0x6a1 : 0x6ac, 0x21,
+            ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);
         mMemberActors[i]->SetAnim(1, 0);

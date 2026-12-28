@@ -38,7 +38,7 @@ void CFieldMenuScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -70,7 +70,7 @@ void CFieldMenuScene::InitGraphics() {
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(0x1d);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     InitPartyListSubScreen(&mPartyList);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     OS_WaitVBlankIntr();
@@ -259,7 +259,7 @@ s32 CFieldMenuScene::Update() {
             case FIELD_MENU_ITEM_PLAYER_STATUS:
                 mMenuManager.QueueScreenCopy(0, 1);
                 mMenuManager.ClearLabel(0, 11, 0);
-                mMenuManager.PrintLabelText(0, 11, messages->GetMessage(0x010000e5, 1), 43, 2, 1, 1, FALSE);
+                mMenuManager.PrintLabelText(0, 11, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 1), 43, 2, 1, 1, FALSE);
                 mMenuManager.MoveComponentByTwin(0, 1, 1, 2);
                 mMenuManager.MoveComponentByTwin(0, 2, 1, 2);
                 mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
@@ -269,7 +269,7 @@ s32 CFieldMenuScene::Update() {
             case FIELD_MENU_ITEM_RELEASE:
                 mMenuManager.QueueScreenCopy(0, 3);
                 mMenuManager.ClearLabel(0, 12, 0);
-                mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x010000e5, 3), 41, 2, 1, 1, FALSE);
+                mMenuManager.PrintLabelText(0, 12, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 3), 41, 2, 1, 1, FALSE);
                 mMenuManager.MoveComponentByTwin(0, 3, 1, 2);
                 mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                 sound->StartSeqArc(SE_MEN_OPEN_01);
@@ -279,7 +279,8 @@ s32 CFieldMenuScene::Update() {
                 if (mCanOpenStylerCustom) {
                     mMenuManager.QueueScreenCopy(0, 5);
                     mMenuManager.ClearLabel(0, 13, 0);
-                    mMenuManager.PrintLabelText(0, 13, messages->GetMessage(0x010000e5, 2), 41, 2, 1, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 13, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 2), 41, 2, 1, 1,
+                                                FALSE);
                     mMenuManager.MoveComponentByTwin(0, 4, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
@@ -293,7 +294,8 @@ s32 CFieldMenuScene::Update() {
                 if (mCanOpenSignMemo) {
                     mMenuManager.QueueScreenCopy(0, 7);
                     mMenuManager.ClearLabel(0, 14, 0);
-                    mMenuManager.PrintLabelText(0, 14, messages->GetMessage(0x010000e5, 9), 41, 2, 1, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 14, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 9), 41, 2, 1, 1,
+                                                FALSE);
                     mMenuManager.MoveComponentByTwin(0, 5, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
@@ -306,7 +308,8 @@ s32 CFieldMenuScene::Update() {
                 if (mCanOpenQuest) {
                     mMenuManager.QueueScreenCopy(0, 9);
                     mMenuManager.ClearLabel(0, 15, 0);
-                    mMenuManager.PrintLabelText(0, 15, messages->GetMessage(0x010000e5, 4), 41, 2, 1, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 15, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 4), 41, 2, 1, 1,
+                                                FALSE);
                     mMenuManager.MoveComponentByTwin(0, 6, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
@@ -319,7 +322,8 @@ s32 CFieldMenuScene::Update() {
                 if (mCanOpenBrowser) {
                     mMenuManager.QueueScreenCopy(0, 11);
                     mMenuManager.ClearLabel(0, 16, 0);
-                    mMenuManager.PrintLabelText(0, 16, messages->GetMessage(0x010000e5, 5), 41, 2, 1, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 16, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 5), 41, 2, 1, 1,
+                                                FALSE);
                     mMenuManager.MoveComponentByTwin(0, 7, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     gSaveData.SetSceneArg(0, 0);
@@ -333,7 +337,8 @@ s32 CFieldMenuScene::Update() {
                 if (mCanOpenMap) {
                     mMenuManager.QueueScreenCopy(0, 13);
                     mMenuManager.ClearLabel(0, 17, 0);
-                    mMenuManager.PrintLabelText(0, 17, messages->GetMessage(0x010000e5, 6), 41, 2, 1, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 17, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 6), 41, 2, 1, 1,
+                                                FALSE);
                     mMenuManager.MoveComponentByTwin(0, 8, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     gSaveData.SetSceneArg(0, 0);
@@ -347,7 +352,8 @@ s32 CFieldMenuScene::Update() {
                 if (mCanOpenDictionary) {
                     mMenuManager.QueueScreenCopy(0, 15);
                     mMenuManager.ClearLabel(0, 18, 0);
-                    mMenuManager.PrintLabelText(0, 18, messages->GetMessage(0x010000e5, 7), 41, 2, 1, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 18, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 7), 41, 2, 1, 1,
+                                                FALSE);
                     mMenuManager.MoveComponentByTwin(0, 9, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
@@ -360,7 +366,8 @@ s32 CFieldMenuScene::Update() {
                 if (mCanSuspend) {
                     mMenuManager.QueueScreenCopy(0, 17);
                     mMenuManager.ClearLabel(0, 19, 0);
-                    mMenuManager.PrintLabelText(0, 19, messages->GetMessage(0x010000e5, 8), 41, 7, 1, 1, FALSE);
+                    mMenuManager.PrintLabelText(0, 19, messages->GetMessage(MESSAGE_FILE_MAIN_MENU, 8), 41, 7, 1, 1,
+                                                FALSE);
                     mMenuManager.MoveComponentBy(0, 10, 0, 1);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_FIELD_MENU_SUSPEND;

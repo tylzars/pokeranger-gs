@@ -1,5 +1,6 @@
 #include "ov003/code_0210aa8c.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CSkyActorIcon::CSkyActorIcon() {
     for (s32 i = 0; i < 2; i++) {
@@ -100,7 +101,8 @@ void CSkyActorIcon::Update(s32 elapsedFrames) {
         return;
     }
     if (mIcons[0].mData == NULL &&
-        (data = mActorDataManage->FindData(kind + FILE_ACTOR_ICON_ACTOR_FIRST, -1, 5)) != NULL) {
+        (data = mActorDataManage->FindData(kind + FILE_ACTOR_ICON_ACTOR_FIRST, -1,
+                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS)) != NULL) {
         mIcons[0].SetData(data, NULL);
         firstIcon = &mIcons[0];
         firstIcon->SetAnim(1, 0);

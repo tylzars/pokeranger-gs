@@ -17,9 +17,9 @@ void CDemoLogoState::Enter(CDemoContext *context) {
     *(vu16 *) HW_BG_PLTT = 0x7fff;
     context->mShowsLowerHalf = FALSE;
     context->mFlags = context->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
-    GXS_SetVisiblePlane(0x2);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG1);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GX_SetVisiblePlane(0x3);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1);
     context->StartBackup(1, FALSE, TRUE);
     fadeMode = GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT) > 0 ? 2 : 1;
     gScreenFaders.StartFadeIn(0, 0x1e, fadeMode);

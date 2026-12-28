@@ -6,6 +6,7 @@
 #include "main/code_0201c000.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "actor_load_flags.h"
 
 CFieldChargeState::CFieldChargeState() {}
 
@@ -117,8 +118,8 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             break;
         case CHARGE_STATE_LOAD:
             ResetActorDataLoader(&mActorDataLoader);
-            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x38, 5, 0, 0, 0, 0, 0,
-                                           0) != FALSE) {
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x38,
+                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0) != FALSE) {
                 mState = CHARGE_STATE_WAIT_LOAD;
             }
             break;

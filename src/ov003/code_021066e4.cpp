@@ -11,6 +11,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 struct CapturePokemonParam;
 
@@ -62,7 +63,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     skyContext->mEnvEffectManage->mSpeed = 0x1000;
     CActorManage::InitActors(4);
     CActorDataManage *actorDataManage = &skyContext->mActorDataManage;
-    ActorData *actorData = actorDataManage->FindData(0x100011b, -1, 5);
+    ActorData *actorData = actorDataManage->FindData(0x100011b, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     for (s32 i = 0; i < 4; i++) {
         CSkyDirectionActor *actor = new CSkyDirectionActor;
         (&(CActorManage &) *this)->AddActor(actor, TRUE);
@@ -106,7 +107,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
                 (gCapturePokemonTable.GetEntry(GetTableGroupEntry(table, k, entryIndex)->mDirectionKind))
                         ->mActorNumber +
                     0x6b7,
-                0x4c);
+                ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_NO_PLAIN_CELLS);
         }
     }
     struct CapturePokemonParam *captureParam =
@@ -119,7 +120,8 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
         setup->mFlags |= CAPTURE_SETUP_BOSS;
         skyContext->mFlags |= SKY_CONTEXT_BOSS;
         mHasLongIntro = TRUE;
-        skyContext->mCaptureContext->AddToActorDataList(table->mActorDataId, 5);
+        skyContext->mCaptureContext->AddToActorDataList(table->mActorDataId,
+                                                        ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
         if (skyContext->mMode == SKY_MODE_SKY) {
             table->mMessageIndex = 10;
             table->mSeqKind = CAPTURE_SEQ_KIND_LEGENDPOKE;
@@ -294,7 +296,8 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 gSoundManager.StartSeqArc(SE_EVE_BOSS_IN_01);
                 gScreenFaders.StartFadeIn(0, 1, 0);
                 context->mColorFilter.StartFade(31, 31, 0, 0x10000);
-                actorData = gCaptureActorDataManage.FindData(gSkyCaptureGroupTable.mActorDataId, 0xffff, 5);
+                actorData = gCaptureActorDataManage.FindData(gSkyCaptureGroupTable.mActorDataId, 0xffff,
+                                                             ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
                 for (s32 i = 2; i < 4; i++) {
                     CActor *actor = CActorManage::GetActor(i);
 

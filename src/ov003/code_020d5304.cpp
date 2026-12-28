@@ -4,6 +4,7 @@
 #include "ov003/code_020d9970.h"
 #include "sound_ids.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 BonusPointsDisplay::BonusPointsDisplay() {}
 
@@ -21,13 +22,16 @@ void BonusPointsDisplay::Load() {
     mNumber.TryFinishLoad(0x18f9, &gCaptureActorDataManage, 0x65);
     mNumber.SetPaletteNumber(1);
     mNumber.SetSortKey(0x1001);
-    backData = gCaptureActorDataManage.FindData(0x1000163, 1, 0x45);
+    backData = gCaptureActorDataManage.FindData(
+        0x1000163, 1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
     if (backData) {
         mBackActor.SetData(backData, 0);
         mBackActor.mUsesFixedSortKey = TRUE;
         mBackActor.mFixedSortKey = 0x1000;
     }
-    symbolData = gCaptureActorDataManage.FindData(FILE_CAPTURE_NUMBER_ACTOR, -1, 0x65);
+    symbolData = gCaptureActorDataManage.FindData(FILE_CAPTURE_NUMBER_ACTOR, -1,
+                                                  ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                      ACTOR_LOAD_OMIT_PALETTE | ACTOR_LOAD_NO_PLAIN_CELLS);
     if (symbolData) {
         mSymbolActor.SetData(symbolData, 0);
         mSymbolActor.mDrawImp.mPaletteNumber = 1;

@@ -3,6 +3,7 @@
 #include "fx_mtx44.h"
 #include "ov003/code_020d18d8.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CapturePokemonSkillManage::CapturePokemonSkillManage() : mSkills(NULL) {}
 
@@ -176,7 +177,8 @@ void CapturedEffect::SetupActors(CCaptureActorDataManage *actorDataManage) {
     CActor *actor;
     CActor *unusedActor;
 
-    data = actorDataManage->FindData(FILE_CAPTURED_EFFECT_ACTOR, 0xff, 0x45);
+    data = actorDataManage->FindData(FILE_CAPTURED_EFFECT_ACTOR, 0xff,
+                                     ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
     actor = mActors;
     for (i = 0; i < 2; i++) {
         actor->SetData(data, NULL);

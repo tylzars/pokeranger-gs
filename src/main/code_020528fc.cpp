@@ -7,6 +7,7 @@
 #include "main/code_02054830.h"
 #include "main/data_020a8730.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 PokemonSkillDataTables gPokemonSkillDataTables;
 
@@ -360,18 +361,24 @@ void CPokemonSkill::LoadFilesIntoBlocks(class CTextureVramBlock *startBlock, cla
     mScriptManage.LoadScript(0, mScriptFileId);
     mainNo = mEffectData->mMainGraphicNo;
     if (mainNo != 0) {
-        RequestActorData(mActorDataManage, mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0,
-                         mainBlock->mVramKey, mainBlock->mBlockSize, 0, 0);
+        RequestActorData(mActorDataManage, mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                             ACTOR_LOAD_NO_PLAIN_CELLS,
+                         0, 0, mainBlock->mVramKey, mainBlock->mBlockSize, 0, 0);
     }
     startNo = mEffectData->mStartGraphicNo;
     if (startNo != 0) {
-        RequestActorData(mActorDataManage, startNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0,
-                         startBlock->mVramKey, startBlock->mBlockSize, 0, 0);
+        RequestActorData(mActorDataManage, startNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                             ACTOR_LOAD_NO_PLAIN_CELLS,
+                         0, 0, startBlock->mVramKey, startBlock->mBlockSize, 0, 0);
     }
     endNo = mEffectData->mEndGraphicNo;
     if (endNo != 0) {
-        RequestActorData(mActorDataManage, endNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0, endBlock->mVramKey,
-                         endBlock->mBlockSize, 0, 0);
+        RequestActorData(mActorDataManage, endNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                             ACTOR_LOAD_NO_PLAIN_CELLS,
+                         0, 0, endBlock->mVramKey, endBlock->mBlockSize, 0, 0);
     }
     mLoadState = SKILL_LOAD_REQUESTED;
 }
@@ -392,21 +399,30 @@ void CPokemonSkill::DeleteSkillFiles() {
     if (effectData) {
         mainNo = effectData->mMainGraphicNo;
         if (mainNo != 0 &&
-            (mainData = mActorDataManage->FindData(mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65))) {
+            (mainData = mActorDataManage->FindData(mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                                   ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                       ACTOR_LOAD_OMIT_PALETTE | ACTOR_LOAD_NO_PLAIN_CELLS))) {
             mActorDataManage->DeleteData(mainData);
         }
         startNo = mEffectData->mStartGraphicNo;
         if (startNo != 0 &&
-            (startData = mActorDataManage->FindData(startNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65))) {
+            (startData = mActorDataManage->FindData(startNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                                    ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                        ACTOR_LOAD_OMIT_PALETTE | ACTOR_LOAD_NO_PLAIN_CELLS))) {
             mActorDataManage->DeleteData(startData);
         }
         endNo = mEffectData->mEndGraphicNo;
-        if (endNo != 0 && (endData = mActorDataManage->FindData(endNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65))) {
+        if (endNo != 0 &&
+            (endData = mActorDataManage->FindData(endNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                                  ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                      ACTOR_LOAD_OMIT_PALETTE | ACTOR_LOAD_NO_PLAIN_CELLS))) {
             mActorDataManage->DeleteData(endData);
         }
         launchNo = mEffectData->mLaunchGraphicNo;
         if (launchNo != 0 &&
-            (launchData = mActorDataManage->FindData(launchNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65))) {
+            (launchData = mActorDataManage->FindData(launchNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                                     ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                         ACTOR_LOAD_OMIT_PALETTE | ACTOR_LOAD_NO_PLAIN_CELLS))) {
             mActorDataManage->DeleteData(launchData);
         }
     }
@@ -450,22 +466,33 @@ void CPokemonSkill::SetSkillData(struct PokemonSkillData *skillData, s32 loadFil
     mScriptManage.LoadScript(0, (mScriptFileId));
     mainNo = mEffectData->mMainGraphicNo;
     if (mainNo != 0) {
-        RequestActorData(mActorDataManage, mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0, 0, 0, 0, 0);
+        RequestActorData(mActorDataManage, mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                             ACTOR_LOAD_NO_PLAIN_CELLS,
+                         0, 0, 0, 0, 0, 0);
     }
     startNo = mEffectData->mStartGraphicNo;
     if (startNo != 0) {
-        RequestActorData(mActorDataManage, startNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0, 0, 0, 0, 0);
+        RequestActorData(mActorDataManage, startNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                             ACTOR_LOAD_NO_PLAIN_CELLS,
+                         0, 0, 0, 0, 0, 0);
     }
     endNo = mEffectData->mEndGraphicNo;
     if (endNo != 0) {
-        RequestActorData(mActorDataManage, endNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0, 0, 0, 0, 0);
+        RequestActorData(mActorDataManage, endNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                             ACTOR_LOAD_NO_PLAIN_CELLS,
+                         0, 0, 0, 0, 0, 0);
     }
     effectData = mEffectData;
     if (effectData == NULL || effectData->mLaunchGraphicNo == 0) {
         return;
     }
-    RequestActorData(mActorDataManage, effectData->mLaunchGraphicNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0,
-                     0, 0, 0, 0);
+    RequestActorData(mActorDataManage, effectData->mLaunchGraphicNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                     ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                         ACTOR_LOAD_NO_PLAIN_CELLS,
+                     0, 0, 0, 0, 0, 0);
 }
 
 void CPokemonSkill::CreateShadows(struct ActorData *actorData, s32 polygonId, s32 graphicWidth) {
@@ -514,15 +541,21 @@ BOOL CPokemonSkill::HasSkillFiles(s32 skillId) {
         return FALSE;
     }
     mainNo = effectData->mMainGraphicNo;
-    if (mainNo != 0 && manage->FindData(mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65) == NULL) {
+    if (mainNo != 0 && manage->FindData(mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                        ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                                            ACTOR_LOAD_NO_PLAIN_CELLS) == NULL) {
         return FALSE;
     }
     if (mEffectData->mStartGraphicNo != 0 &&
-        mActorDataManage->FindData(effectData->mStartGraphicNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65) == NULL) {
+        mActorDataManage->FindData(effectData->mStartGraphicNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                   ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                                       ACTOR_LOAD_NO_PLAIN_CELLS) == NULL) {
         return FALSE;
     }
     if (mEffectData->mEndGraphicNo != 0 &&
-        mActorDataManage->FindData(effectData->mEndGraphicNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65) == NULL) {
+        mActorDataManage->FindData(effectData->mEndGraphicNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                   ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                                       ACTOR_LOAD_NO_PLAIN_CELLS) == NULL) {
         return FALSE;
     }
     return TRUE;
@@ -716,20 +749,26 @@ BOOL CPokemonSkill::AdvanceLoad() {
         case SKILL_LOAD_REQUESTED:
             mainData = NULL;
             mainNo = mEffectData->mMainGraphicNo;
-            if (mainNo != 0 &&
-                (mainData = mActorDataManage->FindData(mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65)) == NULL) {
+            if (mainNo != 0 && (mainData = mActorDataManage->FindData(mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                                                      ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                                          ACTOR_LOAD_OMIT_PALETTE |
+                                                                          ACTOR_LOAD_NO_PLAIN_CELLS)) == NULL) {
                 return FALSE;
             }
             startData = NULL;
             startNo = mEffectData->mStartGraphicNo;
-            if (startNo != 0 &&
-                (startData = mActorDataManage->FindData(startNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65)) == NULL) {
+            if (startNo != 0 && (startData = mActorDataManage->FindData(startNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                                                        ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                                            ACTOR_LOAD_OMIT_PALETTE |
+                                                                            ACTOR_LOAD_NO_PLAIN_CELLS)) == NULL) {
                 return FALSE;
             }
             endData = NULL;
             endNo = mEffectData->mEndGraphicNo;
-            if (endNo != 0 &&
-                (endData = mActorDataManage->FindData(endNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65)) == NULL) {
+            if (endNo != 0 && (endData = mActorDataManage->FindData(endNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                                                    ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                                        ACTOR_LOAD_OMIT_PALETTE |
+                                                                        ACTOR_LOAD_NO_PLAIN_CELLS)) == NULL) {
                 return FALSE;
             }
             effectData = mEffectData;
@@ -738,7 +777,9 @@ BOOL CPokemonSkill::AdvanceLoad() {
             if (effectData) {
                 launchNo = effectData->mLaunchGraphicNo;
                 if (launchNo != 0) {
-                    launchData = mActorDataManage->FindData(launchNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65);
+                    launchData = mActorDataManage->FindData(launchNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                                                            ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                                ACTOR_LOAD_OMIT_PALETTE | ACTOR_LOAD_NO_PLAIN_CELLS);
                 }
             }
             block = mScriptManage.GetScriptBlock(mScriptFileId);
@@ -1942,22 +1983,34 @@ void RequestCaptureSkillFiles(s32 skillId, CCaptureActorDataManage *manage) {
     if (effectData) {
         launchNo = effectData->mLaunchGraphicNo;
         if (launchNo) {
-            RequestActorData(manage, launchNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0, 0, 0, 0, 0);
+            RequestActorData(manage, launchNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                             ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                                 ACTOR_LOAD_NO_PLAIN_CELLS,
+                             0, 0, 0, 0, 0, 0);
         }
     }
     mainNo = effectData->mMainGraphicNo;
     if (mainNo != 0) {
-        RequestActorData(manage, mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0, 0, 0, 0, 0);
+        RequestActorData(manage, mainNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                             ACTOR_LOAD_NO_PLAIN_CELLS,
+                         0, 0, 0, 0, 0, 0);
     }
     startNo = effectData->mStartGraphicNo;
     if (startNo != 0) {
-        RequestActorData(manage, startNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0, 0, 0, 0, 0);
+        RequestActorData(manage, startNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                             ACTOR_LOAD_NO_PLAIN_CELLS,
+                         0, 0, 0, 0, 0, 0);
     }
     endNo = effectData->mEndGraphicNo;
     if (endNo == 0) {
         return;
     }
-    RequestActorData(manage, endNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    RequestActorData(manage, endNo + FILE_POKEMON_SKILL_GRAPHIC_FIRST, 1,
+                     ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                         ACTOR_LOAD_NO_PLAIN_CELLS,
+                     0, 0, 0, 0, 0, 0);
 }
 
 CCapturePokemonSkill::~CCapturePokemonSkill() {}

@@ -17,6 +17,7 @@
 #include "message_files.h"
 #include "game_files.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 struct CapturePokemonParam;
 
@@ -263,14 +264,16 @@ void CCaptureContext::LoadGraphics() {
     {
         CActorDataManage *actorDataManage = &gCaptureActorDataManage;
 
-        RequestActorData(actorDataManage, FILE_ACTOR_ICON_PULSING_PAIR_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
-        RequestActorData(actorDataManage, FILE_ACTOR_ICON_DRIFTING_PAIR_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(actorDataManage, FILE_ACTOR_ICON_PULSING_PAIR_ACTOR, -1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
+        RequestActorData(actorDataManage, FILE_ACTOR_ICON_DRIFTING_PAIR_ACTOR, -1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     }
     LoadActorDataList(gCaptureActorDataList, 0x17);
     if (IsSinglePlay() != 0) {
         LoadActorDataList(gSinglePlayActorDataList, 4);
-        RequestActorData(&gCaptureBeforeEventActorDataManage, FILE_CAPTURE_BEFORE_EVENT_ACTOR, 1, 0x45, 0, 0, 0, 0, 0,
-                         0);
+        RequestActorData(&gCaptureBeforeEventActorDataManage, FILE_CAPTURE_BEFORE_EVENT_ACTOR, 1,
+                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS, 0, 0, 0, 0, 0, 0);
         (&mResultBG)->Load(FILE_CAPTURE_RESULT_BG_CHARS, FILE_CAPTURE_RESULT_BG_PALETTE);
         return;
     }

@@ -4,6 +4,7 @@
 #include "main/code_0205c000.h"
 #include "ov002/code_020dcee0.h"
 #include "sound_ids.h"
+#include "actor_load_flags.h"
 
 CFieldRidePokemonState gFieldRidePokemonState;
 
@@ -39,7 +40,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             mStreamIndex = 0xf3;
             mSeqArcIndex = 0xe;
             mSecondActorHeight = 0x20;
-            pokemonParam = gPokeParamTable.GetEntry(0xb5);
+            pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_RAIKOU);
             break;
         case PLAYER_RIDE_ENTEI:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_ENTEI);
@@ -50,7 +51,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             mTimer = 6;
             mStreamIndex = 0xf4;
             mSeqArcIndex = 9;
-            pokemonParam = gPokeParamTable.GetEntry(0xba);
+            pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_ENTEI);
             break;
         case PLAYER_RIDE_SUIKUN:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_SUIKUN);
@@ -61,7 +62,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             mTimer = 0xa;
             mStreamIndex = 0xf5;
             mSeqArcIndex = 0x13;
-            pokemonParam = gPokeParamTable.GetEntry(0xbb);
+            pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_SUICUNE);
             break;
         case PLAYER_RIDE_RATYS:
             mPokemonFileId = 0x7a9;
@@ -70,7 +71,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             mTimer = 0x12;
             mStreamIndex = 0x17d;
             mSeqArcIndex = 0;
-            pokemonParam = gPokeParamTable.GetEntry(0xfb);
+            pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_LATIAS);
             break;
     }
     shadowScale = pokemonParam->mShadowScale << 0xc;
@@ -118,8 +119,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = RIDE_POKEMON_STATE_LOAD_POKEMON;
             break;
         case RIDE_POKEMON_STATE_LOAD_POKEMON:
-            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemonFileId, 3, 5, 0, 0, 0, 0, 0, 0) !=
-                FALSE) {
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemonFileId, 3,
+                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0) != FALSE) {
                 mState = RIDE_POKEMON_STATE_WAIT_POKEMON;
             }
             break;
@@ -146,8 +147,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = RIDE_POKEMON_STATE_LOAD_SECOND;
             break;
         case RIDE_POKEMON_STATE_LOAD_SECOND:
-            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mSecondFileId, 1, 5, 0, 0, 0, 0, 0, 0) !=
-                FALSE) {
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mSecondFileId, 1,
+                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0) != FALSE) {
                 mState = RIDE_POKEMON_STATE_WAIT_SECOND;
             }
             break;

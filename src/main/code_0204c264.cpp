@@ -77,7 +77,7 @@ void CCommuFieldUpperNormal::InitDisplay() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -117,7 +117,7 @@ void CCommuFieldUpperNormal::InitDisplay() {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(0x1f);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_ALL);
     OS_WaitVBlankIntr();
 }
 

@@ -11,6 +11,7 @@
 #include "sound_ids.h"
 #include "code_02079c48.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CCommuContext::~CCommuContext() {
     if (mTreasureEffectManage) {
@@ -83,12 +84,14 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
     mWarpPointManage->InitActors(9);
     s32 ownIndex = mapParams->mAid;
     struct CActorDataManage *playerDataManage = &mPlayerDataManage;
-    struct ActorData *treasureEffectData =
-        playerDataManage->FindOrLoadData(FILE_COMMU_TREASURE_EFFECT_ACTOR, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
-    struct ActorData *firstSexData =
-        playerDataManage->FindOrLoadData(FILE_FIELD_PLAYER_BOY_ACTOR, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
-    struct ActorData *otherSexData =
-        playerDataManage->FindOrLoadData(FILE_FIELD_PLAYER_GIRL_ACTOR, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct ActorData *treasureEffectData = playerDataManage->FindOrLoadData(
+        FILE_COMMU_TREASURE_EFFECT_ACTOR, 0xfe0, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
+    struct ActorData *firstSexData = playerDataManage->FindOrLoadData(
+        FILE_FIELD_PLAYER_BOY_ACTOR, 0x73,
+        ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
+    struct ActorData *otherSexData = playerDataManage->FindOrLoadData(
+        FILE_FIELD_PLAYER_GIRL_ACTOR, 0x73,
+        ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
     struct CActorDataManage *mapDataManage = &mMapActorDataManage;
     *playerDataManage = *mapDataManage;
     s32 *questState = &gCommuData.mQuestState;
@@ -662,10 +665,12 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
     playerState->mAreaAndIcons = (playerState->mAreaAndIcons & 0xf0) | (mapId & 0xf);
 
     if (startLayer != NULL) {
-        struct ActorData *exitData = gFieldStationedActorDataManage.FindData(FILE_COMMU_EXIT_MARKER_ACTOR, -1, 5);
-        struct ActorData *startData = gFieldStationedActorDataManage.FindData(FILE_COMMU_START_MARKER_ACTOR, -1, 5);
-        struct ActorData *lockedOrGoalData =
-            gFieldStationedActorDataManage.FindData(FILE_COMMU_LOCKED_GOAL_MARKER_ACTOR, -1, 5);
+        struct ActorData *exitData = gFieldStationedActorDataManage.FindData(
+            FILE_COMMU_EXIT_MARKER_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
+        struct ActorData *startData = gFieldStationedActorDataManage.FindData(
+            FILE_COMMU_START_MARKER_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
+        struct ActorData *lockedOrGoalData = gFieldStationedActorDataManage.FindData(
+            FILE_COMMU_LOCKED_GOAL_MARKER_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
 
         if (mCommuUpper != NULL) {
             mCommuUpper->ClearMarkers();
@@ -732,8 +737,8 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
     s32 objectCount;
     s32 nextObjectId;
     CFieldTargetObjectManage *targetObjects = GetTargetObjectManage();
-    struct ActorData *boxData =
-        mMapActorDataManage.FindOrLoadData(FILE_COMMU_TREASURE_BOX_ACTOR, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
+    struct ActorData *boxData = mMapActorDataManage.FindOrLoadData(
+        FILE_COMMU_TREASURE_BOX_ACTOR, 0x1fffff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     objectCount = gCommuData.mAreaObjectCount;
     nextObjectId = params->mFirstObjectId + targetObjects->mActorCount;
     TargetObjectParam *boxParam = gTargetObjectParamTable.GetEntry(0x10c);

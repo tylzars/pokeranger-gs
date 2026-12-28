@@ -5,6 +5,7 @@
 #include "main/code_020096fc.h"
 #include "main/code_02012fe8.h"
 #include "main/alloc_memory.h"
+#include "actor_load_flags.h"
 
 static inline void InitCellBank(struct ActorCellBank *bank, s32 charsIndex, u32 cellCount, CActorDLCell **cells,
                                 BOOL hasPlainCells) {
@@ -49,26 +50,27 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
                 extBlocks[bankCount] = NULL;
                 s32 charsSlot = charsSlots[infos[i].mCharsIndex];
                 InitCellBank(&data->mCellBanks[bankCount], charsSlot, bank->mNumCells, cellArray,
-                             (loadFlags & 0x40) == 0);
-                if (loadFlags & 0x40) {
+                             (loadFlags & ACTOR_LOAD_NO_PLAIN_CELLS) == 0);
+                if (loadFlags & ACTOR_LOAD_NO_PLAIN_CELLS) {
                     cellArray += bank->mNumCells;
                 } else {
                     cellArray += bank->mNumCells * 2;
                 }
                 for (unsigned long j = 0; j < bank->mNumCells; j++) {
                     NNSG2dCellDataWithBR *cellData = NNS_G2dGetCellDataByIdx(bank, (u16) j);
-                    u32 listSize = MeasureCellCommandList(cellData->mNumOAMAttrs, TRUE, (loadFlags & 0x20) != 0);
-                    if (!(loadFlags & 0x40)) {
+                    u32 listSize = MeasureCellCommandList(cellData->mNumOAMAttrs, TRUE,
+                                                          (loadFlags & ACTOR_LOAD_OMIT_PALETTE) != 0);
+                    if (!(loadFlags & ACTOR_LOAD_NO_PLAIN_CELLS)) {
                         listSize += MeasureCellCommandList(cellData->mNumOAMAttrs, TRUE, 0);
                     }
-                    if (loadFlags & 0x40) {
+                    if (loadFlags & ACTOR_LOAD_NO_PLAIN_CELLS) {
                         cellBytes += sizeof(CActorDLCell);
                     } else {
                         cellBytes += sizeof(CActorDLCell) * 2;
                     }
                     cellBytes += listSize;
                 }
-                if (loadFlags & 8) {
+                if (loadFlags & ACTOR_LOAD_CHARS_BY_CELL) {
                     NNSG2dBinaryBlockHeader *extBlock =
                         FindPartByTag((NNSG2dBinaryFileHeader *) fileBuffer, 0x55455854);
                     if (extBlock != NULL && (extBlock->mSize != 0xc || ((u32 *) extBlock)[2] != 0)) {
@@ -78,7 +80,8 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
                             data->mVramBlockSize = ((u32 *) extBlock)[2];
                         }
                     } else {
-                        gTexturePool.SetupTextureVram(data->mChars[charsSlot].mTexture, (loadFlags & 0x10) != 0, 0, 0);
+                        gTexturePool.SetupTextureVram(data->mChars[charsSlot].mTexture,
+                                                      (loadFlags & ACTOR_LOAD_DEFER_VRAM) != 0, 0, 0);
                     }
                 }
                 fileBuffer += GetAcfFileSize(archive, firstCellFile + i);
@@ -101,22 +104,23 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
             for (unsigned long j = 0; j < cellBank->mNumCells; j++) {
                 NNSG2dCellDataWithBR *cellData = NNS_G2dGetCellDataByIdx(cellBank, (u16) j);
                 s32 startWord;
-                s32 size = MeasureCellCommandList(cellData->mNumOAMAttrs, TRUE, (loadFlags & 0x20) != 0);
+                s32 size =
+                    MeasureCellCommandList(cellData->mNumOAMAttrs, TRUE, (loadFlags & ACTOR_LOAD_OMIT_PALETTE) != 0);
                 CActorDLCell *cell =
                     new (cursor) CActorDLCell(cursor + sizeof(CActorDLCell), size, cellData->mNumOAMAttrs);
                 data->mCellBanks[bankIndex].mCells[j] = cell;
                 s32 charsSlot = charsSlots[infos[i].mCharsIndex];
                 s32 usesExtBlock = 0;
-                if ((loadFlags & 8) && extBlocks[bankIndex] != NULL) {
+                if ((loadFlags & ACTOR_LOAD_CHARS_BY_CELL) && extBlocks[bankIndex] != NULL) {
                     usesExtBlock = 1;
                 }
                 BuildCellCommandList(cellData, data->mChars[charsSlot].mTexture,
-                                     (loadFlags & 0x20) == 0 ? data->mPalette.mPalette : NULL, &cell->mCommandList,
-                                     usesExtBlock, &startWord);
+                                     (loadFlags & ACTOR_LOAD_OMIT_PALETTE) == 0 ? data->mPalette.mPalette : NULL,
+                                     &cell->mCommandList, usesExtBlock, &startWord);
                 cursor += size + sizeof(CActorDLCell);
                 cell->mOamStartWord = startWord;
-                cell->mOmitsPalette = (loadFlags & 0x20) != 0;
-                if (!(loadFlags & 0x40)) {
+                cell->mOmitsPalette = (loadFlags & ACTOR_LOAD_OMIT_PALETTE) != 0;
+                if (!(loadFlags & ACTOR_LOAD_NO_PLAIN_CELLS)) {
                     size = MeasureCellCommandList(cellData->mNumOAMAttrs, TRUE, 1);
                     cell = new (cursor) CActorDLCell(cursor + sizeof(CActorDLCell), size, cellData->mNumOAMAttrs);
                     struct ActorCellBank *z = &data->mCellBanks[bankIndex];
@@ -125,13 +129,14 @@ CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive,
                     }
                     charsSlot = charsSlots[infos[i].mCharsIndex];
                     BuildCellCommandList(cellData, data->mChars[charsSlot].mTexture, NULL, &cell->mCommandList,
-                                         (loadFlags & 8) && extBlocks[bankIndex] != NULL, &startWord);
+                                         (loadFlags & ACTOR_LOAD_CHARS_BY_CELL) && extBlocks[bankIndex] != NULL,
+                                         &startWord);
                     cursor += size + sizeof(CActorDLCell);
                     cell->mOamStartWord = startWord;
                     cell->mOmitsPalette = TRUE;
                 }
             }
-            if (loadFlags & 8) {
+            if (loadFlags & ACTOR_LOAD_CHARS_BY_CELL) {
                 NNSG2dBinaryBlockHeader *extBlock = extBlocks[bankIndex];
                 if (extBlock != NULL) {
                     MI_CpuCopy8(extBlock, cursor, extBlock->mSize);

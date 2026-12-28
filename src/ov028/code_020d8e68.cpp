@@ -22,7 +22,7 @@ void CDemoSkyState::Enter(CDemoContext *contextParam) {
     context->mScenery->Setup();
     context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     visiblePlanes = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(visiblePlanes | 2);
+    GX_SetVisiblePlane(visiblePlanes | VISIBLE_PLANE_BG1);
     context->mFlags = context->mFlags | DEMO_FLAG_LOOP_SOUND;
     context->mScriptPlayer.StartFunction((s8 *) "sky_scene");
     mState = DEMO_SKY_STATE_SCRIPT;

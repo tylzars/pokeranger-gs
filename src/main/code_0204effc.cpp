@@ -1,6 +1,7 @@
 #include "main/code_0204fea8.h"
 #include "main/code_0200fbcc.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CActorIcon::CActorIcon() {
     for (s32 i = 0; i < 2; i++) {
@@ -253,7 +254,9 @@ void CActorIcon::SetupRisingSway(s32 unused) {
     if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    mIcons[0].SetData(actorDataManage->FindData(FILE_ACTOR_ICON_ACTOR_FIRST, -1, 5), NULL);
+    mIcons[0].SetData(
+        actorDataManage->FindData(FILE_ACTOR_ICON_ACTOR_FIRST, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS),
+        NULL);
     animIcon = &mIcons[0];
     animIcon->SetAnim(1, FALSE);
     enabledIcon = &mIcons[0];
@@ -292,7 +295,9 @@ void CActorIcon::SetupWideSway(s32 unused) {
     if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    mIcons[0].SetData(actorDataManage->FindData(FILE_ACTOR_ICON_WIDE_SWAY_ACTOR, -1, 5), NULL);
+    mIcons[0].SetData(
+        actorDataManage->FindData(FILE_ACTOR_ICON_WIDE_SWAY_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS),
+        NULL);
     animIcon = &mIcons[0];
     animIcon->SetAnim(1, FALSE);
     enabledIcon = &mIcons[0];
@@ -325,7 +330,8 @@ void CActorIcon::SetupPulsingPair(s32 unused) {
     if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    data = actorDataManage->FindData(FILE_ACTOR_ICON_PULSING_PAIR_ACTOR, -1, 5);
+    data = actorDataManage->FindData(FILE_ACTOR_ICON_PULSING_PAIR_ACTOR, -1,
+                                     ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     mIcons[0].SetData(data, NULL);
     firstAnimIcon = &mIcons[0];
     firstAnimIcon->SetAnim(1, FALSE);
@@ -377,7 +383,8 @@ void CActorIcon::SetupDriftingPair(s32 unused) {
     if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    data = actorDataManage->FindData(FILE_ACTOR_ICON_DRIFTING_PAIR_ACTOR, -1, 5);
+    data = actorDataManage->FindData(FILE_ACTOR_ICON_DRIFTING_PAIR_ACTOR, -1,
+                                     ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     mIcons[0].SetData(data, NULL);
     firstAnimIcon = &mIcons[0];
     firstAnimIcon->SetAnim(1, FALSE);
@@ -432,7 +439,9 @@ void CActorIcon::SetupPopUp(s32 unused) {
     if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    mIcons[0].SetData(actorDataManage->FindData(FILE_ACTOR_ICON_POP_UP_ACTOR, -1, 5), NULL);
+    mIcons[0].SetData(
+        actorDataManage->FindData(FILE_ACTOR_ICON_POP_UP_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS),
+        NULL);
     animIcon = &mIcons[0];
     animIcon->SetAnim(1, FALSE);
     enabledIcon = &mIcons[0];
@@ -474,7 +483,9 @@ void CActorIcon::SetupPopUpTwin(s32 unused) {
     if (actorDataManage == NULL || !((owner = mOwner))) {
         return;
     }
-    mIcons[0].SetData(actorDataManage->FindData(FILE_ACTOR_ICON_POP_UP_TWIN_ACTOR, -1, 5), NULL);
+    mIcons[0].SetData(
+        actorDataManage->FindData(FILE_ACTOR_ICON_POP_UP_TWIN_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS),
+        NULL);
     animIcon = &mIcons[0];
     animIcon->SetAnim(1, FALSE);
     enabledIcon = &mIcons[0];
@@ -509,7 +520,9 @@ void CActorIcon::SetupGatheredPokemon(s32 unused) {
     if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    mIcons[0].SetData(mActorDataManage->FindData(FILE_ACTOR_ICON_GATHERED_POKEMON_ACTOR, -1, 5), NULL);
+    mIcons[0].SetData(mActorDataManage->FindData(FILE_ACTOR_ICON_GATHERED_POKEMON_ACTOR, -1,
+                                                 ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS),
+                      NULL);
     mIcons[0].SetAnim(1, FALSE);
     mIcons[0].Enable();
     mIcons[1].Disable();
@@ -528,7 +541,9 @@ void CActorIcon::SetupOfferedQuest(s32 unused) {
     if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    mIcons[0].SetData(mActorDataManage->FindData(FILE_ACTOR_ICON_OFFERED_QUEST_ACTOR, -1, 5), NULL);
+    mIcons[0].SetData(mActorDataManage->FindData(FILE_ACTOR_ICON_OFFERED_QUEST_ACTOR, -1,
+                                                 ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS),
+                      NULL);
     mIcons[0].SetAnim(1, FALSE);
     mIcons[0].Enable();
     mIcons[1].Disable();
@@ -547,7 +562,9 @@ void CActorIcon::SetupOngoingQuest(s32 unused) {
     if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    mIcons[0].SetData(mActorDataManage->FindData(FILE_ACTOR_ICON_ONGOING_QUEST_ACTOR, -1, 5), NULL);
+    mIcons[0].SetData(mActorDataManage->FindData(FILE_ACTOR_ICON_ONGOING_QUEST_ACTOR, -1,
+                                                 ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS),
+                      NULL);
     mIcons[0].SetAnim(1, FALSE);
     mIcons[0].Enable();
     mIcons[1].Disable();
@@ -571,7 +588,8 @@ void CActorIcon::SetupDamageNumber(s32 unused) {
     if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    data = mActorDataManage->FindData(FILE_ACTOR_ICON_DAMAGE_NUMBER_ACTOR, -1, 5);
+    data = mActorDataManage->FindData(FILE_ACTOR_ICON_DAMAGE_NUMBER_ACTOR, -1,
+                                      ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     number = mKind - ACTOR_ICON_DAMAGE_NUMBER;
     ones = number % 0xa;
     tens = number / 0xa;
@@ -630,7 +648,8 @@ void CActorIcon::SetupGaugeNumber(s32 unused) {
     if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    data = mActorDataManage->FindData(FILE_ACTOR_ICON_GAUGE_NUMBER_ACTOR, -1, 5);
+    data = mActorDataManage->FindData(FILE_ACTOR_ICON_GAUGE_NUMBER_ACTOR, -1,
+                                      ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     number = mKind - ACTOR_ICON_GAUGE_NUMBER;
     ones = number % 0xa;
     tens = number / 0xa;
@@ -689,7 +708,8 @@ void CActorIcon::SetupTimeNumber(s32 unused) {
     if (mActorDataManage == NULL || mOwner == NULL) {
         return;
     }
-    data = mActorDataManage->FindData(FILE_ACTOR_ICON_TIME_NUMBER_ACTOR, -1, 5);
+    data = mActorDataManage->FindData(FILE_ACTOR_ICON_TIME_NUMBER_ACTOR, -1,
+                                      ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     number = mKind - ACTOR_ICON_TIME_NUMBER;
     ones = number % 0xa;
     tens = number / 0xa;

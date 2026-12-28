@@ -8,6 +8,7 @@
 #include "ov002/code_0210b420.h"
 #include "sound_ids.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
 
@@ -47,8 +48,12 @@ void CCommuWaitingRoomContext::InitField(FieldMapParams *mapParams) {
     gCommuPlayerManage.InitActors(4);
     mWarpPointManage->InitActors(1);
     playerDataManage = &mPlayerDataManage;
-    mSexZeroActorData = playerDataManage->FindOrLoadData(FILE_FIELD_PLAYER_BOY_ACTOR, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
-    mSexOneActorData = playerDataManage->FindOrLoadData(FILE_FIELD_PLAYER_GIRL_ACTOR, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
+    mSexZeroActorData = playerDataManage->FindOrLoadData(
+        FILE_FIELD_PLAYER_BOY_ACTOR, 0x53,
+        ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
+    mSexOneActorData = playerDataManage->FindOrLoadData(
+        FILE_FIELD_PLAYER_GIRL_ACTOR, 0x53,
+        ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
     playerManage = (CSkyEnvEffectManage *) &gCommuPlayerManage;
     aid = gCommuDataManager->GetAid();
     for (i = 0; i < 4; i++) {
@@ -258,7 +263,8 @@ void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
     state = &gCommuData.mPlayers[dataManager->GetAid()].mPlayerState;
     state->mAreaAndIcons = (state->mAreaAndIcons & 0xf0) | (mapId & 0xf);
     if (startLayer != NULL) {
-        actorData = gFieldStationedActorDataManage.FindData(FILE_COMMU_START_MARKER_ACTOR, -1, 5);
+        actorData = gFieldStationedActorDataManage.FindData(FILE_COMMU_START_MARKER_ACTOR, -1,
+                                                            ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
         upper = mCommuUpper;
         if (upper != NULL) {
             upper->ClearMarkers();

@@ -29,6 +29,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CRangerNetScene::CRangerNetScene()
     : CMultiPlayMenuScene(TRUE), mBackupManager(NULL), mState(RANGER_NET_SCENE_INIT), mIsInputEnabled(FALSE),
@@ -1390,15 +1391,15 @@ void CRangerNetScene::SetupVram() {
     GX_SetBankForBG(VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
     GX_SetBankForSubOBJ(VRAM_BANK_D);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
 }
 
 void CRangerNetScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(0x1f);
-    GXS_SetVisiblePlane(0x8);
+    GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3);
 }
 
 void CRangerNetScene::LoadMenuResource() {
@@ -1410,12 +1411,12 @@ void CRangerNetScene::LoadMenuResource() {
     LoadSoundGroup(GRP_EVE_ERROR_01);
     LoadSoundGroup(GRP_COM_SYSTEM);
     LoadSoundGroup(GRP_MENU_SYSTEM);
-    mMessages->FindOrLoad(0x010000f7);
-    mMessages->FindOrLoad(0x010000f8);
-    mMessages->FindOrLoad(0x010000f9);
-    mMessages->FindOrLoad(0x010000f0);
-    mMessages->FindOrLoad(0x010000f1);
-    mMessages->FindOrLoad(0x0100010b);
+    mMessages->FindOrLoad(MESSAGE_FILE_WIFI_ERRORS);
+    mMessages->FindOrLoad(MESSAGE_FILE_WIFI_CONNECTION);
+    mMessages->FindOrLoad(MESSAGE_FILE_RANGER_NET_MENU);
+    mMessages->FindOrLoad(MESSAGE_FILE_RANGER_NET_TEXTS);
+    mMessages->FindOrLoad(MESSAGE_FILE_RANGER_NET_TITLES);
+    mMessages->FindOrLoad(MESSAGE_FILE_NPC_NAMES);
     mMessages->FindOrLoad(0x01000041);
     mMenuManager.StartLoadMenu(1, FILE_RANGER_NET_UPPER_MENU, 0x300, 0x2000, 0, 1, 0);
     mMenuManager.StartLoadMenu(0, FILE_RANGER_NET_LOWER_MENU, 0x36e0, 0x800, 0, 1, 1);
@@ -2475,11 +2476,13 @@ void RangerNetBanner::Init(CRangerNetScene *scene, MenuManager *menuManager) {
     mActorData.Init(8);
     scrollData = mActorData.FindOrLoadData(gSaveData.GetPlayerSex() == 0 ? FILE_FIELD_PLAYER_BOY_ACTOR
                                                                          : FILE_FIELD_PLAYER_GIRL_ACTOR,
-                                           0x22, 0xc, 0, 0, 0, 0, 0, 0);
+                                           0x22, ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0, 0, 0, 0, 0, 0);
     mScrollActor = new CActor();
     mScrollActor->SetData(scrollData, NULL);
     for (i = 0; i < 7; i++) {
-        struct ActorData *bannerData = mActorData.FindOrLoadData(gRangerNetBannerActorIds[i], 1, 0xd, 0, 0, 0, 0, 0, 0);
+        struct ActorData *bannerData = mActorData.FindOrLoadData(
+            gRangerNetBannerActorIds[i], 1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0,
+            0, 0, 0, 0, 0);
         mBannerActors[i] = new CActor();
         mBannerActors[i]->SetData(bannerData, NULL);
     }

@@ -12,6 +12,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 struct CapturePokemonParam;
 
@@ -52,8 +53,8 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *context) {
     if (oldData != NULL) {
         actorDataManage->DeleteData(oldData);
     }
-    RequestActorData(actorDataManage, mCaptureParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0xff, 0xc, 0, 0, 0, 0, 0,
-                     0);
+    RequestActorData(actorDataManage, mCaptureParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0xff,
+                     ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0, 0, 0, 0, 0, 0);
     mReleaseState = CAPTURE_RELEASE_STATE_WAIT_UPPER;
     mReleaseFrames = 0;
 }
@@ -91,9 +92,10 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
     switch (mReleaseState) {
         case CAPTURE_RELEASE_STATE_WAIT_UPPER:
             if (context->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
-                mPokemonActor->SetData((gCaptureActorDataManage.FindData(
-                                           mCaptureParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0xff, 0xc)),
-                                       NULL);
+                mPokemonActor->SetData(
+                    (gCaptureActorDataManage.FindData(mCaptureParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0xff,
+                                                      ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL)),
+                    NULL);
                 mPokemonActor->SetAnim(1, 1);
                 mPokemonActor->SetPositionXY(0x80000, 0x60000);
                 mPokemonActor->Disable();
@@ -135,8 +137,9 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 }
                 gMessageWindow.CloseMessageWindow();
                 if (canRecover && player->GetGaugeValue() < (u32) player->GetGaugeMax()) {
-                    RequestActorData(&gCaptureActorDataManage, FILE_GAUGE_RECOVERY_EFFECT_ACTOR, 1, 0x45, 0, 0, 0, 0, 0,
-                                     0);
+                    RequestActorData(&gCaptureActorDataManage, FILE_GAUGE_RECOVERY_EFFECT_ACTOR, 1,
+                                     ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS, 0, 0, 0,
+                                     0, 0, 0);
                     mReleaseFrames = 0;
                     mReleaseState = CAPTURE_RELEASE_STATE_ASK_DELAY;
                 } else {
@@ -232,7 +235,9 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
             mReleaseFrames++;
             if (mReleaseFrames == 1) {
                 mRecoveryActor = mActorManage.AddActor(NULL, TRUE);
-                mRecoveryActor->SetData(gCaptureActorDataManage.FindData(FILE_GAUGE_RECOVERY_EFFECT_ACTOR, 1, 0x45),
+                mRecoveryActor->SetData(gCaptureActorDataManage.FindData(FILE_GAUGE_RECOVERY_EFFECT_ACTOR, 1,
+                                                                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                                             ACTOR_LOAD_NO_PLAIN_CELLS),
                                         NULL);
             }
             if (mReleaseFrames == 5) {

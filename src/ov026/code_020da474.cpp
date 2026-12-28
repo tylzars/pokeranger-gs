@@ -15,8 +15,8 @@ CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuSce
 CMultiPlayDeokisisCheckScene::~CMultiPlayDeokisisCheckScene() {}
 
 void CMultiPlayDeokisisCheckScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(0x12);
-    GXS_SetVisiblePlane(0x1);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
 }
 
 void CMultiPlayDeokisisCheckScene::LoadMenuResource() {

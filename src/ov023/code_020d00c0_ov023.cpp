@@ -27,7 +27,7 @@ void CWaterScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_C | VRAM_BANK_D);
     GX_SetBankForBGExtPltt(VRAM_BANK_G);
     GX_SetBankForOBJ(VRAM_BANK_E);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
@@ -36,7 +36,7 @@ void CWaterScene::InitGraphics() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GX_SetBankForSubBG(VRAM_BANK_H);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;

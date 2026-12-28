@@ -9,6 +9,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CFieldPokePortState gFieldPokePortState;
 
@@ -36,7 +37,8 @@ void CFieldPokePortState::Enter(CFieldContext *context) {
     mHasTakenPokemon = FALSE;
     mRemainingCount = mPokemonCount;
     ResetActorDataLoader(&mActorDataLoader);
-    mActorDataLoader.StartLoad(&context->mStateDataManage, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
+    mActorDataLoader.StartLoad(&context->mStateDataManage, 0x871, 0x21, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS,
+                               0, 0, 0, 0, 0, 0);
     gSoundManager.LoadGroup(GRP_EVE_TORINEESAN);
     player = context->GetPlayer(-1);
     player->ResetMoveState();
@@ -149,7 +151,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 s32 pokemonId = gPokePortTable.GetEntry(portId)->mPokemonId;
                 PokeParam *pokemonParam = gPokeParamTable.GetEntry(pokemonId);
                 struct ActorData *actorData = context->mStateDataManage.FindOrLoadData(
-                    pokemonParam->mActorNumber + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
+                    pokemonParam->mActorNumber + 0x6b7, 3, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0,
+                    0);
                 CFieldActor *actor = gFieldEventActorManage.AddActor(NULL, TRUE);
                 struct Vec2WithConstructors position((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c)
                                                                                                       << 12);
@@ -171,8 +174,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 mPokemons[i].mPickOrder = -1;
                 actor->SetPositionXY(position.mX + ((i * 0x10 + 0x20) << 12), position.mY - ((i * 8 + 0x40) << 12));
             }
-            struct ActorData *backData =
-                context->mStateDataManage.FindOrLoadData(FILE_BACK_BUTTON_ACTOR, 3, 5, 0, 0, 0, 0, 0, 0);
+            struct ActorData *backData = context->mStateDataManage.FindOrLoadData(
+                FILE_BACK_BUTTON_ACTOR, 3, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
             mBackButton = gFieldEventActorManage.AddActor(NULL, TRUE);
             mBackButton->SetData(backData, NULL);
             mBackButton->SetPositionXY(0x200000, 0x1c000);
@@ -411,8 +414,10 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                             if (pokemon) {
                                 pokemon->ResetPokemonFields();
                                 struct ActorData *partyData = context->mPartyDataManage.FindOrLoadData(
-                                    joinParam->mActorNumber + 0x6b7, 3, 12, context->GetPartyActorBuffer(partySlot),
-                                    context->GetPartyActorBufferSize(), 0, 0, 0, 0);
+                                    joinParam->mActorNumber + 0x6b7, 3,
+                                    ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
+                                    context->GetPartyActorBuffer(partySlot), context->GetPartyActorBufferSize(), 0, 0,
+                                    0, 0);
                                 pokemon->SetData(partyData, context->GetPartyVramBlock(partySlot));
                                 pokemon->mObjectId = newObjectId;
                                 pokemon->mPokeParam = joinParam;

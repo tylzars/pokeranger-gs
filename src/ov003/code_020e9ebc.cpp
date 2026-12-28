@@ -4,6 +4,7 @@
 #include "ov003/code_020f06f8.h"
 #include "main/code_02001000.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 void CapturePartyAssist::Release() {
     CPokemonSkill *skill;
@@ -117,12 +118,14 @@ void CapturePartyAssist::RequestFiles() {
     struct ActorData *shadowData;
     struct PokemonSkillParam *skill;
 
-    shadowData = gCaptureActorDataManage.FindData(FILE_SHADOW_ACTOR, 1, 0x45);
+    shadowData = gCaptureActorDataManage.FindData(
+        FILE_SHADOW_ACTOR, 1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
     if (gCurrentCaptureContext->IsSinglePlay() != 0) {
         gSoundManager.LoadSeventhHeapState();
         gHeaps.SetCurrent(3);
-        RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0x38, 0x4c, 0, 0, 0, 0,
-                         0, 0);
+        RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0x38,
+                         ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_NO_PLAIN_CELLS, 0, 0, 0, 0, 0,
+                         0);
         skill = mSkillParam;
         if (skill) {
             mSkill->SetSkill(skill->mSkillId);
@@ -131,8 +134,9 @@ void CapturePartyAssist::RequestFiles() {
             mSkill->CreateShadows(shadowData, 0xb, 0);
         }
     } else {
-        RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0x38, 0x4c, 0, 0, 0, 0,
-                         0, 0);
+        RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0x38,
+                         ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_NO_PLAIN_CELLS, 0, 0, 0, 0, 0,
+                         0);
         skill = mSkillParam;
         if (skill) {
             mSkill->LoadSkill(skill->mSkillId);
@@ -160,7 +164,9 @@ BOOL CapturePartyAssist::UpdateLoading() {
             if (mActorDataManage.UpdateRequests() == 0) {
                 return FALSE;
             }
-            data = mActorDataManage.FindData(mPokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0x38, 0x4c);
+            data = mActorDataManage.FindData(mPokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 0x38,
+                                             ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL |
+                                                 ACTOR_LOAD_NO_PLAIN_CELLS);
             if (data == NULL) {
                 return FALSE;
             }
@@ -183,7 +189,9 @@ BOOL CapturePartyAssist::UpdateLoading() {
             }
             mScriptBlock = mScript->GetScriptBlock();
             mScriptRunner.Reset();
-            effectData = gCaptureActorDataManage.FindData(FILE_CAPTURE_ASSIST_EXIT_EFFECT_ACTOR, 1, 0x45);
+            effectData = gCaptureActorDataManage.FindData(FILE_CAPTURE_ASSIST_EXIT_EFFECT_ACTOR, 1,
+                                                          ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                              ACTOR_LOAD_NO_PLAIN_CELLS);
             if (effectData != NULL) {
                 mExitEffect.SetData(effectData, NULL);
             }

@@ -27,7 +27,7 @@ CMultiPlayPartnerSelectScene::CMultiPlayPartnerSelectScene()
 CMultiPlayPartnerSelectScene::~CMultiPlayPartnerSelectScene() {}
 
 void CMultiPlayPartnerSelectScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(0x17);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
 }
 
 void CMultiPlayPartnerSelectScene::LoadMenuResource() {
@@ -216,9 +216,9 @@ void CMultiPlayPartnerSelectScene::UpdateMenu() {
             ClearCellName();
             ClearGroupNames();
             mMenuManager.ClearLabel(0, 0x13, 0);
-            GX_SetVisiblePlane(0x17);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
         } else {
-            GX_SetVisiblePlane(0x1a);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
         }
         mNeedsPageRedraw = FALSE;
     }
@@ -771,7 +771,7 @@ void CMultiPlayPartnerSelectScene::SetListShown(BOOL isShown) {
         mMenuManager.QueueScreenCopy(0, 3);
         mMenuManager.PrintLabelText(0, 0x13, (mMessages->GetMessage(MESSAGE_FILE_PARTNER_MENU, 0xc)), 0x38, 0, 1, 1,
                                     FALSE);
-        GX_SetVisiblePlane(0x1a);
+        GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     }
     RefreshSelection();
 }

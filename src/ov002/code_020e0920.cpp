@@ -5,6 +5,7 @@
 #include "ov002/code_020dcee0.h"
 #include "sound_ids.h"
 #include "message_files.h"
+#include "actor_load_flags.h"
 
 static inline BOOL IsPlayerPathBlocked(CFieldContext *context, Vec2 *goal) {
     CFieldPlayer *player = context->GetPlayer(-1);
@@ -26,22 +27,22 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
         case PLAYER_RIDE_RAIKOU:
             mPokemonFileId = 0x761;
             mStreamIndex = 0xf3;
-            pokemonParam = gPokeParamTable.GetEntry(0xb5);
+            pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_RAIKOU);
             break;
         case PLAYER_RIDE_ENTEI:
             mPokemonFileId = 0x766;
             mStreamIndex = 0xf4;
-            pokemonParam = gPokeParamTable.GetEntry(0xba);
+            pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_ENTEI);
             break;
         case PLAYER_RIDE_SUIKUN:
             mPokemonFileId = 0x767;
             mStreamIndex = 0xf5;
-            pokemonParam = gPokeParamTable.GetEntry(0xbb);
+            pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_SUICUNE);
             break;
         case PLAYER_RIDE_RATYS:
             mPokemonFileId = 0x7a9;
             soundManager->StartStreamTwin(STRM_PV_381, 0x40);
-            pokemonParam = gPokeParamTable.GetEntry(0xfb);
+            pokemonParam = gPokeParamTable.GetEntry(POKEMON_ID_LATIAS);
             break;
     }
     mShadowScale = (pokemonParam->mShadowScale << 12) / 64;
@@ -107,8 +108,8 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = GETOFF_STATE_LOAD;
             break;
         case GETOFF_STATE_LOAD:
-            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemonFileId, 3, 5, 0, 0, 0, 0, 0, 0) !=
-                FALSE) {
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemonFileId, 3,
+                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0) != FALSE) {
                 mState = GETOFF_STATE_WAIT_LOAD;
             }
             break;

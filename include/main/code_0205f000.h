@@ -29,6 +29,8 @@ struct BrowserNameOrderRow;
 #define POKEMON_ID_CROBAT 0x68
 #define POKEMON_ID_PICHU 0x6b
 #define POKEMON_ID_RAIKOU 0xb5
+#define POKEMON_ID_ENTEI 0xba
+#define POKEMON_ID_SUICUNE 0xbb
 #define POKEMON_ID_CELEBI 0xc1
 #define POKEMON_ID_GARDEVOIR 0xd5
 #define POKEMON_ID_LATIAS 0xfb

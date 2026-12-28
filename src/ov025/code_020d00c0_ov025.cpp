@@ -20,13 +20,13 @@ void CDoubleScreenScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_B);
     GX_SetBankForBGExtPltt(VRAM_BANK_G);
     GX_SetBankForOBJ(VRAM_BANK_E);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     GX_SetBankForLCDC(VRAM_BANK_D);
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
-    GX_SetVisiblePlane(1);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
     GXS_SetGraphicsMode(5);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | 0x4000;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
@@ -131,14 +131,14 @@ void CDoubleScreenScene::UpdateAfterVBlank() {
         GX_SetBankForSubOBJ(VRAM_BANK_D);
         GX_SetBankForLCDC(VRAM_BANK_C);
         reg_GX_DISPCAPCNT = 0x80320010;
-        GXS_SetVisiblePlane(0x10);
+        GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
     } else {
         GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
         GX_ResetBankForSubOBJ();
         GX_SetBankForSubBG(VRAM_BANK_C);
         GX_SetBankForLCDC(VRAM_BANK_D);
         reg_GX_DISPCAPCNT = 0x80330010;
-        GXS_SetVisiblePlane(4);
+        GXS_SetVisiblePlane(VISIBLE_PLANE_BG2);
     }
     context = mContext;
     if (!context) {

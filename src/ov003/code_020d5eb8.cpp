@@ -26,7 +26,7 @@ void CCaptureUpperNormalScreen::InitDisplay() {
     GXS_SetGraphicsMode(1);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     bgControl.SetBg(5);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
@@ -45,7 +45,7 @@ void CCaptureUpperNormalScreen::InitDisplay() {
     SetBgPriority(4, 0);
     SetBgPriority(5, 3);
     SetBgPriority(7, 1);
-    GXS_SetVisiblePlane(0x1a);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
 }
 
 void CCaptureUpperNormalScreen::InitScreen() {
@@ -201,7 +201,7 @@ void CCaptureUpperNormalScreen::ReleaseScreen() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetVisiblePlane(0x1);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
 }
 
 s32 CCaptureUpperNormalScreen::UpdateScreen() {

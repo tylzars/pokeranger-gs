@@ -5,6 +5,7 @@
 #include "sound_ids.h"
 #include "mi_memory.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 CSkyShotObjectManage::CSkyShotObjectManage() {
     MIi_CpuClear32(0, mShotParams, 0x100);
@@ -99,7 +100,8 @@ CSkyShotObject *CSkyShotObjectManage::FireShot(Vec2 start, Vec2 goal, s32 viewDe
             shot = (CSkyShotObject *) mActors[i];
             if (shot && !shot->mEnabled) {
                 shotParams = &mShotParams[shotKind];
-                shot->RequestData(&gCurrentSkyContext->mActorDataManage, shotParams->mActorDataId, -1, 5);
+                shot->RequestData(&gCurrentSkyContext->mActorDataManage, shotParams->mActorDataId, -1,
+                                  ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
                 shot->SetAnim(1, 0);
                 shot->SetupShot();
                 shot->mFlags = shot->mFlags | SKY_ACTOR_HAS_SHADOW;

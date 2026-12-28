@@ -2,6 +2,14 @@
 
 #include "registers.h"
 
+// the planes GX_SetVisiblePlane (main engine) and GXS_SetVisiblePlane (sub engine) turn on
+#define VISIBLE_PLANE_BG0 1
+#define VISIBLE_PLANE_BG1 2
+#define VISIBLE_PLANE_BG2 4
+#define VISIBLE_PLANE_BG3 8
+#define VISIBLE_PLANE_OBJ 0x10
+#define VISIBLE_PLANE_ALL 0x1f
+
 static inline void GX_SetVisiblePlane(s32 plane) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (plane << 8);
 }
@@ -13,6 +21,9 @@ static inline s32 GX_GetVisiblePlane() {
 static inline void GX_SetVisibleWnd(s32 window) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | (window << 13);
 }
+
+// sprite characters in one row, numbered in steps of 32 bytes (32 KB in all)
+#define OBJ_CHARS_1D_32K 0x10
 
 static inline void GX_SetOBJVRamModeChar(s32 mode) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | mode;

@@ -30,7 +30,7 @@ void CPlayerStatusScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -70,12 +70,12 @@ void CPlayerStatusScene::InitGraphics() {
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(0x1f);
+    GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
@@ -112,7 +112,7 @@ void CPlayerStatusScene::InitGraphics() {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(0x1f);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_ALL);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
     gBinaryFileLoadManage->SetAsync(isAsync, "PlayerStatusScene.cpp", 0xd6, __FUNCTION__);

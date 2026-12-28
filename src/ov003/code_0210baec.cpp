@@ -49,7 +49,7 @@ void SkyBackground::Load() {
     mBgFiles.UnloadScreenFile();
     mPaletteFade.Init(mBgFiles.mPaletteFile.GetRawData(), 0);
     planes = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(planes | 2);
+    GX_SetVisiblePlane(planes | VISIBLE_PLANE_BG1);
 }
 
 void SkyBackground::UnloadPaletteFileWrapper() {

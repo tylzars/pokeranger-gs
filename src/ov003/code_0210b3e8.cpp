@@ -1,6 +1,7 @@
 #include "ov003/code_021018e4.h"
 #include "fx_mtx44.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CSkyShadow::CSkyShadow() : mOwner(NULL), mSizeScale(0x1000) {}
 
@@ -8,7 +9,8 @@ CSkyShadow::~CSkyShadow() {}
 
 void CSkyShadow::Setup(CSkyActor *owner, struct SkyCamera *camera) {
     mOwner = owner;
-    RequestData(&gCurrentSkyContext->mActorDataManage, FILE_SKY_SHADOW_ACTOR, -1, 5);
+    RequestData(&gCurrentSkyContext->mActorDataManage, FILE_SKY_SHADOW_ACTOR, -1,
+                ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     SetAnim(1, 0);
     mAlpha = 0x10;
     mDrawImp.mPolygonId = 6;

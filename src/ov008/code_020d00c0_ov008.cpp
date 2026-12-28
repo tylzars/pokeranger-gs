@@ -30,7 +30,7 @@ void CBrowserScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -70,7 +70,7 @@ void CBrowserScene::InitGraphics() {
     SetBgPriority(0, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(0x17);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     InitPokemonDetailSubScreen(&mPokemonDetail);
     OS_WaitVBlankIntr();
@@ -1071,7 +1071,7 @@ void CBrowserScene::DrawListViewText() {
 
     messageFiles = &gMessageFiles;
     mMenuManager.SetScrollListEnabled(TRUE);
-    GX_SetVisiblePlane(0x17);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
     mMenuManager.ClearLabel(0, 0xd, 0);
     mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, mListedViewKind + 1),
                                 0x28, 1, 3, 1, FALSE);
@@ -1124,7 +1124,7 @@ void CBrowserScene::DrawGroupViewText() {
     s32 i;
 
     messageFiles = &gMessageFiles;
-    GX_SetVisiblePlane(0x1a);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     mMenuManager.ClearLabel(0, 0xd, 0);
     mMenuManager.PrintLabelText(0, 0xd, messageFiles->GetMessage(MESSAGE_FILE_BROWSER_SORTING, 2), 0x28, 1, 3, 1,
                                 FALSE);
@@ -1170,7 +1170,7 @@ void CBrowserScene::SetupAssistView() {
 void CBrowserScene::DrawAssistViewText() {
     s32 i;
 
-    GX_SetVisiblePlane(0x1a);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     mMenuManager.ClearLabel(0, 0xd, 0);
     mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 3), 0x28, 1, 3, 1,
                                 FALSE);
@@ -1221,7 +1221,7 @@ void CBrowserScene::SetupFieldMoveView() {
 void CBrowserScene::DrawFieldMoveViewText() {
     s32 i;
 
-    GX_SetVisiblePlane(0x1a);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     mMenuManager.ClearLabel(0, 0xd, 0);
     mMenuManager.PrintLabelText(0, 0xd, gMessageFiles.GetMessage(MESSAGE_FILE_BROWSER_SORTING, 4), 0x28, 1, 3, 1,
                                 FALSE);

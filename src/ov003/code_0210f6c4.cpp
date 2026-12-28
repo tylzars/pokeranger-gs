@@ -4,6 +4,7 @@
 #include "ov003/code_02103d64.h"
 #include "fx_mtx44.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 CActor *CSkyEnemyObjectManage::CreateActor() {
     return new CSkyEnemyObject;
@@ -79,7 +80,8 @@ CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, 
     enemy = (CSkyEnemyObject *) GetActor(enemyId);
     if (enemy) {
         context = gCurrentSkyContext;
-        enemy->RequestData(&context->mActorDataManage, dataFileId, dataKindMask, 5);
+        enemy->RequestData(&context->mActorDataManage, dataFileId, dataKindMask,
+                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
         enemy->mFlags = 0;
         enemy->mFlags = enemy->mFlags | (SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_HAS_SHADOW) | SKY_ENEMY_DEPTH_DISPLAY;
         enemy->SetAnim(1, 0);

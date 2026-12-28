@@ -11,8 +11,8 @@ CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(TRU
 CMultiPlayModeSelectScene::~CMultiPlayModeSelectScene() {}
 
 void CMultiPlayModeSelectScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(0x19);
-    GXS_SetVisiblePlane(0x8);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3);
 }
 
 void CMultiPlayModeSelectScene::LoadMenuResource() {

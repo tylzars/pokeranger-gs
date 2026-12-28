@@ -3,6 +3,7 @@
 #include "code_0208d024.h"
 #include "ov003/code_021018e4.h"
 #include "main/code_0200148c.h"
+#include "actor_load_flags.h"
 
 CTutorialManage gTutorialManage;
 
@@ -171,7 +172,7 @@ void CTutorialManage::PlaceActorObject(s32 objectId, s32 fileId, s32 x, s32 y, s
 
     SetHeap(1);
     object = GetObject(objectId);
-    object->InitActorData(mActorDataManage, fileId, 0xff, 5);
+    object->InitActorData(mActorDataManage, fileId, 0xff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     object->SetAnim(1, 0);
     object->SetPositionXY(x, y);
     object->mUsesFixedSortKey = TRUE;

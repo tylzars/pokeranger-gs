@@ -35,7 +35,7 @@ void CDemoErrorState::Enter(CDemoContext *context) {
     *(vu16 *) HW_BG_PLTT = hasFailed;
     *(vu16 *) HW_DB_BG_PLTT = hasFailed;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    GX_SetVisiblePlane(0x18);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     GXS_SetVisiblePlane(0);
     messageWindow = &gMessageWindow;
     if (context->mIsErase == TRUE) {

@@ -1,5 +1,6 @@
 #include "ov025/code_020d0d88.h"
 #include "ov025/code_020d00c0_ov025.h"
+#include "actor_load_flags.h"
 
 class ScriptRunner;
 
@@ -462,7 +463,8 @@ CDoubleScreenObject *CDoubleScreenObjectManage::SpawnObject(s32 objectIndex, s32
 
     object = (CDoubleScreenObject *) GetActor(objectIndex);
     if (object) {
-        object->SetData(gDoubleScreenContextObject.mActorDataManage.FindOrLoadData(fileId, -1, 5, 0, 0, 0, 0, 0, 0),
+        object->SetData(gDoubleScreenContextObject.mActorDataManage.FindOrLoadData(
+                            fileId, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0),
                         NULL);
         object->Enable();
         object->SetAnim(1, 0);

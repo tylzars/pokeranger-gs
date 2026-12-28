@@ -7,6 +7,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 CFieldTeleportState gFieldTeleportState;
 
@@ -172,8 +173,8 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             SetPartyAbsorbing(TRUE);
             gEnvEffectManage.SetupEffectTexture(ENV_EFFECT_POKEMON_TELEPORT, 1);
             ResetActorDataLoader(&mActorDataLoader);
-            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0,
-                                           0) != FALSE) {
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x3b,
+                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0) != FALSE) {
                 mState = TELEPORT_STATE_WAIT_LOAD;
             }
             gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
@@ -317,7 +318,8 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             gFieldEventActorManage.RemoveAllActors();
             context->mStateDataManage.DeleteAllData();
             context->JumpToStartPoint(mDestMapId, mDestStartPoint, NULL);
-            mActorData = context->mStateDataManage.FindOrLoadData(mPokemon->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0);
+            mActorData = context->mStateDataManage.FindOrLoadData(
+                mPokemon->mData->mFileId, 0x3b, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
             mActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);

@@ -42,7 +42,7 @@ void CMapScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -82,13 +82,13 @@ void CMapScene::InitGraphics() {
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(0x1d);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     if (mShowsPokemonDetail == FALSE) {
         GXS_SetGraphicsMode(0);
         GX_SetBankForSubBG(VRAM_BANK_H);
         GX_SetBankForSubOBJ(VRAM_BANK_I);
-        GXS_SetOBJVRamModeChar(0x10);
+        GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
         bgControl.SetBg(4);
         bgParams.SetDefaults();
         bgParams.mKind = BG_KIND_TEXT;
@@ -117,7 +117,7 @@ void CMapScene::InitGraphics() {
         SetBgPriority(5, 1);
         SetBgPriority(6, 2);
         SetBgPriority(7, 3);
-        GXS_SetVisiblePlane(0x18);
+        GXS_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     } else {
         InitPokemonDetailSubScreen(&mPokemonDetail);
     }
@@ -311,7 +311,7 @@ void CMapScene::LoadResource() {
             mAreaButtonCount++;
         }
         if (mAreaButtonCount == 0) {
-            GX_SetVisiblePlane(0x1f);
+            GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 2, 12, 26, 5);
         }
     }

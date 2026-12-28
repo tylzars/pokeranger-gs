@@ -2,6 +2,7 @@
 #include "ov028/code_020d1b80_ov028.h"
 #include "main/code_02003060.h"
 #include "main/code_02023f64.h"
+#include "actor_load_flags.h"
 
 s32 MoveDemoObjectInArcSyscall(ObjectArcMoveSyscallArgs *args) {
     s32 objectId;
@@ -142,7 +143,8 @@ s32 SpawnDemoObjectSyscall(SpawnDemoObjectSyscallArgs *args) {
     CDemoObject *object;
 
     sortKey = args->mSortKey;
-    object = gCurrentDemoContext->mObjectManage->SpawnObject(args->mIndex, args->mFileId, -1, 5);
+    object = gCurrentDemoContext->mObjectManage->SpawnObject(args->mIndex, args->mFileId, -1,
+                                                             ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     if (object != NULL) {
         object->mFixedSortKey = sortKey;
     }
@@ -154,7 +156,8 @@ s32 SpawnDemoObjectWithKindsSyscall(SpawnDemoObjectWithKindsSyscallArgs *args) {
     CDemoObject *object;
 
     sortKey = args->mSortKey;
-    object = gCurrentDemoContext->mObjectManage->SpawnObject(args->mIndex, args->mFileId, args->mKindMask, 0xc);
+    object = gCurrentDemoContext->mObjectManage->SpawnObject(args->mIndex, args->mFileId, args->mKindMask,
+                                                             ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL);
     if (object != NULL) {
         object->mFixedSortKey = sortKey;
     }
@@ -653,7 +656,8 @@ void CDemoObjectManage::SpawnRisingGroup(s32 x, s32 y, s32 sortKey, s32 firstSlo
     s32 speedY = -0x1000;
 
     for (s32 i = 0; i < DEMO_RISING_GROUP_SIZE; i++) {
-        CDemoObject *object = SpawnObject(firstSlot + i, 0x24e9, speedY >> 12, 5);
+        CDemoObject *object =
+            SpawnObject(firstSlot + i, 0x24e9, speedY >> 12, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
 
         object->mFixedSortKey = sortKey;
         x += (RandGlobal16(17) - 8) << 12;

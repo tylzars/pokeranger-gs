@@ -53,8 +53,8 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
 }
 
 void CMultiPlayQuestSelectScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(0x1d);
-    GXS_SetVisiblePlane(0x1c);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
 }
 
 void CMultiPlayQuestSelectScene::LoadMenuResource() {

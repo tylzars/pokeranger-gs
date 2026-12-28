@@ -4,6 +4,7 @@
 #include "g3_inlines.h"
 #include "fx_mtx44.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 void CCapturePokemonHPBar::SetBar(s32 x, s32 y, s32 ratio, u16 color) {
     u32 unused1;
@@ -60,7 +61,9 @@ struct CaptureHPBarSize *GetCaptureHPBarSize(s32 barKind) {
 }
 
 void CaptureDamageNumber::InitActors() {
-    struct ActorData *data = gCaptureActorDataManage.FindData(FILE_CAPTURE_NUMBER_ACTOR, 0x3ff, 0x65);
+    struct ActorData *data = gCaptureActorDataManage.FindData(FILE_CAPTURE_NUMBER_ACTOR, 0x3ff,
+                                                              ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS |
+                                                                  ACTOR_LOAD_OMIT_PALETTE | ACTOR_LOAD_NO_PLAIN_CELLS);
     for (s32 i = 0; i < 4; i++) {
         mDigitActors[i].SetData(data, NULL);
         mDigitActors[i].Disable();
@@ -175,13 +178,17 @@ void CapturePokemonHPDisplay::SetupActors() {
 
     manage = &gCaptureActorDataManage;
     if (mBarKind < 3) {
-        mBackActor.SetData(manage->FindData(FILE_CAPTURE_HP_BAR_ACTOR, 7, 0x45), NULL);
+        mBackActor.SetData(manage->FindData(FILE_CAPTURE_HP_BAR_ACTOR, 7,
+                                            ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS),
+                           NULL);
         backActor = &mBackActor;
         backActor->Enable();
         animActor = &mBackActor;
         animActor->SetAnim(1 << mBarKind, 1);
     } else {
-        mBackActor.SetData(manage->FindData(0x100016d, 3, 0x45), NULL);
+        mBackActor.SetData(
+            manage->FindData(0x100016d, 3, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS),
+            NULL);
         largeActor = &mBackActor;
         largeActor->Enable();
         largeAnimActor = &mBackActor;
@@ -189,7 +196,9 @@ void CapturePokemonHPDisplay::SetupActors() {
     }
     mBackActor.mUsesFixedSortKey = TRUE;
     mBackActor.mFixedSortKey = 0x849;
-    manage->FindData(FILE_CAPTURE_NUMBER_ACTOR, 0x3ff, 0x65);
+    manage->FindData(FILE_CAPTURE_NUMBER_ACTOR, 0x3ff,
+                     ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE |
+                         ACTOR_LOAD_NO_PLAIN_CELLS);
     CaptureDamageNumber *number = mDamageNumbers;
     i = 0;
     do {

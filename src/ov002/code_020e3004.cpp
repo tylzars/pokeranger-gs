@@ -3,6 +3,7 @@
 #include "main/code_0204e55c.h"
 #include "main/scene_ids.h"
 #include "sound_ids.h"
+#include "actor_load_flags.h"
 
 CFieldToSignState gFieldToSignState;
 
@@ -37,9 +38,11 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
         case TO_SIGN_STATE_LOAD:
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             if (!gSaveData.GetPlayerSex()) {
-                mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
+                mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6ab, 0x6001,
+                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
             } else {
-                mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6b6, 0x6001, 5, 0, 0, 0, 0, 0, 0);
+                mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6b6, 0x6001,
+                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
             }
             mState = TO_SIGN_STATE_WAIT_LOAD;
             break;

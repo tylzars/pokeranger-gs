@@ -41,7 +41,7 @@ void CSubMap001Scene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -81,7 +81,7 @@ void CSubMap001Scene::InitGraphics() {
     SetBgPriority(1, 1);
     SetBgPriority(2, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(0x1f);
+    GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     if (mShowsPokemonDetail == 0) {
         InitSubMapMarkerSubScreen(&mMarkerScreen);

@@ -15,6 +15,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 // CMultiPlayQuestResultScene::mState
 #define QUEST_RESULT_STATE_RESET 0
@@ -193,14 +194,14 @@ void CMultiPlayQuestResultScene::SetupVram() {
     GX_SetBankForBG(VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
     GX_SetBankForSubOBJ(VRAM_BANK_D);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
 }
 
 void CMultiPlayQuestResultScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(0x1d);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
 }
 
 void CMultiPlayQuestResultScene::SetDisplaySwap() {
@@ -302,7 +303,8 @@ void CMultiPlayQuestResultScene::LoadActors() {
 
 void CMultiPlayQuestResultScene::LoadFinalPokemonActor() {
     struct ActorData *actorData = mActorDataManage.FindOrLoadData(
-        gPokeParamTable.GetEntry(mFinalPokemonId)->mActorNumber + 0x6b7, 1, 0xd, 0, 0, 0, 0, 0, 0);
+        gPokeParamTable.GetEntry(mFinalPokemonId)->mActorNumber + 0x6b7, 1,
+        ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0, 0, 0, 0, 0, 0);
     mFinalPokemonActor = new CActor();
     mFinalPokemonActor->SetData(actorData, 0);
     mFinalPokemonActor->SetAnim(1, 0);
@@ -317,7 +319,7 @@ void CMultiPlayQuestResultScene::LoadMemberActors() {
 
         actorData = mActorDataManage.FindOrLoadData(
             mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? FILE_FIELD_PLAYER_BOY_ACTOR : FILE_FIELD_PLAYER_GIRL_ACTOR, 0x20,
-            0x2c, 0, 0, 0, 0, 0, 0);
+            ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);
         mMemberActors[i]->SetAnim(0x20, 0);
@@ -435,7 +437,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             mTimeCounter->SetVisible(FALSE);
             GetSceneMenuManager(this)->SetButtonPriority(0, 0, 1);
             GetSceneMenuManager(this)->SetButtonVisible(0, 0, FALSE);
-            GX_SetVisiblePlane(0x1d);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
             mExperience.ShowNextButton(FALSE, TRUE);
             mStamper->Reset();
             SetState(QUEST_RESULT_STATE_BEGIN, FALSE, 0);
@@ -444,7 +446,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             GetSceneMenuManager(this)->SetButtonVisible(0, 0, TRUE);
             GetSceneMenuManager(this)->EnableButtonBlend(0, 0);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, 0, 16);
-            GX_SetVisiblePlane(0x1f);
+            GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
             SetState(QUEST_RESULT_STATE_FADE_IMAGE_IN, FALSE, 0);
             break;
         case QUEST_RESULT_STATE_FADE_IMAGE_IN:

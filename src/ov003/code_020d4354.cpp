@@ -1,6 +1,7 @@
 #include "ov003/code_020d9970.h"
 #include "ov003/code_020da4c8.h"
 #include "code_020792f0.h"
+#include "actor_load_flags.h"
 
 s32 gUnusedComboCounterValue;
 
@@ -38,7 +39,8 @@ void CaptureComboCounter::Init() {
     mNumbers[1].SetPolygonId(0x28, TRUE);
     mNumbers[2].SetPolygonId(0x28, TRUE);
     mNumbers[2].SetSolidColor(0x7fff);
-    actorData = dataManage->FindData(0x1000160, -1, 0x45);
+    actorData =
+        dataManage->FindData(0x1000160, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
     if (actorData != NULL) {
         mSymbolActor.SetData(actorData, 0);
         symbolActor = &mSymbolActor;

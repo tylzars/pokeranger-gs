@@ -13,6 +13,7 @@
 #include "mi_memory.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CSignMemoListState gSignMemoListState;
 
@@ -58,7 +59,7 @@ void CSignMemoListState::Enter(CSignMemoContext *context) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-    GX_SetVisiblePlane(0x3);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1);
     gCurrentSignMemoContext->LoadMessageFile(MESSAGE_FILE_POKEMON_NAMES);
     mUnused08 = 0;
     mSelectedIndex = context->mSelectedIndex;
@@ -68,7 +69,9 @@ void CSignMemoListState::Enter(CSignMemoContext *context) {
     mTouchedRectIndex = -1;
     SetMoverPosition(&mScrollMover, MOVER_KIND_NONE, 0, mScroll * -0x38000);
     context->mFlags |= SIGN_MEMO_FLAG_DUAL_CAPTURE;
-    lineData = context->mActorDataManage.FindOrLoadData(FILE_FIELD_CAPTURE_LINE_ACTOR, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    lineData = context->mActorDataManage.FindOrLoadData(
+        FILE_FIELD_CAPTURE_LINE_ACTOR, 0xff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_OMIT_PALETTE, 0,
+        0, 0, 0, 0, 0);
     mSignCount = 0;
     paletteNo = 3;
     iconCharOffset = 0x2000;

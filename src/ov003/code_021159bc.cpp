@@ -5,6 +5,7 @@
 #include "g3_inlines.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 const s16 gSkyMessageEndHalfHeights[4] = {7, 7, 6, 4};
 
@@ -31,7 +32,8 @@ void CSkyObjMessage::ReleaseText() {
 }
 
 void CSkyObjMessage::SetupActor(CActorDataManage *actorDataManage) {
-    SetData(actorDataManage->FindData(FILE_SKY_OBJ_MESSAGE_ACTOR, -1, 5), NULL);
+    SetData(actorDataManage->FindData(FILE_SKY_OBJ_MESSAGE_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS),
+            NULL);
     mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0x2000;
     mDrawImp.mPolygonId = 4;

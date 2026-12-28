@@ -143,7 +143,7 @@ s32 InitGraphics(void) {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, 0);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;

@@ -24,7 +24,7 @@ void CCommuField::InitGraphics() {
     gDisplaySystem.InitTexturePool(0xb);
     gDisplaySystem.InitPalettePool(0x40);
     GX_SetBankForOBJ(VRAM_BANK_E);
-    GX_SetVisiblePlane(1);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;

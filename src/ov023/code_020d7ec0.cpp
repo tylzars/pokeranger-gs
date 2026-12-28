@@ -5,6 +5,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 u8 gWaterInitFunctionName[5] = "init";
 
@@ -98,7 +99,9 @@ void CWaterObjTitle::Draw() {
 void CWaterObjTitle::Show(s32 dataFileId, s32 x, s32 y) {
     mDataFileId = dataFileId;
     Disable();
-    SetData(gWaterContextObject.mActorDataManage.FindOrLoadData(mDataFileId, -1, 5, 0, 0, 0, 0, 0, 0), NULL);
+    SetData(gWaterContextObject.mActorDataManage.FindOrLoadData(
+                mDataFileId, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0),
+            NULL);
     SetAnim(1, 0);
     mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0x10001;

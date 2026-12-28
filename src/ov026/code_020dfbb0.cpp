@@ -13,6 +13,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 // CMultiPlayQuestFailureScene::mState
 #define QUEST_FAILURE_STATE_START 0
@@ -110,14 +111,14 @@ void CMultiPlayQuestFailureScene::SetupVram() {
     GX_SetBankForBG(VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
     GX_SetBankForSubOBJ(VRAM_BANK_D);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
 }
 
 void CMultiPlayQuestFailureScene::SetVisiblePlanes() {
-    GXS_SetVisiblePlane(0x18);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
 }
 
 static inline BOOL IsPlayerOutReason(u32 failReason) {
@@ -210,7 +211,7 @@ void CMultiPlayQuestFailureScene::LoadMemberScreen() {
     s32 i;
     s32 *memberX;
 
-    GX_SetVisiblePlane(0x19);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     if (mSecondMenuManager != NULL) {
         delete mSecondMenuManager;
         mSecondMenuManager = NULL;
@@ -246,7 +247,7 @@ void CMultiPlayQuestFailureScene::LoadMemberScreen() {
 
         actorData = mActorDataManage.FindOrLoadData(
             mPlayerSexes.mSexes[mMemberAids[i]] == 0 ? FILE_FIELD_PLAYER_BOY_ACTOR : FILE_FIELD_PLAYER_GIRL_ACTOR, 0x40,
-            0x2c, 0, 0, 0, 0, 0, 0);
+            ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
         mMemberActors[i] = new CActor();
         mMemberActors[i]->SetData(actorData, 0);
         mMemberActors[i]->SetAnim(0x40, 0);

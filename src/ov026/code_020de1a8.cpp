@@ -67,7 +67,7 @@ BOOL CMultiPlayCaptureInfo::HasCatches() {
 }
 
 void CMultiPlayCaptureInfo::SetVisiblePlanes() {
-    GXS_SetVisiblePlane(0x17);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
 }
 
 void CMultiPlayCaptureInfo::InitTextBoxes() {

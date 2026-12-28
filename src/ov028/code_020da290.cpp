@@ -4,6 +4,7 @@
 #include "mi_memory.h"
 #include "game_files.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 const s32 gDemoSceneryActorDataIds[2] = {0x2576, 0x257b};
 const s32 gDemoSceneryTextureIds[2] = {0x257f, 0x257d};
@@ -50,7 +51,8 @@ void DemoScenery::Load() {
     mFlags = mFlags | (DEMO_SCENERY_ACTIVE | DEMO_SCENERY_LOADED);
     context = gCurrentDemoContext;
     for (u32 actorDataIndex = 0; actorDataIndex < 2; actorDataIndex++) {
-        context->mActorDataManage.FindOrLoadData(gDemoSceneryActorDataIds[actorDataIndex], -1, 5, 0, 0, 0, 0, 0, 0);
+        context->mActorDataManage.FindOrLoadData(gDemoSceneryActorDataIds[actorDataIndex], -1,
+                                                 ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     }
     mSky.SetupDemoSky();
     for (textureIndex = 0; textureIndex < 2; textureIndex++) {

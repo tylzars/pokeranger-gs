@@ -202,7 +202,7 @@ void CCommuCaptureScene::InitGraphics() {
     gDisplaySystem.InitTexturePool(0xb);
     gDisplaySystem.InitPalettePool(0x40);
     InitDisplay();
-    GX_SetVisiblePlane(0x11);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_OBJ);
 }
 
 void CCommuCaptureScene::LoadResource() {

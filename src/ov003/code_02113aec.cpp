@@ -15,13 +15,13 @@ void CSkyUpperFreeMap::InitDisplay() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
     GX_SetBankForSubBG(VRAM_BANK_H);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xe00;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    GXS_SetVisiblePlane(1);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0);
 }
 
 void CSkyUpperFreeMap::InitScreen() {

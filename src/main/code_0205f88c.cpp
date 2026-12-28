@@ -100,7 +100,7 @@ void PartyListBase::Init() {
         mMenuManager->PrintLabelText(1, 43, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 2), 41, 1, 11, 1, FALSE);
         mMenuManager->PrintLabelText(1, 44, messages->GetMessage(MESSAGE_FILE_BROWSER_LABELS, 4), 37, 1, 11, 1, FALSE);
         s32 visiblePlanes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-        GXS_SetVisiblePlane(visiblePlanes ^ 4);
+        GXS_SetVisiblePlane(visiblePlanes ^ VISIBLE_PLANE_BG2);
     }
     mMenuManager->SetButtonVisible(1, 45, FALSE);
     for (s32 i = 0; i < mPokemonCount; i++) {
@@ -171,7 +171,7 @@ void InitPokemonDetailSubScreen(PokemonDetail *unused) {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
@@ -208,7 +208,7 @@ void InitPokemonDetailSubScreen(PokemonDetail *unused) {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(0x1b);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
 }
 
 void PokemonDetail::Init() {

@@ -519,15 +519,15 @@ void CFieldPlayer::ApplyRideData() {
         case 0x6a3:
         case 0x6ae:
         default:
-            pokeParam = gPokeParamTable.GetEntry(0xb5);
+            pokeParam = gPokeParamTable.GetEntry(POKEMON_ID_RAIKOU);
             break;
         case 0x6a4:
         case 0x6af:
-            pokeParam = gPokeParamTable.GetEntry(0xba);
+            pokeParam = gPokeParamTable.GetEntry(POKEMON_ID_ENTEI);
             break;
         case 0x6a5:
         case 0x6b0:
-            pokeParam = gPokeParamTable.GetEntry(0xbb);
+            pokeParam = gPokeParamTable.GetEntry(POKEMON_ID_SUICUNE);
             break;
     }
     shadowSize = pokeParam->mShadowScale << 0xc;

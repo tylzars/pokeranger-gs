@@ -17,7 +17,7 @@ void CDemoGameTitleState::Enter(CDemoContext *contextParam) {
     scenery->mFlags = scenery->mFlags | DEMO_SCENERY_HAS_EFFECT;
     context->mScenery->Setup();
     context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
-    GX_SetVisiblePlane(0x3);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1);
     GXS_SetVisiblePlane(0);
     gSoundManager.LoadSeqGroupTwin(GRP_BGM_TITLE_MINI);
     gSoundManager.StartSeq(SEQ_BGM_TITLE_MINI, 0);

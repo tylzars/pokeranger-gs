@@ -16,6 +16,7 @@
 #include "mi_memory.h"
 #include "message_files.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 CFieldTargetClearState gFieldTargetClearState;
 
@@ -631,7 +632,7 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
             mEventActorCount = mEventActorCount + 1;
         } else if (mIsActorDataLoading == FALSE) {
             mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon[index]->mPokeParam->mActorNumber + 0x6b7,
-                                       0x38, 0xc, 0, 0, 0, 0, 0, 0);
+                                       0x38, ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0, 0, 0, 0, 0, 0);
             mIsActorDataLoading = TRUE;
         }
     }

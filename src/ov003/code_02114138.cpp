@@ -8,6 +8,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 SkyControls::SkyControls() {
     mFlags = 0;
@@ -37,7 +38,8 @@ void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
     enableFlags = parts | SKY_CONTROL_PART_LOADED | SKY_CONTROL_PART_INPUT;
     mEnableFlags = enableFlags;
     if ((enableFlags & SKY_CONTROL_PART_DESCENT) != 0) {
-        descentData = dataManage->FindOrLoadData(FILE_SKY_DESCENT_BUTTON_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
+        descentData = dataManage->FindOrLoadData(FILE_SKY_DESCENT_BUTTON_ACTOR, -1,
+                                                 ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
         mDescentButton.SetData(descentData, NULL);
         mDescentButton.mUsesFixedSortKey = TRUE;
         mDescentButton.mFixedSortKey = 0x2000;
@@ -53,7 +55,8 @@ void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
         mDescentButtonShadow.Enable();
     }
     if ((mEnableFlags & SKY_CONTROL_PART_STEER) != 0) {
-        steerButtonData = dataManage->FindOrLoadData(FILE_SKY_STEER_BUTTON_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
+        steerButtonData = dataManage->FindOrLoadData(FILE_SKY_STEER_BUTTON_ACTOR, -1,
+                                                     ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
         mLeftSteerButton.SetData(steerButtonData, NULL);
         mLeftSteerButton.mUsesFixedSortKey = TRUE;
         mLeftSteerButton.mFixedSortKey = 0x2000;
@@ -74,7 +77,9 @@ void SkyControls::Load(s32 parts, CActorDataManage *dataManage) {
     if ((mEnableFlags & SKY_CONTROL_PART_MENU) == 0) {
         return;
     }
-    mMenuButton.SetData(dataManage->FindOrLoadData(FILE_SKY_MENU_BUTTON_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0), NULL);
+    mMenuButton.SetData(dataManage->FindOrLoadData(FILE_SKY_MENU_BUTTON_ACTOR, -1,
+                                                   ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0),
+                        NULL);
     mMenuButton.mUsesFixedSortKey = TRUE;
     mMenuButton.mFixedSortKey = 0x2000;
     mMenuButton.SetPositionXY(0xde000, 0xc0000);
@@ -415,7 +420,7 @@ void ShowSkyCaption(void) {
     context = gCurrentSkyContext;
     context->mEnableFlags = context->mEnableFlags | SKY_ENABLE_CAPTION;
     plane = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(plane | 8);
+    GX_SetVisiblePlane(plane | VISIBLE_PLANE_BG3);
 }
 
 void HideSkyCaption(void) {
@@ -425,6 +430,6 @@ void HideSkyCaption(void) {
     context = gCurrentSkyContext;
     context->mEnableFlags = context->mEnableFlags & ~SKY_ENABLE_CAPTION;
     plane = GX_GetVisiblePlane();
-    GX_SetVisiblePlane(plane & ~8);
+    GX_SetVisiblePlane(plane & ~VISIBLE_PLANE_BG3);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
 }

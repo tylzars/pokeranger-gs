@@ -1,5 +1,6 @@
 #include "main/code_0204b960.h"
 #include "main/code_0204e55c.h"
+#include "actor_load_flags.h"
 
 CCommuIcon::CCommuIcon() {
     for (s32 i = 0; i < 4; i++) {
@@ -55,7 +56,8 @@ void CCommuIcon::CreateActors() {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
-        struct ActorData *data = mActorDataManage->FindOrLoadData(sCommuIconDataIds[i], -1, 5, 0, 0, 0, 0, 0, 0);
+        struct ActorData *data = mActorDataManage->FindOrLoadData(
+            sCommuIconDataIds[i], -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
         if (mActors[i] != NULL) {
             delete mActors[i];
             mActors[i] = NULL;

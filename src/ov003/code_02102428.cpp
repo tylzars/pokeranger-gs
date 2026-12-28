@@ -7,6 +7,7 @@
 #include "main/scene_ids.h"
 #include "ov003/code_0211a6a8.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 // Syscall page 7 of the sky scene script.
 ScriptSyscallFunc gSkySyscalls[241] = {
@@ -338,7 +339,8 @@ s32 AddScaledCosSyscall(ScaledAngleSyscallArgs *args) {
 }
 
 s32 LoadSkyActorDataSyscall(s32 *args) {
-    gCurrentSkyContext->mActorDataManage.FindOrLoadData(args[0], -1, 5, 0, 0, 0, 0, 0, 0);
+    gCurrentSkyContext->mActorDataManage.FindOrLoadData(args[0], -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0,
+                                                        0, 0, 0, 0, 0);
     return 0;
 }
 

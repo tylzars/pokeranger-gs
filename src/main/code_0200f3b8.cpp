@@ -1,5 +1,6 @@
 #include "main/code_0200f3b8.h"
 #include "main/code_0200fbcc.h"
+#include "actor_load_flags.h"
 
 void ReleaseActorData(struct ActorData *data) {
     u32 i;
@@ -22,7 +23,7 @@ void ReleaseActorData(struct ActorData *data) {
 void FreeCharsData(struct ActorData *data, struct ActorChars *chars) {
     void *block;
 
-    if ((data->mLoadFlags & 0xa) != 0) {
+    if ((data->mLoadFlags & (ACTOR_LOAD_KEEP_FILES | ACTOR_LOAD_CHARS_BY_CELL)) != 0) {
         return;
     }
     block = chars->mData;
@@ -36,7 +37,7 @@ void FreeCharsData(struct ActorData *data, struct ActorChars *chars) {
 void FreePaletteData(struct ActorData *data, struct ActorPalette *palette) {
     void *block;
 
-    if ((data->mLoadFlags & 2) != 0) {
+    if ((data->mLoadFlags & ACTOR_LOAD_KEEP_FILES) != 0) {
         return;
     }
     block = palette->mData;

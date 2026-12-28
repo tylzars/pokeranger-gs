@@ -172,11 +172,11 @@ void InitObjTextBox(COBJText *objText, s32 index, s32 screen, s32 oam, s32 width
     if (objText->mObjBoxes[index].mScreen == 0) {
         u32 visiblePlanes = (reg_GX_DISPCNT & 0x1f00) >> 8;
 
-        GX_SetVisiblePlane(visiblePlanes | 0x10);
+        GX_SetVisiblePlane(visiblePlanes | VISIBLE_PLANE_OBJ);
     } else {
         u32 planes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
 
-        GXS_SetVisiblePlane(planes | 0x10);
+        GXS_SetVisiblePlane(planes | VISIBLE_PLANE_OBJ);
     }
     objText->mObjBoxes[index].mOamEntries = (OamEntry *) oam;
     {

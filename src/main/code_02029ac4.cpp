@@ -8,6 +8,7 @@
 #include "main/alloc_memory.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020697b0.h"
+#include "actor_load_flags.h"
 
 const u16 gFlyBoostAlphas[4] = {1, 4, 8, 0xc};
 const s32 gFlyBoostRadiusIncrements[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -203,7 +204,8 @@ BOOL EnvEffectCache::LoadActorData(s32 fileId) {
             entry = mActorDataSlots;
             entry[slot].mFileId = fileId;
             entry += slot;
-            entry->mActorData = mActorDataManage.FindOrLoadData(fileId, 3, 5, 0, 0, 0, 0, 0, 0);
+            entry->mActorData = mActorDataManage.FindOrLoadData(
+                fileId, 3, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
         } else {
             isLoaded = FALSE;
         }

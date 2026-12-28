@@ -3,6 +3,7 @@
 #include "main/code_0203e6e4.h"
 #include "g3_inlines.h"
 #include "geometry_rotation_and_camera_matrices.h"
+#include "actor_load_flags.h"
 
 CActor::~CActor() {
     mDrawImp.ReleaseTexture();
@@ -90,7 +91,7 @@ void CActor::SetData(ActorData *data, CTextureVramBlock *vramBlock) {
     }
     SetAnim(0, 1);
     curData = mData;
-    if (curData && (curData->mLoadFlags & 0x20) != 0) {
+    if (curData && (curData->mLoadFlags & ACTOR_LOAD_OMIT_PALETTE) != 0) {
         mDrawImp.mPaletteNumber = 0;
         return;
     }
@@ -449,7 +450,8 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
         G3_Color(mColor);
     }
     G3_Translate(0, 0, -(hasTint * GetCellOamCount(mCell)));
-    if (((mDrawFlags & 0x10) && mPlainCell != NULL) || (mPaletteNumber >= 0 && !(mActor->mData->mLoadFlags & 0x20))) {
+    if (((mDrawFlags & 0x10) && mPlainCell != NULL) ||
+        (mPaletteNumber >= 0 && !(mActor->mData->mLoadFlags & ACTOR_LOAD_OMIT_PALETTE))) {
         mPlainCell->Draw(listener, hasOwnAttr);
     } else {
         mCell->Draw(listener, hasOwnAttr);

@@ -29,7 +29,7 @@ void CFieldMenuSuspendScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_F);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     InitPartyListSubScreen(&mPartyList);
-    GX_SetVisiblePlane(0x12);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;

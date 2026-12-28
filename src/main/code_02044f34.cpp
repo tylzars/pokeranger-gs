@@ -58,7 +58,7 @@ void CCommuScene::InitGraphics() {
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForSubBG(VRAM_BANK_H | VRAM_BANK_I);
     GX_SetBankForSubOBJ(VRAM_BANK_NONE);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -79,7 +79,7 @@ void CCommuScene::InitGraphics() {
     SetBgPriority(5, 2);
     SetBgPriority(6, 1);
     SetBgPriority(7, 0);
-    GX_SetVisiblePlane(0x1c);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     bgControl.SetBg(7);
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
@@ -89,7 +89,7 @@ void CCommuScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgControl.SetControl(&bgParams);
-    GXS_SetVisiblePlane(0xc);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();

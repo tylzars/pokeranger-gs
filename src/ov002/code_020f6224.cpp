@@ -7,6 +7,7 @@
 #include "main/code_0205c43c.h"
 #include "fx_mtx44.h"
 #include "ov002/code_020f88ac.h"
+#include "actor_load_flags.h"
 
 void ResetActorDataLoader(struct ActorDataAsyncLoad *loader) {
     loader->mState = ACTOR_LOAD_IDLE;
@@ -49,8 +50,8 @@ BOOL ActorDataAsyncLoad::UpdateLoad() {
         case ACTOR_LOAD_READING:
             isLoaded = mFile.mFileLoadState == FILE_LOAD_LOADED;
             if (isLoaded != FALSE) {
-                mData = mDataManage->CreateData(&mFile, mKindMask, mLoadFlags | 0x10, mBuffer, mBufferSize,
-                                                mCharAddress, mCharArg, mPaletteAddress, mPaletteArg);
+                mData = mDataManage->CreateData(&mFile, mKindMask, mLoadFlags | ACTOR_LOAD_DEFER_VRAM, mBuffer,
+                                                mBufferSize, mCharAddress, mCharArg, mPaletteAddress, mPaletteArg);
                 mFile.Unload();
                 mState = ACTOR_LOAD_DONE;
             }

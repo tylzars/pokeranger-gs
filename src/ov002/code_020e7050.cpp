@@ -7,6 +7,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
     SaveData *saveData;
@@ -71,12 +72,13 @@ static inline BOOL IsPathFromPlayerBlocked(CFieldContext *context, CFieldPlayer 
 void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frameStep) {
     MessageWindow *messageWindow = &gMessageWindow;
     PokeParam *partnerParam = gPokeParamTable.GetEntry(mPartnerPokemonId);
-    PokeParam *secondParam = gPokeParamTable.GetEntry(0xc1);
+    PokeParam *secondParam = gPokeParamTable.GetEntry(POKEMON_ID_CELEBI);
 
     switch (mState) {
         case PARTNER_ADD_STATE_LOAD_PARTNER:
             mPartySlot = context->AllocPartySlot();
-            if (mActorDataLoader.StartLoad(&context->mPartyDataManage, partnerParam->mActorNumber + 0x6b7, 3, 12,
+            if (mActorDataLoader.StartLoad(&context->mPartyDataManage, partnerParam->mActorNumber + 0x6b7, 3,
+                                           ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL,
                                            context->GetPartyActorBuffer(mPartySlot), context->GetPartyActorBufferSize(),
                                            0, 0, 0, 0)) {
                 gSaveData.AddPartyPokemon(mPartnerPokemonId, MULTI_PARTNER_OBJECT_ID, -1);
@@ -115,8 +117,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             context->GetPlayer(-1)->SetAnim(0x100, 0);
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x78000;
-            if (mActorDataLoader.StartLoad(&context->mStateDataManage, partnerParam->mActorNumber + 0x6b7, 1, 5, 0, 0,
-                                           0, 0, 0, 0)) {
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, partnerParam->mActorNumber + 0x6b7, 1,
+                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0)) {
                 mState = PARTNER_ADD_STATE_ADD_PARTNER_ACTOR;
             }
             struct Vec2 besidePlayer = *context->GetPlayer(-1)->GetPosition();
@@ -188,8 +190,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (mAddResult == PARTNER_ADD_IN_PARTY) {
                 mPartnerActor->Enable();
             }
-            if (mActorDataLoader.StartLoad(&context->mStateDataManage, secondParam->mActorNumber + 0x6b7, 1, 5, 0, 0, 0,
-                                           0, 0, 0)) {
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, secondParam->mActorNumber + 0x6b7, 1,
+                                           ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0)) {
                 mState = PARTNER_ADD_STATE_ADD_SECOND;
             }
             return;

@@ -11,6 +11,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CSignMemoInputState::CSignMemoInputState() {}
 
@@ -20,7 +21,7 @@ void CSignMemoInputState::Enter(CSignMemoContext *context) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-    GX_SetVisiblePlane(0x19);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 2;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
@@ -259,7 +260,9 @@ void CSignMemoInputState::InitBgAndActors(CSignMemoContext *context, s32 actorCo
     alphaActor = mActorManage.GetActor(0);
     if (alphaActor) {
         alphaActor->SetData(
-            (context->mActorDataManage.FindOrLoadData(FILE_SIGN_MEMO_PULSE_ACTOR, 0xff, 5, 0, 0, 0, 0, 0, 0)), NULL);
+            (context->mActorDataManage.FindOrLoadData(FILE_SIGN_MEMO_PULSE_ACTOR, 0xff,
+                                                      ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0)),
+            NULL);
         alphaActor->SetAnim(1, 0);
         alphaActor->SetPositionXY(0x80000, 0x60000);
         alphaActor->Enable();
@@ -273,8 +276,10 @@ void CSignMemoInputState::InitBgAndActors(CSignMemoContext *context, s32 actorCo
     if (!backActor) {
         return;
     }
-    backActor->SetData((context->mActorDataManage.FindOrLoadData(FILE_BACK_BUTTON_ACTOR, 0xff, 5, 0, 0, 0, 0, 0, 0)),
-                       NULL);
+    backActor->SetData(
+        (context->mActorDataManage.FindOrLoadData(FILE_BACK_BUTTON_ACTOR, 0xff,
+                                                  ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0)),
+        NULL);
     backActor->SetAnim(1, 0);
     backActor->SetPositionXY(0xe6000, 0x2000);
     backActor->Enable();
@@ -285,7 +290,8 @@ void CSignMemoInputState::InitBgAndActors(CSignMemoContext *context, s32 actorCo
 void CSignMemoInputState::InitLines(CSignMemoContext *context) {
     struct ActorData *lineData;
 
-    lineData = context->mActorDataManage.FindOrLoadData(FILE_FIELD_CAPTURE_LINE_ACTOR, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    lineData = context->mActorDataManage.FindOrLoadData(
+        FILE_FIELD_CAPTURE_LINE_ACTOR, 0xff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     mLine.Reset();
     mLine.SetData(lineData);
     mLine.mScale = 0x1000;
@@ -392,8 +398,9 @@ void CSignMemoInputState::ShowPokemonActor() {
     if (!actor) {
         return;
     }
-    actorData = context->mActorDataManage.FindOrLoadData(pokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1, 0x4c, 0,
-                                                         0, 0, 0, 0, 0);
+    actorData = context->mActorDataManage.FindOrLoadData(
+        pokeParam->mActorNumber + FILE_POKEMON_ACTOR_FIRST, 1,
+        ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_NO_PLAIN_CELLS, 0, 0, 0, 0, 0, 0);
     mPokemonActorData = actorData;
     actor->SetData(mPokemonActorData, NULL);
     actor->SetAnim(1, 0);

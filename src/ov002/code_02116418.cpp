@@ -25,6 +25,7 @@
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CReleaseScene::CReleaseScene() {
     SoundManager *soundManager = &gSoundManager;
@@ -49,8 +50,8 @@ void CReleaseScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_D);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x600;
     GX_SetBankForOBJ(VRAM_BANK_E);
-    GX_SetOBJVRamModeChar(0x10);
-    GX_SetVisiblePlane(0x3);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
@@ -169,7 +170,7 @@ s32 CReleaseScene::Update() {
             s32 gauge = gSaveData.GetGauge();
             s32 fullGauge = gSaveData.GetGaugeMax();
             if (hasRecover == TRUE && gauge < fullGauge) {
-                gMessageWindow.StartMessage(0x010000e3, 2, 0, 1, 0, FALSE, 1, FALSE);
+                gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, 2, 0, 1, 0, FALSE, 1, FALSE);
                 mState = RELEASE_STATE_RECOVER_CHOICE;
             } else {
                 mState = RELEASE_STATE_START_LEAVING;
@@ -232,7 +233,7 @@ s32 CReleaseScene::Update() {
         mActors[16].mSlotActor->Disable();
         mState = RELEASE_STATE_LEAVING;
         if (mSelectedCount > 1) {
-            gMessageWindow.StartMessage(0x010000e3, 5, 0, 1, 0, FALSE, 1, FALSE);
+            gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, 5, 0, 1, 0, FALSE, 1, FALSE);
         } else {
             u16 browserNumber = 0;
             for (s32 i = 0; i < mSlotCount; i++) {
@@ -242,7 +243,7 @@ s32 CReleaseScene::Update() {
                 }
             }
             gMessageWindow.SetMessageParam(0, browserNumber);
-            gMessageWindow.StartMessage(0x010000e3, 4, 0, 1, 0, FALSE, 1, FALSE);
+            gMessageWindow.StartMessage(MESSAGE_FILE_RELEASE, 4, 0, 1, 0, FALSE, 1, FALSE);
         }
     }
     if (mState == RELEASE_STATE_LEAVING) {
@@ -395,7 +396,8 @@ void CReleaseScene::CreatePokemonActor(s32 slot, s32 fileId, PokeParam *param) {
 }
 
 struct ActorData *CReleaseScene::FindOrLoadActorData(s32 fileId, s32 kindMask) {
-    return mActorDataManage.FindOrLoadData(fileId, kindMask, 5, 0, 0, 0, 0, 0, 0);
+    return mActorDataManage.FindOrLoadData(fileId, kindMask, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0,
+                                           0, 0);
 }
 
 static inline void SetRemainingCountAnim(CReleaseScene *scene, s32 animIndex) {

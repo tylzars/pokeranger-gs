@@ -9,6 +9,7 @@
 #include "ov023/code_020d7ec0.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CWaterContext *gCurrentWaterContext;
 const u8 gWaterInfoMessageIds[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
@@ -43,7 +44,9 @@ void CWaterContext::Init() {
     if (gSaveData.GetPlayerSex() != 0) {
         dataId += 0xb;
     }
-    mPlayer.SetData(mActorDataManage.FindOrLoadData(dataId, 7, 5, 0, 0, 0, 0, 0, 0), NULL);
+    mPlayer.SetData(
+        mActorDataManage.FindOrLoadData(dataId, 7, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0),
+        NULL);
     mPlayer.mObjectId = 0;
     mPlayer.Init(0, 0);
     newGauge = new CPlayerGauge();
@@ -71,9 +74,11 @@ void CWaterContext::LoadResources() {
     mUpper.Load();
     dataManage = &mActorDataManage;
     for (s32 i = 0; i <= 0xa; i++) {
-        dataManage->FindOrLoadData(i + FILE_ACTOR_ICON_ACTOR_FIRST, -1, 5, 0, 0, 0, 0, 0, 0);
+        dataManage->FindOrLoadData(i + FILE_ACTOR_ICON_ACTOR_FIRST, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS,
+                                   0, 0, 0, 0, 0, 0);
     }
-    dataManage->FindOrLoadData(FILE_WATER_HIT_EFFECT_ACTOR, -1, 5, 0, 0, 0, 0, 0, 0);
+    dataManage->FindOrLoadData(FILE_WATER_HIT_EFFECT_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0,
+                               0, 0, 0);
     mEnemyObjectManage->InitEnemies();
     mShotObjectManage->InitShots();
     mEnvEffectManage->InitEffects(dataManage);

@@ -36,7 +36,7 @@ void CNameEntryScene::InitGraphics() {
     GX_SetBankForBG(VRAM_BANK_A | VRAM_BANK_B);
     GX_SetBankForOBJ(VRAM_BANK_E);
     GX_SetBankForLCDC(VRAM_BANK_D);
-    GX_SetOBJVRamModeChar(0x10);
+    GX_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     BgControl bgControl;
     struct BgControlParams bgParams;
 
@@ -76,12 +76,12 @@ void CNameEntryScene::InitGraphics() {
     SetBgPriority(2, 1);
     SetBgPriority(0, 2);
     SetBgPriority(3, 3);
-    GX_SetVisiblePlane(0x19);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
@@ -118,7 +118,7 @@ void CNameEntryScene::InitGraphics() {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(0x8);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
 }
@@ -328,7 +328,7 @@ s32 CNameEntryScene::Update() {
                     mMenuManager.ResetComponentPosition(0, 0x53);
                     mMenuManager.ResetComponentPosition(0, 0x54);
                     mMenuManager.SetButtonVisible(0, 0x55, FALSE);
-                    GX_SetVisiblePlane(0x19);
+                    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
                     mMenuManager.SetComponentPosition(0, 0x4d, mMenuManager.GetComponentX(0, 0x4d),
                                                       mMenuManager.GetComponentY(0, 0x4d) - 1);
                     mMenuManager.SetButtonAnimation(0, NAME_ENTRY_BUTTON_FINISH, 20);
@@ -930,7 +930,7 @@ void CNameEntryScene::TryOpenConfirm() {
         mMenuManager.QueueScreenCopy(0, 2);
         mMenuManager.QueueScreenCopy(0, 4);
         saveData = &gSaveData;
-        GX_SetVisiblePlane(0x1f);
+        GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
         save = saveData->GetBlock();
         OS_SPrintf(prompt, "%s%s", save->mPlayerName, messages->GetMessage(MESSAGE_FILE_KEYBOARD, 0xe));
         mMenuManager.PrintLabelText(0, 0x52, prompt, 0x60, 0, 0xb, 1, FALSE);

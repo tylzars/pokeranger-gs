@@ -1972,21 +1972,21 @@ void RangerNetInfoPanel::PrintPlayerName() {
 void RangerNetInfoPanel::SetLayout(s32 layout) {
     switch (layout) {
         case RANGER_NET_INFO_HIDDEN:
-            GXS_SetVisiblePlane(0x8);
+            GXS_SetVisiblePlane(VISIBLE_PLANE_BG3);
             (mMenuManager)->SetExtObjVisible(1, 1, FALSE);
             break;
         case RANGER_NET_INFO_TEXT:
-            GXS_SetVisiblePlane(0x1c);
+            GXS_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
             (mMenuManager)->QueueScreenCopy(1, 1);
             (mMenuManager)->SetExtObjVisible(1, 1, FALSE);
             break;
         case RANGER_NET_INFO_PEER:
-            GXS_SetVisiblePlane(0x1c);
+            GXS_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
             (mMenuManager)->QueueScreenCopy(1, 0);
             (mMenuManager)->SetExtObjVisible(1, 1, FALSE);
             break;
         case RANGER_NET_INFO_SLOT:
-            GXS_SetVisiblePlane(0x1a);
+            GXS_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
             (mMenuManager)->SetExtObjVisible(1, 1, TRUE);
             break;
     }

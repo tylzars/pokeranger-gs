@@ -4,6 +4,7 @@
 #include "ov003/code_020dd640.h"
 #include "sound_ids.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CCapturePichuSupportBigIcon::CCapturePichuSupportBigIcon() {}
 
@@ -18,7 +19,10 @@ void CCapturePichuSupportBigIcon::ResetIcon() {
 void NopCapturePichuSupportBigIcon(CCapturePichuSupportBigIcon *bigIcon) {}
 
 void CCapturePichuSupportBigIcon::Load() {
-    SetData(gCaptureActorDataManage.FindData(FILE_CAPTURE_PICHU_BIG_ICON_ACTOR, 0xff, 0x4c), NULL);
+    SetData(gCaptureActorDataManage.FindData(FILE_CAPTURE_PICHU_BIG_ICON_ACTOR, 0xff,
+                                             ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL |
+                                                 ACTOR_LOAD_NO_PLAIN_CELLS),
+            NULL);
     mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0x1028;
 }

@@ -14,6 +14,7 @@
 #include "main/alloc_memory.h"
 #include "sound_ids.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 static inline void AddStrokePoint(StrokePointList *stroke, u16 x, u16 y) {
     stroke->mPoints[stroke->mCount].mX = x;
@@ -604,7 +605,8 @@ void SignRecognizer::InitMarkers() {
 }
 
 struct ActorData *SignRecognizer::LoadMarkerData(s32 fileId, s32 kindMask) {
-    return mActorDataManage.FindOrLoadData(fileId, kindMask, 0xd, 0, 0, 0, 0, 0, 0);
+    return mActorDataManage.FindOrLoadData(
+        fileId, kindMask, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0, 0, 0, 0, 0, 0);
 }
 
 SignRecognizerData::SignRecognizerData() {}

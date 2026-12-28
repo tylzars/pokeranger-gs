@@ -1,6 +1,7 @@
 #include "ov003/code_0210eac0.h"
 #include "ov003/code_02102428.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CSkyEnvEffectManage gSkyEnvEffectManage;
 
@@ -25,7 +26,9 @@ void CSkyEnvEffectManage::InitEffects(CActorDataManage *dataManage) {
     if (!mActors) {
         return;
     }
-    data = dataManage->FindOrLoadData(FILE_SKY_ENV_EFFECT_ACTOR, -1, 7, 0, 0, 0, 0, 0, 0);
+    data = dataManage->FindOrLoadData(FILE_SKY_ENV_EFFECT_ACTOR, -1,
+                                      ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_KEEP_FILES | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0,
+                                      0, 0);
     mPaletteFade.InitFromTexturePalette((TexturePaletteView *) data->mPalette.mPalette, 0);
     index = 0;
     for (; index < mCapacity; index++) {

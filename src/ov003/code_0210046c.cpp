@@ -28,6 +28,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "game_files.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 CSkyContext *gCurrentSkyContext;
 CSkyContext gSkyContextObject;
@@ -462,7 +463,8 @@ void CSkyContext::InitBase(CScene *scene) {
     UploadObjFiles();
     LoadSkyPlaceTable(&gSkyPlaceTable);
     for (u32 i = 0; i < 2; i++) {
-        dataManage->FindOrLoadData(gSkyInitActorDataIds[i], -1, 5, 0, 0, 0, 0, 0, 0);
+        dataManage->FindOrLoadData(gSkyInitActorDataIds[i], -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0,
+                                   0, 0, 0);
     }
     if (mMode == SKY_MODE_SKY) {
         InitSkyPlayer(&mPlayer, &gSkyCameras[0], &mActorDataManage);
@@ -514,13 +516,15 @@ void CSkyContext::InitBase(CScene *scene) {
     mBackground.Load();
     gBinaryFileLoadManage->SetAsync(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);
     for (s32 i = 0; i <= 10; i++) {
-        RequestActorData(dataManage, i + FILE_ACTOR_ICON_ACTOR_FIRST, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(dataManage, i + FILE_ACTOR_ICON_ACTOR_FIRST, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS,
+                         0, 0, 0, 0, 0, 0);
     }
     for (u32 i = 0; i < 2; i++) {
         AddActorDataId(gSkyRequestActorDataIds[i]);
     }
     for (s32 i = 0; i < mActorDataIdCount; i++) {
-        RequestActorData(dataManage, mActorDataIds[i], -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(dataManage, mActorDataIds[i], -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0,
+                         0);
     }
     if (mCaptureContext != NULL) {
         mCaptureContext->LoadSkyActorData();
@@ -671,7 +675,7 @@ void CSkyContext::HideControls() {
 void CSkyContext::DeleteActorData(s32 dataId) {
     struct ActorData *data;
 
-    data = mActorDataManage.FindData(dataId, 0, 5);
+    data = mActorDataManage.FindData(dataId, 0, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     if (data == NULL) {
         return;
     }

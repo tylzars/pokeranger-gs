@@ -896,7 +896,7 @@ void CDictionaryScene::SetupEntryView() {
     messages = &gMessageFiles;
     mListScrollY = mMenuManager.GetBgScrollY(0, 0);
     mMenuManager.SetBgScroll(0, 0, 0, 0);
-    GX_SetVisiblePlane(0x19);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     mMenuManager.ClearLabel(0, 0xa, 0);
     mMenuManager.ClearLabel(0, 0xb, 0);
     mMenuManager.ClearLabel(0, 0xc, 0);

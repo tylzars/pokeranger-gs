@@ -18,8 +18,8 @@ CMultiPlayQuestSelectMemberScene::CMultiPlayQuestSelectMemberScene()
 CMultiPlayQuestSelectMemberScene::~CMultiPlayQuestSelectMemberScene() {}
 
 void CMultiPlayQuestSelectMemberScene::SetVisiblePlanes() {
-    GX_SetVisiblePlane(0x14);
-    GXS_SetVisiblePlane(0x1c);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
 }
 
 void CMultiPlayQuestSelectMemberScene::LoadMenuResource() {
@@ -146,7 +146,7 @@ void CMultiPlayQuestSelectMemberScene::SetView(s32 viewKind) {
     mMenuManager.ClearLabel(0, 0xb, 0);
     switch (mViewKind) {
         case MEMBER_SELECT_VIEW_HOST_LIST:
-            GX_SetVisiblePlane(0x1d);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG2 | VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
             mMenuManager.SetScrollListEnabled(TRUE);
             mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 7), 0x34, 0, 3, 1, FALSE);
             mMenuManager.PrintLabelText(0, 5, mMessages->GetMessage(0x10000f3, 8), 0x48, 0, 1, 1, FALSE);
@@ -158,7 +158,7 @@ void CMultiPlayQuestSelectMemberScene::SetView(s32 viewKind) {
             mMenuManager.SetButtonVisible(0, 6, TRUE);
             break;
         case MEMBER_SELECT_VIEW_NO_HOSTS:
-            GX_SetVisiblePlane(0x14);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
             mMenuManager.SetScrollListEnabled(FALSE);
             mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 9), 0x34, 0, 3, 1, FALSE);
             mMenuManager.PrintLabelText(0, 0xb, mMessages->GetMessage(0x10000f3, 0xa), 0, 0, 1, 0, FALSE);
@@ -171,7 +171,7 @@ void CMultiPlayQuestSelectMemberScene::SetView(s32 viewKind) {
             mMenuManager.SetButtonVisible(0, 6, FALSE);
             break;
         case MEMBER_SELECT_VIEW_RETRY_WAIT:
-            GX_SetVisiblePlane(0x14);
+            GX_SetVisiblePlane(VISIBLE_PLANE_BG2 | VISIBLE_PLANE_OBJ);
             mMenuManager.SetScrollListEnabled(FALSE);
             mMenuManager.PrintLabelText(0, 4, mMessages->GetMessage(0x10000f3, 0xc), 0x34, 0, 3, 1, FALSE);
             mMenuManager.PrintLabelText(0, 0xb, mMessages->GetMessage(0x10000f3, 0xd), 0, 0, 1, 0, FALSE);

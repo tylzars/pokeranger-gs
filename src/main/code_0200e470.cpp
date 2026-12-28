@@ -8,6 +8,7 @@
 #include "main/code_0200f4a8.h"
 #include "main/alloc_memory.h"
 #include "cache_flush_and_invalidate.h"
+#include "actor_load_flags.h"
 
 CActorDataManage::~CActorDataManage() {
     Release();
@@ -68,7 +69,8 @@ BOOL CActorDataManage::DoesDataMatch(struct ActorData *data, s32 fileId, s32 kin
         if (fileId == dataFileId) {
             dataMask = data->mKindMask;
             unionMask = dataMask | kindMask;
-            if (dataMask == unionMask && (loadFlags & ~0x10) == (data->mLoadFlags & ~0x10)) {
+            if (dataMask == unionMask &&
+                (loadFlags & ~ACTOR_LOAD_DEFER_VRAM) == (data->mLoadFlags & ~ACTOR_LOAD_DEFER_VRAM)) {
                 return TRUE;
             }
         }
@@ -91,7 +93,7 @@ struct ActorData *CActorDataManage::FindData(s32 fileId, s32 kindMask, s32 loadF
     i = 0;
     if (i < mDataCount) {
         entries = mActorData;
-        wantedFlags = loadFlags & ~0x10;
+        wantedFlags = loadFlags & ~ACTOR_LOAD_DEFER_VRAM;
         do {
             data = entries[i];
             if (data) {
@@ -100,7 +102,7 @@ struct ActorData *CActorDataManage::FindData(s32 fileId, s32 kindMask, s32 loadF
                     dataMask = data->mKindMask;
                     unionMask = dataMask | kindMask;
                     if (dataMask == unionMask) {
-                        dataFlags = data->mLoadFlags & ~0x10;
+                        dataFlags = data->mLoadFlags & ~ACTOR_LOAD_DEFER_VRAM;
                         if (wantedFlags == dataFlags) {
                             found = data;
                             break;
@@ -292,9 +294,9 @@ BOOL CActorDataManage::UpdateRequests() {
         case 1:
             isLoaded = mFile.mFileLoadState == FILE_LOAD_LOADED;
             if (isLoaded != FALSE) {
-                mPendingFreeData = CreateData(&mFile, request->mKindMask, request->mLoadFlags | 0x10, request->mBuffer,
-                                              request->mBufferSize, request->mCharVramAddress, request->mCharArg,
-                                              request->mPaletteVramAddress, request->mPaletteArg);
+                mPendingFreeData = CreateData(&mFile, request->mKindMask, request->mLoadFlags | ACTOR_LOAD_DEFER_VRAM,
+                                              request->mBuffer, request->mBufferSize, request->mCharVramAddress,
+                                              request->mCharArg, request->mPaletteVramAddress, request->mPaletteArg);
                 mFile.Unload();
                 mState = 2;
                 nextIndex = mRequestIndex + 1;
@@ -406,7 +408,7 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
     fileData = (s32 *) FindAcfFileData(archive, 1);
     if (fileData != NULL) {
         NNSG2dPaletteData *paletteData;
-        if (loadFlags & 2) {
+        if (loadFlags & ACTOR_LOAD_KEEP_FILES) {
             block = (NNSG2dBinaryFileHeader *) cursor;
             cursor += GetAcfFileSize(archive, 1);
         } else {
@@ -417,10 +419,11 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
         DC_StoreRange(paletteData->mRawData, paletteData->mSzByte);
         mPalette.mData = block;
         CreateActorPalette(&mPalette, paletteData);
-        if (loadFlags & 9) {
-            gPalettePool.SetupPaletteVram(mPalette.mPalette, (loadFlags & 0x10) != 0, paletteAddress, paletteArg);
+        if (loadFlags & (ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_CHARS_BY_CELL)) {
+            gPalettePool.SetupPaletteVram(mPalette.mPalette, (loadFlags & ACTOR_LOAD_DEFER_VRAM) != 0, paletteAddress,
+                                          paletteArg);
         }
-        if (!(loadFlags & 2) && !(loadFlags & 0x10)) {
+        if (!(loadFlags & ACTOR_LOAD_KEEP_FILES) && !(loadFlags & ACTOR_LOAD_DEFER_VRAM)) {
             FreeMemory(block);
             mPalette.mData = NULL;
         }
@@ -435,7 +438,7 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
             s32 *charsFile = (s32 *) FindAcfFileData(archive, i);
             if (charsFile != NULL) {
                 NNSG2dCharacterData *charData;
-                if (loadFlags & 0xa) {
+                if (loadFlags & (ACTOR_LOAD_KEEP_FILES | ACTOR_LOAD_CHARS_BY_CELL)) {
                     block = (NNSG2dBinaryFileHeader *) cursor;
                     cursor += GetAcfFileSize(archive, i);
                 } else {
@@ -445,11 +448,12 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
                 UnpackBgCharsFile(block, &charData);
                 mChars[loadedCount].mData = block;
                 CreateCharsTexture(&mChars[loadedCount].mTexture, charData, 0);
-                if ((loadFlags & 1) && !(loadFlags & 8)) {
-                    gTexturePool.SetupTextureVram(mChars[loadedCount].mTexture, (loadFlags & 0x10) != 0, charAddress,
-                                                  charArg);
+                if ((loadFlags & ACTOR_LOAD_TO_VRAM) && !(loadFlags & ACTOR_LOAD_CHARS_BY_CELL)) {
+                    gTexturePool.SetupTextureVram(mChars[loadedCount].mTexture,
+                                                  (loadFlags & ACTOR_LOAD_DEFER_VRAM) != 0, charAddress, charArg);
                 }
-                if (!(loadFlags & 0xa) && !(loadFlags & 0x10)) {
+                if (!(loadFlags & (ACTOR_LOAD_KEEP_FILES | ACTOR_LOAD_CHARS_BY_CELL)) &&
+                    !(loadFlags & ACTOR_LOAD_DEFER_VRAM)) {
                     FreeMemory(block);
                     mChars[loadedCount].mData = NULL;
                 }
@@ -476,7 +480,7 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
         mCellBanks = NULL;
     }
     s32 *bankSlots = (s32 *) AllocMemory(header->mCellBankCount * 4, -4);
-    if (loadFlags & 4) {
+    if (loadFlags & ACTOR_LOAD_DISPLAY_LISTS) {
         cursor = (s32) CreateDLCells(this, archive, header, (CActorDLCell **) cursor, kindMask, loadFlags, charsSlots,
                                      bankSlots, cellBuffer, bufferSize);
     } else {

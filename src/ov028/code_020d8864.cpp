@@ -117,8 +117,8 @@ void CDemoSignState::UpdateAfterVBlank() {
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GX_SetVisiblePlane(0x1);
-    GXS_SetVisiblePlane(0x11);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_OBJ);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     reg_G2_BG2OFS = 0;
     ((vu16 *) HW_BG_PLTT)[0] = 0;

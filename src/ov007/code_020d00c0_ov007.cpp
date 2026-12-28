@@ -19,6 +19,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 u8 gLoadResourceString[16] = "LoadResource";
 
@@ -45,7 +46,7 @@ void CSignScene::InitGraphics() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x204 | 0xc00;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x600;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x308 | 0x4400;
-    GX_SetVisiblePlane(0x1f);
+    GX_SetVisiblePlane(VISIBLE_PLANE_ALL);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
@@ -57,7 +58,7 @@ void CSignScene::InitGraphics() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(VRAM_BANK_H);
     GX_SetBankForSubOBJ(VRAM_BANK_I);
-    GXS_SetOBJVRamModeChar(0x10);
+    GXS_SetOBJVRamModeChar(OBJ_CHARS_1D_32K);
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
@@ -94,7 +95,7 @@ void CSignScene::InitGraphics() {
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
-    GXS_SetVisiblePlane(0x18);
+    GXS_SetVisiblePlane(VISIBLE_PLANE_BG3 | VISIBLE_PLANE_OBJ);
     gDisplaySystem.EnableDisplays();
 }
 
@@ -251,8 +252,8 @@ s32 CSignScene::Update() {
             if (mTimer > 0) {
                 if (mTimer == 30) {
                     if (!gScreenFaders.IsFading(0)) {
-                        gMessageWindow.SetName(0x0100010b, 19);
-                        gMessageWindow.StartMessage(0x0100003f, 1, 0, 1, 0, FALSE, 1, FALSE);
+                        gMessageWindow.SetName(MESSAGE_FILE_NPC_NAMES, 19);
+                        gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_PRACTICE, 1, 0, 1, 0, FALSE, 1, FALSE);
                         mTimer = 20;
                     }
                 } else if (mTimer == 20) {
@@ -326,9 +327,9 @@ s32 CSignScene::Update() {
         }
         if (mTimer == 110) {
             if (LoadSignPicture(mSignIndex) != -1) {
-                GX_SetVisiblePlane(0x9);
+                GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG3);
             } else {
-                GX_SetVisiblePlane(0x1);
+                GX_SetVisiblePlane(VISIBLE_PLANE_BG0);
             }
             gScreenFaders.StartFadeIn(0, 10, 2);
             mFlashFrames = 0;
@@ -690,7 +691,9 @@ void CSignScene::CreateActors(s32 unused) {
 }
 
 struct ActorData *CSignScene::FindOrLoadActorData(s32 fileId, s32 kindMask) {
-    return (mActorDataManage).FindOrLoadData(fileId, kindMask, 0xd, 0, 0, 0, 0, 0, 0);
+    return (mActorDataManage)
+        .FindOrLoadData(fileId, kindMask, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL, 0,
+                        0, 0, 0, 0, 0);
 }
 
 void CSignScene::DrawTimeGauge() {

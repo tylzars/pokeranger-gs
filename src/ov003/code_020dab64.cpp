@@ -8,6 +8,7 @@
 #include "ov003/code_020f3408.h"
 #include "sound_ids.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 u16 gPichuSupportSkillIds[4] = {0x369, 0x36a, 0x36b, 0x36c};
 
@@ -21,7 +22,7 @@ void CCapturePichuSupport::Init() {
     s32 index;
     CCapturePokemonSkill *skill;
 
-    pokeParam = gPokeParamTable.GetEntry(0x6b);
+    pokeParam = gPokeParamTable.GetEntry(POKEMON_ID_PICHU);
     mPokeParam = pokeParam;
     mHitCircle.mRadius = pokeParam->mBodyWidth >> 1 << 0xc;
     SetFacingMode(1, NULL);
@@ -52,15 +53,23 @@ void CCapturePichuSupport::LoadActors() {
     struct ActorData *actorData;
     s32 shadowScale;
 
-    actorData = gCaptureActorDataManage.FindData(FILE_CAPTURE_PICHU_SUPPORT_ACTOR, 0x49b, 0x4c);
+    actorData = gCaptureActorDataManage.FindData(FILE_CAPTURE_PICHU_SUPPORT_ACTOR, 0x49b,
+                                                 ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL |
+                                                     ACTOR_LOAD_NO_PLAIN_CELLS);
     if (actorData != NULL) {
         SetData(actorData, NULL);
         mAnimSpeed = 0x1000;
         SetAnim(1, 0);
         SetPositionXY(0x80000, 0xf0000);
     }
-    mHitEffect.SetData(gCaptureActorDataManage.FindData(FILE_CAPTURE_HIT_EFFECT_ACTOR, 0xff, 0x45), NULL);
-    mShadow.SetData(gCaptureActorDataManage.FindData(FILE_SHADOW_ACTOR, 1, 0x45), NULL);
+    mHitEffect.SetData(
+        gCaptureActorDataManage.FindData(FILE_CAPTURE_HIT_EFFECT_ACTOR, 0xff,
+                                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS),
+        NULL);
+    mShadow.SetData(
+        gCaptureActorDataManage.FindData(FILE_SHADOW_ACTOR, 1,
+                                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS),
+        NULL);
     mShadow.SetAnim(1, 0);
     mShadow.mSortOffsetY = -0x100;
     mShadow.mDrawImp.mPolygonId = 0xb;

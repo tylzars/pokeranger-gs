@@ -2,6 +2,7 @@
 #include "ov023/code_020d0d98.h"
 #include "ov023/code_020d4d3c.h"
 #include "mi_memory.h"
+#include "actor_load_flags.h"
 
 CWaterShotObjectManage::CWaterShotObjectManage() {
     MIi_CpuClear32(0, mShotParams, 0x160);
@@ -170,9 +171,11 @@ void CWaterShotObjectManage::SetShotParams(s32 paramsIndex, s32 actorDataId, s32
         return;
     }
     dataManage = &gWaterContextObject.mActorDataManage;
-    params->mActorData = dataManage->FindOrLoadData(actorDataId, -1, 5, 0, 0, 0, 0, 0, 0);
+    params->mActorData =
+        dataManage->FindOrLoadData(actorDataId, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     if (extraDataId != 0) {
-        params->mExtraActorData = dataManage->FindOrLoadData(extraDataId, -1, 5, 0, 0, 0, 0, 0, 0);
+        params->mExtraActorData = dataManage->FindOrLoadData(
+            extraDataId, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     }
     params->mHitRadius = hitRadius;
     params->mSpeed = speed;

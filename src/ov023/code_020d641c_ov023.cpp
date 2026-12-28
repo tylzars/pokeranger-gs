@@ -6,6 +6,7 @@
 #include "sound_ids.h"
 #include "game_files.h"
 #include "env_effect_ids.h"
+#include "actor_load_flags.h"
 
 CWaterPlayer::CWaterPlayer() : mMoveState(WATER_PLAYER_MOVE_CONTROL) {
     mStateFrames = 0;
@@ -324,7 +325,8 @@ void CWaterPlayer::StartHitEffect() {
     CActor *placedEffect;
     CActor *shownEffect;
 
-    data = gWaterContextObject.mActorDataManage.FindData(FILE_WATER_HIT_EFFECT_ACTOR, -1, 5);
+    data = gWaterContextObject.mActorDataManage.FindData(FILE_WATER_HIT_EFFECT_ACTOR, -1,
+                                                         ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
     if (!data) {
         return;
     }

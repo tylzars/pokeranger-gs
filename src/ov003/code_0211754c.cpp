@@ -4,6 +4,7 @@
 #include "main/code_02001000.h"
 #include "ov003/code_02117324.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CSkyRatiButton::CSkyRatiButton() {}
 
@@ -26,7 +27,9 @@ void CSkyRatiButton::Setup() {
         return;
     }
     s32 fileId = playerKind == 0 ? FILE_SKY_RATI_BUTTON_BOY_ACTOR : FILE_SKY_RATI_BUTTON_GIRL_ACTOR;
-    SetData(gCaptureActorDataManage.FindData(fileId, 1, 0x45), NULL);
+    SetData(gCaptureActorDataManage.FindData(fileId, 1,
+                                             ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS),
+            NULL);
     SetAnim(1, 0);
     SetPositionXY(0x100000, 0xc0000);
     mUsesFixedSortKey = TRUE;

@@ -6,6 +6,7 @@
 #include "ov003/code_020e7934.h"
 #include "main/code_02001000.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 CDemoLine::CDemoLine() : mColorFrame(0), mColor(0x7fff) {}
 
@@ -22,8 +23,8 @@ void CDemoLine::Reset() {
 }
 
 void CDemoLine::FindActorData() {
-    mActorData = (struct ActorDataView *) gCurrentDemoContext->mActorDataManage.FindOrLoadData(FILE_STYLER_LINE_ACTOR,
-                                                                                               -1, 5, 0, 0, 0, 0, 0, 0);
+    mActorData = (struct ActorDataView *) gCurrentDemoContext->mActorDataManage.FindOrLoadData(
+        FILE_STYLER_LINE_ACTOR, -1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
 }
 
 void CDemoLine::Update(s32 frames) {

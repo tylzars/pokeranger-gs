@@ -3,6 +3,7 @@
 #include "main/code_0206149c.h"
 #include "main/scene_ids.h"
 #include "main/code_02023f64.h"
+#include "actor_load_flags.h"
 
 CDoubleScreenObject *FindDoubleScreenObject(s32 objectIndex) {
     return (CDoubleScreenObject *) gDoubleScreenContextObject.mSceneControl.mObjectManage->FindActor(
@@ -85,7 +86,7 @@ s32 LoadDoubleScreenActorDataSyscall(s32 *args) {
     fileId = *args;
     dataManage = &gDoubleScreenContextObject.mActorDataManage;
     if (dataManage) {
-        dataManage->FindOrLoadData(fileId, 0xff, 5, 0, 0, 0, 0, 0, 0);
+        dataManage->FindOrLoadData(fileId, 0xff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }

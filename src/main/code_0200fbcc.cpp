@@ -4,6 +4,7 @@
 #include "main/code_0200e724.h"
 #include "code_02069f08.h"
 #include "main/alloc_memory.h"
+#include "actor_load_flags.h"
 
 static inline void InitG2dCellBank(struct ActorCellBank *bank, s32 charsIndex, s32 cellCount, s32 cells,
                                    BOOL hasPlainCells) {
@@ -48,8 +49,8 @@ s32 CreateG2dCells(struct ActorData *actorData, struct AcfHeader **archive, stru
                 actorData->Uncompress(data, cells);
                 UnpackCellBankFile(cells, (NNSG2dCellDataBank **) &bank);
                 InitG2dCellBank(&actorData->mCellBanks[bankIndex], charsSlots[entries[bankIndex].mCharsIndex], *bank,
-                                cellArray, (loadFlags & 0x40) != 0);
-                if (loadFlags & 0x40) {
+                                cellArray, (loadFlags & ACTOR_LOAD_NO_PLAIN_CELLS) != 0);
+                if (loadFlags & ACTOR_LOAD_NO_PLAIN_CELLS) {
                     cellArray += *bank << 2;
                 } else {
                     cellArray += *bank << 3;
@@ -205,7 +206,7 @@ s32 MeasureActorData(struct AcfHeader **archive, s32 charsCount, s32 cellBankCou
 
     header = (struct ActorFileHeader *) GetAcfFileData(archive, 0);
     s32 fixedSize = (charsCount << 3) + 0x3c + (animCount << 2);
-    plainFlag = loadFlags & 0x40;
+    plainFlag = loadFlags & ACTOR_LOAD_NO_PLAIN_CELLS;
     omitsPlain = plainFlag;
     if (plainFlag != 0) {
         size = fixedSize + (cellBankCount << 2);
@@ -213,11 +214,11 @@ s32 MeasureActorData(struct AcfHeader **archive, s32 charsCount, s32 cellBankCou
         size = fixedSize + (cellBankCount << 3);
     }
     paletteFile = header->mPaletteFileIndex;
-    if ((loadFlags & 2) != 0 && FindAcfFileData(archive, paletteFile) != NULL) {
+    if ((loadFlags & ACTOR_LOAD_KEEP_FILES) != 0 && FindAcfFileData(archive, paletteFile) != NULL) {
         size += GetAcfFileSize(archive, paletteFile);
     }
     s32 firstCharsFile = header->mFirstCharsFileIndex;
-    if ((loadFlags & 0xa) != 0) {
+    if ((loadFlags & (ACTOR_LOAD_KEEP_FILES | ACTOR_LOAD_CHARS_BY_CELL)) != 0) {
         charsIndex = 0;
         if (charsIndex < header->mCharsCount) {
             do {

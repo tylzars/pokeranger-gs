@@ -43,7 +43,7 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
             break;
         case CAPTURE_INTRUSION_STATE_START_FADE_IN:
             if (mIntrusionFrames >= 10) {
-                GX_SetVisiblePlane(0x12);
+                GX_SetVisiblePlane(VISIBLE_PLANE_BG1 | VISIBLE_PLANE_OBJ);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
                 reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
                 reg_G2_WINOUT = reg_G2_WINOUT & ~0x3f;
@@ -109,7 +109,7 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
             break;
         case CAPTURE_INTRUSION_STATE_FADE_OUT:
             if (mIntrusionFrames >= 7) {
-                GX_SetVisiblePlane(0x11);
+                GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_OBJ);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
                 context->RequestState(CAPTURE_STATE_NORMAL);
             }

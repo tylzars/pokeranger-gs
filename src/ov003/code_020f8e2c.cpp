@@ -18,6 +18,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"
 #include "game_files.h"
+#include "actor_load_flags.h"
 
 struct PokeParam;
 
@@ -200,7 +201,7 @@ void CCaptureBeforeState::Init(CCaptureContext *context) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 3, 0x1d, 2);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
-    GX_SetVisiblePlane(0x7);
+    GX_SetVisiblePlane(VISIBLE_PLANE_BG0 | VISIBLE_PLANE_BG1 | VISIBLE_PLANE_BG2);
     CDrawable::mDrawSortKey = -0x80000001;
     mStateFrames = 0;
     CCaptureState::mState = CAPTURE_BEFORE_STATE_START;
@@ -478,7 +479,8 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
     for (s32 i = 0; i < 20; i++) {
         ((&(CActorManage &) *this))->AddActor(NULL, TRUE);
     }
-    stateData = mActorDataManage.FindOrLoadData(0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    stateData = mActorDataManage.FindOrLoadData(0x100011b, 0xffff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0,
+                                                0, 0, 0, 0);
     GetStateActor(0)->SetData(stateData, NULL);
     GetStateActor(0)->SetAnim(1, 0);
     GetStateActor(0)->mUsesFixedSortKey = TRUE;
@@ -496,11 +498,13 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
     } else {
         idOrCount = !gSaveData.GetPlayerSex() ? FILE_CAPTURE_BEFORE_BOY_ACTOR : FILE_CAPTURE_BEFORE_GIRL_ACTOR;
     }
-    stateData = mActorDataManage.FindOrLoadData(idOrCount, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    stateData = mActorDataManage.FindOrLoadData(idOrCount, 0xffff, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0,
+                                                0, 0, 0, 0);
     GetStateActor(2)->SetData(stateData, NULL);
     GetStateActor(2)->SetAnim(1, 0);
     GetStateActor(2)->SetPositionXY(0x120000, 0x90000);
-    stateData = mActorDataManage.FindOrLoadData(FILE_CAPTURE_STYLER_TIP_ACTOR, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    stateData = mActorDataManage.FindOrLoadData(FILE_CAPTURE_STYLER_TIP_ACTOR, 0xffff,
+                                                ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS, 0, 0, 0, 0, 0, 0);
     GetStateActor(3)->SetData(stateData, NULL);
     GetStateActor(3)->SetAnim(1, 0);
     SetActorDrawScale(GetStateActor(3), 0x800);
@@ -529,7 +533,8 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
             if (pokemon->mPokemonId == POKEMON_ID_CROBAT) {
                 SetActorDrawScale(GetStateActor(i + 4), 0x2000);
             }
-            actorData = gCaptureActorDataManage.FindData(FILE_SHADOW_ACTOR, 1, 0x45);
+            actorData = gCaptureActorDataManage.FindData(
+                FILE_SHADOW_ACTOR, 1, ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_NO_PLAIN_CELLS);
             GetStateActor(i + 12)->SetData(actorData, NULL);
             GetStateActor(i + 12)->SetAnim(1, 1);
             shadow = GetStateActor(i + 12);
