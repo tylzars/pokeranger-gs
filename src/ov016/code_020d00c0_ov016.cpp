@@ -86,7 +86,7 @@ void CFieldMenuScene::LoadResource() {
 
     gBinaryFileLoadManage->SetAsync(0, "FieldMenuScene.cpp", 0xa1, __FUNCTION__);
     messages = &gMessageFiles;
-    openBits = gSaveData.GetSaveValue(0xa);
+    openBits = gSaveData.GetSaveValue(SAVE_VALUE_FIELD_MENU_MASK);
     self->mCanOpenStylerCustom = openBits & 1;
     self->mCanOpenSignMemo = openBits & 0x40;
     self->mCanOpenQuest = openBits & 2;
@@ -284,7 +284,7 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.MoveComponentByTwin(0, 4, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     sound->StartSeqArc(SE_MEN_OPEN_01);
-                    gSaveData.SetSaveValue(0x21, 0);
+                    gSaveData.SetSaveValue(SAVE_VALUE_UPGRADE_TUTORIAL, 0);
                     mNextSceneId = SCENE_ID_STYLER_CUSTOM;
                 } else {
                     sound->StartSeqArc(SE_MEN_TAP_NG_01);

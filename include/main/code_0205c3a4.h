@@ -4,6 +4,50 @@
 #include "main/code_02010000.h"
 #include "main/code_0201071c.h"
 #include "main/code_0205b768.h"
+// SaveData::GetSaveValue and SetSaveValue: SaveBlock.mSaveValues, set by the chapter scripts too
+// the first areas are off the region map
+#define SAVE_VALUE_FIRST_AREAS_HIDDEN 1
+// the area can be chosen on the region map
+#define SAVE_VALUE_UNDERSEA_CAVERN_OPEN 2
+#define SAVE_VALUE_RAINBOW_DAIS_OPEN 3
+#define SAVE_VALUE_SKY_FORTRESS_OPEN 4
+// the music SoundManager::StoreSeq keeps: is there one, its group, its number
+#define SAVE_VALUE_HAS_STORED_SEQ 6
+#define SAVE_VALUE_STORED_SEQ_GROUP 7
+#define SAVE_VALUE_STORED_SEQ_NUMBER 8
+// which set of styler upgrades is offered; not 0 also lets a sign be held
+#define SAVE_VALUE_UPGRADE_SET 9
+// which entries of the field menu open
+#define SAVE_VALUE_FIELD_MENU_MASK 0xa
+// which signs the player knows, first part
+#define SAVE_VALUE_FIRST_SIGN_MASK 0xb
+// which text of the chapter the player status shows
+#define SAVE_VALUE_STATUS_TEXT_VARIANT 0xc
+// which extra buttons the player status shows
+#define SAVE_VALUE_STATUS_BUTTON_MASK 0xd
+// the scene the sign scene goes back to
+#define SAVE_VALUE_SIGN_RETURN_SCENE 0xe
+// CSignScene.mMode
+#define SAVE_VALUE_SIGN_MODE 0xf
+// CSignScene.mButtonMask
+#define SAVE_VALUE_SIGN_BUTTON_MASK 0x10
+// which signs the player knows, further parts
+#define SAVE_VALUE_SECOND_SIGN_MASK 0x11
+#define SAVE_VALUE_THIRD_SIGN_MASK 0x12
+#define SAVE_VALUE_FOURTH_SIGN_MASK 0x13
+// the ride music plays
+#define SAVE_VALUE_HAS_RIDE_SEQ 0x1a
+// the sign being registered
+#define SAVE_VALUE_REGISTERED_SIGN 0x1d
+#define SAVE_VALUE_FIFTH_SIGN_MASK 0x1e
+// the next scene lets the music go on
+#define SAVE_VALUE_KEEPS_SEQ 0x1f
+// the styler upgrade scene starts with its tutorial
+#define SAVE_VALUE_UPGRADE_TUTORIAL 0x21
+// the sky map shows the places of Mount Layuda
+#define SAVE_VALUE_SKY_MOUNT_LAYUDA_SHOWN 0x24
+// the browser uses its other table
+#define SAVE_VALUE_ALTERNATE_BROWSER 0x25
 // GetScriptTimerStatus
 #define SCRIPT_TIMER_NONE 0
 #define SCRIPT_TIMER_COUNTING_DOWN 1

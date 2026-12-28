@@ -120,7 +120,7 @@ void CPlayerStatusScene::InitGraphics() {
 
 void CPlayerStatusScene::LoadResource() {
     gBrowserTable.NopBrowserTable();
-    if (gSaveData.GetSaveValue(0x25) == 1) {
+    if (gSaveData.GetSaveValue(SAVE_VALUE_ALTERNATE_BROWSER) == 1) {
         gBrowserTable.Load(FILE_BROWSER_ALTERNATE_TABLE);
     } else {
         gBrowserTable.Load(FILE_BROWSER_TABLE);
@@ -131,7 +131,7 @@ void CPlayerStatusScene::LoadResource() {
     messages->FindOrLoad(MESSAGE_FILE_NPC_NAMES);
     mState = PLAYER_STATUS_SCENE_STATE_INPUT;
     s32 chapter = gSaveData.GetBlock()->mChapter;
-    s32 textVariant = gSaveData.GetSaveValue(12);
+    s32 textVariant = gSaveData.GetSaveValue(SAVE_VALUE_STATUS_TEXT_VARIANT);
     if (chapter >= 51) {
         chapter = 0;
     }
@@ -269,7 +269,7 @@ void CPlayerStatusScene::LoadResource() {
     for (; pointColumn < 17; pointColumn++) {
         QueueScreenCopy(1, 3, 0, 30, 1, 1, cell[0] + pointColumn, cell[1]);
     }
-    s32 buttonBits = gSaveData.GetSaveValue(13);
+    s32 buttonBits = gSaveData.GetSaveValue(SAVE_VALUE_STATUS_BUTTON_MASK);
     mMenuManager.SetButtonVisible(1, 3, FALSE);
     mMenuManager.SetButtonVisible(1, 4, FALSE);
     mMenuManager.SetButtonVisible(1, 5, FALSE);

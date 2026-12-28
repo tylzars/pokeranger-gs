@@ -16,7 +16,7 @@ void CFieldToSignState::Enter(CFieldContext *context) {
     mState = TO_SIGN_STATE_LOAD;
     mTimer = 0;
     context->mActiveFlags = 0xcbaff;
-    if (gSaveData.GetSaveValue(0xf) != 0) {
+    if (gSaveData.GetSaveValue(SAVE_VALUE_SIGN_MODE) != 0) {
         gScreenFaders.StartFadeOut(0, 0x1e, 2);
         gScreenFaders.StartFadeOut(1, 0x1e, 2);
         mState = TO_SIGN_STATE_WAIT_FADE;

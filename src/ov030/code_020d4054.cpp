@@ -22,7 +22,7 @@ void CSignMemoOverwriteState::Enter(CSignMemoContext *context) {
     GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
     CSignMemoInputState::Enter(context);
     mCaptureBank = 2;
-    gSaveData.SetSaveValue(0xf, gSignMemoParamTable.GetSignMode(context->mSignIndex));
+    gSaveData.SetSaveValue(SAVE_VALUE_SIGN_MODE, gSignMemoParamTable.GetSignMode(context->mSignIndex));
     gScreenFaders.StartFadeIn(0, 0xf, 1);
     gScreenFaders.StartFadeIn(1, 0xf, 1);
     mState = SIGN_MEMO_STEP_FADE_IN;

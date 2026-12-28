@@ -2078,7 +2078,7 @@ s32 RequestStylerCustomSceneSyscall(char **args) {
     CFieldContext *context;
 
     gSaveData.SetNextScriptFunction(*args, 1);
-    gSaveData.SetSaveValue(0x21, 1);
+    gSaveData.SetSaveValue(SAVE_VALUE_UPGRADE_TUTORIAL, 1);
     context = gFieldContext;
     if (context->mNextSceneId < 0) {
         context->mNextSceneId = SCENE_ID_STYLER_CUSTOM;
@@ -2174,7 +2174,7 @@ s32 StartSignRegisterSyscall(struct SignRegisterSyscallArgs *args) {
 
     saveValue = args->mValue;
     gSaveData.SetNextScriptFunction(args->mFunctionName, 1);
-    gSaveData.SetSaveValue(0x1d, saveValue & 0xff);
+    gSaveData.SetSaveValue(SAVE_VALUE_REGISTERED_SIGN, saveValue & 0xff);
     context = gFieldContext;
     gSignSceneData.SetCaptureBgIndex(context->GetCaptureBgIndex());
     contextAgain = gFieldContext;
@@ -2191,7 +2191,7 @@ s32 StartSignRegisterNoFadeSyscall(struct SignRegisterSyscallArgs *args) {
 
     saveValue = args->mValue;
     gSaveData.SetNextScriptFunction(args->mFunctionName, 0);
-    gSaveData.SetSaveValue(0x1d, saveValue & 0xff);
+    gSaveData.SetSaveValue(SAVE_VALUE_REGISTERED_SIGN, saveValue & 0xff);
     context = gFieldContext;
     gSignSceneData.SetCaptureBgIndex(context->GetCaptureBgIndex());
     contextAgain = gFieldContext;

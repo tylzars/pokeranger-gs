@@ -208,7 +208,8 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mPlayer->mDrawImp.mPolygonId = 0;
     mCompanions.Init(mPlayer, NULL);
     mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
-    if ((saveData->GetSaveValue(11) || saveData->GetSaveValue(18) || saveData->GetSaveValue(19)) &&
+    if ((saveData->GetSaveValue(SAVE_VALUE_FIRST_SIGN_MASK) || saveData->GetSaveValue(SAVE_VALUE_THIRD_SIGN_MASK) ||
+         saveData->GetSaveValue(SAVE_VALUE_FOURTH_SIGN_MASK)) &&
         !gSaveData.GetBlock()->mIsLeftButtonLocked && params->mMapKind == MAP_KIND_OUTDOORS &&
         !gSaveData.GetBlock()->mIsJumpPointNoButton) {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
@@ -1690,7 +1691,8 @@ void CFieldContext::FinishMapChange() {
         gSoundManager.StartMapSeq(0);
     }
     mMapEventScript.RunEnter();
-    if ((gSaveData.GetSaveValue(11) || gSaveData.GetSaveValue(18) || gSaveData.GetSaveValue(19)) &&
+    if ((gSaveData.GetSaveValue(SAVE_VALUE_FIRST_SIGN_MASK) || gSaveData.GetSaveValue(SAVE_VALUE_THIRD_SIGN_MASK) ||
+         gSaveData.GetSaveValue(SAVE_VALUE_FOURTH_SIGN_MASK)) &&
         !gSaveData.GetBlock()->mIsLeftButtonLocked && mMapKind == MAP_KIND_OUTDOORS &&
         !gSaveData.GetBlock()->mIsJumpPointNoButton) {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);

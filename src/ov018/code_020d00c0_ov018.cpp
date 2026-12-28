@@ -16,7 +16,7 @@ CStylerCustomScene::CStylerCustomScene() {
     mSoundManager = &gSoundManager;
     mMessageFiles = &gMessageFiles;
     mSoundManager->ResetToMenuGroup();
-    if (gSaveData.GetSaveValue(0x21) == 0) {
+    if (gSaveData.GetSaveValue(SAVE_VALUE_UPGRADE_TUTORIAL) == 0) {
         mIsTutorial = FALSE;
         mTutorialState = STYLER_CUSTOM_TUTORIAL_START_WAIT;
         mTutorialStep = 0;
@@ -146,7 +146,7 @@ void CStylerCustomScene::LoadResource() {
     mCursorRow = -1;
     mPoints = gSaveData.GetBlock()->mCustomPoints ^ gSaveData.GetBlock()->mCustomPointsKey;
     mSpentPoints = 0;
-    mUpgradeSet = gSaveData.GetSaveValue(9);
+    mUpgradeSet = gSaveData.GetSaveValue(SAVE_VALUE_UPGRADE_SET);
     mLevels[0] = gSaveData.GetBlock()->mCustomUpgradeLevels[0];
     mLevels[1] = gSaveData.GetBlock()->mCustomUpgradeLevels[1];
     mLevels[2] = gSaveData.GetBlock()->mCustomUpgradeLevels[2];

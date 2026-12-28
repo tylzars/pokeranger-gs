@@ -19,8 +19,8 @@ void CSignMemoRegisterState::Enter(CSignMemoContext *context) {
     CActor *actor;
 
     CSignMemoInputState::Enter(context);
-    context->mSignIndex = gSaveData.GetSaveValue(0x1d);
-    gSaveData.SetSaveValue(0xf, gSignMemoParamTable.GetSignMode(context->mSignIndex));
+    context->mSignIndex = gSaveData.GetSaveValue(SAVE_VALUE_REGISTERED_SIGN);
+    gSaveData.SetSaveValue(SAVE_VALUE_SIGN_MODE, gSignMemoParamTable.GetSignMode(context->mSignIndex));
     actor = mActorManage.GetActor(1);
     actor->Disable();
     LoadBackgrounds();

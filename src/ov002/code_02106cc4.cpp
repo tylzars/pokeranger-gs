@@ -405,7 +405,7 @@ void CFieldUpperNormal::QueueScreenCopies() {
 
     menu = mMenuManager.mScreens[1].mCurrentMenu;
     menu->QueueScreenCopy(0);
-    if (gSaveData.GetSaveValue(1) == 0) {
+    if (gSaveData.GetSaveValue(SAVE_VALUE_FIRST_AREAS_HIDDEN) == 0) {
         return;
     }
     menu->QueueScreenCopy(9);

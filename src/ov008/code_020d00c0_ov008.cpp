@@ -88,7 +88,7 @@ void CBrowserScene::LoadResource() {
     char countText[4];
 
     gBrowserTable.NopBrowserTable();
-    if (gSaveData.GetSaveValue(0x25) == 1) {
+    if (gSaveData.GetSaveValue(SAVE_VALUE_ALTERNATE_BROWSER) == 1) {
         gBrowserTable.Load(FILE_BROWSER_ALTERNATE_TABLE);
     } else {
         gBrowserTable.Load(FILE_BROWSER_TABLE);

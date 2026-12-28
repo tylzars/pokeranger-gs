@@ -37,10 +37,10 @@ void CDownloadMissionStartScene::LoadResource() {
     gSaveData.GetBlock()->mFacingAngle = 0;
     saveData->SetGaugeValue(0xff);
     gSaveData.GetBlock()->mIsDownloadMission = TRUE;
-    gSaveData.SetSaveValue(6, 0);
-    gSaveData.SetSaveValue(7, 0);
-    gSaveData.SetSaveValue(8, 0);
-    gSaveData.SetSaveValue(0x1a, 0);
+    gSaveData.SetSaveValue(SAVE_VALUE_HAS_STORED_SEQ, 0);
+    gSaveData.SetSaveValue(SAVE_VALUE_STORED_SEQ_GROUP, 0);
+    gSaveData.SetSaveValue(SAVE_VALUE_STORED_SEQ_NUMBER, 0);
+    gSaveData.SetSaveValue(SAVE_VALUE_HAS_RIDE_SEQ, 0);
 }
 
 void CDownloadMissionStartScene::ReleaseResource() {}

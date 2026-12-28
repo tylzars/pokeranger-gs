@@ -45,7 +45,7 @@ void CSignMemoInputState::Enter(CSignMemoContext *context) {
     context->LoadMessageFile(MESSAGE_FILE_SIGN_MEMO);
     gMessageWindow.StartMessage(MESSAGE_FILE_SIGN_MEMO, 0x21, 0, 1, 0, TRUE, 1, FALSE);
     mShowsIntroMessage = TRUE;
-    mSavedSignMode = gSaveData.GetSaveValue(0xf);
+    mSavedSignMode = gSaveData.GetSaveValue(SAVE_VALUE_SIGN_MODE);
     mState = SIGN_MEMO_STEP_FADE_IN;
 }
 
@@ -130,7 +130,7 @@ void CSignMemoInputState::Leave(CSignMemoContext *context) {
     actors->ReleaseActors();
     context->mActorDataManage.DeleteData(mPokemonActorData);
     gMessageWindow.ReleaseMessageWindow();
-    gSaveData.SetSaveValue(0xf, mSavedSignMode);
+    gSaveData.SetSaveValue(SAVE_VALUE_SIGN_MODE, mSavedSignMode);
 }
 
 void CSignMemoInputState::Draw() {

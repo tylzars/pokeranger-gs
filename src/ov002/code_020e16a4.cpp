@@ -562,7 +562,9 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     context->mStateDataManage.DeleteAllData();
     (context->GetPlayer(-1))->SetFacingMode(0, NULL);
     context->mNpcManage->ShowQuestIcons();
-    if ((gSaveData.GetSaveValue(0xb) != 0 || gSaveData.GetSaveValue(0x12) != 0 || gSaveData.GetSaveValue(0x13) != 0) &&
+    if ((gSaveData.GetSaveValue(SAVE_VALUE_FIRST_SIGN_MASK) != 0 ||
+         gSaveData.GetSaveValue(SAVE_VALUE_THIRD_SIGN_MASK) != 0 ||
+         gSaveData.GetSaveValue(SAVE_VALUE_FOURTH_SIGN_MASK) != 0) &&
         !gSaveData.GetBlock()->mIsLeftButtonLocked && *&context->mMapKind == MAP_KIND_OUTDOORS &&
         !gSaveData.GetBlock()->mIsJumpPointNoButton) {
         context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);

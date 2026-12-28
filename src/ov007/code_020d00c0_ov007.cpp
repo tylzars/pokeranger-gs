@@ -106,11 +106,11 @@ void CSignScene::LoadResource() {
     mSignIndex = -1;
     mState = SIGN_SCENE_STATE_INTRO;
     mTimer = 0x1e;
-    mFirstPatternMask = gSaveData.GetSaveValue(0xb);
-    mSecondPatternMask = gSaveData.GetSaveValue(0x11);
-    mMode = gSaveData.GetSaveValue(0xf);
-    mButtonMask = gSaveData.GetSaveValue(0x10);
-    if (gSaveData.GetSaveValue(0x1f) == 0) {
+    mFirstPatternMask = gSaveData.GetSaveValue(SAVE_VALUE_FIRST_SIGN_MASK);
+    mSecondPatternMask = gSaveData.GetSaveValue(SAVE_VALUE_SECOND_SIGN_MASK);
+    mMode = gSaveData.GetSaveValue(SAVE_VALUE_SIGN_MODE);
+    mButtonMask = gSaveData.GetSaveValue(SAVE_VALUE_SIGN_BUTTON_MASK);
+    if (gSaveData.GetSaveValue(SAVE_VALUE_KEEPS_SEQ) == 0) {
         SoundManager *soundManager = &gSoundManager;
         if ((u32) (mMode - 1) <= 2) {
             soundManager->LoadSeqGroupTwin(GRP_BGM_SIGN_02);
@@ -185,15 +185,15 @@ void CSignScene::LoadResource() {
     mIsDrawTimeUp = FALSE;
     DrawTimeGauge();
     gMessageWindow.Init(1, MESSAGE_SOUND_SET_MENU, 0);
-    s32 savedSceneId = gSaveData.GetSaveValue(0xe);
+    s32 savedSceneId = gSaveData.GetSaveValue(SAVE_VALUE_SIGN_RETURN_SCENE);
     s32 prevSceneId = mPrevSceneId;
-    if (gSaveData.GetSaveValue(0x1f) == 0) {
+    if (gSaveData.GetSaveValue(SAVE_VALUE_KEEPS_SEQ) == 0) {
         mReturnSceneId = prevSceneId;
     } else {
         mReturnSceneId = savedSceneId;
     }
-    gSaveData.SetSaveValue(0xe, mReturnSceneId & 0xff);
-    gSaveData.SetSaveValue(0x1f, 0);
+    gSaveData.SetSaveValue(SAVE_VALUE_SIGN_RETURN_SCENE, mReturnSceneId & 0xff);
+    gSaveData.SetSaveValue(SAVE_VALUE_KEEPS_SEQ, 0);
     gScreenFaders.SetMaxBrightness(0);
     gScreenFaders.SetMaxBrightness(1);
     gScreenFaders.StartFadeIn(0, 0x1e, 2);
@@ -369,7 +369,7 @@ s32 CSignScene::Update() {
         }
         if (mTimer == 210) {
             if (mSignIndex <= 3) {
-                gSaveData.SetSaveValue(31, 1);
+                gSaveData.SetSaveValue(SAVE_VALUE_KEEPS_SEQ, 1);
             }
             gScreenFaders.StartFadeOut(0, 10, 2);
             gScreenFaders.StartFadeOut(1, 10, 2);
@@ -385,7 +385,7 @@ s32 CSignScene::Update() {
             if (mOpensSignList == FALSE) {
                 return mReturnSceneId;
             }
-            gSaveData.SetSaveValue(31, 1);
+            gSaveData.SetSaveValue(SAVE_VALUE_KEEPS_SEQ, 1);
             return SCENE_ID_SIGN_LIST;
         }
     }

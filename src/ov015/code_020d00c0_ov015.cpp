@@ -178,10 +178,10 @@ void CQuestScene::LoadResource() {
     OS_SPrintf(text, "%02d", mDoneCount);
     mMenuManager.PrintLabelText(0, 12, text, 12, 3, 5, 1, FALSE);
     ShowListKind(mListKind);
-    if (gSaveData.GetSaveValue(1) == 1) {
+    if (gSaveData.GetSaveValue(SAVE_VALUE_FIRST_AREAS_HIDDEN) == 1) {
         mMenuManager.QueueScreenCopy(1, 2);
     }
-    if (gSaveData.GetSaveValue(3) == 1) {
+    if (gSaveData.GetSaveValue(SAVE_VALUE_RAINBOW_DAIS_OPEN) == 1) {
         mMenuManager.QueueScreenCopy(1, 18);
     }
     ShowQuest(0);

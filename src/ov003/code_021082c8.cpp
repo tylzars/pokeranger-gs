@@ -327,7 +327,7 @@ void CSkyMenuState::ListPlaces() {
 
             placeRow = GetSkyPlaceRow(&gSkyPlaceTable, placeId);
 
-            if (placeRow->mAreaIndex != 0x20 || saveData->GetSaveValue(0x24)) {
+            if (placeRow->mAreaIndex != 0x20 || saveData->GetSaveValue(SAVE_VALUE_SKY_MOUNT_LAYUDA_SHOWN)) {
                 SkyPlaceAreaIndex areaIndex = (SkyPlaceAreaIndex) placeRow->mAreaIndex;
                 if (saveData->GetBlock()->mAreaFlags[areaIndex] == 1) {
                     mPlaces[mPlaceCount].mPlaceId = placeId;

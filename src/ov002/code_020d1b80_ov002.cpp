@@ -182,11 +182,11 @@ void CFieldScene::LoadResource() {
         } else if (soundManager->HasStoredSeq()) {
             soundManager->LoadStoredSeqGroup();
             soundManager->StartStoredSeq(0);
-        } else if (!gSaveData.GetSaveValue(31)) {
+        } else if (!gSaveData.GetSaveValue(SAVE_VALUE_KEEPS_SEQ)) {
             soundManager->RestoreMapSeqGroup();
             soundManager->StartMapSeq(0);
         } else {
-            gSaveData.SetSaveValue(31, 0);
+            gSaveData.SetSaveValue(SAVE_VALUE_KEEPS_SEQ, 0);
         }
     }
 

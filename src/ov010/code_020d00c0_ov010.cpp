@@ -156,10 +156,10 @@ void CMapScene::LoadResource() {
     mMenuManager.SetButtonPriority(0, 9, 2);
     mMenuManager.SetButtonPriority(0, 10, 2);
     mMenuManager.SetButtonPriority(0, 14, 2);
-    mHidesFirstAreas = gSaveData.GetSaveValue(1);
-    mAreaFiveValue = gSaveData.GetSaveValue(2);
-    mAreaSevenValue = gSaveData.GetSaveValue(3);
-    mAreaEightValue = gSaveData.GetSaveValue(4);
+    mHidesFirstAreas = gSaveData.GetSaveValue(SAVE_VALUE_FIRST_AREAS_HIDDEN);
+    mAreaFiveValue = gSaveData.GetSaveValue(SAVE_VALUE_UNDERSEA_CAVERN_OPEN);
+    mAreaSevenValue = gSaveData.GetSaveValue(SAVE_VALUE_RAINBOW_DAIS_OPEN);
+    mAreaEightValue = gSaveData.GetSaveValue(SAVE_VALUE_SKY_FORTRESS_OPEN);
     for (s32 i = 0; i < 35; i++) {
         mAreaFlags[i] = gSaveData.GetBlock()->mAreaFlags[i];
     }
@@ -234,7 +234,7 @@ void CMapScene::LoadResource() {
         mAreaButtonCount = 1;
     } else {
         gBrowserTable.NopBrowserTable();
-        if (gSaveData.GetSaveValue(37) == 1) {
+        if (gSaveData.GetSaveValue(SAVE_VALUE_ALTERNATE_BROWSER) == 1) {
             gBrowserTable.Load(FILE_BROWSER_ALTERNATE_TABLE);
         } else {
             gBrowserTable.Load(FILE_BROWSER_TABLE);

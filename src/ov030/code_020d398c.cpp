@@ -21,7 +21,7 @@ void CSignMemoNewState::Enter(CSignMemoContext *context) {
     GX_SetBankForSubOBJ(VRAM_BANK_D);
     GXS_SetVisiblePlane(VISIBLE_PLANE_OBJ);
     self->CSignMemoInputState::Enter(context);
-    gSaveData.SetSaveValue(0xf, 0);
+    gSaveData.SetSaveValue(SAVE_VALUE_SIGN_MODE, 0);
     gScreenFaders.StartFadeIn(0, 0xf, 1);
     gScreenFaders.StartFadeIn(1, 0xf, 1);
     self->mState = SIGN_MEMO_STEP_FADE_IN;

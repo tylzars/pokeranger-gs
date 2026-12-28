@@ -209,16 +209,16 @@ void CSkyUpperFreeFlight::ClearMapRectsBySaveValues() {
 
     mBgFiles[0].mScreenFile.GetRawData();
     saveData = &gSaveData;
-    if (saveData->GetSaveValue(1) == 0) {
+    if (saveData->GetSaveValue(SAVE_VALUE_FIRST_AREAS_HIDDEN) == 0) {
         ClearMapRect(9, 0x13, 3, 3);
     }
-    if (saveData->GetSaveValue(2) == 0) {
+    if (saveData->GetSaveValue(SAVE_VALUE_UNDERSEA_CAVERN_OPEN) == 0) {
         ClearMapRect(0x18, 4, 4, 4);
     }
-    if (saveData->GetSaveValue(3) == 0) {
+    if (saveData->GetSaveValue(SAVE_VALUE_RAINBOW_DAIS_OPEN) == 0) {
         ClearMapRect(3, 0x10, 2, 2);
     }
-    if (saveData->GetSaveValue(4) == 0) {
+    if (saveData->GetSaveValue(SAVE_VALUE_SKY_FORTRESS_OPEN) == 0) {
         ClearMapRect(0xf, 0xb, 1, 1);
     }
     if (saveData->GetSaveValue(0x1b) == 0) {

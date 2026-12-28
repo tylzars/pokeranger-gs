@@ -198,10 +198,10 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
     s32 pairIndex;
     s32 markerX;
 
-    mHidesFirstAreas = gSaveData.GetSaveValue(1);
-    mAreaFiveValue = gSaveData.GetSaveValue(2);
-    mAreaSevenValue = gSaveData.GetSaveValue(3);
-    mAreaEightValue = gSaveData.GetSaveValue(4);
+    mHidesFirstAreas = gSaveData.GetSaveValue(SAVE_VALUE_FIRST_AREAS_HIDDEN);
+    mAreaFiveValue = gSaveData.GetSaveValue(SAVE_VALUE_UNDERSEA_CAVERN_OPEN);
+    mAreaSevenValue = gSaveData.GetSaveValue(SAVE_VALUE_RAINBOW_DAIS_OPEN);
+    mAreaEightValue = gSaveData.GetSaveValue(SAVE_VALUE_SKY_FORTRESS_OPEN);
     for (i = 0; i < 35; i++) {
         mAreaFlags[i] = GetSaveBlock()->mAreaFlags[i];
     }

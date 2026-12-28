@@ -104,10 +104,10 @@ void CSubMap002Scene::LoadResource() {
     messages->FindOrLoad(MESSAGE_FILE_PLACE_NAMES);
     mMenuManager.Init(1, 0);
     mMenuManager.StartLoadMenu(0, FILE_SUB_MAP_002_MENU, 0x2220, 0x3000, 0, 1, 0);
-    mHidesFirstAreas = gSaveData.GetSaveValue(1);
-    mAreaFiveValue = gSaveData.GetSaveValue(2);
-    mAreaSevenValue = gSaveData.GetSaveValue(3);
-    mAreaEightValue = gSaveData.GetSaveValue(4);
+    mHidesFirstAreas = gSaveData.GetSaveValue(SAVE_VALUE_FIRST_AREAS_HIDDEN);
+    mAreaFiveValue = gSaveData.GetSaveValue(SAVE_VALUE_UNDERSEA_CAVERN_OPEN);
+    mAreaSevenValue = gSaveData.GetSaveValue(SAVE_VALUE_RAINBOW_DAIS_OPEN);
+    mAreaEightValue = gSaveData.GetSaveValue(SAVE_VALUE_SKY_FORTRESS_OPEN);
     for (s32 i = 0; i < 35; i++) {
         mAreaFlags[i] = gSaveData.GetBlock()->mAreaFlags[i];
     }
@@ -154,7 +154,7 @@ void CSubMap002Scene::LoadResource() {
         mMarkerScreen.Init(1);
     } else {
         gBrowserTable.NopBrowserTable();
-        if (gSaveData.GetSaveValue(37) == 1) {
+        if (gSaveData.GetSaveValue(SAVE_VALUE_ALTERNATE_BROWSER) == 1) {
             gBrowserTable.Load(FILE_BROWSER_ALTERNATE_TABLE);
         } else {
             gBrowserTable.Load(FILE_BROWSER_TABLE);
