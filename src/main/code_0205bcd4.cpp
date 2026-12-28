@@ -77,7 +77,7 @@ void SaveData::ResetSaveData() {
         GetSaveBlock()->mPartyNpcNames[k][0] = 0;
     }
     GetSaveBlock()->mDisabledWildPokemonBits = 0;
-    GetSaveBlock()->mUnk_1cec = 0;
+    GetSaveBlock()->mClearedWildPokemonIconBits = 0;
     GetSaveBlock()->mEnabledNpcBits = -1;
     ClearSaveValues();
     ClearChapterValues();
@@ -231,7 +231,7 @@ void SaveData::ClearNextScriptFunction() {
 
 void SaveData::ResetMapState() {
     GetSaveBlock()->mDisabledWildPokemonBits = 0;
-    GetSaveBlock()->mUnk_1cec = 0;
+    GetSaveBlock()->mClearedWildPokemonIconBits = 0;
     GetSaveBlock()->mEnabledNpcBits = -1;
     GetSaveBlock()->mMapFrames = 0;
     GetSaveBlock()->mReturnPoint.x = 0;

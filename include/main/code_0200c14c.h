@@ -35,7 +35,7 @@ struct TexturePalette {
         mVramKey = 0;
         mData = 0;
         mSize = 0;
-        mUnk_10 = 0;
+        mUnused10 = 0;
         mUnused12 = 0;
         mOwnsVram = 0;
     }
@@ -44,7 +44,8 @@ struct TexturePalette {
     /* 04 */ s32 mVramKey;
     /* 08 */ void *mData;
     /* 0c */ s32 mSize;
-    /* 10 */ u16 mUnk_10;
+// set, never read
+    /* 10 */ u16 mUnused10;
     /* 12 */ u16 mUnused12;
     /* 14 */ s32 mOwnsVram;
 };

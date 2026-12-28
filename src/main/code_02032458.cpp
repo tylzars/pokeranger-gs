@@ -55,7 +55,7 @@ void CEnvEffectGimickStorm::Setup(void *data) {
 
     SetRectAndPivot(setup->mX, setup->mY, setup->mParamRecord->mWidth, setup->mParamRecord->mHeight, ENV_PIVOT_CENTER);
     i = 0;
-    mUnusedFC = setup->mUnk_28;
+    mUnusedFC = setup->mUnused28;
     while (i < 4) {
         mParamRecords[i] = setup->mParamRecords[i];
         mAnimRecords[i] = setup->mAnimRecords[i];

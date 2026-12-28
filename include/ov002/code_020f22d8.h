@@ -7,13 +7,14 @@ class CFieldContext;
 class CFieldTargetObjectDropItem : public CFieldTargetObject {
 public:
     CFieldTargetObjectDropItem() {
-        mUnk_924 = 9;
+        mUnused924 = 9;
     }
     virtual s32 TurnOn(s32 seqArcIndex);
     virtual void UpdateLocally(class CFieldContext *context, class CCommuDataManager *commuData);
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
 
-    /* 924 */ u16 mUnk_924;
+// only passed to NopCommuDataManager, which ignores it
+    /* 924 */ u16 mUnused924;
 };
 
 class CFieldTargetObjectSplinterFloor : public CFieldTargetObject {

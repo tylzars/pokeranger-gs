@@ -69,7 +69,7 @@ void CEnvEffectSpot::Setup(void *data) {
     s32 baseTextureSize;
 
     SetRectAndCenterPivot(setup->mX, setup->mY, setup->mWidth, setup->mHeight);
-    SetUnusedSpotFlag(this, setup->mUnk_18);
+    SetUnusedSpotFlag(this, setup->mUnusedSpotFlag);
     baseTextureSize = 8;
     texture = setup->mTexture;
     texturePalette = setup->mTexturePalette;

@@ -54,7 +54,7 @@ void CEnvEffectVolcano::Setup(void *data) {
     struct EnvParticleSetup *setup = (struct EnvParticleSetup *) data;
     s32 i __attribute__((aligned(4)));
 
-    mUnused100 = setup->mUnk_28;
+    mUnused100 = setup->mUnused28;
     if (setup->mWeather == 5) {
         mDepthCount = 0x10;
         mParticleCount = 0x10;

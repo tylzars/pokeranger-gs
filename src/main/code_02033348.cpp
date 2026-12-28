@@ -74,8 +74,8 @@ void CEnvEffectPrimTri::Setup(void *data) {
     mFrameAnim.mFrameDelay = setup->mFrameDelay;
     mFrameAnim.mTicks = 0;
     mFrameAnim.mFrameIndex = 0;
-    mUnused11C = setup->mUnk_3c;
-    mUnused120 = setup->mUnk_3e;
+    mUnused11C = setup->mUnused3C;
+    mUnused120 = setup->mUnused3E;
     texture = setup->mTexture;
     texturePalette = setup->mTexturePalette;
     mTexture = texture;

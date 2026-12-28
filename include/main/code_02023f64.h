@@ -44,7 +44,8 @@ struct EnvParticleSetup {
     /* 20 */ s32 mUnused20;
     /* 24 */ u16 mUnused24;
     /* 26 */ u16 mUnused26;
-    /* 28 */ s32 mUnk_28;
+// set to 0, only copied into members nothing reads
+    /* 28 */ s32 mUnused28;
     /* 2c */ struct EnvEffectParamRecord *mParamRecords[4];
     /* 3c */ struct EnvEffectAnimRecord *mAnimRecords[4];
     /* 4c */ u16 mUnused4C;
@@ -70,7 +71,8 @@ struct SpotSetup {
     /* 0c */ s32 mY;
     /* 10 */ s32 mWidth;
     /* 14 */ s32 mHeight;
-    /* 18 */ s32 mUnk_18;
+// set to 0, only stored as a flag nothing reads
+    /* 18 */ s32 mUnusedSpotFlag;
     /* 1c */ s32 mUnused1C;
     /* 20 */ s32 mAlpha;
     /* 24 */ CTexture *mPulseTexture;

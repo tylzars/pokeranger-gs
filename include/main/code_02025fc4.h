@@ -25,7 +25,7 @@ struct ZeroedEnvParticleSetup : public EnvParticleSetup {
         mParamRecord = 0;
         mAnimRecord = 0;
         mActor = 0;
-        mUnk_28 = 0;
+        mUnused28 = 0;
         for (i = 0; i < 4; i++) {
             mParamRecords[i] = 0;
             mAnimRecords[i] = 0;

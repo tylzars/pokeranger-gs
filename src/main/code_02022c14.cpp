@@ -1084,7 +1084,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             spotSetup.mPulseTexturePalette = mCache.GetPalette(0x1fd1);
             spotSetup.mX = spotSetup.mY = -64;
             spotSetup.mAlpha = 1;
-            spotSetup.mUnk_18 = spotSetup.mUnused1C = 0;
+            spotSetup.mUnusedSpotFlag = spotSetup.mUnused1C = 0;
             spotSetup.mWidth = spotSetup.mHeight = 64;
             effect = new CEnvEffectSpot();
             effect->Reset();
@@ -2030,7 +2030,7 @@ CEnvEffectPrimTri *EnvEffectManage::CreatePrimTri(struct PrimTriDescription *des
         setup.mGoalTriangleCount = goalData->mEntryCount;
         setup.mEndFrame = description->mEndFrame;
         setup.mFadeOutFrame = description->mFadeOutFrame;
-        setup.mUnused64 = description->mUnk_34;
+        setup.mUnused64 = description->mUnused34;
         weightData = mCache.GetFileData(description->mWeightFileId);
         setup.mWeightFile = (u8 *) weightData;
         setup.mWeightCount = weightData->mEntryCount;
@@ -3113,7 +3113,7 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
                     description.mModelRow = (struct PrimTriRowView *) modelRow;
                     description.mEndFrame = placement->mEndFrame;
                     description.mFadeOutFrame = placement->mFadeOutFrame;
-                    description.mUnk_34 = placement->mUnused14;
+                    description.mUnused34 = placement->mUnused14;
                     mEffects[slot] = CreatePrimTri(&description);
                     mEffectIds[slot] = description.mEffectId;
                 }
@@ -3176,7 +3176,7 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
     setup.mTexturePalette = 0;
     setup.mParamRecord = 0;
     setup.mAnimRecord = 0;
-    setup.mUnk_28 = 0;
+    setup.mUnused28 = 0;
     for (i = 0; i < 4; i++) {
         setup.mParamRecords[i] = 0;
         setup.mAnimRecords[i] = 0;
@@ -3400,7 +3400,7 @@ void EnvEffectManage::InitPools() {
     setup.mParamRecord = 0;
     setup.mAnimRecord = 0;
     setup.mActor = 0;
-    setup.mUnk_28 = 0;
+    setup.mUnused28 = 0;
     for (i = 0; i < 4; i++) {
         setup.mParamRecords[i] = 0;
         setup.mAnimRecords[i] = 0;

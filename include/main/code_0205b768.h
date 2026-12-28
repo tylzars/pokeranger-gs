@@ -57,7 +57,7 @@ struct SaveBlock {
         return (mDisabledWildPokemonBits & (1 << pokemonIndex)) != 0;
     }
     BOOL IsWildPokemonIconCleared(s32 pokemonIndex) {
-        return (mUnk_1cec & (1 << pokemonIndex)) != 0;
+        return (mClearedWildPokemonIconBits & (1 << pokemonIndex)) != 0;
     }
     u8 *GetDictionaryReadStates() {
         return mDictionaryReadStates;
@@ -149,7 +149,8 @@ struct SaveBlock {
         };
     };
     /* 1ce8 */ u32 mDisabledWildPokemonBits;
-    /* 1cec */ u32 mUnk_1cec;
+// one bit per wild Pokemon whose icon is cleared; no bit is ever set
+    /* 1cec */ u32 mClearedWildPokemonIconBits;
     /* 1cf0 */ u8 pad_1cf0[0xc8];
     /* 1db8 */ s32 mMultiPlayLevelKey;
     /* 1dbc */ s32 mMultiPlayLevelPointsKey;

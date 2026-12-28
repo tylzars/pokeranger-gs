@@ -52,7 +52,7 @@ void CEnvEffectPokemonTeleport::Setup(void *data) {
     struct EnvParticleSetup *setup = (struct EnvParticleSetup *) data;
     s32 i __attribute__((aligned(4)));
 
-    mUnused100 = setup->mUnk_28;
+    mUnused100 = setup->mUnused28;
     i = 0;
     while (i < 4) {
         mParamRecords[i] = setup->mParamRecords[i];

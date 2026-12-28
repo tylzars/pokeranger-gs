@@ -52,7 +52,8 @@ struct PrimTriDescription {
     /* 2c */ s32 mScrollFileId;
     /* 30 */ u16 mEndFrame;
     /* 32 */ u16 mFadeOutFrame;
-    /* 34 */ u16 mUnk_34;
+// only copied from MapModelPlacement.mUnused14 into the morph setup
+    /* 34 */ u16 mUnused34;
     /* 36 */ u8 pad_36[0x6];
 };
 
@@ -97,8 +98,9 @@ struct PrimTriSetup {
     /* 34 */ u8 pad_34[0x4];
     /* 38 */ u16 mScrollDegrees;
     /* 3a */ s16 mScrollSpeed;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ s16 mUnk_3e;
+// never set, each only copied into a member nothing reads
+    /* 3c */ u16 mUnused3C;
+    /* 3e */ s16 mUnused3E;
     /* 40 */ u8 mFrameAnimKind;
     /* 41 */ u8 mFrameCount;
     /* 42 */ u8 mFrameDelay;

@@ -51,7 +51,7 @@ void CEnvEffectSnow::Setup(void *data) {
     s32 i __attribute__((aligned(4)));
     s32 effectId;
 
-    mUnused100 = setup->mUnk_28;
+    mUnused100 = setup->mUnused28;
     i = 0;
     while (i < 4) {
         mParamRecords[i] = setup->mParamRecords[i];

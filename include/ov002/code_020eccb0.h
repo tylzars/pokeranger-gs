@@ -10,20 +10,20 @@ class CFieldTargetObject;
 class CFieldTargetObjectDropItem1P : public CFieldTargetObjectDropItem {
 public:
     CFieldTargetObjectDropItem1P() {
-        mUnk_924 = 8;
+        mUnused924 = 8;
     }
 };
 
 class CFieldTargetObjectDropItem3P : public CFieldTargetObjectDropItem {
 public:
     CFieldTargetObjectDropItem3P() {
-        mUnk_924 = 9;
+        mUnused924 = 9;
     }
 };
 
 class CFieldTargetObjectDropItem5P : public CFieldTargetObjectDropItem {
 public:
     CFieldTargetObjectDropItem5P() {
-        mUnk_924 = 10;
+        mUnused924 = 10;
     }
 };
