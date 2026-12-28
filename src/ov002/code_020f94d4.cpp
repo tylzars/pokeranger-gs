@@ -46,7 +46,7 @@ struct Vec2WithEmptyConstructor {
     /* 4 */ s32 mY;
 };
 
-static inline struct Vec2WithEmptyConstructor ScaleVector(const struct Vec2 *vector, s32 scale) {
+static inline struct Vec2WithEmptyConstructor ScaleVectorTwin(const struct Vec2 *vector, s32 scale) {
     struct Vec2WithEmptyConstructor result;
     result.mX = FX_Mul(vector->mX, scale);
     result.mY = FX_Mul(vector->mY, scale);
@@ -74,7 +74,7 @@ BOOL IntersectCircleFraction(FieldMapCollision *collision, struct Vec2 *origin, 
                     *outFraction = fraction;
                 }
                 if (outPoint) {
-                    struct Vec2WithEmptyConstructor scaled = ScaleVector(direction, fraction);
+                    struct Vec2WithEmptyConstructor scaled = ScaleVectorTwin(direction, fraction);
                     s32 x = origin->mX + scaled.mX;
                     s32 y = origin->mY + scaled.mY;
                     outPoint->mX = x;
