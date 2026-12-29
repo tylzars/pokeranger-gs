@@ -230,12 +230,12 @@ void CCommuCaptureScene::ReceiveHostAndPlayerStates() {
     }
     GetCommuDataManagerTwin();
     getCommand = GetPlayerCommandOtherTwin;
-    memberMask = (getCommand(GetCommuDataManagerTwin()->GetAid())->mArg >> 8) & 0xff;
+    memberMask = (getCommand(GetCommuDataManagerTwin()->GetAid())->mArg >> COMMU_CAPTURE_ARG_MEMBERS_SHIFT) & 0xff;
     if (gCapturePlayerManage->mIsHost != FALSE) {
         hostAid = GetCommuDataManagerTwin()->GetAid();
     } else {
         GetCommuDataManagerTwin();
-        hostAid = getCommand(GetCommuDataManagerTwin()->GetAid())->mArg & 0xff;
+        hostAid = getCommand(GetCommuDataManagerTwin()->GetAid())->mArg & COMMU_CAPTURE_ARG_LOW_MASK;
     }
     *((u8 *) ((s32(*)(void))(s32) GetPlayerManage)() + 0x1c) = hostAid;
     for (aid = 0; aid < 4; aid++) {
@@ -264,7 +264,8 @@ void CCommuCaptureScene::ReceiveRecordsAsHost() {
         dataManager = GetCommuDataManagerTwin();
         if (i != dataManager->GetAid() && (GetCommuDataManagerTwin())->GetPlayerMode(i & 0xff) == COMMU_MODE_CAPTURE) {
             GetCommuDataManagerTwin();
-            if (((1 << i) & 0xff & ((GetPlayerCommandOtherTwin(i)->mArg >> 8) & 0xff)) != 0) {
+            if (((1 << i) & 0xff & ((GetPlayerCommandOtherTwin(i)->mArg >> COMMU_CAPTURE_ARG_MEMBERS_SHIFT) & 0xff)) !=
+                0) {
                 GetCommuDataManagerTwin();
                 playerRecords = &gCaptureCommandManage->mPlayerRecords[0];
                 GetCommuDataManagerTwin();
@@ -294,7 +295,7 @@ void CCommuCaptureScene::ReceiveRecordsAsMember() {
             MI_CpuCopy8(memberData->mPlayerRecord, &playerRecords[i], sizeof(playerRecords[i]));
             GetCommuDataManagerTwin();
             aidDataManager = GetCommuDataManagerTwin();
-            if (i == (GetPlayerCommandOtherTwin(aidDataManager->GetAid())->mArg & 0xff)) {
+            if (i == (GetPlayerCommandOtherTwin(aidDataManager->GetAid())->mArg & COMMU_CAPTURE_ARG_LOW_MASK)) {
                 GetCommuDataManagerTwin();
                 header = GetCaptureHeader(i);
                 if (header->mPendingCommandData[1] != 0) {
@@ -377,7 +378,7 @@ s32 CCommuCaptureScene::Update() {
         ((s32(*)(s32, s32))(s32) SetRequest)(1, 0);
         ownAid = GetCommuDataManagerTwin()->GetAid();
         GetCommuDataManagerTwin();
-        area = GetPlayerState(ownAid)->mAreaAndIcons & 0xf;
+        area = GetPlayerState(ownAid)->mAreaAndIcons & COMMU_AREA_MASK;
         GetCommuDataManagerTwin();
         ((s32(*)(s32))(s32) SetRequestArg)(area);
         sceneId = SCENE_ID_NONE;

@@ -165,11 +165,13 @@ static inline u8 GetHighNibble(struct CommuPacketHeader *header) {
 }
 
 static inline void SetHighNibble(struct CommuPacketHeader *header, s32 value) {
-    header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & 0xf) | ((value << 4) & 0xf0);
+    header->mAidAndCaptureOngoing =
+        (header->mAidAndCaptureOngoing & COMMU_AID_MASK) | ((value << 4) & COMMU_CAPTURE_ONGOING_MASK);
 }
 
 static inline void SetLowNibble(struct CommuPacketHeader *header, s32 value) {
-    header->mAidAndCaptureOngoing = ((((header->mAidAndCaptureOngoing >> 4) & 0xf) << 4) & 0xf0) | (u8) (value & 0xf);
+    header->mAidAndCaptureOngoing = ((((header->mAidAndCaptureOngoing >> 4) & 0xf) << 4) & COMMU_CAPTURE_ONGOING_MASK) |
+                                    (u8) (value & COMMU_AID_MASK);
 }
 
 static inline void SetOwnerBits(struct CommuListPayload *payload, s32 index, s32 owner) {
@@ -252,7 +254,8 @@ void CCommuWirelessScene::BuildSendPacket() {
                 }
                 packet->mHeader.mPokemonGroupIndex = gCommuData.mSendPokemonGroupIndex;
                 packet->mField.mPlayerState.mAreaAndIcons =
-                    (packet->mField.mPlayerState.mAreaAndIcons & 0xf) | (gCommuData.mPlayerIconBits[aid] << 4);
+                    (packet->mField.mPlayerState.mAreaAndIcons & COMMU_AREA_MASK) |
+                    (gCommuData.mPlayerIconBits[aid] << COMMU_ICONS_SHIFT);
                 for (s32 i = 0; i < 3; i++) {
                     s32 k = i + mSendPokemonGroupIndex * 3;
                     if (k >= 32 || k >= gCommuData.mAreaPokemonCount) {

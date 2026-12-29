@@ -819,7 +819,7 @@ void CDictionaryScene::SetupListView() {
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_PAGE_NUMBER_LABEL, 0);
     mMenuManager.ClearLabel(0, DICTIONARY_MENU_ENTRY_TEXT_LABEL, 0);
     switch (mListKind) {
-        case 0:
+        case DICTIONARY_LIST_TERMS:
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
                                         messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
                                         3, TEXT_COLOR_ORANGE, 1, FALSE);
@@ -830,7 +830,7 @@ void CDictionaryScene::SetupListView() {
                                         messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_CAPTURE),
                                         0x20, 3, TEXT_COLOR_TAN, 1, FALSE);
             break;
-        case 1:
+        case DICTIONARY_LIST_FIELD:
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
                                         messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
                                         3, TEXT_COLOR_TAN, 1, FALSE);
@@ -841,7 +841,7 @@ void CDictionaryScene::SetupListView() {
                                         messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_CAPTURE),
                                         0x20, 3, TEXT_COLOR_TAN, 1, FALSE);
             break;
-        case 2:
+        case DICTIONARY_LIST_CAPTURE:
             mMenuManager.PrintLabelText(0, DICTIONARY_MENU_TERMS_LIST_LABEL,
                                         messages->GetMessage(MESSAGE_FILE_GLOSSARY_MENU, MSG_GLOSSARY_MENU_TERMS), 0x20,
                                         3, TEXT_COLOR_TAN, 1, FALSE);

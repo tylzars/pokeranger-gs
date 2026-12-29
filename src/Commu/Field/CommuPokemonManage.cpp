@@ -107,11 +107,11 @@ void CCommuPokemonManage::WritePokemonRecord(CCommuDataManager *commuData, CComm
     GetAreaPokemon(recordIndex)->mActKind = pokemon->mActKind;
     GetAreaPokemon(recordIndex)->mMoveCommand = pokemon->mMoveCommand;
     coordinate = pokemon->GetPosition()->mX >> 0xc;
-    GetAreaPokemon(recordIndex)->mX &= 0xc000;
-    GetAreaPokemon(recordIndex)->mX |= (u16) (coordinate & 0x3fff);
+    GetAreaPokemon(recordIndex)->mX &= COMMU_POKEMON_TOP_BITS_MASK;
+    GetAreaPokemon(recordIndex)->mX |= (u16) (coordinate & COMMU_POKEMON_COORD_MASK);
     coordinate = pokemon->GetPosition()->mY >> 0xc;
-    GetAreaPokemon(recordIndex)->mY &= 0xc000;
-    GetAreaPokemon(recordIndex)->mY |= (u16) (coordinate & 0x3fff);
+    GetAreaPokemon(recordIndex)->mY &= COMMU_POKEMON_TOP_BITS_MASK;
+    GetAreaPokemon(recordIndex)->mY |= (u16) (coordinate & COMMU_POKEMON_COORD_MASK);
     action = pokemon->mSendAction;
     GetAreaPokemon(recordIndex)->mSendAction = action;
     action &= POKEMON_SEND_MASK;

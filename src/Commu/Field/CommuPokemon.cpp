@@ -32,7 +32,7 @@ void CCommuPokemon::SendShownBits(s32 arg) {
         return;
     }
     aid = commuData->GetAid();
-    gCommuData.mPlayerStatuses[aid].mKindAndTime &= -0xff000001;
+    gCommuData.mPlayerStatuses[aid].mKindAndTime &= COMMU_STATUS_TIME_MASK;
     gCommuData.mPlayerStatuses[aid].mKindAndTime |= (COMMU_STATUS_SHOW << 24);
     struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
     status->mArg = arg;

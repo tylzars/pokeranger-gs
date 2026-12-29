@@ -23,7 +23,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
     switch (mCaptureStep) {
         case COMMU_TO_CAPTURE_STEP_START:
             struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
-            status->mKindAndTime = status->mKindAndTime & ~0xff000000 | (COMMU_STATUS_CAPTURE_TARGET << 24);
+            status->mKindAndTime = status->mKindAndTime & ~COMMU_STATUS_KIND_MASK | (COMMU_STATUS_CAPTURE_TARGET << 24);
             status->mArg = captureTarget;
             StartCaptureFadeOut();
             break;

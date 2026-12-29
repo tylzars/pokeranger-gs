@@ -125,7 +125,7 @@ void CCommuWaitingRoomContext::UpdateField(s32 frameStep, CCommuDataManager *dat
         player = (CCommuPlayer *) gCommuPlayerManage.GetActor(aid);
         if (player) {
             localAid = selfAid;
-            player->mMapId = GetPlayerState(aid)->mAreaAndIcons & 0xf;
+            player->mMapId = GetPlayerState(aid)->mAreaAndIcons & COMMU_AREA_MASK;
             if (aid != localAid) {
                 isSetUp = (mSetUpPlayerMask & (1 << aid)) != 0;
                 if (isSetUp != FALSE && isDisconnected == FALSE &&
@@ -236,7 +236,7 @@ void CCommuWaitingRoomContext::WritePlayerState(CCommuDataManager *dataManager, 
             break;
     }
     for (u8 i = 0; i < 4; i++) {
-        gCommuData.mPlayers[i].mShownArea = GetPlayerState(i)->mAreaAndIcons & 0xf;
+        gCommuData.mPlayers[i].mShownArea = GetPlayerState(i)->mAreaAndIcons & COMMU_AREA_MASK;
     }
     dataManager->SavePlayerPosition(aid);
 }
@@ -261,7 +261,7 @@ void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
     startLayer = mPlacementData.FindLayer(MAP_LAYER_START_POINT);
     u8 mapId = mMapId;
     state = &gCommuData.mPlayers[dataManager->GetAid()].mPlayerState;
-    state->mAreaAndIcons = (state->mAreaAndIcons & 0xf0) | (mapId & 0xf);
+    state->mAreaAndIcons = (state->mAreaAndIcons & COMMU_ICONS_MASK) | (mapId & COMMU_AREA_MASK);
     if (startLayer != NULL) {
         actorData = gFieldStationedActorDataManage.FindData(FILE_COMMU_START_MARKER_ACTOR, -1,
                                                             ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);

@@ -557,7 +557,7 @@ void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, s32 o
 }
 
 static inline u8 GetPlayerArea(s32 playerIndex) {
-    return GetPlayerState(playerIndex)->mAreaAndIcons & 0xf;
+    return GetPlayerState(playerIndex)->mAreaAndIcons & COMMU_AREA_MASK;
 }
 
 void CCommuFieldUpperNormal::UpdatePlayerMapIcon(s32 slot, s32 state, s32 aid, s32 x, s32 y, s32 originX, s32 originY,
@@ -606,7 +606,7 @@ void CCommuFieldUpperNormal::UpdatePlayerSlots() {
     player = GetPlayer(ownAid);
     x = player->mSavedX;
     y = player->mSavedY;
-    area = GetPlayerState(ownAid)->mAreaAndIcons & 0xf;
+    area = GetPlayerState(ownAid)->mAreaAndIcons & COMMU_AREA_MASK;
     i = 0;
     do {
         button = mMapButtons[i];

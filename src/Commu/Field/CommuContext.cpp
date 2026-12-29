@@ -117,7 +117,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
         commuPlayer->SetPosition(&mapParams->mPlayers[i].mPosition);
         commuPlayer->mPlacedPosition = mapParams->mPlayers[i].mPosition;
         commuPlayer->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
-        gCommuData.mPlayers[i].mShownArea = 0xff;
+        gCommuData.mPlayers[i].mShownArea = COMMU_SHOWN_AREA_NONE;
         if (GetCommuPlayerSex(i) == 0) {
             commuPlayer->SetData(firstSexData, NULL);
         } else {
@@ -198,7 +198,7 @@ void CCommuContext::ReleaseField() {
 }
 
 static inline u8 GetStateArea(struct CommuPlayerState *state) {
-    return state->mAreaAndIcons & 0xf;
+    return state->mAreaAndIcons & COMMU_AREA_MASK;
 }
 
 static inline BOOL HasShownAreaChanged(u8 aid, struct CommuPlayerState *state) {
@@ -257,7 +257,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                 continue;
             }
             struct CommuPlayerState *playerState = &gCommuData.mPlayers[i].mPlayerState;
-            commuPlayer->mMapId = playerState->mAreaAndIcons & 0xf;
+            commuPlayer->mMapId = playerState->mAreaAndIcons & COMMU_AREA_MASK;
             if (i == aid) {
                 continue;
             }
@@ -265,7 +265,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                 if (commuData->GetPlayerMode(i) == COMMU_MODE_CAPTURE) {
                     playerState->mState = (playerState->mState & COMMU_PLAYER_IN_EVENT) | PLAYER_MOVE_CAPTURE;
                 }
-                if ((playerState->mAreaAndIcons & 0xf) == mMapId) {
+                if ((playerState->mAreaAndIcons & COMMU_AREA_MASK) == mMapId) {
                     BOOL wasEnabled = commuPlayer->mEnabled;
                     commuPlayer->Enable();
                     if ((playerState->mState & COMMU_PLAYER_MOVE_MASK) == PLAYER_MOVE_CAPTURE) {
@@ -515,7 +515,7 @@ void CCommuContext::WritePlayerState(CCommuDataManager *commuData, s32 aid) {
             break;
     }
     for (u8 i = 0; i < 4; i++) {
-        gCommuData.mPlayers[i].mShownArea = GetPlayerState(i)->mAreaAndIcons & 0xf;
+        gCommuData.mPlayers[i].mShownArea = GetPlayerState(i)->mAreaAndIcons & COMMU_AREA_MASK;
     }
     commuData->SavePlayerPosition(aid);
 }
@@ -601,8 +601,8 @@ s32 CCommuContext::FillPokemonPlacements(s32 areaIndex, struct FieldPokemonPlace
         groupIndex = recordIndex / 3;
         record = GetAreaGroupPokemon(groupIndex, slot);
         if (record->mArea == areaIndex) {
-            u16 x = record->mX & 0x3fff;
-            u16 y = record->mY & 0x3fff;
+            u16 x = record->mX & COMMU_POKEMON_COORD_MASK;
+            u16 y = record->mY & COMMU_POKEMON_COORD_MASK;
 
             placements->mObjectId = recordIndex | 0x20000000;
             placements->mPokemonId = *GetAreaGroupPokemonId(groupIndex, slot);
@@ -662,7 +662,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
     void *startLayer = mPlacementData.FindLayer(MAP_LAYER_START_POINT);
     u8 mapId = mMapId;
     struct CommuPlayerState *playerState = &gCommuData.mPlayers[commuData->GetAid()].mPlayerState;
-    playerState->mAreaAndIcons = (playerState->mAreaAndIcons & 0xf0) | (mapId & 0xf);
+    playerState->mAreaAndIcons = (playerState->mAreaAndIcons & COMMU_ICONS_MASK) | (mapId & COMMU_AREA_MASK);
 
     if (startLayer != NULL) {
         struct ActorData *exitData = gFieldStationedActorDataManage.FindData(
@@ -1033,8 +1033,9 @@ void CCommuContext::PlaceTreasureBox(s32 objectIndex, BOOL enablesBox) {
     recordIndex = areaObject->mPokemonIndex;
     actorId = box->mObjectId & 0xff;
     u32 groupIndex = recordIndex / 3;
-    box->SetPositionXY((u16) (GetAreaGroupPokemonTwin(recordIndex / 3, recordIndex % 3)->mX & 0x3fff) << 12,
-                       (u16) (GetAreaGroupPokemonTwin(groupIndex, recordIndex % 3)->mY & 0x3fff) << 12);
+    box->SetPositionXY(
+        (u16) (GetAreaGroupPokemonTwin(recordIndex / 3, recordIndex % 3)->mX & COMMU_POKEMON_COORD_MASK) << 12,
+        (u16) (GetAreaGroupPokemonTwin(groupIndex, recordIndex % 3)->mY & COMMU_POKEMON_COORD_MASK) << 12);
     if (!IsBoxTaken(actorId)) {
         if (enablesBox == 0) {
             return;
@@ -1081,7 +1082,7 @@ void CCommuContext::UpdateQuestProgress() {
         }
     }
     aid = commuData->GetAid();
-    if (commuData->mAreaMap.mLockedExitArea != (GetPlayerState(aid)->mAreaAndIcons & 0xf)) {
+    if (commuData->mAreaMap.mLockedExitArea != (GetPlayerState(aid)->mAreaAndIcons & COMMU_AREA_MASK)) {
         return;
     }
     status = &gCommuData.mPlayerStatuses[aid];

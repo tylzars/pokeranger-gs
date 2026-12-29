@@ -207,7 +207,8 @@ s32 CCommuAreaChangeScene::FieldInit() {
                         packetPokemon->mTargetY = enemyEntry->mY;
                         gCommuAreaPacket.mPokemonIds[gCommuAreaPacket.mPokemonCount] = enemyEntry->mParamId;
                         kind = GetTargetKind(enemyEntry->mSecondBehaviorWeight, enemyEntry->mThirdBehaviorWeight);
-                        packetPokemon->mX = (u16) ((kind << 14) & 0xc000) | (u16) (packetPokemon->mX & 0x3fff);
+                        packetPokemon->mX = (u16) ((kind << COMMU_POKEMON_KIND_SHIFT) & COMMU_POKEMON_TOP_BITS_MASK) |
+                                            (u16) (packetPokemon->mX & COMMU_POKEMON_COORD_MASK);
                         if (enemyEntry->mStartsShown != 0) {
                             gCommuAreaPacket.mShownBits |= 1 << gCommuAreaPacket.mPokemonCount;
                         }
@@ -334,7 +335,8 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 s32 x = -32;
                 s32 y = -16;
 
-                playerState->mAreaAndIcons = (playerState->mAreaAndIcons & 0xf0) | (appliedStartArea & 0xf);
+                playerState->mAreaAndIcons =
+                    (playerState->mAreaAndIcons & COMMU_ICONS_MASK) | (appliedStartArea & COMMU_AREA_MASK);
                 if (i & 1) {
                     x *= -1;
                 }

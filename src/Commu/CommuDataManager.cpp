@@ -38,7 +38,7 @@ void CCommuDataManager::Reset() {
     MI_CpuFill8(&gCommuData, 0, sizeof(gCommuData));
     for (s32 i = 0; i < 4; i++) {
         gCommuData.mPlayers[i].mPacketCounter = -1;
-        gCommuData.mPlayers[i].mShownArea = 0xff;
+        gCommuData.mPlayers[i].mShownArea = COMMU_SHOWN_AREA_NONE;
         gCommuData.mPlayers[i].mPlayerState.mAngle = ANGLE_DOWN;
     }
     for (s32 i = 0; i < 0xb; i++) {
@@ -167,10 +167,10 @@ void CCommuDataManager::UnpackPackets() {
                 for (s32 j = 0; j < 4; j++) {
                     s32 iconBit = 1 << j;
                     if (!((gCommuData.mPlayerIconBits[i] & iconBit) ? TRUE : FALSE) &&
-                        IsBitSet(packet->mField.mPlayerState.mAreaAndIcons, (u8) j + 4)) {
-                        AddFoundIcon(i, j, gCommuData.mPlayers[i].mPlayerState.mAreaAndIcons & 0xf);
-                        if ((gCommuData.mPlayers[i].mPlayerState.mAreaAndIcons & 0xf) ==
-                            (gCommuData.mPlayers[ownAid].mPlayerState.mAreaAndIcons & 0xf)) {
+                        IsBitSet(packet->mField.mPlayerState.mAreaAndIcons, (u8) j + COMMU_ICONS_SHIFT)) {
+                        AddFoundIcon(i, j, gCommuData.mPlayers[i].mPlayerState.mAreaAndIcons & COMMU_AREA_MASK);
+                        if ((gCommuData.mPlayers[i].mPlayerState.mAreaAndIcons & COMMU_AREA_MASK) ==
+                            (gCommuData.mPlayers[ownAid].mPlayerState.mAreaAndIcons & COMMU_AREA_MASK)) {
                             gCommuData.mIconBits |= (u8) (1 << j);
                         }
                     }
@@ -182,7 +182,7 @@ void CCommuDataManager::UnpackPackets() {
                 gCommuData.mPlayerCommands[i].mCommand = packet->mHeader.mCommand;
                 gCommuData.mPlayerCommands[i].mArg = packet->mHeader.mCommandArg;
                 if (group == COMMU_GROUP_FIELD_HOST) {
-                    s32 area = packet->mField.mPlayerState.mAreaAndIcons & 0xf;
+                    s32 area = packet->mField.mPlayerState.mAreaAndIcons & COMMU_AREA_MASK;
                     struct CommuArea *areaInfo = mAreaMap.GetArea(area);
                     s32 j;
                     s32 actorIndex;
@@ -244,7 +244,7 @@ void CCommuDataManager::UnpackPackets() {
                     case COMMU_GROUP_WAITING:
                         gCommuData.mPlayers[i].mIsReceived = TRUE;
                         if (i == 0) {
-                            gCommuData.mQuestId = packet->mWaiting.mQuestAndFlags & 0x1f;
+                            gCommuData.mQuestId = packet->mWaiting.mQuestAndFlags & COMMU_WAITING_QUEST_MASK;
                             gCommuData.mIsStartRequested =
                                 (packet->mWaiting.mQuestAndFlags & COMMU_WAITING_START_REQUESTED) ? TRUE : FALSE;
                         }
@@ -398,7 +398,7 @@ void CCommuDataManager::CombinePlayerStatuses() {
                     break;
             }
             if (i != GetAid()) {
-                status->mKindAndTime = (status->mKindAndTime & 0xffffff) | (COMMU_STATUS_NONE << 24);
+                status->mKindAndTime = (status->mKindAndTime & COMMU_STATUS_TIME_MASK) | (COMMU_STATUS_NONE << 24);
                 status->mArg = 0;
             }
         }
@@ -567,7 +567,8 @@ void CCommuDataManager::UpdateCommands() {
             }
             case COMMU_GROUP_CAPTURE_LEADER:
                 for (s32 j = 0; j < 4; j++) {
-                    if (i != j && groups[j] == COMMU_GROUP_CAPTURE_MEMBER && i == (args[j] & 0xff)) {
+                    if (i != j && groups[j] == COMMU_GROUP_CAPTURE_MEMBER &&
+                        i == (args[j] & COMMU_CAPTURE_ARG_LOW_MASK)) {
                         memberMasks[i] |= (u8) (1 << j);
                     }
                 }
@@ -656,8 +657,9 @@ void CCommuDataManager::UpdateCommands() {
                                 for (u8 k = 0; k < 4; k++) {
                                     if (k != i && (memberMask & (1 << k)) &&
                                         (oldCommands[k] != COMMU_COMMAND_MEMBER_READY ||
-                                         memberMask != (u8) (oldArgs[k] >> 8))) {
-                                        SetPlayerCommand(k, COMMU_COMMAND_MEMBER_SETUP, (packedArg & 0xff00) | i);
+                                         memberMask != (u8) (oldArgs[k] >> COMMU_CAPTURE_ARG_MEMBERS_SHIFT))) {
+                                        SetPlayerCommand(k, COMMU_COMMAND_MEMBER_SETUP,
+                                                         (packedArg & COMMU_CAPTURE_ARG_MEMBERS_MASK) | i);
                                         isSent = TRUE;
                                     }
                                 }
@@ -674,7 +676,8 @@ void CCommuDataManager::UpdateCommands() {
                                 for (u8 k = 0; k < 4; k++) {
                                     if (k != i && (memberMask & (1 << k)) &&
                                         oldCommands[k] != COMMU_COMMAND_MEMBER_CAPTURE) {
-                                        SetPlayerCommand(k, COMMU_COMMAND_MEMBER_START, (packedArg & 0xff00) | i);
+                                        SetPlayerCommand(k, COMMU_COMMAND_MEMBER_START,
+                                                         (packedArg & COMMU_CAPTURE_ARG_MEMBERS_MASK) | i);
                                         isSent = TRUE;
                                     }
                                 }
@@ -872,7 +875,7 @@ void CCommuDataManager::ResetOwnStatus() {
     s32 aid = GetAid();
     struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
 
-    status->mKindAndTime = (status->mKindAndTime & -0xff000001) | (COMMU_STATUS_NONE << 24);
+    status->mKindAndTime = (status->mKindAndTime & COMMU_STATUS_TIME_MASK) | (COMMU_STATUS_NONE << 24);
     status->mArg = 0;
     ClearCommandLocks();
 }
@@ -900,7 +903,7 @@ void CCommuDataManager::SetStatusSignal(s32 signal) {
     s32 aid = GetAid();
     struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
 
-    status->mKindAndTime = (status->mKindAndTime & -0xff000001) | (COMMU_STATUS_SIGNAL << 24);
+    status->mKindAndTime = (status->mKindAndTime & COMMU_STATUS_TIME_MASK) | (COMMU_STATUS_SIGNAL << 24);
     status->mArg = signal;
     gCommuData.mSharedMasks.mLastSignal = signal;
 }
@@ -911,10 +914,10 @@ s32 NopCommuDataManager(CCommuDataManager *manager, s32 unusedValue, s32 unusedA
 
 void CCommuDataManager::AddTimeLeft(u16 seconds) {
     u32 oldStatus = gCommuData.mPlayerStatuses[0].mKindAndTime;
-    u32 frames = (oldStatus & 0xffffff) + (u8) seconds * 0x3c;
-    u32 time = frames & 0xffffff;
+    u32 frames = (oldStatus & COMMU_STATUS_TIME_MASK) + (u8) seconds * 0x3c;
+    u32 time = frames & COMMU_STATUS_TIME_MASK;
 
-    gCommuData.mPlayerStatuses[0].mKindAndTime = time | (oldStatus & 0xff000000);
+    gCommuData.mPlayerStatuses[0].mKindAndTime = time | (oldStatus & COMMU_STATUS_KIND_MASK);
 }
 
 void CCommuDataManager::SetTimeLimit(s32 seconds, s32 minutes) {
@@ -923,11 +926,11 @@ void CCommuDataManager::SetTimeLimit(s32 seconds, s32 minutes) {
     frames = seconds * 0x3c + minutes * 0xe10;
     gCommuData.mTimeLimit = frames;
     gCommuData.mPlayerStatuses[0].mKindAndTime =
-        (frames & -0xff000001) | (gCommuData.mPlayerStatuses[0].mKindAndTime & 0xff000000);
+        (frames & COMMU_STATUS_TIME_MASK) | (gCommuData.mPlayerStatuses[0].mKindAndTime & COMMU_STATUS_KIND_MASK);
 }
 
 s32 CCommuDataManager::GetTimeLeft() {
-    return gCommuData.mPlayerStatuses[0].mKindAndTime & -0xff000001;
+    return gCommuData.mPlayerStatuses[0].mKindAndTime & COMMU_STATUS_TIME_MASK;
 }
 
 static inline BOOL IsBitSetTwin(s32 mask, s32 i) {
@@ -962,7 +965,7 @@ s32 CountAndFindNewCatch(CCommuDataManager *manager, s32 pokemonId) {
     for (pokemonIndex = 0; pokemonIndex < gCommuData.mAreaPokemonCount; pokemonIndex++) {
         if (IsCaughtBit(pokemonIndex)) {
             if (quest->mTargetKind == 0 ||
-                quest->mTargetKind == (u16) ((GetAreaPokemon(pokemonIndex)->mX >> 0xe) & 3)) {
+                quest->mTargetKind == (u16) ((GetAreaPokemon(pokemonIndex)->mX >> COMMU_POKEMON_KIND_SHIFT) & 3)) {
                 if (pokemonId == 0 || pokemonId == *GetGroupPokemonId(pokemonIndex)) {
                     if (HasQuestMark(manager, pokemonIndex) == 0) {
                         unmarked = pokemonIndex;
@@ -1197,11 +1200,11 @@ s32 CCommuDataManager::GetCaptureTarget(s32 aid) {
         }
         switch (GetPlayerCommandGroup(aid & 0xff)) {
             case COMMU_GROUP_CAPTURE_LEADER:
-                return GetPlayerCommandTwin(aid)->mArg & 0xff;
+                return GetPlayerCommandTwin(aid)->mArg & COMMU_CAPTURE_ARG_LOW_MASK;
             case COMMU_GROUP_CAPTURE_MEMBER:
-                leader = GetPlayerCommandTwin(aid)->mArg & 0xff;
+                leader = GetPlayerCommandTwin(aid)->mArg & COMMU_CAPTURE_ARG_LOW_MASK;
                 if (GetPlayerCommandGroup(leader) == COMMU_GROUP_CAPTURE_LEADER) {
-                    return GetPlayerCommandTwin(leader)->mArg & 0xff;
+                    return GetPlayerCommandTwin(leader)->mArg & COMMU_CAPTURE_ARG_LOW_MASK;
                 }
                 break;
         }

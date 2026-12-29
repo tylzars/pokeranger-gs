@@ -149,7 +149,7 @@ s32 CCommuScene::Update() {
         ownManager = gCommuDataManager;
         gCommuData.mUnused08 = 0;
         header = &gCommuData.mHeaders[ownManager->GetAid()];
-        header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & 0xf) | COMMU_CAPTURE_ONGOING;
+        header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & COMMU_AID_MASK) | COMMU_CAPTURE_ONGOING;
         mIsFrameSynced = TRUE;
     }
     updateManager = gCommuDataManager;
@@ -758,7 +758,7 @@ static inline void UpdateWonBoxes(CCommuDataManager *manager, s32 aid) {
 }
 
 static inline void SetLow24Bits(u32 *word, s32 value) {
-    *word = (value & 0xffffff) | (*word & 0xff000000);
+    *word = (value & COMMU_STATUS_TIME_MASK) | (*word & COMMU_STATUS_KIND_MASK);
 }
 
 static inline BOOL IsAnyBitSet(u64 bits, u64 mask) {
@@ -774,7 +774,7 @@ void OnCommuVBlank(void) {
     packet->mHeader.mPacketCounter = gCommuData.mHeaders[aid].mPacketCounter;
     SetLow48Bits(&packet->mPlayerStatus.mFlags, gCommuData.mOwnOpenedBoxes);
     if (aid == 0) {
-        s32 timeLeft = gCommuData.mPlayerStatuses[0].mKindAndTime & 0xffffff;
+        s32 timeLeft = gCommuData.mPlayerStatuses[0].mKindAndTime & COMMU_STATUS_TIME_MASK;
 
         if (gCommuData.mIsTimerRunning != FALSE) {
             if (timeLeft > 0) {

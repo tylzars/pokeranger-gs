@@ -638,7 +638,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
             if (GetCommuState() == TARGET_COMMU_MATCH_OPEN) {
                 s32 ownAid = commuData->GetAid();
                 struct CommuPlayerState *playerState = &gCommuData.mPlayers[ownAid].mPlayerState;
-                u8 area = playerState->mAreaAndIcons & 0xf;
+                u8 area = playerState->mAreaAndIcons & COMMU_AREA_MASK;
                 gCommuData.mPlayerIconBits[ownAid] |= (u8) iconBit;
                 gCommuData.mIconAreas[ownAid][contents - TREASURE_CONTENTS_SPEED_UP] = area;
             }

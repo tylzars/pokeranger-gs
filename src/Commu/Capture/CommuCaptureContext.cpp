@@ -233,7 +233,7 @@ void CCommuCaptureContext::Update(s32 frames) {
             if (GetCommuDataManagerWrapper(this)->IsConnected(i) != 0) {
                 GetCommuDataManagerWrapper(this);
                 u8 *stateBytes = (u8 *) &gCommuData.mPlayers[i].mPlayerState;
-                mapLocation->SetPlayerArea(i, stateBytes[1] & 0xf);
+                mapLocation->SetPlayerArea(i, stateBytes[1] & COMMU_AREA_MASK);
             }
         }
         if (mCommuIcon != NULL) {
@@ -246,7 +246,8 @@ void CCommuCaptureContext::Update(s32 frames) {
         s32 aid = GetCommuDataManagerWrapper(this)->GetAid();
         GetCommuDataManagerWrapper(this);
         struct CommuPacketHeader *header = &gCommuData.mHeaders[aid];
-        header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & 0xf) | (isOngoing << 4 & 0xf0);
+        header->mAidAndCaptureOngoing =
+            (header->mAidAndCaptureOngoing & COMMU_AID_MASK) | (isOngoing << 4 & COMMU_CAPTURE_ONGOING_MASK);
         aid = GetCommuDataManagerWrapper(this)->GetAid();
         GetCommuDataManagerWrapper(this);
         header = &gCommuData.mHeaders[aid];
@@ -260,7 +261,7 @@ void CCommuCaptureContext::Update(s32 frames) {
                 aid = GetCommuDataManagerWrapper(this)->GetAid();
                 GetCommuDataManagerWrapper(this);
                 struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
-                status->mKindAndTime = (status->mKindAndTime & -0xff000001) | (COMMU_STATUS_CAUGHT << 24);
+                status->mKindAndTime = (status->mKindAndTime & COMMU_STATUS_TIME_MASK) | (COMMU_STATUS_CAUGHT << 24);
                 status->mArg = 1 << target;
             }
         }
@@ -355,7 +356,7 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
             break;
         case COMMU_COMMAND_MEMBER_SETUP:
             AdvanceUnusedState();
-            sourceAid = ownCommand->mArg & 0xff;
+            sourceAid = ownCommand->mArg & COMMU_CAPTURE_ARG_LOW_MASK;
             u8 sourceCommandId = gCommuData.mPlayerCommands[sourceAid].mCommand;
             switch (sourceCommandId) {
                 case COMMU_COMMAND_LEADER_SETUP:
@@ -371,7 +372,8 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
                             playerMask |= (u8) (1 << memberIndex);
                         }
                     }
-                    if (playerMask == (u8) ((ownCommand->mArg & 0xff00) >> 8)) {
+                    if (playerMask ==
+                        (u8) ((ownCommand->mArg & COMMU_CAPTURE_ARG_MEMBERS_MASK) >> COMMU_CAPTURE_ARG_MEMBERS_SHIFT)) {
                         SetLocalCommand(ownAid, COMMU_COMMAND_MEMBER_READY, FALSE);
                     }
                 } break;
@@ -456,7 +458,7 @@ BOOL CCommuCaptureContext::AddJoinedMembers() {
     added = FALSE;
     playerIndex = 0;
     struct CommuPlayerCommand *command = &gCommuData.mPlayerCommands[ownAid];
-    joinedBits = (command->mArg >> 8) & 0xff;
+    joinedBits = (command->mArg >> COMMU_CAPTURE_ARG_MEMBERS_SHIFT) & 0xff;
     for (; playerIndex < 4; playerIndex++) {
         s32 self = ownAid;
         if (playerIndex != self) {

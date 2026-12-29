@@ -211,11 +211,11 @@ BOOL CCommuContext::IsEveryPlayerNear(struct Vec2 center, s32 rangeX, s32 rangeY
     CCommuDataManager *commuData = gCommuDataManager;
     centerY = center.mY;
     aid = commuData->GetAid();
-    area = GetPlayerState(aid)->mAreaAndIcons & 0xf;
+    area = GetPlayerState(aid)->mAreaAndIcons & COMMU_AREA_MASK;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (playerIndex != aid && commuData->IsConnected(playerIndex) != 0 &&
             (commuData->GetPlayerMode(playerIndex & 0xff) == COMMU_MODE_CAPTURE ||
-             area != (GetPlayerState(playerIndex)->mAreaAndIcons & 0xf))) {
+             area != (GetPlayerState(playerIndex)->mAreaAndIcons & COMMU_AREA_MASK))) {
             break;
         }
     }

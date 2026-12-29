@@ -57,7 +57,9 @@
 #define COMMU_SYNC_STEP_GIVE_TO_3 5
 #define COMMU_SYNC_STEP_FINISH 6
 #define COMMU_SYNC_STEP_FINISH_ACK 7
-// CommuPlayerStatus.mKindAndTime, the kind in its top byte
+// CommuPlayerStatus.mKindAndTime: the kind in its top byte, a time in the rest
+#define COMMU_STATUS_TIME_MASK 0xffffff
+#define COMMU_STATUS_KIND_MASK 0xff000000
 #define COMMU_STATUS_NONE 1
 #define COMMU_STATUS_SHOW 2
 #define COMMU_STATUS_REMOVE 3
@@ -113,12 +115,30 @@ struct CommuPacketHeader {
     /* 0c */ u8 mPlayerCommands[4];
     /* 10 */ u16 mPlayerArgs[4];
 };
-// the waiting packet's mQuestAndFlags, above the quest number
+// the waiting packet's mQuestAndFlags: the quest number, with the flags above it
+#define COMMU_WAITING_QUEST_MASK 0x1f
 #define COMMU_WAITING_SEX 0x20
 #define COMMU_WAITING_START_REQUESTED 0x40
 #define COMMU_WAITING_READY 0x80
-// mAidAndCaptureOngoing, above the aid
+// mAidAndCaptureOngoing: the aid in the low half, the capture flag above it
+#define COMMU_AID_MASK 0xf
+#define COMMU_CAPTURE_ONGOING_MASK 0xf0
 #define COMMU_CAPTURE_ONGOING 0x10
+// CommuPlayerState.mAreaAndIcons: the player's area in the low half, the icon bits above it
+#define COMMU_AREA_MASK 0xf
+#define COMMU_ICONS_MASK 0xf0
+#define COMMU_ICONS_SHIFT 4
+// CommuAreaPokemon.mX and mY: the coordinate below the top two bits, which hold the target kind in mX
+#define COMMU_POKEMON_COORD_MASK 0x3fff
+#define COMMU_POKEMON_TOP_BITS_MASK 0xc000
+#define COMMU_POKEMON_KIND_SHIFT 14
+// the argument of the capture commands: the capture target (leader) or the leader's aid (member) in the low byte, the
+// members' bits in the high byte
+#define COMMU_CAPTURE_ARG_LOW_MASK 0xff
+#define COMMU_CAPTURE_ARG_MEMBERS_MASK 0xff00
+#define COMMU_CAPTURE_ARG_MEMBERS_SHIFT 8
+// CommuPlayer.mShownArea before any area has been shown
+#define COMMU_SHOWN_AREA_NONE 0xff
 // CommuPlayerState.mState: the PLAYER_MOVE_ value of the player, with a bit set while the player is in an event
 #define COMMU_PLAYER_MOVE_MASK 0x7f
 #define COMMU_PLAYER_IN_EVENT 0x80

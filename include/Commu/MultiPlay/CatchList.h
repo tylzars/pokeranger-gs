@@ -42,6 +42,9 @@ struct PlayerSexes {
     /* 0 */ s32 mSexes[4];
 };
 
+// CommuHost.mQuestId of a cleared entry
+#define COMMU_HOST_NO_QUEST 0xff
+
 // one wireless host found, a channel of 0 ends a list of them
 struct CommuHost {
     CommuHost();

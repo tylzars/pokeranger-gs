@@ -160,7 +160,7 @@ void CCommuWaitingRoom::InitOwnPlayerState() {
     dataManager = mCommuDataManager;
     aid = dataManager->GetAid();
     offsetX = 0xa0;
-    GetPlayerState(aid)->mAreaAndIcons = GetPlayerState(aid)->mAreaAndIcons & 0xf0;
+    GetPlayerState(aid)->mAreaAndIcons = GetPlayerState(aid)->mAreaAndIcons & COMMU_ICONS_MASK;
     if ((aid & 1) == 0) {
         offsetX = 0;
     }

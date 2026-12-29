@@ -122,7 +122,7 @@ static inline s32 IsBitInMaskSigned(s32 mask, u16 bit) {
 }
 
 static inline void AddShownStatusBit(struct CommuPlayerStatus *status, s32 bitIndex) {
-    status->mKindAndTime = (status->mKindAndTime & 0xffffff) | (COMMU_STATUS_SHOW << 24);
+    status->mKindAndTime = (status->mKindAndTime & COMMU_STATUS_TIME_MASK) | (COMMU_STATUS_SHOW << 24);
     status->mArg |= 1 << bitIndex;
 }
 

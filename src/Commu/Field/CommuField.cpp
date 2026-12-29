@@ -91,7 +91,7 @@ void CCommuField::LoadResource() {
     MIi_CpuClearFast(0, &initData, sizeof(initData));
     initData.mCommuDataManager = mCommuDataManager;
     struct CommuPlayerState *playerState = &gCommuData.mPlayers[mCommuDataManager->GetAid()].mPlayerState;
-    u16 areaIndex = playerState->mAreaAndIcons & 0xf;
+    u16 areaIndex = playerState->mAreaAndIcons & COMMU_AREA_MASK;
     struct CommuArea *area = mCommuDataManager->mAreaMap.GetArea(areaIndex);
     initData.mMapId = areaIndex;
     initData.mMapLetterIndex = 1;

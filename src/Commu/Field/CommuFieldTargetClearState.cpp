@@ -104,7 +104,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
     if (aid != 0) {
         return;
     }
-    if (dataManager->mAreaMap.mGoalArea != (GetPlayerState(aid)->mAreaAndIcons & 0xf)) {
+    if (dataManager->mAreaMap.mGoalArea != (GetPlayerState(aid)->mAreaAndIcons & COMMU_AREA_MASK)) {
         return;
     }
     commuContext->UpdateWarpPoints(frameStep);

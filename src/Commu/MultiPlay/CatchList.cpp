@@ -312,7 +312,7 @@ CommuHost::CommuHost() {
 
 void CommuHost::Clear() {
     mChannel = 0;
-    mQuestId = 0xff;
+    mQuestId = COMMU_HOST_NO_QUEST;
     MI_CpuFill8(mName, 0, sizeof(mName));
     MI_CpuFill8(mBssid, 0, sizeof(mBssid));
 }
