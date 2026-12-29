@@ -3,6 +3,10 @@
 #include "Graphics/oam_entry.h"
 #include "System/types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct TaskEntry TaskEntry;
 
 struct ObjTextCanvas;
@@ -70,18 +74,10 @@ struct TaskEntry {
     /* 12 */ u8 mUnk_12[2];
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void StartEditKeyboardSlideOut(void);
 u8 GetEditKeyboardInput(void);
 void SetEditKeyboardRemoveCharEnabled(u8 canRemove);
 void SetEditKeyboardAddCharEnabled(u8 canAdd);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern const u8 gEditKeyboardKeyPalettes[2];
 extern const u8 gEditKeyboardRow4HighlightValues[2];
@@ -108,16 +104,8 @@ enum {
 // Calls a held remove key waits before its first repeat.
 #define EDIT_KEYBOARD_REPEAT_DELAY_CALLS 0x28
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void ChangeEditKeyboardHighlight(int keyIndex);
 void UpdateEditKeyboardPad(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 // The on-screen keys of the Edit screen. Key index of the grid key at a row and column (rows are 12 apart; the last row
 // has 11 keys).
@@ -137,10 +125,6 @@ static inline void EditKeyboardOutG2_GetOBJPosition(OamEntry *object, u32 *x, u3
     *y = object->mAttr01 & OAM_ENTRY_Y_POSITION_MASK;
 }
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void SetEditKeyboardKeyHighlight(int keyIndex, int highlight);
 void PlaceEditKeyboardCursor(void);
 void MoveEditKeyboardCursor(int direction);
@@ -149,10 +133,6 @@ void AdvanceEditKeyboardSlideOutRow3(TaskEntry *task, void *arg);
 void AdvanceEditKeyboardSlideOutRow2(TaskEntry *task, void *arg);
 void AdvanceEditKeyboardSlideOutRow1(TaskEntry *task, void *arg);
 void AdvanceEditKeyboardSlideOutRow0(TaskEntry *task, void *arg);
-
-#ifdef __cplusplus
-}
-#endif
 
 typedef struct EditKeyboardRowCounts {
     /* 0 */ u8 mCounts[5];
@@ -189,16 +169,8 @@ void AdvanceEditKeyboardTouchPressed(void);
 
 #define EDIT_KEYBOARD_PAGE2 2
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void ToggleEditKeyboardPage2(void);
 void ToggleEditKeyboardPage1(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void AdvanceEditKeyboardTouchDown(void);
 
@@ -207,3 +179,7 @@ extern const u8 gEditKeyboardExtraKeyInputs[5];
 extern const u8 gEditKeyboardRow4Inputs[2];
 
 void AdvanceEditKeyboardTouchReleased(void);
+
+#ifdef __cplusplus
+}
+#endif

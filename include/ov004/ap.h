@@ -10,6 +10,10 @@
 #include "sound_sequence_players.h"
 #include "sound_archive.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct ApInfo;
 // ApInfo.mPostalCodeDigit: no digit
 #define INET_POSTAL_DIGIT_NONE 0xff
@@ -26,18 +30,10 @@ struct ApInfo {
     /* 33 */ u8 mMacAddress[0x9];
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 BOOL ReadApInfo(struct ApInfo *apInfo);
 
 void CreateApList(void);
 void UpdateApList(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 // Rows of the list that show at once; the next selected row value is the button.
 #define AP_LIST_VISIBLE_ROWS 4
@@ -107,46 +103,19 @@ void StartApListScrollYIncrease(void);
 void RequestApListPaletteRowCopy(void);
 void UpdateApListMessageResult(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateApListMessageClose(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 // A 32-byte alignment: the size of a data cache line.
 #define HEAP_ALIGN_CACHE_LINE 0x20
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void CreateApStore(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern ApStore *gApStore;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void ReleaseApStore(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern const u8 gAddressNone[];
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void CopyApEntryToWorkCopy(s32 entryIndex);
 
 void WriteApWorkCopy(void);
@@ -155,23 +124,11 @@ void WriteApWorkFromSimpleStartResult(const SimpleStartResult *simpleStartResult
 
 void WriteApWorkFromAossResult(const u8 *response);
 
-#ifdef __cplusplus
-}
-#endif
-
 struct ApStore;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 struct ApStore *GetApStore(void);
 // The set type WriteApWorkFromAossResult writes.
 #define AP_SET_TYPE_AOSS 1
-
-#ifdef __cplusplus
-}
-#endif
 
 enum {
     AP_SET_TYPE_ENTERED,
@@ -179,15 +136,7 @@ enum {
     AP_SET_TYPE_EMPTY = 0xff,
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void EraseApEntry(int entryIndex);
-
-#ifdef __cplusplus
-}
-#endif
 
 // A five byte WEP key.
 typedef struct WepKey5 {
@@ -203,10 +152,6 @@ typedef struct WepKey13 {
 typedef struct WepKey16 {
     /* 0 */ u8 mBytes[16];
 } WepKey16;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 ApWorkCopy *GetApWorkCopy(void);
 void SetApWorkIpNone(u32 ipNone);
@@ -232,10 +177,6 @@ void WriteApEntryToNvram(s32 entryIndex);
 void ParseAddressText(const char *input, u8 *output);
 s32 ParseHexDigit(u32 value);
 
-#ifdef __cplusplus
-}
-#endif
-
 // The sound data: the sound archive, sequence player, file data and the task that drives it.
 typedef struct SoundData {
     /* 00 */ NNSSndArc mArc;
@@ -244,3 +185,7 @@ typedef struct SoundData {
     /* 9c */ TaskEntry *mTask;
 } SoundData;
 extern struct SoundData *gSoundData;
+
+#ifdef __cplusplus
+}
+#endif

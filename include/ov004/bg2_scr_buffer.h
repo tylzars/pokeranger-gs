@@ -13,10 +13,6 @@ void AdvanceBg2ScrUpload(TaskEntry *task, void *arg);
 
 void CreateBg2ScrBuffer(const void *scr);
 
-#ifdef __cplusplus
-}
-#endif
-
 struct Bg2ScrState;
 
 // The BG2 screen buffer pointer and the source and destination of the pending palette copy.
@@ -29,3 +25,7 @@ struct Bg2ScrState {
 extern struct Bg2ScrState gBg2ScrBuffer;
 
 void ReleaseBg2ScrBuffer(void);
+
+#ifdef __cplusplus
+}
+#endif

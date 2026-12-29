@@ -7,6 +7,10 @@
 #include "mounted_archive_unmount.h"
 #include "wm_wireless.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct DownloadFileInfo;
 
 struct DownloadFileInfo {
@@ -45,10 +49,6 @@ struct DownloadWork {
     /* 9c0 */ OSThread mThread;
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 extern struct DownloadAuthWork *gDownloadAuthWork;
 extern struct DownloadWork *gDownloadWork;
 s32 DWCi_IsError(void);
@@ -67,10 +67,6 @@ s32 RequestDownloadFileCount(s32 *fileCount);
 s32 RequestDownloadFileList(void *files, s32 offset, s32 count);
 s32 RequestDownloadFile(struct DownloadFileInfo *file, char *buffer, s32 size);
 s32 GetDownloadProgress(s32 *received, s32 *total);
-
-#ifdef __cplusplus
-}
-#endif
 
 // The error reported to the download callback and kept as the client's last error.
 #define DOWNLOAD_ERROR_NONE 0
@@ -170,3 +166,7 @@ s32 ReadDownloadDecimal(char *str, s32 length);
 s32 WriteDownloadDecimal(char *out, s32 value);
 s32 WriteDecimalU64(char *out, u64 value, s32 minDigits);
 s32 WriteHexDigits(u8 *out, u32 value, s32 digits);
+
+#ifdef __cplusplus
+}
+#endif

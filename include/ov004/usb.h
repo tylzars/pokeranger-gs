@@ -4,6 +4,10 @@
 #include "System/types.h"
 #include "nitro_wifi_wireless.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Values of gUsbExitKind: not leaving yet, on to the next screen, back to the access points, or back to the multi
 // screen.
 #define USB_EXIT_KIND_NONE 0
@@ -17,43 +21,19 @@ void SetupUsb(void);
 void LoadUsbFilesAndSetBgCnt(void);
 void StartUsbFadeIn(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateUsbFadeIn(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateUsbButtonsIn(void);
 void UpdateUsb(void);
 void UpdateUsbInput(void);
 void UpdateUsbNop(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateUsbResult(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void StartUsbClose(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateUsbFadeOut(void);
 void UpdateUsbRelease(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UsbEventCallback(u32 eventCode);
 void UpdateUsbMessageResult(void);
@@ -66,16 +46,8 @@ typedef struct Bg2ScrBuffer {
     /* 604 */ u8 mUploadRequested;
 } Bg2ScrBuffer;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateUsbChoiceMessageResult(void);
 void UpdateUsbChoiceMessageClose(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern char gUsbDoneXb4MultiNscName[];
 extern u8 gUsbDoneFrames;
@@ -88,15 +60,7 @@ void UpdateUsbDone(void);
 void UpdateUsbDoneNop(void);
 void StartUsbDoneFadeOut(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateUsbDoneRelease(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern u8 gUsbInstallChosen;
 
@@ -106,15 +70,7 @@ void SetupUsbInstall(void);
 void LoadUsbInstallFilesAndSetBgCnt(void);
 void StartUsbInstallFadeIn(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateUsbInstallFadeIn(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateUsbInstallButtonsIn(void);
 void UpdateUsbInstall(void);
@@ -124,15 +80,7 @@ void UpdateUsbInstallResult(void);
 void StartUsbInstallClose(void);
 void UpdateUsbInstallFadeOut(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateUsbInstallRelease(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 // Codes UsbScan.mResultCallback gets: no entries, only entries with the flag set, or both kinds. FLAGGED is also
 // reported at once when a stored entry shows the flag.
@@ -140,22 +88,9 @@ void UpdateUsbInstallRelease(void);
 #define USB_SCAN_RESULT_GRANTED 1
 #define USB_SCAN_RESULT_MIXED 2
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
-
 BOOL InitUsbScan(void (*callback)(u32));
 BOOL ReleaseUsbScan(void);
-#ifdef __cplusplus
-extern "C" {
-#endif
 void SetUsbScanCallback(void (*callback)(u32));
-#ifdef __cplusplus
-}
-#endif
 
 // Values of UsbScan.mReleaseProgress: running, release started by ReleaseUsbScan, close request answered.
 #define USB_SCAN_RELEASE_RUNNING 0
@@ -194,3 +129,7 @@ void AdvanceUsbScanReport(TaskEntry *task, void *arg);
 struct ScanExParamWords {
     /* 00 */ u32 mWords[17];
 };
+
+#ifdef __cplusplus
+}
+#endif

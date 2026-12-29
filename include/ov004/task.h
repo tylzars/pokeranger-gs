@@ -5,6 +5,10 @@
 #include "tp.h"
 #include "ov004/application.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Calls a key or the touch is held before it repeats, and the count of the next repeat, after which counting goes back.
 #define INPUT_REPEAT_DELAY_CALLS 0x28
 #define INPUT_REPEAT_NEXT_CALLS 0x2f
@@ -49,41 +53,21 @@ struct InputPowerState {
 extern struct InputPowerState gInputPowerState;
 extern u8 gKeyRepeatFrames[];
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void InitKeyTouchInput(void);
 void UpdateKeyTouchInput(void);
-#ifdef __cplusplus
-}
-#endif
 void UpdateMenuKeyInput(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void ReleaseKeyTouchInput(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateTouchInput(void);
 BOOL IsTouchReleasedInRect(const Rect *rect);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 BOOL AreKeysPressed(u32 keys);
 BOOL AreKeysPressedOrRepeated(u32 keys);
 BOOL AreKeysReleased(u32 keys);
 BOOL IsTouchDownInRect(const Rect *rect);
 BOOL IsTouchPressedInRect(const Rect *rect);
 BOOL IsTouchPressedOrRepeatedInRect(const Rect *rect);
-
-#ifdef __cplusplus
-}
-#endif
 
 // A rectangle given by its position and size.
 typedef struct OriginSizeRect {
@@ -93,14 +77,7 @@ typedef struct OriginSizeRect {
     /* 06 */ u16 mHeight;
 } OriginSizeRect;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 BOOL IsTouchPressedInOriginSizeRect(const OriginSizeRect *originSizeRect);
-
-#ifdef __cplusplus
-}
-#endif
 
 // The VBlank handler and interrupt mask kept while the task handler is set.
 struct SavedVBlankIrq {
@@ -111,9 +88,6 @@ struct SavedVBlankIrq {
 extern struct SavedVBlankIrq gSavedVBlankIrq;
 
 BOOL GetTouchPoint(u16 *output);
-#ifdef __cplusplus
-extern "C" {
-#endif
 void UpdateLcdPower(void);
 void EnableTaskVBlankIrq(void);
 

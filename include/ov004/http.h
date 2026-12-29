@@ -4,6 +4,10 @@
 #include "wm_wireless.h"
 #include "socket_and_https_types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct DownloadRequest;
 struct HttpField;
 struct HttpQueueEntry;
@@ -107,12 +111,6 @@ extern u8 gHttpEndThreadStack[];
 extern void *gHttpMessages[];
 extern OSMessageQueue gHttpMessageQueue;
 extern OSThread gHttpThread;
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
 
 void EndHttpAsync(void *callback);
 void EndHttpThreadMain(s32 (*callback)(...));
@@ -219,13 +217,6 @@ s32 DecodeDownloadBase64(char *out, char *str, s32 length);
 extern const char gHttpFormDataHeader[];
 extern const char gHttpBinaryHeader[];
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
-
 void HttpThreadMain(void *unused);
 
 struct HttpClosingRing;
@@ -255,3 +246,7 @@ s32 SkipHttpLine(struct HttpRequest *request, s32 socket);
 void FreeHttpsState(struct HttpsState *httpsState);
 void PushHttpClosingSocket(s32 socket, struct HttpsState **httpsStateSlot);
 void ReleaseHttpClosingSockets(void);
+
+#ifdef __cplusplus
+}
+#endif

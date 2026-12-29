@@ -5,6 +5,10 @@
 #include "ov004/oam_buffers.h"
 #include "mounted_archive_unmount.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct DwcArchive {
     /* 00 */ void *mTables;
     /* 04 */ void *mStackStorage[0x20];
@@ -23,10 +27,6 @@ typedef struct OamRanges {
     /* 220 */ ListNode *mNodeList;
     /* 224 */ PointerStack *mFreeRanges;
 } OamRanges;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void *LoadFile(const u8 *path, u32 *outSize, s32 alignment);
 void DeleteLoadedFile(void *block, ...);

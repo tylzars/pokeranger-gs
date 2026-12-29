@@ -4,6 +4,10 @@
 #include "System/types.h"
 #include "ov004/essid_packet_steps.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern u8 gAossShowNext;
 extern u16 gAossFrames;
 extern TaskEntry *gAossRequestTask;
@@ -18,39 +22,17 @@ void UpdateAoss(void);
 void UpdateAossInput(void);
 void UpdateAossNop(void);
 void UpdateAossResult(void);
-#ifdef __cplusplus
-extern "C" {
-#endif
 void StartAossClose(void);
-#ifdef __cplusplus
-}
-#endif
 void UpdateAossFadeOut(void);
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void UpdateAossRelease(void);
 void UpdateAossDuringRequest(TaskEntry *task, void *arg);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateAossMessageResult(void);
 void UpdateAossMessageClose(void);
 void UpdateAossFrames(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void StartAossCloseWithoutNext(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern char gAossDoneXb4MultiNscName[];
 extern u8 gAossDoneFrames;
@@ -62,10 +44,6 @@ void UpdateAossDoneFadeIn(void);
 void UpdateAossDone(void);
 void UpdateAossDoneNop(void);
 void StartAossDoneFadeOut(void);
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void UpdateAossDoneRelease(void);
 void UpdateAossDoneFrames(void);

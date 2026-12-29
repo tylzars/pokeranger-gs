@@ -2,6 +2,10 @@
 
 #include "System/types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Selectors of WriteWinInOutBits: the layers shown inside window 0, inside window 1, inside the object window, and
 // outside every window.
 #define WIN_SELECTOR_WIN0_IN 0
@@ -22,10 +26,6 @@ typedef struct Rect {
     /* 04 */ u16 mRight;
     /* 06 */ u16 mBottom;
 } Rect;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 extern const Rect gTouchScreenRect;
 

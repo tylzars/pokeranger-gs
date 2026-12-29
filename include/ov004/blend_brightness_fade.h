@@ -8,24 +8,14 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void InitBlendBrightnessFadeSlotsFaded(void);
 
-#ifdef __cplusplus
-}
-#endif
+void InitBlendBrightnessFadeSlotsFaded(void);
 
 extern BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void FreeBlendBrightnessFadeSlots(void);
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-
-#ifdef __cplusplus
-}
-#endif
 
 // StartBlendBrightnessFade: its kind (from or to white) and its screen.
 #define BLEND_FADE_KIND_IN_BRIGHT 2
@@ -52,9 +42,6 @@ extern const struct BlendBrightnessFadeTables gBlendBrightnessFadeTables;
 
 void AdvanceBlendBrightnessFade(TaskEntry *task, BlendBrightnessFadeSlot *slot);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
 
 u32 StartBlendBrightnessFadeWait(u16 frameCount);
@@ -65,16 +52,8 @@ void ClearDispcntBits(int screen, u32 bits);
 void WriteWinRect(int screen, int window, const u16 *rect);
 void WriteWinInOutBits(int screen, int selector, u32 bits, int extraBitFlag);
 
-#ifdef __cplusplus
-}
-#endif
-
 extern char *gHlNscNames[20];
 extern void *gHlScr;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void InitHlScr(void);
 void ReleaseHlScr(void);

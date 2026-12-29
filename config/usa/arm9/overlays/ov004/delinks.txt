@@ -426,7 +426,7 @@ libs/DWC/src/auth_server_set.c:
     .data       start:0x022b1710 end:0x022b177c
 
 // provisional: file name and boundaries
-src/ov004/essid_alloc_calls.cpp:
+src/ov004/essid_alloc_calls.c:
     complete
     .text       start:0x02276b58 end:0x02276b78
 
@@ -563,7 +563,7 @@ src/ov004/simple_start_status_record.c:
     .bss        start:0x022f19d4 end:0x022f19d8
 
 // provisional: file name and boundaries
-src/ov004/exp_heap_wrappers.cpp:
+src/ov004/exp_heap_wrappers.c:
     complete
     .text       start:0x02282364 end:0x02282380
 
@@ -617,71 +617,71 @@ src/ov004/transfer_progress.cpp:
     .bss        start:0x022f19f4 end:0x022f19f8
 
 // provisional: file name and boundaries
-src/ov004/transfer_done.cpp:
+src/ov004/transfer_done.c:
     complete
     .text       start:0x02284088 end:0x02284298
 
 // provisional: file name and boundaries
-src/ov004/transfer_notice.cpp:
+src/ov004/transfer_notice.c:
     complete
     .text       start:0x02284298 end:0x022844c4
 
 // provisional: file name and boundaries
-src/ov004/transfer_warning.cpp:
+src/ov004/transfer_warning.c:
     complete
     .text       start:0x022844c4 end:0x02284810
     .data       start:0x022b2084 end:0x022b2098
     .bss        start:0x022f19f8 end:0x022f19fc
 
 // provisional: file name and boundaries
-src/ov004/transfer_cancelled.cpp:
+src/ov004/transfer_cancelled.c:
     complete
     .text       start:0x02284810 end:0x022849f8
     .data       start:0x022b2098 end:0x022b20ac
     .bss        start:0x022f19fc end:0x022f1a00
 
 // provisional: file name and boundaries
-src/ov004/transfer_failed.cpp:
+src/ov004/transfer_failed.c:
     complete
     .text       start:0x022849f8 end:0x02284d60
     .data       start:0x022b20ac end:0x022b20c0
     .bss        start:0x022f1a00 end:0x022f1a04
 
 // provisional: file name and boundaries
-src/ov004/transfer_confirm.cpp:
+src/ov004/transfer_confirm.c:
     complete
     .text       start:0x02284d60 end:0x02285138
     .data       start:0x022b20c0 end:0x022b20d4
     .bss        start:0x022f1a04 end:0x022f1a08
 
 // provisional: file name and boundaries
-src/ov004/transfer_wait.cpp:
+src/ov004/transfer_wait.c:
     complete
     .text       start:0x02285138 end:0x02285530
     .data       start:0x022b20d4 end:0x022b20e8
     .bss        start:0x022f1a08 end:0x022f1a0c
 
 // provisional: file name and boundaries
-src/ov004/aoss.cpp:
+src/ov004/aoss.c:
     complete
     .text       start:0x02285530 end:0x02285aec
     .data       start:0x022b20e8 end:0x022b212c
     .bss        start:0x022f1a0c end:0x022f1a14
 
 // provisional: file name and boundaries
-src/ov004/aoss_done.cpp:
+src/ov004/aoss_done.c:
     complete
     .text       start:0x02285aec end:0x02285c3c
     .data       start:0x022b212c end:0x022b2140
     .bss        start:0x022f1a14 end:0x022f1a18
 
 // provisional: file name and boundaries
-src/ov004/aoss_done_release.cpp:
+src/ov004/aoss_done_release.c:
     complete
     .text       start:0x02285c3c end:0x02285ce0
 
 // provisional: file name and boundaries
-src/ov004/ap_list.cpp:
+src/ov004/ap_list.c:
     complete
     .text       start:0x02285ce0 end:0x02287254
     .rodata     start:0x022af984 end:0x022afa0c
@@ -726,41 +726,41 @@ src/ov004/setting_list.cpp:
     .bss        start:0x022f1a2c end:0x022f1a38
 
 // provisional: file name and boundaries
-src/ov004/record_saved.cpp:
+src/ov004/record_saved.c:
     complete
     .text       start:0x0228b59c end:0x0228b7bc
     .data       start:0x022b22d8 end:0x022b231c
 
 // provisional: file name and boundaries
-src/ov004/simple_start_entry.cpp:
+src/ov004/simple_start_entry.c:
     complete
     .text       start:0x0228b7bc end:0x0228bbd4
     .data       start:0x022b231c end:0x022b2330
     .bss        start:0x022f1a38 end:0x022f1a3c
 
 // provisional: file name and boundaries
-src/ov004/simple_start_key.cpp:
+src/ov004/simple_start_key.c:
     complete
     .text       start:0x0228bbd4 end:0x0228bfd8
     .data       start:0x022b2330 end:0x022b2344
     .bss        start:0x022f1a3c end:0x022f1a40
 
 // provisional: file name and boundaries
-src/ov004/simple_start_done.cpp:
+src/ov004/simple_start_done.c:
     complete
     .text       start:0x0228bfd8 end:0x0228c22c
     .data       start:0x022b2344 end:0x022b2358
     .bss        start:0x022f1a40 end:0x022f1a44
 
 // provisional: file name and boundaries
-src/ov004/simple_start_search.cpp:
+src/ov004/simple_start_search.c:
     complete
     .text       start:0x0228c22c end:0x0228c6c0
     .data       start:0x022b2358 end:0x022b239c
     .bss        start:0x022f1a44 end:0x022f1a48
 
 // provisional: file name and boundaries
-src/ov004/ap_scan_screen.cpp:
+src/ov004/ap_scan_screen.c:
     complete
     .text       start:0x0228c6c0 end:0x0228cba4
     .rodata     start:0x022afbb8 end:0x022afbbc
@@ -776,7 +776,7 @@ src/ov004/connection_list.cpp:
     .bss        start:0x022f1a4c end:0x022f1a54
 
 // provisional: file name and boundaries
-src/ov004/way_menu.cpp:
+src/ov004/way_menu.c:
     complete
     .text       start:0x0228d8e4 end:0x0228e09c
     .rodata     start:0x022afc6c end:0x022afd30
@@ -792,35 +792,35 @@ src/ov004/connect.cpp:
     .bss        start:0x022f1a5c end:0x022f1a64
 
 // provisional: file name and boundaries
-src/ov004/connect_done.cpp:
+src/ov004/connect_done.c:
     complete
     .text       start:0x0228e4e8 end:0x0228e75c
     .data       start:0x022b24d8 end:0x022b24ec
     .bss        start:0x022f1a64 end:0x022f1a68
 
 // provisional: file name and boundaries
-src/ov004/connect_message.cpp:
+src/ov004/connect_message.c:
     complete
     .text       start:0x0228e75c end:0x0228e9b0
     .rodata     start:0x022afd3c end:0x022afd48
     .data       start:0x022b24ec end:0x022b2500
 
 // provisional: file name and boundaries
-src/ov004/usb_done.cpp:
+src/ov004/usb_done.c:
     complete
     .text       start:0x0228e9b0 end:0x0228ebbc
     .data       start:0x022b2500 end:0x022b2514
     .bss        start:0x022f1a68 end:0x022f1a6c
 
 // provisional: file name and boundaries
-src/ov004/usb_install.cpp:
+src/ov004/usb_install.c:
     complete
     .text       start:0x0228ebbc end:0x0228ef48
     .data       start:0x022b2514 end:0x022b2558
     .bss        start:0x022f1a6c end:0x022f1a70
 
 // provisional: file name and boundaries
-src/ov004/usb.cpp:
+src/ov004/usb.c:
     complete
     .text       start:0x0228ef48 end:0x0228f544
     .data       start:0x022b2558 end:0x022b259c
@@ -832,7 +832,7 @@ src/ov004/bg2_scr_buffer_create.c:
     .text       start:0x0228f544 end:0x0228f5a4
 
 // provisional: file name and boundaries
-src/ov004/bg2_scr_buffer_release.cpp:
+src/ov004/bg2_scr_buffer_release.c:
     complete
     .text       start:0x0228f5a4 end:0x0228f5d0
     .bss        start:0x022f1a74 end:0x022f1a80
@@ -843,12 +843,12 @@ src/ov004/bg2_scr_buffer.c:
     .text       start:0x0228f5d0 end:0x0228f694
 
 // provisional: file name and boundaries
-src/ov004/bg_palette_row_copy.cpp:
+src/ov004/bg_palette_row_copy.c:
     complete
     .text       start:0x0228f694 end:0x0228f6fc
 
 // provisional: file name and boundaries
-src/ov004/bg_palette_copy.cpp:
+src/ov004/bg_palette_copy.c:
     complete
     .text       start:0x0228f6fc end:0x0228f758
 
@@ -902,7 +902,7 @@ src/ov004/usb_scan.cpp:
     .bss        start:0x022f1a98 end:0x022f1a9c
 
 // provisional: file name and boundaries
-src/ov004/message_box.cpp:
+src/ov004/message_box.c:
     complete
     .text       start:0x022921c8 end:0x02292d30
     .rodata     start:0x022afe30 end:0x022afef4
@@ -929,7 +929,7 @@ src/ov004/transfer_session.c:
     .bss        start:0x022f1aac end:0x022f1ab0
 
 // provisional: file name and boundaries
-src/ov004/wifi_utility_archive.cpp:
+src/ov004/wifi_utility_archive.c:
     complete
     .text       start:0x022959c0 end:0x02295cb8
     .rodata     start:0x022afef4 end:0x022afef8
@@ -992,12 +992,12 @@ src/ov004/task_input.cpp:
     .bss        start:0x022f1acc end:0x022f1ae4
 
 // provisional: file name and boundaries
-src/ov004/lcd_power.cpp:
+src/ov004/lcd_power.c:
     complete
     .text       start:0x02297da0 end:0x02297e1c
 
 // provisional: file name and boundaries
-src/ov004/task_vblank_irq.cpp:
+src/ov004/task_vblank_irq.c:
     complete
     .text       start:0x02297e1c end:0x02297ef4
     .bss        start:0x022f1ae4 end:0x022f1aec
@@ -1036,7 +1036,7 @@ src/ov004/led_pattern_send.c:
     .text       start:0x0229866c end:0x02298698
 
 // provisional: file name and boundaries
-src/ov004/tasks.cpp:
+src/ov004/tasks.c:
     complete
     .text       start:0x02298698 end:0x02298a48
     .rodata     start:0x022aff18 end:0x022aff1c
@@ -1049,13 +1049,13 @@ src/ov004/http_client_init.cpp:
     .bss        start:0x022f1b2c end:0x022f2410
 
 // provisional: file name and boundaries
-src/ov004/http_client.cpp:
+src/ov004/http_client.c:
     complete
     .text       start:0x02298b94 end:0x02299604
     .bss        start:0x022f2410 end:0x022f250c
 
 // provisional: file name and boundaries
-src/ov004/http_request.cpp:
+src/ov004/http_request.c:
     complete
     .text       start:0x02299604 end:0x0229a2b4
     .rodata     start:0x022aff1c end:0x022aff34
@@ -1063,13 +1063,13 @@ src/ov004/http_request.cpp:
     .bss        start:0x022f250c end:0x022f252c
 
 // provisional: file name and boundaries
-src/ov004/http_util.cpp:
+src/ov004/http_util.c:
     complete
     .text       start:0x0229a2b4 end:0x0229a670
     .bss        start:0x022f252c end:0x022f2974
 
 // provisional: file name and boundaries
-src/ov004/http_thread.cpp:
+src/ov004/http_thread.c:
     complete
     .text       start:0x0229a670 end:0x0229b970
     .rodata     start:0x022aff34 end:0x022affa8
@@ -1088,7 +1088,7 @@ src/ov004/download_client.cpp:
     .bss        start:0x022f2974 end:0x022f2a20
 
 // provisional: file name and boundaries
-src/ov004/download_header_values.cpp:
+src/ov004/download_header_values.c:
     complete
     .text       start:0x0229c4e8 end:0x0229c698
     .rodata     start:0x022b0010 end:0x022b0020
@@ -1104,7 +1104,7 @@ src/ov004/download_request.cpp:
     .bss        start:0x022f2a5c end:0x022f2b5c
 
 // provisional: file name and boundaries
-src/ov004/download_util.cpp:
+src/ov004/download_util.c:
     complete
     .text       start:0x0229d610 end:0x0229d8f4
     .rodata     start:0x022b0048 end:0x022b00c8
@@ -1629,14 +1629,14 @@ src/ov004/dwc_inet.cpp:
     .data       start:0x022b177c end:0x022b1784
 
 // provisional: file name and boundaries
-src/ov004/download_auth.cpp:
+src/ov004/download_auth.c:
     complete
     .text       start:0x02276410 end:0x022765cc
     .data       start:0x022b1784 end:0x022b1788
     .bss        start:0x022ef478 end:0x022ef47c
 
 // provisional: file name and boundaries
-src/ov004/download.cpp:
+src/ov004/download.c:
     complete
     .text       start:0x022765cc end:0x02276b58
     .data       start:0x022b1788 end:0x022b17b8

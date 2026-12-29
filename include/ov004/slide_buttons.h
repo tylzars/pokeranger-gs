@@ -2,6 +2,10 @@
 
 #include "ov004/edit_keyboard.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Frames before the buttons take touches.
 #define SLIDE_BUTTONS_WAIT_FRAMES 4
 // Frames before a pressed button returns to its normal image.
@@ -18,10 +22,6 @@ typedef struct SlideButtons {
     /* 18 */ u8 mTouchDisabled;
     /* 19 */ u8 mSlidingOut;
 } SlideButtons;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 extern const u16 gSlideButtonSize[2];
 extern const u16 gSlideButtonOrigins[2][2];

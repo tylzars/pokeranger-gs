@@ -5,6 +5,10 @@
 #include "ov004/edit_keyboard.h"
 #include "mounted_archive_unmount.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // The units of the object character memory the ranges are cut from: the first one and the one after the last.
 #define OBJ_CHAR_RANGE_FIRST_UNIT 0x300
 
@@ -27,21 +31,9 @@ typedef struct ObjCharRanges {
     /* 19c */ PointerStack *mFreeRanges;
 } ObjCharRanges;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void InitObjCharRanges(void);
 
-#ifdef __cplusplus
-}
-#endif
-
 extern ObjCharRanges *gObjCharRanges;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 ObjCharRange *CreateObjCharRange(s32 screen, s32 charCount, s32 fromFront, s32 *outStart);
 
@@ -49,10 +41,6 @@ void DeleteObjCharRange(ObjCharRange *range);
 
 PointerStack *CreatePointerStack(u32 count);
 PointerStack *CreateFilledPointerStack(s32 count, void *buffer, s32 stride);
-
-#ifdef __cplusplus
-}
-#endif
 
 void DeletePointerStack(PointerStack *stack, ...);
 
@@ -64,10 +52,6 @@ typedef struct BlendBrightnessFadeSlot {
     /* 08 */ u8 mKind;
     /* 09 */ u8 mEnabled;
 } BlendBrightnessFadeSlot;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void PushPointerStack(PointerStack *stack, void *pointer);
 void *PopPointerStack(PointerStack *stack);

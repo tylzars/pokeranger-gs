@@ -8,6 +8,10 @@
 #include "date.h"
 #include "other_elements_and_next_tgid.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define AOSS_STATUS_RETRY 0
 #define AOSS_STATUS_SUCCEEDED 1
 #define AOSS_STATUS_FAILED 2
@@ -320,10 +324,6 @@ typedef struct Packet {
     /* 10 */ PacketTag mTag;
     /* 18 */ u8 mPayload[1];
 } Packet;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 extern SOCConfig gEssidSocketConfig;
 extern u8 gItemTypesToFind[2];

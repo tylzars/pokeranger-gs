@@ -4,6 +4,10 @@
 #include "card.h"
 #include "nitro_wifi_wireless.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define AP_CAPA_LEVEL_UNSUPPORTED 2
 // Bit of WMBssDesc.mCapaInfo that sets EntrySummary.mBit4Set.
 #define AP_SCAN_CAPA_INFO_ENCRYPTED 0x10
@@ -28,20 +32,12 @@ typedef struct ApScan {
     /* 1e5d */ u8 mUnk_1e5d[3];
 } ApScan;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 extern ApScan *gApScan;
 
 void ReleaseApScan(void);
 BOOL InitApScan(void);
 BOOL StopApScan(void);
 int CountApScanEntries(ApScanEntry **entriesOut);
-
-#ifdef __cplusplus
-}
-#endif
 
 // Values of ApScanEntry.mCapaLevel: not encrypted, encrypted, encrypted with one of the elements looked for.
 #define AP_CAPA_LEVEL_NOT_ENCRYPTED 0
@@ -56,15 +52,7 @@ BOOL StartApScan(void);
 void ApScanCallback(WirelessMessage *message);
 void StoreApScanEntries(struct WMStartScanExCallback *scanResult);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void CreateApScan(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 // Values of gApScanState.mKind: still scanning, entries found, none found, or every entry at capability level 2.
 #define AP_SCAN_KIND_SCANNING 0
@@ -91,15 +79,7 @@ void UpdateApScanButtonsIn(void);
 void UpdateApScan(void);
 void UpdateApScanFrames(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateApScanInput(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateApScanNop(void);
 void UpdateApScanResult(void);
@@ -143,15 +123,11 @@ typedef struct ApWorkCopy {
     /* f8 */ u16 mCrcTable;
 } ApWorkCopy;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateApScanRelease(void);
+
+void UpdateApScanMessageResult(void);
+void UpdateApScanMessageClose(void);
 
 #ifdef __cplusplus
 }
 #endif
-
-void UpdateApScanMessageResult(void);
-void UpdateApScanMessageClose(void);

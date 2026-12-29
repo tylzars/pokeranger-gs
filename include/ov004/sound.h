@@ -16,10 +16,6 @@ void SetSoundSeqVolume(u32 volume);
 void SetSoundSeqTrackPitch(u32 tracks, u32 pitch);
 void StopSoundSeq(void);
 
-#ifdef __cplusplus
-}
-#endif
-
 void UpdateSound(TaskEntry *task, void *arg);
 
 struct MenuPairObjects;
@@ -61,3 +57,7 @@ extern struct MenuPairState gMenuPairState;
 #define SOUND_SEQ_KEYBOARD_IN 0x14
 #define SOUND_SEQ_KEYBOARD_OUT 0x15
 #define SOUND_SEQ_SCROLL_DRAG 0x16
+
+#ifdef __cplusplus
+}
+#endif

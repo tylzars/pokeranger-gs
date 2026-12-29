@@ -13,10 +13,6 @@ extern "C" {
 void *CallEssidAllocFunction(u32 size);
 void CallEssidFreeFunction(void *ptr);
 
-#ifdef __cplusplus
-}
-#endif
-
 // Values of gSimpleStartWcmState and gEssidWcmState.
 #define CONNECTION_WCM_STATE_STOPPED 0
 #define CONNECTION_WCM_STATE_INITIALIZED 1
@@ -64,9 +60,6 @@ extern u8 gEssidSearchEssidBytes[];
 
 void EssidWcmNotifyCallback(WCMNotice *notice);
 BOOL StartEssidReturnToIdle(void);
-#ifdef __cplusplus
-extern "C" {
-#endif
 s32 CopyEssidScanRecords(WMBssDesc *records, s32 maxCount);
 BOOL StartEssidSearch(const u8 *address, const u8 *essid, s32 essidLength, s32 option);
 BOOL EndEssidSearch(void);

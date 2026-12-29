@@ -7,46 +7,24 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void InitOamRanges(void);
 
-#ifdef __cplusplus
-}
-#endif
+void InitOamRanges(void);
 
 extern OamRanges *gOamRanges;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void ReleaseOamRanges(void);
-#ifdef __cplusplus
-}
-#endif
 OamRange *CreateOamRange(u32 screen, s32 entryCount, s32 fromFront);
-#ifdef __cplusplus
-extern "C" {
-#endif
 void DeleteOamRange(OamRange *range);
 
 OamEntry *GetOamRangeEntry(OamRange *range, int index);
-
-#ifdef __cplusplus
-}
-#endif
 
 // SetOamRangeEffect and the other setters: an index that stands for every entry of the range.
 #define OAM_RANGE_ALL_ENTRIES -1
 u8 GetOamRangeEntryCount(OamRange *range);
 void SetOamRangeEffect(OamRange *range, s32 index, u32 effect, u32 affineIndex);
 void SetOamRangeMode(OamRange *range, s32 index, u32 mode, u32 palette);
-#ifdef __cplusplus
-extern "C" {
-#endif
 void SetOamRangePosition(OamRange *range, s32 index, u32 xPos, u32 yPos);
 void SetOamRangePriority(OamRange *range, s32 index, u32 priority);
-#ifdef __cplusplus
-}
-#endif
 
 // One image of an NCE file: the number of its OAM entries and the offset of the entry data; the file starts with one of
 // these per image index.
@@ -58,16 +36,9 @@ typedef struct NceImage {
 
 extern NceImage *gNceFiles[2];
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void GetOamRangeEntryPosition(OamRange *range, int index, s32 *xPos, s32 *yPos);
 void LoadNceFile(u32 slot, const u8 *path);
 void FreeNceFile(u32 slot);
-
-#ifdef __cplusplus
-}
-#endif
 
 struct NceOamEntry;
 
@@ -76,9 +47,6 @@ struct NceOamEntry {
     /* 0 */ u16 mAttr[3];
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void CopyNceImageToOamEntries(u32 slot, u32 imageIndex, OamEntry *destination);
 OamEntry *CreateOamEntryFromNceImage(s32 screen, s32 imageIndex);
 

@@ -4,6 +4,10 @@
 #include "ov004/edit_keyboard.h"
 #include "ov004/messages.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void DeleteNodeList(void *list, ...);
 
 typedef struct ListNode {
@@ -11,9 +15,6 @@ typedef struct ListNode {
     /* 4 */ struct ListNode *mNext;
 } ListNode;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void RemoveNodeFromList(void *node);
 void AddNodeToListBack(ListNode *list, void *node);
 void AddNodeToListFront(ListNode *list, void *node);
@@ -21,23 +22,13 @@ void AddNodeBefore(void *node, void *newNode);
 
 ListNode *CreateNodeList(void);
 
-#ifdef __cplusplus
-}
-#endif
-
 struct OamBuffers;
 
 extern struct OamBuffers *gOamBuffers;
 
 OamEntry *CreateOamEntry(s32 screen);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void ReleaseOamBuffers(void);
-#ifdef __cplusplus
-}
-#endif
 
 // The first entry of each buffer that OAM ranges are cut from (the single entries come before it), and the last entry.
 #define OAM_RANGE_FIRST_ENTRY 0x40
@@ -51,19 +42,9 @@ typedef struct OamBuffers {
     /* 808 */ TaskEntry *mUploadTask;
 } OamBuffers;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void DeleteOamEntry(OamEntry *entry);
 OamEntry *GetOamBufferEntry(int screen, int index);
 
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 void InitOamBuffers(void);
 
 void UploadOamBuffers(TaskEntry *task, void *arg);

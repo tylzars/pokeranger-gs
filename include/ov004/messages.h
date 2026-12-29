@@ -2,6 +2,10 @@
 
 #include "System/types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct PointerStack PointerStack;
 typedef struct BmgFile BmgFile;
 
@@ -26,15 +30,7 @@ struct PointerStack {
     /* 04 */ void *mPointers[1];
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void InitMessagesPool(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern MessagesPool *gMessagesPool;
 
@@ -61,10 +57,6 @@ typedef struct BmgBodySection {
     /* 04 */ u32 mNextOffset;
     /* 08 */ u8 mBody[1];
 } BmgBodySection;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 MessageFile *LoadMessages(const char *path);
 void ReleaseMessages(MessageFile *messages);

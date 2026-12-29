@@ -5,17 +5,13 @@
 #include "ov004/text_canvas.h"
 #include "ov004/rect.h"
 
-void CreateSettingList(void);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void SetSettingListMode(u8 mode);
+void CreateSettingList(void);
 
-#ifdef __cplusplus
-}
-#endif
+void SetSettingListMode(u8 mode);
 
 struct SettingList;
 struct SettingListState;
@@ -133,10 +129,6 @@ void StartSettingListIdTimer(void);
 BOOL IsSettingListRecordValid(void);
 void UpdateSettingListMessageResult(void);
 void UpdateSettingListMessageClose(void);
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 s32 CopyNarrowToWideString(u16 *dest, u8 *text, s32 maxLength);
 

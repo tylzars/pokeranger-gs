@@ -4,6 +4,10 @@
 #include "Graphics/oam_entry.h"
 #include "ov004/edit_keyboard.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct WayState;
 // Values of gWayState.mSelectedIndex and mSavedIndex, the highlighted way.
 #define WAY_SELECTED_AP_SCAN 0
@@ -47,10 +51,6 @@ typedef struct AnimatedIcon {
     /* 08 */ u8 mPaletteIndex;
     /* 09 */ u8 mStepFrames;
 } AnimatedIcon;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 extern const u8 gAnimatedIconPalettes[3];
 extern AnimatedIcon *gAnimatedIcon;

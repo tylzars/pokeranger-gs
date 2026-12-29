@@ -4,6 +4,10 @@
 #include "ov004/edit_keyboard.h"
 #include "System/types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // The address entry screen: its canvas, cursor object, entered address text, digit group and result.
 typedef struct EditAddr {
     /* 00 */ struct BgTextCanvas *mBgTextCanvas;
@@ -23,16 +27,8 @@ enum {
     EDIT_ADDR_KEYBOARD_INPUT_NOT_READY = 0x1f,
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateEditAddrFadeIn(void);
 void UpdateEditAddrKeyboardIn(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 struct BgTextCanvas;
 
@@ -46,30 +42,15 @@ void StartEditAddrFadeIn(void);
 void UpdateEditAddr(void);
 void UpdateEditAddrInput(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 BOOL IsEditAddrGroupFull(s32 groupLimit);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateEditAddrNop(void);
 void StartEditAddrClose(void);
 void UpdateEditAddrSlideOut(void);
 void UpdateEditAddrResult(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void ReleaseEditAddr(void);
 
-#ifdef __cplusplus
-}
-#endif
 void PrintEditAddrText(void);
 void PlaceEditAddrGroupOam(void);
 
@@ -78,16 +59,8 @@ typedef struct EditAddrTextFuncs {
     /* 00 */ void (*mFuncs[5])(u8 *);
 } EditAddrTextFuncs;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateEditAddrMessageResult(void);
 void UpdateEditAddrMessageClose(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void WriteEditAddrGroupPadding(void);
 BOOL IsEditAddrTextValid(void);
@@ -138,19 +111,11 @@ extern EditAddrKeyboard *gEditAddrKeyboard;
 void ReleaseEditKeyboard(TaskEntry *task, void *arg);
 void CreateEditAddrKeyboard(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void StartEditAddrKeyboardSlideOut(void);
 u8 GetEditAddrKeyboardInput(void);
 void SetEditAddrKeyboardRemoveCharEnabled(u8 canRemove);
 void SetEditAddrKeyboardAddCharEnabled(u8 canAdd);
 void SetEditAddrKeyboardNextGroupEnabled(u8 canNextGroup);
-
-#ifdef __cplusplus
-}
-#endif
 
 struct KeyboardCursorMoves;
 
@@ -167,31 +132,15 @@ void MoveEditAddrKeyboardCursor(s32 direction);
 BOOL HasEditAddrKeyboard(void);
 void AdvanceEditAddrKeyboardSlideInRow0(TaskEntry *task, void *arg);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void ChangeEditAddrKeyboardHighlight(int keyIndex);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern const u8 gEditAddrKeyboardRow4HighlightValues[];
 extern const u8 gEditAddrKeyboardKeyPalettes[];
 
 void AdvanceEditAddrKeyboardKeys(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void SetEditAddrKeyboardRowY(int row, u32 yPos);
 void SetEditAddrKeyboardKeyHighlight(int keyIndex, int highlight);
-
-#ifdef __cplusplus
-}
-#endif
 
 struct ObjectPosition;
 
@@ -219,10 +168,6 @@ static inline void EditAddrOutG2_GetOBJPosition(OamEntry *oam, u32 *x, u32 *y) {
     *y = oam->mAttr01 & OAM_ENTRY_Y_POSITION_MASK;
 }
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 extern const u8 gEditAddrKeyboardDigitInputs[];
 
 void AdvanceEditAddrKeyboardSlideOutRow4(TaskEntry *task, void *arg);
@@ -236,28 +181,13 @@ void SetupRecordSaved(void);
 
 void LoadRecordSavedFilesAndSetBgCnt(void);
 
-#ifdef __cplusplus
-}
-#endif
 void StartRecordSavedFadeIn(void);
 void UpdateRecordSavedFadeIn(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateRecordSaved(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateRecordSavedInputNop(void);
 void UpdateRecordSavedNop(void);
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void StartRecordSavedFadeOut(void);
 void UpdateRecordSavedRelease(void);

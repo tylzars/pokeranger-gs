@@ -1,3 +1,4 @@
+#include "ov004/tasks.h"
 #include "ov004/http.h"
 #include "thread.h"
 

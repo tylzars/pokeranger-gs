@@ -4,10 +4,11 @@
 #include "ov004/messages.h"
 #include "ov004/oam_buffers.h"
 
-extern BOOL gHttpClientInitialized;
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern BOOL gHttpClientInitialized;
 
 // The two task lists (listIndex): one the main loop runs, one the VBlank interrupt runs.
 #define TASK_LIST_MAIN 0
@@ -21,9 +22,6 @@ void SetTaskCallback(TaskEntry *taskEntry, TaskCallback function);
 void RequestTaskRemoval(u32 listIndex, TaskEntry *entry);
 void RemoveTaskEntryWrapper(s32 listIndex, TaskEntry *entry);
 void SetTaskListEnabled(s32 listIndex, s32 enabled);
-#ifdef __cplusplus
-}
-#endif
 BOOL InitHttpClient(void *(*alloc)(u32, s32), void (*free)(void *), s32 priority);
 
 // Priority of the end entry of a task list. AddTaskEx inserts a task before the first entry with a higher priority, so
@@ -48,3 +46,7 @@ extern struct TaskList *gTaskLists;
 TaskEntry *AddTaskEx(s32 listIndex, TaskCallback function, void *arg, u32 priority, u8 freesArg);
 void RemoveTaskEntry(s32 listIndex, TaskEntry *entry);
 s32 DWC_Init(void *work);
+
+#ifdef __cplusplus
+}
+#endif

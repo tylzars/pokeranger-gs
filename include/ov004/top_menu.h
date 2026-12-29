@@ -37,16 +37,8 @@ void LoadMainFilesAndSetBgCnt(void);
 void StartMainFadeIn(void);
 void SelectFirstScreenByMode(void);
 
-#ifdef __cplusplus
-}
-#endif
-
 extern const u8 gSelectionPairImages[6][2];
 extern OamRange **gSelectionObjects;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void InitSelectionObjects(void);
 void ReleaseSelectionObjects(void);

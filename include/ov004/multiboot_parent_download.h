@@ -8,6 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+
 void InitMultiBootParentComm(u32 ggid, u32 tgid);
 
 void StartMultiBootParentFromIdle(MBGameRegistry *gameRegistry, u16 channel);
@@ -15,43 +16,14 @@ void StartMultiBootParentFromIdle(MBGameRegistry *gameRegistry, u16 channel);
 void StartMultiBootDownloads(void);
 BOOL AreMultiBootChildrenBootable(void);
 
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 void StartMultiBootBootRequests(void);
-#ifdef __cplusplus
-}
-#endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void StartMultiBootEndToIdle(void);
 
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 u16 GetMultiBootParentState(void);
 void *GetMultiBootChildRecord(u32 aid);
 u16 GetMultiBootChildMask(u32 maskIndex);
-#ifdef __cplusplus
-}
-#endif
-#ifdef __cplusplus
-extern "C" {
-#endif
 u16 GetChildAidByMacAddress(u8 *macAddress);
-#ifdef __cplusplus
-}
-#endif
 
 // Values GetMultiBootChildState returns, in the order it tests the child masks.
 #define MULTIBOOT_CHILD_STATE_NOT_CONNECTED 0
@@ -115,3 +87,7 @@ void FinishMultiBootIfAllBooted(void);
 void MultiBootParentStateCallback(s32 aid, s32 code, struct MultiBootChildEvent *event);
 void SetMultiBootParentState(u16 state);
 s32 GetMultiBootChildState(s32 aid);
+
+#ifdef __cplusplus
+}
+#endif

@@ -6,6 +6,10 @@
 #include "socket_descriptor.h"
 #include "nitro_wifi_wireless.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Values of SimpleStartStatus.mStatus (the value of gSimpleStartStatus when the status was copied); 1 to 5 are the
 // running steps.
 enum {
@@ -68,19 +72,11 @@ typedef struct SimpleStartResult {
     /* a8 */ Words16 mItem20aWords;
 } SimpleStartResult;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void StartSimpleStartWithStatusRecord(void);
 void StopSimpleStartWithStatusRecord(void);
 u32 GetSimpleStartOutcome(void);
 void StoreSimpleStartResultForAp(void);
 void StoreSimpleStartStatus(const SimpleStartStatus *status);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern u8 gSimpleStartDoneFrames;
 
@@ -111,15 +107,7 @@ void UpdateSimpleStartEntryNop(void);
 void UpdateSimpleStartEntryResult(void);
 void StartSimpleStartEntryClose(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateSimpleStartEntryFadeOut(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern u8 gSimpleStartKeyShowNext;
 
@@ -141,15 +129,7 @@ void UpdateSimpleStartKeyResult(void);
 void StartSimpleStartKeyClose(void);
 void UpdateSimpleStartKeyFadeOut(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateSimpleStartKeyRelease(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateSimpleStartKeyOutcome(void);
 
@@ -318,10 +298,6 @@ struct HashBlockWords {
 
 extern OSThread gSimpleStartThread;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void SimpleStartWcmNotifyCallback(WCMNotice *notice);
 BOOL StartSimpleStartReturnToIdle(void);
 s32 CopySimpleStartScanRecords(WMBssDesc *output, s32 maxCount);
@@ -392,10 +368,6 @@ s32 CopySimpleStartResult(SimpleStartResult *output);
 
 void UpdateSimpleStartSearchFadeIn(void);
 
-#ifdef __cplusplus
-}
-#endif
-
 void UpdateSimpleStartSearchButtonsIn(void);
 void UpdateSimpleStartSearch(void);
 void UpdateSimpleStartSearchInput(void);
@@ -403,15 +375,7 @@ void UpdateSimpleStartSearchNop(void);
 void UpdateSimpleStartSearchResult(void);
 void StartSimpleStartSearchClose(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateSimpleStartSearchFadeOut(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateSimpleStartSearchRelease(void);
 void UpdateSimpleStartSearchOutcome(void);
@@ -423,3 +387,7 @@ BOOL SimpleStartSearchPAD_DetectFold(void);
 void SetupSimpleStartSearch(void);
 void LoadSimpleStartSearchFilesAndSetBgCnt(void);
 void StartSimpleStartSearchFadeIn(void);
+
+#ifdef __cplusplus
+}
+#endif

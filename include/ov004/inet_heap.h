@@ -3,6 +3,10 @@
 #include "access_point.h"
 #include "internet.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct WCMWork;
 struct SOCConfig;
 struct DWCNetcheckParam;
@@ -19,10 +23,6 @@ struct AutoConnectMemoryBlocks {
     /* 0c */ struct ACHOLD *mHold;
     /* 10 */ struct ACWORK *mWork;
 };
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 extern struct CHeap gInetHeap;
 extern u8 gInetHeapBuffer[];

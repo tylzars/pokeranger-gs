@@ -4,6 +4,10 @@
 #include "wm_wireless.h"
 #include "data_and_key_sharing.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct WhWork;
 
 struct WhWork {
@@ -37,10 +41,6 @@ struct WhWork {
     /* 1e00 */ WMDataSharing mKeySharingInfo;
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void SetWhGgid(u32 ggid);
 u16 GetWhConnectedMask(void);
 u32 GetWhState(void);
@@ -48,9 +48,6 @@ u32 GetWhState(void);
 BOOL StartWhChannelSearch(void);
 u16 DecideWhChannel(void);
 BOOL ClearWhAndInitialize(void);
-#ifdef __cplusplus
-}
-#endif
 
 enum {
     WH_STATE_STOP,
@@ -66,10 +63,6 @@ enum {
     WH_STATE_INIT_RESET_OR_END_FAILED,
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 BOOL StartWhParentConnect(u32 connectMode, u16 tgid, u16 channel);
 void SetWhConnectCallback(u32 (*callback)(WirelessMessage *));
 u8 *GetWhSharedDataAddress(u32 aid);
@@ -79,9 +72,6 @@ void StartWhResetOrFail(void);
 
 void FinalizeWh(void);
 BOOL EndWh(void);
-#ifdef __cplusplus
-}
-#endif
 
 BOOL SetWhParentParameter(void);
 void SetWhParentParameterCallback(WirelessMessage *event);
@@ -127,3 +117,7 @@ void WhIndicationCallback(WirelessMessage *event);
 void EndWhCallback(WirelessMessage *event);
 BOOL StartWhInitialize(void);
 void StartWhInitializeCallback(WirelessMessage *event);
+
+#ifdef __cplusplus
+}
+#endif

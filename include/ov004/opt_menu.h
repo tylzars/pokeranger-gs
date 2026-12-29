@@ -3,6 +3,10 @@
 #include "Graphics/oam_entry.h"
 #include "ov004/rect.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern const u8 gOptMenuPaletteRows[];
 extern const u16 gOptMenuOamEntryPosition[];
 extern const Rect gOptMenuRects[];
@@ -18,13 +22,7 @@ extern u8 gOptMenuEntryChosen;
 extern void *gYbBgOption1Ncl;
 extern OamEntry *gOptMenuOamEntry;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void SetupOptMenu(void);
-#ifdef __cplusplus
-}
-#endif
 void LoadOptMenuFilesAndSetBgCnt(void);
 void StartOptMenuFadeIn(void);
 void UpdateOptMenuFadeIn(void);
@@ -38,3 +36,7 @@ void UpdateOptMenuFadeOut(void);
 void UpdateOptMenuRelease(void);
 void MoveOptMenuSelection(s32 direction);
 void RequestOptMenuPaletteRowCopy(void);
+
+#ifdef __cplusplus
+}
+#endif

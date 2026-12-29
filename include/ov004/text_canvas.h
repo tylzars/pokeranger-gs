@@ -5,6 +5,10 @@
 #include "ov004/messages.h"
 #include "mounted_archive_unmount.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // A char canvas and the text canvas that draws into it.
 struct CharTextCanvas {
     /* 00 */ NNSG2dCharCanvas mCharCanvas;
@@ -27,49 +31,19 @@ struct BgTextCanvas {
     /* 2c */ TaskEntry *mUploadTask;
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void InitTextCanvases(void);
 void ReleaseTextCanvases(void);
-#ifdef __cplusplus
-}
-#endif
 struct ObjTextCanvas *CreateObjTextCanvas(s32 screen, s32 areaWidth, s32 areaHeight, s32 fromFront, s32 *entryCount,
                                           s32 fontIndex);
-#ifdef __cplusplus
-extern "C" {
-#endif
 void DeleteObjTextCanvas(struct ObjTextCanvas *canvas);
 struct BgTextCanvas *InitBgTextCanvas(s32 screen, s32 fontIndex);
-#ifdef __cplusplus
-}
-#endif
-#ifdef __cplusplus
-extern "C" {
-#endif
 void ReleaseBgTextCanvasOfScreen(u32 screen);
 void DrawCanvasText(struct BgTextCanvas *canvas, s32 xPos, s32 yPos, s32 color, s32 flags, u8 *text);
-#ifdef __cplusplus
-}
-#endif
-#ifdef __cplusplus
-extern "C" {
-#endif
 void DrawCanvasTextRect(struct CharTextCanvas *canvas, s32 xPos, s32 yPos, s32 width, s32 height, s32 color, s32 flags,
                         void *text);
-#ifdef __cplusplus
-}
-#endif
 void ClearBgTextCanvas(struct BgTextCanvas *canvas, s32 color);
 void ArrangeObjTextCanvasRange(struct ObjTextCanvas *canvas, s32 xPos, s32 yPos, OamRange *range, s32 priority);
-#ifdef __cplusplus
-extern "C" {
-#endif
 void RequestBgTextCanvasUpload(struct BgTextCanvas *canvas);
-#ifdef __cplusplus
-}
-#endif
 
 void DrawCharsCentered(struct BgTextCanvas *canvas, s32 xPos, s32 yPos, s32 color, s32 cellWidth, u16 *text,
                        s32 fontIndex);
@@ -97,3 +71,7 @@ extern u8 *gTextCanvasNftrNames[];
 extern struct TextCanvases *gTextCanvases;
 void AdvanceBgTextCanvasUpload(s32 task, u8 *uploadPending);
 void DrawCanvasChar(struct BgTextCanvas *canvas, s32 xPos, s32 yPos, s32 color, u16 charCode, s32 fontIndex);
+
+#ifdef __cplusplus
+}
+#endif

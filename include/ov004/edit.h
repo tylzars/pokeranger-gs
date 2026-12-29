@@ -2,6 +2,10 @@
 
 #include "Graphics/oam_entry.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // The text entry screen: its canvas, cursor object, entered text, character count and result.
 typedef struct Edit {
     /* 00 */ struct BgTextCanvas *mBgTextCanvas;
@@ -16,16 +20,8 @@ typedef struct Edit {
 
 #define EDIT_TEXT_MAX_CHARS 0x20
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateEditFadeIn(void);
 void UpdateEditKeyboardIn(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern Edit *gEdit;
 
@@ -47,15 +43,7 @@ enum {
 
 #define EDIT_TEXT_GLYPH_SPACE 0xe01d
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateEditInput(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateEditNop(void);
 void StartEditClose(void);
@@ -67,28 +55,17 @@ extern const u8 gEditColumnX[];
 
 void UpdateEditKeyboardOut(void);
 void UpdateEditRelease(void);
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void PrintEditText(void);
 void PlaceEditTextCursor(void);
 
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateEditMessageResult(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateEditMessageClose(void);
 BOOL IsEditTextValid(void);
 void UpdateEditInvalidMessageResult(void);
 void UpdateEditInvalidMessageClose(void);
+
+#ifdef __cplusplus
+}
+#endif

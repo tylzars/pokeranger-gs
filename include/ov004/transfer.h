@@ -5,6 +5,10 @@
 #include "System/types.h"
 #include "wm_wireless.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // One entry of the transfer session: a code, a value and the payload bytes.
 typedef struct TransferSharedEntry {
     /* 00 */ u16 mCode;
@@ -61,10 +65,6 @@ typedef struct TransferSession {
     /* 1e2a1 */ u8 mStopRequested;
 } TransferSession;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 extern TransferSession *gTransferSession;
 
 void CreateTransferSession(void (*callback)(s32));
@@ -76,37 +76,17 @@ void ConfirmTransferUser(void);
 MBUserInfo *GetChildUserBuffer(void);
 void AdvanceTransferSession(TaskEntry *task, void *arg);
 
-#ifdef __cplusplus
-}
-#endif
-
 void SetupTransferCancelled(void);
 void LoadTransferCancelledFileAndSetBgCnt(void);
 void StartTransferCancelledFadeIn(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateTransferCancelledFadeIn(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateTransferCancelled(void);
 void UpdateTransferCancelledNop(void);
 void StartTransferCancelledFadeOut(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateTransferCancelledRelease(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateTransferCancelledFrames(void);
 
@@ -146,27 +126,11 @@ void UpdateTransferDonePowerOff(void);
 void SetupTransferFailed(void);
 void LoadTransferFailedFileAndSetBgCnt(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void StartTransferFailedFadeIn(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateTransferFailedFadeIn(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateTransferFailedButtonsIn(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateTransferFailed(void);
 void UpdateTransferFailedInput(void);
@@ -195,46 +159,22 @@ void UpdateTransferNoticeNop(void);
 void UpdateTransferNoticeResult(void);
 void StartTransferNoticeClose(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateTransferNoticeFadeOut(void);
 void UpdateTransferNoticeRelease(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void SetupTransferProgress(void);
 void LoadTransferProgressFileAndSetBgCnt(void);
 void StartTransferProgressFadeIn(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateTransferProgressFadeIn(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void UpdateTransferProgress(void);
 void UpdateTransferProgressInputNop(void);
 void UpdateTransferProgressNop(void);
 void StartTransferProgressFadeOut(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateTransferProgressRelease(void);
 void TransferProgressResultCallback(int callbackResult);
-
-#ifdef __cplusplus
-}
-#endif
 
 // Values of TransferSessionState.mState.
 enum {
@@ -288,17 +228,9 @@ typedef struct TransferParams {
 #define TRANSFER_MULTIBOOT_INIT_FRAME_COUNT 6
 extern TransferSessionState *gTransferSessionState;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void InitTransferSession(TransferSessionState *session, TransferParams *params);
 
 BOOL StopTransferSession(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 // Values of TransferSessionState.mRequest.
 enum {
@@ -307,10 +239,6 @@ enum {
     TRANSFER_REQUEST_STOP,
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void ResetTransferSessionState(void);
 BOOL StartTransferSession(void);
 BOOL StartTransferDownload(void);
@@ -318,10 +246,6 @@ void AdvanceTransferState(void);
 void GetTransferStateChange(u8 *stateOut, u8 *changedOut);
 
 void *GetTransferChildUser(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 enum {
     TRANSFER_CODE_NONE = 0,
@@ -371,10 +295,6 @@ static inline TransferSharedEntry *GetTransferSharedEntry(TransferSessionState *
     return &session->mSharedEntries[entryIndex];
 }
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void AdvanceTransferWhStart(void);
 void InitTransferMultiBoot(void);
 void AdvanceTransferMultiBoot(void);
@@ -387,10 +307,6 @@ void ClearTransferSharedEntries(void);
 void ExchangeTransferSharedEntries(u16 code, u16 value, u8 *payload);
 void ReadTransferReply(void);
 u16 GetTransferReplyCode(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 #define MULTIBOOT_PARENT_STATE_BOOTING 4
 #define MULTIBOOT_CHILD_MASK_CONNECTED 0
@@ -408,18 +324,10 @@ void UpdateTransferWaitInput(void);
 void UpdateTransferWaitNop(void);
 void UpdateTransferWaitResult(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void StartTransferWaitClose(void);
 void UpdateTransferWaitFadeOut(void);
 void UpdateTransferWaitRelease(void);
 void TransferWaitResultCallback(int eventCode);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern u8 gTransferWaitResult;
 
@@ -429,15 +337,7 @@ void SetupTransferWarning(void);
 void LoadTransferWarningFileAndSetBgCnt(void);
 void StartTransferWarningFadeIn(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateTransferWarningFadeIn(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern u8 gTransferCancelledFrames;
 
@@ -449,3 +349,7 @@ void UpdateTransferWarningResult(void);
 void StartTransferWarningClose(void);
 void UpdateTransferWarningFadeOut(void);
 void UpdateTransferWarningRelease(void);
+
+#ifdef __cplusplus
+}
+#endif

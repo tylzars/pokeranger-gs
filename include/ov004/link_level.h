@@ -3,6 +3,10 @@
 #include "Graphics/oam_entry.h"
 #include "ov004/edit_keyboard.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct TextRect;
 struct LinkLevelImageRow;
 struct LinkLevel;
@@ -35,5 +39,9 @@ extern struct LinkLevel *gLinkLevel;
 extern EditKeyboard *gEditKeyboard;
 
 void CreateLinkLevel(s32 row);
-extern "C" void ReleaseLinkLevel(void);
+void ReleaseLinkLevel(void);
 void UpdateLinkLevel(TaskEntry *task, void *arg);
+
+#ifdef __cplusplus
+}
+#endif

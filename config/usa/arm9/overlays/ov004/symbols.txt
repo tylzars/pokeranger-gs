@@ -330,8 +330,8 @@ ScanEssidEntries kind:function(thumb,size=0x178) addr:0x02279020
 RunEssidMelcoRequest kind:function(thumb,size=0x1d0) addr:0x02279198
 EssidSleepWrapper kind:function(thumb,size=0x8) addr:0x02279368
 CallStateChangeCallback kind:function(thumb,size=0x14) addr:0x02279370
-_Z22EssidWcmNotifyCallbackP9WCMNotice kind:function(thumb,size=0x2b8) addr:0x02279384
-_Z22StartEssidReturnToIdlev kind:function(thumb,size=0x68) addr:0x0227963c
+EssidWcmNotifyCallback kind:function(thumb,size=0x2b8) addr:0x02279384
+StartEssidReturnToIdle kind:function(thumb,size=0x68) addr:0x0227963c
 CopyEssidScanRecords kind:function(thumb,size=0x42) addr:0x022796a4
 StartEssidSearch kind:function(thumb,size=0xf0) addr:0x022796e8
 EndEssidSearch kind:function(thumb,size=0x3c) addr:0x022797d8
@@ -444,30 +444,30 @@ LoadHlScr kind:function(arm,size=0x5c) addr:0x0227e054
 LoadHlSetScr kind:function(arm,size=0x18) addr:0x0227e0b0
 LoadHlListScr kind:function(arm,size=0x18) addr:0x0227e0c8
 UploadHlScr kind:function(arm,size=0x40) addr:0x0227e0e0
-_Z15CreateLinkLeveli kind:function(arm,size=0xb8) addr:0x0227e120
+CreateLinkLevel kind:function(arm,size=0xb8) addr:0x0227e120
 ReleaseLinkLevel kind:function(arm,size=0x44) addr:0x0227e1d8
-_Z15UpdateLinkLevelP9TaskEntryPv kind:function(arm,size=0xa8) addr:0x0227e21c
-_Z18CreateEditKeyboardv kind:function(arm,size=0x364) addr:0x0227e2c4
+UpdateLinkLevel kind:function(arm,size=0xa8) addr:0x0227e21c
+CreateEditKeyboard kind:function(arm,size=0x364) addr:0x0227e2c4
 StartEditKeyboardSlideOut kind:function(arm,size=0x34) addr:0x0227e628
 GetEditKeyboardInput kind:function(arm,size=0x14) addr:0x0227e65c
 SetEditKeyboardRemoveCharEnabled kind:function(arm,size=0x14) addr:0x0227e670
 SetEditKeyboardAddCharEnabled kind:function(arm,size=0x14) addr:0x0227e684
-_Z15HasEditKeyboardv kind:function(arm,size=0x1c) addr:0x0227e698
-_Z30AdvanceEditKeyboardSlideInRow0P9TaskEntryPv kind:function(arm,size=0x94) addr:0x0227e6b4
-_Z30AdvanceEditKeyboardSlideInRow1P9TaskEntryPv kind:function(arm,size=0x94) addr:0x0227e748
-_Z30AdvanceEditKeyboardSlideInRow2P9TaskEntryPv kind:function(arm,size=0x94) addr:0x0227e7dc
-_Z30AdvanceEditKeyboardSlideInRow3P9TaskEntryPv kind:function(arm,size=0x94) addr:0x0227e870
-_Z30AdvanceEditKeyboardSlideInRow4P9TaskEntryPv kind:function(arm,size=0x8c) addr:0x0227e904
-_Z24AdvanceEditKeyboardInputP9TaskEntryPv kind:function(arm,size=0x18) addr:0x0227e990
-_Z31AdvanceEditKeyboardTouchPressedv kind:function(arm,size=0x1e8) addr:0x0227e9a8
-_Z32AdvanceEditKeyboardTouchReleasedv kind:function(arm,size=0x2e8) addr:0x0227eb90
+HasEditKeyboard kind:function(arm,size=0x1c) addr:0x0227e698
+AdvanceEditKeyboardSlideInRow0 kind:function(arm,size=0x94) addr:0x0227e6b4
+AdvanceEditKeyboardSlideInRow1 kind:function(arm,size=0x94) addr:0x0227e748
+AdvanceEditKeyboardSlideInRow2 kind:function(arm,size=0x94) addr:0x0227e7dc
+AdvanceEditKeyboardSlideInRow3 kind:function(arm,size=0x94) addr:0x0227e870
+AdvanceEditKeyboardSlideInRow4 kind:function(arm,size=0x8c) addr:0x0227e904
+AdvanceEditKeyboardInput kind:function(arm,size=0x18) addr:0x0227e990
+AdvanceEditKeyboardTouchPressed kind:function(arm,size=0x1e8) addr:0x0227e9a8
+AdvanceEditKeyboardTouchReleased kind:function(arm,size=0x2e8) addr:0x0227eb90
 ToggleEditKeyboardPage2 kind:function(arm,size=0x30) addr:0x0227ee78
 ToggleEditKeyboardPage1 kind:function(arm,size=0x30) addr:0x0227eea8
-_Z28AdvanceEditKeyboardTouchDownv kind:function(arm,size=0x204) addr:0x0227eed8
+AdvanceEditKeyboardTouchDown kind:function(arm,size=0x204) addr:0x0227eed8
 ChangeEditKeyboardHighlight kind:function(arm,size=0x54) addr:0x0227f0dc
 UpdateEditKeyboardPad kind:function(arm,size=0x230) addr:0x0227f130
-_Z19SetEditKeyboardRowYjij kind:function(arm,size=0x27c) addr:0x0227f360
-_Z22ChangeEditKeyboardPagei kind:function(arm,size=0x84) addr:0x0227f5dc
+SetEditKeyboardRowY kind:function(arm,size=0x27c) addr:0x0227f360
+ChangeEditKeyboardPage kind:function(arm,size=0x84) addr:0x0227f5dc
 SetEditKeyboardKeyHighlight kind:function(arm,size=0xc8) addr:0x0227f660
 PlaceEditKeyboardCursor kind:function(arm,size=0xdc) addr:0x0227f728
 MoveEditKeyboardCursor kind:function(arm,size=0x438) addr:0x0227f804
@@ -476,29 +476,29 @@ AdvanceEditKeyboardSlideOutRow3 kind:function(arm,size=0x74) addr:0x0227fcc0
 AdvanceEditKeyboardSlideOutRow2 kind:function(arm,size=0x74) addr:0x0227fd34
 AdvanceEditKeyboardSlideOutRow1 kind:function(arm,size=0x74) addr:0x0227fda8
 AdvanceEditKeyboardSlideOutRow0 kind:function(arm,size=0x74) addr:0x0227fe1c
-_Z19ReleaseEditKeyboardP9TaskEntryPv kind:function(arm,size=0xe0) addr:0x0227fe90
-_Z22CreateEditAddrKeyboardv kind:function(arm,size=0x33c) addr:0x0227ff70
+ReleaseEditKeyboard kind:function(arm,size=0xe0) addr:0x0227fe90
+CreateEditAddrKeyboard kind:function(arm,size=0x33c) addr:0x0227ff70
 StartEditAddrKeyboardSlideOut kind:function(arm,size=0x34) addr:0x022802ac
 GetEditAddrKeyboardInput kind:function(arm,size=0x14) addr:0x022802e0
 SetEditAddrKeyboardRemoveCharEnabled kind:function(arm,size=0x14) addr:0x022802f4
 SetEditAddrKeyboardAddCharEnabled kind:function(arm,size=0x14) addr:0x02280308
 SetEditAddrKeyboardNextGroupEnabled kind:function(arm,size=0x14) addr:0x0228031c
-_Z19HasEditAddrKeyboardv kind:function(arm,size=0x1c) addr:0x02280330
-_Z34AdvanceEditAddrKeyboardSlideInRow0P9TaskEntryPv kind:function(arm,size=0x84) addr:0x0228034c
-_Z34AdvanceEditAddrKeyboardSlideInRow1P9TaskEntryPv kind:function(arm,size=0x84) addr:0x022803d0
-_Z34AdvanceEditAddrKeyboardSlideInRow2P9TaskEntryPv kind:function(arm,size=0x84) addr:0x02280454
-_Z34AdvanceEditAddrKeyboardSlideInRow3P9TaskEntryPv kind:function(arm,size=0x84) addr:0x022804d8
-_Z34AdvanceEditAddrKeyboardSlideInRow4P9TaskEntryPv kind:function(arm,size=0x74) addr:0x0228055c
-_Z28AdvanceEditAddrKeyboardInputv kind:function(arm,size=0x18) addr:0x022805d0
-_Z35AdvanceEditAddrKeyboardTouchPressedv kind:function(arm,size=0x1dc) addr:0x022805e8
-_Z36AdvanceEditAddrKeyboardTouchReleasedv kind:function(arm,size=0x1d0) addr:0x022807c4
-_Z32AdvanceEditAddrKeyboardTouchDownv kind:function(arm,size=0x1f0) addr:0x02280994
+HasEditAddrKeyboard kind:function(arm,size=0x1c) addr:0x02280330
+AdvanceEditAddrKeyboardSlideInRow0 kind:function(arm,size=0x84) addr:0x0228034c
+AdvanceEditAddrKeyboardSlideInRow1 kind:function(arm,size=0x84) addr:0x022803d0
+AdvanceEditAddrKeyboardSlideInRow2 kind:function(arm,size=0x84) addr:0x02280454
+AdvanceEditAddrKeyboardSlideInRow3 kind:function(arm,size=0x84) addr:0x022804d8
+AdvanceEditAddrKeyboardSlideInRow4 kind:function(arm,size=0x74) addr:0x0228055c
+AdvanceEditAddrKeyboardInput kind:function(arm,size=0x18) addr:0x022805d0
+AdvanceEditAddrKeyboardTouchPressed kind:function(arm,size=0x1dc) addr:0x022805e8
+AdvanceEditAddrKeyboardTouchReleased kind:function(arm,size=0x1d0) addr:0x022807c4
+AdvanceEditAddrKeyboardTouchDown kind:function(arm,size=0x1f0) addr:0x02280994
 ChangeEditAddrKeyboardHighlight kind:function(arm,size=0x4c) addr:0x02280b84
-_Z27AdvanceEditAddrKeyboardKeysv kind:function(arm,size=0x19c) addr:0x02280bd0
+AdvanceEditAddrKeyboardKeys kind:function(arm,size=0x19c) addr:0x02280bd0
 SetEditAddrKeyboardRowY kind:function(arm,size=0x260) addr:0x02280d6c
 SetEditAddrKeyboardKeyHighlight kind:function(arm,size=0xc8) addr:0x02280fcc
-_Z27PlaceEditAddrKeyboardCursorv kind:function(arm,size=0x8c) addr:0x02281094
-_Z26MoveEditAddrKeyboardCursori kind:function(arm,size=0xac) addr:0x02281120
+PlaceEditAddrKeyboardCursor kind:function(arm,size=0x8c) addr:0x02281094
+MoveEditAddrKeyboardCursor kind:function(arm,size=0xac) addr:0x02281120
 AdvanceEditAddrKeyboardSlideOutRow4 kind:function(arm,size=0x78) addr:0x022811cc
 AdvanceEditAddrKeyboardSlideOutRow3 kind:function(arm,size=0x70) addr:0x02281244
 AdvanceEditAddrKeyboardSlideOutRow2 kind:function(arm,size=0x70) addr:0x022812b4
@@ -605,461 +605,461 @@ StartSystemInfoClose kind:function(arm,size=0x20) addr:0x02283618
 UpdateSystemInfoFadeOut kind:function(arm,size=0x50) addr:0x02283638
 UpdateSystemInfoRelease kind:function(arm,size=0x70) addr:0x02283688
 SetupOptMenu kind:function(arm,size=0xc8) addr:0x022836f8
-_Z27LoadOptMenuFilesAndSetBgCntv kind:function(arm,size=0x19c) addr:0x022837c0
-_Z18StartOptMenuFadeInv kind:function(arm,size=0x54) addr:0x0228395c
-_Z19UpdateOptMenuFadeInv kind:function(arm,size=0x3c) addr:0x022839b0
-_Z22UpdateOptMenuButtonsInv kind:function(arm,size=0x28) addr:0x022839ec
-_Z13UpdateOptMenuv kind:function(arm,size=0x14) addr:0x02283a14
-_Z18UpdateOptMenuInputv kind:function(arm,size=0xf4) addr:0x02283a28
-_Z16UpdateOptMenuNopv kind:function(arm,size=0x4) addr:0x02283b1c
-_Z19UpdateOptMenuResultv kind:function(arm,size=0xa4) addr:0x02283b20
-_Z17StartOptMenuClosev kind:function(arm,size=0x20) addr:0x02283bc4
-_Z20UpdateOptMenuFadeOutv kind:function(arm,size=0x64) addr:0x02283be4
-_Z20UpdateOptMenuReleasev kind:function(arm,size=0x10c) addr:0x02283c48
-_Z20MoveOptMenuSelectioni kind:function(arm,size=0x90) addr:0x02283d54
-_Z28RequestOptMenuPaletteRowCopyv kind:function(arm,size=0x2c) addr:0x02283de4
-_Z21SetupTransferProgressv kind:function(arm,size=0x38) addr:0x02283e10
-_Z35LoadTransferProgressFileAndSetBgCntv kind:function(arm,size=0x80) addr:0x02283e48
-_Z27StartTransferProgressFadeInv kind:function(arm,size=0x34) addr:0x02283ec8
+LoadOptMenuFilesAndSetBgCnt kind:function(arm,size=0x19c) addr:0x022837c0
+StartOptMenuFadeIn kind:function(arm,size=0x54) addr:0x0228395c
+UpdateOptMenuFadeIn kind:function(arm,size=0x3c) addr:0x022839b0
+UpdateOptMenuButtonsIn kind:function(arm,size=0x28) addr:0x022839ec
+UpdateOptMenu kind:function(arm,size=0x14) addr:0x02283a14
+UpdateOptMenuInput kind:function(arm,size=0xf4) addr:0x02283a28
+UpdateOptMenuNop kind:function(arm,size=0x4) addr:0x02283b1c
+UpdateOptMenuResult kind:function(arm,size=0xa4) addr:0x02283b20
+StartOptMenuClose kind:function(arm,size=0x20) addr:0x02283bc4
+UpdateOptMenuFadeOut kind:function(arm,size=0x64) addr:0x02283be4
+UpdateOptMenuRelease kind:function(arm,size=0x10c) addr:0x02283c48
+MoveOptMenuSelection kind:function(arm,size=0x90) addr:0x02283d54
+RequestOptMenuPaletteRowCopy kind:function(arm,size=0x2c) addr:0x02283de4
+SetupTransferProgress kind:function(arm,size=0x38) addr:0x02283e10
+LoadTransferProgressFileAndSetBgCnt kind:function(arm,size=0x80) addr:0x02283e48
+StartTransferProgressFadeIn kind:function(arm,size=0x34) addr:0x02283ec8
 UpdateTransferProgressFadeIn kind:function(arm,size=0x30) addr:0x02283efc
-_Z22UpdateTransferProgressv kind:function(arm,size=0x10) addr:0x02283f2c
-_Z30UpdateTransferProgressInputNopv kind:function(arm,size=0x4) addr:0x02283f3c
-_Z25UpdateTransferProgressNopv kind:function(arm,size=0x4) addr:0x02283f40
-_Z28StartTransferProgressFadeOutv kind:function(arm,size=0x28) addr:0x02283f44
+UpdateTransferProgress kind:function(arm,size=0x10) addr:0x02283f2c
+UpdateTransferProgressInputNop kind:function(arm,size=0x4) addr:0x02283f3c
+UpdateTransferProgressNop kind:function(arm,size=0x4) addr:0x02283f40
+StartTransferProgressFadeOut kind:function(arm,size=0x28) addr:0x02283f44
 UpdateTransferProgressRelease kind:function(arm,size=0x94) addr:0x02283f6c
 TransferProgressResultCallback kind:function(arm,size=0x88) addr:0x02284000
-_Z17SetupTransferDonev kind:function(arm,size=0x20) addr:0x02284088
-_Z15SetBgPrioritiesv kind:function(arm,size=0x68) addr:0x022840a8
-_Z23StartTransferDoneFadeInv kind:function(arm,size=0x34) addr:0x02284110
-_Z24UpdateTransferDoneFadeInv kind:function(arm,size=0x2c) addr:0x02284144
-_Z27UpdateTransferDoneButtonsInv kind:function(arm,size=0x28) addr:0x02284170
-_Z18UpdateTransferDonev kind:function(arm,size=0x14) addr:0x02284198
-_Z23UpdateTransferDoneInputv kind:function(arm,size=0x20) addr:0x022841ac
-_Z21UpdateTransferDoneNopv kind:function(arm,size=0x4) addr:0x022841cc
-_Z24UpdateTransferDoneResultv kind:function(arm,size=0x28) addr:0x022841d0
-_Z22StartTransferDoneClosev kind:function(arm,size=0x20) addr:0x022841f8
-_Z25UpdateTransferDoneFadeOutv kind:function(arm,size=0x4c) addr:0x02284218
-_Z26UpdateTransferDonePowerOffv kind:function(arm,size=0x34) addr:0x02284264
-_Z19SetupTransferNoticev kind:function(arm,size=0x20) addr:0x02284298
-_Z29TransferNoticeSetBgPrioritiesv kind:function(arm,size=0x68) addr:0x022842b8
-_Z25StartTransferNoticeFadeInv kind:function(arm,size=0x34) addr:0x02284320
-_Z26UpdateTransferNoticeFadeInv kind:function(arm,size=0x3c) addr:0x02284354
-_Z29UpdateTransferNoticeButtonsInv kind:function(arm,size=0x28) addr:0x02284390
-_Z20UpdateTransferNoticev kind:function(arm,size=0x14) addr:0x022843b8
-_Z25UpdateTransferNoticeInputv kind:function(arm,size=0x20) addr:0x022843cc
-_Z23UpdateTransferNoticeNopv kind:function(arm,size=0x4) addr:0x022843ec
-_Z26UpdateTransferNoticeResultv kind:function(arm,size=0x28) addr:0x022843f0
-_Z24StartTransferNoticeClosev kind:function(arm,size=0x20) addr:0x02284418
+SetupTransferDone kind:function(arm,size=0x20) addr:0x02284088
+SetBgPriorities kind:function(arm,size=0x68) addr:0x022840a8
+StartTransferDoneFadeIn kind:function(arm,size=0x34) addr:0x02284110
+UpdateTransferDoneFadeIn kind:function(arm,size=0x2c) addr:0x02284144
+UpdateTransferDoneButtonsIn kind:function(arm,size=0x28) addr:0x02284170
+UpdateTransferDone kind:function(arm,size=0x14) addr:0x02284198
+UpdateTransferDoneInput kind:function(arm,size=0x20) addr:0x022841ac
+UpdateTransferDoneNop kind:function(arm,size=0x4) addr:0x022841cc
+UpdateTransferDoneResult kind:function(arm,size=0x28) addr:0x022841d0
+StartTransferDoneClose kind:function(arm,size=0x20) addr:0x022841f8
+UpdateTransferDoneFadeOut kind:function(arm,size=0x4c) addr:0x02284218
+UpdateTransferDonePowerOff kind:function(arm,size=0x34) addr:0x02284264
+SetupTransferNotice kind:function(arm,size=0x20) addr:0x02284298
+TransferNoticeSetBgPriorities kind:function(arm,size=0x68) addr:0x022842b8
+StartTransferNoticeFadeIn kind:function(arm,size=0x34) addr:0x02284320
+UpdateTransferNoticeFadeIn kind:function(arm,size=0x3c) addr:0x02284354
+UpdateTransferNoticeButtonsIn kind:function(arm,size=0x28) addr:0x02284390
+UpdateTransferNotice kind:function(arm,size=0x14) addr:0x022843b8
+UpdateTransferNoticeInput kind:function(arm,size=0x20) addr:0x022843cc
+UpdateTransferNoticeNop kind:function(arm,size=0x4) addr:0x022843ec
+UpdateTransferNoticeResult kind:function(arm,size=0x28) addr:0x022843f0
+StartTransferNoticeClose kind:function(arm,size=0x20) addr:0x02284418
 UpdateTransferNoticeFadeOut kind:function(arm,size=0x3c) addr:0x02284438
 UpdateTransferNoticeRelease kind:function(arm,size=0x50) addr:0x02284474
-_Z20SetupTransferWarningv kind:function(arm,size=0x48) addr:0x022844c4
-_Z34LoadTransferWarningFileAndSetBgCntv kind:function(arm,size=0x80) addr:0x0228450c
-_Z26StartTransferWarningFadeInv kind:function(arm,size=0x54) addr:0x0228458c
+SetupTransferWarning kind:function(arm,size=0x48) addr:0x022844c4
+LoadTransferWarningFileAndSetBgCnt kind:function(arm,size=0x80) addr:0x0228450c
+StartTransferWarningFadeIn kind:function(arm,size=0x54) addr:0x0228458c
 UpdateTransferWarningFadeIn kind:function(arm,size=0x2c) addr:0x022845e0
-_Z30UpdateTransferWarningButtonsInv kind:function(arm,size=0x28) addr:0x0228460c
-_Z21UpdateTransferWarningv kind:function(arm,size=0x14) addr:0x02284634
-_Z26UpdateTransferWarningInputv kind:function(arm,size=0x38) addr:0x02284648
-_Z24UpdateTransferWarningNopv kind:function(arm,size=0x4) addr:0x02284680
-_Z27UpdateTransferWarningResultv kind:function(arm,size=0x50) addr:0x02284684
-_Z25StartTransferWarningClosev kind:function(arm,size=0x20) addr:0x022846d4
-_Z28UpdateTransferWarningFadeOutv kind:function(arm,size=0x64) addr:0x022846f4
-_Z28UpdateTransferWarningReleasev kind:function(arm,size=0xb8) addr:0x02284758
-_Z22SetupTransferCancelledv kind:function(arm,size=0x30) addr:0x02284810
-_Z36LoadTransferCancelledFileAndSetBgCntv kind:function(arm,size=0x6c) addr:0x02284840
-_Z28StartTransferCancelledFadeInv kind:function(arm,size=0x34) addr:0x022848ac
+UpdateTransferWarningButtonsIn kind:function(arm,size=0x28) addr:0x0228460c
+UpdateTransferWarning kind:function(arm,size=0x14) addr:0x02284634
+UpdateTransferWarningInput kind:function(arm,size=0x38) addr:0x02284648
+UpdateTransferWarningNop kind:function(arm,size=0x4) addr:0x02284680
+UpdateTransferWarningResult kind:function(arm,size=0x50) addr:0x02284684
+StartTransferWarningClose kind:function(arm,size=0x20) addr:0x022846d4
+UpdateTransferWarningFadeOut kind:function(arm,size=0x64) addr:0x022846f4
+UpdateTransferWarningRelease kind:function(arm,size=0xb8) addr:0x02284758
+SetupTransferCancelled kind:function(arm,size=0x30) addr:0x02284810
+LoadTransferCancelledFileAndSetBgCnt kind:function(arm,size=0x6c) addr:0x02284840
+StartTransferCancelledFadeIn kind:function(arm,size=0x34) addr:0x022848ac
 UpdateTransferCancelledFadeIn kind:function(arm,size=0x30) addr:0x022848e0
-_Z23UpdateTransferCancelledv kind:function(arm,size=0x10) addr:0x02284910
-_Z26UpdateTransferCancelledNopv kind:function(arm,size=0x4) addr:0x02284920
-_Z29StartTransferCancelledFadeOutv kind:function(arm,size=0x3c) addr:0x02284924
+UpdateTransferCancelled kind:function(arm,size=0x10) addr:0x02284910
+UpdateTransferCancelledNop kind:function(arm,size=0x4) addr:0x02284920
+StartTransferCancelledFadeOut kind:function(arm,size=0x3c) addr:0x02284924
 UpdateTransferCancelledRelease kind:function(arm,size=0x64) addr:0x02284960
-_Z29UpdateTransferCancelledFramesv kind:function(arm,size=0x34) addr:0x022849c4
-_Z19SetupTransferFailedv kind:function(arm,size=0x3c) addr:0x022849f8
-_Z33LoadTransferFailedFileAndSetBgCntv kind:function(arm,size=0x80) addr:0x02284a34
+UpdateTransferCancelledFrames kind:function(arm,size=0x34) addr:0x022849c4
+SetupTransferFailed kind:function(arm,size=0x3c) addr:0x022849f8
+LoadTransferFailedFileAndSetBgCnt kind:function(arm,size=0x80) addr:0x02284a34
 StartTransferFailedFadeIn kind:function(arm,size=0x68) addr:0x02284ab4
-_Z26UpdateTransferFailedFadeInv kind:function(arm,size=0x3c) addr:0x02284b1c
+UpdateTransferFailedFadeIn kind:function(arm,size=0x3c) addr:0x02284b1c
 UpdateTransferFailedButtonsIn kind:function(arm,size=0x34) addr:0x02284b58
-_Z20UpdateTransferFailedv kind:function(arm,size=0x14) addr:0x02284b8c
-_Z25UpdateTransferFailedInputv kind:function(arm,size=0x38) addr:0x02284ba0
-_Z23UpdateTransferFailedNopv kind:function(arm,size=0x4) addr:0x02284bd8
-_Z26UpdateTransferFailedResultv kind:function(arm,size=0x58) addr:0x02284bdc
-_Z24StartTransferFailedClosev kind:function(arm,size=0x20) addr:0x02284c34
-_Z27UpdateTransferFailedFadeOutv kind:function(arm,size=0x64) addr:0x02284c54
-_Z27UpdateTransferFailedReleasev kind:function(arm,size=0xa8) addr:0x02284cb8
-_Z20SetupTransferConfirmv kind:function(arm,size=0xd0) addr:0x02284d60
-_Z34LoadTransferConfirmFileAndSetBgCntv kind:function(arm,size=0x80) addr:0x02284e30
-_Z26StartTransferConfirmFadeInv kind:function(arm,size=0x34) addr:0x02284eb0
-_Z27UpdateTransferConfirmFadeInv kind:function(arm,size=0x24) addr:0x02284ee4
-_Z30UpdateTransferConfirmMessageInv kind:function(arm,size=0x24) addr:0x02284f08
-_Z28UpdateTransferConfirmMessagev kind:function(arm,size=0x70) addr:0x02284f2c
-_Z36UpdateTransferConfirmMessageInputNopv kind:function(arm,size=0x4) addr:0x02284f9c
-_Z31UpdateTransferConfirmMessageNopv kind:function(arm,size=0x4) addr:0x02284fa0
-_Z33UpdateTransferConfirmMessageClosev kind:function(arm,size=0x5c) addr:0x02284fa4
-_Z28UpdateTransferConfirmFadeOutv kind:function(arm,size=0x5c) addr:0x02285000
-_Z28UpdateTransferConfirmReleasev kind:function(arm,size=0xc8) addr:0x0228505c
-_Z23TransferConfirmCallbackv kind:function(arm,size=0x14) addr:0x02285124
-_Z26TransferWaitPAD_DetectFoldv kind:function(arm,size=0x20) addr:0x02285138
-_Z17SetupTransferWaitv kind:function(arm,size=0x4c) addr:0x02285158
-_Z31LoadTransferWaitFileAndSetBgCntv kind:function(arm,size=0x80) addr:0x022851a4
-_Z23StartTransferWaitFadeInv kind:function(arm,size=0x34) addr:0x02285224
-_Z24UpdateTransferWaitFadeInv kind:function(arm,size=0x2c) addr:0x02285258
-_Z27UpdateTransferWaitButtonsInv kind:function(arm,size=0x24) addr:0x02285284
-_Z18UpdateTransferWaitv kind:function(arm,size=0x14) addr:0x022852a8
-_Z23UpdateTransferWaitInputv kind:function(arm,size=0x38) addr:0x022852bc
-_Z21UpdateTransferWaitNopv kind:function(arm,size=0x4) addr:0x022852f4
-_Z24UpdateTransferWaitResultv kind:function(arm,size=0x2c) addr:0x022852f8
+UpdateTransferFailed kind:function(arm,size=0x14) addr:0x02284b8c
+UpdateTransferFailedInput kind:function(arm,size=0x38) addr:0x02284ba0
+UpdateTransferFailedNop kind:function(arm,size=0x4) addr:0x02284bd8
+UpdateTransferFailedResult kind:function(arm,size=0x58) addr:0x02284bdc
+StartTransferFailedClose kind:function(arm,size=0x20) addr:0x02284c34
+UpdateTransferFailedFadeOut kind:function(arm,size=0x64) addr:0x02284c54
+UpdateTransferFailedRelease kind:function(arm,size=0xa8) addr:0x02284cb8
+SetupTransferConfirm kind:function(arm,size=0xd0) addr:0x02284d60
+LoadTransferConfirmFileAndSetBgCnt kind:function(arm,size=0x80) addr:0x02284e30
+StartTransferConfirmFadeIn kind:function(arm,size=0x34) addr:0x02284eb0
+UpdateTransferConfirmFadeIn kind:function(arm,size=0x24) addr:0x02284ee4
+UpdateTransferConfirmMessageIn kind:function(arm,size=0x24) addr:0x02284f08
+UpdateTransferConfirmMessage kind:function(arm,size=0x70) addr:0x02284f2c
+UpdateTransferConfirmMessageInputNop kind:function(arm,size=0x4) addr:0x02284f9c
+UpdateTransferConfirmMessageNop kind:function(arm,size=0x4) addr:0x02284fa0
+UpdateTransferConfirmMessageClose kind:function(arm,size=0x5c) addr:0x02284fa4
+UpdateTransferConfirmFadeOut kind:function(arm,size=0x5c) addr:0x02285000
+UpdateTransferConfirmRelease kind:function(arm,size=0xc8) addr:0x0228505c
+TransferConfirmCallback kind:function(arm,size=0x14) addr:0x02285124
+TransferWaitPAD_DetectFold kind:function(arm,size=0x20) addr:0x02285138
+SetupTransferWait kind:function(arm,size=0x4c) addr:0x02285158
+LoadTransferWaitFileAndSetBgCnt kind:function(arm,size=0x80) addr:0x022851a4
+StartTransferWaitFadeIn kind:function(arm,size=0x34) addr:0x02285224
+UpdateTransferWaitFadeIn kind:function(arm,size=0x2c) addr:0x02285258
+UpdateTransferWaitButtonsIn kind:function(arm,size=0x24) addr:0x02285284
+UpdateTransferWait kind:function(arm,size=0x14) addr:0x022852a8
+UpdateTransferWaitInput kind:function(arm,size=0x38) addr:0x022852bc
+UpdateTransferWaitNop kind:function(arm,size=0x4) addr:0x022852f4
+UpdateTransferWaitResult kind:function(arm,size=0x2c) addr:0x022852f8
 StartTransferWaitClose kind:function(arm,size=0x38) addr:0x02285324
 UpdateTransferWaitFadeOut kind:function(arm,size=0x80) addr:0x0228535c
 UpdateTransferWaitRelease kind:function(arm,size=0xf8) addr:0x022853dc
 TransferWaitResultCallback kind:function(arm,size=0x5c) addr:0x022854d4
-_Z18AossPAD_DetectFoldv kind:function(arm,size=0x20) addr:0x02285530
-_Z9SetupAossv kind:function(arm,size=0x60) addr:0x02285550
-_Z24LoadAossFilesAndSetBgCntv kind:function(arm,size=0xa8) addr:0x022855b0
-_Z15StartAossFadeInv kind:function(arm,size=0x54) addr:0x02285658
-_Z16UpdateAossFadeInv kind:function(arm,size=0x3c) addr:0x022856ac
-_Z19UpdateAossButtonsInv kind:function(arm,size=0x48) addr:0x022856e8
-_Z10UpdateAossv kind:function(arm,size=0xd4) addr:0x02285730
-_Z15UpdateAossInputv kind:function(arm,size=0x38) addr:0x02285804
-_Z13UpdateAossNopv kind:function(arm,size=0x4) addr:0x0228583c
-_Z16UpdateAossResultv kind:function(arm,size=0x4c) addr:0x02285840
+AossPAD_DetectFold kind:function(arm,size=0x20) addr:0x02285530
+SetupAoss kind:function(arm,size=0x60) addr:0x02285550
+LoadAossFilesAndSetBgCnt kind:function(arm,size=0xa8) addr:0x022855b0
+StartAossFadeIn kind:function(arm,size=0x54) addr:0x02285658
+UpdateAossFadeIn kind:function(arm,size=0x3c) addr:0x022856ac
+UpdateAossButtonsIn kind:function(arm,size=0x48) addr:0x022856e8
+UpdateAoss kind:function(arm,size=0xd4) addr:0x02285730
+UpdateAossInput kind:function(arm,size=0x38) addr:0x02285804
+UpdateAossNop kind:function(arm,size=0x4) addr:0x0228583c
+UpdateAossResult kind:function(arm,size=0x4c) addr:0x02285840
 StartAossClose kind:function(arm,size=0x3c) addr:0x0228588c
-_Z17UpdateAossFadeOutv kind:function(arm,size=0x64) addr:0x022858c8
+UpdateAossFadeOut kind:function(arm,size=0x64) addr:0x022858c8
 UpdateAossRelease kind:function(arm,size=0xdc) addr:0x0228592c
 UpdateAossDuringRequest kind:function(arm,size=0x1c) addr:0x02285a08
-_Z23UpdateAossMessageResultv kind:function(arm,size=0x2c) addr:0x02285a24
-_Z22UpdateAossMessageClosev kind:function(arm,size=0x20) addr:0x02285a50
-_Z16UpdateAossFramesv kind:function(arm,size=0x4c) addr:0x02285a70
+UpdateAossMessageResult kind:function(arm,size=0x2c) addr:0x02285a24
+UpdateAossMessageClose kind:function(arm,size=0x20) addr:0x02285a50
+UpdateAossFrames kind:function(arm,size=0x4c) addr:0x02285a70
 StartAossCloseWithoutNext kind:function(arm,size=0x30) addr:0x02285abc
-_Z13SetupAossDonev kind:function(arm,size=0x3c) addr:0x02285aec
-_Z27LoadAossDoneFileAndSetBgCntv kind:function(arm,size=0x6c) addr:0x02285b28
-_Z19StartAossDoneFadeInv kind:function(arm,size=0x34) addr:0x02285b94
-_Z20UpdateAossDoneFadeInv kind:function(arm,size=0x24) addr:0x02285bc8
-_Z14UpdateAossDonev kind:function(arm,size=0x10) addr:0x02285bec
-_Z17UpdateAossDoneNopv kind:function(arm,size=0x4) addr:0x02285bfc
-_Z20StartAossDoneFadeOutv kind:function(arm,size=0x3c) addr:0x02285c00
+SetupAossDone kind:function(arm,size=0x3c) addr:0x02285aec
+LoadAossDoneFileAndSetBgCnt kind:function(arm,size=0x6c) addr:0x02285b28
+StartAossDoneFadeIn kind:function(arm,size=0x34) addr:0x02285b94
+UpdateAossDoneFadeIn kind:function(arm,size=0x24) addr:0x02285bc8
+UpdateAossDone kind:function(arm,size=0x10) addr:0x02285bec
+UpdateAossDoneNop kind:function(arm,size=0x4) addr:0x02285bfc
+StartAossDoneFadeOut kind:function(arm,size=0x3c) addr:0x02285c00
 UpdateAossDoneRelease kind:function(arm,size=0x70) addr:0x02285c3c
 UpdateAossDoneFrames kind:function(arm,size=0x34) addr:0x02285cac
 CreateApList kind:function(arm,size=0xd8) addr:0x02285ce0
-_Z26LoadApListFilesAndSetBgCntv kind:function(arm,size=0x154) addr:0x02285db8
-_Z17SetupApListScrollv kind:function(arm,size=0xa8) addr:0x02285f0c
-_Z22CreateApListRowObjectsv kind:function(arm,size=0x174) addr:0x02285fb4
-_Z17StartApListFadeInv kind:function(arm,size=0x54) addr:0x02286128
-_Z18UpdateApListFadeInv kind:function(arm,size=0x3c) addr:0x0228617c
-_Z21UpdateApListButtonsInv kind:function(arm,size=0x28) addr:0x022861b8
+LoadApListFilesAndSetBgCnt kind:function(arm,size=0x154) addr:0x02285db8
+SetupApListScroll kind:function(arm,size=0xa8) addr:0x02285f0c
+CreateApListRowObjects kind:function(arm,size=0x174) addr:0x02285fb4
+StartApListFadeIn kind:function(arm,size=0x54) addr:0x02286128
+UpdateApListFadeIn kind:function(arm,size=0x3c) addr:0x0228617c
+UpdateApListButtonsIn kind:function(arm,size=0x28) addr:0x022861b8
 UpdateApList kind:function(arm,size=0x14) addr:0x022861e0
-_Z17UpdateApListInputv kind:function(arm,size=0x254) addr:0x022861f4
-_Z18UpdateApListScrollv kind:function(arm,size=0x270) addr:0x02286448
-_Z18UpdateApListResultv kind:function(arm,size=0x10c) addr:0x022866b8
-_Z16StartApListClosev kind:function(arm,size=0x20) addr:0x022867c4
-_Z19UpdateApListFadeOutv kind:function(arm,size=0x70) addr:0x022867e4
-_Z19UpdateApListReleasev kind:function(arm,size=0x1fc) addr:0x02286854
-_Z13RefreshApListv kind:function(arm,size=0xa8) addr:0x02286a50
-_Z20PrintApListEntryTextii kind:function(arm,size=0x178) addr:0x02286af8
-_Z17SetApListRowTilesii kind:function(arm,size=0x8c) addr:0x02286c70
-_Z25RefreshApListRowPositionsv kind:function(arm,size=0xbc) addr:0x02286cfc
-_Z28AdvanceApListScrollYDecreaseP9TaskEntryPv kind:function(arm,size=0xbc) addr:0x02286db8
-_Z28AdvanceApListScrollYIncreaseP9TaskEntryPv kind:function(arm,size=0x98) addr:0x02286e74
-_Z19WriteApListBgOffsetv kind:function(arm,size=0x5c) addr:0x02286f0c
-_Z20PlaceApListSelectionv kind:function(arm,size=0x4c) addr:0x02286f68
-_Z21MoveApListSelectedRowi kind:function(arm,size=0x14c) addr:0x02286fb4
-_Z26StartApListScrollYDecreasev kind:function(arm,size=0x74) addr:0x02287100
-_Z26StartApListScrollYIncreasev kind:function(arm,size=0x84) addr:0x02287174
-_Z27RequestApListPaletteRowCopyv kind:function(arm,size=0x30) addr:0x022871f8
-_Z25UpdateApListMessageResultv kind:function(arm,size=0x2c) addr:0x02287228
+UpdateApListInput kind:function(arm,size=0x254) addr:0x022861f4
+UpdateApListScroll kind:function(arm,size=0x270) addr:0x02286448
+UpdateApListResult kind:function(arm,size=0x10c) addr:0x022866b8
+StartApListClose kind:function(arm,size=0x20) addr:0x022867c4
+UpdateApListFadeOut kind:function(arm,size=0x70) addr:0x022867e4
+UpdateApListRelease kind:function(arm,size=0x1fc) addr:0x02286854
+RefreshApList kind:function(arm,size=0xa8) addr:0x02286a50
+PrintApListEntryText kind:function(arm,size=0x178) addr:0x02286af8
+SetApListRowTiles kind:function(arm,size=0x8c) addr:0x02286c70
+RefreshApListRowPositions kind:function(arm,size=0xbc) addr:0x02286cfc
+AdvanceApListScrollYDecrease kind:function(arm,size=0xbc) addr:0x02286db8
+AdvanceApListScrollYIncrease kind:function(arm,size=0x98) addr:0x02286e74
+WriteApListBgOffset kind:function(arm,size=0x5c) addr:0x02286f0c
+PlaceApListSelection kind:function(arm,size=0x4c) addr:0x02286f68
+MoveApListSelectedRow kind:function(arm,size=0x14c) addr:0x02286fb4
+StartApListScrollYDecrease kind:function(arm,size=0x74) addr:0x02287100
+StartApListScrollYIncrease kind:function(arm,size=0x84) addr:0x02287174
+RequestApListPaletteRowCopy kind:function(arm,size=0x30) addr:0x022871f8
+UpdateApListMessageResult kind:function(arm,size=0x2c) addr:0x02287228
 UpdateApListMessageClose kind:function(arm,size=0x28) addr:0x02287254
-_Z10CreateEditv kind:function(arm,size=0x134) addr:0x0228727c
-_Z24LoadEditFilesAndSetBgCntv kind:function(arm,size=0xbc) addr:0x022873b0
-_Z15StartEditFadeInv kind:function(arm,size=0x54) addr:0x0228746c
+CreateEdit kind:function(arm,size=0x134) addr:0x0228727c
+LoadEditFilesAndSetBgCnt kind:function(arm,size=0xbc) addr:0x022873b0
+StartEditFadeIn kind:function(arm,size=0x54) addr:0x0228746c
 UpdateEditFadeIn kind:function(arm,size=0x7c) addr:0x022874c0
 UpdateEditKeyboardIn kind:function(arm,size=0x20) addr:0x0228753c
-_Z10UpdateEditv kind:function(arm,size=0x10) addr:0x0228755c
+UpdateEdit kind:function(arm,size=0x10) addr:0x0228755c
 UpdateEditInput kind:function(arm,size=0x1c0) addr:0x0228756c
-_Z13UpdateEditNopv kind:function(arm,size=0x4) addr:0x0228772c
-_Z14StartEditClosev kind:function(arm,size=0x1c) addr:0x02287730
-_Z17UpdateEditFadeOutv kind:function(arm,size=0x30) addr:0x0228774c
-_Z21UpdateEditKeyboardOutv kind:function(arm,size=0xd8) addr:0x0228777c
-_Z17UpdateEditReleasev kind:function(arm,size=0x104) addr:0x02287854
+UpdateEditNop kind:function(arm,size=0x4) addr:0x0228772c
+StartEditClose kind:function(arm,size=0x1c) addr:0x02287730
+UpdateEditFadeOut kind:function(arm,size=0x30) addr:0x0228774c
+UpdateEditKeyboardOut kind:function(arm,size=0xd8) addr:0x0228777c
+UpdateEditRelease kind:function(arm,size=0x104) addr:0x02287854
 PrintEditText kind:function(arm,size=0xf4) addr:0x02287958
 PlaceEditTextCursor kind:function(arm,size=0x68) addr:0x02287a4c
 UpdateEditMessageResult kind:function(arm,size=0x5c) addr:0x02287ab4
-_Z22UpdateEditMessageClosev kind:function(arm,size=0xb0) addr:0x02287b10
-_Z15IsEditTextValidv kind:function(arm,size=0x18c) addr:0x02287bc0
-_Z30UpdateEditInvalidMessageResultv kind:function(arm,size=0x2c) addr:0x02287d4c
-_Z29UpdateEditInvalidMessageClosev kind:function(arm,size=0x44) addr:0x02287d78
-_Z14CreateEditAddrv kind:function(arm,size=0x174) addr:0x02287dbc
-_Z28LoadEditAddrFilesAndSetBgCntv kind:function(arm,size=0xbc) addr:0x02287f30
-_Z19StartEditAddrFadeInv kind:function(arm,size=0x54) addr:0x02287fec
+UpdateEditMessageClose kind:function(arm,size=0xb0) addr:0x02287b10
+IsEditTextValid kind:function(arm,size=0x18c) addr:0x02287bc0
+UpdateEditInvalidMessageResult kind:function(arm,size=0x2c) addr:0x02287d4c
+UpdateEditInvalidMessageClose kind:function(arm,size=0x44) addr:0x02287d78
+CreateEditAddr kind:function(arm,size=0x174) addr:0x02287dbc
+LoadEditAddrFilesAndSetBgCnt kind:function(arm,size=0xbc) addr:0x02287f30
+StartEditAddrFadeIn kind:function(arm,size=0x54) addr:0x02287fec
 UpdateEditAddrFadeIn kind:function(arm,size=0x8c) addr:0x02288040
 UpdateEditAddrKeyboardIn kind:function(arm,size=0x20) addr:0x022880cc
-_Z14UpdateEditAddrv kind:function(arm,size=0x10) addr:0x022880ec
-_Z19UpdateEditAddrInputv kind:function(arm,size=0x310) addr:0x022880fc
+UpdateEditAddr kind:function(arm,size=0x10) addr:0x022880ec
+UpdateEditAddrInput kind:function(arm,size=0x310) addr:0x022880fc
 IsEditAddrGroupFull kind:function(arm,size=0x94) addr:0x0228840c
-_Z17UpdateEditAddrNopv kind:function(arm,size=0x4) addr:0x022884a0
-_Z18StartEditAddrClosev kind:function(arm,size=0x1c) addr:0x022884a4
-_Z22UpdateEditAddrSlideOutv kind:function(arm,size=0x30) addr:0x022884c0
-_Z20UpdateEditAddrResultv kind:function(arm,size=0x8c) addr:0x022884f0
+UpdateEditAddrNop kind:function(arm,size=0x4) addr:0x022884a0
+StartEditAddrClose kind:function(arm,size=0x1c) addr:0x022884a4
+UpdateEditAddrSlideOut kind:function(arm,size=0x30) addr:0x022884c0
+UpdateEditAddrResult kind:function(arm,size=0x8c) addr:0x022884f0
 ReleaseEditAddr kind:function(arm,size=0xa4) addr:0x0228857c
-_Z17PrintEditAddrTextv kind:function(arm,size=0xc4) addr:0x02288620
-_Z21PlaceEditAddrGroupOamv kind:function(arm,size=0x54) addr:0x022886e4
+PrintEditAddrText kind:function(arm,size=0xc4) addr:0x02288620
+PlaceEditAddrGroupOam kind:function(arm,size=0x54) addr:0x022886e4
 UpdateEditAddrMessageResult kind:function(arm,size=0x5c) addr:0x02288738
 UpdateEditAddrMessageClose kind:function(arm,size=0xb4) addr:0x02288794
-_Z25WriteEditAddrGroupPaddingv kind:function(arm,size=0x78) addr:0x02288848
-_Z19IsEditAddrTextValidv kind:function(arm,size=0x154) addr:0x022888c0
-_Z34UpdateEditAddrInvalidMessageResultv kind:function(arm,size=0x2c) addr:0x02288a14
-_Z33UpdateEditAddrInvalidMessageClosev kind:function(arm,size=0x44) addr:0x02288a40
+WriteEditAddrGroupPadding kind:function(arm,size=0x78) addr:0x02288848
+IsEditAddrTextValid kind:function(arm,size=0x154) addr:0x022888c0
+UpdateEditAddrInvalidMessageResult kind:function(arm,size=0x2c) addr:0x02288a14
+UpdateEditAddrInvalidMessageClose kind:function(arm,size=0x44) addr:0x02288a40
 SetupConnectError kind:function(arm,size=0x1c) addr:0x02288a84
-_Z31LoadConnectErrorFileAndSetBgCntv kind:function(arm,size=0x80) addr:0x02288aa0
-_Z17PrintConnectErrorv kind:function(arm,size=0x374) addr:0x02288b20
-_Z23StartConnectErrorFadeInv kind:function(arm,size=0x34) addr:0x02288e94
-_Z24UpdateConnectErrorFadeInv kind:function(arm,size=0x3c) addr:0x02288ec8
-_Z27UpdateConnectErrorButtonsInv kind:function(arm,size=0x28) addr:0x02288f04
-_Z18UpdateConnectErrorv kind:function(arm,size=0x14) addr:0x02288f2c
-_Z23UpdateConnectErrorInputv kind:function(arm,size=0x20) addr:0x02288f40
-_Z21UpdateConnectErrorNopv kind:function(arm,size=0x4) addr:0x02288f60
-_Z24UpdateConnectErrorResultv kind:function(arm,size=0x28) addr:0x02288f64
-_Z22StartConnectErrorClosev kind:function(arm,size=0x20) addr:0x02288f8c
-_Z25UpdateConnectErrorFadeOutv kind:function(arm,size=0x50) addr:0x02288fac
-_Z25UpdateConnectErrorReleasev kind:function(arm,size=0xb4) addr:0x02288ffc
-_Z19SetConnectErrorCodej kind:function(arm,size=0x10) addr:0x022890b0
-_Z17CreateSettingListv kind:function(arm,size=0x1fc) addr:0x022890c0
-_Z31LoadSettingListFilesAndSetBgCntv kind:function(arm,size=0x214) addr:0x022892bc
-_Z34ResetSettingListScrollAndSelectionv kind:function(arm,size=0x3c) addr:0x022894d0
-_Z22StartSettingListFadeInv kind:function(arm,size=0x54) addr:0x0228950c
-_Z23UpdateSettingListFadeInv kind:function(arm,size=0x34) addr:0x02289560
-_Z17UpdateSettingListv kind:function(arm,size=0x10) addr:0x02289594
-_Z22UpdateSettingListInputv kind:function(arm,size=0x280) addr:0x022895a4
-_Z20UpdateSettingListHitv kind:function(arm,size=0x84) addr:0x02289824
-_Z24StartSettingListIdActionj kind:function(arm,size=0x180) addr:0x022898a8
-_Z20SetSettingListIpNonei kind:function(arm,size=0x6c) addr:0x02289a28
-_Z21SetSettingListDnsNonei kind:function(arm,size=0x38) addr:0x02289a94
-_Z28UpdateSettingListScrollInputv kind:function(arm,size=0x25c) addr:0x02289acc
-_Z21StartSettingListClosev kind:function(arm,size=0x20) addr:0x02289d28
-_Z24UpdateSettingListFadeOutv kind:function(arm,size=0x4c) addr:0x02289d48
-_Z24UpdateSettingListReleasev kind:function(arm,size=0x2f4) addr:0x02289d94
-_Z18RefreshSettingListv kind:function(arm,size=0xc0) addr:0x0228a088
-_Z25PrintSettingListEntryTextii kind:function(arm,size=0x19c) addr:0x0228a148
-_Z26SetupSettingListEntryCellsii kind:function(arm,size=0x154) addr:0x0228a2e4
-_Z22IsSettingListIdEnabledj kind:function(arm,size=0x94) addr:0x0228a438
-_Z20SetupSettingListCelliii kind:function(arm,size=0x104) addr:0x0228a4cc
-_Z27PrintSettingListEntryStringPhi kind:function(arm,size=0x154) addr:0x0228a5d0
-_Z26PrintSettingListEntryBytesPhi kind:function(arm,size=0x98) addr:0x0228a724
-_Z30RefreshSettingListRowPositionsv kind:function(arm,size=0x210) addr:0x0228a7bc
-_Z19GetSettingListHitIdv kind:function(arm,size=0x274) addr:0x0228a9cc
-_Z29GetSettingListRowOfEntryIndexi kind:function(arm,size=0x44) addr:0x0228ac40
-_Z29GetSettingListEntryIndexOfRowi kind:function(arm,size=0x24) addr:0x0228ac84
-_Z33AdvanceSettingListScrollYDecreaseP9TaskEntryPv kind:function(arm,size=0xc8) addr:0x0228aca8
-_Z33AdvanceSettingListScrollYIncreaseP9TaskEntryPv kind:function(arm,size=0xa4) addr:0x0228ad70
-_Z24WriteSettingListBgOffsetv kind:function(arm,size=0x84) addr:0x0228ae14
-_Z29PlaceSettingListSelectionPairv kind:function(arm,size=0xd8) addr:0x0228ae98
-_Z31SetSettingListSelectedIdFromRowv kind:function(arm,size=0xb0) addr:0x0228af70
-_Z24SetSettingListSelectedIdj kind:function(arm,size=0x30) addr:0x0228b020
-_Z24MoveSettingListSelectioni kind:function(arm,size=0x2f0) addr:0x0228b050
-_Z32RequestSettingListPaletteRowCopyv kind:function(arm,size=0x34) addr:0x0228b340
-_Z26AdvanceSettingListIdTimersv kind:function(arm,size=0x54) addr:0x0228b374
-_Z23StartSettingListIdTimerv kind:function(arm,size=0xc4) addr:0x0228b3c8
-_Z24IsSettingListRecordValidv kind:function(arm,size=0xa0) addr:0x0228b48c
-_Z30UpdateSettingListMessageResultv kind:function(arm,size=0x40) addr:0x0228b52c
-_Z29UpdateSettingListMessageClosev kind:function(arm,size=0x20) addr:0x0228b56c
+LoadConnectErrorFileAndSetBgCnt kind:function(arm,size=0x80) addr:0x02288aa0
+PrintConnectError kind:function(arm,size=0x374) addr:0x02288b20
+StartConnectErrorFadeIn kind:function(arm,size=0x34) addr:0x02288e94
+UpdateConnectErrorFadeIn kind:function(arm,size=0x3c) addr:0x02288ec8
+UpdateConnectErrorButtonsIn kind:function(arm,size=0x28) addr:0x02288f04
+UpdateConnectError kind:function(arm,size=0x14) addr:0x02288f2c
+UpdateConnectErrorInput kind:function(arm,size=0x20) addr:0x02288f40
+UpdateConnectErrorNop kind:function(arm,size=0x4) addr:0x02288f60
+UpdateConnectErrorResult kind:function(arm,size=0x28) addr:0x02288f64
+StartConnectErrorClose kind:function(arm,size=0x20) addr:0x02288f8c
+UpdateConnectErrorFadeOut kind:function(arm,size=0x50) addr:0x02288fac
+UpdateConnectErrorRelease kind:function(arm,size=0xb4) addr:0x02288ffc
+SetConnectErrorCode kind:function(arm,size=0x10) addr:0x022890b0
+CreateSettingList kind:function(arm,size=0x1fc) addr:0x022890c0
+LoadSettingListFilesAndSetBgCnt kind:function(arm,size=0x214) addr:0x022892bc
+ResetSettingListScrollAndSelection kind:function(arm,size=0x3c) addr:0x022894d0
+StartSettingListFadeIn kind:function(arm,size=0x54) addr:0x0228950c
+UpdateSettingListFadeIn kind:function(arm,size=0x34) addr:0x02289560
+UpdateSettingList kind:function(arm,size=0x10) addr:0x02289594
+UpdateSettingListInput kind:function(arm,size=0x280) addr:0x022895a4
+UpdateSettingListHit kind:function(arm,size=0x84) addr:0x02289824
+StartSettingListIdAction kind:function(arm,size=0x180) addr:0x022898a8
+SetSettingListIpNone kind:function(arm,size=0x6c) addr:0x02289a28
+SetSettingListDnsNone kind:function(arm,size=0x38) addr:0x02289a94
+UpdateSettingListScrollInput kind:function(arm,size=0x25c) addr:0x02289acc
+StartSettingListClose kind:function(arm,size=0x20) addr:0x02289d28
+UpdateSettingListFadeOut kind:function(arm,size=0x4c) addr:0x02289d48
+UpdateSettingListRelease kind:function(arm,size=0x2f4) addr:0x02289d94
+RefreshSettingList kind:function(arm,size=0xc0) addr:0x0228a088
+PrintSettingListEntryText kind:function(arm,size=0x19c) addr:0x0228a148
+SetupSettingListEntryCells kind:function(arm,size=0x154) addr:0x0228a2e4
+IsSettingListIdEnabled kind:function(arm,size=0x94) addr:0x0228a438
+SetupSettingListCell kind:function(arm,size=0x104) addr:0x0228a4cc
+PrintSettingListEntryString kind:function(arm,size=0x154) addr:0x0228a5d0
+PrintSettingListEntryBytes kind:function(arm,size=0x98) addr:0x0228a724
+RefreshSettingListRowPositions kind:function(arm,size=0x210) addr:0x0228a7bc
+GetSettingListHitId kind:function(arm,size=0x274) addr:0x0228a9cc
+GetSettingListRowOfEntryIndex kind:function(arm,size=0x44) addr:0x0228ac40
+GetSettingListEntryIndexOfRow kind:function(arm,size=0x24) addr:0x0228ac84
+AdvanceSettingListScrollYDecrease kind:function(arm,size=0xc8) addr:0x0228aca8
+AdvanceSettingListScrollYIncrease kind:function(arm,size=0xa4) addr:0x0228ad70
+WriteSettingListBgOffset kind:function(arm,size=0x84) addr:0x0228ae14
+PlaceSettingListSelectionPair kind:function(arm,size=0xd8) addr:0x0228ae98
+SetSettingListSelectedIdFromRow kind:function(arm,size=0xb0) addr:0x0228af70
+SetSettingListSelectedId kind:function(arm,size=0x30) addr:0x0228b020
+MoveSettingListSelection kind:function(arm,size=0x2f0) addr:0x0228b050
+RequestSettingListPaletteRowCopy kind:function(arm,size=0x34) addr:0x0228b340
+AdvanceSettingListIdTimers kind:function(arm,size=0x54) addr:0x0228b374
+StartSettingListIdTimer kind:function(arm,size=0xc4) addr:0x0228b3c8
+IsSettingListRecordValid kind:function(arm,size=0xa0) addr:0x0228b48c
+UpdateSettingListMessageResult kind:function(arm,size=0x40) addr:0x0228b52c
+UpdateSettingListMessageClose kind:function(arm,size=0x20) addr:0x0228b56c
 SetSettingListMode kind:function(arm,size=0x10) addr:0x0228b58c
 SetupRecordSaved kind:function(arm,size=0x20) addr:0x0228b59c
 LoadRecordSavedFilesAndSetBgCnt kind:function(arm,size=0x94) addr:0x0228b5bc
-_Z22StartRecordSavedFadeInv kind:function(arm,size=0x54) addr:0x0228b650
-_Z23UpdateRecordSavedFadeInv kind:function(arm,size=0x50) addr:0x0228b6a4
+StartRecordSavedFadeIn kind:function(arm,size=0x54) addr:0x0228b650
+UpdateRecordSavedFadeIn kind:function(arm,size=0x50) addr:0x0228b6a4
 UpdateRecordSaved kind:function(arm,size=0x28) addr:0x0228b6f4
-_Z25UpdateRecordSavedInputNopv kind:function(arm,size=0x4) addr:0x0228b71c
-_Z20UpdateRecordSavedNopv kind:function(arm,size=0x4) addr:0x0228b720
+UpdateRecordSavedInputNop kind:function(arm,size=0x4) addr:0x0228b71c
+UpdateRecordSavedNop kind:function(arm,size=0x4) addr:0x0228b720
 StartRecordSavedFadeOut kind:function(arm,size=0x3c) addr:0x0228b724
 UpdateRecordSavedRelease kind:function(arm,size=0x5c) addr:0x0228b760
-_Z30SimpleStartEntryPAD_DetectFoldv kind:function(arm,size=0x20) addr:0x0228b7bc
-_Z21SetupSimpleStartEntryv kind:function(arm,size=0x3c) addr:0x0228b7dc
-_Z35LoadSimpleStartEntryFileAndSetBgCntv kind:function(arm,size=0x80) addr:0x0228b818
-_Z27StartSimpleStartEntryFadeInv kind:function(arm,size=0x34) addr:0x0228b898
-_Z28UpdateSimpleStartEntryFadeInv kind:function(arm,size=0x2c) addr:0x0228b8cc
-_Z31UpdateSimpleStartEntryButtonsInv kind:function(arm,size=0x28) addr:0x0228b8f8
-_Z22UpdateSimpleStartEntryv kind:function(arm,size=0x20) addr:0x0228b920
-_Z27UpdateSimpleStartEntryInputv kind:function(arm,size=0x38) addr:0x0228b940
-_Z25UpdateSimpleStartEntryNopv kind:function(arm,size=0x4) addr:0x0228b978
-_Z28UpdateSimpleStartEntryResultv kind:function(arm,size=0x2c) addr:0x0228b97c
-_Z26StartSimpleStartEntryClosev kind:function(arm,size=0x20) addr:0x0228b9a8
+SimpleStartEntryPAD_DetectFold kind:function(arm,size=0x20) addr:0x0228b7bc
+SetupSimpleStartEntry kind:function(arm,size=0x3c) addr:0x0228b7dc
+LoadSimpleStartEntryFileAndSetBgCnt kind:function(arm,size=0x80) addr:0x0228b818
+StartSimpleStartEntryFadeIn kind:function(arm,size=0x34) addr:0x0228b898
+UpdateSimpleStartEntryFadeIn kind:function(arm,size=0x2c) addr:0x0228b8cc
+UpdateSimpleStartEntryButtonsIn kind:function(arm,size=0x28) addr:0x0228b8f8
+UpdateSimpleStartEntry kind:function(arm,size=0x20) addr:0x0228b920
+UpdateSimpleStartEntryInput kind:function(arm,size=0x38) addr:0x0228b940
+UpdateSimpleStartEntryNop kind:function(arm,size=0x4) addr:0x0228b978
+UpdateSimpleStartEntryResult kind:function(arm,size=0x2c) addr:0x0228b97c
+StartSimpleStartEntryClose kind:function(arm,size=0x20) addr:0x0228b9a8
 UpdateSimpleStartEntryFadeOut kind:function(arm,size=0x74) addr:0x0228b9c8
-_Z29UpdateSimpleStartEntryReleasev kind:function(arm,size=0xc8) addr:0x0228ba3c
-_Z29UpdateSimpleStartEntryOutcomev kind:function(arm,size=0x84) addr:0x0228bb04
-_Z35UpdateSimpleStartEntryMessageResultv kind:function(arm,size=0x2c) addr:0x0228bb88
-_Z34UpdateSimpleStartEntryMessageClosev kind:function(arm,size=0x20) addr:0x0228bbb4
-_Z28SimpleStartKeyPAD_DetectFoldv kind:function(arm,size=0x20) addr:0x0228bbd4
-_Z19SetupSimpleStartKeyv kind:function(arm,size=0x3c) addr:0x0228bbf4
-_Z33LoadSimpleStartKeyFileAndSetBgCntv kind:function(arm,size=0x80) addr:0x0228bc30
-_Z25StartSimpleStartKeyFadeInv kind:function(arm,size=0x34) addr:0x0228bcb0
-_Z26UpdateSimpleStartKeyFadeInv kind:function(arm,size=0x2c) addr:0x0228bce4
-_Z29UpdateSimpleStartKeyButtonsInv kind:function(arm,size=0x28) addr:0x0228bd10
-_Z20UpdateSimpleStartKeyv kind:function(arm,size=0x20) addr:0x0228bd38
-_Z25UpdateSimpleStartKeyInputv kind:function(arm,size=0x38) addr:0x0228bd58
-_Z23UpdateSimpleStartKeyNopv kind:function(arm,size=0x4) addr:0x0228bd90
-_Z26UpdateSimpleStartKeyResultv kind:function(arm,size=0x2c) addr:0x0228bd94
-_Z24StartSimpleStartKeyClosev kind:function(arm,size=0x20) addr:0x0228bdc0
-_Z27UpdateSimpleStartKeyFadeOutv kind:function(arm,size=0x64) addr:0x0228bde0
+UpdateSimpleStartEntryRelease kind:function(arm,size=0xc8) addr:0x0228ba3c
+UpdateSimpleStartEntryOutcome kind:function(arm,size=0x84) addr:0x0228bb04
+UpdateSimpleStartEntryMessageResult kind:function(arm,size=0x2c) addr:0x0228bb88
+UpdateSimpleStartEntryMessageClose kind:function(arm,size=0x20) addr:0x0228bbb4
+SimpleStartKeyPAD_DetectFold kind:function(arm,size=0x20) addr:0x0228bbd4
+SetupSimpleStartKey kind:function(arm,size=0x3c) addr:0x0228bbf4
+LoadSimpleStartKeyFileAndSetBgCnt kind:function(arm,size=0x80) addr:0x0228bc30
+StartSimpleStartKeyFadeIn kind:function(arm,size=0x34) addr:0x0228bcb0
+UpdateSimpleStartKeyFadeIn kind:function(arm,size=0x2c) addr:0x0228bce4
+UpdateSimpleStartKeyButtonsIn kind:function(arm,size=0x28) addr:0x0228bd10
+UpdateSimpleStartKey kind:function(arm,size=0x20) addr:0x0228bd38
+UpdateSimpleStartKeyInput kind:function(arm,size=0x38) addr:0x0228bd58
+UpdateSimpleStartKeyNop kind:function(arm,size=0x4) addr:0x0228bd90
+UpdateSimpleStartKeyResult kind:function(arm,size=0x2c) addr:0x0228bd94
+StartSimpleStartKeyClose kind:function(arm,size=0x20) addr:0x0228bdc0
+UpdateSimpleStartKeyFadeOut kind:function(arm,size=0x64) addr:0x0228bde0
 UpdateSimpleStartKeyRelease kind:function(arm,size=0xbc) addr:0x0228be44
-_Z27UpdateSimpleStartKeyOutcomev kind:function(arm,size=0xd8) addr:0x0228bf00
-_Z33UpdateSimpleStartKeyMessageResultv kind:function(arm,size=0x2c) addr:0x0228bfd8
-_Z32UpdateSimpleStartKeyMessageClosev kind:function(arm,size=0x20) addr:0x0228c004
-_Z20SetupSimpleStartDonev kind:function(arm,size=0x3c) addr:0x0228c024
-_Z34LoadSimpleStartDoneFileAndSetBgCntv kind:function(arm,size=0x80) addr:0x0228c060
-_Z26StartSimpleStartDoneFadeInv kind:function(arm,size=0x34) addr:0x0228c0e0
-_Z27UpdateSimpleStartDoneFadeInv kind:function(arm,size=0x24) addr:0x0228c114
-_Z21UpdateSimpleStartDonev kind:function(arm,size=0x10) addr:0x0228c138
-_Z24UpdateSimpleStartDoneNopv kind:function(arm,size=0x4) addr:0x0228c148
-_Z27StartSimpleStartDoneFadeOutv kind:function(arm,size=0x3c) addr:0x0228c14c
-_Z28UpdateSimpleStartDoneReleasev kind:function(arm,size=0x70) addr:0x0228c188
-_Z27UpdateSimpleStartDoneFramesv kind:function(arm,size=0x34) addr:0x0228c1f8
-_Z31SimpleStartSearchPAD_DetectFoldv kind:function(arm,size=0x20) addr:0x0228c22c
-_Z22SetupSimpleStartSearchv kind:function(arm,size=0x5c) addr:0x0228c24c
-_Z37LoadSimpleStartSearchFilesAndSetBgCntv kind:function(arm,size=0xa8) addr:0x0228c2a8
-_Z28StartSimpleStartSearchFadeInv kind:function(arm,size=0x54) addr:0x0228c350
+UpdateSimpleStartKeyOutcome kind:function(arm,size=0xd8) addr:0x0228bf00
+UpdateSimpleStartKeyMessageResult kind:function(arm,size=0x2c) addr:0x0228bfd8
+UpdateSimpleStartKeyMessageClose kind:function(arm,size=0x20) addr:0x0228c004
+SetupSimpleStartDone kind:function(arm,size=0x3c) addr:0x0228c024
+LoadSimpleStartDoneFileAndSetBgCnt kind:function(arm,size=0x80) addr:0x0228c060
+StartSimpleStartDoneFadeIn kind:function(arm,size=0x34) addr:0x0228c0e0
+UpdateSimpleStartDoneFadeIn kind:function(arm,size=0x24) addr:0x0228c114
+UpdateSimpleStartDone kind:function(arm,size=0x10) addr:0x0228c138
+UpdateSimpleStartDoneNop kind:function(arm,size=0x4) addr:0x0228c148
+StartSimpleStartDoneFadeOut kind:function(arm,size=0x3c) addr:0x0228c14c
+UpdateSimpleStartDoneRelease kind:function(arm,size=0x70) addr:0x0228c188
+UpdateSimpleStartDoneFrames kind:function(arm,size=0x34) addr:0x0228c1f8
+SimpleStartSearchPAD_DetectFold kind:function(arm,size=0x20) addr:0x0228c22c
+SetupSimpleStartSearch kind:function(arm,size=0x5c) addr:0x0228c24c
+LoadSimpleStartSearchFilesAndSetBgCnt kind:function(arm,size=0xa8) addr:0x0228c2a8
+StartSimpleStartSearchFadeIn kind:function(arm,size=0x54) addr:0x0228c350
 UpdateSimpleStartSearchFadeIn kind:function(arm,size=0x40) addr:0x0228c3a4
-_Z32UpdateSimpleStartSearchButtonsInv kind:function(arm,size=0x28) addr:0x0228c3e4
-_Z23UpdateSimpleStartSearchv kind:function(arm,size=0x20) addr:0x0228c40c
-_Z28UpdateSimpleStartSearchInputv kind:function(arm,size=0x38) addr:0x0228c42c
-_Z26UpdateSimpleStartSearchNopv kind:function(arm,size=0x4) addr:0x0228c464
-_Z29UpdateSimpleStartSearchResultv kind:function(arm,size=0x2c) addr:0x0228c468
-_Z27StartSimpleStartSearchClosev kind:function(arm,size=0x20) addr:0x0228c494
+UpdateSimpleStartSearchButtonsIn kind:function(arm,size=0x28) addr:0x0228c3e4
+UpdateSimpleStartSearch kind:function(arm,size=0x20) addr:0x0228c40c
+UpdateSimpleStartSearchInput kind:function(arm,size=0x38) addr:0x0228c42c
+UpdateSimpleStartSearchNop kind:function(arm,size=0x4) addr:0x0228c464
+UpdateSimpleStartSearchResult kind:function(arm,size=0x2c) addr:0x0228c468
+StartSimpleStartSearchClose kind:function(arm,size=0x20) addr:0x0228c494
 UpdateSimpleStartSearchFadeOut kind:function(arm,size=0x74) addr:0x0228c4b4
-_Z30UpdateSimpleStartSearchReleasev kind:function(arm,size=0xc8) addr:0x0228c528
-_Z30UpdateSimpleStartSearchOutcomev kind:function(arm,size=0x84) addr:0x0228c5f0
-_Z36UpdateSimpleStartSearchMessageResultv kind:function(arm,size=0x2c) addr:0x0228c674
-_Z35UpdateSimpleStartSearchMessageClosev kind:function(arm,size=0x20) addr:0x0228c6a0
-_Z11SetupApScanv kind:function(arm,size=0x68) addr:0x0228c6c0
-_Z26LoadApScanFilesAndSetBgCntv kind:function(arm,size=0xa8) addr:0x0228c728
-_Z17StartApScanFadeInv kind:function(arm,size=0x54) addr:0x0228c7d0
-_Z18UpdateApScanFadeInv kind:function(arm,size=0x3c) addr:0x0228c824
-_Z21UpdateApScanButtonsInv kind:function(arm,size=0x28) addr:0x0228c860
-_Z12UpdateApScanv kind:function(arm,size=0x18) addr:0x0228c888
-_Z18UpdateApScanFramesv kind:function(arm,size=0x128) addr:0x0228c8a0
+UpdateSimpleStartSearchRelease kind:function(arm,size=0xc8) addr:0x0228c528
+UpdateSimpleStartSearchOutcome kind:function(arm,size=0x84) addr:0x0228c5f0
+UpdateSimpleStartSearchMessageResult kind:function(arm,size=0x2c) addr:0x0228c674
+UpdateSimpleStartSearchMessageClose kind:function(arm,size=0x20) addr:0x0228c6a0
+SetupApScan kind:function(arm,size=0x68) addr:0x0228c6c0
+LoadApScanFilesAndSetBgCnt kind:function(arm,size=0xa8) addr:0x0228c728
+StartApScanFadeIn kind:function(arm,size=0x54) addr:0x0228c7d0
+UpdateApScanFadeIn kind:function(arm,size=0x3c) addr:0x0228c824
+UpdateApScanButtonsIn kind:function(arm,size=0x28) addr:0x0228c860
+UpdateApScan kind:function(arm,size=0x18) addr:0x0228c888
+UpdateApScanFrames kind:function(arm,size=0x128) addr:0x0228c8a0
 UpdateApScanInput kind:function(arm,size=0x24) addr:0x0228c9c8
-_Z15UpdateApScanNopv kind:function(arm,size=0x4) addr:0x0228c9ec
-_Z18UpdateApScanResultv kind:function(arm,size=0x2c) addr:0x0228c9f0
-_Z16StartApScanClosev kind:function(arm,size=0x20) addr:0x0228ca1c
-_Z19UpdateApScanFadeOutv kind:function(arm,size=0x50) addr:0x0228ca3c
+UpdateApScanNop kind:function(arm,size=0x4) addr:0x0228c9ec
+UpdateApScanResult kind:function(arm,size=0x2c) addr:0x0228c9f0
+StartApScanClose kind:function(arm,size=0x20) addr:0x0228ca1c
+UpdateApScanFadeOut kind:function(arm,size=0x50) addr:0x0228ca3c
 UpdateApScanRelease kind:function(arm,size=0xcc) addr:0x0228ca8c
-_Z25UpdateApScanMessageResultv kind:function(arm,size=0x2c) addr:0x0228cb58
-_Z24UpdateApScanMessageClosev kind:function(arm,size=0x20) addr:0x0228cb84
+UpdateApScanMessageResult kind:function(arm,size=0x2c) addr:0x0228cb58
+UpdateApScanMessageClose kind:function(arm,size=0x20) addr:0x0228cb84
 CreateAp kind:function(arm,size=0x60) addr:0x0228cba4
-_Z22LoadApFilesAndSetBgCntv kind:function(arm,size=0x110) addr:0x0228cc04
-_Z20CreateApEntryObjectsv kind:function(arm,size=0x108) addr:0x0228cd14
-_Z13StartApFadeInv kind:function(arm,size=0x54) addr:0x0228ce1c
-_Z14UpdateApFadeInv kind:function(arm,size=0x3c) addr:0x0228ce70
+LoadApFilesAndSetBgCnt kind:function(arm,size=0x110) addr:0x0228cc04
+CreateApEntryObjects kind:function(arm,size=0x108) addr:0x0228cd14
+StartApFadeIn kind:function(arm,size=0x54) addr:0x0228ce1c
+UpdateApFadeIn kind:function(arm,size=0x3c) addr:0x0228ce70
 UpdateApButtonsIn kind:function(arm,size=0x34) addr:0x0228ceac
-_Z8UpdateApv kind:function(arm,size=0x14) addr:0x0228cee0
-_Z13UpdateApInputv kind:function(arm,size=0xf4) addr:0x0228cef4
-_Z11UpdateApNopv kind:function(arm,size=0x4) addr:0x0228cfe8
-_Z14UpdateApResultv kind:function(arm,size=0x134) addr:0x0228cfec
-_Z12StartApClosev kind:function(arm,size=0x3c) addr:0x0228d120
-_Z15UpdateApFadeOutv kind:function(arm,size=0x84) addr:0x0228d15c
-_Z15UpdateApReleasev kind:function(arm,size=0x1a4) addr:0x0228d1e0
-_Z16PlaceApSelectionv kind:function(arm,size=0x7c) addr:0x0228d384
-_Z15MoveApSelectioni kind:function(arm,size=0x1f4) addr:0x0228d400
-_Z24SetApSelectedButtonImagev kind:function(arm,size=0x90) addr:0x0228d5f4
-_Z21UpdateApMessageResultv kind:function(arm,size=0x16c) addr:0x0228d684
-_Z20UpdateApMessageClosev kind:function(arm,size=0x24) addr:0x0228d7f0
-_Z25RequestApSelectionPalettev kind:function(arm,size=0xd0) addr:0x0228d814
-_Z8SetupWayv kind:function(arm,size=0x124) addr:0x0228d8e4
-_Z23LoadWayFilesAndSetBgCntv kind:function(arm,size=0xec) addr:0x0228da08
-_Z14StartWayFadeInv kind:function(arm,size=0x54) addr:0x0228daf4
-_Z15UpdateWayFadeInv kind:function(arm,size=0x3c) addr:0x0228db48
-_Z18UpdateWayButtonsInv kind:function(arm,size=0x28) addr:0x0228db84
-_Z9UpdateWayv kind:function(arm,size=0x14) addr:0x0228dbac
-_Z14UpdateWayInputv kind:function(arm,size=0x184) addr:0x0228dbc0
-_Z12UpdateWayNopv kind:function(arm,size=0x4) addr:0x0228dd44
-_Z15UpdateWayResultv kind:function(arm,size=0x54) addr:0x0228dd48
-_Z13StartWayClosev kind:function(arm,size=0x20) addr:0x0228dd9c
-_Z16UpdateWayFadeOutv kind:function(arm,size=0x64) addr:0x0228ddbc
-_Z16UpdateWayReleasev kind:function(arm,size=0x130) addr:0x0228de20
-_Z16MoveWaySelectioni kind:function(arm,size=0xf4) addr:0x0228df50
-_Z24RequestWayPaletteRowCopyv kind:function(arm,size=0x58) addr:0x0228e044
-_Z12SetupConnectv kind:function(arm,size=0x8c) addr:0x0228e09c
-_Z27LoadConnectFilesAndSetBgCntv kind:function(arm,size=0xa8) addr:0x0228e128
-_Z19StartConnectRequestv kind:function(arm,size=0xa0) addr:0x0228e1d0
+UpdateAp kind:function(arm,size=0x14) addr:0x0228cee0
+UpdateApInput kind:function(arm,size=0xf4) addr:0x0228cef4
+UpdateApNop kind:function(arm,size=0x4) addr:0x0228cfe8
+UpdateApResult kind:function(arm,size=0x134) addr:0x0228cfec
+StartApClose kind:function(arm,size=0x3c) addr:0x0228d120
+UpdateApFadeOut kind:function(arm,size=0x84) addr:0x0228d15c
+UpdateApRelease kind:function(arm,size=0x1a4) addr:0x0228d1e0
+PlaceApSelection kind:function(arm,size=0x7c) addr:0x0228d384
+MoveApSelection kind:function(arm,size=0x1f4) addr:0x0228d400
+SetApSelectedButtonImage kind:function(arm,size=0x90) addr:0x0228d5f4
+UpdateApMessageResult kind:function(arm,size=0x16c) addr:0x0228d684
+UpdateApMessageClose kind:function(arm,size=0x24) addr:0x0228d7f0
+RequestApSelectionPalette kind:function(arm,size=0xd0) addr:0x0228d814
+SetupWay kind:function(arm,size=0x124) addr:0x0228d8e4
+LoadWayFilesAndSetBgCnt kind:function(arm,size=0xec) addr:0x0228da08
+StartWayFadeIn kind:function(arm,size=0x54) addr:0x0228daf4
+UpdateWayFadeIn kind:function(arm,size=0x3c) addr:0x0228db48
+UpdateWayButtonsIn kind:function(arm,size=0x28) addr:0x0228db84
+UpdateWay kind:function(arm,size=0x14) addr:0x0228dbac
+UpdateWayInput kind:function(arm,size=0x184) addr:0x0228dbc0
+UpdateWayNop kind:function(arm,size=0x4) addr:0x0228dd44
+UpdateWayResult kind:function(arm,size=0x54) addr:0x0228dd48
+StartWayClose kind:function(arm,size=0x20) addr:0x0228dd9c
+UpdateWayFadeOut kind:function(arm,size=0x64) addr:0x0228ddbc
+UpdateWayRelease kind:function(arm,size=0x130) addr:0x0228de20
+MoveWaySelection kind:function(arm,size=0xf4) addr:0x0228df50
+RequestWayPaletteRowCopy kind:function(arm,size=0x58) addr:0x0228e044
+SetupConnect kind:function(arm,size=0x8c) addr:0x0228e09c
+LoadConnectFilesAndSetBgCnt kind:function(arm,size=0xa8) addr:0x0228e128
+StartConnectRequest kind:function(arm,size=0xa0) addr:0x0228e1d0
 StartConnectFadeIn kind:function(arm,size=0x6c) addr:0x0228e270
-_Z19UpdateConnectFadeInv kind:function(arm,size=0x34) addr:0x0228e2dc
-_Z13UpdateConnectv kind:function(arm,size=0x14) addr:0x0228e310
-_Z21UpdateConnectInputNopv kind:function(arm,size=0x4) addr:0x0228e324
-_Z16UpdateConnectNopv kind:function(arm,size=0x4) addr:0x0228e328
-_Z22UpdateConnectResultNopv kind:function(arm,size=0x4) addr:0x0228e32c
-_Z19StartConnectFadeOutv kind:function(arm,size=0x28) addr:0x0228e330
-_Z20UpdateConnectFadeOutv kind:function(arm,size=0x24) addr:0x0228e358
+UpdateConnectFadeIn kind:function(arm,size=0x34) addr:0x0228e2dc
+UpdateConnect kind:function(arm,size=0x14) addr:0x0228e310
+UpdateConnectInputNop kind:function(arm,size=0x4) addr:0x0228e324
+UpdateConnectNop kind:function(arm,size=0x4) addr:0x0228e328
+UpdateConnectResultNop kind:function(arm,size=0x4) addr:0x0228e32c
+StartConnectFadeOut kind:function(arm,size=0x28) addr:0x0228e330
+UpdateConnectFadeOut kind:function(arm,size=0x24) addr:0x0228e358
 UpdateConnectRelease kind:function(arm,size=0xa4) addr:0x0228e37c
 AdvanceConnectRequest kind:function(arm,size=0xa4) addr:0x0228e420
 ConnectAllocExpHeapBlockWrapper kind:function(arm,size=0x14) addr:0x0228e4c4
-_Z30ConnectFreeExpHeapBlockWrapperiPv kind:function(arm,size=0x10) addr:0x0228e4d8
-_Z16SetupConnectDonev kind:function(arm,size=0x30) addr:0x0228e4e8
-_Z30LoadConnectDoneFileAndSetBgCntv kind:function(arm,size=0x6c) addr:0x0228e518
-_Z22StartConnectDoneFadeInv kind:function(arm,size=0x34) addr:0x0228e584
-_Z23UpdateConnectDoneFadeInv kind:function(arm,size=0x24) addr:0x0228e5b8
-_Z17UpdateConnectDonev kind:function(arm,size=0x10) addr:0x0228e5dc
-_Z20UpdateConnectDoneNopv kind:function(arm,size=0x4) addr:0x0228e5ec
+ConnectFreeExpHeapBlockWrapper kind:function(arm,size=0x10) addr:0x0228e4d8
+SetupConnectDone kind:function(arm,size=0x30) addr:0x0228e4e8
+LoadConnectDoneFileAndSetBgCnt kind:function(arm,size=0x6c) addr:0x0228e518
+StartConnectDoneFadeIn kind:function(arm,size=0x34) addr:0x0228e584
+UpdateConnectDoneFadeIn kind:function(arm,size=0x24) addr:0x0228e5b8
+UpdateConnectDone kind:function(arm,size=0x10) addr:0x0228e5dc
+UpdateConnectDoneNop kind:function(arm,size=0x4) addr:0x0228e5ec
 StartConnectDoneFadeOut kind:function(arm,size=0x58) addr:0x0228e5f0
 UpdateConnectDoneRelease kind:function(arm,size=0xa4) addr:0x0228e648
 UpdateConnectDoneFrames kind:function(arm,size=0x70) addr:0x0228e6ec
-_Z19SetupConnectMessagev kind:function(arm,size=0x58) addr:0x0228e75c
-_Z33LoadConnectMessageFileAndSetBgCntv kind:function(arm,size=0x6c) addr:0x0228e7b4
-_Z25StartConnectMessageFadeInv kind:function(arm,size=0x54) addr:0x0228e820
+SetupConnectMessage kind:function(arm,size=0x58) addr:0x0228e75c
+LoadConnectMessageFileAndSetBgCnt kind:function(arm,size=0x6c) addr:0x0228e7b4
+StartConnectMessageFadeIn kind:function(arm,size=0x54) addr:0x0228e820
 UpdateConnectMessageFadeIn kind:function(arm,size=0x88) addr:0x0228e874
 UpdateConnectMessage kind:function(arm,size=0x3c) addr:0x0228e8fc
-_Z28UpdateConnectMessageInputNopv kind:function(arm,size=0x4) addr:0x0228e938
-_Z23UpdateConnectMessageNopv kind:function(arm,size=0x4) addr:0x0228e93c
+UpdateConnectMessageInputNop kind:function(arm,size=0x4) addr:0x0228e938
+UpdateConnectMessageNop kind:function(arm,size=0x4) addr:0x0228e93c
 UpdateConnectMessageClose kind:function(arm,size=0x34) addr:0x0228e940
 UpdateConnectMessageFadeOut kind:function(arm,size=0x3c) addr:0x0228e974
-_Z12SetupUsbDonev kind:function(arm,size=0x40) addr:0x0228e9b0
-_Z26LoadUsbDoneFileAndSetBgCntv kind:function(arm,size=0x80) addr:0x0228e9f0
-_Z18StartUsbDoneFadeInv kind:function(arm,size=0x34) addr:0x0228ea70
-_Z19UpdateUsbDoneFadeInv kind:function(arm,size=0x24) addr:0x0228eaa4
-_Z13UpdateUsbDonev kind:function(arm,size=0x10) addr:0x0228eac8
-_Z16UpdateUsbDoneNopv kind:function(arm,size=0x4) addr:0x0228ead8
-_Z19StartUsbDoneFadeOutv kind:function(arm,size=0x3c) addr:0x0228eadc
+SetupUsbDone kind:function(arm,size=0x40) addr:0x0228e9b0
+LoadUsbDoneFileAndSetBgCnt kind:function(arm,size=0x80) addr:0x0228e9f0
+StartUsbDoneFadeIn kind:function(arm,size=0x34) addr:0x0228ea70
+UpdateUsbDoneFadeIn kind:function(arm,size=0x24) addr:0x0228eaa4
+UpdateUsbDone kind:function(arm,size=0x10) addr:0x0228eac8
+UpdateUsbDoneNop kind:function(arm,size=0x4) addr:0x0228ead8
+StartUsbDoneFadeOut kind:function(arm,size=0x3c) addr:0x0228eadc
 UpdateUsbDoneRelease kind:function(arm,size=0x70) addr:0x0228eb18
-_Z19UpdateUsbDoneFramesv kind:function(arm,size=0x34) addr:0x0228eb88
-_Z15SetupUsbInstallv kind:function(arm,size=0x50) addr:0x0228ebbc
-_Z30LoadUsbInstallFilesAndSetBgCntv kind:function(arm,size=0xa8) addr:0x0228ec0c
-_Z21StartUsbInstallFadeInv kind:function(arm,size=0x54) addr:0x0228ecb4
+UpdateUsbDoneFrames kind:function(arm,size=0x34) addr:0x0228eb88
+SetupUsbInstall kind:function(arm,size=0x50) addr:0x0228ebbc
+LoadUsbInstallFilesAndSetBgCnt kind:function(arm,size=0xa8) addr:0x0228ec0c
+StartUsbInstallFadeIn kind:function(arm,size=0x54) addr:0x0228ecb4
 UpdateUsbInstallFadeIn kind:function(arm,size=0x3c) addr:0x0228ed08
-_Z25UpdateUsbInstallButtonsInv kind:function(arm,size=0x28) addr:0x0228ed44
-_Z16UpdateUsbInstallv kind:function(arm,size=0x14) addr:0x0228ed6c
-_Z21UpdateUsbInstallInputv kind:function(arm,size=0x38) addr:0x0228ed80
-_Z19UpdateUsbInstallNopv kind:function(arm,size=0x4) addr:0x0228edb8
-_Z22UpdateUsbInstallResultv kind:function(arm,size=0x50) addr:0x0228edbc
-_Z20StartUsbInstallClosev kind:function(arm,size=0x20) addr:0x0228ee0c
-_Z23UpdateUsbInstallFadeOutv kind:function(arm,size=0x64) addr:0x0228ee2c
+UpdateUsbInstallButtonsIn kind:function(arm,size=0x28) addr:0x0228ed44
+UpdateUsbInstall kind:function(arm,size=0x14) addr:0x0228ed6c
+UpdateUsbInstallInput kind:function(arm,size=0x38) addr:0x0228ed80
+UpdateUsbInstallNop kind:function(arm,size=0x4) addr:0x0228edb8
+UpdateUsbInstallResult kind:function(arm,size=0x50) addr:0x0228edbc
+StartUsbInstallClose kind:function(arm,size=0x20) addr:0x0228ee0c
+UpdateUsbInstallFadeOut kind:function(arm,size=0x64) addr:0x0228ee2c
 UpdateUsbInstallRelease kind:function(arm,size=0xb8) addr:0x0228ee90
-_Z17UsbPAD_DetectFoldv kind:function(arm,size=0x20) addr:0x0228ef48
-_Z8SetupUsbv kind:function(arm,size=0x94) addr:0x0228ef68
-_Z23LoadUsbFilesAndSetBgCntv kind:function(arm,size=0xa8) addr:0x0228effc
-_Z14StartUsbFadeInv kind:function(arm,size=0x34) addr:0x0228f0a4
+UsbPAD_DetectFold kind:function(arm,size=0x20) addr:0x0228ef48
+SetupUsb kind:function(arm,size=0x94) addr:0x0228ef68
+LoadUsbFilesAndSetBgCnt kind:function(arm,size=0xa8) addr:0x0228effc
+StartUsbFadeIn kind:function(arm,size=0x34) addr:0x0228f0a4
 UpdateUsbFadeIn kind:function(arm,size=0x2c) addr:0x0228f0d8
-_Z18UpdateUsbButtonsInv kind:function(arm,size=0x28) addr:0x0228f104
-_Z9UpdateUsbv kind:function(arm,size=0x14) addr:0x0228f12c
-_Z14UpdateUsbInputv kind:function(arm,size=0x38) addr:0x0228f140
-_Z12UpdateUsbNopv kind:function(arm,size=0x4) addr:0x0228f178
+UpdateUsbButtonsIn kind:function(arm,size=0x28) addr:0x0228f104
+UpdateUsb kind:function(arm,size=0x14) addr:0x0228f12c
+UpdateUsbInput kind:function(arm,size=0x38) addr:0x0228f140
+UpdateUsbNop kind:function(arm,size=0x4) addr:0x0228f178
 UpdateUsbResult kind:function(arm,size=0x4c) addr:0x0228f17c
-_Z13StartUsbClosev kind:function(arm,size=0x20) addr:0x0228f1c8
+StartUsbClose kind:function(arm,size=0x20) addr:0x0228f1c8
 UpdateUsbFadeOut kind:function(arm,size=0x6c) addr:0x0228f1e8
 UpdateUsbRelease kind:function(arm,size=0xf4) addr:0x0228f254
-_Z16UsbEventCallbackj kind:function(arm,size=0xec) addr:0x0228f348
-_Z22UpdateUsbMessageResultv kind:function(arm,size=0x2c) addr:0x0228f434
-_Z21UpdateUsbMessageClosev kind:function(arm,size=0x20) addr:0x0228f460
+UsbEventCallback kind:function(arm,size=0xec) addr:0x0228f348
+UpdateUsbMessageResult kind:function(arm,size=0x2c) addr:0x0228f434
+UpdateUsbMessageClose kind:function(arm,size=0x20) addr:0x0228f460
 UpdateUsbChoiceMessageResult kind:function(arm,size=0x5c) addr:0x0228f480
 UpdateUsbChoiceMessageClose kind:function(arm,size=0x68) addr:0x0228f4dc
 CreateBg2ScrBuffer kind:function(arm,size=0x60) addr:0x0228f544
-_Z19ReleaseBg2ScrBufferv kind:function(arm,size=0x2c) addr:0x0228f5a4
+ReleaseBg2ScrBuffer kind:function(arm,size=0x2c) addr:0x0228f5a4
 RequestBg2ScrUpload kind:function(arm,size=0x18) addr:0x0228f5d0
 CopyBg2ScrBufferRect kind:function(arm,size=0x58) addr:0x0228f5e8
 AdvanceBg2ScrUpload kind:function(arm,size=0x54) addr:0x0228f640
 RequestBgPaletteRowCopy kind:function(arm,size=0x3c) addr:0x0228f694
-_Z23AdvanceBgPaletteRowCopyP9TaskEntryPv kind:function(arm,size=0x2c) addr:0x0228f6d0
-_Z20RequestBgPaletteCopyPv kind:function(arm,size=0x2c) addr:0x0228f6fc
-_Z20AdvanceBgPaletteCopyP9TaskEntryPv kind:function(arm,size=0x30) addr:0x0228f728
-_Z15CreateScrollBariitti kind:function(arm,size=0xd8) addr:0x0228f758
-_Z16ReleaseScrollBarv kind:function(arm,size=0x3c) addr:0x0228f830
+AdvanceBgPaletteRowCopy kind:function(arm,size=0x2c) addr:0x0228f6d0
+RequestBgPaletteCopy kind:function(arm,size=0x2c) addr:0x0228f6fc
+AdvanceBgPaletteCopy kind:function(arm,size=0x30) addr:0x0228f728
+CreateScrollBar kind:function(arm,size=0xd8) addr:0x0228f758
+ReleaseScrollBar kind:function(arm,size=0x3c) addr:0x0228f830
 GetScrollBarOffset kind:function(arm,size=0x14) addr:0x0228f86c
 GetScrollBarEvent kind:function(arm,size=0x14) addr:0x0228f880
-_Z21PlaceScrollBarWrapperi kind:function(arm,size=0xc) addr:0x0228f894
+PlaceScrollBarWrapper kind:function(arm,size=0xc) addr:0x0228f894
 EnableScrollBarInput kind:function(arm,size=0x18) addr:0x0228f8a0
 DisableScrollBarInput kind:function(arm,size=0x18) addr:0x0228f8b8
 AdvanceScrollBar kind:function(arm,size=0x184) addr:0x0228f8d0
@@ -1114,44 +1114,44 @@ StartSoundSeq kind:function(arm,size=0x24) addr:0x02290f14
 SetSoundSeqVolume kind:function(arm,size=0x20) addr:0x02290f38
 SetSoundSeqTrackPitch kind:function(arm,size=0x24) addr:0x02290f58
 StopSoundSeq kind:function(arm,size=0x20) addr:0x02290f7c
-_Z11UpdateSoundP9TaskEntryPv kind:function(arm,size=0xc) addr:0x02290f9c
+UpdateSound kind:function(arm,size=0xc) addr:0x02290f9c
 CreateMenuPairObjects kind:function(arm,size=0xfc) addr:0x02290fa8
-_Z29AdvanceMenuPairObjectSlideIn0P9TaskEntryPv kind:function(arm,size=0xe4) addr:0x022910a4
-_Z29AdvanceMenuPairObjectSlideIn1P9TaskEntryPv kind:function(arm,size=0xe4) addr:0x02291188
-_Z29AdvanceMenuPairObjectSlideIn2P9TaskEntryPv kind:function(arm,size=0xe4) addr:0x0229126c
-_Z29AdvanceMenuPairObjectSlideIn3P9TaskEntryPv kind:function(arm,size=0xe4) addr:0x02291350
-_Z29AdvanceMenuPairObjectSlideIn4P9TaskEntryPv kind:function(arm,size=0xa0) addr:0x02291434
-_Z32AdvanceMenuPairObjectsSlideInEndP9TaskEntryPv kind:function(arm,size=0x28) addr:0x022914d4
+AdvanceMenuPairObjectSlideIn0 kind:function(arm,size=0xe4) addr:0x022910a4
+AdvanceMenuPairObjectSlideIn1 kind:function(arm,size=0xe4) addr:0x02291188
+AdvanceMenuPairObjectSlideIn2 kind:function(arm,size=0xe4) addr:0x0229126c
+AdvanceMenuPairObjectSlideIn3 kind:function(arm,size=0xe4) addr:0x02291350
+AdvanceMenuPairObjectSlideIn4 kind:function(arm,size=0xa0) addr:0x02291434
+AdvanceMenuPairObjectsSlideInEnd kind:function(arm,size=0x28) addr:0x022914d4
 StartMenuPairObjectsSlideOut kind:function(arm,size=0x40) addr:0x022914fc
 ChangeMenuPairObjectImages kind:function(arm,size=0xc8) addr:0x0229153c
 IsMenuPairObjectsSliding kind:function(arm,size=0x20) addr:0x02291604
-_Z30AdvanceMenuPairObjectSlideOut4P9TaskEntryPv kind:function(arm,size=0x94) addr:0x02291624
-_Z30AdvanceMenuPairObjectSlideOut3P9TaskEntryPv kind:function(arm,size=0xdc) addr:0x022916b8
-_Z30AdvanceMenuPairObjectSlideOut2P9TaskEntryPv kind:function(arm,size=0xdc) addr:0x02291794
-_Z30AdvanceMenuPairObjectSlideOut1P9TaskEntryPv kind:function(arm,size=0xdc) addr:0x02291870
-_Z30AdvanceMenuPairObjectSlideOut0P9TaskEntryPv kind:function(arm,size=0xd8) addr:0x0229194c
+AdvanceMenuPairObjectSlideOut4 kind:function(arm,size=0x94) addr:0x02291624
+AdvanceMenuPairObjectSlideOut3 kind:function(arm,size=0xdc) addr:0x022916b8
+AdvanceMenuPairObjectSlideOut2 kind:function(arm,size=0xdc) addr:0x02291794
+AdvanceMenuPairObjectSlideOut1 kind:function(arm,size=0xdc) addr:0x02291870
+AdvanceMenuPairObjectSlideOut0 kind:function(arm,size=0xd8) addr:0x0229194c
 IsMenuPairObjectsNotSlidingOut kind:function(arm,size=0x2c) addr:0x02291a24
 LoadMenuPairScreenMap kind:function(arm,size=0x48) addr:0x02291a50
-_Z30AdvanceUploadMenuPairScreenMapP9TaskEntryPv kind:function(arm,size=0x4c) addr:0x02291a98
-_Z11InitUsbScanPFvjE kind:function(arm,size=0x184) addr:0x02291ae4
-_Z12StartUsbScanv kind:function(arm,size=0x34) addr:0x02291c68
-_Z14ReleaseUsbScanv kind:function(arm,size=0xe4) addr:0x02291c9c
+AdvanceUploadMenuPairScreenMap kind:function(arm,size=0x4c) addr:0x02291a98
+InitUsbScan kind:function(arm,size=0x184) addr:0x02291ae4
+StartUsbScan kind:function(arm,size=0x34) addr:0x02291c68
+ReleaseUsbScan kind:function(arm,size=0xe4) addr:0x02291c9c
 SetUsbScanCallback kind:function(arm,size=0x18) addr:0x02291d80
-_Z15UsbScanCallbackP21WMStartScanExCallback kind:function(arm,size=0x90) addr:0x02291d98
-_Z19StoreUsbScanEntriesP21WMStartScanExCallback kind:function(arm,size=0x158) addr:0x02291e28
-_Z19CheckUsbScanEntriesP21WMStartScanExCallback kind:function(arm,size=0x10c) addr:0x02291f80
-_Z20AdvanceUsbScanReportP9TaskEntryPv kind:function(arm,size=0x13c) addr:0x0229208c
+UsbScanCallback kind:function(arm,size=0x90) addr:0x02291d98
+StoreUsbScanEntries kind:function(arm,size=0x158) addr:0x02291e28
+CheckUsbScanEntries kind:function(arm,size=0x10c) addr:0x02291f80
+AdvanceUsbScanReport kind:function(arm,size=0x13c) addr:0x0229208c
 CreateMessageBox kind:function(arm,size=0x32c) addr:0x022921c8
 CloseMessageBox kind:function(arm,size=0x44) addr:0x022924f4
 GetMessageBoxResult kind:function(arm,size=0x14) addr:0x02292538
 IsMessageBoxOpen kind:function(arm,size=0x1c) addr:0x0229254c
 AdvanceMessageBoxBrightnessDown kind:function(arm,size=0x60) addr:0x02292568
 AdvanceMessageBoxSlideIn kind:function(arm,size=0xd4) addr:0x022925c8
-_Z22AdvanceMessageBoxInputP9TaskEntryPv kind:function(arm,size=0x15c) addr:0x0229269c
+AdvanceMessageBoxInput kind:function(arm,size=0x15c) addr:0x0229269c
 AdvanceMessageBoxTimed kind:function(arm,size=0x6c) addr:0x022927f8
 PlaceMessageBox kind:function(arm,size=0x1a8) addr:0x02292864
 ClipOamRangeAboveY kind:function(arm,size=0x8c) addr:0x02292a0c
-_Z27ShowMessageBoxButtonPressedi kind:function(arm,size=0xc0) addr:0x02292a98
+ShowMessageBoxButtonPressed kind:function(arm,size=0xc0) addr:0x02292a98
 AdvanceMessageBoxCloseWait kind:function(arm,size=0x3c) addr:0x02292b58
 AdvanceMessageBoxSlideOut kind:function(arm,size=0x90) addr:0x02292b94
 AdvanceMessageBoxBrightnessUp kind:function(arm,size=0x5c) addr:0x02292c24
@@ -1159,60 +1159,60 @@ AdvanceMessageBoxRelease kind:function(arm,size=0xb0) addr:0x02292c80
 InitMultiBootParent kind:function(arm,size=0x40) addr:0x02292d30
 InitMultiBootParentComm kind:function(arm,size=0x120) addr:0x02292d70
 StartMultiBootParentFromIdle kind:function(arm,size=0x48) addr:0x02292e90
-_Z21RegisterMultiBootFileP14MBGameRegistry kind:function(arm,size=0xd4) addr:0x02292ed8
-_Z27AcceptMultiBootChildRequesti kind:function(arm,size=0xa0) addr:0x02292fac
-_Z18KickMultiBootChildi kind:function(arm,size=0xd8) addr:0x0229304c
-_Z27StartMultiBootChildDownloadi kind:function(arm,size=0xd8) addr:0x02293124
+RegisterMultiBootFile kind:function(arm,size=0xd4) addr:0x02292ed8
+AcceptMultiBootChildRequest kind:function(arm,size=0xa0) addr:0x02292fac
+KickMultiBootChild kind:function(arm,size=0xd8) addr:0x0229304c
+StartMultiBootChildDownload kind:function(arm,size=0xd8) addr:0x02293124
 StartMultiBootDownloads kind:function(arm,size=0xe0) addr:0x022931fc
 AreMultiBootChildrenBootable kind:function(arm,size=0x68) addr:0x022932dc
 StartMultiBootBootRequests kind:function(arm,size=0xf8) addr:0x02293344
 StartMultiBootEndToIdle kind:function(arm,size=0x14) addr:0x0229343c
-_Z26FinishMultiBootIfAllBootedv kind:function(arm,size=0x30) addr:0x02293450
-_Z28MultiBootParentStateCallbackiiP19MultiBootChildEvent kind:function(arm,size=0x324) addr:0x02293480
-_Z23SetMultiBootParentStatet kind:function(arm,size=0x14) addr:0x022937a4
+FinishMultiBootIfAllBooted kind:function(arm,size=0x30) addr:0x02293450
+MultiBootParentStateCallback kind:function(arm,size=0x324) addr:0x02293480
+SetMultiBootParentState kind:function(arm,size=0x14) addr:0x022937a4
 GetMultiBootParentState kind:function(arm,size=0x14) addr:0x022937b8
 GetMultiBootChildMask kind:function(arm,size=0x58) addr:0x022937cc
-_Z22GetMultiBootChildStatei kind:function(arm,size=0xc8) addr:0x02293824
+GetMultiBootChildState kind:function(arm,size=0xc8) addr:0x02293824
 GetMultiBootChildRecord kind:function(arm,size=0x34) addr:0x022938ec
 GetChildAidByMacAddress kind:function(arm,size=0xa8) addr:0x02293920
-_Z10InitWhWorkP6WhWork kind:function(arm,size=0x3c) addr:0x022939c8
-_Z10SetWhStatej kind:function(arm,size=0x7c) addr:0x02293a04
-_Z14SetWhErrorCodei kind:function(arm,size=0x20) addr:0x02293a80
-_Z20SetWhParentParameterv kind:function(arm,size=0x44) addr:0x02293aa0
-_Z28SetWhParentParameterCallbackP15WirelessMessage kind:function(arm,size=0x6c) addr:0x02293ae4
-_Z11SetWhWepKeyv kind:function(arm,size=0x64) addr:0x02293b50
-_Z19SetWhWepKeyCallbackP15WirelessMessage kind:function(arm,size=0x38) addr:0x02293bb4
-_Z13StartWhParentv kind:function(arm,size=0x64) addr:0x02293bec
-_Z21StartWhParentCallbackP15WirelessMessage kind:function(arm,size=0x170) addr:0x02293c50
-_Z9StartWhMPv kind:function(arm,size=0x98) addr:0x02293dc0
-_Z17StartWhMPCallbackP15WirelessMessage kind:function(arm,size=0x12c) addr:0x02293e58
-_Z17StartWhKeySharingv kind:function(arm,size=0x3c) addr:0x02293f84
-_Z15EndWhKeySharingv kind:function(arm,size=0x30) addr:0x02293fc0
-_Z7EndWhMPv kind:function(arm,size=0x30) addr:0x02293ff0
-_Z15EndWhMPCallbackP15WirelessMessage kind:function(arm,size=0x54) addr:0x02294020
-_Z11EndWhParentv kind:function(arm,size=0x28) addr:0x02294074
-_Z19EndWhParentCallbackP15WirelessMessage kind:function(arm,size=0x24) addr:0x0229409c
-_Z21EndActiveWhKeySharingv kind:function(arm,size=0x50) addr:0x022940c0
-_Z23EndWhMPBeforeDisconnectv kind:function(arm,size=0x30) addr:0x02294110
-_Z31EndWhMPBeforeDisconnectCallbackP15WirelessMessage kind:function(arm,size=0x34) addr:0x02294140
-_Z12DisconnectWhv kind:function(arm,size=0x38) addr:0x02294174
-_Z20DisconnectWhCallbackP15WirelessMessage kind:function(arm,size=0x24) addr:0x022941ac
-_Z12StartWhResetv kind:function(arm,size=0x30) addr:0x022941d0
-_Z20StartWhResetCallbackP15WirelessMessage kind:function(arm,size=0x34) addr:0x02294200
-_Z13EndWhCallbackP15WirelessMessage kind:function(arm,size=0x28) addr:0x02294234
+InitWhWork kind:function(arm,size=0x3c) addr:0x022939c8
+SetWhState kind:function(arm,size=0x7c) addr:0x02293a04
+SetWhErrorCode kind:function(arm,size=0x20) addr:0x02293a80
+SetWhParentParameter kind:function(arm,size=0x44) addr:0x02293aa0
+SetWhParentParameterCallback kind:function(arm,size=0x6c) addr:0x02293ae4
+SetWhWepKey kind:function(arm,size=0x64) addr:0x02293b50
+SetWhWepKeyCallback kind:function(arm,size=0x38) addr:0x02293bb4
+StartWhParent kind:function(arm,size=0x64) addr:0x02293bec
+StartWhParentCallback kind:function(arm,size=0x170) addr:0x02293c50
+StartWhMP kind:function(arm,size=0x98) addr:0x02293dc0
+StartWhMPCallback kind:function(arm,size=0x12c) addr:0x02293e58
+StartWhKeySharing kind:function(arm,size=0x3c) addr:0x02293f84
+EndWhKeySharing kind:function(arm,size=0x30) addr:0x02293fc0
+EndWhMP kind:function(arm,size=0x30) addr:0x02293ff0
+EndWhMPCallback kind:function(arm,size=0x54) addr:0x02294020
+EndWhParent kind:function(arm,size=0x28) addr:0x02294074
+EndWhParentCallback kind:function(arm,size=0x24) addr:0x0229409c
+EndActiveWhKeySharing kind:function(arm,size=0x50) addr:0x022940c0
+EndWhMPBeforeDisconnect kind:function(arm,size=0x30) addr:0x02294110
+EndWhMPBeforeDisconnectCallback kind:function(arm,size=0x34) addr:0x02294140
+DisconnectWh kind:function(arm,size=0x38) addr:0x02294174
+DisconnectWhCallback kind:function(arm,size=0x24) addr:0x022941ac
+StartWhReset kind:function(arm,size=0x30) addr:0x022941d0
+StartWhResetCallback kind:function(arm,size=0x34) addr:0x02294200
+EndWhCallback kind:function(arm,size=0x28) addr:0x02294234
 SetWhGgid kind:function(arm,size=0x14) addr:0x0229425c
 GetWhConnectedMask kind:function(arm,size=0x14) addr:0x02294270
 GetWhState kind:function(arm,size=0x14) addr:0x02294284
 StartWhChannelSearch kind:function(arm,size=0xd8) addr:0x02294298
-_Z20MeasureNextWhChanneli kind:function(arm,size=0x9c) addr:0x02294370
-_Z29StartWhMeasureChannelCallbackP15WirelessMessage kind:function(arm,size=0xd8) addr:0x0229440c
-_Z21StartWhMeasureChannelPFvP15WirelessMessageEi kind:function(arm,size=0x20) addr:0x022944e4
+MeasureNextWhChannel kind:function(arm,size=0x9c) addr:0x02294370
+StartWhMeasureChannelCallback kind:function(arm,size=0xd8) addr:0x0229440c
+StartWhMeasureChannel kind:function(arm,size=0x20) addr:0x022944e4
 DecideWhChannel kind:function(arm,size=0x78) addr:0x02294504
-_Z13PickWhChanneli kind:function(arm,size=0xe8) addr:0x0229457c
+PickWhChannel kind:function(arm,size=0xe8) addr:0x0229457c
 ClearWhAndInitialize kind:function(arm,size=0x78) addr:0x02294664
-_Z20WhIndicationCallbackP15WirelessMessage kind:function(arm,size=0x20) addr:0x022946dc
-_Z17StartWhInitializev kind:function(arm,size=0x4c) addr:0x022946fc
-_Z25StartWhInitializeCallbackP15WirelessMessage kind:function(arm,size=0x50) addr:0x02294748
+WhIndicationCallback kind:function(arm,size=0x20) addr:0x022946dc
+StartWhInitialize kind:function(arm,size=0x4c) addr:0x022946fc
+StartWhInitializeCallback kind:function(arm,size=0x50) addr:0x02294748
 StartWhParentConnect kind:function(arm,size=0x178) addr:0x02294798
 SetWhConnectCallback kind:function(arm,size=0x14) addr:0x02294910
 GetWhSharedDataAddress kind:function(arm,size=0x28) addr:0x02294924
@@ -1242,21 +1242,21 @@ ReadTransferReply kind:function(arm,size=0xe4) addr:0x022958c4
 GetTransferReplyCode kind:function(arm,size=0x18) addr:0x022959a8
 InitDwcArchive kind:function(arm,size=0x1b0) addr:0x022959c0
 ReleaseDwcArchive kind:function(arm,size=0x8c) addr:0x02295b70
-_Z14DwcArchiveProcP6FSFilei kind:function(arm,size=0x64) addr:0x02295bfc
+DwcArchiveProc kind:function(arm,size=0x64) addr:0x02295bfc
 DwcArchiveReadCallback kind:function(arm,size=0x40) addr:0x02295c60
-_Z25DwcArchiveReadEndCallbackPv kind:function(arm,size=0x10) addr:0x02295ca0
-_Z23DwcArchiveWriteCallbackP9FSArchivePKvjj kind:function(arm,size=0x8) addr:0x02295cb0
+DwcArchiveReadEndCallback kind:function(arm,size=0x10) addr:0x02295ca0
+DwcArchiveWriteCallback kind:function(arm,size=0x8) addr:0x02295cb0
 LoadFile kind:function(arm,size=0xf4) addr:0x02295cb8
 DeleteLoadedFile kind:function(arm,size=0x34) addr:0x02295dac
 AreStringEndsEqual kind:function(arm,size=0x58) addr:0x02295de0
 InitOamRanges kind:function(arm,size=0xd4) addr:0x02295e38
 ReleaseOamRanges kind:function(arm,size=0x54) addr:0x02295f0c
-_Z14CreateOamRangejii kind:function(arm,size=0x15c) addr:0x02295f60
+CreateOamRange kind:function(arm,size=0x15c) addr:0x02295f60
 DeleteOamRange kind:function(arm,size=0x80) addr:0x022960bc
 GetOamRangeEntry kind:function(arm,size=0xc) addr:0x0229613c
-_Z21GetOamRangeEntryCountP8OamRange kind:function(arm,size=0x8) addr:0x02296148
-_Z17SetOamRangeEffectP8OamRangeijj kind:function(arm,size=0xa4) addr:0x02296150
-_Z15SetOamRangeModeP8OamRangeijj kind:function(arm,size=0x80) addr:0x022961f4
+GetOamRangeEntryCount kind:function(arm,size=0x8) addr:0x02296148
+SetOamRangeEffect kind:function(arm,size=0xa4) addr:0x02296150
+SetOamRangeMode kind:function(arm,size=0x80) addr:0x022961f4
 SetOamRangePosition kind:function(arm,size=0xf0) addr:0x02296274
 SetOamRangePriority kind:function(arm,size=0x60) addr:0x02296364
 GetOamRangeEntryPosition kind:function(arm,size=0x30) addr:0x022963c4
@@ -1267,30 +1267,30 @@ CreateOamEntryFromNceImage kind:function(arm,size=0x2c) addr:0x022964e0
 CreateOamRangeFromNceImage kind:function(arm,size=0x48) addr:0x0229650c
 CreatePointerStack kind:function(arm,size=0x34) addr:0x02296554
 CreateFilledPointerStack kind:function(arm,size=0x40) addr:0x02296588
-_Z18DeletePointerStackP12PointerStackz kind:function(arm,size=0x1c) addr:0x022965c8
+DeletePointerStack kind:function(arm,size=0x1c) addr:0x022965c8
 PushPointerStack kind:function(arm,size=0x58) addr:0x022965e4
 PopPointerStack kind:function(arm,size=0x58) addr:0x0229663c
 InitBlendBrightnessFadeSlotsFaded kind:function(arm,size=0x48) addr:0x02296694
 FreeBlendBrightnessFadeSlots kind:function(arm,size=0x14) addr:0x022966dc
 IsBlendBrightnessFadeSlotBusy kind:function(arm,size=0x24) addr:0x022966f0
 StartBlendBrightnessFade kind:function(arm,size=0xd8) addr:0x02296714
-_Z26AdvanceBlendBrightnessFadeP9TaskEntryP23BlendBrightnessFadeSlot kind:function(arm,size=0x128) addr:0x022967ec
+AdvanceBlendBrightnessFade kind:function(arm,size=0x128) addr:0x022967ec
 StartBlendBrightnessFadeWait kind:function(arm,size=0x58) addr:0x02296914
 AdvanceBlendBrightnessFadeWait kind:function(arm,size=0x38) addr:0x0229696c
 InitTextCanvases kind:function(arm,size=0x104) addr:0x022969a4
 ReleaseTextCanvases kind:function(arm,size=0x4c) addr:0x02296aa8
-_Z19CreateObjTextCanvasiiiiPii kind:function(arm,size=0xdc) addr:0x02296af4
+CreateObjTextCanvas kind:function(arm,size=0xdc) addr:0x02296af4
 DeleteObjTextCanvas kind:function(arm,size=0x2c) addr:0x02296bd0
 InitBgTextCanvas kind:function(arm,size=0x178) addr:0x02296bfc
-_Z25AdvanceBgTextCanvasUploadiPh kind:function(arm,size=0x88) addr:0x02296d74
-_Z19ReleaseBgTextCanvasP12BgTextCanvas kind:function(arm,size=0x64) addr:0x02296dfc
+AdvanceBgTextCanvasUpload kind:function(arm,size=0x88) addr:0x02296d74
+ReleaseBgTextCanvas kind:function(arm,size=0x64) addr:0x02296dfc
 ReleaseBgTextCanvasOfScreen kind:function(arm,size=0x24) addr:0x02296e60
 DrawCanvasText kind:function(arm,size=0xb0) addr:0x02296e84
-_Z14DrawCanvasCharP12BgTextCanvasiiiti kind:function(arm,size=0x3c) addr:0x02296f34
-_Z17DrawCharsCenteredP12BgTextCanvasiiiiPti kind:function(arm,size=0xac) addr:0x02296f70
+DrawCanvasChar kind:function(arm,size=0x3c) addr:0x02296f34
+DrawCharsCentered kind:function(arm,size=0xac) addr:0x02296f70
 DrawCanvasTextRect kind:function(arm,size=0xc0) addr:0x0229701c
-_Z17ClearBgTextCanvasP12BgTextCanvasi kind:function(arm,size=0x14) addr:0x022970dc
-_Z25ArrangeObjTextCanvasRangeP13ObjTextCanvasiiP8OamRangei kind:function(arm,size=0x98) addr:0x022970f0
+ClearBgTextCanvas kind:function(arm,size=0x14) addr:0x022970dc
+ArrangeObjTextCanvasRange kind:function(arm,size=0x98) addr:0x022970f0
 RequestBgTextCanvasUpload kind:function(arm,size=0x24) addr:0x02297188
 SetPosition kind:function(arm,size=0xc) addr:0x022971ac
 SetRectCorners kind:function(arm,size=0x18) addr:0x022971b8
@@ -1308,23 +1308,23 @@ FreeExpHeapBlock kind:function(arm,size=0x3c) addr:0x02297650
 InitKeyTouchInput kind:function(arm,size=0x7c) addr:0x0229768c
 ReleaseKeyTouchInput kind:function(arm,size=0x38) addr:0x02297708
 UpdateKeyTouchInput kind:function(arm,size=0x10) addr:0x02297740
-_Z18UpdateMenuKeyInputv kind:function(arm,size=0x104) addr:0x02297750
-_Z16UpdateTouchInputv kind:function(arm,size=0x19c) addr:0x02297854
+UpdateMenuKeyInput kind:function(arm,size=0x104) addr:0x02297750
+UpdateTouchInput kind:function(arm,size=0x19c) addr:0x02297854
 AreKeysPressed kind:function(arm,size=0x40) addr:0x022979f0
 AreKeysPressedOrRepeated kind:function(arm,size=0x40) addr:0x02297a30
 AreKeysReleased kind:function(arm,size=0x40) addr:0x02297a70
 IsTouchDownInRect kind:function(arm,size=0x88) addr:0x02297ab0
 IsTouchPressedInRect kind:function(arm,size=0x88) addr:0x02297b38
 IsTouchPressedOrRepeatedInRect kind:function(arm,size=0x88) addr:0x02297bc0
-_Z21IsTouchReleasedInRectPK4Rect kind:function(arm,size=0x88) addr:0x02297c48
+IsTouchReleasedInRect kind:function(arm,size=0x88) addr:0x02297c48
 IsTouchPressedInOriginSizeRect kind:function(arm,size=0x68) addr:0x02297cd0
-_Z13GetTouchPointPt kind:function(arm,size=0x68) addr:0x02297d38
+GetTouchPoint kind:function(arm,size=0x68) addr:0x02297d38
 UpdateLcdPower kind:function(arm,size=0x7c) addr:0x02297da0
 EnableTaskVBlankIrq kind:function(arm,size=0x74) addr:0x02297e1c
 RestoreTaskVBlankIrq kind:function(arm,size=0x3c) addr:0x02297e90
 TaskVBlankIrqHandler kind:function(arm,size=0x28) addr:0x02297ecc
 CreateNodeList kind:function(arm,size=0x2c) addr:0x02297ef4
-_Z14DeleteNodeListPvz kind:function(arm,size=0x1c) addr:0x02297f20
+DeleteNodeList kind:function(arm,size=0x1c) addr:0x02297f20
 RemoveNodeFromList kind:function(arm,size=0x38) addr:0x02297f3c
 AddNodeBefore kind:function(arm,size=0x30) addr:0x02297f74
 AddNodeToListBack kind:function(arm,size=0x10) addr:0x02297fa4
@@ -1332,7 +1332,7 @@ AddNodeToListFront kind:function(arm,size=0x10) addr:0x02297fb4
 InitOamBuffers kind:function(arm,size=0x9c) addr:0x02297fc4
 UploadOamBuffers kind:function(arm,size=0x48) addr:0x02298060
 ReleaseOamBuffers kind:function(arm,size=0x2c) addr:0x022980a8
-_Z14CreateOamEntryi kind:function(arm,size=0x20) addr:0x022980d4
+CreateOamEntry kind:function(arm,size=0x20) addr:0x022980d4
 DeleteOamEntry kind:function(arm,size=0x4c) addr:0x022980f4
 GetOamBufferEntry kind:function(arm,size=0x18) addr:0x02298140
 InitObjCharRanges kind:function(arm,size=0xc0) addr:0x02298158
@@ -1342,137 +1342,137 @@ GetStringLengthWithLimit kind:function(arm,size=0x2c) addr:0x022983d0
 CopyNarrowToWideString kind:function(arm,size=0x48) addr:0x022983fc
 SaveBankSettingsAndClearVram kind:function(arm,size=0xb4) addr:0x02298444
 RestoreBankSettingsAndResetDisplay kind:function(arm,size=0xf0) addr:0x022984f8
-_Z23ResetVramOamAndPalettesv kind:function(arm,size=0x84) addr:0x022985e8
+ResetVramOamAndPalettes kind:function(arm,size=0x84) addr:0x022985e8
 SendLedPatternWirelessIfDifferent kind:function(arm,size=0x2c) addr:0x0229866c
 SendLedPatternOn kind:function(arm,size=0x10) addr:0x02298698
 InitTasks kind:function(arm,size=0x114) addr:0x022986a8
 ReleaseTasks kind:function(arm,size=0x48) addr:0x022987bc
 RunTasksAndRemoveRequested kind:function(arm,size=0xb0) addr:0x02298804
 AddTask kind:function(arm,size=0x14) addr:0x022988b4
-_Z9AddTaskExiPFvP9TaskEntryPvES1_jh kind:function(arm,size=0x8c) addr:0x022988c8
+AddTaskEx kind:function(arm,size=0x8c) addr:0x022988c8
 SetTaskCallback kind:function(arm,size=0x8) addr:0x02298954
 RequestTaskRemoval kind:function(arm,size=0x20) addr:0x0229895c
 RemoveTaskEntryWrapper kind:function(arm,size=0xc) addr:0x0229897c
-_Z15RemoveTaskEntryiP9TaskEntry kind:function(arm,size=0x44) addr:0x02298988
+RemoveTaskEntry kind:function(arm,size=0x44) addr:0x02298988
 SetTaskListEnabled kind:function(arm,size=0x18) addr:0x022989cc
-_Z8DWC_InitPv kind:function(arm,size=0x64) addr:0x022989e4
-_Z14InitHttpClientPFPvjiEPFvS_Ei kind:function(arm,size=0xc8) addr:0x02298a48
-_Z12EndHttpAsyncPv kind:function(arm,size=0x48) addr:0x02298b10
-_Z17EndHttpThreadMainPFizE kind:function(arm,size=0x3c) addr:0x02298b58
-_Z12SetHttpFieldPP9HttpFieldPcS2_i kind:function(arm,size=0x118) addr:0x02298b94
-_Z16PopHttpListEntryPP14HttpQueueEntry kind:function(arm,size=0x44) addr:0x02298cac
-_Z16GetNextAlnumChari kind:function(arm,size=0x34) addr:0x02298cf0
-_Z18ChooseHttpBoundaryP11HttpRequestPci kind:function(arm,size=0xa0) addr:0x02298d24
-_Z13SetHttpHeaderP11HttpRequestPcS1_ kind:function(arm,size=0x24) addr:0x02298dc4
-_Z16SetHttpPostFieldP11HttpRequestPcPKv kind:function(arm,size=0x74) addr:0x02298de8
-_Z18SetHttpAuthoritiesP11HttpRequestPP9CPSCaInfoi kind:function(arm,size=0x1c) addr:0x02298e5c
-_Z16QueueHttpRequestP11HttpRequest kind:function(arm,size=0xb4) addr:0x02298e78
-_Z18FindHttpQueueEntryi kind:function(arm,size=0x58) addr:0x02298f2c
-_Z23CancelQueuedHttpRequesti kind:function(arm,size=0xa0) addr:0x02298f84
-_Z27CancelAllQueuedHttpRequestsv kind:function(arm,size=0x30) addr:0x02299024
-_Z17PopHttpQueueEntryv kind:function(arm,size=0x14) addr:0x02299054
-_Z13InitHttpMutexv kind:function(arm,size=0x18) addr:0x02299068
-_Z13NopHttpClientv kind:function(arm,size=0x4) addr:0x02299080
-_Z13LockHttpMutexv kind:function(arm,size=0x14) addr:0x02299084
-_Z15UnlockHttpMutexv kind:function(arm,size=0x14) addr:0x02299098
-_Z15StartHttpThreadiPv kind:function(arm,size=0x78) addr:0x022990ac
-_Z14StopHttpThreadv kind:function(arm,size=0x28) addr:0x02299124
-_Z21WaitHttpThreadMessagev kind:function(arm,size=0x1c) addr:0x0229914c
-_Z14WakeHttpThreadv kind:function(arm,size=0x1c) addr:0x02299168
-_Z14SeekHttpHeaderP12HttpResponseiPP15HttpHeaderBlockPi kind:function(arm,size=0x5c) addr:0x02299184
-_Z18ReadHttpHeaderCharP12HttpResponsePP15HttpHeaderBlockPi kind:function(arm,size=0x7c) addr:0x022991e0
-_Z22FindNextHttpHeaderLineP12HttpResponseiiPi kind:function(arm,size=0xd0) addr:0x0229925c
-_Z20SkipHttpHeaderSpacesP12HttpResponseii kind:function(arm,size=0x70) addr:0x0229932c
-_Z21CompareHttpHeaderTextP12HttpResponseiiPKci kind:function(arm,size=0xd0) addr:0x0229939c
-_Z19CopyHttpHeaderBytesP12HttpResponsePcii kind:function(arm,size=0xec) addr:0x0229946c
-_Z20IsHttpBodyBufferFullP12HttpResponsej kind:function(arm,size=0x14) addr:0x02299558
-_Z23ReceiveHttpBodyIntoRoomP11HttpRequestiii kind:function(arm,size=0x28) addr:0x0229956c
-_Z20ReceiveHttpBodyBytesP11HttpRequestiiii kind:function(arm,size=0x70) addr:0x02299594
-_Z17CreateHttpRequestPciS_iPFviP12HttpResponseP15DownloadRequestES3_ kind:function(arm,size=0x564) addr:0x02299604
-_Z28DeleteHttpRequestAndResponseP11HttpRequest kind:function(arm,size=0x28) addr:0x02299b68
-_Z14FreeHttpFieldsP9HttpField kind:function(arm,size=0x54) addr:0x02299b90
-_Z17DeleteHttpRequestP11HttpRequest kind:function(arm,size=0x78) addr:0x02299be4
-_Z16StartHttpRequestP11HttpRequest kind:function(arm,size=0x8c) addr:0x02299c5c
-_Z18CancelHttpRequestsv kind:function(arm,size=0x54) addr:0x02299ce8
-_Z15ResolveHttpHostP11HttpRequest kind:function(arm,size=0x98) addr:0x02299d3c
-_Z18DeleteHttpResponseP12HttpResponse kind:function(arm,size=0x78) addr:0x02299dd4
-_Z21LocateHttpHeaderValueP12HttpResponsePKcPi kind:function(arm,size=0x10c) addr:0x02299e4c
-_Z18GetHttpHeaderValueP12HttpResponsePcPS1_ kind:function(arm,size=0x104) addr:0x02299f58
-_Z11GetHttpBodyP12HttpResponsePPc kind:function(arm,size=0x24) addr:0x0229a05c
-_Z18IgnoreHttpCertDatejP10HttpsStatei kind:function(arm,size=0xc) addr:0x0229a080
-_Z20MixHttpRandomEntropyv kind:function(arm,size=0x20) addr:0x0229a08c
-_Z14OpenHttpSocketP11HttpRequest kind:function(arm,size=0x80) addr:0x0229a0ac
-_Z15CloseHttpSocketP11HttpRequesti kind:function(arm,size=0x10) addr:0x0229a12c
-_Z21FinishCloseHttpSocketii kind:function(arm,size=0x3c) addr:0x0229a13c
-_Z17ConnectHttpSocketP11HttpRequestiii kind:function(arm,size=0x7c) addr:0x0229a178
-_Z15ReceiveHttpDataP11HttpRequestiPvii kind:function(arm,size=0x4c) addr:0x0229a1f4
-_Z12SendHttpDataP11HttpRequestiPvii kind:function(arm,size=0x4c) addr:0x0229a240
-_Z18ShutdownHttpSocketP11HttpRequesti kind:function(arm,size=0x1c) addr:0x0229a28c
-_Z17CompareHttpStringPKcS0_ kind:function(arm,size=0xc) addr:0x0229a2a8
-_Z23CompareHttpStringNoCasePKcS0_i kind:function(arm,size=0x68) addr:0x0229a2b4
-_Z19GetHttpStringLengthPKc kind:function(arm,size=0xc) addr:0x0229a31c
-_Z15ClearHttpMemoryPvi kind:function(arm,size=0x14) addr:0x0229a328
-_Z12CopyHttpDataPvPKvi kind:function(arm,size=0x18) addr:0x0229a33c
-_Z15GetHttpProgressPiS_ kind:function(arm,size=0xa0) addr:0x0229a354
-_Z16SendHttpBufferedP11HttpRequestiPiPKci kind:function(arm,size=0xb4) addr:0x0229a3f4
-_Z12SkipHttpLineP11HttpRequesti kind:function(arm,size=0x8c) addr:0x0229a4a8
-_Z14FreeHttpsStateP10HttpsState kind:function(arm,size=0x3c) addr:0x0229a534
-_Z21PushHttpClosingSocketiPP10HttpsState kind:function(arm,size=0xa0) addr:0x0229a570
-_Z25ReleaseHttpClosingSocketsv kind:function(arm,size=0x60) addr:0x0229a610
-_Z14HttpThreadMainPv kind:function(arm,size=0x1300) addr:0x0229a670
-_Z19GetUrlEncodedLengthPc kind:function(arm,size=0x68) addr:0x0229b970
-_Z13EncodeUrlCharPci kind:function(arm,size=0x90) addr:0x0229b9d8
-_Z13ReadHexNumberPci kind:function(arm,size=0xe8) addr:0x0229ba68
-_Z17ReadDecimalNumberPci kind:function(arm,size=0x98) addr:0x0229bb50
-_Z18WriteDecimalNumberPci kind:function(arm,size=0xbc) addr:0x0229bbe8
-_Z20CompareHttpFieldNamePcS_ kind:function(arm,size=0x84) addr:0x0229bca4
-_Z25ReadDecimalIgnoringOthersPci kind:function(arm,size=0x70) addr:0x0229bd28
-_Z16FindByteSequencePciS_i kind:function(arm,size=0x84) addr:0x0229bd98
-_Z17FreeDownloadAttrsv kind:function(arm,size=0x44) addr:0x0229be1c
-_Z22SetEncodedDownloadAttriPc kind:function(arm,size=0xd0) addr:0x0229be60
-_Z23SetEncodedDownloadAttrsPcS_S_ kind:function(arm,size=0x70) addr:0x0229bf30
-_Z15CopyBase64GroupPhPci kind:function(arm,size=0x48) addr:0x0229bfa0
-_Z18GetBase64CharValuej kind:function(arm,size=0x58) addr:0x0229bfe8
-_Z20GetBase64DecodedSizei kind:function(arm,size=0xc) addr:0x0229c040
-_Z20GetBase64EncodedSizei kind:function(arm,size=0x1c) addr:0x0229c04c
-_Z20EncodeDownloadBase64PhPKvi kind:function(arm,size=0xf8) addr:0x0229c068
-_Z20DecodeDownloadBase64PcS_i kind:function(arm,size=0x128) addr:0x0229c160
-_Z20CreateDownloadStringPc kind:function(arm,size=0x4c) addr:0x0229c288
-_Z18InitDownloadClientPFPvjiEPFvS_EPcS4_S_S_PFviiiE kind:function(arm,size=0x1a8) addr:0x0229c2d4
-_Z21ReleaseDownloadClientv kind:function(arm,size=0x44) addr:0x0229c47c
-_Z17EndDownloadClientPFvvE kind:function(arm,size=0x28) addr:0x0229c4c0
-_Z20EncodeDownloadApInfoPh kind:function(arm,size=0x100) addr:0x0229c4e8
-_Z31EncodeDownloadUserAndRhGameCodePhS_ kind:function(arm,size=0x8c) addr:0x0229c5e8
-_Z22WriteDownloadUserAgentPv kind:function(arm,size=0x24) addr:0x0229c674
-_Z21FinishDownloadRequestiP12HttpResponseP15DownloadRequest kind:function(arm,size=0x330) addr:0x0229c698
-_Z21DeleteDownloadRequestPvP11HttpRequest kind:function(arm,size=0x2c) addr:0x0229c9c8
-_Z21CreateDownloadRequestPP15DownloadRequestPP11HttpRequestPKcPciS6_ kind:function(arm,size=0x3a8) addr:0x0229c9f4
-_Z20StartDownloadRequestP15DownloadRequestP11HttpRequest kind:function(arm,size=0x60) addr:0x0229cd9c
-_Z24SendDownloadCountRequestPi kind:function(arm,size=0x7c) addr:0x0229cdfc
-_Z23SendDownloadListRequestPvii kind:function(arm,size=0x2c4) addr:0x0229ce78
-_Z27SendDownloadContentsRequestP16DownloadFileInfoPcjPKc kind:function(arm,size=0x1c4) addr:0x0229d13c
-_Z23GetDownloadHttpProgressPiS_ kind:function(arm,size=0xc) addr:0x0229d300
-_Z21ReadDownloadFileCountP12HttpResponseP15DownloadRequest kind:function(arm,size=0x54) addr:0x0229d30c
-_Z26IsDownloadContentsCompleteP12HttpResponseP15DownloadRequest kind:function(arm,size=0x2c) addr:0x0229d360
-_Z20ReadDownloadFileListP12HttpResponseP15DownloadRequest kind:function(arm,size=0x284) addr:0x0229d38c
-_Z17InitDownloadMutexv kind:function(arm,size=0x18) addr:0x0229d610
-_Z19ReturnDownloadValuei kind:function(arm,size=0x4) addr:0x0229d628
-_Z17LockDownloadMutexv kind:function(arm,size=0x14) addr:0x0229d62c
-_Z19UnlockDownloadMutexv kind:function(arm,size=0x14) addr:0x0229d640
-_Z20InitDownloadBusyFlagv kind:function(arm,size=0x28) addr:0x0229d654
-_Z17NopDownloadClientv kind:function(arm,size=0x4) addr:0x0229d67c
-_Z18TrySetDownloadBusyv kind:function(arm,size=0x48) addr:0x0229d680
-_Z17ClearDownloadBusyv kind:function(arm,size=0x2c) addr:0x0229d6c8
-_Z23SendDownloadDoneMessageP14OSMessageQueue kind:function(arm,size=0x14) addr:0x0229d6f4
-_Z24EncodeDownloadMacAddressPh kind:function(arm,size=0x60) addr:0x0229d708
-_Z23GetDownloadStringLengthPKv kind:function(arm,size=0xc) addr:0x0229d768
-_Z20CompareDownloadBytesPKvS0_i kind:function(arm,size=0xc) addr:0x0229d774
-_Z19ClearDownloadMemoryPvi kind:function(arm,size=0x14) addr:0x0229d780
-_Z16CopyDownloadDataPvS_i kind:function(arm,size=0x18) addr:0x0229d794
-_Z19ReadDownloadDecimalPci kind:function(arm,size=0xc) addr:0x0229d7ac
-_Z20WriteDownloadDecimalPci kind:function(arm,size=0xc) addr:0x0229d7b8
-_Z15WriteDecimalU64Pcyi kind:function(arm,size=0xd8) addr:0x0229d7c4
-_Z14WriteHexDigitsPhji kind:function(arm,size=0x58) addr:0x0229d89c
+DWC_Init kind:function(arm,size=0x64) addr:0x022989e4
+InitHttpClient kind:function(arm,size=0xc8) addr:0x02298a48
+EndHttpAsync kind:function(arm,size=0x48) addr:0x02298b10
+EndHttpThreadMain kind:function(arm,size=0x3c) addr:0x02298b58
+SetHttpField kind:function(arm,size=0x118) addr:0x02298b94
+PopHttpListEntry kind:function(arm,size=0x44) addr:0x02298cac
+GetNextAlnumChar kind:function(arm,size=0x34) addr:0x02298cf0
+ChooseHttpBoundary kind:function(arm,size=0xa0) addr:0x02298d24
+SetHttpHeader kind:function(arm,size=0x24) addr:0x02298dc4
+SetHttpPostField kind:function(arm,size=0x74) addr:0x02298de8
+SetHttpAuthorities kind:function(arm,size=0x1c) addr:0x02298e5c
+QueueHttpRequest kind:function(arm,size=0xb4) addr:0x02298e78
+FindHttpQueueEntry kind:function(arm,size=0x58) addr:0x02298f2c
+CancelQueuedHttpRequest kind:function(arm,size=0xa0) addr:0x02298f84
+CancelAllQueuedHttpRequests kind:function(arm,size=0x30) addr:0x02299024
+PopHttpQueueEntry kind:function(arm,size=0x14) addr:0x02299054
+InitHttpMutex kind:function(arm,size=0x18) addr:0x02299068
+NopHttpClient kind:function(arm,size=0x4) addr:0x02299080
+LockHttpMutex kind:function(arm,size=0x14) addr:0x02299084
+UnlockHttpMutex kind:function(arm,size=0x14) addr:0x02299098
+StartHttpThread kind:function(arm,size=0x78) addr:0x022990ac
+StopHttpThread kind:function(arm,size=0x28) addr:0x02299124
+WaitHttpThreadMessage kind:function(arm,size=0x1c) addr:0x0229914c
+WakeHttpThread kind:function(arm,size=0x1c) addr:0x02299168
+SeekHttpHeader kind:function(arm,size=0x5c) addr:0x02299184
+ReadHttpHeaderChar kind:function(arm,size=0x7c) addr:0x022991e0
+FindNextHttpHeaderLine kind:function(arm,size=0xd0) addr:0x0229925c
+SkipHttpHeaderSpaces kind:function(arm,size=0x70) addr:0x0229932c
+CompareHttpHeaderText kind:function(arm,size=0xd0) addr:0x0229939c
+CopyHttpHeaderBytes kind:function(arm,size=0xec) addr:0x0229946c
+IsHttpBodyBufferFull kind:function(arm,size=0x14) addr:0x02299558
+ReceiveHttpBodyIntoRoom kind:function(arm,size=0x28) addr:0x0229956c
+ReceiveHttpBodyBytes kind:function(arm,size=0x70) addr:0x02299594
+CreateHttpRequest kind:function(arm,size=0x564) addr:0x02299604
+DeleteHttpRequestAndResponse kind:function(arm,size=0x28) addr:0x02299b68
+FreeHttpFields kind:function(arm,size=0x54) addr:0x02299b90
+DeleteHttpRequest kind:function(arm,size=0x78) addr:0x02299be4
+StartHttpRequest kind:function(arm,size=0x8c) addr:0x02299c5c
+CancelHttpRequests kind:function(arm,size=0x54) addr:0x02299ce8
+ResolveHttpHost kind:function(arm,size=0x98) addr:0x02299d3c
+DeleteHttpResponse kind:function(arm,size=0x78) addr:0x02299dd4
+LocateHttpHeaderValue kind:function(arm,size=0x10c) addr:0x02299e4c
+GetHttpHeaderValue kind:function(arm,size=0x104) addr:0x02299f58
+GetHttpBody kind:function(arm,size=0x24) addr:0x0229a05c
+IgnoreHttpCertDate kind:function(arm,size=0xc) addr:0x0229a080
+MixHttpRandomEntropy kind:function(arm,size=0x20) addr:0x0229a08c
+OpenHttpSocket kind:function(arm,size=0x80) addr:0x0229a0ac
+CloseHttpSocket kind:function(arm,size=0x10) addr:0x0229a12c
+FinishCloseHttpSocket kind:function(arm,size=0x3c) addr:0x0229a13c
+ConnectHttpSocket kind:function(arm,size=0x7c) addr:0x0229a178
+ReceiveHttpData kind:function(arm,size=0x4c) addr:0x0229a1f4
+SendHttpData kind:function(arm,size=0x4c) addr:0x0229a240
+ShutdownHttpSocket kind:function(arm,size=0x1c) addr:0x0229a28c
+CompareHttpString kind:function(arm,size=0xc) addr:0x0229a2a8
+CompareHttpStringNoCase kind:function(arm,size=0x68) addr:0x0229a2b4
+GetHttpStringLength kind:function(arm,size=0xc) addr:0x0229a31c
+ClearHttpMemory kind:function(arm,size=0x14) addr:0x0229a328
+CopyHttpData kind:function(arm,size=0x18) addr:0x0229a33c
+GetHttpProgress kind:function(arm,size=0xa0) addr:0x0229a354
+SendHttpBuffered kind:function(arm,size=0xb4) addr:0x0229a3f4
+SkipHttpLine kind:function(arm,size=0x8c) addr:0x0229a4a8
+FreeHttpsState kind:function(arm,size=0x3c) addr:0x0229a534
+PushHttpClosingSocket kind:function(arm,size=0xa0) addr:0x0229a570
+ReleaseHttpClosingSockets kind:function(arm,size=0x60) addr:0x0229a610
+HttpThreadMain kind:function(arm,size=0x1300) addr:0x0229a670
+GetUrlEncodedLength kind:function(arm,size=0x68) addr:0x0229b970
+EncodeUrlChar kind:function(arm,size=0x90) addr:0x0229b9d8
+ReadHexNumber kind:function(arm,size=0xe8) addr:0x0229ba68
+ReadDecimalNumber kind:function(arm,size=0x98) addr:0x0229bb50
+WriteDecimalNumber kind:function(arm,size=0xbc) addr:0x0229bbe8
+CompareHttpFieldName kind:function(arm,size=0x84) addr:0x0229bca4
+ReadDecimalIgnoringOthers kind:function(arm,size=0x70) addr:0x0229bd28
+FindByteSequence kind:function(arm,size=0x84) addr:0x0229bd98
+FreeDownloadAttrs kind:function(arm,size=0x44) addr:0x0229be1c
+SetEncodedDownloadAttr kind:function(arm,size=0xd0) addr:0x0229be60
+SetEncodedDownloadAttrs kind:function(arm,size=0x70) addr:0x0229bf30
+CopyBase64Group kind:function(arm,size=0x48) addr:0x0229bfa0
+GetBase64CharValue kind:function(arm,size=0x58) addr:0x0229bfe8
+GetBase64DecodedSize kind:function(arm,size=0xc) addr:0x0229c040
+GetBase64EncodedSize kind:function(arm,size=0x1c) addr:0x0229c04c
+EncodeDownloadBase64 kind:function(arm,size=0xf8) addr:0x0229c068
+DecodeDownloadBase64 kind:function(arm,size=0x128) addr:0x0229c160
+CreateDownloadString kind:function(arm,size=0x4c) addr:0x0229c288
+InitDownloadClient kind:function(arm,size=0x1a8) addr:0x0229c2d4
+ReleaseDownloadClient kind:function(arm,size=0x44) addr:0x0229c47c
+EndDownloadClient kind:function(arm,size=0x28) addr:0x0229c4c0
+EncodeDownloadApInfo kind:function(arm,size=0x100) addr:0x0229c4e8
+EncodeDownloadUserAndRhGameCode kind:function(arm,size=0x8c) addr:0x0229c5e8
+WriteDownloadUserAgent kind:function(arm,size=0x24) addr:0x0229c674
+FinishDownloadRequest kind:function(arm,size=0x330) addr:0x0229c698
+DeleteDownloadRequest kind:function(arm,size=0x2c) addr:0x0229c9c8
+CreateDownloadRequest kind:function(arm,size=0x3a8) addr:0x0229c9f4
+StartDownloadRequest kind:function(arm,size=0x60) addr:0x0229cd9c
+SendDownloadCountRequest kind:function(arm,size=0x7c) addr:0x0229cdfc
+SendDownloadListRequest kind:function(arm,size=0x2c4) addr:0x0229ce78
+SendDownloadContentsRequest kind:function(arm,size=0x1c4) addr:0x0229d13c
+GetDownloadHttpProgress kind:function(arm,size=0xc) addr:0x0229d300
+ReadDownloadFileCount kind:function(arm,size=0x54) addr:0x0229d30c
+IsDownloadContentsComplete kind:function(arm,size=0x2c) addr:0x0229d360
+ReadDownloadFileList kind:function(arm,size=0x284) addr:0x0229d38c
+InitDownloadMutex kind:function(arm,size=0x18) addr:0x0229d610
+ReturnDownloadValue kind:function(arm,size=0x4) addr:0x0229d628
+LockDownloadMutex kind:function(arm,size=0x14) addr:0x0229d62c
+UnlockDownloadMutex kind:function(arm,size=0x14) addr:0x0229d640
+InitDownloadBusyFlag kind:function(arm,size=0x28) addr:0x0229d654
+NopDownloadClient kind:function(arm,size=0x4) addr:0x0229d67c
+TrySetDownloadBusy kind:function(arm,size=0x48) addr:0x0229d680
+ClearDownloadBusy kind:function(arm,size=0x2c) addr:0x0229d6c8
+SendDownloadDoneMessage kind:function(arm,size=0x14) addr:0x0229d6f4
+EncodeDownloadMacAddress kind:function(arm,size=0x60) addr:0x0229d708
+GetDownloadStringLength kind:function(arm,size=0xc) addr:0x0229d768
+CompareDownloadBytes kind:function(arm,size=0xc) addr:0x0229d774
+ClearDownloadMemory kind:function(arm,size=0x14) addr:0x0229d780
+CopyDownloadData kind:function(arm,size=0x18) addr:0x0229d794
+ReadDownloadDecimal kind:function(arm,size=0xc) addr:0x0229d7ac
+WriteDownloadDecimal kind:function(arm,size=0xc) addr:0x0229d7b8
+WriteDecimalU64 kind:function(arm,size=0xd8) addr:0x0229d7c4
+WriteHexDigits kind:function(arm,size=0x58) addr:0x0229d89c
 SOCL_Startup kind:function(arm,size=0x3c) addr:0x0229d8f4
 SOCLi_StartupSOCL kind:function(arm,size=0x40) addr:0x0229d930
 SOCLi_StartupCPS kind:function(arm,size=0x15c) addr:0x0229d970
@@ -1925,9 +1925,9 @@ gOptMenuOamEntryPosition kind:data(any) addr:0x022af920
 @1436 kind:data(byte[23]) addr:0x022af93a local
 gOptMenuRects kind:data(any) addr:0x022af952
 gOptMenuSelectionRects kind:data(byte[24]) addr:0x022af96a
-@2689 kind:data(byte[1]) addr:0x022af984 local
-@2313 kind:data(byte[22]) addr:0x022af985 local
-@2311 kind:data(byte[25]) addr:0x022af99b local
+@2613 kind:data(byte[1]) addr:0x022af984 local
+@2237 kind:data(byte[22]) addr:0x022af985 local
+@2235 kind:data(byte[25]) addr:0x022af99b local
 gApListRowRects kind:data(any) addr:0x022af9b4
 gApListSelectionRects kind:data(any) addr:0x022af9dc
 gApListRowLeftImageIndices kind:data(byte[3]) addr:0x022afa04
@@ -1972,14 +1972,14 @@ gApObjectPositions kind:data(any) addr:0x022afbda
 gApTouchRects kind:data(any) addr:0x022afbf2
 gApSelectionRects kind:data(byte[56]) addr:0x022afc2a
 gApMessageDigitColumns kind:data(any) addr:0x022afc64
-@2508 kind:data(any) addr:0x022afc6c local
-@2412 kind:data(byte[22]) addr:0x022afc70 local
+@2427 kind:data(any) addr:0x022afc6c local
+@2331 kind:data(byte[22]) addr:0x022afc70 local
 gWayMoveTargets kind:data(byte[32]) addr:0x022afc86
 gWayMessageDigitColumns kind:data(any) addr:0x022afca8
 gWayTouchRects kind:data(any) addr:0x022afcb0
 gWaySelectionRects kind:data(any) addr:0x022afcf0
 gConnectParamsTemplate kind:data(any) addr:0x022afd30
-@2144 kind:data(any) addr:0x022afd3c local
+@2068 kind:data(any) addr:0x022afd3c local
 gScrollBarImageIds kind:data(byte[3]) addr:0x022afd48
 gScrollBarLengths kind:data(byte[3]) addr:0x022afd4c
 gOtherElementPrefix kind:data(any) addr:0x022afd50
@@ -1992,8 +1992,8 @@ gMenuPairObjectPositions kind:data(byte[20]) addr:0x022afdc2
 gUsbScanEmptyBssid kind:data(byte[6]) addr:0x022afdd8
 gUsbSsidPrefix kind:data(byte[9]) addr:0x022afde0
 gUsbScanParamTemplate kind:data(any) addr:0x022afdec
-@1603 kind:data(any) addr:0x022afe30 local
-@1605 kind:data(byte[6]) addr:0x022afe34 local
+@1530 kind:data(any) addr:0x022afe30 local
+@1532 kind:data(byte[6]) addr:0x022afe34 local
 gMessageBoxWindowRect kind:data(any) addr:0x022afe3a
 gMessageBoxButtonSlots kind:data(byte[10]) addr:0x022afe42
 gMessageBoxKeyResults kind:data(byte[10]) addr:0x022afe4c
@@ -2016,7 +2016,7 @@ gHttpFormDataHeader kind:data(byte[39]) addr:0x022aff34
 gHttpBinaryHeader kind:data(any) addr:0x022aff5c
 @1389 kind:data(any) addr:0x022affa8 local
 gDownloadBase64Chars kind:data(any) addr:0x022affcc
-@1806 kind:data(byte[13]) addr:0x022b0010 local
+@1739 kind:data(byte[13]) addr:0x022b0010 local
 gDownloadActionCount kind:data(byte[9]) addr:0x022b0020
 gDownloadActionList kind:data(byte[9]) addr:0x022b002c
 gDownloadActionContents kind:data(byte[13]) addr:0x022b0038
@@ -2225,10 +2225,10 @@ sModulus kind:data(any) addr:0x022b1610 local
 @1312 kind:data(any) addr:0x022b1738 local
 @1313 kind:data(any) addr:0x022b175c local
 @2267 kind:data(byte[5]) addr:0x022b177c local
-@1899 kind:data(byte[1]) addr:0x022b1784 local
-@2074 kind:data(byte[18]) addr:0x022b1788 local
-@2075 kind:data(any) addr:0x022b179c local
-@2086 kind:data(byte[5]) addr:0x022b17b0 local
+@1832 kind:data(byte[1]) addr:0x022b1784 local
+@2007 kind:data(byte[18]) addr:0x022b1788 local
+@2008 kind:data(any) addr:0x022b179c local
+@2019 kind:data(byte[5]) addr:0x022b17b0 local
 gItemTypesToFind kind:data(byte[2]) addr:0x022b17b8
 gSocketDescriptor kind:data(any) addr:0x022b17bc
 gReportedState kind:data(any) addr:0x022b17c0
@@ -2316,16 +2316,16 @@ gLanguageBmgNames kind:data(any) addr:0x022b1e44
 @1595 kind:data(byte[22]) addr:0x022b2040 local
 @1596 kind:data(byte[22]) addr:0x022b2058 local
 @2202 kind:data(any) addr:0x022b2070 local
-@1614 kind:data(any) addr:0x022b2084 local
-@1552 kind:data(any) addr:0x022b2098 local
-@1623 kind:data(any) addr:0x022b20ac local
-@1674 kind:data(byte[19]) addr:0x022b20c0 local
-@1642 kind:data(any) addr:0x022b20d4 local
-@2315 kind:data(byte[21]) addr:0x022b20e8 local
-@2316 kind:data(byte[21]) addr:0x022b2100 local
-@2317 kind:data(any) addr:0x022b2118 local
+@1539 kind:data(any) addr:0x022b2084 local
+@1477 kind:data(any) addr:0x022b2098 local
+@1548 kind:data(any) addr:0x022b20ac local
+@1599 kind:data(byte[19]) addr:0x022b20c0 local
+@1567 kind:data(any) addr:0x022b20d4 local
+@2234 kind:data(byte[21]) addr:0x022b20e8 local
+@2235 kind:data(byte[21]) addr:0x022b2100 local
+@2236 kind:data(any) addr:0x022b2118 local
 gAossDoneXb4MultiNscName kind:data(any) addr:0x022b212c
-@2843 kind:data(byte[21]) addr:0x022b2140 local
+@2767 kind:data(byte[21]) addr:0x022b2140 local
 @2538 kind:data(byte[19]) addr:0x022b2158 local
 @2539 kind:data(byte[21]) addr:0x022b216c local
 @2540 kind:data(byte[21]) addr:0x022b2184 local
@@ -2345,38 +2345,38 @@ gEditAddrZeroGroupText kind:data(any) addr:0x022b21c8
 @3599 kind:data(byte[19]) addr:0x022b229c local
 @3759 kind:data(byte[21]) addr:0x022b22b0 local
 @3902 kind:data(any) addr:0x022b22c8 local
-@2206 kind:data(byte[21]) addr:0x022b22d8 local
-@2207 kind:data(byte[21]) addr:0x022b22f0 local
-@2208 kind:data(byte[19]) addr:0x022b2308 local
-@2216 kind:data(any) addr:0x022b231c local
-@2199 kind:data(any) addr:0x022b2330 local
-@2152 kind:data(any) addr:0x022b2344 local
-@2216 kind:data(byte[21]) addr:0x022b2358 local
-@2217 kind:data(byte[21]) addr:0x022b2370 local
-@2218 kind:data(any) addr:0x022b2388 local
-@2258 kind:data(byte[21]) addr:0x022b239c local
-@2259 kind:data(byte[21]) addr:0x022b23b4 local
-@2260 kind:data(any) addr:0x022b23cc local
+@2130 kind:data(byte[21]) addr:0x022b22d8 local
+@2131 kind:data(byte[21]) addr:0x022b22f0 local
+@2132 kind:data(byte[19]) addr:0x022b2308 local
+@2140 kind:data(any) addr:0x022b231c local
+@2123 kind:data(any) addr:0x022b2330 local
+@2076 kind:data(any) addr:0x022b2344 local
+@2140 kind:data(byte[21]) addr:0x022b2358 local
+@2141 kind:data(byte[21]) addr:0x022b2370 local
+@2142 kind:data(any) addr:0x022b2388 local
+@2182 kind:data(byte[21]) addr:0x022b239c local
+@2183 kind:data(byte[21]) addr:0x022b23b4 local
+@2184 kind:data(any) addr:0x022b23cc local
 @2597 kind:data(any) addr:0x022b23e0 local
 @2598 kind:data(byte[21]) addr:0x022b23f4 local
 @2599 kind:data(byte[21]) addr:0x022b240c local
 @2600 kind:data(byte[17]) addr:0x022b2424 local
 @2703 kind:data(byte[21]) addr:0x022b2438 local
-@2560 kind:data(byte[21]) addr:0x022b2450 local
-@2561 kind:data(byte[21]) addr:0x022b2468 local
-@2562 kind:data(byte[18]) addr:0x022b2480 local
+@2479 kind:data(byte[21]) addr:0x022b2450 local
+@2480 kind:data(byte[21]) addr:0x022b2468 local
+@2481 kind:data(byte[18]) addr:0x022b2480 local
 @2497 kind:data(byte[21]) addr:0x022b2494 local
 @2498 kind:data(byte[21]) addr:0x022b24ac local
 @2499 kind:data(any) addr:0x022b24c4 local
 gConnectDoneXb4MultiNscName kind:data(any) addr:0x022b24d8
 gConnectMessageXb4NoneNscName kind:data(any) addr:0x022b24ec
 gUsbDoneXb4MultiNscName kind:data(any) addr:0x022b2500
-@2013 kind:data(byte[21]) addr:0x022b2514 local
-@2014 kind:data(byte[21]) addr:0x022b252c local
-@2015 kind:data(any) addr:0x022b2544 local
-@2137 kind:data(byte[21]) addr:0x022b2558 local
-@2138 kind:data(byte[21]) addr:0x022b2570 local
-@2139 kind:data(byte[18]) addr:0x022b2588 local
+@1937 kind:data(byte[21]) addr:0x022b2514 local
+@1938 kind:data(byte[21]) addr:0x022b252c local
+@1939 kind:data(any) addr:0x022b2544 local
+@2061 kind:data(byte[21]) addr:0x022b2558 local
+@2062 kind:data(byte[21]) addr:0x022b2570 local
+@2063 kind:data(byte[18]) addr:0x022b2588 local
 gAddressTextFormat kind:data(byte[13]) addr:0x022b259c
 gSoundDataSdatName kind:data(any) addr:0x022b25ac
 gMenuPairJtTopNscName kind:data(byte[17]) addr:0x022b25c4
@@ -2438,44 +2438,44 @@ gWhStateNames kind:data(any) addr:0x022b2a64
 @2012 kind:data(byte[50]) addr:0x022b2c14 local
 @2045 kind:data(byte[35]) addr:0x022b2c48 local
 @2046 kind:data(byte[34]) addr:0x022b2c6c local
-@1091 kind:data(byte[21]) addr:0x022b2c90 local
-@1092 kind:data(byte[5]) addr:0x022b2ca8 local
-@1094 kind:data(byte[6]) addr:0x022b2cb0 local
+@1027 kind:data(byte[21]) addr:0x022b2c90 local
+@1028 kind:data(byte[5]) addr:0x022b2ca8 local
+@1030 kind:data(byte[6]) addr:0x022b2cb0 local
 gLzFileSuffix kind:data(byte[3]) addr:0x022b2cb8
 gTextCanvasKcNftrNames kind:data(any) addr:0x022b2cbc
 gTextCanvasNftrNames kind:data(any) addr:0x022b2cc4
 @2455 kind:data(any) addr:0x022b2ccc local
 @2454 kind:data(any) addr:0x022b2cdc local
 @2456 kind:data(any) addr:0x022b2cec local
-@2140 kind:data(any) addr:0x022b2cfc local
-@2141 kind:data(byte[9]) addr:0x022b2d04 local
-@2254 kind:data(byte[15]) addr:0x022b2d10 local
-@2060 kind:data(byte[5]) addr:0x022b2d20 local
-@2061 kind:data(byte[6]) addr:0x022b2d28 local
-@2062 kind:data(byte[6]) addr:0x022b2d30 local
-@2063 kind:data(byte[2]) addr:0x022b2d38 local
-@2064 kind:data(any) addr:0x022b2d3c local
-@2065 kind:data(byte[7]) addr:0x022b2d48 local
-@2066 kind:data(byte[3]) addr:0x022b2d50 local
-@2067 kind:data(byte[3]) addr:0x022b2d54 local
-@2068 kind:data(byte[45]) addr:0x022b2d58 local
-@2069 kind:data(byte[50]) addr:0x022b2d88 local
-@2070 kind:data(byte[17]) addr:0x022b2dbc local
-@2071 kind:data(any) addr:0x022b2dd0 local
-@2072 kind:data(byte[5]) addr:0x022b2dd4 local
-@2073 kind:data(byte[2]) addr:0x022b2ddc local
-@2074 kind:data(byte[2]) addr:0x022b2de0 local
-@2075 kind:data(byte[6]) addr:0x022b2de4 local
-@2076 kind:data(byte[15]) addr:0x022b2dec local
-@2077 kind:data(byte[11]) addr:0x022b2dfc local
-@2078 kind:data(byte[11]) addr:0x022b2e08 local
-@2079 kind:data(byte[18]) addr:0x022b2e14 local
-@2080 kind:data(any) addr:0x022b2e28 local
+@2080 kind:data(any) addr:0x022b2cfc local
+@2081 kind:data(byte[9]) addr:0x022b2d04 local
+@2194 kind:data(byte[15]) addr:0x022b2d10 local
+@2005 kind:data(byte[5]) addr:0x022b2d20 local
+@2006 kind:data(byte[6]) addr:0x022b2d28 local
+@2007 kind:data(byte[6]) addr:0x022b2d30 local
+@2008 kind:data(byte[2]) addr:0x022b2d38 local
+@2009 kind:data(any) addr:0x022b2d3c local
+@2010 kind:data(byte[7]) addr:0x022b2d48 local
+@2011 kind:data(byte[3]) addr:0x022b2d50 local
+@2012 kind:data(byte[3]) addr:0x022b2d54 local
+@2013 kind:data(byte[45]) addr:0x022b2d58 local
+@2014 kind:data(byte[50]) addr:0x022b2d88 local
+@2015 kind:data(byte[17]) addr:0x022b2dbc local
+@2016 kind:data(any) addr:0x022b2dd0 local
+@2017 kind:data(byte[5]) addr:0x022b2dd4 local
+@2018 kind:data(byte[2]) addr:0x022b2ddc local
+@2019 kind:data(byte[2]) addr:0x022b2de0 local
+@2020 kind:data(byte[6]) addr:0x022b2de4 local
+@2021 kind:data(byte[15]) addr:0x022b2dec local
+@2022 kind:data(byte[11]) addr:0x022b2dfc local
+@2023 kind:data(byte[11]) addr:0x022b2e08 local
+@2024 kind:data(byte[18]) addr:0x022b2e14 local
+@2025 kind:data(any) addr:0x022b2e28 local
 gDownloadAuthorityExponent kind:data(any) addr:0x022b2e30
 gDownloadAuthority kind:data(any) addr:0x022b2e34
 gDownloadAuthorityDn kind:data(byte[79]) addr:0x022b2e48
 gDownloadAuthorityModulus kind:data(any) addr:0x022b2e98
-@1878 kind:data(byte[21]) addr:0x022b2f18 local
+@1811 kind:data(byte[21]) addr:0x022b2f18 local
 gDownloadAuthorities kind:data(any) addr:0x022b2f30
 @1747 kind:data(byte[15]) addr:0x022b2f34 local
 @1748 kind:data(byte[9]) addr:0x022b2f44 local

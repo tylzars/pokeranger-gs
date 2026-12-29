@@ -31,10 +31,6 @@ BOOL IsMenuPairObjectsNotSlidingOut(void);
 
 void LoadMenuPairScreenMap(u32 pathIndex);
 
-#ifdef __cplusplus
-}
-#endif
-
 void AdvanceMenuPairObjectSlideIn0(TaskEntry *taskEntry, void *arg);
 void AdvanceMenuPairObjectSlideIn1(TaskEntry *taskEntry, void *arg);
 void AdvanceMenuPairObjectSlideIn2(TaskEntry *taskEntry, void *arg);
@@ -47,3 +43,7 @@ void AdvanceMenuPairObjectSlideOut2(TaskEntry *taskEntry, void *arg);
 void AdvanceMenuPairObjectSlideOut1(TaskEntry *taskEntry, void *arg);
 void AdvanceMenuPairObjectSlideOut0(TaskEntry *taskEntry, void *arg);
 void AdvanceUploadMenuPairScreenMap(TaskEntry *task, void *arg);
+
+#ifdef __cplusplus
+}
+#endif

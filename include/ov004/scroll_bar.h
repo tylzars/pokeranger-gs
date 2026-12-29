@@ -4,6 +4,10 @@
 #include "ov004/rect.h"
 #include "System/types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // A scroll bar: its screen object, step task, position, drag start, track length, size, thumb offset, state, event of
 // the last step and input flag.
 typedef struct ScrollBar {
@@ -24,16 +28,8 @@ typedef struct ScrollBar {
 
 extern ScrollBar *gScrollBar;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u8 GetScrollBarOffset(void);
 u8 GetScrollBarEvent(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 void CreateScrollBar(s32 sizeIndex, s32 trackLength, u16 positionX, u16 positionY, s32 offset);
 void ReleaseScrollBar(void);
@@ -42,14 +38,8 @@ void PlaceScrollBarWrapper(s32 offset);
 
 extern const u8 gScrollBarLengths[];
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void AdvanceScrollBarDrag(void);
 void MoveScrollBarToTouch(void);
-#ifdef __cplusplus
-}
-#endif
 
 // Parts of the bar that can be touched, as returned by GetPressedScrollBarPart (0 = none).
 enum {
@@ -59,16 +49,8 @@ enum {
     SCROLL_BAR_PART_TRACK,
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 int GetPressedScrollBarPart(void);
 int GetTouchedScrollBarArrow(int unusedArg);
-
-#ifdef __cplusplus
-}
-#endif
 
 // Values of ScrollBar.mState; the two hold states have the value of the arrow part being held.
 enum {
@@ -89,10 +71,6 @@ enum {
     SCROLL_BAR_EVENT_ARROW_DOWN_RELEASED,
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void EnableScrollBarInput(void);
 void DisableScrollBarInput(void);
 void AdvanceScrollBar(TaskEntry *task, void *arg);
@@ -103,17 +81,9 @@ void GetScrollBarPartRect(s32 part, Rect *rect);
 
 void PlaceScrollBar(s32 offset);
 
-#ifdef __cplusplus
-}
-#endif
-
 // The two largest scroll bar offsets: the smaller one for a short list.
 #define SCROLL_BAR_OFFSET_MAX_SMALL 0x1f
 #define SCROLL_BAR_OFFSET_MAX_LARGE 0x37
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 s32 GetStringLengthWithLimit(const u8 *bytes, s32 limit);
 

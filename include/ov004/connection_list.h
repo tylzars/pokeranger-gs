@@ -3,6 +3,10 @@
 #include "ov004/edit_keyboard.h"
 #include "ov004/rect.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct ApScreen;
 struct ApState;
 // Values of gApState.mSelectedIndex (the three entries, the multi button and the reset button of each entry) and, for
@@ -40,26 +44,13 @@ extern const u8 gApEntryImageIds[];
 extern const struct ObjectPosition gApObjectPositions[];
 extern struct ApState gApState;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void CreateAp(void);
-#ifdef __cplusplus
-}
-#endif
 void LoadApFilesAndSetBgCnt(void);
 void CreateApEntryObjects(void);
 void StartApFadeIn(void);
 void UpdateApFadeIn(void);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 void UpdateApButtonsIn(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 extern const Rect gApTouchRects[];
 extern const Rect gApSelectionRects[7];
@@ -79,3 +70,7 @@ void SetApSelectedButtonImage(void);
 void UpdateApMessageResult(void);
 void UpdateApMessageClose(void);
 void RequestApSelectionPalette(void);
+
+#ifdef __cplusplus
+}
+#endif

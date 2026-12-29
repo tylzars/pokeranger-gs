@@ -2,6 +2,10 @@
 
 #include "System/types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef union ModeAndFlags {
     /* 00 */ u32 mValue;
     struct {
@@ -9,10 +13,6 @@ typedef union ModeAndFlags {
         u32 mFlags : 28;
     } mBits;
 } ModeAndFlags;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 extern u8 gLanguageIndex;
 extern u8 gQuitFlag;

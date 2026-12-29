@@ -4,16 +4,16 @@
 #include "ov004/ap_scan.h"
 #include "System/types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct NvramPages;
 
 struct NvramPages {
     /* 000 */ ApPage mPages[5];
     /* 500 */ u16 mCrcTable[0x100];
 };
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 extern const u8 DWCi_SETTING_NONE[];
 
