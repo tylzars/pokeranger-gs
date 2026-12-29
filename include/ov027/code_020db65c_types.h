@@ -5,7 +5,7 @@ struct ObjFiles;
 #include "types.h"
 #include "main/code_020179ac.h"
 #include "ov027/code_020df994.h"
-#include "main/code_0200ce30.h"
+#include "Graphics/DLChainProcessorRelease.h"
 struct BackupManager;
 
 class CActor;

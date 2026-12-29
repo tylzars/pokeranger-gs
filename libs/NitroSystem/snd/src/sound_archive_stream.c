@@ -1,5 +1,5 @@
 #include "sound_archive_stream.h"
-#include "code_0206ffa0.h"
+#include "sound_stream_command_free.h"
 #include "processor_interrupt_flags_and_halt.h"
 
 void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player) {

@@ -1,0 +1,522 @@
+#include "RangerNet/LinkChannelSearch.h"
+#include "code_02085380.h"
+#include "RangerNet/WirelessLink.h"
+#include "ov027/code_020da180.h"
+#include "dispersion_scan_period.h"
+#include "code_020da500.h"
+#include "code_020846d0.h"
+#include "low_entropy_data_and_halt.h"
+#include "RangerNet/SendBinSender.h"
+#include "cache_flush_and_invalidate.h"
+#include "link_packet_and_requests.h"
+#include "RangerNet/LinkBeaconTags.h"
+#include "code_020da510.h"
+
+struct LinkMember *DisconnectLinkMember(s32 aid) {
+    struct LinkMember *member = GetChildTable()->mMembers;
+
+    if (member->mMacAddressTail != 0 && aid == member->mAid) {
+        member->mNoticeReceived = 0;
+        member->mConnected = 0;
+    }
+    return member;
+}
+
+s32 TakeNextLinkChannel(void) {
+    struct LinkParentWork *work;
+    s32 mask;
+
+    work = GetChildTable();
+    mask = work->mChannelMask;
+    if ((mask & 1) != 0) {
+        work->mChannelMask = mask & ~1;
+        return 1;
+    }
+    if ((mask & 0x40) != 0) {
+        work->mChannelMask = mask & ~0x40;
+        return 7;
+    }
+    if (!((mask & 0x1000) == 0)) {
+        work->mChannelMask = mask & ~0x1000;
+        return 0xd;
+    }
+    return 0;
+}
+
+BOOL InitLinkChannelSearch(void) {
+    struct LinkParentWork *work;
+    s32 mask;
+
+    work = (GetChildTable());
+    work->mStatus = LINK_PARENT_STATUS_STARTING;
+    work->mChannelMask = WM_GetAllowedChannel();
+    mask = work->mChannelMask;
+    if (mask == 0 || mask == 0x8000) {
+        return FALSE;
+    }
+    work->mLowestBusyRatio = LINK_BUSY_RATIO_NONE;
+    work->mBestChannel = 0;
+    return TRUE;
+}
+
+s32 SetLinkBeaconAndTgid(void) {
+    ParentParameter *param;
+    s32 tgid;
+
+    param = GetLinkParentParameter();
+    param->mBeaconPeriod = WM_GetDispersionBeaconPeriod();
+    tgid = WM_GetNextTgid();
+    param->mTgid = tgid;
+    return tgid;
+}
+
+s32 InitLinkScanParam(void) {
+    ScanParam *param;
+
+    param = GetScanParameter();
+    param->mScanBuf = GetBeaconBuffer();
+    param->mChannel = GetLinkParentParameter()->mChannel;
+    param->mMaxChannelTime = WM_GetDispersionScanPeriod();
+    param->mBssid[0] = 0xff;
+    param->mBssid[1] = 0xff;
+    param->mBssid[2] = 0xff;
+    param->mBssid[3] = 0xff;
+    param->mBssid[4] = 0xff;
+    param->mBssid[5] = 0xff;
+    return 0xff;
+}
+
+s32 SetNextLinkScanChannel(void) {
+    ScanParam *param;
+    s32 mask;
+    s32 i;
+    s32 bit;
+    s32 next;
+    s32 channel;
+
+    param = GetScanParameter();
+    mask = WM_GetAllowedChannel();
+    if (mask == 0) {
+        return mask;
+    }
+    i = 0;
+    bit = param->mChannel;
+    do {
+        if ((mask & (1 << bit % 0x10)) != 0) {
+            next = param->mChannel + i;
+            channel = next % 0x10 + 1;
+            param->mChannel = channel;
+            return channel;
+        }
+        i++;
+        bit++;
+    } while (i < 0x10);
+    return mask;
+}
+
+void LinkIndicationCallback(WirelessMessage *message) {
+    s32 resultCode;
+
+    NopLinkState(message->mState);
+    resultCode = message->mResultCode;
+    if (resultCode != WIRELESS_RESULT_PIPE_ERROR) {
+        return;
+    }
+    NopLinkError(resultCode);
+    ResetLinkOnError();
+}
+
+void LinkSetDataCallback(WirelessMessage *message) {
+    s32 resultCode;
+
+    NopLinkState(message->mReplyState);
+    resultCode = message->mResultCode;
+    if (resultCode == 0) {
+        return;
+    }
+    NopLinkError(resultCode);
+}
+
+void EnableLinkCallback(WirelessMessage *message) {
+    s32 resultCode;
+
+    resultCode = message->mResultCode;
+    if (resultCode == 0) {
+        SetWirelessState(LINK_STATE_ENABLED);
+        if (DWCi_GetConnectionAID() == LINK_STATE_ENDED) {
+            RequestLinkDisable();
+            SetWirelessState(LINK_STATE_ENABLED);
+            return;
+        }
+        if (RequestLinkPowerOn() != 0) {
+            return;
+        }
+        RequestLinkDisable();
+        SetWirelessState(LINK_STATE_ENABLED);
+        return;
+    }
+    NopLinkError(resultCode);
+    RequestLinkDisable();
+}
+
+void DisableLinkCallback(WirelessMessage *message) {
+    s32 resultCode;
+
+    resultCode = message->mResultCode;
+    if (resultCode == 0) {
+        if (DWCi_GetConnectionAID() == LINK_STATE_ENDED) {
+            WM_Finish();
+            SetWirelessState(LINK_STATE_ENDED);
+            SetWirelessFinished(TRUE);
+            return;
+        }
+        SetWirelessState(LINK_STATE_DISABLED);
+        return;
+    }
+    NopLinkError(resultCode);
+    SetWirelessState(LINK_STATE_ERROR);
+    OS_Terminate();
+}
+
+void MeasureLinkChannelCallback(WirelessMessage *message) {
+    s32 resultCode;
+    struct LinkParentWork *work;
+    s32 busyRatio;
+    s32 lowestRatio;
+    s32 channel;
+
+    resultCode = message->mResultCode;
+    if (resultCode == 0) {
+        work = GetChildTable();
+        busyRatio = message->mBusyRatio;
+        lowestRatio = work->mLowestBusyRatio;
+        if (lowestRatio > busyRatio) {
+            work->mLowestBusyRatio = busyRatio;
+            work->mBestChannel = message->mReplyState;
+        }
+        channel = TakeNextLinkChannel();
+        if (channel != 0) {
+            if (RequestLinkMeasureChannel(channel) != 0) {
+                return;
+            }
+            ResetLinkOnError();
+            return;
+        }
+        if (work->mLowestBusyRatio < LINK_BUSY_RATIO_NONE) {
+            SetLinkBeaconAndTgid();
+            if (RequestLinkSetParentParameter() != 0) {
+                return;
+            }
+            ResetLinkOnError();
+            return;
+        }
+        ResetLinkOnError();
+        return;
+    }
+    NopLinkError(resultCode);
+    ResetLinkOnError();
+}
+
+void LinkParentParameterCallback(WirelessMessage *message) {
+    s32 resultCode;
+
+    resultCode = message->mResultCode;
+    if (resultCode == 0) {
+        if (ResetLinkIfEndRequested() != FALSE) {
+            return;
+        }
+        if (RequestLinkStartParent() != 0) {
+            return;
+        }
+        ResetLinkOnError();
+        return;
+    }
+    NopLinkError(resultCode);
+    ResetLinkOnError();
+}
+
+// The tag a child sends along when it connects
+struct LinkTagWords {
+    /* 0 */ u32 mMagic : 8;
+    /* 1 */ u32 mVersion : 4;
+    /* 1 */ u32 mRest : 20;
+    /* 4 */ u32 mMatchIdWord;
+};
+
+struct MacAddressTail {
+    u32 mValue;
+};
+
+struct MacAddressHead {
+    u16 mValue;
+};
+
+static inline struct MacAddressTail GetMacAddressTail(u8 *macAddress) {
+    struct MacAddressTail tail;
+
+    tail.mValue = ReadMacAddressTail(macAddress);
+    return tail;
+}
+
+static inline struct MacAddressHead GetMacAddressHead(u8 *macAddress) {
+    struct MacAddressHead head;
+
+    head.mValue = ReadMacAddressHead(macAddress);
+    return head;
+}
+
+void StartLinkParentCallback(struct WirelessMessage *message) {
+    struct LinkParentWork *work;
+    struct LinkMember *members;
+    struct MacAddressTail tail;
+    struct MacAddressHead head;
+    s32 i;
+    u32 memberTail;
+
+    NopLinkState(message->mReplyState);
+    if (message->mResultCode == 0) {
+        work = GetChildTable();
+        SetWirelessState(LINK_STATE_PARENT_STARTED);
+        if (ResetLinkIfEndRequested() != FALSE) {
+            return;
+        }
+        if (work->mStatus == LINK_PARENT_STATUS_STARTING) {
+            work->mStatus = LINK_PARENT_STATUS_STARTED;
+        }
+        switch (message->mReplyState) {
+            case RANGER_NET_LINK_EVENT_PARENT_STARTED:
+                if (RequestLinkStartMP() == 0) {
+                    ResetLinkOnError();
+                    return;
+                }
+                SetOwnAid(0);
+                return;
+            case 2:
+                break;
+            case RANGER_NET_LINK_EVENT_CONNECTED:
+                GetChildTable();
+                NopLinkParentEvent();
+                if (work->mStatus != LINK_PARENT_STATUS_STARTED) {
+                    return;
+                }
+                if (GetLinkTagProtocolId() != ((struct LinkTagWords *) message->mPeerBytes)->mMagic) {
+                    return;
+                }
+                if (GetLinkTagVersion() < ((struct LinkTagWords *) message->mPeerBytes)->mVersion) {
+                    return;
+                }
+                if (GetGameTagMatchId() != ((struct LinkTagWords *) message->mPeerBytes)->mMatchIdWord >> 0x10) {
+                    return;
+                }
+                members = GetChildTable()->mMembers;
+                tail = GetMacAddressTail(message->mMacAddress);
+                head = GetMacAddressHead(message->mMacAddress);
+                for (i = 0; i < 1; i++) {
+                    memberTail = members[i].mMacAddressTail;
+                    if (memberTail == tail.mValue) {
+                        members[i].mAid = message->mConnectedAid;
+                        members[i].mConnected = 1;
+                        return;
+                    }
+                    if (members[i].mMacAddressTail == 0) {
+                        members[i].mMacAddressTail = tail.mValue;
+                        members[i].mMacAddressHead = head.mValue;
+                        members[i].mAid = message->mConnectedAid;
+                        members[i].mConnected = 1;
+                        return;
+                    }
+                }
+                return;
+            case RANGER_NET_LINK_EVENT_DISCONNECTED:
+                DisconnectLinkMember(message->mConnectedAid);
+                return;
+        }
+        return;
+    }
+    NopLinkError(message->mResultCode);
+    ResetLinkOnError();
+}
+
+BOOL AddFoundParent(WirelessMessage *message, LinkBssDesc *bssDesc) {
+    struct LinkChildWork *work;
+    struct MacAddressTail tail;
+    struct MacAddressHead head;
+    s32 i;
+    struct FoundParent *parent;
+
+    work = GetParentTable();
+    tail = GetMacAddressTail(bssDesc->mBssid);
+    head = GetMacAddressHead(bssDesc->mBssid);
+    for (i = 0; i < 1; i++) {
+        parent = &work->mParents[i];
+        if (parent->mMacAddressTail == tail.mValue && parent->mMacAddressHead == head.mValue) {
+            return TRUE;
+        }
+        if (work->mParents[i].mMacAddressTail == 0) {
+            work->mParents[i].mMacAddressTail = tail.mValue;
+            work->mParents[i].mFirstWords = bssDesc->mFirstWords;
+            work->mParents[i].mSecondWords = bssDesc->mSecondWords;
+            work->mParents[i].mMacAddressHead = head.mValue;
+            work->mParents[i].mAid = message->mAid;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void ScanNextLinkChannel(void) {
+    SetNextLinkScanChannel();
+    if (RequestLinkStartScan() != 0) {
+        return;
+    }
+    ResetLinkOnError();
+}
+
+BOOL ProcessLinkScanResult(WirelessMessage *message) {
+    struct LinkBssDesc *bssDesc;
+    struct LinkChildWork *work;
+    s32 found;
+    s32 i;
+    struct FoundParent *parent;
+    struct LinkChildWork *childWork;
+    s32 resultCount;
+
+    bssDesc = GetBeaconBuffer();
+    work = GetParentTable();
+    if (ResetLinkIfEndRequested() != FALSE) {
+        return TRUE;
+    }
+    found = 0;
+    i = 0;
+    parent = work->mParents;
+    for (; i < 1; i++) {
+        if (parent->mMacAddressTail != 0) {
+            found = 1;
+            break;
+        }
+        parent++;
+    }
+    if (found != 0 && work->mScanTimer == 0) {
+        if (RequestLinkEndScan() == 0) {
+            ResetLinkOnError();
+        }
+        return TRUE;
+    }
+    DC_InvalidateRange(bssDesc, 0xc0);
+    GetParentTable();
+    NopLinkScanResult();
+    if (message->mGameInfoLength >= 8 && bssDesc->mGgid == GetWirelessGgid() &&
+        GetLinkTagProtocolId() == bssDesc->mFixedHeader.mMagic &&
+        GetLinkTagVersion() >= bssDesc->mFixedHeader.mVersion &&
+        GetGameTagMatchId() == bssDesc->mCallerHeader.mMatchId) {
+        if (AddFoundParent(message, bssDesc) != FALSE) {
+            childWork = GetParentTable();
+            resultCount = childWork->mAcceptedResultCount + 1;
+            childWork->mAcceptedResultCount = resultCount;
+            if ((u32) (resultCount & 0xff) > 0x1c && RequestLinkEndScan() == 0) {
+                ResetLinkOnError();
+                return TRUE;
+            }
+        } else {
+            if (RequestLinkEndScan() == 0) {
+                ResetLinkOnError();
+            }
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void StartLinkScanCallback(WirelessMessage *callbackArg) {
+    WirelessMessage *message = callbackArg;
+
+    NopLinkState(message->mReplyState);
+    if (message->mResultCode == 0) {
+        InvalidateLinkScanBuffer(GetBeaconBuffer());
+        SetWirelessState(LINK_STATE_SCANNING);
+        if (ResetLinkIfEndRequested() != FALSE) {
+            return;
+        }
+        if (GetWirelessRole() == LINK_ROLE_CHILD) {
+            GetParentTable()->mStatus = LINK_CHILD_STATUS_SCANNING;
+        }
+        switch (message->mReplyState) {
+            case RANGER_NET_LINK_EVENT_PARENT_FOUND:
+                if (ProcessLinkScanResult(message) != FALSE) {
+                    return;
+                }
+            case RANGER_NET_LINK_EVENT_PARENT_NOT_FOUND:
+                ScanNextLinkChannel();
+                return;
+            default:
+                NopLinkError(message->mResultCode);
+                ResetLinkOnError();
+                return;
+        }
+    }
+    NopLinkError(message->mResultCode);
+    ResetLinkOnError();
+}
+
+void EndLinkScanCallback(WirelessMessage *message) {
+    s32 resultCode;
+
+    resultCode = message->mResultCode;
+    if (resultCode == 0) {
+        SetWirelessState(LINK_STATE_SCAN_ENDED);
+        if (ResetLinkIfEndRequested() != FALSE) {
+            return;
+        }
+        if (GetWirelessRole() != LINK_ROLE_CHILD) {
+            return;
+        }
+        if (GetParentTable()->mStatus != LINK_CHILD_STATUS_CONNECT) {
+            return;
+        }
+        if (RequestLinkConnect() == 0) {
+            ResetLinkOnError();
+            return;
+        }
+        SetWirelessState(LINK_STATE_REQUEST_SENT);
+        return;
+    }
+    NopLinkError(resultCode);
+    ResetLinkOnError();
+}
+
+void ConnectLinkCallback(WirelessMessage *message) {
+    NopLinkState(message->mReplyState);
+    if (message->mResultCode == 0) {
+        SetWirelessState(LINK_STATE_CONNECT_STARTED);
+        if (ResetLinkIfEndRequested() != FALSE) {
+            return;
+        }
+        switch (message->mReplyState) {
+            case 6:
+                break;
+            case RANGER_NET_LINK_EVENT_CONNECTED:
+                SetOwnAid(message->mOwnAid);
+                SetWirelessConnected(TRUE);
+                SetWirelessWasDisconnected(FALSE);
+                if (RequestLinkStartMP() == 0) {
+                    ResetLinkOnError();
+                }
+                return;
+            case 8:
+                break;
+            case RANGER_NET_LINK_EVENT_DISCONNECTED:
+                if (IsWirelessConnected() != FALSE) {
+                    SetWirelessWasDisconnected(TRUE);
+                }
+                SetWirelessConnected(FALSE);
+                return;
+            default:
+                NopLinkError(message->mResultCode);
+                ResetLinkOnError();
+                return;
+        }
+    } else {
+        NopLinkError(message->mResultCode);
+        ResetLinkOnError();
+    }
+}

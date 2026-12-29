@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-#include "main/code_0202b3ec.h"
+#include "EnvEffect/EnvEffectEncounter.h"
 
 extern s32 gRunawaySettings[2];

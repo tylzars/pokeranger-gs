@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02069f44.h"
-#include "code_02070e08.h"
+#include "cell_data_unpack.h"
+#include "matrix_2x2_scale_apply.h"
 
 // One OAM entry; the cell code writes the three attribute halfwords.
 typedef struct GXOamAttr {

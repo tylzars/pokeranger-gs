@@ -1,8 +1,8 @@
 #include "os_reset.h"
-#include "code_02076b18.h"
-#include "code_020792f0.h"
-#include "code_0207b828.h"
-#include "code_0207b834.h"
+#include "shared_lock_init.h"
+#include "low_entropy_data_and_halt.h"
+#include "pxi_library_init.h"
+#include "arm_fifo_messaging.h"
 
 struct OSResetState sResetState;
 

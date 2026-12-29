@@ -1,7 +1,7 @@
 #include "overlay_rom_loader.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_0207d8a8.h"
-#include "code_02079d64.h"
+#include "rom_archive_init_and_callbacks.h"
+#include "cpu_byte_fill_copy.h"
 
 // Invalidates the caches over the overlay and zeroes its uninitialized part.
 void FS_ClearOverlayImage(FSOverlayInfo *info) {

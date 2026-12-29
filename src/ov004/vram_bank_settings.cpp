@@ -1,7 +1,7 @@
 #include "ov004/edit.h"
 #include "ov004/vram_bank_settings.h"
 #include "graphics_hardware_startup.h"
-#include "code_02079c48.h"
+#include "processor_copy_and_fill_loops.h"
 
 extern "C" {
 

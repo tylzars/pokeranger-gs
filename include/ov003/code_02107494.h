@@ -1,10 +1,10 @@
 #pragma once
 
-#include "code_020788a0.h"
+#include "tick_counter_timer_reservation.h"
 #include "unk_plain_types.h"
 #include "main/code_02006cf8.h"
-#include "main/code_0200fbcc.h"
-#include "ov003/code_020feb94.h"
+#include "Actor/ActorDataCreate.h"
+#include "Commu/Capture/CommuCaptureContext.h"
 
 class IDrawableListener;
 struct LoadedMessageFile;

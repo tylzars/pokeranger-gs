@@ -5,7 +5,7 @@
     .bss        start:0x020d2560 end:0x020d2560 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov007/code_020d00c0_ov007.cpp:
+src/Sign/SignScene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d23e0
     .rodata     start:0x020d23e0 end:0x020d24cc

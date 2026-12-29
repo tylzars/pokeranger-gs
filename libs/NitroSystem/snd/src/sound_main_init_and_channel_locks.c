@@ -1,8 +1,8 @@
 #include "sound_main_init_and_channel_locks.h"
-#include "code_0206ce60.h"
-#include "code_0206d9e4.h"
-#include "code_0207a7c0.h"
-#include "code_0207aaf8.h"
+#include "sound_player_main_and_allocation.h"
+#include "sound_capture_effect.h"
+#include "track_and_channel_commands.h"
+#include "sound_command_queue.h"
 #include "sound_archive_stream_player.h"
 
 void NNS_SndMain(void) {

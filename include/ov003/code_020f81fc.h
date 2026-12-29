@@ -1,9 +1,9 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "main/code_02006ae4.h"
-#include "main/code_0200ab40.h"
-#include "main/code_02008470.h"
+#include "Message/OBJText.h"
+#include "Graphics/ObjFiles.h"
+#include "Message/TextFont.h"
 
 class CCapturePichuSupport;
 

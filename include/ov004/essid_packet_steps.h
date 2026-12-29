@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "access_point_search.h"
-#include "code_0229fcb8.h"
-#include "code_022a0224.h"
+#include "descriptor_create_bind_connect.h"
+#include "socket_poll_and_ssl_setting.h"
 
 #define AOSS_STATUS_RETRY 0
 #define AOSS_STATUS_SUCCEEDED 1

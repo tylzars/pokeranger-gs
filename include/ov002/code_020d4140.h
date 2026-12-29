@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_0200b4c0.h"
+#include "Graphics/OamBuffer.h"
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020ffa8c.h"
 #include "ov002/code_02105590.h"

@@ -3,7 +3,7 @@
 class CTextureBase;
 
 class CActorEffect;
-#include "main/code_0200fbcc.h"
+#include "Actor/ActorDataCreate.h"
 
 class CFieldCompanionState;
 struct PokeParam;

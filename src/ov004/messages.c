@@ -1,6 +1,6 @@
 #include "ov004/messages.h"
 #include "ov004/exp_heap.h"
-#include "ov004/code_02295cb8.h"
+#include "ov004/load_file.h"
 #include "ov004/pointer_stack.h"
 
 void InitMessagesPool(void) {

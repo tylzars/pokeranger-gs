@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020646d4.h"
+#include "Script/TutorialSyscalls.h"
 #include "main/code_02010000.h"
 #include "fixed_arctangent.h"
 

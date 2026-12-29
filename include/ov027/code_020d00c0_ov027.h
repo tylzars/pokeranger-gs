@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d05fc.h"
+#include "beacon_radio_start.h"
 
 extern u8 gParentGgidMismatchFormat[];
 extern struct BeaconDownloadControl gBeaconDownloadControl;

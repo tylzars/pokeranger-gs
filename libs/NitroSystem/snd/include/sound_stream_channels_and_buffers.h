@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020680f0.h"
+#include "linked_list_add_remove_and_walk.h"
 #include "sound_stream_control.h"
 
 #ifdef __cplusplus

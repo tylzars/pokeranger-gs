@@ -6,13 +6,13 @@
     .bss        start:0x020d9460 end:0x020db4a0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov023/code_020d00c0_ov023.cpp:
+src/Water/WaterScene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d0690
     .data       start:0x020d8b80 end:0x020d8c0c
 
 // provisional: file name and boundaries
-src/ov023/code_020d0690.cpp:
+src/Water/WaterContext.cpp:
     complete
     .text       start:0x020d0690 end:0x020d10d0
     .init       start:0x020d88b4 end:0x020d89cc
@@ -22,18 +22,18 @@ src/ov023/code_020d0690.cpp:
     .bss        start:0x020d9460 end:0x020daf94
 
 // provisional: file name and boundaries
-src/ov023/code_020d1050.cpp:
+src/Water/WaterColorFilter.cpp:
     complete
     .text       start:0x020d10d0 end:0x020d12d8
     .data       start:0x020d8c48 end:0x020d8e04
 
 // provisional: file name and boundaries
-src/ov023/code_020d12d8.cpp:
+src/Water/WaterSyscalls.cpp:
     complete
     .text       start:0x020d12d8 end:0x020d1a58
 
 // provisional: file name and boundaries
-src/ov023/code_020d1a58.cpp:
+src/Water/WaterEnemyAndPlayerSyscalls.cpp:
     complete
     .text       start:0x020d1a58 end:0x020d2644
     .init       start:0x020d89cc end:0x020d89e0
@@ -42,7 +42,7 @@ src/ov023/code_020d1a58.cpp:
     .bss        start:0x020daf94 end:0x020dafcc
 
 // provisional: file name and boundaries
-src/ov023/code_020d2644.cpp:
+src/Water/WaterEventState.cpp:
     complete
     .text       start:0x020d2644 end:0x020d2768
     .init       start:0x020d89e0 end:0x020d8a0c
@@ -51,7 +51,7 @@ src/ov023/code_020d2644.cpp:
     .bss        start:0x020dafcc end:0x020dafdc
 
 // provisional: file name and boundaries
-src/ov023/code_020d2768.cpp:
+src/Water/WaterInfoState.cpp:
     complete
     .text       start:0x020d2768 end:0x020d301c
     .init       start:0x020d8a0c end:0x020d8a38
@@ -60,7 +60,7 @@ src/ov023/code_020d2768.cpp:
     .bss        start:0x020dafdc end:0x020db264
 
 // provisional: file name and boundaries
-src/ov023/code_020d301c.cpp:
+src/Water/WaterGameOverState.cpp:
     complete
     .text       start:0x020d301c end:0x020d3380
     .init       start:0x020d8a38 end:0x020d8a64
@@ -69,7 +69,7 @@ src/ov023/code_020d301c.cpp:
     .bss        start:0x020db264 end:0x020db2c8
 
 // provisional: file name and boundaries
-src/ov023/code_020d3380.cpp:
+src/Water/WaterEnemyObjectManage.cpp:
     complete
     .text       start:0x020d3380 end:0x020d35a8
     .init       start:0x020d8a64 end:0x020d8ac4
@@ -78,13 +78,13 @@ src/ov023/code_020d3380.cpp:
     .bss        start:0x020db2c8 end:0x020db2ec
 
 // provisional: file name and boundaries
-src/ov023/code_020d35a8.cpp:
+src/Water/WaterEnemyObject.cpp:
     complete
     .text       start:0x020d35a8 end:0x020d4068
     .data       start:0x020d8f6c end:0x020d9008
 
 // provisional: file name and boundaries
-src/ov023/code_020d4068.cpp:
+src/Water/WaterShotObjectManage.cpp:
     complete
     .text       start:0x020d4068 end:0x020d4660
     .init       start:0x020d8ac4 end:0x020d8af0
@@ -93,49 +93,49 @@ src/ov023/code_020d4068.cpp:
     .bss        start:0x020db2ec end:0x020db474
 
 // provisional: file name and boundaries
-src/ov023/code_020d4660.cpp:
+src/Water/WaterShotObject.cpp:
     complete
     .text       start:0x020d4660 end:0x020d4d58
     .data       start:0x020d905c end:0x020d90f4
 
 // provisional: file name and boundaries
-src/ov023/code_020d4d3c.cpp:
+src/Water/WaterLaser.cpp:
     complete
     .text       start:0x020d4d58 end:0x020d5a38
     .data       start:0x020d90f4 end:0x020d9170
 
 // provisional: file name and boundaries
-src/ov023/code_020d5a38.cpp:
+src/Water/WaterActor.cpp:
     complete
     .text       start:0x020d5a38 end:0x020d5ed8
     .data       start:0x020d9170 end:0x020d9210
 
 // provisional: file name and boundaries
-src/ov023/code_020d5ed8.cpp:
+src/Water/WaterBackground.cpp:
     complete
     .text       start:0x020d5ed8 end:0x020d641c
     .rodata     start:0x020d8884 end:0x020d88b4
 
 // provisional: file name and boundaries
-src/ov023/code_020d641c_ov023.cpp:
+src/Water/WaterPlayer.cpp:
     complete
     .text       start:0x020d641c end:0x020d734c
     .data       start:0x020d9210 end:0x020d928c
 
 // provisional: file name and boundaries
-src/ov023/code_020d734c.cpp:
+src/Water/WaterPlayerControl.cpp:
     complete
     .text       start:0x020d734c end:0x020d7564
     .data       start:0x020d928c end:0x020d92b8
 
 // provisional: file name and boundaries
-src/ov023/code_020d7564.cpp:
+src/Water/WaterGauge.cpp:
     complete
     .text       start:0x020d7564 end:0x020d789c
     .data       start:0x020d92b8 end:0x020d92ec
 
 // provisional: file name and boundaries
-src/ov023/code_020d789c.cpp:
+src/Water/WaterEnvEffectManage.cpp:
     complete
     .text       start:0x020d789c end:0x020d7d58
     .init       start:0x020d8af0 end:0x020d8b4c
@@ -144,13 +144,13 @@ src/ov023/code_020d789c.cpp:
     .bss        start:0x020db474 end:0x020db4a0
 
 // provisional: file name and boundaries
-src/ov023/code_020d7d58.cpp:
+src/Water/WaterEnvEffect.cpp:
     complete
     .text       start:0x020d7d58 end:0x020d7ec0
     .data       start:0x020d933c end:0x020d93bc
 
 // provisional: file name and boundaries
-src/ov023/code_020d7ec0.cpp:
+src/Water/WaterUpper.cpp:
     complete
     .text       start:0x020d7ec0 end:0x020d8878
     .data       start:0x020d93bc end:0x020d9460

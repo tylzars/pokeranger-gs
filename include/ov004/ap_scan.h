@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02084568.h"
-#include "code_022ab20c.h"
+#include "card_removal_handling.h"
+#include "wireless_indication_callback.h"
 #include "wireless_connection_manager.h"
 
 #define AP_CAPA_LEVEL_UNSUPPORTED 2

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov027/code_020d949c.h"
+#include "RangerNet/LinkCallbacks.h"
 #include "multiboot_communication.h"
 
 struct LinkMember;

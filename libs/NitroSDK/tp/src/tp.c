@@ -1,7 +1,7 @@
 #include "tp.h"
-#include "code_020792f0.h"
-#include "code_0207b828.h"
-#include "code_0207f5cc.h"
+#include "low_entropy_data_and_halt.h"
+#include "pxi_library_init.h"
+#include "touch_panel_calibration_and_sampling.h"
 #include "processor_interrupt_flags_and_halt.h"
 
 TPWork gTouchPanelState;

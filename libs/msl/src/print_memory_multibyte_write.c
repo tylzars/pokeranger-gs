@@ -1,9 +1,9 @@
 #include "print_memory_multibyte_write.h"
-#include "code_020939f0.h"
+#include "exception_table_lookup.h"
 #include "swi_runtime_support.h"
 #include "swi_runtime_support_3.h"
 #include "stream_write_and_wide_string_conversion.h"
-#include "code_02090620.h"
+#include "formatted_print_to_buffer_and_stream.h"
 
 u8 gStdinBuffer[0x100];
 u8 gStdoutBuffer[0x100];

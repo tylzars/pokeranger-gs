@@ -1,12 +1,12 @@
 #include "ov004/exp_heap.h"
 #include "ov004/rect.h"
-#include "code_02079d64.h"
-#include "code_0207699c.h"
+#include "cpu_byte_fill_copy.h"
+#include "interrupt_callbacks_and_enable_mask.h"
 #include "os_interrupt.h"
-#include "code_020687f4.h"
-#include "code_0206891c.h"
-#include "code_02068928.h"
-#include "code_020792f0.h"
+#include "expanded_heap_create_and_recycle.h"
+#include "expanded_heap_destroy.h"
+#include "expanded_heap_block_allocation.h"
+#include "low_entropy_data_and_halt.h"
 
 void CreateExpHeapOverBuffer(void *buffer) {
     MI_CpuFill8(buffer, 0, EXP_HEAP_BYTES);

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02000b98.h"
+#include "System/NitroStartUp.h"
 
 // Values of KeyInput.mSourceKind.
 #define KEY_SOURCE_PAD 0

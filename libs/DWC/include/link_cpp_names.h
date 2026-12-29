@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020858dc.h"
+#include "wireless_state_connection_and_data_requests.h"
 #include "multiboot_communication.h"
 
 struct WirelessMessage;

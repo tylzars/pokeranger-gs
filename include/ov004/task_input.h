@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ov004/rect.h"
-#include "code_020766f0.h"
+#include "interrupt_wait.h"
 #include "tp.h"
 
 // Calls a key or the touch is held before it repeats, and the count of the next repeat, after which counting goes back.

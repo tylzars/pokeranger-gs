@@ -2,7 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "tp.h"
-#include "code_0207a20c.h"
+#include "memory_init_and_decompression_context.h"
 #include "ov002/code_020d6408_types.h"
 
 struct AcfArchive;

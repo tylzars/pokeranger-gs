@@ -1,9 +1,9 @@
 #pragma once
 
-#include "main/code_020646d4.h"
+#include "Script/TutorialSyscalls.h"
 #include "main/code_02010000.h"
-#include "main/code_0200fbcc.h"
-#include "code_02079d64.h"
+#include "Actor/ActorDataCreate.h"
+#include "cpu_byte_fill_copy.h"
 class CActorDLCell;
 class IDrawableListener;
 class CWaterEnemyObject;

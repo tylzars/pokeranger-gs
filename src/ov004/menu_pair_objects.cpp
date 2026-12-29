@@ -1,11 +1,11 @@
 #include "ov004/menu_pair_objects.h"
 #include "ov004/sound_data.h"
-#include "ov004/code_02298698.h"
+#include "ov004/tasks.h"
 #include "ov004/exp_heap.h"
 #include "ov004/menu_pair_loading.h"
 #include "ov004/nce_oam.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_020757a8.h"
+#include "background_screen_and_character_loading.h"
 #include "ov004/sound_seqs.h"
 
 void CreateMenuPairObjects(s32 row) {

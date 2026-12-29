@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206d6b8.h"
+#include "sound_stream_start_stop_and_volume.h"
 
 #ifdef __cplusplus
 extern "C" {

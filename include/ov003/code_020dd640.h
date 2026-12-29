@@ -2,11 +2,11 @@
 
 #include "main/code_02013730.h"
 #include "unk_plain_types.h"
-#include "main/code_020528fc.h"
+#include "Actor/PokemonSkill.h"
 #include "ov003/code_020d0c58.h"
-#include "ov003/code_020d18d8.h"
-#include "ov003/code_020dca10.h"
-#include "ov003/code_020e91e8_ov003.h"
+#include "Capture/CaptureBuffers.h"
+#include "Capture/Assist/CapturePichuSupportBigIconBounce.h"
+#include "Capture/Assist/PokeAssistTable.h"
 
 // The members of CCapturePlayer that the level up screen reads.
 struct CaptureLevelUpValues {

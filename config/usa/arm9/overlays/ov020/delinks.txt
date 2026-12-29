@@ -5,7 +5,7 @@
     .bss        start:0x020d2be0 end:0x020d2be0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov020/code_020d00c0_ov020.cpp:
+src/Menu/NameEntryScene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d25c0
     .rodata     start:0x020d25c0 end:0x020d2b2c

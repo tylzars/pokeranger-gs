@@ -1,0 +1,81 @@
+#include "System/NitroStartUp.h"
+#include "power_management_commands.h"
+#include "processor_copy_and_fill_loops.h"
+
+CPadKey::CPadKey() {
+    Init();
+}
+
+CPadKey::~CPadKey() {}
+
+void CPadKey::Reset() {
+    mDown = 0;
+    mPressed = 0;
+    mReleased = 0;
+    mRepeat = 0;
+    MIi_CpuClearFast(0, mRepeatTimers, 0x20);
+}
+
+void CPadKey::Init() {
+    Reset();
+    mRepeatDelay = INPUT_REPEAT_DELAY;
+    mRepeatInterval = INPUT_REPEAT_INTERVAL;
+}
+
+s16 *CPadKey::Update() {
+    s32 keys __attribute__((aligned(4)));
+    s32 prevKeys;
+    s32 bit;
+    s32 lastKeys;
+    s16 *timers;
+    s32 keyBit;
+    s16 timer;
+
+    keys = ReadKeys();
+    prevKeys = mDown;
+    bit = 0;
+    mPressed = keys & (keys ^ prevKeys);
+    lastKeys = mDown;
+    mReleased = lastKeys & (keys ^ lastKeys);
+    mDown = keys;
+    mRepeat = bit;
+    timers = (short *) mRepeatTimers;
+    while (bit < 0x10) {
+        keyBit = mDown & (1 << bit);
+        if (keyBit != (prevKeys & (1 << bit))) {
+            mRepeat = mRepeat | keyBit;
+            mRepeatTimers[bit] = mRepeatDelay;
+        } else {
+            timer = timers[bit] - 1;
+            timers[bit] = timer;
+            if (timer <= 0) {
+                mRepeat = mRepeat | (mDown & (1 << bit));
+                mRepeatTimers[bit] = mRepeatInterval;
+            }
+        }
+        bit++;
+    }
+    return timers;
+}
+
+s32 CPadKey::ReadKeys() {
+    if (PM_GetLCDPower() != 1) {
+        return 0;
+    }
+    return (u16) (((reg_PAD_KEYINPUT | *(vu16 *) HW_BUTTON_XY_BUF) ^ 0x2fff) & 0x2fff);
+}
+
+CPadKeyEmulator::CPadKeyEmulator() {
+    mKeys = 0;
+}
+
+CPadKeyEmulator::~CPadKeyEmulator() {}
+
+s32 CPadKeyEmulator::ReadKeys() {
+    return mKeys;
+}
+
+void CPadKeyEmulator::Reset() {
+    mKeys = 0;
+    CPadKey::Reset();
+}

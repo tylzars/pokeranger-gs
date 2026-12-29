@@ -1,0 +1,146 @@
+#include "ov002/code_020d8404_ov002.h"
+#include "System/VectorMath.h"
+#include "code_0208cfc4.h"
+#include "actor_anims.h"
+
+CFieldPartyNpc::CFieldPartyNpc() {
+    mFollowTrail.mPointCount = 0;
+    mFollowTrail.mLeader = NULL;
+    mFollowTrail.mFollowedActor = NULL;
+    mFollowTrail.mLeaderOffset.mX = 0;
+    mFollowTrail.mLeaderOffset.mY = 0;
+    mIsAbsorbing = FALSE;
+    mFollowFlags = 0;
+    mUnusedA24 = 0;
+}
+
+static inline Vec2WithConstructors GetPixelOffset(const Vec2 &end, const Vec2 &start) {
+    return Vec2WithConstructors((end.mX >> 0xc) - (start.mX >> 0xc), (end.mY >> 0xc) - (start.mY >> 0xc));
+}
+
+void CFieldPartyNpc::Update(s32 frames) {
+    CFieldContext *context;
+    BOOL isStanding;
+    Vec2 *position;
+    Vec2 *leaderPosition;
+    s32 reach;
+    s32 distanceY;
+    s32 flags;
+    CFieldPlayer *player;
+    struct Vec2 *followedPosition;
+    CFieldContext *fieldContext;
+    s32 playerSpeed;
+
+    context = gFieldContext;
+    mFollowFlags = mFollowFlags & ~3;
+    isStanding = FALSE;
+    if (mIsAbsorbing == TRUE) {
+        mFollowFlags = mFollowFlags & ~PARTY_NPC_FOLLOW_TAKES_FACING;
+        position = GetPosition();
+        leaderPosition = mFollowTrail.GetActorPosition(mFollowTrail.mLeader);
+        reach = frames + (frames << 1);
+        distanceY = position->mY - leaderPosition->mY;
+        if (AbsValue(position->mX - leaderPosition->mX) < (u32) (reach << 0xc) &&
+            AbsValue(distanceY) < (u32) (reach << 0xc)) {
+            Disable();
+            mFollowFlags = mFollowFlags | PARTY_NPC_FOLLOW_ABSORBED;
+        } else {
+            StartMoveBySpeed(leaderPosition, 0x3000);
+        }
+    } else {
+        if (context && context->mStateId != FIELD_STATE_AUTHORING_EVENT) {
+            if (mFollowTrail.mLeader == NULL) {
+                gFieldPartyNpcManage.SetFollowTargets(this);
+            }
+            if (mFollowTrail.IsLeaderMoving() == 0) {
+                if (mFollowTrail.MoveTowardLeader(this, 0x1ccc) == TRUE) {
+                    isStanding = TRUE;
+                    flags = mFollowFlags | PARTY_NPC_FOLLOW_STANDING;
+                    mFollowFlags = flags;
+                    if ((flags & PARTY_NPC_FOLLOW_TAKES_FACING) != 0) {
+                        mFollowFlags = mFollowFlags & ~PARTY_NPC_FOLLOW_TAKES_FACING;
+                        player = context->GetPlayer(isStanding - 2);
+                        if (player) {
+                            SetFacingAngle(player->mFacingAngle);
+                        }
+                    }
+                } else {
+                    SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
+                }
+            } else {
+                mFollowFlags = mFollowFlags & ~PARTY_NPC_FOLLOW_TAKES_FACING;
+                Vec2WithConstructors startPosition = *GetPosition();
+                Vec2 nextPosition;
+                followedPosition = mFollowTrail.GetActorPosition(mFollowTrail.mFollowedActor);
+                mFollowTrail.AddPoint(followedPosition);
+                if (ComputeApproxLength(followedPosition->mX - startPosition.mX,
+                                        followedPosition->mY - startPosition.mY) > 0x1f800) {
+                    fieldContext = gFieldContext;
+                    playerSpeed = fieldContext->GetPlayer(-1)->mSpeed;
+                    if (playerSpeed == 0) {
+                        playerSpeed = 0x1ccc;
+                    }
+                    mFollowTrail.ComputeNextPosition(&startPosition, followedPosition, &nextPosition, 0x20000,
+                                                     (playerSpeed + 0x800) * frames, TRUE);
+                    Vec2WithConstructors delta = GetPixelOffset(nextPosition, startPosition);
+                    if (delta.mX != 0 || delta.mY != 0) {
+                        mMover.StartInstantMoveToXY(nextPosition.mX, nextPosition.mY);
+                    }
+                    SetAnim(FIELD_ACTOR_ANIM_WALK, 0);
+                } else {
+                    isStanding = TRUE;
+                }
+            }
+        } else {
+            mFollowTrail.mPointCount = 0;
+        }
+    }
+    if (isStanding != 0) {
+        SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
+    }
+    CFieldActor::Update(frames);
+    if (gFieldContext->mStateId != FIELD_STATE_NORMAL) {
+        return;
+    }
+    gFieldTouchManage.Add(&mTouchable, TRUE);
+}
+
+void CFieldNpc::Disable() {
+    CActorEffect *effect;
+
+    mCollisionShape.mFlags = mCollisionShape.mFlags & ~FIELD_SHAPE_ENABLED;
+    mEnabled = FALSE;
+    for (s32 i = 0; i < 4; i++) {
+        effect = mEffects[i];
+        if (effect) {
+            effect->StopEffect(0);
+        }
+    }
+}
+
+s32 CFieldPartyNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
+    if (mIsAbsorbing == TRUE) {
+        return 1;
+    }
+    if (context->mStateId == FIELD_STATE_NORMAL && context->mNextStateId == FIELD_STATE_NONE) {
+        if (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
+            context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) {
+            if (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE) {
+                context->SetScriptFunction(mTouchFunction, FALSE, 0);
+                context->mNextStateId = FIELD_STATE_AUTHORING_EVENT;
+                context->mNextStateArg = 0;
+            }
+        }
+    }
+    return 1;
+}
+
+void CFieldActor::SetTouchFunction(char *name) {
+    CopyStringUpToSize(((CFieldPartyNpc *) this)->mTouchFunction, name, 0x20);
+}
+
+void CFieldPartyNpc::Reset() {
+    CFieldNpc::Reset();
+    mIsAbsorbing = FALSE;
+    mFollowFlags = 0;
+}

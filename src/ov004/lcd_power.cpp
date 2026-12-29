@@ -1,5 +1,5 @@
 #include "ov004/task_input.h"
-#include "code_0207f908.h"
+#include "power_management_commands.h"
 
 void UpdateLcdPower(void) {
     if (gInputPowerState.mLcdOff != FALSE) {

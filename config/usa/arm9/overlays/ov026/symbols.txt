@@ -508,8 +508,8 @@ gDictionaryPictureLabels kind:data(any) addr:0x020e5c6c
 gDictionaryEntryPages kind:data(any) addr:0x020e5d00
 gDictionaryQuestPages kind:data(any) addr:0x020e5db0
 gDictionaryPagePictures kind:data(any) addr:0x020e5e78
-__sinit_code_020da410.cpp kind:function(arm,size=0x48) addr:0x020e606c local
-.p__sinit_code_020da410.cpp kind:data(word) addr:0x020e60b4 local
+__sinit_PartnerListTable.cpp kind:function(arm,size=0x48) addr:0x020e606c local
+.p__sinit_PartnerListTable.cpp kind:data(word) addr:0x020e60b4 local
 _ZTI25CMultiPlayScrollMenuScene kind:data(any) addr:0x020e60c0 weak
 _ZTS25CMultiPlayScrollMenuScene kind:data(any) addr:0x020e60cc weak
 _ZTV25CMultiPlayScrollMenuScene kind:data(any) addr:0x020e60e8

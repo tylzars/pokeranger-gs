@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02077c2c.h"
+#include "console_type_detection.h"
 #include "code_020846d0.h"
 
 typedef struct HttpsState HttpsState;

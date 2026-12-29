@@ -1,8 +1,8 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "ov003/code_020d00c0_ov003.h"
-#include "ov003/code_020edb9c.h"
+#include "Capture/CaptureScene.h"
+#include "Capture/Pokemon/CapturePokemon.h"
 
 class CCaptureContext;
 struct CaptureCommand;

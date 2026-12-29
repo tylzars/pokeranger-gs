@@ -1,0 +1,275 @@
+#include "Capture/CaptureScene.h"
+#include "Capture/Pokemon/CapturePokemonManage.h"
+#include "Graphics/DisplaySystem.h"
+#include "Capture/CaptureBuffers.h"
+#include "code_02073038.h"
+#include "graphics_hardware_startup.h"
+#include "Graphics/BgPriority.h"
+#include "geometry_engine_reset_and_state.h"
+#include "ov003/code_020d0c58.h"
+#include "gx_inlines.h"
+#include "ov003/code_020f8eac.h"
+#include "ov003/code_020fa7c8.h"
+#include "ov003/code_020fb4a8.h"
+#include "ov003/code_020fc174.h"
+#include "Capture/State/CaptureIntrusionStateProc.h"
+#include "ov003/code_020f81fc.h"
+#include "sound_ids.h"
+#include "processor_copy_and_fill_loops.h"
+#include "main/scene_ids.h"
+
+class CCaptureContext *gCaptureContext;
+CameraHolder gCaptureCamera;
+
+void InitParentInfo(void) {
+    gCaptureParentSnapshot.Clear();
+    gCaptureParentSnapshot.mPlayerCount = 1;
+    struct CaptureParentPlayer players[4] = {{0, 1}, {1}, {2}, {3}};
+    MIi_CpuCopyFast(players, gCaptureParentSnapshot.mPlayers, 0x18);
+}
+
+CCaptureScene::CCaptureScene() {}
+
+CCaptureScene::~CCaptureScene() {}
+
+void CCaptureScene::InitGraphics() {
+    InitRandom();
+    gDisplaySystem.ResetDisplay();
+    gDisplaySystem.InitTexturePool(0xf);
+    gDisplaySystem.InitPalettePool(0x40);
+    InitDisplay();
+}
+
+void CCaptureScene::InitDisplay() {
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
+    ((s32(*)(...)) GX_SetBankForOBJ)(VRAM_BANK_E);
+    GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
+    GX_SetBankForBG(VRAM_BANK_F);
+    BgControl bgControl;
+    struct BgControlParams bgParams;
+
+    bgControl.SetBg(BG_MAIN_1);
+    bgParams.SetDefaults();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = BG_SIZE_256X256;
+    bgParams.mScreenBase = 6;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
+    SetBgPriority(BG_MAIN_0, 3);
+    SetBgPriority(BG_MAIN_1, 2);
+    SetBgPriority(BG_MAIN_2, 1);
+    SetBgPriority(BG_MAIN_3, 0);
+    reg_G2_BLDCNT = 0;
+    G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
+    reg_G3_VIEWPORT = VIEWPORT_WHOLE_SCREEN;
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
+    gDisplaySystem.EnableDisplays();
+}
+
+void CCaptureScene::LoadResource() {
+    InitParentInfo();
+    SetContext();
+    LoadResourceBase();
+}
+
+void CCaptureScene::LoadResourceBase() {
+    CCaptureContext *initContext;
+    CCaptureContext *context;
+    CCaptureContext *commuContext;
+    CCaptureContext *joinedContext;
+    CCaptureContext *beforeContext;
+    CCaptureContext *scriptedContext;
+
+    gBinaryFileLoadManage->SetAsync(0, "CaptureScene.cpp", 0xef, __FUNCTION__);
+    initContext = gCaptureContext;
+    initContext->Init(this);
+    context = gCaptureContext;
+    if (context->mIsCommu == FALSE) {
+        if ((context->mScriptedMode & 1) == 0) {
+            mState = &gCaptureBeforeState;
+            mState->Init(gCaptureContext);
+            beforeContext = gCaptureContext;
+            beforeContext->mPrevState = beforeContext->mState;
+            beforeContext->mState = CAPTURE_STATE_BEFORE;
+        } else {
+            mState = &gCaptureNormalState;
+            mState->Init(gCaptureContext);
+            scriptedContext = gCaptureContext;
+            scriptedContext->mPrevState = scriptedContext->mState;
+            scriptedContext->mState = CAPTURE_STATE_NORMAL;
+        }
+    } else if (context->IsBossCapture() == 0) {
+        mState = &gCaptureNormalState;
+        mState->Init(gCaptureContext);
+        commuContext = gCaptureContext;
+        commuContext->mPrevState = commuContext->mState;
+        commuContext->mState = CAPTURE_STATE_NORMAL;
+    } else {
+        mState = &gCaptureNormalState;
+        mState->Init(gCaptureContext);
+        joinedContext = gCaptureContext;
+        joinedContext->mPrevState = joinedContext->mState;
+        joinedContext->mState = CAPTURE_STATE_NORMAL;
+    }
+    gCaptureContext->mNextState = CAPTURE_STATE_NONE;
+}
+
+void CCaptureScene::ReleaseResource() {
+    CCaptureContext *context;
+
+    context = gCaptureContext;
+    if (context) {
+        context->Term();
+        gCaptureContext = NULL;
+    }
+    NopRandom();
+    gSoundManager.StopSeq(0);
+    gSoundManager.StopSeqArc(SE_CAP_CHARGE_01, 0);
+    gSoundManager.StopPitchedSeqArc();
+    gBinaryFileLoadManage->SetAsync(0, "CaptureScene.cpp", 0x130, __FUNCTION__);
+}
+
+void CCaptureScene::SetContext() {
+    gCaptureContext = &gCaptureContextObject;
+}
+
+s32 CCaptureScene::Update() {
+    gCaptureCommandManage->StorePokemonRecords();
+    UpdateCapture();
+}
+
+s32 CCaptureScene::UpdateCapture() {
+    CCaptureState *state;
+    s32 result;
+    CCaptureContext *context;
+    s32 nextSceneId;
+
+    state = mState;
+    result = SCENE_ID_NONE;
+    if (state) {
+        state->Proc(gCaptureContext, 1);
+    }
+    context = gCaptureContext;
+    context->Update(1);
+    gCaptureCommandManage->ProcessFrame();
+    ChangeState();
+    nextSceneId = gCaptureContext->mNextSceneId;
+    if (nextSceneId >= 0) {
+        result = nextSceneId;
+    }
+    return result;
+}
+
+void CCaptureScene::ChangeState() {
+    CCaptureContext *context;
+    CCaptureState *nextState;
+    s32 unused;
+    CCaptureState *curState;
+    CCaptureContext *changedContext;
+    CCaptureState *newState;
+
+    context = gCaptureContext;
+    struct CaptureSetup *setup = &gCaptureData.mSetup;
+    s32 stateId = context->mNextState;
+    if (stateId == CAPTURE_STATE_NONE) {
+        return;
+    }
+    nextState = NULL;
+    switch (stateId) {
+        case CAPTURE_STATE_BEFORE:
+            nextState = &gCaptureBeforeState;
+            break;
+        case CAPTURE_STATE_NORMAL:
+            nextState = &gCaptureNormalState;
+            break;
+        case CAPTURE_STATE_WIN:
+            nextState = &gCaptureWinState;
+            break;
+        case CAPTURE_STATE_LOSE:
+            nextState = &gCaptureLoseState;
+            break;
+        case CAPTURE_STATE_RUNAWAY:
+            nextState = &gCaptureRunawayState;
+            break;
+        case CAPTURE_STATE_REWARD:
+            nextState = &gCaptureRewardState;
+            break;
+        case CAPTURE_STATE_RESULT:
+            nextState = &gCaptureResultState;
+            break;
+        case CAPTURE_STATE_INTRUSION:
+            nextState = &gCaptureIntrusionState;
+            break;
+        case CAPTURE_STATE_ADD_BROWSER:
+            nextState = &gCaptureAddBrowserState;
+            break;
+        case CAPTURE_STATE_CHECK_RELEASE:
+            nextState = &gCaptureCheckReleaseState;
+            break;
+        case CAPTURE_STATE_DATA_CHANGE:
+            nextState = &gCaptureDataChangeState;
+            break;
+        case CAPTURE_STATE_LEAVE: {
+            s32 sceneId = context->mNextSceneId;
+            s32 returnSceneId = setup->mReturnSceneId;
+            if (sceneId < 0) {
+                context->mNextSceneId = returnSceneId;
+            }
+        } break;
+    }
+    curState = mState;
+    if (nextState != curState) {
+        if (curState) {
+            curState->Leave(gCaptureContext);
+        }
+        mState = nextState;
+        changedContext = gCaptureContext;
+        changedContext->mPrevState = changedContext->mState;
+        changedContext->mState = stateId;
+        newState = mState;
+        if (newState) {
+            newState->Init(gCaptureContext);
+        }
+    }
+    gCaptureContext->mNextState = CAPTURE_STATE_NONE;
+}
+
+void CCaptureScene::Draw() {
+    class CRenderer *renderer;
+
+    renderer = &gRenderer;
+    G3X_Reset();
+    renderer->Reset();
+    renderer->SetCamera(&gCaptureCamera.mCamera);
+    renderer->SetupMatrices();
+    gCaptureContext->Draw();
+    if (mState) {
+        mState->Draw();
+    }
+    renderer->DrawWrapper();
+    renderer->NopRenderer();
+    reg_G3_SWAP_BUFFERS = 1;
+}
+
+void CCaptureScene::UpdateAfterDraw() {
+    gCaptureContext->DrawUpper();
+}
+
+void CCaptureScene::OnDrawFinished() {
+    gCaptureContext->OnDrawFinished();
+}
+
+void CCaptureScene::UpdateAfterVBlank() {
+    CCaptureState *state;
+
+    state = mState;
+    if (state != NULL) {
+        state->UpdateAfterVBlank();
+    }
+    gCaptureContext->UpdateAfterVBlank();
+}
+
+/* what the wireless parent sends about the capture */
+struct CaptureParentInfo gCaptureParentInfo;

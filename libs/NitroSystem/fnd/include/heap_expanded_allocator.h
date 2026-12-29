@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020680f0.h"
+#include "linked_list_add_remove_and_walk.h"
 
 // The Exp heap head sits right after the common head.
 #define EXP_HEAP_BODY(heap) ((NNSiFndExpHeapHead *) (1 + (heap)))

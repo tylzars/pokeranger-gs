@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov003/code_020feb94.h"
+#include "Commu/Capture/CommuCaptureContext.h"
 
 class CSkyCaptureState;
 // CSkyCaptureState::mState and mNextState, where 0 in mNextState is no request

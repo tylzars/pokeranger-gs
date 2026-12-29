@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206aa7c.h"
+#include "cell_transfer_request_and_glyph_index.h"
 
 struct CellTransferStateManager {
     /* 0 */ u8 pad_00[0x8];

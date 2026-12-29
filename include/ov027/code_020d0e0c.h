@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d1004.h"
+#include "command_table_clear_messages.h"
 
 #ifdef __cplusplus
 extern "C" {

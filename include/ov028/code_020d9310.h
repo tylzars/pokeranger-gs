@@ -1,7 +1,7 @@
 #pragma once
 
-#include "ov028/code_020d1b80_ov028.h"
-#include "ov028/code_020db7a4.h"
+#include "Demo/DemoScene.h"
+#include "Demo/DemoMenu.h"
 
 class CDemoContext;
 struct BgFiles;

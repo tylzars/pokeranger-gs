@@ -1,0 +1,208 @@
+#pragma once
+
+#include "main/code_02013730.h"
+#include "script_args.h"
+
+struct CaptureBuffers;
+class CPokemonSkill;
+
+extern ScriptSyscallFunc gTutorialSyscalls[57];
+extern struct ActorDataRow gSinglePlayActorDataList[];
+extern struct ActorDataRow gCommuCaptureActorDataList[];
+extern struct ActorDataRow gCaptureActorDataList[];
+extern class CCapturePokemonSkillActorDataManage gCapturePokemonSkillActorDataManage;
+extern class CCaptureBeforeEventActorDataManage gCaptureBeforeEventActorDataManage;
+extern class CCaptureUpper gCaptureUpper;
+extern class PokeAssistTable gPokeAssistTable;
+extern s32 gCapturePokemonPoolCount;
+extern class CCapturePokemon *gCapturePokemonPool;
+
+void LoadCaptureSkillVram(struct CaptureSkillVram *vram, CPokemonSkill *skill);
+
+#include "ov003/code_020f752c.h"
+#include "Graphics/OamBuffer.h"
+#include "Script/TutorialManage.h"
+#include "Capture/CaptureScene.h"
+#include "ov003/code_020e6140.h"
+
+struct CG2DCell;
+struct ActorData;
+class CCaptureContext;
+struct CapturePichuSupportControl;
+class CCapturePlayer;
+struct CapturePartyAssist;
+struct CaptureStylerPoint;
+struct PokeAssistData;
+struct CapturePartyAssistManage;
+struct CapturePlayerStats;
+struct CaptureParentSnapshot;
+class CCaptureCommandManage;
+struct CapturePokemonSkillManage;
+struct CapturePlayerManage;
+class CCaptureActorDataManage;
+
+enum CapturePlayerIndex { CAPTURE_PLAYER_INDEX_FIRST };
+
+// CapturePlayerStats.mAssistBonusState
+#define CAPTURE_ASSIST_BONUS_NONE 0
+#define CAPTURE_ASSIST_BONUS_POSSIBLE 1
+#define CAPTURE_ASSIST_BONUS_EARNED 2
+struct CapturePlayerStats {
+    /* 00 */ struct Vec2 mCapturedPokemon[8];
+    /* 40 */ u32 mHitLoopCount;
+    /* 44 */ s32 mUnused44;
+    /* 48 */ BOOL mTookDamage;
+    /* 4c */ u16 mShortestLoopFrames;
+    /* 4e */ u8 mHighestCombo;
+    /* 4f */ u8 mHighestCaptureCharge;
+    /* 50 */ u8 mUsedEffectiveAssist;
+    /* 51 */ u8 mAssistBonusState;
+    /* 52 */ u8 mHasFullTimeBonus;
+    /* 53 */ u8 pad_53[0x1];
+};
+
+struct CapturePokemonSkillManage {
+    CapturePokemonSkillManage();
+    ~CapturePokemonSkillManage();
+    void Init(class CActorDataManage *actorDataManage);
+    void Release();
+    void ClearSkillSets();
+    void Update(s32 frames);
+    void Draw();
+    struct CapturePokemonSkillSet *AllocSkillSet();
+    class CCapturePokemonSkill *AllocSkill();
+    void FreeSkill(class CPokemonSkill *skill);
+    void StopSkills();
+
+    /* 000 */ struct CapturePokemonSkillSet mSkillSets[CAPTURE_SKILL_SET_COUNT];
+    /* 1c0 */ class CCapturePokemonSkill *mSkills;
+    /* 1c4 */ s32 mUsedSkillMask;
+    /* 1c8 */ u8 mSkillCount;
+    /* 1c9 */ u8 pad_1c9[0x3];
+};
+
+// CapturePlayerManage.mHostPlayerIndex: no host player is known
+#define CAPTURE_PLAYER_INDEX_NONE 0xff
+
+struct CapturePlayerManage {
+    BOOL IsPointInDelta(struct Vec2 *point);
+    CapturePlayerManage();
+    ~CapturePlayerManage();
+    BOOL IsChargeAllowed();
+    BOOL IsLineAllowed();
+    void Update(s32 frames);
+    void Draw();
+    void StopPichuSupport();
+    void StopPichuSupportTwin();
+    void DisablePichuSupport();
+    void ResumePichuSupport();
+    void CloseDeltaAndHit();
+    BOOL FindLinePairs();
+    void StartDelta(s32 deltaBits);
+    s32 PickDrawingPlayer();
+    s32 PickAssistingPlayer();
+    void SetPlayer(s32 index, CCapturePlayer *player);
+    void Init(s32 playerCount, s32 isHost, class CCaptureContext *context);
+    void Release();
+    void Reset();
+    /* 000 */ CCapturePlayer *mPlayers[4];
+    /* 010 */ s32 mPlayerCount;
+    /* 014 */ BOOL mIsHost;
+    /* 018 */ u16 mLineBlockTimer;
+    /* 01a */ u16 mChargeBlockTimer;
+    /* 01c */ u8 mHostPlayerIndex;
+    /* 01d */ u8 pad_1d[0x3];
+    /* 020 */ struct CaptureDeltaManage *mDeltaManage;
+};
+
+extern struct CaptureParentSnapshot gCaptureParentSnapshot;
+extern class CCaptureContext *gCurrentCaptureContext;
+
+s32 GetPlayerCommandId(s32 playerIndex);
+
+class IDrawableListener;
+class CCaptureDeltaChargePoint;
+class CCaptureCircle;
+class CCaptureDeltaLine;
+struct LineSegment;
+struct ActorData;
+struct Vec2;
+// CCaptureCircle.mLinkKind
+#define CAPTURE_LOOP_LINK_NONE 0
+#define CAPTURE_LOOP_LINK_LINKED 1
+#define CAPTURE_LOOP_LINK_SHARED 2
+class CCaptureCircle : public CDrawable {
+public:
+    BOOL ContainsPoint(struct Vec2 *point);
+    CCaptureCircle();
+    virtual ~CCaptureCircle();
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    void Alloc(s32 capacity);
+    void Release();
+    void ComputeBounds();
+    void AddToRenderer();
+
+    /* 0c */ s32 mCapacity;
+    /* 10 */ struct LineSegment *mSegments;
+    /* 14 */ struct Vec2 *mSegmentSinCos;
+    /* 18 */ u32 mSegmentCount;
+    /* 1c */ u8 mLinkKind;
+    /* 1d */ u8 pad_1d[0x3];
+    /* 20 */ s32 mPolygonId;
+    /* 24 */ s32 mAlpha;
+    /* 28 */ s32 mBoundsLeft;
+    /* 2c */ s32 mBoundsTop;
+    /* 30 */ s32 mBoundsWidth;
+    /* 34 */ s32 mBoundsHeight;
+    /* 38 */ u16 mColor;
+    /* 3a */ u8 pad_3a[0x2];
+};
+
+class CCaptureDeltaLine : public CDrawable {
+public:
+    CCaptureDeltaLine() {}
+    virtual ~CCaptureDeltaLine() {}
+    virtual s32 SetupDraw(s32 depth, struct Vec2 *view);
+    virtual void SubmitDraw(IDrawableListener *listener);
+    s32 SetEnds(Vec2 *start, Vec2 *end);
+    void Clear();
+    void FindActorData();
+
+    /* 0c */ struct Vec2 mStart;
+    /* 14 */ s32 mEndX;
+    /* 18 */ s32 mEndY;
+    /* 1c */ s32 mSin;
+    /* 20 */ s32 mCos;
+    /* 24 */ BOOL mIsClosed;
+    /* 28 */ struct ActorData *mActorData;
+};
+
+extern CCaptureBG gCaptureBG;
+extern class CCaptureCommandManage gCaptureCommandManageObject;
+extern struct CapturePokemonSkillManage gCapturePokemonSkillManageObject;
+
+void LoadPlayer(void *context, s32 playerIndex);
+
+#include "ov002/code_020da1d0.h"
+#include "Capture/Assist/CapturePartyAssistHits.h"
+
+struct CaptureCommand;
+class CCaptureActorDataManage : public CActorDataManage {
+public:
+    virtual ~CCaptureActorDataManage();
+};
+
+class CCaptureBeforeEventActorDataManage : public CActorDataManage {
+public:
+    virtual ~CCaptureBeforeEventActorDataManage();
+};
+
+class CCapturePokemonSkillActorDataManage : public CActorDataManage {
+public:
+    virtual ~CCapturePokemonSkillActorDataManage();
+};
+
+void SetVec2At(struct Vec2 *points, s32 x, s32 y, s32 index);
+
+extern s32 gUnusedComboCounterValue;

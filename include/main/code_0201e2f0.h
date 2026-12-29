@@ -1,8 +1,8 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "main/code_0200ab40.h"
-#include "main/code_0200b4c0.h"
+#include "Graphics/ObjFiles.h"
+#include "Graphics/OamBuffer.h"
 
 // MessageBanner.mKind; the kinds below these show the banner of a mission
 #define BANNER_KIND_MISSION_CLEAR 0x16

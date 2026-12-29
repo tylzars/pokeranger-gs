@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_02274d3c_types.h"
-#include "code_0226e88c.h"
+#include "connect_test.h"
 
 struct AuthCreateParams;
 

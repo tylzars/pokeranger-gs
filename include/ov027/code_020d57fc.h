@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d5a2c.h"
+#include "parent_mp_start.h"
 
 s32 WhStartParent(void);
 s32 WhEndParentMp(void);

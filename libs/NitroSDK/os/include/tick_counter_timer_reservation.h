@@ -1,0 +1,17 @@
+#pragma once
+
+#include "registers.h"
+#include "interrupt_wait.h"
+
+typedef u64 OSTick;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void OSi_SetTimerReserved(u32 timerNum);
+void OS_InitTick(void);
+
+#ifdef __cplusplus
+}
+#endif

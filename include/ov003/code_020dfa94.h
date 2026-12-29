@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov003/code_020ec980.h"
+#include "Capture/Assist/PartyAssistMenuItem.h"
 
 class CCapturePlayer;
 struct PartyAssistMenu;

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "code_02085794.h"
-#include "code_02084568.h"
-#include "code_0206ef2c.h"
+#include "wireless_power_requests.h"
+#include "card_removal_handling.h"
+#include "sound_sequence_dispose_callbacks.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -74,7 +74,7 @@ int WMi_CheckStateEx(int paramNum, ...);
 }
 #endif
 
-#include "code_02085794.h"
+#include "wireless_power_requests.h"
 
 #ifdef __cplusplus
 extern "C" {

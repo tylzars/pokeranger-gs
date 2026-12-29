@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov002/code_021125c8.h"
+#include "Commu/Field/CommuFieldAuthoringEventState.h"
 
 struct Vec2;
 // CCommuPlayer::PrintContentsMessage contentsKind

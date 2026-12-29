@@ -6,20 +6,20 @@
     .bss        start:0x021260e0 end:0x0212cfc0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov002/code_020d1b80_ov002.cpp:
+src/Field/FieldScene.cpp:
     complete
     .text       start:0x020d1b80 end:0x020d3a54
     .rodata     start:0x0211f9e0 end:0x0211f9f0
     .data       start:0x02120880 end:0x0212096c
 
 // provisional: file name and boundaries
-src/ov002/code_020d3a54.cpp:
+src/Field/FieldTargetLineHandle.cpp:
     complete
     .text       start:0x020d3a54 end:0x020d3f9c
     .data       start:0x0212096c end:0x021209d8
 
 // provisional: file name and boundaries
-src/ov002/code_020d3f9c.cpp:
+src/Field/FieldContext.cpp:
     complete
     .text       start:0x020d3f9c end:0x020dabcc
     .rodata     start:0x0211f9f0 end:0x0211fa30
@@ -27,13 +27,13 @@ src/ov002/code_020d3f9c.cpp:
     .bss        start:0x021260e0 end:0x021260e4
 
 // provisional: file name and boundaries
-src/ov002/code_020dabec.cpp:
+src/Field/FieldColorFilter.cpp:
     complete
     .text       start:0x020dabcc end:0x020dad98
     .data       start:0x02120b4c end:0x02120b84
 
 // provisional: file name and boundaries
-src/ov002/code_020dad98.cpp:
+src/Field/Actor/FieldStationedActorDataManage.cpp:
     complete
     .text       start:0x020dad98 end:0x020dae90
     .init       start:0x0211fd8c end:0x0211fdfc
@@ -43,7 +43,7 @@ src/ov002/code_020dad98.cpp:
     .bss        start:0x021260e4 end:0x0212612c
 
 // provisional: file name and boundaries
-src/ov002/code_020dae90.cpp:
+src/Field/Actor/FieldEventActorManage.cpp:
     complete
     .text       start:0x020dae90 end:0x020daedc
     .init       start:0x0211fdfc end:0x0211fe54
@@ -52,13 +52,13 @@ src/ov002/code_020dae90.cpp:
     .bss        start:0x0212612c end:0x0212614c
 
 // provisional: file name and boundaries
-src/ov002/code_020daedc.cpp:
+src/Field/Actor/FieldActorEffectManage.cpp:
     complete
     .text       start:0x020daedc end:0x020db3f4
     .data       start:0x02120cd8 end:0x02120d30
 
 // provisional: file name and boundaries
-src/ov002/code_020db3f4.cpp:
+src/Field/State/FieldNormalState.cpp:
     complete
     .init       start:0x0211fe54 end:0x0211fe80
     .ctor       start:0x021207bc end:0x021207c0
@@ -67,7 +67,7 @@ src/ov002/code_020db3f4.cpp:
     .data       start:0x02120d30 end:0x02120eb4
 
 // provisional: file name and boundaries
-src/ov002/code_020dbab8.cpp:
+src/Field/State/FieldTargetClearState.cpp:
     complete
     .text       start:0x020dbab8 end:0x020df740
     .rodata     start:0x0211fa38 end:0x0211fa88
@@ -77,7 +77,7 @@ src/ov002/code_020dbab8.cpp:
     .bss        start:0x021261e0 end:0x02128ae0
 
 // provisional: file name and boundaries
-src/ov002/code_020df740.cpp:
+src/Field/State/FieldToCaptureState.cpp:
     complete
     .text       start:0x020df740 end:0x020dfaa8
     .init       start:0x0211feac end:0x0211fee0
@@ -86,7 +86,7 @@ src/ov002/code_020df740.cpp:
     .bss        start:0x02128ae0 end:0x02128af0
 
 // provisional: file name and boundaries
-src/ov002/code_020dfaa8.cpp:
+src/Field/State/FieldMapJumpState.cpp:
     complete
     .text       start:0x020dfaa8 end:0x020dfef0
     .init       start:0x0211fee0 end:0x0211ff18
@@ -95,7 +95,7 @@ src/ov002/code_020dfaa8.cpp:
     .bss        start:0x02128af0 end:0x02128b0c
 
 // provisional: file name and boundaries
-src/ov002/code_020dfef0.cpp:
+src/Field/State/FieldRidePokemonState.cpp:
     complete
     .text       start:0x020dfef0 end:0x020e0920
     .init       start:0x0211ff18 end:0x0211ff78
@@ -104,7 +104,7 @@ src/ov002/code_020dfef0.cpp:
     .bss        start:0x02128b0c end:0x02128b88
 
 // provisional: file name and boundaries
-src/ov002/code_020e0920.cpp:
+src/Field/State/FieldGetoffPokemonState.cpp:
     complete
     .text       start:0x020e0920 end:0x020e16a4
     .init       start:0x0211ff78 end:0x0211ffdc
@@ -113,7 +113,7 @@ src/ov002/code_020e0920.cpp:
     .bss        start:0x02128b88 end:0x02128bfc
 
 // provisional: file name and boundaries
-src/ov002/code_020e16a4.cpp:
+src/Field/State/FieldAuthoringEventState.cpp:
     complete
     .text       start:0x020e16a4 end:0x020e3004
     .init       start:0x0211ffdc end:0x0212003c
@@ -122,7 +122,7 @@ src/ov002/code_020e16a4.cpp:
     .bss        start:0x02128bfc end:0x02128fb4
 
 // provisional: file name and boundaries
-src/ov002/code_020e3004.cpp:
+src/Field/State/FieldToSignState.cpp:
     complete
     .text       start:0x020e3004 end:0x020e34d4
     .init       start:0x0212003c end:0x02120068
@@ -131,7 +131,7 @@ src/ov002/code_020e3004.cpp:
     .bss        start:0x02128fb4 end:0x02129018
 
 // provisional: file name and boundaries
-src/ov002/code_020e34d4.cpp:
+src/Field/State/FieldToTitleState.cpp:
     complete
     .text       start:0x020e34d4 end:0x020e35e4
     .init       start:0x02120068 end:0x0212007c
@@ -140,7 +140,7 @@ src/ov002/code_020e34d4.cpp:
     .bss        start:0x02129018 end:0x0212901c
 
 // provisional: file name and boundaries
-src/ov002/code_020e35e4.cpp:
+src/Field/State/FieldMenuState.cpp:
     complete
     .text       start:0x020e35e4 end:0x020e36e8
     .init       start:0x0212007c end:0x02120090
@@ -149,7 +149,7 @@ src/ov002/code_020e35e4.cpp:
     .bss        start:0x0212901c end:0x02129020
 
 // provisional: file name and boundaries
-src/ov002/code_020e36e8.cpp:
+src/Field/State/FieldToFreeSkyState.cpp:
     complete
     .text       start:0x020e36e8 end:0x020e3788
     .init       start:0x02120090 end:0x021200a4
@@ -158,7 +158,7 @@ src/ov002/code_020e36e8.cpp:
     .bss        start:0x02129020 end:0x02129024
 
 // provisional: file name and boundaries
-src/ov002/code_020e3788.cpp:
+src/Field/State/FieldToEventSkyState.cpp:
     complete
     .text       start:0x020e3788 end:0x020e37bc
     .init       start:0x021200a4 end:0x021200b8
@@ -167,7 +167,7 @@ src/ov002/code_020e3788.cpp:
     .bss        start:0x02129024 end:0x02129028
 
 // provisional: file name and boundaries
-src/ov002/code_020e37bc.cpp:
+src/Field/State/FieldChapterJumpState.cpp:
     complete
     .text       start:0x020e37bc end:0x020e38b4
     .init       start:0x021200b8 end:0x021200f0
@@ -176,7 +176,7 @@ src/ov002/code_020e37bc.cpp:
     .bss        start:0x02129028 end:0x02129040
 
 // provisional: file name and boundaries
-src/ov002/code_020e38b4.cpp:
+src/Field/State/FieldRestartState.cpp:
     complete
     .text       start:0x020e38b4 end:0x020e3978
     .init       start:0x021200f0 end:0x02120104
@@ -185,7 +185,7 @@ src/ov002/code_020e38b4.cpp:
     .bss        start:0x02129040 end:0x02129044
 
 // provisional: file name and boundaries
-src/ov002/code_020e3978.cpp:
+src/Field/State/FieldChargeState.cpp:
     complete
     .text       start:0x020e3978 end:0x020e4224
     .init       start:0x02120104 end:0x02120130
@@ -194,7 +194,7 @@ src/ov002/code_020e3978.cpp:
     .bss        start:0x02129044 end:0x021290b8
 
 // provisional: file name and boundaries
-src/ov002/code_020e4224.cpp:
+src/Field/State/FieldTeleportState.cpp:
     complete
     .text       start:0x020e4224 end:0x020e5780
     .init       start:0x02120130 end:0x0212015c
@@ -203,7 +203,7 @@ src/ov002/code_020e4224.cpp:
     .bss        start:0x021290b8 end:0x02129134
 
 // provisional: file name and boundaries
-src/ov002/code_020e5780.cpp:
+src/Field/State/FieldPokePortState.cpp:
     complete
     .text       start:0x020e5780 end:0x020e7050
     .init       start:0x0212015c end:0x02120188
@@ -212,7 +212,7 @@ src/ov002/code_020e5780.cpp:
     .bss        start:0x02129134 end:0x021291b4
 
 // provisional: file name and boundaries
-src/ov002/code_020e7050.cpp:
+src/Field/State/MultiPlayPartnerAddFieldPartyState.cpp:
     complete
     .text       start:0x020e7050 end:0x020e8af0
     .init       start:0x02120188 end:0x021201e8
@@ -221,7 +221,7 @@ src/ov002/code_020e7050.cpp:
     .bss        start:0x021291b4 end:0x02129234
 
 // provisional: file name and boundaries
-src/ov002/code_020e8af0.cpp:
+src/Field/State/FieldPartyAbsorbState.cpp:
     complete
     .text       start:0x020e8af0 end:0x020e8c68
     .init       start:0x021201e8 end:0x021201fc
@@ -230,7 +230,7 @@ src/ov002/code_020e8af0.cpp:
     .bss        start:0x02129234 end:0x02129244
 
 // provisional: file name and boundaries
-src/ov002/code_020e8c68.cpp:
+src/Field/State/FieldToGameOverState.cpp:
     complete
     .text       start:0x020e8c68 end:0x020e8ef8
     .init       start:0x021201fc end:0x02120210
@@ -239,7 +239,7 @@ src/ov002/code_020e8c68.cpp:
     .bss        start:0x02129244 end:0x02129248
 
 // provisional: file name and boundaries
-src/ov002/code_020e8ef8.cpp:
+src/Field/Pokemon/FieldEnemyStateManage.cpp:
     complete
     .text       start:0x020e8ef8 end:0x020e8f7c
     .init       start:0x02120210 end:0x02120224
@@ -247,26 +247,26 @@ src/ov002/code_020e8ef8.cpp:
     .bss        start:0x02129248 end:0x021297cc
 
 // provisional: file name and boundaries
-src/ov002/code_020e8f7c.cpp:
+src/Field/Pokemon/FieldPokemonState.cpp:
     complete
     .text       start:0x020e8f7c end:0x020e9204
     .data       start:0x021215f8 end:0x02121698
 
 // provisional: file name and boundaries
-src/ov002/code_020e9204.cpp:
+src/Field/Party/FieldCompanionState.cpp:
     complete
     .text       start:0x020e9204 end:0x020e9ae8
     .data       start:0x02121698 end:0x021216e8
 
 // provisional: file name and boundaries
-src/ov002/code_020e9ae8.cpp:
+src/Field/Party/FieldCompanionManage.cpp:
     complete
     .text       start:0x020e9ae8 end:0x020ea760
     .data       start:0x021216e8 end:0x0212173c
     .bss        start:0x021297cc end:0x02129810
 
 // provisional: file name and boundaries
-src/ov002/code_020ea760.cpp:
+src/Field/Party/FieldPartyManage.cpp:
     complete
     .text       start:0x020ea760 end:0x020eb434
     .init       start:0x02120224 end:0x0212027c
@@ -276,7 +276,7 @@ src/ov002/code_020ea760.cpp:
     .bss        start:0x02129810 end:0x02129848
 
 // provisional: file name and boundaries
-src/ov002/code_020eb434.cpp:
+src/Field/Party/FieldPartyNpcManage.cpp:
     complete
     .text       start:0x020eb434 end:0x020eb9ec
     .init       start:0x0212027c end:0x021202d4
@@ -285,13 +285,13 @@ src/ov002/code_020eb434.cpp:
     .bss        start:0x02129848 end:0x021298a4
 
 // provisional: file name and boundaries
-src/ov002/code_020eb9ec.cpp:
+src/Field/Party/FieldPartyNpc.cpp:
     complete
     .text       start:0x020eb9ec end:0x020ebfe0
     .data       start:0x021217d8 end:0x02121924
 
 // provisional: file name and boundaries
-src/ov002/code_020ebfe0.cpp:
+src/Field/Party/FieldFollowTrail.cpp:
     complete
     .text       start:0x020ebfe0 end:0x020ecc38
     .init       start:0x021202d4 end:0x02120300
@@ -299,7 +299,7 @@ src/ov002/code_020ebfe0.cpp:
     .bss        start:0x021298a4 end:0x021298d0
 
 // provisional: file name and boundaries
-src/ov002/code_020ecc38.cpp:
+src/Field/FieldButtonManage.cpp:
     complete
     .text       start:0x020ecc38 end:0x020eccb0
     .init       start:0x02120300 end:0x0212032c
@@ -307,7 +307,7 @@ src/ov002/code_020ecc38.cpp:
     .bss        start:0x021298d0 end:0x021298f0
 
 // provisional: file name and boundaries
-src/ov002/code_020eccb0.cpp:
+src/Field/Object/FieldTargetObjectManage.cpp:
     complete
     .text       start:0x020eccb0 end:0x020ed9e8
     .init       start:0x0212032c end:0x02120384
@@ -316,163 +316,163 @@ src/ov002/code_020eccb0.cpp:
     .bss        start:0x021298f0 end:0x02129914
 
 // provisional: file name and boundaries
-src/ov002/code_020ed9e8.cpp:
+src/Field/Object/FieldTargetObject.cpp:
     complete
     .text       start:0x020ed9e8 end:0x020eef28
     .data       start:0x02121d80 end:0x02121e8c
 
 // provisional: file name and boundaries
-src/ov002/code_020eef28.cpp:
+src/Field/Object/FieldTargetObjectSwitchOnce.cpp:
     complete
     .text       start:0x020eef28 end:0x020ef3d0
     .data       start:0x02121e8c end:0x02121fc4
 
 // provisional: file name and boundaries
-src/ov002/code_020ef3d0.cpp:
+src/Field/Object/FieldTargetObjectSwitchPress.cpp:
     complete
     .text       start:0x020ef3d0 end:0x020ef888
     .data       start:0x02121fc4 end:0x021220fc
 
 // provisional: file name and boundaries
-src/ov002/code_020ef888.cpp:
+src/Field/Object/FieldTargetObjectDoorCoupledWithSwitch.cpp:
     complete
     .text       start:0x020ef888 end:0x020efd8c
     .data       start:0x021220fc end:0x02122240
 
 // provisional: file name and boundaries
-src/ov002/code_020efd8c.cpp:
+src/Field/Object/FieldTargetObjectBossZone.cpp:
     complete
     .text       start:0x020efd8c end:0x020efe6c
     .data       start:0x02122240 end:0x02122378
 
 // provisional: file name and boundaries
-src/ov002/code_020efe6c.cpp:
+src/Field/Object/FieldTargetObjectThunderBar.cpp:
     complete
     .text       start:0x020efe6c end:0x020f035c
     .data       start:0x02122378 end:0x021224b0
 
 // provisional: file name and boundaries
-src/ov002/code_020f035c.cpp:
+src/Field/Object/FieldTargetObjectMine.cpp:
     complete
     .text       start:0x020f035c end:0x020f09e0
     .data       start:0x021224b0 end:0x021225e4
 
 // provisional: file name and boundaries
-src/ov002/code_020f09e0.cpp:
+src/Field/Object/FieldTargetObjectFallRock.cpp:
     complete
     .text       start:0x020f09e0 end:0x020f1044
     .data       start:0x021225e4 end:0x0212297c
 
 // provisional: file name and boundaries
-src/ov002/code_020f1044.cpp:
+src/Field/Object/FieldTargetObjectStayRock.cpp:
     complete
     .text       start:0x020f1044 end:0x020f15dc
     .data       start:0x0212297c end:0x02122d10
 
 // provisional: file name and boundaries
-src/ov002/code_020f15dc.cpp:
+src/Field/Object/FieldTargetObjectClumbleFloorUpdate.cpp:
     complete
     .text       start:0x020f15dc end:0x020f162c
 
 // provisional: file name and boundaries
-src/ov002/code_020f162c.cpp:
+src/Field/Object/FieldTargetObjectClumbleFloor.cpp:
     complete
     .text       start:0x020f162c end:0x020f18ac
     .data       start:0x02122d10 end:0x02122e60
 
 // provisional: file name and boundaries
-src/ov002/code_020f18ac.cpp:
+src/Field/Object/FieldTargetObjectPokeSwitch.cpp:
     complete
     .text       start:0x020f18ac end:0x020f1e74
     .data       start:0x02122e60 end:0x02122f98
 
 // provisional: file name and boundaries
-src/ov002/code_020f1e74.cpp:
+src/Field/Object/FieldTargetObjectRaikouSuikunJump.cpp:
     complete
     .text       start:0x020f1e74 end:0x020f202c
     .data       start:0x02122f98 end:0x021231f0
 
 // provisional: file name and boundaries
-src/ov002/code_020f202c.cpp:
+src/Field/Object/FieldTargetObjectDropItem.cpp:
     complete
     .text       start:0x020f202c end:0x020f23f4
     .data       start:0x021231f0 end:0x021232f0
 
 // provisional: file name and boundaries
-src/ov002/code_020f23f4.cpp:
+src/Field/Object/FieldTargetObjectSplinterFloor.cpp:
     complete
     .text       start:0x020f23f4 end:0x020f2840
     .data       start:0x021232f0 end:0x02123420
 
 // provisional: file name and boundaries
-src/ov002/code_020f2840.cpp:
+src/Field/Object/FieldTargetObjectFlyingPlate.cpp:
     complete
     .text       start:0x020f2840 end:0x020f2ca8
     .data       start:0x02123420 end:0x0212354c
 
 // provisional: file name and boundaries
-src/ov002/code_020f2ca8.cpp:
+src/Field/Object/FieldTargetObjectFallFloor.cpp:
     complete
     .text       start:0x020f2ca8 end:0x020f2f64
     .data       start:0x0212354c end:0x0212368c
 
 // provisional: file name and boundaries
-src/ov002/code_020f2f64.cpp:
+src/Field/Object/FieldTargetObjectElectricFloor.cpp:
     complete
     .text       start:0x020f2f64 end:0x020f34dc
     .data       start:0x0212368c end:0x021237bc
 
 // provisional: file name and boundaries
-src/ov002/code_020f34dc.cpp:
+src/Field/Object/FieldTargetObjectThrowRock.cpp:
     complete
     .text       start:0x020f34dc end:0x020f3918
     .data       start:0x021237bc end:0x021238e8
 
 // provisional: file name and boundaries
-src/ov002/code_020f3918.cpp:
+src/Field/Object/FieldTargetObjectMagmaFloor.cpp:
     complete
     .text       start:0x020f3918 end:0x020f3c08
     .data       start:0x021238e8 end:0x02123a14
 
 // provisional: file name and boundaries
-src/ov002/code_020f3c08.cpp:
+src/Field/Object/FieldTargetObjectSpout.cpp:
     complete
     .text       start:0x020f3c08 end:0x020f4290
     .rodata     start:0x0211fadc end:0x0211fae8
     .data       start:0x02123a14 end:0x02123b3c
 
 // provisional: file name and boundaries
-src/ov002/code_020f4290.cpp:
+src/Field/Object/FieldTargetObjectTreasureBox.cpp:
     complete
     .text       start:0x020f4290 end:0x020f5638
     .data       start:0x02123b3c end:0x02123c78
 
 // provisional: file name and boundaries
-src/ov002/code_020f5638.cpp:
+src/Field/Object/FieldTargetObjectTreasureEffect.cpp:
     complete
     .text       start:0x020f5638 end:0x020f57c8
     .data       start:0x02123c78 end:0x02123dd0
 
 // provisional: file name and boundaries
-src/ov002/code_020f57c8.cpp:
+src/Field/Object/FieldTargetObjectFallIcicle.cpp:
     complete
     .text       start:0x020f57c8 end:0x020f5c98
     .data       start:0x02123dd0 end:0x02123f08
 
 // provisional: file name and boundaries
-src/ov002/code_020f5c98.cpp:
+src/Field/Object/FieldTargetObjectFallVertical.cpp:
     complete
     .text       start:0x020f5c98 end:0x020f6224
     .data       start:0x02123f08 end:0x02124044
 
 // provisional: file name and boundaries
-src/ov002/code_020f6224.cpp:
+src/Field/Actor/FieldActor.cpp:
     complete
     .text       start:0x020f6224 end:0x020f80a4
     .data       start:0x02124044 end:0x021240cc
 
 // provisional: file name and boundaries
-src/ov002/code_020f80d0.cpp:
+src/Field/Map/FieldCollisionList.cpp:
     complete
     .text       start:0x020f80a4 end:0x020f8854
     .init       start:0x02120384 end:0x021203b0
@@ -480,41 +480,41 @@ src/ov002/code_020f80d0.cpp:
     .bss        start:0x02129914 end:0x02129920
 
 // provisional: file name and boundaries
-src/ov002/code_020f8854.cpp:
+src/Field/Map/FieldMapCollision.cpp:
     complete
     .text       start:0x020f8854 end:0x020f94d4
 
 // provisional: file name and boundaries
-src/ov002/code_020f94d4.cpp:
+src/Field/Pokemon/FieldPokemon.cpp:
     complete
     .text       start:0x020f94d4 end:0x020fb120
     .data       start:0x021240cc end:0x021241c4
 
 // provisional: file name and boundaries
-src/ov002/code_020fb120.cpp:
+src/Field/Pokemon/FieldWildPokemon.cpp:
     complete
     .text       start:0x020fb120 end:0x020fe060
     .data       start:0x021241c4 end:0x02124354
 
 // provisional: file name and boundaries
-src/ov002/code_020fe060.cpp:
+src/Field/Pokemon/FieldWildPokemonFlee.cpp:
     complete
     .text       start:0x020fe060 end:0x020fe19c
 
 // provisional: file name and boundaries
-src/ov002/code_020fe19c.cpp:
+src/Field/Pokemon/FieldWildPokemonRunawaySpot.cpp:
     complete
     .text       start:0x020fe19c end:0x020fe1ec
 
 // provisional: file name and boundaries
-src/ov002/code_020fe1ec.cpp:
+src/Field/Pokemon/FieldWildPokemonBehavior.cpp:
     complete
     .text       start:0x020fe1ec end:0x020ffd74
     .rodata     start:0x0211fae8 end:0x0211fb30
     .data       start:0x02124354 end:0x02124388
 
 // provisional: file name and boundaries
-src/ov002/code_020ffd74.cpp:
+src/Field/Pokemon/FieldWildPokemonManage.cpp:
     complete
     .text       start:0x020ffd74 end:0x020ffe14
     .init       start:0x021203b0 end:0x02120408
@@ -523,30 +523,30 @@ src/ov002/code_020ffd74.cpp:
     .bss        start:0x02129920 end:0x02129940
 
 // provisional: file name and boundaries
-src/ov002/code_020ffe14.cpp:
+src/Field/Player/FieldPlayer.cpp:
     complete
     .text       start:0x020ffe14 end:0x0210132c
     .data       start:0x021243dc end:0x021244c8
 
 // provisional: file name and boundaries
-src/ov002/data_021244c8.cpp:
+src/Field/Player/FieldPlayerControlParams.cpp:
     complete
     .data       start:0x021244c8 end:0x021244e4
 
 // provisional: file name and boundaries
-src/ov002/code_0210132c.cpp:
+src/Field/Player/FieldPlayerControl.cpp:
     complete
     .text       start:0x0210132c end:0x02105020
     .data       start:0x021244e4 end:0x02124568
 
 // provisional: file name and boundaries
-src/ov002/code_02105020.cpp:
+src/Field/Player/FieldPlayerGauge.cpp:
     complete
     .text       start:0x02105020 end:0x02105514
     .data       start:0x02124568 end:0x02124614
 
 // provisional: file name and boundaries
-src/ov002/code_02105514.cpp:
+src/Field/Map/FieldEventRect.cpp:
     complete
     .text       start:0x02105514 end:0x02105abc
     .init       start:0x02120408 end:0x02120434
@@ -555,19 +555,19 @@ src/ov002/code_02105514.cpp:
     .bss        start:0x02129940 end:0x02129954
 
 // provisional: file name and boundaries
-src/ov002/code_02105abc.cpp:
+src/Field/Map/FieldMapScriptEnter.cpp:
     complete
     .text       start:0x02105abc end:0x02105b6c
     .data       start:0x0212462c end:0x0212463c
 
 // provisional: file name and boundaries
-src/ov002/code_02105b6c.cpp:
+src/Field/Map/FieldMapScriptLeave.cpp:
     complete
     .text       start:0x02105b6c end:0x02105bc4
     .data       start:0x0212463c end:0x02124644
 
 // provisional: file name and boundaries
-src/ov002/code_02105bc4.cpp:
+src/Field/Actor/FieldNpcManage.cpp:
     complete
     .text       start:0x02105bc4 end:0x02105db8
     .init       start:0x02120434 end:0x0212048c
@@ -576,7 +576,7 @@ src/ov002/code_02105bc4.cpp:
     .bss        start:0x02129954 end:0x02129974
 
 // provisional: file name and boundaries
-src/ov002/code_02105db8.cpp:
+src/Field/Actor/FieldNpc.cpp:
     complete
     .text       start:0x02105db8 end:0x02106564
     .init       start:0x0212048c end:0x021204b8
@@ -585,13 +585,13 @@ src/ov002/code_02105db8.cpp:
     .bss        start:0x02129974 end:0x021299a0
 
 // provisional: file name and boundaries
-src/ov002/code_02106564.cpp:
+src/Field/Upper/FieldUpper.cpp:
     complete
     .text       start:0x02106564 end:0x02106cc4
     .data       start:0x02124750 end:0x021247b4
 
 // provisional: file name and boundaries
-src/ov002/code_02106cc4.cpp:
+src/Field/Upper/FieldUpperNormal.cpp:
     complete
     .text       start:0x02106cc4 end:0x021081e0
     .rodata     start:0x0211fb30 end:0x0211fb88
@@ -599,45 +599,45 @@ src/ov002/code_02106cc4.cpp:
     .bss        start:0x021299a0 end:0x021299a4
 
 // provisional: file name and boundaries
-src/ov002/code_021081e0.cpp:
+src/Field/Upper/FieldUpperSingle.cpp:
     complete
     .text       start:0x021081e0 end:0x02108724
     .data       start:0x02124b20 end:0x02124b80
 
 // provisional: file name and boundaries
-src/ov002/code_02108724.cpp:
+src/Field/Upper/FieldUpperPokemon.cpp:
     complete
     .text       start:0x02108724 end:0x02108b04
     .data       start:0x02124b80 end:0x02124be4
 
 // provisional: file name and boundaries
-src/ov002/code_02108b04.cpp:
+src/Field/Upper/FieldUpperTarget.cpp:
     complete
     .text       start:0x02108b04 end:0x02109720
     .data       start:0x02124be4 end:0x02124c44
 
 // provisional: file name and boundaries
-src/ov002/code_02109720.cpp:
+src/Field/Upper/FieldUpperLobby.cpp:
     complete
     .text       start:0x02109720 end:0x0210aac8
     .rodata     start:0x0211fb88 end:0x0211fb94
     .data       start:0x02124c44 end:0x02124ca4
 
 // provisional: file name and boundaries
-src/ov002/code_0210aac8.cpp:
+src/Commu/Field/CommuField.cpp:
     complete
     .text       start:0x0210aac8 end:0x0210b5bc
     .data       start:0x02124ca4 end:0x02124d24
     .bss        start:0x0212c264 end:0x0212c4e8
 
 // provisional: file name and boundaries
-src/ov002/code_0210b5bc.cpp:
+src/Commu/Field/CommuPlayer.cpp:
     complete
     .text       start:0x0210b5bc end:0x0210bba4
     .data       start:0x02124d24 end:0x02124dfc
 
 // provisional: file name and boundaries
-src/ov002/code_0210bb3c_ov002.cpp:
+src/Commu/Field/CommuFieldState.cpp:
     complete
     .text       start:0x0210bba4 end:0x0210bef4
     .init       start:0x021204e4 end:0x02120510
@@ -646,13 +646,13 @@ src/ov002/code_0210bb3c_ov002.cpp:
     .bss        start:0x0212c4e8 end:0x0212c584
 
 // provisional: file name and boundaries
-src/ov002/code_0210bef4.cpp:
+src/Commu/Field/CommuPokemon.cpp:
     complete
     .text       start:0x0210bef4 end:0x0210c2b4
     .data       start:0x02124e3c end:0x02124f64
 
 // provisional: file name and boundaries
-src/ov002/code_0210c2b4.cpp:
+src/Commu/Field/CommuPokemonManage.cpp:
     complete
     .text       start:0x0210c2b4 end:0x0210cd90
     .init       start:0x02120510 end:0x02120568
@@ -661,7 +661,7 @@ src/ov002/code_0210c2b4.cpp:
     .bss        start:0x0212c584 end:0x0212c5a4
 
 // provisional: file name and boundaries
-src/ov002/code_0210cd90.cpp:
+src/Commu/Field/CommuContext.cpp:
     complete
     .text       start:0x0210cd90 end:0x0210ff64
     .rodata     start:0x0211fb94 end:0x0211fbc4
@@ -669,7 +669,7 @@ src/ov002/code_0210cd90.cpp:
     .bss        start:0x0212c5a4 end:0x0212c82c
 
 // provisional: file name and boundaries
-src/ov002/code_0210ff64.cpp:
+src/Commu/Field/CommuContextWarpPoints.cpp:
     complete
     .text       start:0x0210ff64 end:0x02110c04
     .init       start:0x02120568 end:0x021205c0
@@ -678,13 +678,13 @@ src/ov002/code_0210ff64.cpp:
     .bss        start:0x0212c82c end:0x0212c84c
 
 // provisional: file name and boundaries
-src/ov002/code_02110c04.cpp:
+src/Commu/Field/CommuPlayerControl.cpp:
     complete
     .text       start:0x02110c04 end:0x02110c58
     .data       start:0x021250f0 end:0x02125160
 
 // provisional: file name and boundaries
-src/ov002/code_02110c58.cpp:
+src/Commu/Field/CommuFieldMapJumpState.cpp:
     complete
     .text       start:0x02110c58 end:0x02110f90
     .init       start:0x021205c0 end:0x021205f8
@@ -693,7 +693,7 @@ src/ov002/code_02110c58.cpp:
     .bss        start:0x0212c84c end:0x0212c86c
 
 // provisional: file name and boundaries
-src/ov002/code_02110f90.cpp:
+src/Commu/Field/CommuFieldClearState.cpp:
     complete
     .text       start:0x02110f90 end:0x0211126c
     .init       start:0x021205f8 end:0x02120630
@@ -702,7 +702,7 @@ src/ov002/code_02110f90.cpp:
     .bss        start:0x0212c86c end:0x0212c890
 
 // provisional: file name and boundaries
-src/ov002/code_0211126c.cpp:
+src/Commu/Field/CommuFieldGameOverState.cpp:
     complete
     .text       start:0x0211126c end:0x0211164c
     .init       start:0x02120630 end:0x02120668
@@ -711,7 +711,7 @@ src/ov002/code_0211126c.cpp:
     .bss        start:0x0212c890 end:0x0212c8b4
 
 // provisional: file name and boundaries
-src/ov002/code_0211164c.cpp:
+src/Commu/Field/CommuFieldToCaptureState.cpp:
     complete
     .text       start:0x0211164c end:0x021119ac
     .init       start:0x02120668 end:0x021206a0
@@ -720,7 +720,7 @@ src/ov002/code_0211164c.cpp:
     .bss        start:0x0212c8b4 end:0x0212c8d4
 
 // provisional: file name and boundaries
-src/ov002/code_021119ac.cpp:
+src/Commu/Field/CommuFieldAreaChangeState.cpp:
     complete
     .text       start:0x021119ac end:0x02111b2c
     .init       start:0x021206a0 end:0x021206cc
@@ -729,7 +729,7 @@ src/ov002/code_021119ac.cpp:
     .bss        start:0x0212c8d4 end:0x0212c95c
 
 // provisional: file name and boundaries
-src/ov002/code_02111b2c.cpp:
+src/Commu/Field/CommuWarpPoint.cpp:
     complete
     .text       start:0x02111b2c end:0x02111c1c
     .init       start:0x021206cc end:0x02120724
@@ -738,7 +738,7 @@ src/ov002/code_02111b2c.cpp:
     .bss        start:0x0212c95c end:0x0212c97c
 
 // provisional: file name and boundaries
-src/ov002/code_02111c1c.cpp:
+src/Commu/Field/CommuFieldTargetClearState.cpp:
     complete
     .text       start:0x02111c1c end:0x02112558
     .init       start:0x02120724 end:0x02120750
@@ -747,13 +747,13 @@ src/ov002/code_02111c1c.cpp:
     .bss        start:0x0212c97c end:0x0212cc64
 
 // provisional: file name and boundaries
-src/ov002/code_02112558.cpp:
+src/Commu/Field/CommuFieldPartnerPokemonState.cpp:
     complete
     .text       start:0x02112558 end:0x021125c8
     .data       start:0x02125450 end:0x021254ac
 
 // provisional: file name and boundaries
-src/ov002/code_021125c8.cpp:
+src/Commu/Field/CommuFieldAuthoringEventState.cpp:
     complete
     .text       start:0x021125c8 end:0x02112bc8
     .init       start:0x02120750 end:0x02120788
@@ -762,33 +762,33 @@ src/ov002/code_021125c8.cpp:
     .bss        start:0x0212cc64 end:0x0212cef4
 
 // provisional: file name and boundaries
-src/ov002/code_02112bc8.cpp:
+src/Commu/Field/CommuTextPrimitive.cpp:
     complete
     .text       start:0x02112bc8 end:0x021131dc
     .rodata     start:0x0211fbc4 end:0x0211fbcc
     .data       start:0x02125508 end:0x02125560
 
 // provisional: file name and boundaries
-src/ov002/code_021131dc.cpp:
+src/Commu/Field/CommuFieldPlayerGauge.cpp:
     complete
     .text       start:0x021131dc end:0x02113b00
     .data       start:0x02125560 end:0x02125614
 
 // provisional: file name and boundaries
-src/ov002/code_02113b00.cpp:
+src/Commu/Field/CommuWaitingRoom.cpp:
     complete
     .text       start:0x02113b00 end:0x02114560
     .data       start:0x02125614 end:0x021256a0
 
 // provisional: file name and boundaries
-src/ov002/code_02114560.cpp:
+src/Commu/Field/CommuWaitingRoomContext.cpp:
     complete
     .text       start:0x02114560 end:0x02115a64
     .rodata     start:0x0211fbcc end:0x0211fbfc
     .data       start:0x021256a0 end:0x0212577c
 
 // provisional: file name and boundaries
-src/ov002/code_02115a64.cpp:
+src/Commu/Field/CommuWaitingRoomState.cpp:
     complete
     .text       start:0x02115a64 end:0x02116418
     .init       start:0x02120788 end:0x021207b4
@@ -797,45 +797,45 @@ src/ov002/code_02115a64.cpp:
     .bss        start:0x0212cef4 end:0x0212cfa0
 
 // provisional: file name and boundaries
-src/ov002/code_02116418.cpp:
+src/Scene/ReleaseScene.cpp:
     complete
     .text       start:0x02116418 end:0x02118d84
     .rodata     start:0x0211fbfc end:0x0211fd8c
     .data       start:0x021257c4 end:0x02125844
 
 // provisional: file name and boundaries
-src/ov002/code_02118d84.cpp:
+src/Field/Script/syscallFieldAuthoringEvent.cpp:
     complete
     .text       start:0x02118d84 end:0x0211ccb8
     .data       start:0x02125844 end:0x02125d3c
     .bss        start:0x0212cfa0 end:0x0212cfc0
 
 // provisional: file name and boundaries
-src/ov002/code_0211ccb8.cpp:
+src/Field/Script/FieldSyscalls.cpp:
     complete
     .text       start:0x0211ccb8 end:0x0211d97c
     .data       start:0x02125d3c end:0x02125e74
 
 // provisional: file name and boundaries
-src/ov002/code_0211d97c.cpp:
+src/Field/Script/WildPokemonSyscalls.cpp:
     complete
     .text       start:0x0211d97c end:0x0211e628
     .data       start:0x02125e74 end:0x02125fdc
 
 // provisional: file name and boundaries
-src/ov002/code_0211e628.cpp:
+src/Field/Script/TargetClearSyscalls.cpp:
     complete
     .text       start:0x0211e628 end:0x0211f2f8
     .data       start:0x02125fdc end:0x021260c0
 
 // provisional: file name and boundaries
-src/ov002/code_0211f2f8.cpp:
+src/Field/Script/ClearPokemonSyscalls.cpp:
     complete
     .text       start:0x0211f2f8 end:0x0211f9e0
     .data       start:0x021260c0 end:0x021260e0
 
 // provisional: file name and boundaries
-src/ov002/code_021204b8.cpp:
+src/Field/Upper/FieldUpperNormalObject.cpp:
     complete
     .init       start:0x021204b8 end:0x021204e4
     .ctor       start:0x02120838 end:0x0212083c

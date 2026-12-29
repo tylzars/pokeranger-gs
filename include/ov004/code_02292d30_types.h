@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_02085794.h"
-#include "code_020858dc.h"
-#include "code_020865dc.h"
+#include "wireless_power_requests.h"
+#include "wireless_state_connection_and_data_requests.h"
+#include "data_and_key_sharing.h"
 
 struct WhWork;
 

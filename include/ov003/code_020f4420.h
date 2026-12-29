@@ -1,7 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "ov003/code_020f3408.h"
+#include "Capture/Pokemon/CapturePokemonManage.h"
 class CCapturePokemon;
 struct CaptureCommand;
 

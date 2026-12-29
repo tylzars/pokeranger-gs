@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206ca58.h"
+#include "sound_sequence_players.h"
 
 #ifdef __cplusplus
 extern "C" {

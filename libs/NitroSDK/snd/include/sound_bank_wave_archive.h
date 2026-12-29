@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206d068.h"
-#include "code_0206f00c.h"
+#include "sequence_player_control.h"
+#include "sound_archive_sequence_start.h"
 
 #ifdef __cplusplus
 extern "C" {

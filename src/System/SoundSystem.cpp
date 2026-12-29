@@ -1,0 +1,333 @@
+#include "Save/BackupTwoStageSave.h"
+#include "sound_system_init_update_and_sleep.h"
+#include "code_0206cb24.h"
+#include "code_0206cb98.h"
+#include "sound_heap_create_and_destroy.h"
+#include "sound_heap_clear.h"
+#include "sound_heap_alloc_and_save_state.h"
+#include "sound_heap_load_state.h"
+#include "code_0206e728.h"
+#include "code_0206e734.h"
+#include "sound_archive_sequence_start.h"
+#include "sound_stream_player_init.h"
+#include "power_management_commands.h"
+#include "sound_archive_data_loading.h"
+#include "sound_main_init_and_channel_locks.h"
+#include "sound_player_control.h"
+#include "sound_archive_init.h"
+#include "code_0206cd3c.h"
+#include "code_0206cccc.h"
+#include "ov004/code_020808dc.h"
+#include "code_0206cc18.h"
+#include "code_0206cd1c.h"
+#include "main/alloc_memory.h"
+#include "main/code_0205c000.h"
+#include "sound_ids.h"
+
+void CPowerManage::Init() {
+    mBlockFlags = 0;
+    mMode = 0;
+}
+
+u8 gSoundDataPath[28] = "/data/sound/sound_data.sdat";
+
+void CPowerManage::Update() {
+    s32 unblocked;
+    s32 mode;
+    void (*sleepCallback)(void);
+    void (*lidCallback)(void);
+    RTCTime time;
+    RTCDate date;
+
+    unblocked = mBlockFlags == 0;
+    if (unblocked == 0) {
+        return;
+    }
+    if ((*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0) {
+        mode = mMode;
+        switch (mode) {
+            case POWER_MANAGE_SLEEP:
+                gSaveData.AddElapsedPlayTime(NULL, NULL);
+                PM_GoSleepMode(0xc, 0, 0);
+                RTC_GetTime(&time);
+                RTC_GetDate(&date);
+                gSaveData.mLastHour = time.mHour;
+                gSaveData.mLastMinute = time.mMinute;
+                gSaveData.mLastSecond = time.mSecond;
+                gSaveData.mLastYear = date.year;
+                gSaveData.mLastMonth = date.month;
+                gSaveData.mLastDay = date.day;
+                gSaveData.mLastWeek = date.week;
+                sleepCallback = mWakeCallback;
+                if (sleepCallback == NULL) {
+                    return;
+                }
+                sleepCallback();
+                break;
+            case POWER_MANAGE_LCD_OFF:
+                if (PM_GetLCDPower() != 1) {
+                    return;
+                }
+                PM_SetLCDPower(POWER_SWITCH_OFF);
+                break;
+        }
+    } else {
+        if (PM_GetLCDPower() != 0) {
+            return;
+        }
+        PM_SetLCDPower(POWER_SWITCH_ON);
+        lidCallback = mWakeCallback;
+        if (lidCallback == NULL) {
+            return;
+        }
+        lidCallback();
+    }
+}
+
+BOOL InitPowerManage(void) {
+    gPowerManage.CPowerManage::Init();
+    return TRUE;
+}
+
+void UpdatePowerManage(void) {
+    gPowerManage.CPowerManage::Update();
+}
+
+void SetPowerManageMode(u32 mode) {
+    gPowerManage.mMode = mode;
+}
+
+void SetPowerManageWakeCallback(void (*callback)(void)) {
+    gPowerManage.mWakeCallback = callback;
+}
+
+CPowerManage::~CPowerManage() {}
+
+SoundSystem::SoundSystem() {}
+
+SoundSystem::~SoundSystem() {
+    Release();
+}
+
+void SoundSystem::Init() {
+    NNS_SndInit();
+    mHeapMemory = AllocMemory(0x50000, 4);
+    mSeqHeapMemory = AllocMemory(0x1b800, 4);
+    mArchiveHeapMemory = AllocMemory(0xf000, 4);
+    mHeap = NNS_SndHeapCreate(mHeapMemory, 0x50000);
+    mSeqHeap = NNS_SndHeapCreate(mSeqHeapMemory, 0x1b800);
+    mArchiveHeap = NNS_SndHeapCreate(mArchiveHeapMemory, 0xf000);
+    NNS_SndArcInit((NNSSndArc *) mArchive, gSoundDataPath, mArchiveHeap, 0);
+    InitStrmPlayers(0xa, (s32) mArchiveHeap);
+    InitStrmHandle(&mStreamHandle);
+    NNS_SndHandleInit(&mSeqHandle);
+    NNS_SndHandleInit(&mSeqArcHandle);
+    NNS_SndHandleInit(&mPitchedSeqArcHandle);
+    ClearSeqHeap();
+    ResetHeap();
+    mStreamIndex = 0;
+    mSeqArcPitch = 0;
+}
+
+void SoundSystem::Release() {
+    FreeMemory(mHeap);
+    FreeMemory(mSeqHeap);
+    FreeMemory(mArchiveHeap);
+}
+
+void SoundSystem::Update() {
+    NNS_SndMain();
+}
+
+void SoundSystem::ClearSeqHeap() {
+    NNS_SndHeapClear((mSeqHeap));
+    MeasureSeqHeap();
+    mSeqGroup = -1;
+    mSeqNumber = -1;
+    mSeqTempoRatio = 0x100;
+    mSeqVolume = 0x7f;
+}
+
+void SoundSystem::ResetHeap() {
+    NNS_SndHeapClear((mHeap));
+    LoadGroup(GRP_SEQARC_SE);
+}
+
+s32 SoundSystem::LoadSeqGroup(s32 group) {
+    s32 result;
+
+    result = NNS_SndArcLoadGroup(group, mSeqHeap);
+    if (result == 0) {
+        mSeqGroup = -1;
+    } else {
+        mSeqGroup = group;
+    }
+    MeasureSeqHeap();
+    return result;
+}
+
+s32 SoundSystem::StartSeq(s32 seqNo, s32 fadeFrames) {
+    s32 result;
+
+    result = NNS_SndArcPlayerStartSeq(&mSeqHandle, seqNo);
+    if (result == 0) {
+        mSeqNumber = -1;
+    } else {
+        if (fadeFrames != 0) {
+            NNS_SndPlayerMoveVolume(&mSeqHandle, 0x7f, fadeFrames);
+        }
+        mSeqNumber = seqNo;
+    }
+    return result;
+}
+
+void SoundSystem::StopSeq(s32 fadeFrames) {
+    NNS_SndPlayerStopSeq(&mSeqHandle, fadeFrames);
+    mSeqNumber = -1;
+}
+
+void SoundSystem::SetSeqTempoRatio(s32 ratio) {
+    mSeqTempoRatio = ratio;
+    NNS_SndPlayerSetTempoRatio(&mSeqHandle, ratio);
+}
+
+void SoundSystem::SetSeqVolume(s32 volume) {
+    mSeqVolume = volume;
+    NNS_SndPlayerSetVolume(&mSeqHandle, volume);
+}
+
+void SoundSystem::MoveSeqVolume(s32 volume, s32 frames) {
+    NNS_SndPlayerMoveVolume(&mSeqHandle, volume, frames);
+}
+
+BOOL SoundSystem::IsSeqPlaying(s32 seqNo) {
+    return CountSeqPlayersBySeqNo(seqNo) != 0;
+}
+
+s32 SoundSystem::LoadGroup(s32 group) {
+    s32 result;
+
+    result = NNS_SndArcLoadGroup(group, mHeap);
+    MeasureHeap();
+    return result;
+}
+
+void SoundSystem::StartSeqArc(s32 index) {
+    NNS_SndArcPlayerStartSeqArc(&mSeqArcHandle, 0, index);
+}
+
+s32 SoundSystem::StartSeqArcWithVolume(s32 index, s32 volume) {
+    s32 result;
+
+    result = NNS_SndArcPlayerStartSeqArc(&mSeqArcHandle, 0, index);
+    NNS_SndPlayerSetVolume(&mSeqArcHandle, volume);
+    return result;
+}
+
+void SoundSystem::StopSeqArc(s32 index, s32 fadeFrames) {
+    StopSeqPlayersBySeqNoAndArc(0, index, fadeFrames);
+}
+
+void SoundSystem::SetSeqArcVolume(s32 volume) {
+    s32 clamped;
+
+    clamped = volume;
+    if (clamped < 0) {
+        clamped = 0;
+    }
+    if (clamped > 0x7f) {
+        clamped = 0x7f;
+    }
+    NNS_SndPlayerSetTrackVolume(&mSeqArcHandle, 0xffff, clamped);
+}
+
+void SoundSystem::StartStream(s32 streamNo, s32 pan) {
+    s32 nextIndex;
+
+    StartStrm(&mStreamHandle, mStreamIndex, -1, streamNo, 0);
+    SetStrmHandleChannelPan(&mStreamHandle, 0, pan);
+    nextIndex = mStreamIndex == 0;
+    mStreamIndex = nextIndex;
+}
+
+void SoundSystem::StopStream(s32 fadeFrames) {
+    StopStrmHandle(&mStreamHandle, fadeFrames);
+}
+
+BOOL SoundSystem::IsStreamPlaying() {
+    return GetStrmPlayPositionMs(&mStreamHandle) != 0;
+}
+
+s32 SoundSystem::SaveHeapState() {
+    s32 level;
+
+    level = NNS_SndHeapSaveState(mHeap);
+    MeasureHeap();
+    return level;
+}
+
+void SoundSystem::LoadHeapState(s32 level) {
+    if (NNS_SndHeapGetCurrentLevel(mHeap) < level) {
+        return;
+    }
+    NNS_SndHeapLoadState(mHeap, level);
+    MeasureHeap();
+}
+
+void SoundSystem::MeasureSeqHeap() {
+    GetSndHeapSize((s32) mSeqHeap);
+    GetSndHeapFreeSize((s32) mSeqHeap);
+}
+
+void SoundSystem::MeasureHeap() {
+    GetSndHeapSize((s32) mHeap);
+    GetSndHeapFreeSize((s32) mHeap);
+}
+
+void SoundSystem::StartPitchedSeqArc(s32 index) {
+    NNS_SndArcPlayerStartSeqArc(&mPitchedSeqArcHandle, 0, index);
+    mPitchedSeqArcIndex = index;
+    SetPitchedSeqArcPitch(0);
+}
+
+void SoundSystem::SetPitchedSeqArcPitch(s32 pitch) {
+    if (pitch >= 0x3ff) {
+        pitch = 0x3ff;
+    } else if (pitch < 0) {
+        pitch = 0;
+    }
+    mSeqArcPitch = pitch;
+    NNS_SndPlayerSetTrackPitch(&mPitchedSeqArcHandle, 0xffff, mSeqArcPitch);
+}
+
+void SoundSystem::StopPitchedSeqArc() {
+    NNS_SndPlayerStopSeq(&mPitchedSeqArcHandle, 0);
+}
+
+s32 CopyUppercase(s8 *src, u8 *dest, s32 size) {
+    s32 length;
+    s32 i;
+    s32 character;
+
+    length = 0;
+    if (src && dest && size != 0) {
+        i = 0;
+        while (size < 0 || i < size) {
+            character = *src;
+            src++;
+            dest[i] = character;
+            if (character >= 0x61 && character <= 0x7a) {
+                dest[i] = character - 0x20;
+            }
+            if ((s8) dest[i] != 0) {
+                length++;
+                i++;
+                continue;
+            }
+            break;
+        }
+    }
+    return length;
+}
+
+CPowerManage gPowerManage;

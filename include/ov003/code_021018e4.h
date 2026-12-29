@@ -3,13 +3,13 @@
 #include "unk_plain_types.h"
 #include "script_args.h"
 #include "ov003/code_021113a4.h"
-#include "ov003/code_02105720.h"
-#include "main/code_02029ac4.h"
+#include "Sky/Script/SkyScriptPlayer.h"
+#include "EnvEffect/EnvEffectCache.h"
 #include "ov003/code_02107494.h"
-#include "ov003/code_0210b67c.h"
-#include "ov003/code_02114138.h"
+#include "Sky/Actor/SkyDirectionActor.h"
+#include "Sky/Upper/SkyControls.h"
 #include "ov003/code_02114dc4.h"
-#include "ov003/code_02118c30.h"
+#include "Demo/StaffrollContext.h"
 #include "main/scene_ids.h"
 
 class IDrawableListener;

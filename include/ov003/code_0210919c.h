@@ -1,11 +1,11 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "main/code_02006ae4.h"
-#include "main/code_02009e6c.h"
-#include "main/code_0200b4c0.h"
-#include "ov003/code_020feb94.h"
-#include "main/code_02008470.h"
+#include "Message/OBJText.h"
+#include "Graphics/BgFiles.h"
+#include "Graphics/OamBuffer.h"
+#include "Commu/Capture/CommuCaptureContext.h"
+#include "Message/TextFont.h"
 
 class CSkyCaptureAddBrowserState;
 class CSkyContext;

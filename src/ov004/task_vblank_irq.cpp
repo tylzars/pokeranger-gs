@@ -1,8 +1,8 @@
 #include "ov004/task_input.h"
 #include "ov004/task_vblank_irq.h"
-#include "ov004/code_02298698.h"
-#include "code_02076810.h"
-#include "code_0207699c.h"
+#include "ov004/tasks.h"
+#include "interrupt_wait_handlers.h"
+#include "interrupt_callbacks_and_enable_mask.h"
 #include "code_02077a90.h"
 #include "os_interrupt.h"
 

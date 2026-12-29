@@ -1,10 +1,10 @@
 #include "sound_archive_load.h"
-#include "code_0206e444.h"
-#include "code_0206e5a0.h"
+#include "sound_heap_create_and_destroy.h"
+#include "sound_heap_alloc_and_save_state.h"
 #include "code_0207d6e4.h"
 #include "fs_file_seek.h"
-#include "code_02079c48.h"
-#include "code_0206df9c.h"
+#include "processor_copy_and_fill_loops.h"
+#include "sound_archive_info_and_file_lookup.h"
 
 s32 NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {
     s32 bytesRead;

@@ -2,8 +2,8 @@
 
 #include "ov004/ap_scan_screen.h"
 #include "ov004/connect.h"
-#include "ov004/exchange_status_record.h"
-#include "code_0206ca58.h"
+#include "ov004/simple_start_status_record.h"
+#include "sound_sequence_players.h"
 #include "sound_archive_open_and_lookup.h"
 
 // A 32-byte alignment: the size of a data cache line.

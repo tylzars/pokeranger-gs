@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_02274d3c_types.h"
-#include "code_0229de9c.h"
+#include "socket_create.h"
 
 static inline s32 SOCL_SocketIsCreated(SOCLSocket *socket) {
     s32 isCreated = 0;

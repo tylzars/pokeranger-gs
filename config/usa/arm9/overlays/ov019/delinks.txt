@@ -4,7 +4,7 @@
     .bss        start:0x020d0180 end:0x020d0180 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov019/code_020d00c0_ov019.cpp:
+src/Menu/SCustomTutoScene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d0108
     .data       start:0x020d0120 end:0x020d0180

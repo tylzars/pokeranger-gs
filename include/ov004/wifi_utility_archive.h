@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov004/code_02295cb8.h"
+#include "ov004/load_file.h"
 
 extern DwcArchive *gDwcArchive;
 extern const char gDwcArchiveName[];

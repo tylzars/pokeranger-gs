@@ -3,7 +3,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0200191c.h"
 
-#include "main/code_0200b4c0.h"
+#include "Graphics/OamBuffer.h"
 #include "main/code_02010668.h"
 #include "main/scene_ids.h"
 

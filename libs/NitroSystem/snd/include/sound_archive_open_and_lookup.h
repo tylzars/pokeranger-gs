@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02068e10.h"
+#include "mounted_archive_unmount.h"
 
 // File table entry: offset and size in the archive file, and the address it is loaded at.
 typedef struct NNSSndArcFileInfo {

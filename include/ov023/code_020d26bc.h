@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov023/code_020d1a58.h"
+#include "Water/WaterEnemyAndPlayerSyscalls.h"
 #include "main/code_02005e20.h"
 
 class CWaterInfoState;

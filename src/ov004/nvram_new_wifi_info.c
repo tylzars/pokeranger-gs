@@ -1,6 +1,6 @@
 #include "ov004/nvram_new_wifi_info.h"
-#include "ov004/code_022752ec_ov004.h"
-#include "code_02274360.h"
+#include "wifi_id_scramble.h"
+#include "wifi_info_set_and_nvram_entries.h"
 
 u32 WriteNewWiFiInfoToNvram(void *work) {
     int result;

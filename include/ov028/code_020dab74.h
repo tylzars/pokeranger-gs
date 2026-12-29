@@ -1,7 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "ov028/code_020d34e4.h"
+#include "Demo/DemoObjectSyscalls.h"
 
 class IDrawableListener;
 class CActor;

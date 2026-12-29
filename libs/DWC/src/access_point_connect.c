@@ -1,7 +1,7 @@
 #include "access_point_connect.h"
 #include "code_0226da84.h"
-#include "code_02090988.h"
-#include "code_0226ccd0.h"
+#include "string_concatenate_and_compare.h"
+#include "nintendo_ssid_check.h"
 
 u8 GetConnectType(ACWORK *work) {
     WMBssDesc *bssDesc;

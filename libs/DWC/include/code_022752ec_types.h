@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0226c57c.h"
+#include "access_point_specify_and_memory.h"
 
 struct DWCACConfig;
 

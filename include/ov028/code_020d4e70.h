@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "ov028/code_020dd2bc.h"
-#include "main/code_02009e6c.h"
-#include "main/code_0200b4c0.h"
+#include "Graphics/BgFiles.h"
+#include "Graphics/OamBuffer.h"
 
 class CActorDLCell;
 class CDemoActor;

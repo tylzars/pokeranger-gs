@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov003/code_020d18d8.h"
+#include "Capture/CaptureBuffers.h"
 
 class CCaptureActorDataManage;
 

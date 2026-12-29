@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206abb0.h"
+#include "font_glyph_lookup.h"
 #include "code_0206c0ec.h"
-#include "code_0206c660.h"
+#include "font_file_unpack_and_char_split.h"
 
 static inline BOOL IsBinFileSignatureValid(NNSG2dBinaryFileHeader *file, u32 signature) {
     if (file != 0 && file->mSignature == signature) {

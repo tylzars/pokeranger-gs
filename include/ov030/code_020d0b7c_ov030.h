@@ -2,10 +2,10 @@
 
 #include "main/code_02013730.h"
 #include "main/code_0200da64.h"
-#include "main/code_02008470.h"
-#include "ov002/code_020dbab8.h"
-#include "main/code_0203e6e4.h"
-#include "main/code_0200b4c0.h"
+#include "Message/TextFont.h"
+#include "Field/State/FieldTargetClearState.h"
+#include "Scene/SceneIdMethods.h"
+#include "Graphics/OamBuffer.h"
 
 struct BgFiles;
 class SignRecognizer;

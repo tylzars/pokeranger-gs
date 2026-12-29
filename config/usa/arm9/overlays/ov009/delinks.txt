@@ -4,7 +4,7 @@
     .bss        start:0x020d4940 end:0x020d4940 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov009/code_020d00c0_ov009.cpp:
+src/Menu/DictionaryScene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d2d78
     .data       start:0x020d2d80 end:0x020d4940

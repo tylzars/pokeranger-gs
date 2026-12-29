@@ -4,7 +4,7 @@
 
 struct ArpPacket;
 #include "math_rand.h"
-#include "code_02068e10.h"
+#include "mounted_archive_unmount.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -59,7 +59,7 @@ BOOL check_tcpudpsum(const void *buffer, u32 length, const IpHeader *header, u32
 }
 #endif
 
-#include "code_02068e10.h"
+#include "mounted_archive_unmount.h"
 #include "code_02274d3c_types.h"
 
 #ifdef __cplusplus

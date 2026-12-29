@@ -1,5 +1,5 @@
 #include "wm_api.h"
-#include "code_02084568.h"
+#include "card_removal_handling.h"
 #include "processor_interrupt_flags_and_halt.h"
 
 u16 WM_GetAID(void) {

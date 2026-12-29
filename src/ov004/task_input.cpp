@@ -1,10 +1,10 @@
 #include "ov004/exp_heap.h"
 #include "ov004/task_input.h"
-#include "code_020724c8.h"
-#include "code_0207f3d4.h"
-#include "code_0207f5cc.h"
-#include "code_0207f8f4.h"
-#include "code_020792f0.h"
+#include "fixed_hardware_divide.h"
+#include "touch_sampling_requests.h"
+#include "touch_panel_calibration_and_sampling.h"
+#include "touch_error_check.h"
+#include "low_entropy_data_and_halt.h"
 
 static inline BOOL IsLidClosed(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 15;

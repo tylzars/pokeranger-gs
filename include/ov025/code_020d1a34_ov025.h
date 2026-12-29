@@ -3,7 +3,7 @@
 #include "main/script_player.h"
 #include "main/code_02013730.h"
 #include "main/code_02010000.h"
-#include "main/code_0200fbcc.h"
+#include "Actor/ActorDataCreate.h"
 
 struct WaterBackgroundScreenSize;
 struct Vec2;

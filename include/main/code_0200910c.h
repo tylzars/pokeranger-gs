@@ -1,10 +1,10 @@
 #pragma once
 
 #include "ov002/field_follow_trail.h"
-#include "ov003/code_020eb170.h"
+#include "Capture/Assist/CapturePartyAssistHits.h"
 
 class CActorEffect;
-#include "main/code_02008470.h"
+#include "Message/TextFont.h"
 #include "main/code_02010668.h"
 
 struct LoadedMessageFile;

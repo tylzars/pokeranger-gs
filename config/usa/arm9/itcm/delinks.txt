@@ -2,7 +2,7 @@
     .bss        start:0x01ff8780 end:0x01ff8780 kind:bss align:32
 
 // provisional: file name and boundaries
-src/itcm/code_01ff8000.cpp:
+src/Graphics/DLChainProcessor.cpp:
     complete
     .text       start:0x01ff8000 end:0x01ff8134
     .maininit   start:0x02095c9c end:0x02095cf4
@@ -26,12 +26,12 @@ libs/itcm/src/boot_jump.s:
     .text       start:0x01ff834c end:0x01ff8418
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff8418.cpp:
+libs/itcm/src/cpu_clear_words.cpp:
     complete
     .text       start:0x01ff8418 end:0x01ff8434
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ff8434.c:
+libs/itcm/src/card_region_reads_for_reboot.c:
     complete
     .text       start:0x01ff8434 end:0x01ff85b4
 

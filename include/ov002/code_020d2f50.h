@@ -3,9 +3,9 @@
 class CScene;
 #include "unk_plain_types.h"
 #include "main/code_0201e2f0.h"
-#include "main/code_0203e6e4.h"
+#include "Scene/SceneIdMethods.h"
 #include "main/code_02051c24.h"
-#include "main/code_020524c8.h"
+#include "Graphics/LineBase.h"
 #include "ov002/code_020d6408.h"
 
 struct CG2DCell;

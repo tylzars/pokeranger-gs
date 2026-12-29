@@ -1,0 +1,469 @@
+#include "Commu/MultiPlay/CatchList.h"
+#include "string_and_memory_compare.h"
+#include "Scene/SceneIdMethods.h"
+#include "main/code_02001000.h"
+#include "main/code_0200148c.h"
+#include "sound_ids.h"
+#include "cpu_byte_fill_copy.h"
+#include "main/code_0205f000.h"
+#include "menu_anims.h"
+
+void TwoButtonPrompt::Update() {
+    switch (mState) {
+        case TWO_BUTTON_STATE_CLOSED:
+            break;
+        case TWO_BUTTON_STATE_OPENING: {
+            s32 firstX = mMenuManager->GetComponentX(mScreen, mFirstButtonId);
+            s32 secondX = mMenuManager->GetComponentX(mScreen, mSecondButtonId);
+            if (firstX == 0 && secondX == 0x98) {
+                SetState(TWO_BUTTON_STATE_DELAY);
+            }
+            break;
+        }
+        case TWO_BUTTON_STATE_DELAY:
+            if (mStateFrames <= 0xf) {
+                mStateFrames++;
+            } else {
+                mScene->StartSeqArc(SE_MEN_BUTTON_UP);
+                mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, LEVEL_UP_MENU_ANIM_YES_BUTTON_RELEASED);
+                mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, LEVEL_UP_MENU_ANIM_NO_BUTTON_RELEASED);
+                SetState(TWO_BUTTON_STATE_INPUT);
+            }
+            break;
+        case TWO_BUTTON_STATE_INPUT: {
+            CPadKey *padKey = gKeyInput.GetPadKey();
+            CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
+            if (mTouchedIndex == TWO_BUTTON_TOUCHED_NONE) {
+                if (padKey->GetPressedKeys(PAD_KEY_A)) {
+                    Choose(TRUE);
+                } else if (padKey->GetPressedKeys(PAD_KEY_B)) {
+                    Choose(FALSE);
+                } else if (touchPanel->mPressed != 0) {
+                    s32 touchX = touchPanel->mX;
+                    s32 touchY = touchPanel->mY;
+                    if (mFirstButtonRect.ContainsPoint(touchX, touchY)) {
+                        mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId,
+                                                         LEVEL_UP_MENU_ANIM_YES_BUTTON_PRESSED);
+                        mTouchedIndex = TWO_BUTTON_TOUCHED_FIRST;
+                    } else if (mSecondButtonRect.ContainsPoint(touchX, touchY)) {
+                        mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId,
+                                                         LEVEL_UP_MENU_ANIM_NO_BUTTON_PRESSED);
+                        mTouchedIndex = TWO_BUTTON_TOUCHED_SECOND;
+                    }
+                }
+            } else if (touchPanel->mDown == 0) {
+                s32 touchY = touchPanel->mY;
+                s32 touchX = touchPanel->mX;
+                if (mTouchedIndex == TWO_BUTTON_TOUCHED_FIRST && mFirstButtonRect.ContainsPoint(touchX, touchY)) {
+                    Choose(TRUE);
+                } else if (mTouchedIndex == TWO_BUTTON_TOUCHED_SECOND &&
+                           mSecondButtonRect.ContainsPoint(touchX, touchY)) {
+                    Choose(FALSE);
+                } else {
+                    mTouchedIndex = TWO_BUTTON_TOUCHED_NONE;
+                    mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, LEVEL_UP_MENU_ANIM_YES_BUTTON_RELEASED);
+                    mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, LEVEL_UP_MENU_ANIM_NO_BUTTON_RELEASED);
+                }
+            }
+            break;
+        }
+        case TWO_BUTTON_STATE_CHOSEN:
+            if (mStateFrames >= 0xf) {
+                s32 firstX = mMenuManager->GetComponentX(mScreen, mFirstButtonId);
+                s32 secondX = mMenuManager->GetComponentX(mScreen, mSecondButtonId);
+                if (firstX == -0x68) {
+                    mMenuManager->StartComponentMove(mScreen, mSecondButtonId, 0x100, mSecondButtonY, 0xa);
+                    SetState(TWO_BUTTON_STATE_CLOSING);
+                } else if (secondX == 0x100) {
+                    mMenuManager->StartComponentMove(mScreen, mFirstButtonId, -0x68, mFirstButtonY, 0xa);
+                    SetState(TWO_BUTTON_STATE_CLOSING);
+                }
+            } else {
+                mStateFrames++;
+            }
+            break;
+        case TWO_BUTTON_STATE_CLOSING: {
+            s32 firstX = mMenuManager->GetComponentX(mScreen, mFirstButtonId);
+            s32 secondX = mMenuManager->GetComponentX(mScreen, mSecondButtonId);
+            if (firstX == -0x68 && secondX == 0x100) {
+                mScene->OnPromptEvent(mChosenButtonId == mFirstButtonId ? TWO_BUTTON_EVENT_FIRST_CLOSED
+                                                                        : TWO_BUTTON_EVENT_SECOND_CLOSED);
+                SetState(TWO_BUTTON_STATE_CLOSED);
+            }
+            break;
+        }
+    }
+}
+
+void TwoButtonPrompt::SetState(s32 state) {
+    mState = state;
+    mStateFrames = 0;
+}
+
+void TwoButtonPrompt::Choose(BOOL isFirst) {
+    if (isFirst != 0) {
+        mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, LEVEL_UP_MENU_ANIM_YES_BUTTON_PRESSED);
+        mMenuManager->StartComponentMove(mScreen, mSecondButtonId, 0x100, mSecondButtonY, 0xa);
+        mChosenButtonId = mFirstButtonId;
+        mScene->OnPromptEvent(TWO_BUTTON_EVENT_FIRST_CHOSEN);
+    } else {
+        mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, LEVEL_UP_MENU_ANIM_NO_BUTTON_PRESSED);
+        mMenuManager->StartComponentMove(mScreen, mFirstButtonId, -0x68, mFirstButtonY, 0xa);
+        mChosenButtonId = mSecondButtonId;
+        mScene->OnPromptEvent(TWO_BUTTON_EVENT_SECOND_CHOSEN);
+    }
+    SetState(TWO_BUTTON_STATE_CHOSEN);
+}
+
+CatchList::CatchList() {
+    mCount = 0;
+    Clear();
+}
+
+void CatchList::Add(s32 pokemonId) {
+    s32 count;
+
+    count = mCount;
+    if (count >= 8) {
+        return;
+    }
+    if (pokemonId < 0) {
+        pokemonId = -1;
+    }
+    mPokemonIds[count] = pokemonId;
+    mCount = mCount + 1;
+}
+
+void CatchList::Remove(s32 pokemonId) {
+    s32 shiftIndex;
+    s32 index;
+    s32 count;
+
+    count = mCount;
+    index = 0;
+    if (count <= 0) {
+        return;
+    }
+    while (index < count) {
+        if (pokemonId == mPokemonIds[index]) {
+            for (shiftIndex = count - 1; index < shiftIndex; shiftIndex = mCount - 1) {
+                mPokemonIds[index] = mPokemonIds[index + 1];
+                index++;
+            }
+            mPokemonIds[shiftIndex] = -1;
+            mCount = mCount - 1;
+            break;
+        }
+        index++;
+    }
+}
+
+void CatchList::Clear() {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        mPokemonIds[i] = -1;
+    }
+    mCount = 0;
+}
+
+void CatchList::SyncCounts(CatchList *source) {
+    s32 index;
+    s32 pokemonId;
+    s32 wantedCount;
+
+    index = 0;
+    if (source->GetCount() <= 0) {
+        return;
+    }
+    do {
+        pokemonId = source->Get(index);
+        wantedCount = source->CountOf(pokemonId);
+        while (wantedCount > CountOf(pokemonId)) {
+            Add(pokemonId);
+        }
+        while (wantedCount < CountOf(pokemonId)) {
+            Remove(pokemonId);
+        }
+        index++;
+    } while (index < source->GetCount());
+}
+
+s32 CatchList::GetCount() {
+    return mCount;
+}
+
+s32 CatchList::Get(s32 index) {
+    s32 pokemonId;
+
+    pokemonId = POKEMON_ID_PIPLUP;
+    if (index >= 0 && index < GetCount()) {
+        pokemonId = mPokemonIds[index];
+    }
+    return pokemonId;
+}
+
+s32 CatchList::CountOf(s32 pokemonId) {
+    s32 matchCount;
+    s32 index;
+    s32 entry;
+    s32 count;
+
+    count = mCount;
+    matchCount = 0;
+    index = 0;
+    if (count > 0) {
+        do {
+            entry = mPokemonIds[index];
+            index++;
+            if (pokemonId == entry) {
+                matchCount++;
+            }
+        } while (index < count);
+    }
+    return matchCount;
+}
+
+ResultCatch::ResultCatch() {
+    mAid = -1;
+    mPokemonId = -1;
+}
+
+CatchList ResultCatches::CollectPlayerCatches(s32 player) {
+    CatchList list;
+
+    for (s32 i = 0; i < 8; i++) {
+        s32 catchPlayer = mEntries[i].mAid;
+        s32 pokemonId = mEntries[i].mPokemonId;
+        if (catchPlayer == player) {
+            list.Add(pokemonId);
+        }
+    }
+    return list;
+}
+
+s32 ResultCatches::GetCount() {
+    s32 count;
+    s32 index;
+    s32 player;
+
+    count = 0;
+    index = 0;
+    do {
+        player = mEntries[index].mAid;
+        index++;
+        if (player != -1) {
+            count++;
+        }
+    } while (index < 8);
+    return count;
+}
+
+PlayerSexes::PlayerSexes() {
+    for (s32 i = 0; i < 4; i++) {
+        mSexes[i] = 2;
+    }
+}
+
+SelectFlags::SelectFlags() {
+    Clear();
+}
+
+void SelectFlags::Clear() {
+    MI_CpuFill8(mFlags, 0, sizeof(mFlags));
+}
+
+BOOL SelectFlags::HasAny() {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (mFlags[i]) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+BOOL SelectFlags::Get(s32 index) {
+    BOOL flag;
+
+    flag = FALSE;
+    if (index >= 0 && index < 8) {
+        flag = mFlags[index];
+    }
+    return flag;
+}
+
+void SelectFlags::Toggle(s32 index) {
+    BOOL flag;
+
+    if (index < 0) {
+        return;
+    }
+    if (index >= 8) {
+        return;
+    }
+    flag = mFlags[index] == 0;
+    mFlags[index] = flag;
+}
+
+CommuHost::CommuHost() {
+    Clear();
+}
+
+void CommuHost::Clear() {
+    mChannel = 0;
+    mQuestId = 0xff;
+    MI_CpuFill8(mName, 0, sizeof(mName));
+    MI_CpuFill8(mBssid, 0, sizeof(mBssid));
+}
+
+void CommuHost::Copy(CommuHost *source) {
+    mChannel = source->mChannel;
+    mQuestId = source->mQuestId;
+    MI_CpuCopy8(source->mName, mName, sizeof(mName));
+    MI_CpuCopy8(source->mBssid, mBssid, sizeof(mBssid));
+}
+
+BOOL CommuHost::IsSame(CommuHost *other) {
+    s32 otherChannel;
+    s32 channel;
+    s32 questId;
+    s32 otherQuestId;
+
+    otherChannel = other->mChannel;
+    channel = mChannel;
+    if (channel == otherChannel) {
+        questId = mQuestId;
+        otherQuestId = other->mQuestId;
+        if (questId == otherQuestId && CompareStrings((const char *) mName, (const char *) other->mName) == 0 &&
+            CompareStrings((const char *) mBssid, (const char *) other->mBssid) == 0) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+BOOL CommuHost::IsUsed() {
+    return mChannel != 0;
+}
+
+void CommuHostList::Clear() {
+    CommuHost *host;
+    u32 i;
+
+    host = mHosts;
+    i = 0;
+    do {
+        host->Clear();
+        i++;
+        host++;
+    } while (i < 0xe);
+}
+
+BOOL CommuHostList::Sync(CommuHostList *found) {
+    CommuHost *foundHost;
+    BOOL changed;
+    u32 i;
+    CommuHost *current;
+
+    changed = FALSE;
+    foundHost = found->mHosts;
+    i = 0;
+    current = mHosts;
+    do {
+        if (current->IsUsed() == FALSE) {
+            break;
+        }
+        if (found->Contains(current) != FALSE) {
+            current++;
+            i++;
+        } else {
+            Remove(i);
+            changed = TRUE;
+        }
+    } while (i < 0xe);
+    current = mHosts + GetCount();
+    for (i = 0; i < 0xe; i++, foundHost++) {
+        if (foundHost->IsUsed() == FALSE) {
+            break;
+        }
+        if (Contains(foundHost) == FALSE) {
+            current->Copy(foundHost);
+            changed = TRUE;
+            current++;
+        }
+    }
+    return changed;
+}
+
+s32 CommuHostList::GetCount() {
+    CommuHost *host;
+    u32 count;
+
+    host = mHosts;
+    count = 0;
+    do {
+        if (host->IsUsed() == FALSE) {
+            return count;
+        }
+        count++;
+        host++;
+    } while (count < 0xe);
+    return 0xe;
+}
+
+CommuHost *CommuHostList::Get(s32 index) {
+    CommuHost *host;
+
+    host = NULL;
+    if (index >= 0 && (u32) index < 0xe) {
+        host = &mHosts[index];
+    }
+    return host;
+}
+
+BOOL CommuHostList::Contains(CommuHost *target) {
+    CommuHost *host;
+    u32 i;
+
+    host = mHosts;
+    i = 0;
+    do {
+        if (host->IsSame(target) != FALSE) {
+            return TRUE;
+        }
+        i++;
+        host++;
+    } while (i < 0xe);
+    return FALSE;
+}
+
+s32 CommuHostList::FindIndex(CommuHost *target) {
+    CommuHost *host;
+    u32 i;
+
+    host = mHosts;
+    i = 0;
+    do {
+        if (host->IsSame(target) != FALSE) {
+            return i;
+        }
+        i++;
+        host++;
+    } while (i < 0xe);
+    return -1;
+}
+
+void CommuHostList::Remove(s32 index) {
+    if (index < 0) {
+        return;
+    }
+    if ((u32) index >= 0xe) {
+        return;
+    }
+    for (; index < 0xd; index++) {
+        mHosts[index].Copy(&mHosts[index + 1]);
+    }
+    mHosts[0xd].Clear();
+}

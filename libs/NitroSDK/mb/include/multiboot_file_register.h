@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02087454.h"
+#include "multiboot_child_user_queries.h"
 
 #define MULTIBOOT_HEADER_AREA_ADDRESS 0x027ffe00
 

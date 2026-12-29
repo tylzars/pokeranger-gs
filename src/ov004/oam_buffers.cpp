@@ -1,12 +1,12 @@
 #include "ov004/edit.h"
 #include "ov004/oam_buffers.h"
-#include "ov004/code_02298698.h"
+#include "ov004/tasks.h"
 #include "ov004/exp_heap.h"
 #include "ov004/pointer_stack.h"
 #include "cache_flush_and_invalidate.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02079c48.h"
-#include "code_0207699c.h"
+#include "processor_copy_and_fill_loops.h"
+#include "interrupt_callbacks_and_enable_mask.h"
 #include "os_interrupt.h"
 
 extern "C" {

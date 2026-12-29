@@ -1,8 +1,8 @@
 #pragma once
 
 #include "registers.h"
-#include "code_020766f0.h"
-#include "code_020788a0.h"
+#include "interrupt_wait.h"
+#include "tick_counter_timer_reservation.h"
 
 typedef struct OSAlarm OSAlarm;
 

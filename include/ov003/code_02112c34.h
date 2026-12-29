@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_02010000.h"
-#include "main/code_02009e6c.h"
+#include "Graphics/BgFiles.h"
 #include "ov003/code_020d55cc.h"
 
 class CSkyUpper;

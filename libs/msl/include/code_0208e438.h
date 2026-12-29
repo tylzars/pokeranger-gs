@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0208ec14.h"
+#include "number_text_format.h"
 
 #define IS_DIGIT(c) (((c) < 0 || (c) >= 128) ? 0 : (gCharTypeMap[c] & 8))
 

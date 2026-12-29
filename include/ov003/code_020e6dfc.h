@@ -1,8 +1,8 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "main/code_020524c8.h"
-#include "ov003/code_020d18d8.h"
+#include "Graphics/LineBase.h"
+#include "Capture/CaptureBuffers.h"
 
 class CCaptureCircle;
 struct CaptureStylerPoint;

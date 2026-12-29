@@ -7,7 +7,7 @@
 // The largest screen coordinates of a touch point
 #define TOUCH_SCREEN_MAX_X 0xff
 #define TOUCH_SCREEN_MAX_Y 0xbf
-#include "code_0207b834.h"
+#include "arm_fifo_messaging.h"
 
 #define TOUCH_VALIDITY_INVALID 3
 // A touch sample: coordinates, whether the pen is down, and a validity code.

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02085794.h"
+#include "wireless_power_requests.h"
 
 struct MacAddressWords {
     /* 0 */ u16 mWord0;

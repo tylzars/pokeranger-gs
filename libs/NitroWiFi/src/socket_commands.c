@@ -1,7 +1,7 @@
-#include "code_0229e180.h"
+#include "command_pipe_init.h"
 #include "socket_commands.h"
-#include "code_0229e158.h"
-#include "ov004/code_0229d8f4.h"
+#include "socket_buffer_init.h"
+#include "socket_library_startup.h"
 
 u8 *SOCLi_InitSocket(SOCLSocket *socket, SOCLSocketParam *param) {
     u8 *cursor;

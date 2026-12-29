@@ -2,7 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "main/code_0200da64.h"
-#include "main/code_02013b3c.h"
+#include "Graphics/LargeBmpMap.h"
 
 // CNameEntryUsScene.mState
 #define NAME_ENTRY_US_STATE_INPUT 0

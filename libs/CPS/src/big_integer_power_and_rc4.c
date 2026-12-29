@@ -1,6 +1,6 @@
 #include "big_integer_power_and_rc4.h"
-#include "code_02079d64.h"
-#include "code_022a8ee4.h"
+#include "cpu_byte_fill_copy.h"
+#include "sha1_rc4_and_big_add_subtract.h"
 
 void CPSi_big_mult_small(u16 *result, const u16 *value, u16 factor, s32 digitCount) {
     s32 valueDigits;

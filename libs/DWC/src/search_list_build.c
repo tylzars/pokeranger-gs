@@ -1,5 +1,5 @@
 #include "search_list_build.h"
-#include "code_0226ccd0.h"
+#include "nintendo_ssid_check.h"
 
 u8 MakeUserList(ACWORK *work) {
     s32 apIndex;

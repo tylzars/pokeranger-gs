@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_02013b3c.h"
+#include "Graphics/LargeBmpMap.h"
 
 class CMultiPlayQuestSelectMemberScene;
 

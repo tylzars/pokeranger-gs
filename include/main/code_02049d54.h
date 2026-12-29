@@ -1,9 +1,9 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "code_02085794.h"
+#include "wireless_power_requests.h"
 #include "multiboot_communication.h"
-#include "code_020865dc.h"
+#include "data_and_key_sharing.h"
 
 extern ScanParam gWhScanParam;
 extern WMBssDesc gWhBssDesc __attribute__((aligned(32)));

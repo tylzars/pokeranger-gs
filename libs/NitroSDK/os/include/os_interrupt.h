@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020766f0.h"
+#include "interrupt_wait.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "ov002/code_0210bb3c_ov002.h"
+#include "Commu/Field/CommuFieldState.h"
 #include "ov002/code_020d4140.h"
-#include "ov002/code_020eccb0.h"
+#include "Field/Object/FieldTargetObjectManage.h"
 #include "ov002/code_02101bac.h"
 
 extern CFieldTargetObjectManage gFieldTargetObjectManage;

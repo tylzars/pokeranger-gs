@@ -2,7 +2,7 @@
 
 #include "main/code_0200191c.h"
 #include "main/code_0205f000.h"
-#include "main/code_0200fbcc.h"
+#include "Actor/ActorDataCreate.h"
 #include "main/code_02022580.h"
 
 extern const s32 gPokemonScriptNumbers[];

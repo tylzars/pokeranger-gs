@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "fs_archive.h"
-#include "code_020781a8.h"
+#include "arena_main_init.h"
 
 #define FS_RESULT_ERROR 5
 

@@ -1,0 +1,519 @@
+#include "Commu/Field/CommuFieldPlayerGauge.h"
+#include "EnvEffect/EnvEffectCache.h"
+#include "ov002/code_02113de0.h"
+#include "main/code_0200e724.h"
+#include "ov002/code_02114a78.h"
+#include "main/code_0204ac88.h"
+#include "main/code_02049388.h"
+#include "ov002/code_0210b420.h"
+#include "sound_ids.h"
+#include "game_files.h"
+#include "actor_load_flags.h"
+#include "actor_anims.h"
+
+CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
+
+void CCommuWaitingRoomContext::InitField(FieldMapParams *mapParams) {
+    CCommuPlayerManage *playerManage;
+    s32 aid;
+    s32 i;
+    s32 index;
+    CFieldPlayer *player;
+    struct CActorDataManage *playerDataManage;
+    struct CActorDataManage *mapDataManage;
+    struct CommuPlayer *ownPlayer;
+
+    mPlayer = NULL;
+    mCommuUpper = gCommuFieldUpper;
+    mWildPokemonManage = &gCommuPokemonManage;
+    mTargetObjectManage = &gFieldTargetObjectManage;
+    mCommuPlayerManage = &gCommuPlayerManage;
+    mWarpPointManage = &gCommuWarpPointManage;
+    mNpcManage = &gFieldNpcManage;
+    if (mTreasureEffectManage != NULL) {
+        delete mTreasureEffectManage;
+        mTreasureEffectManage = NULL;
+    }
+    mTreasureEffectManage = NULL;
+    struct FieldManageCapacities capacities = {4, 4, 0, 0, 0, 0, 8, 2, 2, 8, 4, 0};
+    gFieldStationedActorDataManage.LoadStationedData(1);
+    mPlayerGauge = new CCommuFieldPlayerGauge();
+    mPlayerGauge->Init(PLAYER_GAUGE_KIND_COMMU, &gFieldStationedActorDataManage, 0);
+    mPlayerGauge->StartLoad();
+    mPlayerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
+    mPlayerGauge->SetButtonMask(0);
+    mMapId = mapParams->mMapId;
+    mMapScreenFileId = mapParams->mUpperScreenFileId;
+    InitManagers(&capacities);
+    gHeaps.GetHeap(2)->SetGroupId(1);
+    gCommuPlayerManage.InitActors(4);
+    mWarpPointManage->InitActors(1);
+    playerDataManage = &mPlayerDataManage;
+    mSexZeroActorData = playerDataManage->FindOrLoadData(
+        FILE_FIELD_PLAYER_BOY_ACTOR, 0x53,
+        ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
+    mSexOneActorData = playerDataManage->FindOrLoadData(
+        FILE_FIELD_PLAYER_GIRL_ACTOR, 0x53,
+        ACTOR_LOAD_DISPLAY_LISTS | ACTOR_LOAD_CHARS_BY_CELL | ACTOR_LOAD_OMIT_PALETTE, 0, 0, 0, 0, 0, 0);
+    playerManage = &gCommuPlayerManage;
+    aid = gCommuDataManager->GetAid();
+    for (i = 0; i < 4; i++) {
+        mPartnerDataManages[i].Init(1);
+        mPartnerData[i] = NULL;
+    }
+    mapDataManage = &mMapActorDataManage;
+    *playerDataManage = *mapDataManage;
+    for (i = 0; i < 4; i++) {
+        playerManage->AddActor(NULL, TRUE);
+        gCommuData.mIsPlayerReady[i] = FALSE;
+    }
+    ownPlayer = &gCommuData.mPlayers[aid];
+    gCommuData.mIsStartRequested = FALSE;
+    mLoadingPlayerMask = 0;
+    mSetUpPlayerMask = 0;
+    mSetUpPlayerMask |= 1 << aid;
+    InitPlayerPartner(aid, ownPlayer->mPokemonId);
+    TrySetupPlayer(aid);
+    if (mCommuUpper != NULL) {
+        index = gHeaps.mCurrentIndex;
+        gHeaps.SetCurrent(1);
+        player = GetPlayer(-1);
+        mCommuUpper->ReloadMapScreen();
+        mCommuUpper->ScrollMapTo(player->GetPosition()->mX >> 0xc, player->GetPosition()->mY >> 0xc);
+        gHeaps.SetCurrent(index);
+    }
+    mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+    mUnused57A8 = 1;
+    mIsStartAsked = FALSE;
+    for (i = 0; i < 4; i++) {
+        for (index = 0; index < 6; index++) {
+            mMemberMacAddresses[i][index] = 0xff;
+        }
+    }
+}
+
+void CCommuWaitingRoomContext::ReleaseField() {
+    gCommuPlayerManage.ReleaseActors();
+    mWarpPointManage->ReleaseActors();
+    ReleaseManagers();
+    mPlayer = NULL;
+}
+
+void CCommuWaitingRoomContext::UpdateField(s32 frameStep, CCommuDataManager *dataManager) {
+    s32 ownAid;
+    s32 selfAid;
+    BOOL isDisconnected;
+    u8 aid;
+    CCommuPlayer *player;
+    s32 localAid;
+    BOOL isSetUp;
+    s32 command;
+    BOOL isLoading;
+    CActor *follower;
+    u32 i;
+    CCommuFieldUpper *upper;
+    CPlayerGauge *gauge;
+    s32 gaugeMax;
+    CPlayerGauge *shownGauge;
+
+    ownAid = dataManager->GetAid();
+    selfAid = ownAid;
+    isDisconnected = FALSE;
+    if (ownAid != 0) {
+        isDisconnected = dataManager->IsDisconnected();
+    }
+    for (aid = 0; aid < 4; aid = (aid + 1) & 0xff) {
+        player = (CCommuPlayer *) gCommuPlayerManage.GetActor(aid);
+        if (player) {
+            localAid = selfAid;
+            player->mMapId = GetPlayerState(aid)->mAreaAndIcons & 0xf;
+            if (aid != localAid) {
+                isSetUp = (mSetUpPlayerMask & (1 << aid)) != 0;
+                if (isSetUp != FALSE && isDisconnected == FALSE &&
+                    (command = gCommuData.mPlayerCommands[aid].mCommand,
+                     (isLoading = (mLoadingPlayerMask & (1 << aid)) != 0,
+                      !isLoading && command == COMMU_COMMAND_WAITING))) {
+                    if (player->mEnabled == 0) {
+                        follower = GetCompanions(aid)->mFollowers[0];
+                        follower->SetPosition(player->GetPosition());
+                    }
+                    player->Enable();
+                    player->ShowText();
+                } else {
+                    player->Disable();
+                    player->HideText();
+                }
+            }
+        }
+    }
+    UpdateRoomPlayers();
+    if ((mUpdateFlags & FIELD_UPDATE_TOUCH) != 0) {
+        gFieldTouchManage.Update(this);
+    }
+    if ((mUpdateFlags & FIELD_UPDATE_WORLD) != 0) {
+        CCommuPlayerManage *manager = &gCommuPlayerManage;
+        manager->UpdateCommu(frameStep, dataManager);
+        for (i = 0; i < 4; i = (i + 1) & 0xff) {
+            if (gCommuPlayerManage.GetActor(i)->mEnabled != 0) {
+                (GetPlayerParty(i))->UpdatePartyActorsWrapper(frameStep);
+            }
+        }
+        mWarpPointManage->UpdateActors(frameStep);
+        upper = mCommuUpper;
+        if (upper) {
+            upper->Update();
+        }
+        UpdateFieldVisuals(frameStep);
+    }
+    gaugeMax = GetPlayerGaugeMax(-1);
+    gauge = mPlayerGauge;
+    gauge->SetGaugeMax(gaugeMax);
+    shownGauge = mPlayerGauge;
+    shownGauge->SetGaugeValue(GetGauge(-1), TRUE);
+    WritePlayerState(dataManager, selfAid);
+    dataManager->ClearReceivedFlags();
+}
+
+void CCommuWaitingRoomContext::DrawField() {
+    u32 i;
+    CCommuFieldUpper *upper;
+
+    CCommuPlayerManage *manager = &gCommuPlayerManage;
+    manager->Draw();
+    for (i = 0; i < 4; i = (i + 1) & 0xff) {
+        if (gCommuPlayerManage.GetActor(i)->mEnabled != 0) {
+            GetPlayerParty(i)->Draw();
+        }
+    }
+    AddFieldDrawables();
+    upper = mCommuUpper;
+    if (upper) {
+        upper->Draw();
+    }
+    mWarpPointManage->Draw();
+}
+
+void CCommuWaitingRoomContext::UpdateFieldAfterVBlank() {
+    s32 i;
+    CActorDataManage *manage;
+
+    manage = mPartnerDataManages;
+    i = 0;
+    do {
+        manage->UpdateRequests();
+        i++;
+        manage++;
+    } while (i < 4);
+    CCommuFieldUpper *upper = mCommuUpper;
+    if (!upper) {
+        return;
+    }
+    upper->UpdateAfterVBlank();
+}
+
+void CCommuWaitingRoomContext::WritePlayerState(CCommuDataManager *dataManager, s32 aid) {
+    CFieldPlayer *player = GetPlayer(-1);
+    struct CommuPlayerState *state = &gCommuData.mPlayers[aid].mPlayerState;
+    u8 moveState;
+
+    u8 playerMoveState = player->mMoveState;
+    state->mState = (state->mState & COMMU_PLAYER_IN_EVENT) | playerMoveState;
+    moveState = state->mState & COMMU_PLAYER_MOVE_MASK;
+    switch (moveState) {
+        case PLAYER_MOVE_WALK:
+            state->mAngle = player->mFacingAngle;
+            state->mPosition[0] = player->mMover.mGoal.mX >> 0xc;
+            state->mPosition[1] = player->mMover.mGoal.mY >> 0xc;
+            break;
+        case PLAYER_MOVE_STOPPED:
+            state->mAngle = player->mFacingAngle;
+            state->mPosition[0] = player->GetPosition()->mX >> 0xc;
+            state->mPosition[1] = player->GetPosition()->mY >> 0xc;
+            break;
+        default:
+            GetPlayerState(aid)->mAngle = player->mFacingAngle;
+            state->mPosition[0] = player->mMover.mGoal.mX >> 0xc;
+            GetPlayerState(aid)->mPosition[1] = player->mMover.mGoal.mY >> 0xc;
+            break;
+    }
+    for (u8 i = 0; i < 4; i++) {
+        gCommuData.mPlayers[i].mShownArea = GetPlayerState(i)->mAreaAndIcons & 0xf;
+    }
+    dataManager->SavePlayerPosition(aid);
+}
+
+void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
+    FieldMapParams *params = paramsArg;
+    CCommuDataManager *dataManager;
+    void *startLayer;
+    struct CommuPlayerState *state;
+    ActorData *actorData;
+    CCommuFieldUpper *upper;
+    struct MapActorPlacement *entry;
+    CCommuWarpPoint *warpPoint;
+    CCommuFieldUpper *markerUpper;
+
+    gEnvEffectManage.LoadMapEffects(params);
+    mMapId = params->mMapId;
+    mMapScreenFileId = params->mUpperScreenFileId;
+    LoadMapContents(params, 0, TRUE);
+    dataManager = params->mCommuDataManager;
+    dataManager->mAreaMap.GetArea(params->mMapId);
+    startLayer = mPlacementData.FindLayer(MAP_LAYER_START_POINT);
+    u8 mapId = mMapId;
+    state = &gCommuData.mPlayers[dataManager->GetAid()].mPlayerState;
+    state->mAreaAndIcons = (state->mAreaAndIcons & 0xf0) | (mapId & 0xf);
+    if (startLayer != NULL) {
+        actorData = gFieldStationedActorDataManage.FindData(FILE_COMMU_START_MARKER_ACTOR, -1,
+                                                            ACTOR_LOAD_TO_VRAM | ACTOR_LOAD_DISPLAY_LISTS);
+        upper = mCommuUpper;
+        if (upper != NULL) {
+            upper->ClearMarkers();
+        }
+        if (actorData != NULL && (entry = FindPlacementEntry((CMapPlacementDataLayerActor *) startLayer, 0))) {
+            warpPoint = (CCommuWarpPoint *) mWarpPointManage->AddActor(NULL, TRUE);
+            warpPoint->mKind = COMMU_MARKER_KIND_START;
+            warpPoint->SetPositionXY(entry->mX << 0xc, entry->mY << 0xc);
+            warpPoint->SetData(actorData, NULL);
+            warpPoint->Enable();
+            warpPoint->SetAnim(COMMU_MARKER_ANIM_OPEN, 0);
+            warpPoint->mTargetArea = 0;
+            warpPoint->mEntrance = 0;
+            markerUpper = mCommuUpper;
+            if (markerUpper != NULL) {
+                markerUpper->GetExitMarker(0)->mX = entry->mX;
+                mCommuUpper->GetExitMarker(0)->mY = entry->mY;
+                mCommuUpper->GetExitMarker(0)->mKind = COMMU_MARKER_KIND_START;
+                mCommuUpper->SetExitMarkerCount(1);
+            }
+        }
+    }
+    gSoundManager.LoadGroupTwin(GRP_FLD_STEP_01);
+    gSoundManager.LoadGroupTwin(GRP_FLD_NETWORK_TEST);
+    gSoundManager.SaveSecondHeapStateWrapper();
+}
+
+void CCommuWaitingRoomContext::InitPlayerPartner(s32 aid, s32 pokemonId) {
+    CCommuDataManager *dataManager;
+    s32 ownAid;
+    CFieldPlayer *player;
+    FieldCompanionManage *companions;
+    CFieldPartyManage *party;
+    CFieldPokemon *partner;
+    BOOL isRemote;
+
+    dataManager = gCommuDataManager;
+    if (!dataManager) {
+        return;
+    }
+    ownAid = dataManager->GetAid();
+    player = GetPlayer(aid);
+    GetPartnerState(aid)->mCanStartTargetClear = FALSE;
+    ((GetCompanions(aid)))->ReleaseStates();
+    companions = GetCompanions(aid);
+    companions->Init(player, GetPartnerState(aid));
+    party = GetPlayerParty(aid);
+    party->InitActors(1);
+    if (pokemonId < 0) {
+        return;
+    }
+    partner = party->AddActor(NULL, TRUE);
+    if (partner) {
+        GetCompanions(aid)->AddFollower(partner);
+        GetCompanions(aid)->SetPartner(partner);
+        partner->mIsPartyMember = TRUE;
+    }
+    if (!partner) {
+        return;
+    }
+    isRemote = ownAid != aid;
+    mPartnerData[aid] = LoadPartnerData(aid, pokemonId, isRemote);
+}
+
+struct ActorData *CCommuWaitingRoomContext::LoadPartnerData(s32 aid, s32 pokemonId, BOOL isAsync) {
+    CActorDataManage *manages;
+    PokeParam *param;
+    s32 kindMask;
+    s32 loadFlags;
+    struct ActorData *data;
+
+    manages = mPartnerDataManages;
+    param = gPokeParamTable.GetEntry(pokemonId);
+    manages[aid].DeleteAllData();
+    kindMask = 3;
+    mLoadingPlayerMask = mLoadingPlayerMask | (1 << aid);
+    mPartnerFileIds[aid] = param->mActorNumber + FILE_POKEMON_ACTOR_FIRST;
+    loadFlags = 5;
+    if (aid == GetOwnAid()) {
+        kindMask |= 0x18;
+        loadFlags = 0xc;
+    }
+    if (isAsync != FALSE) {
+        return RequestActorData(&manages[aid], mPartnerFileIds[aid], kindMask, loadFlags, 0, 0, 0, 0, 0, 0);
+    }
+    data = manages[aid].FindOrLoadData(param->mActorNumber + FILE_POKEMON_ACTOR_FIRST, kindMask, loadFlags, 0, 0, 0, 0,
+                                       0, 0);
+    mLoadingPlayerMask = mLoadingPlayerMask & ~(1 << aid);
+    return data;
+}
+
+BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
+    s32 kindMask;
+    s32 loadFlags;
+    CCommuDataManager *dataManager;
+    CActorDataManage *manage = &mPartnerDataManages[aid];
+
+    if (manage->IsBusy()) {
+        return FALSE;
+    }
+    dataManager = gCommuDataManager;
+    struct WhMacAddress *address = WhGetChildMacAddress(aid);
+
+    for (s32 i = 0; i < 6; i++) {
+        mMemberMacAddresses[aid][i] = address->mBytes[i];
+    }
+
+    kindMask = 3;
+    loadFlags = 5;
+    if (aid == GetOwnAid()) {
+        kindMask |= 0x18;
+        loadFlags = 12;
+    }
+
+    struct ActorData *data = manage->FindData(mPartnerFileIds[aid], kindMask, loadFlags);
+
+    if (data == NULL) {
+        return FALSE;
+    }
+    mPartnerData[aid] = data;
+
+    CCommuPlayer *player = (CCommuPlayer *) gCommuPlayerManage.GetActor(aid);
+    struct Vec2 position;
+
+    struct CommuPlayerState *state = &gCommuData.mPlayers[aid].mPlayerState;
+    struct CommuPlayer *record = &gCommuData.mPlayers[aid];
+    s32 pokemonId = record->mPokemonId;
+
+    position.mX = state->mPosition[0] << 12;
+    position.mY = state->mPosition[1] << 12;
+
+    player->SetPosition(&position);
+    player->mPlacedPosition = position;
+    player->SetFacingAngle(ANGLE_DOWN);
+    player->Enable();
+    player->mMaxSpeed = 0x1800;
+    struct CommuPlayer *entry = &gCommuData.mPlayers[(u8) aid];
+
+    if (entry->mPlayerSex == 0) {
+        player->SetData(mSexZeroActorData, NULL);
+    } else {
+        player->SetData(mSexOneActorData, NULL);
+    }
+    player->StopMoving();
+    player->mLastPosition = position;
+    player->mLastFacingAngle = player->mFacingAngle;
+    player->mDrawImp.mPaletteNumber = aid;
+    player->Enable();
+    player->ShowText();
+    if (aid == dataManager->GetAid()) {
+        mPlayer = player;
+        player->mFieldCamera = &mCamera;
+    } else {
+        player->SetPlayerName(aid);
+        player->PrintPlayerName();
+    }
+
+    struct ActorData *partnerData = mPartnerData[aid];
+    CFieldPokemon *follower = GetCompanions(aid)->mFollowers[0];
+
+    follower->SetData(partnerData, NULL);
+    follower->Enable();
+    follower->SetPosition(player->GetPosition());
+    follower->SetAnim(FIELD_ACTOR_ANIM_STAND, 0);
+    follower->SetFacingMode(ACTOR_FACING_MOVE, NULL);
+
+    struct PokeParam *param = gPokeParamTable.GetEntry(pokemonId);
+
+    follower->SetTouchRect(param->mBodyX, param->mBodyY, param->mBodyWidth, param->mBodyHeight);
+    follower->mPokeParam = param;
+    follower->mHeightMotion.mBaseHeight = param->mBaseHeight << 12;
+    follower->SetUniformShadowScale((param->mShadowScale << 12) / 64);
+    follower->mPokemonId = pokemonId;
+    mSetUpPlayerMask |= 1 << aid;
+    mLoadingPlayerMask &= ~(1 << aid);
+
+    CFieldCompanionState *partnerState = (CFieldCompanionState *) follower->mState;
+
+    ((CFieldPartnerPokemonState *) partnerState)
+        ->SetSpotDistance((((u32) param->mBodyWidth >> 1) + 1) << 12, (((u32) param->mBodyHeight >> 1) + 1) << 12);
+    partnerState->SetFollowOffset(-((((u32) param->mBodyWidth >> 1) + 10) << 12),
+                                  -((((u32) param->mBodyHeight >> 1) + 5) << 12));
+    ((CFieldPartnerPokemonState *) partnerState)->mCollisionRadius = (u32) param->mCollisionRadius >> 1 << 12;
+    return TRUE;
+}
+
+static inline s32 IsPlayerLoading(CCommuWaitingRoomContext *context, s32 aid) {
+    return (context->mLoadingPlayerMask & (1 << aid)) != 0;
+}
+
+void CCommuWaitingRoomContext::UpdateRoomPlayers() {
+    s32 aid;
+    CCommuDataManager *dataManager;
+    s32 ownAid;
+    s32 presentMask;
+    s32 newMask;
+
+    dataManager = gCommuDataManager;
+    ownAid = dataManager->GetAid();
+    if (!ownAid && GetIsAcceptingEntry()) {
+        dataManager->UpdateGameInfo(1);
+    }
+    presentMask = CheckPresentPlayers();
+    if (presentMask != mSetUpPlayerMask) {
+        newMask = (u8) (presentMask & (u8) ~mSetUpPlayerMask);
+        for (aid = 0; aid < 4; aid++) {
+            if (aid != ownAid && !IsPlayerLoading(this, aid)) {
+                if ((s32) newMask & (1 << aid)) {
+                    if (dataManager->GetPlayerMode((u8) aid) == COMMU_MODE_WAITING &&
+                        gCommuData.mPlayers[aid].mIsReceived) {
+                        InitPlayerPartner(aid, gCommuData.mPlayers[aid].mPokemonId);
+                    }
+                } else if (!((s32) presentMask & (1 << aid))) {
+                    mSetUpPlayerMask = mSetUpPlayerMask & ~(1 << aid);
+                }
+            }
+        }
+    }
+    if (mLoadingPlayerMask) {
+        for (aid = 0; aid < 4; aid++) {
+            if (IsPlayerLoading(this, aid)) {
+                TrySetupPlayer(aid);
+            }
+        }
+    }
+}
+
+s32 CCommuWaitingRoomContext::CheckPresentPlayers() {
+    CCommuDataManager *dataManager = gCommuDataManager;
+    s32 connectedMask = dataManager->GetConnectedMask();
+    s32 ownAid = dataManager->GetAid();
+    u8 presentMask = 0;
+    for (s32 aid = 0; aid < 4; aid++) {
+        u8 command = gCommuData.mPlayerCommands[aid].mCommand;
+        if ((connectedMask & (1 << aid)) != 0 && command == COMMU_COMMAND_WAITING) {
+            presentMask |= 1 << aid;
+            if (ownAid != aid) {
+                s32 i;
+                for (i = 0; i < 6; i++) {
+                    if (mMemberMacAddresses[aid][i] != ((u8 *) WhGetChildMacAddress(aid))[i]) {
+                        break;
+                    }
+                }
+                if (i < 6) {
+                    mSetUpPlayerMask = mSetUpPlayerMask & ~(1 << aid);
+                }
+            }
+        }
+    }
+    return presentMask;
+}

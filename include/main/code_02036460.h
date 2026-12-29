@@ -2,7 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "main/code_02026a44.h"
-#include "main/code_02033348.h"
+#include "EnvEffect/EnvEffectPrimTri.h"
 #include "main/code_0202f9c8.h"
 
 class IDrawableListener;

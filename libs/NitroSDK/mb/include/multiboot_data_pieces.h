@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020880d8.h"
+#include "multiboot_parent_send_message.h"
 
 // ParentMessage.mKind of the message that says nothing
 #define PARENT_MESSAGE_NONE 0

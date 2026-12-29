@@ -3,7 +3,7 @@
 #include "ov002/code_020f88ac.h"
 #include "unk_plain_types.h"
 #include "ov002/code_020d6408_types.h"
-#include "main/code_02013b3c.h"
+#include "Graphics/LargeBmpMap.h"
 
 class CFieldContext;
 class CFieldContextP : public CFieldContext {
@@ -42,7 +42,7 @@ inline CFieldContext::~CFieldContext() {
     }
 }
 
-#include "ov002/code_0210132c.h"
+#include "Field/Player/FieldPlayerControl.h"
 
 class CFieldNormalStateBase : public CFieldState {
 public:

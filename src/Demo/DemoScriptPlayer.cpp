@@ -1,0 +1,191 @@
+#include "fx_mtx44.h"
+#include "Demo/DemoScriptPlayer.h"
+#include "g3_inlines.h"
+#include "code_02079fa8.h"
+#include "System/VectorMath.h"
+#include "Demo/DemoScene.h"
+#include "geometry_rotation_and_camera_matrices.h"
+#include "cache_flush_and_invalidate.h"
+#include "processor_copy_and_fill_loops.h"
+
+static inline void SetDrawPositions(struct DemoLargeBmpMapObject *object, s16 left, s16 top) {
+    if (object) {
+        do {
+            object->mDrawX = (s16) object->mX - left - 0x20;
+            object->mDrawY = (s16) object->mY - top - 0xa0;
+            object = object->mNext;
+        } while (object);
+    }
+}
+
+s32 CDemoLargeBmpMapLayerObjects::SetupDraw(s32 depth, struct Vec2 *position) {
+    struct Camera *view = (struct Camera *) position;
+    mDepth = depth + 1;
+    Vec2 offset = view->mPos;
+    offset.mX -= 0x80000;
+    offset.mY -= 0x60000;
+    mScreenX = offset.mX >> 12;
+    mScreenY = offset.mY >> 12;
+    G3_MtxMode(GX_MTXMODE_POSITION);
+    G3_PushMtx();
+    G3_Identity();
+    G3_Translate(0x80000, 0x60000, mDepth);
+    if (view->mAngle) {
+        G3_RotZ(view->mSin, view->mCos);
+    }
+    G3_Translate(-0x80000, -0x60000, 0);
+    G3_Scale(0x1000000, 0x1000000, FIXED12_UNIT);
+    G3_Color(0x7fff);
+    offset.mX = view->mPos.mX - 0xa0000;
+    offset.mY = view->mPos.mY - 0x100000;
+    s16 x = offset.mX >> 12;
+    s16 y = offset.mY >> 12;
+    SetDrawPositions(mFirstObject, x, y);
+    return 1;
+}
+
+void CDemoLargeBmpMapLayerObjects::SubmitDraw(IDrawableListener *listener) {
+    struct DemoLargeBmpMapObject *object;
+    u8 projection[64];
+
+    MTX_Identity44_(projection);
+    G3_MtxMode(GX_MTXMODE_TEXTURE);
+    G3_Identity();
+    G3_Translate(0, 0, 0);
+    G3_MtxMode(GX_MTXMODE_POSITION);
+    reg_G3_POLYGON_ATTR = (mAlpha << 0x10) | ((mPolygonId << 0x18) | 0xc0);
+    object = mFirstObject;
+    switch ((s32) object) {
+        case 0:
+            break;
+        default:
+            while (object != NULL) {
+                s32 x = object->mDrawX;
+                s32 y = object->mDrawY;
+                G3_TexPlttBase(mPlttAddress + (object->mPlttIndex << 5), mTexFormat);
+                G3_TexImageParam((enum G3TexFormat) mTexFormat, G3_TEX_GEN_TEXCOORD, G3_TEX_SIZE_S_32, G3_TEX_SIZE_T_32,
+                                 G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, object->mTexAddress);
+                G3_Begin(GX_BEGIN_QUADS);
+                G3_TexCoord(0, 0);
+                G3_Vtx(x, y, 0);
+                G3_TexCoord(0, 0x20000);
+                G3_VtxXY(x, y + 0x20);
+                G3_TexCoord(0x20000, 0x20000);
+                G3_VtxXY(x + 0x20, y + 0x20);
+                G3_TexCoord(0x20000, 0);
+                G3_VtxXY(x + 0x20, y);
+                G3_End();
+                object = object->mNext;
+            }
+            break;
+    }
+    mFirstObject = NULL;
+    G3_PopMtx(1);
+    if (listener == NULL) {
+        return;
+    }
+    listener->OnDrawDone();
+}
+
+void CDemoLargeBmpMapLayerPlane::SetTilePalette(s32 tileIndex, s32 plttAddress, s32 texFormat) {
+    s32 *word;
+    s32 isFourColor;
+
+    word = (s32 *) mTilePaletteWords[0][tileIndex];
+    if (!word) {
+        return;
+    }
+    isFourColor = texFormat == G3_TEX_FORMAT_PLTT4;
+    *word = plttAddress >> 4 - isFourColor;
+}
+
+s32 CDemoLargeBmpMap::GetEntrySize(s32 index) {
+    struct AcfHeader *acf;
+
+    if (mArchive == NULL) {
+        return 0;
+    }
+    acf = NULL;
+    SetAcfHeader(&acf, (struct AcfHeader *) mArchive);
+    return GetAcfFileSize(&acf, index);
+}
+
+BOOL CDemoLargeBmpMap::ReadEntry(s32 index, void *dest) {
+    s32 *data;
+    s32 compression;
+    s32 size;
+    struct AcfHeader *acf;
+
+    if (mArchive != NULL) {
+        acf = NULL;
+        SetAcfHeader(&acf, (struct AcfHeader *) mArchive);
+        data = (s32 *) GetAcfFileData(&acf, index);
+        compression = GetAcfFileCompression(&acf, index);
+        size = GetAcfFileSize(&acf, index);
+        if (compression != 0) {
+            if ((*data & COMPRESSION_TYPE_MASK) == COMPRESSION_TYPE_LZ) {
+                MI_UncompressLZ8(data, dest);
+            }
+        } else {
+            MIi_CpuCopyFast(data, dest, size);
+        }
+        DC_StoreRange(dest, size);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void CDemoLargeBmpMap::SetSortKeys(s32 planeSortKey, s32 sortKey0, s32 sortKey1, s32 sortKey2, s32 sortKey3) {
+    mPlane.mDrawSortKey = planeSortKey;
+    mObjectLayers[0].mDrawSortKey = sortKey0;
+    mObjectLayers[1].mDrawSortKey = sortKey1;
+    mObjectLayers[2].mDrawSortKey = sortKey2;
+    mObjectLayers[3].mDrawSortKey = sortKey3;
+}
+
+DemoScriptPlayer::DemoScriptPlayer() {}
+
+DemoScriptPlayer::~DemoScriptPlayer() {
+    Unload();
+}
+
+void DemoScriptPlayer::Load(s32 fileId) {
+    CBinaryFileLoadManage *fileLoadManage;
+
+    fileLoadManage = gBinaryFileLoadManage;
+    fileLoadManage->Load(this, fileId, NULL, 0);
+}
+
+void DemoScriptPlayer::Unload() {
+    mScript.Unload();
+}
+
+void DemoScriptPlayer::Init() {
+    mRunner.Init(mStack, 0x100);
+}
+
+void DemoScriptPlayer::StartFunction(s8 *name) {
+    mRunner.Reset();
+    mRunner.StartNamedFunction(mScript.GetScriptBlock(), name);
+}
+
+void DemoScriptPlayer::RunFunction(s8 *name) {
+    mRunner.RunNamedFunction(mScript.GetScriptBlock(), name, 0);
+}
+
+void DemoScriptPlayer::StartFunctionNoReset(s8 *name) {
+    mRunner.StartNamedFunction(mScript.GetScriptBlock(), name);
+}
+
+s32 DemoScriptPlayer::Update() {
+    BOOL isLoaded;
+    s32 result;
+
+    isLoaded = mScript.mFileLoadState == FILE_LOAD_LOADED;
+    if (isLoaded == FALSE) {
+        return 0;
+    }
+    result = mRunner.ExecInstructions(0xfffff);
+    mUnusedResult = result;
+    return result;
+}

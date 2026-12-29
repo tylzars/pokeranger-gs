@@ -1,5 +1,5 @@
 #include "archive_register_load_and_command_queue.h"
-#include "code_02079d64.h"
+#include "cpu_byte_fill_copy.h"
 #include "fs_archive.h"
 
 FSResult FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size) {

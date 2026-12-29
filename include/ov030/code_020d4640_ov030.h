@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0203e6e4.h"
+#include "Scene/SceneIdMethods.h"
 #include "ov030/code_020d0b7c_ov030.h"
 
 class CSignMemoRegisterState : public CSignMemoInputState {

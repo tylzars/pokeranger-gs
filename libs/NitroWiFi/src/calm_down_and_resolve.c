@@ -1,0 +1,53 @@
+#include "calm_down_and_resolve.h"
+#include "cpu_byte_fill_copy.h"
+#include "socket_shutdown_callback.h"
+#include "socket_cleanup.h"
+#include "tcp_ip_stack.h"
+#include "wifi_stack_bridge.h"
+#include "socket_close.h"
+#include "socket_library_startup.h"
+
+s32 SOCL_CalmDown(void) {
+    s32 result;
+
+    if (SOCLiUDPSendSocket != 0) {
+        result = SOCL_CloseAll();
+        if (result == 0) {
+            SOCL_Close(SOCLiUDPSendSocket);
+            if (SOCL_IsClosed(SOCLiUDPSendSocket) != FALSE) {
+                SOCLiUDPSendSocket = 0;
+            }
+            result = -0x1a;
+        }
+        SOCLi_TrashSocket();
+    } else if (CPS_CalmDown() == 0) {
+        result = -0x1a;
+    } else {
+        WCM_SetRecvDCFCallback(0);
+        result = 0;
+    }
+    return result;
+}
+
+s32 SOCL_Resolve(const char *hostname) {
+    CPSSoc soc;
+    u8 *memory;
+    s32 resolvedAddr;
+    if (hostname == NULL) {
+        return 0;
+    }
+    memory = SOCLiConfigPtr->mAlloc(0xfd0);
+    if (memory == NULL) {
+        return 0;
+    }
+    MI_CpuFill8(&soc, 0, sizeof(soc));
+    soc.mReceiveBuffer.mStart = memory;
+    soc.mReceiveBuffer.mSize = 0xb68;
+    soc.mSendBuffer.mStart = memory + 0xb68;
+    soc.mSendBuffer.mSize = 0x466;
+    CPS_SocRegister(&soc);
+    resolvedAddr = CPS_Resolve(hostname);
+    CPS_SocUnRegister();
+    SOCLiConfigPtr->mFree(memory);
+    return resolvedAddr;
+}

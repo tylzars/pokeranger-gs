@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "main/code_020422a4.h"
-#include "main/code_02044f34.h"
-#include "main/code_02048510.h"
+#include "Commu/CommuScene.h"
+#include "Commu/Wireless/CommuWireless.h"
 
 struct CommuActorStates {
     /* 0 */ u8 mPackedStates[0xc];

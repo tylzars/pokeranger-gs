@@ -1,0 +1,167 @@
+#include "Graphics/DLChainProcessorRelease.h"
+#include "g3_util.h"
+#include "geometry_rotation_and_camera_matrices.h"
+#include "g3_inlines.h"
+
+CRenderer gRenderer;
+CameraHolder gDefaultCamera;
+
+void CRenderer::Init() {
+    mCamera = &gDefaultCamera.mCamera;
+    mIsChainDone = TRUE;
+    Reset();
+}
+
+void NopReleaseRenderer(void *renderer) {}
+
+class CRenderer *CRenderer::Reset() {
+    mFirstDrawable = NULL;
+    mChainDrawable = NULL;
+    mChainMatrixIndex = 0;
+    return this;
+}
+
+void CRenderer::AddDrawable(CDrawable *drawable) {
+    CDrawable *next;
+    CDrawable *prev;
+
+    next = mFirstDrawable;
+    prev = NULL;
+    if (next) {
+        for (; next;) {
+            if (next->mDrawSortKey > drawable->mDrawSortKey) {
+                break;
+            }
+            prev = next;
+            next = next->mNext;
+        }
+    }
+    drawable->mNext = next;
+    if (!prev) {
+        mFirstDrawable = drawable;
+    } else {
+        prev->mNext = drawable;
+    }
+}
+
+void CRenderer::SetCamera(struct Camera *camera) {
+    if (!camera) {
+        camera = &gDefaultCamera.mCamera;
+    }
+    mCamera = camera;
+}
+
+void CRenderer::Draw() {
+    CDrawable *drawable;
+    CDrawable *current;
+    CDrawable *drawn;
+
+    if (!mFirstDrawable) {
+        return;
+    }
+    s32 matrixIndex = 0;
+    reg_G3_MTX_PUSH = matrixIndex;
+    for (drawable = mFirstDrawable; drawable; drawable = drawable->mNext) {
+        current = drawable;
+        matrixIndex += current->SetupDraw(matrixIndex, (struct Vec2 *) mCamera);
+        drawn = drawable;
+        drawn->SubmitDraw(NULL);
+    }
+    G3_PopMtx(1);
+}
+
+void CRenderer::DrawWrapper() {
+    Draw();
+}
+
+void CRenderer::SetupMatrices() {
+    G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -FIXED12_UNIT, FIXED12_UNIT, 0x18000, 1, NULL);
+    reg_G3_MTX_STORE = 0;
+    G3_MtxMode(GX_MTXMODE_POSITION);
+    G3_Scale(0x1000000, 0x1000000, FIXED12_UNIT);
+    MultCameraViewMatrix(mCamera);
+    reg_G3_MTX_STORE = 0;
+}
+
+void CRenderer::NopRenderer() {}
+
+void CRenderer::OnDrawDone() {
+    CDrawable *next;
+    CDrawable *drawable;
+
+    next = mChainDrawable->mNext;
+    mChainDrawable = next;
+    if (!next) {
+        mIsChainDone = TRUE;
+        return;
+    }
+    mChainMatrixIndex = mChainMatrixIndex - next->SetupDraw(mChainMatrixIndex, (struct Vec2 *) mCamera);
+    drawable = mChainDrawable;
+    drawable->SubmitDraw(this);
+}
+
+CRenderer::~CRenderer() {}
+
+CameraHolder::~CameraHolder() {}
+
+Camera::Camera() {
+    mPos.mX = 0x80000;
+    mPos.mY = 0x60000;
+    mSin = 0;
+    mCos = FIXED12_UNIT;
+    mAngle = 0;
+}
+
+void MultCameraViewMatrix(struct Camera *camera) {
+    s32 posY;
+
+    G3_Translate(0x80, 0x60, 0);
+    if (camera->mAngle != 0) {
+        G3_RotZ(camera->mSin, camera->mCos);
+    }
+    posY = camera->mPos.mY >> 0xc;
+    G3_Translate(-(camera->mPos.mX >> 0xc), -posY, 0);
+}
+
+void ScreenToWorld(struct Vec2 *cameraPos, struct Vec2 *screenPos, struct Vec2 *worldPos) {
+    worldPos->mX = screenPos->mX + cameraPos->mX - 0x80000;
+    worldPos->mY = screenPos->mY + cameraPos->mY - 0x60000;
+}
+
+void WorldToScreen(struct Vec2 *cameraPos, struct Vec2 *worldPos, struct Vec2 *screenPos) {
+    screenPos->mX = worldPos->mX - cameraPos->mX + 0x80000;
+    screenPos->mY = worldPos->mY - cameraPos->mY + 0x60000;
+}
+
+BOOL IsSquareOnScreen(struct Vec2 *cameraPos, struct Vec2 *worldPos, s32 halfSize) {
+    s32 x;
+    s32 y;
+    struct Vec2 screenPos;
+
+    WorldToScreen(cameraPos, worldPos, &screenPos);
+    x = screenPos.mX;
+    y = screenPos.mY;
+    if (x + halfSize < 0) {
+        return FALSE;
+    }
+    if (x - halfSize >= 0x100000) {
+        return FALSE;
+    }
+    if (y + halfSize < 0) {
+        return FALSE;
+    }
+    return y - halfSize < 0xc0000;
+}
+
+void Camera::SetAngle(u16 angle) {
+    s32 index;
+
+    mAngle = angle;
+    index = angle >> 4;
+    mSin = FX_SinCosTable_[index << 1];
+    mCos = FX_SinCosTable_[(index << 1) + 1];
+}
+
+void NNS_G2dUnpackNCG(NNSG2dCharacterData *charData) {
+    charData->mRawData = (void *) ((s32) charData->mRawData + (s32) charData);
+}

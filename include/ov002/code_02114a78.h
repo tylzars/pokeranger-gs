@@ -1,7 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "ov002/code_0210bb3c_ov002.h"
+#include "Commu/Field/CommuFieldState.h"
 
 struct ActorData;
 FieldMapParams;

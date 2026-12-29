@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200ab40.h"
-#include "ov003/code_020d00c0_ov003.h"
+#include "Graphics/ObjFiles.h"
+#include "Capture/CaptureScene.h"
 
 class CCaptureResultState;
 class CCaptureContext;

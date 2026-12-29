@@ -1,11 +1,11 @@
 #pragma once
 
-#include "main/code_020646d4.h"
+#include "Script/TutorialSyscalls.h"
 #include "main/code_02013730.h"
-#include "main/code_0200ce30.h"
+#include "Graphics/DLChainProcessorRelease.h"
 #include "ov023/code_020d59f4.h"
 #include "ov023/code_020d70bc.h"
-#include "ov023/code_020d7d58.h"
+#include "Water/WaterEnvEffect.h"
 #include "main/scene_ids.h"
 
 class IDrawableListener;

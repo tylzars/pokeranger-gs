@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_020846d0.h"
 #include "code_02274d3c_types.h"
-#include "code_0229db68.h"
+#include "command_packet_queue.h"
 
 // A SOCLiCommandPacket filled for a read: the buffer to fill and its length, and where to put the sender port and
 // address.

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov003/code_020edb9c.h"
+#include "Capture/Pokemon/CapturePokemon.h"
 
 class CaptureDamageNumber;
 

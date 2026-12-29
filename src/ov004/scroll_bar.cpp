@@ -1,11 +1,11 @@
-#include "ov004/code_0228f6fc.h"
+#include "ov004/bg_palette_copy.h"
 #include "ov004/exp_heap.h"
 #include "ov004/scroll_bar.h"
 #include "ov004/nce_oam.h"
-#include "ov004/code_02298698.h"
+#include "ov004/tasks.h"
 #include "ov004/sound_data.h"
 #include "ov004/task_input.h"
-#include "code_020724c8.h"
+#include "fixed_hardware_divide.h"
 #include "ov004/sound_seqs.h"
 
 ScrollBar *gScrollBar;

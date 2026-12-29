@@ -2024,8 +2024,8 @@ gDecimalPlaceValues kind:data(any) addr:0x022b0048
 gNoCertificateAlert kind:data(any) addr:0x022b00c8
 WCM_Bssid_Any kind:data(byte[6]) addr:0x022b00d0
 WCM_Essid_Any kind:data(any) addr:0x022b00d8
-__sinit_code_0226c000.cpp kind:function(arm,size=0x50) addr:0x022b00f8 local
-.p__sinit_code_0226c000.cpp kind:data(word) addr:0x022b0148 local
+__sinit_inet_heap.cpp kind:function(arm,size=0x50) addr:0x022b00f8 local
+.p__sinit_inet_heap.cpp kind:data(word) addr:0x022b0148 local
 gNintendoUsbApSsid kind:data(byte[9]) addr:0x022b0160
 @195 kind:data(any) addr:0x022b016c local
 gAccessPointKeys kind:data(any) addr:0x022b0178
@@ -2057,30 +2057,30 @@ gAuthHttpParam kind:data(any) addr:0x022b01f8
 @889 kind:data(byte[2]) addr:0x022b0310 local
 @890 kind:data(byte[6]) addr:0x022b0314 local
 @891 kind:data(byte[9]) addr:0x022b031c local
-@533 kind:data(any) addr:0x022b0328 local
-@534 kind:data(byte[5]) addr:0x022b0330 local
-@535 kind:data(byte[5]) addr:0x022b0338 local
-@536 kind:data(byte[9]) addr:0x022b0340 local
-@537 kind:data(byte[25]) addr:0x022b034c local
-@538 kind:data(any) addr:0x022b0368 local
-@590 kind:data(byte[9]) addr:0x022b0378 local
-@591 kind:data(byte[7]) addr:0x022b0384 local
-@592 kind:data(byte[7]) addr:0x022b038c local
-@593 kind:data(byte[7]) addr:0x022b0394 local
-@594 kind:data(byte[6]) addr:0x022b039c local
-@595 kind:data(byte[7]) addr:0x022b03a4 local
-@596 kind:data(byte[7]) addr:0x022b03ac local
-@597 kind:data(any) addr:0x022b03b4 local
-@598 kind:data(byte[7]) addr:0x022b03bc local
-@599 kind:data(byte[7]) addr:0x022b03c4 local
-@600 kind:data(byte[5]) addr:0x022b03cc local
-@601 kind:data(byte[6]) addr:0x022b03d4 local
-@602 kind:data(any) addr:0x022b03dc local
-@603 kind:data(any) addr:0x022b03e4 local
-@604 kind:data(byte[5]) addr:0x022b03ec local
-@605 kind:data(byte[21]) addr:0x022b03f4 local
-@606 kind:data(byte[11]) addr:0x022b040c local
-@607 kind:data(byte[14]) addr:0x022b0418 local
+@538 kind:data(any) addr:0x022b0328 local
+@539 kind:data(byte[5]) addr:0x022b0330 local
+@540 kind:data(byte[5]) addr:0x022b0338 local
+@541 kind:data(byte[9]) addr:0x022b0340 local
+@542 kind:data(byte[25]) addr:0x022b034c local
+@543 kind:data(any) addr:0x022b0368 local
+@595 kind:data(byte[9]) addr:0x022b0378 local
+@596 kind:data(byte[7]) addr:0x022b0384 local
+@597 kind:data(byte[7]) addr:0x022b038c local
+@598 kind:data(byte[7]) addr:0x022b0394 local
+@599 kind:data(byte[6]) addr:0x022b039c local
+@600 kind:data(byte[7]) addr:0x022b03a4 local
+@601 kind:data(byte[7]) addr:0x022b03ac local
+@602 kind:data(any) addr:0x022b03b4 local
+@603 kind:data(byte[7]) addr:0x022b03bc local
+@604 kind:data(byte[7]) addr:0x022b03c4 local
+@605 kind:data(byte[5]) addr:0x022b03cc local
+@606 kind:data(byte[6]) addr:0x022b03d4 local
+@607 kind:data(any) addr:0x022b03dc local
+@608 kind:data(any) addr:0x022b03e4 local
+@609 kind:data(byte[5]) addr:0x022b03ec local
+@610 kind:data(byte[21]) addr:0x022b03f4 local
+@611 kind:data(byte[11]) addr:0x022b040c local
+@612 kind:data(byte[14]) addr:0x022b0418 local
 gCaInfoTable kind:data(any) addr:0x022b0428
 @1089 kind:data(byte[23]) addr:0x022b0458 local
 @1090 kind:data(byte[23]) addr:0x022b0470 local
@@ -2224,7 +2224,7 @@ sModulus kind:data(any) addr:0x022b1610 local
 @21 kind:data(byte[37]) addr:0x022b1710 local
 @22 kind:data(any) addr:0x022b1738 local
 @23 kind:data(any) addr:0x022b175c local
-@776 kind:data(byte[5]) addr:0x022b177c local
+@781 kind:data(byte[5]) addr:0x022b177c local
 @374 kind:data(byte[1]) addr:0x022b1784 local
 @746 kind:data(byte[18]) addr:0x022b1788 local
 @747 kind:data(any) addr:0x022b179c local
@@ -2504,7 +2504,7 @@ gUdpSendSocketParam kind:data(any) addr:0x022b3028
 gHelperThreadsPriority kind:data(any) addr:0x022b3040
 gMacBroadcast kind:data(any) addr:0x022b3044
 gIpv4LlcSnapHeader kind:data(any) addr:0x022b304c
-@4261 kind:data(byte[11]) addr:0x022b3058 local
+@4271 kind:data(byte[11]) addr:0x022b3058 local
 sPrefixHostPattern kind:data(any) addr:0x022b3064
 sPrefixNone kind:data(any) addr:0x022b3068
 gSslSettings kind:data(any) addr:0x022b306c
@@ -2767,7 +2767,7 @@ gSocketLibraryWork kind:bss(size=0x78) addr:0x022f2c04
 gSendFailed kind:bss addr:0x022f2c7c
 gIpConflict kind:bss addr:0x022f2c7d
 gMyMss kind:bss addr:0x022f2c7e
-pingSequence$862 kind:bss addr:0x022f2c80 local
+pingSequence$872 kind:bss addr:0x022f2c80 local
 gIpId kind:bss addr:0x022f2c82
 gEport kind:bss(size=0x2) addr:0x022f2c84
 CPSNoIpReason kind:bss addr:0x022f2c88

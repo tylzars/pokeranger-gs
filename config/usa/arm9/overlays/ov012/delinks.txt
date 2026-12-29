@@ -5,7 +5,7 @@
     .bss        start:0x020d1240 end:0x020d1240 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov012/code_020d00c0_ov012.cpp:
+src/Menu/SubMap002Scene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d1084
     .rodata     start:0x020d1084 end:0x020d119c

@@ -2,15 +2,15 @@
 #include "ov004/pointer_stack.h"
 #include "ov004/exp_heap.h"
 #include "main/code_02274d3c_types.h"
-#include "code_02083c0c.h"
-#include "code_0207d4d8.h"
+#include "card_rom_read_and_dma.h"
+#include "file_open_close_and_wait.h"
 #include "code_0207d6e4.h"
-#include "code_0207d760.h"
-#include "code_0207d82c.h"
+#include "directory_change.h"
+#include "rom_archive_proc.h"
 #include "code_02076e84.h"
-#include "code_02076ecc.h"
-#include "code_0207bba0.h"
-#include "code_020792f0.h"
+#include "sprintf_to_buffer.h"
+#include "file_command_handlers.h"
+#include "low_entropy_data_and_halt.h"
 
 const char gDwcArchiveName[4] = "dwc";
 

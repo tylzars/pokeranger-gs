@@ -1,6 +1,6 @@
 #include "ssid_wep_decode.h"
-#include "code_02079d64.h"
-#include "code_0207e124.h"
+#include "cpu_byte_fill_copy.h"
+#include "md5_digest_result.h"
 
 void MakeShopWepKey(const u8 *decoded, u8 *wepKey) {
     DGTHash1Context context;

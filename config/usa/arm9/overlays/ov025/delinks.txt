@@ -6,13 +6,13 @@
     .bss        start:0x020d2b00 end:0x020d2f40 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov025/code_020d00c0_ov025.cpp:
+src/Demo/DoubleScreen/DoubleScreenScene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d0588
     .data       start:0x020d27a0 end:0x020d283c
 
 // provisional: file name and boundaries
-src/ov025/code_020d0588.cpp:
+src/Demo/DoubleScreen/DoubleScreenContext.cpp:
     complete
     .text       start:0x020d0588 end:0x020d0890
     .init       start:0x020d2664 end:0x020d2728
@@ -21,19 +21,19 @@ src/ov025/code_020d0588.cpp:
     .bss        start:0x020d2b00 end:0x020d2ef0
 
 // provisional: file name and boundaries
-src/ov025/code_020d0864.cpp:
+src/Demo/DoubleScreen/DoubleScreenColorFilter.cpp:
     complete
     .text       start:0x020d0890 end:0x020d0a98
     .data       start:0x020d2868 end:0x020d2980
     .bss        start:0x020d2ef0 end:0x020d2f10
 
 // provisional: file name and boundaries
-src/ov025/code_020d0a98.cpp:
+src/Demo/DoubleScreen/DoubleScreenSyscalls.cpp:
     complete
     .text       start:0x020d0a98 end:0x020d0d88
 
 // provisional: file name and boundaries
-src/ov025/code_020d0d88.cpp:
+src/Demo/DoubleScreen/DoubleScreenObjectSyscalls.cpp:
     complete
     .text       start:0x020d0d88 end:0x020d15fc
     .init       start:0x020d2728 end:0x020d2788
@@ -42,13 +42,13 @@ src/ov025/code_020d0d88.cpp:
     .bss        start:0x020d2f10 end:0x020d2f40
 
 // provisional: file name and boundaries
-src/ov025/code_020d15fc.cpp:
+src/Demo/DoubleScreen/DoubleScreenObject.cpp:
     complete
     .text       start:0x020d15fc end:0x020d1fc8
     .data       start:0x020d29d4 end:0x020d2adc
 
 // provisional: file name and boundaries
-src/ov025/code_020d1fc8.cpp:
+src/Demo/DoubleScreen/DoubleScreenBackground.cpp:
     complete
     .text       start:0x020d1fc8 end:0x020d2634
     .rodata     start:0x020d2634 end:0x020d2664

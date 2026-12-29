@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02076c40.h"
+#include "lock_word_unlock_core.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0207c77c.h"
+#include "archive_commands_and_registration.h"
 
 #define ARCHIVE_FLAG_LOADED 0x002
 // Bit of FSArchive.mFlag: the archive tables are in memory

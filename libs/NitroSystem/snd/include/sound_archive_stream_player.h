@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020680f0.h"
-#include "code_02068e10.h"
+#include "linked_list_add_remove_and_walk.h"
+#include "mounted_archive_unmount.h"
 #include "sound_archive_stream.h"
 
 typedef struct NNSSndStrmThread {

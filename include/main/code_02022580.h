@@ -4,11 +4,11 @@
 #include "unk_plain_types.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02022000.h"
-#include "main/code_02003ca0.h"
-#include "main/code_02009e6c.h"
+#include "Save/BackupBase.h"
+#include "Graphics/BgFiles.h"
 #include "main/code_02023f64.h"
 #include "main/code_0202f9c8.h"
-#include "main/code_0200ab40.h"
+#include "Graphics/ObjFiles.h"
 #include "main/code_0200c14c.h"
 struct BackupManager;
 

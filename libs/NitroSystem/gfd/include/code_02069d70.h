@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02069ec0.h"
+#include "animation_sequence_by_index.h"
 
 typedef struct ExtendedAnimSequenceAttr {
     /* 0 */ u16 mNumFrames;

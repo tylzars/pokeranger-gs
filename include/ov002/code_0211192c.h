@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "main/code_0200910c.h"
-#include "main/code_0203e6e4.h"
-#include "ov003/code_020eb170.h"
+#include "Scene/SceneIdMethods.h"
+#include "Capture/Assist/CapturePartyAssistHits.h"
 
 class CCommuContext;
 

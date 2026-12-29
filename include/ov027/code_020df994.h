@@ -1,7 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "code_0208e290.h"
+#include "memory_move_and_set.h"
 #include "geometry.h"
 
 class CRangerNetScene;

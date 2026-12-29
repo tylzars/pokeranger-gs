@@ -3,7 +3,7 @@
 #include "main/code_02022580.h"
 #include "main/code_02037054.h"
 #include "main/code_0202bfd0.h"
-#include "code_0207178c.h"
+#include "matrix_4x3_vector_multiply.h"
 
 struct MassEmitterSprite;
 struct AlphaRampPreset;

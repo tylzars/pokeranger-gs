@@ -1,7 +1,7 @@
 #include "socket_runtime.h"
-#include "code_0229e848.h"
-#include "code_0229ddb4.h"
-#include "code_0229dc6c.h"
+#include "socket_read_callbacks.h"
+#include "command_packet_pipe_exec.h"
+#include "command_packet_create.h"
 
 s32 SOCLi_ExecReadCommand(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remotePort, u32 *peerAddr) {
     SOCLiCommandRead *readPacket =

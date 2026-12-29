@@ -1,7 +1,7 @@
 #include "dma_transfer_start_and_card_reboot.h"
 
 #include "os_reset.h"
-#include "code_01ff8434.h"
+#include "card_region_reads_for_reboot.h"
 #include "boot_jump.h"
 
 void WaitForResetThenReadCardAndBoot(void) {

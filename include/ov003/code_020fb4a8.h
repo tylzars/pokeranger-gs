@@ -1,12 +1,12 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "main/code_02006ae4.h"
-#include "main/code_02009e6c.h"
-#include "main/code_0200ab40.h"
-#include "main/code_0200b4c0.h"
-#include "ov003/code_020d00c0_ov003.h"
-#include "main/code_02008470.h"
+#include "Message/OBJText.h"
+#include "Graphics/BgFiles.h"
+#include "Graphics/ObjFiles.h"
+#include "Graphics/OamBuffer.h"
+#include "Capture/CaptureScene.h"
+#include "Message/TextFont.h"
 
 class CCaptureAddBrowserState;
 class CCaptureContext;

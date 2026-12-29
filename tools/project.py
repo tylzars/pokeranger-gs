@@ -73,28 +73,24 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # Sources under these paths (folders or single files; the longest matching prefix wins) compile with another
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
-    "src/ov004/code_022a885c.cpp": "2.0/sp2p2",
-    "src/main/code_02067d74.cpp": "1.2/sp2p3",
+    "libs/CPS/src/sha1_block_transform.cpp": "2.0/sp2p2",
+    "src/System/Rc4Init.cpp": "1.2/sp2p3",
     "libs/": "2.0/sp1p5",
     "libs/msl/": "2.0/sp2p2",  # its type info records are one section each, which 2.0/sp1p6 and older never write
     "libs/NitroSDK/": "2.0/sp1p2",  # func_0208d194 matches with 2.0/base to sp1p2 only (docs/compiler.md)
     "libs/CPS/": "2.0/sp1p2",
-    "libs/DWC/src/code_022710d0.c": "2.0/sp2p2",
+    "libs/DWC/src/http_connection.c": "2.0/sp2p2",
+    "libs/DWC/src/network_check.c": "2.0/sp2p2",
     "src/ov004/": "2.0/sp2p3",
     "src/ov004/essid_packet_steps.c": "2.0/sp1p5",
     "src/ov004/essid_wifi_session.c": "2.0/sp1p5",
-    "src/ov004/exchange_essid.cpp": "2.0/sp1p5",
-    "src/ov004/code_0226": "2.0/sp2p2",
-    "src/ov004/code_02270": "2.0/sp2p2",
-    "src/ov004/code_02271": "2.0/sp2p2",
-    "src/ov004/code_02272": "2.0/sp2p2",
-    "src/ov004/code_02273": "2.0/sp2p2",
+    "src/ov004/simple_start_protocol.cpp": "2.0/sp1p5",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
-    "src/main/code_02067d74.cpp": ["-ipa file"],
-    "src/main/code_02093c98.cpp": ["-Cpp_exceptions off"],
-    "src/main/code_02095618.cpp": ["-Cpp_exceptions off"],
+    "src/System/Rc4Init.cpp": ["-ipa file"],
+    "src/System/UnwindWalk.cpp": ["-Cpp_exceptions off"],
+    "src/System/ExitBySwi.cpp": ["-Cpp_exceptions off"],
     "libs/msl/": ["-Cpp_exceptions off"],
 }
 # Flags added for sources under these paths. A game with Thumb code: "src/": ["-thumb"], with an empty list for an
@@ -104,8 +100,8 @@ PATH_DROP_FLAGS = {
 # ("ec++"): its operator new/delete then take no throw() and get no exception-specification frame.
 PATH_CPP_DIALECT = {"libs/msl/": "ec++"}
 PATH_ADD_FLAGS = {
-    "src/main/code_02093c98.cpp": ["-Cpp_exceptions on"],
-    "src/main/code_02095618.cpp": ["-Cpp_exceptions on"],
+    "src/System/UnwindWalk.cpp": ["-Cpp_exceptions on"],
+    "src/System/ExitBySwi.cpp": ["-Cpp_exceptions on"],
     "libs/msl/": ["-Cpp_exceptions on"],
 }
 # Sources compiled with a precompiled prefix header: path -> header. The build precompiles the header with the

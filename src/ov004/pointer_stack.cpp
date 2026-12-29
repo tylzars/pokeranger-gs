@@ -1,9 +1,9 @@
 #include "ov004/pointer_stack.h"
 #include "ov004/exp_heap.h"
-#include "code_020724c8.h"
-#include "code_0207699c.h"
+#include "fixed_hardware_divide.h"
+#include "interrupt_callbacks_and_enable_mask.h"
 #include "os_interrupt.h"
-#include "code_020792f0.h"
+#include "low_entropy_data_and_halt.h"
 
 extern "C" {
 

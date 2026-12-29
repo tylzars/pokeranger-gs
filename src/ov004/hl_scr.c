@@ -2,13 +2,13 @@
 #include "ov004/application.h"
 #include "ov004/ap_store.h"
 #include "ov004/exp_heap.h"
-#include "ov004/code_02298698.h"
+#include "ov004/tasks.h"
 #include "ov004/menu_pair_loading.h"
-#include "ov004/code_02295cb8.h"
+#include "ov004/load_file.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_020757a8.h"
+#include "background_screen_and_character_loading.h"
 #include "code_02075988.h"
-#include "code_02079c48.h"
+#include "processor_copy_and_fill_loops.h"
 
 char *gHlNscNames[20] = {
     "char/jb2HlWiFi.nsc.l",   "char/jb2HlAp.nsc.l",      "char/jb3HlList1.nsc.l", "char/jb3HlList2.nsc.l",

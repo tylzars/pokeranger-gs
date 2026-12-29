@@ -1,7 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
-#include "main/code_020646d4.h"
+#include "Script/TutorialSyscalls.h"
 #include "ov002/code_020d2f50_types.h"
 #include "ov002/code_020d6408_types.h"
 

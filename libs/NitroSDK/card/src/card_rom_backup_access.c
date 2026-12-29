@@ -1,8 +1,8 @@
 #include "card_rom_backup_access.h"
 #include "code_020776b4.h"
-#include "code_02083090.h"
+#include "card_task_set.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_02083410.h"
+#include "card_backup_identify_and_stream.h"
 
 // Starts a backup transfer of the given source, destination and length. Waits for the previous transfer first. The
 // game always passes isAsync 1, which queues CARDi_RequestStreamCommandCore on the worker thread.

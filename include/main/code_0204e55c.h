@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0204058c.h"
+#include "Field/Map/MapPlacementDataLayerEventRect.h"
 
 class MenuManager;
 struct SignSceneDataBase;

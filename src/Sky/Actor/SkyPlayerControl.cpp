@@ -1,0 +1,233 @@
+#include "code_0206cc18.h"
+#include "main/scene_ids.h"
+#include "Sky/Script/SkySyscalls.h"
+#include "sound_ids.h"
+#include "env_effect_ids.h"
+
+void CSkyPlayerControl::Update(CSkyContext *context) {
+    s32 moveState;
+
+    moveState = context->mPlayer.mMoveState;
+    if (moveState != SKY_PLAYER_MOVE_CONTROL && moveState != SKY_PLAYER_MOVE_BOOST &&
+        moveState != SKY_PLAYER_MOVE_STOPPING) {
+        return;
+    }
+    UpdateByControls(context);
+}
+
+static inline BOOL HasSkyControlFlag(SkyControls *controls, s32 mask) {
+    return (controls->mFlags & mask) != 0;
+}
+
+void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
+    BOOL isRollHeld;
+    BOOL isCameraRollHeld;
+    struct SkyCamera *camera;
+    s32 cameraRoll;
+    SkyControls *controls;
+    controls = &context->mControls;
+
+    if ((context->mPlayer.mMoveState == SKY_PLAYER_MOVE_CONTROL ||
+         context->mPlayer.mMoveState == SKY_PLAYER_MOVE_BOOST) &&
+        mPlayer->mTargetEnemy != NULL) {
+        if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
+            gEnvEffectManage.StopEffect(ENV_EFFECT_FLY_BOOST, -1);
+        }
+        gSoundManager.StartSeqArc(SE_FLD_SKY_ACCEL_01);
+        mPlayer->mDrawBlur.StopAfterimages();
+        mPlayer->StartMoveToTarget();
+    }
+    if (HasSkyControlFlag(controls, SKY_CONTROL_BOOST) == TRUE) {
+        if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == FALSE) {
+            controls->mFlags |= SKY_CONTROL_BOOSTING;
+            mSpeedMax = mBoostSpeedMax;
+            mPlayer->mMoveState = SKY_PLAYER_MOVE_BOOST_START;
+            mPlayer->mDrawBlur.StartAfterimages(0x10, 5, 0x7fff);
+            mBoostBlurTimer = 0x5a;
+            gSoundManager.StartSeqArc(SE_FLD_SKY_ACCEL_01);
+            gEnvEffectManage.StartEffect(ENV_EFFECT_FLY_BOOST, -1);
+        } else if (mBoostBlurTimer != 0) {
+            mBoostBlurTimer--;
+            if (mBoostBlurTimer <= 0) {
+                mBoostBlurTimer = 0;
+                mPlayer->mDrawBlur.StopAfterimages();
+            }
+        }
+    } else if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
+        controls->mFlags &= ~SKY_CONTROL_BOOSTING;
+        gEnvEffectManage.StopEffect(ENV_EFFECT_FLY_BOOST, -1);
+        gSoundManager.StopSeqArc(SE_FLD_SKY_ACCEL_01, 0xa);
+        mSpeedMax = mNormalSpeedMax;
+        mPlayer->mDrawBlur.StopAfterimages();
+        if (mPlayer->mMoveState == SKY_PLAYER_MOVE_BOOST) {
+            mPlayer->mMoveState = SKY_PLAYER_MOVE_CONTROL;
+        }
+    }
+    if (mSpeed > mSpeedMax) {
+        mSpeed -= 0xcc;
+    } else if (HasSkyControlFlag(controls, SKY_CONTROL_ACCELERATE) == TRUE) {
+        mSpeed += 0x333;
+        if (mSpeed > mSpeedMax) {
+            mSpeed = mSpeedMax;
+        }
+    } else if (mSpeed != 0) {
+        mSpeed -= 0xcc;
+    }
+    if (mSpeed < 0) {
+        mSpeed = 0;
+    }
+    mPlayer->mSpeed = mSpeed;
+    if (HasSkyControlFlag(controls, (SKY_CONTROL_STEER_LEFT | SKY_CONTROL_STEER_RIGHT)) == TRUE &&
+        HasSkyControlFlag(controls, SKY_CONTROL_ACCELERATE) == TRUE) {
+        if (mIsTurnSeqArcReady == TRUE) {
+            mIsTurnSeqArcReady = FALSE;
+            if (CountSeqArcPlayers(0, 0x1c7) == 0) {
+                gSoundManager.StartSeqArc(SE_FLD_SKY_CIRCLE_01);
+            }
+        }
+    } else {
+        mIsTurnSeqArcReady = TRUE;
+    }
+    isRollHeld = FALSE;
+    isCameraRollHeld = FALSE;
+    camera = gSkyCameras;
+    cameraRoll = camera->mAngles.z;
+    mPlayer->mTurnInPlace = SKY_PLAYER_TURN_NONE;
+    if (HasSkyControlFlag(controls, SKY_CONTROL_STEER_LEFT) == TRUE) {
+        s32 steerStrength = controls->mSteerPercent;
+        s32 yawStep = steerStrength * 0x111 / 100 + 0x5b;
+        s32 yaw = mPlayer->mYaw;
+        if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
+            yawStep = 0x2d;
+            steerStrength = 0;
+        }
+        yaw += yawStep;
+        mPlayer->mYaw = yaw;
+        mCamera->mAngles.y = yaw;
+        if (mPlayer->mSpeed != 0) {
+            if (mRollAngle >= 0) {
+                s32 rollLimit = steerStrength * 0x11c7 / 100 + 0x38e;
+                if (rollLimit < mRollAngle) {
+                    mRollAngle -= 0x24;
+                    if (mRollAngle < rollLimit) {
+                        mRollAngle = rollLimit;
+                    }
+                } else {
+                    mRollAngle += 0x24;
+                    if (mRollAngle > rollLimit) {
+                        mRollAngle = rollLimit;
+                    }
+                    isCameraRollHeld = TRUE;
+                }
+                if (mRollAngle >= 0xaaa) {
+                    cameraRoll -= 0x24;
+                    if (cameraRoll < -0xaaa) {
+                        cameraRoll = -0xaaa;
+                    }
+                }
+                isRollHeld = TRUE;
+            }
+        } else {
+            mPlayer->mTurnInPlace = SKY_PLAYER_TURN_YAW_PLUS;
+            context->mEnvEffectManage->mAngle = yawStep;
+        }
+    } else if (HasSkyControlFlag(controls, SKY_CONTROL_STEER_RIGHT) == TRUE) {
+        s32 steerStrength = controls->mSteerPercent;
+        s32 yaw = mPlayer->mYaw;
+        s32 yawStep = -(steerStrength * 0x111 / 100 + 0x5b);
+        if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
+            steerStrength = 0;
+            yawStep = -0x2d;
+        }
+        yaw += yawStep;
+        mPlayer->mYaw = yaw;
+        mCamera->mAngles.y = yaw;
+        if (mPlayer->mSpeed != 0) {
+            if (mRollAngle <= 0) {
+                s32 rollLimit = steerStrength * 0x11c7 / 100 + 0x38e;
+                if (-rollLimit > mRollAngle) {
+                    mRollAngle += 0x24;
+                    if (mRollAngle > rollLimit) {
+                        mRollAngle = rollLimit;
+                    }
+                } else {
+                    mRollAngle -= 0x24;
+                    if (mRollAngle < -rollLimit) {
+                        mRollAngle = -rollLimit;
+                    }
+                    isCameraRollHeld = TRUE;
+                }
+                if (mRollAngle <= -0xaaa) {
+                    cameraRoll += 0x24;
+                    if (cameraRoll > 0xaaa) {
+                        cameraRoll = 0xaaa;
+                    }
+                }
+                isRollHeld = TRUE;
+            }
+        } else {
+            mPlayer->mTurnInPlace = SKY_PLAYER_TURN_YAW_MINUS;
+            context->mEnvEffectManage->mAngle = yawStep;
+        }
+    }
+    if (isRollHeld == FALSE) {
+        if (mRollAngle > 0) {
+            mRollAngle -= 0x48;
+            if (mRollAngle < 0) {
+                mRollAngle = 0;
+            }
+        } else if (mRollAngle < 0) {
+            mRollAngle += 0x48;
+            if (mRollAngle > 0) {
+                mRollAngle = 0;
+            }
+        }
+    }
+    if (isCameraRollHeld == FALSE) {
+        if (cameraRoll > 0) {
+            cameraRoll -= 0x48;
+            if (cameraRoll < 0) {
+                cameraRoll = 0;
+            }
+        } else if (cameraRoll < 0) {
+            cameraRoll += 0x48;
+            if (cameraRoll > 0) {
+                cameraRoll = 0;
+            }
+        }
+    }
+    mPlayer->mAngle = (u16) -mRollAngle;
+    camera->mAngles.z = cameraRoll;
+    if (HasSkyControlFlag(controls, SKY_CONTROL_DESCEND) == TRUE) {
+        if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
+            controls->mFlags &= ~SKY_CONTROL_BOOSTING;
+            gEnvEffectManage.StopEffect(ENV_EFFECT_FLY_BOOST, -1);
+            gSoundManager.StopSeqArc(SE_FLD_SKY_ACCEL_01, 0xa);
+        }
+        mPlayer->mSpeed = 0;
+        if (HasSkyControlFlag(controls, SKY_CONTROL_BUTTON_BUSY) || controls->mFieldIndex < 0) {
+            return;
+        }
+        gSkyToFieldIndex = controls->mFieldIndex;
+        gSoundManager.StartSeqArc(SE_FLD_SKY_DOWN_01);
+        context->mEnableFlags &= ~SKY_ENABLE_AREA_TRIGGERS;
+        context->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
+        context->mScriptPlayer.StartFunction("descent");
+    } else if (HasSkyControlFlag(controls, SKY_CONTROL_MENU) == TRUE) {
+        if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
+            controls->mFlags &= ~SKY_CONTROL_BOOSTING;
+            gEnvEffectManage.StopEffect(ENV_EFFECT_FLY_BOOST, -1);
+            gSoundManager.StopSeqArc(SE_FLD_SKY_ACCEL_01, 0xa);
+        }
+        mSpeedMax = mNormalSpeedMax;
+        mPlayer->mSpeed = 0;
+        mPlayer->mDrawBlur.StopAfterimages();
+        context->mEnableFlags &= ~SKY_ENABLE_AREA_TRIGGERS;
+        if (mPlayer->mMoveState == SKY_PLAYER_MOVE_BOOST) {
+            mPlayer->mMoveState = SKY_PLAYER_MOVE_CONTROL;
+        }
+        if (HasSkyControlFlag(controls, SKY_CONTROL_BUTTON_BUSY) == FALSE) {
+            context->mNextState = SKY_STATE_MENU;
+        }
+    }
+}

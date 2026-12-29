@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020781a8.h"
+#include "arena_main_init.h"
 
 #ifdef __cplusplus
 extern "C" {

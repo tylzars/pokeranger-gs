@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_020766f0.h"
+#include "interrupt_wait.h"
 
 struct OSResetState {
     /* 0 */ vu16 mIsResetOccurred;

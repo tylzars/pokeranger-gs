@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02085794.h"
+#include "wireless_power_requests.h"
 
 #ifdef __cplusplus
 extern "C" {

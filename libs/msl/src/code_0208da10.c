@@ -1,11 +1,11 @@
 #include "code_0208da10.h"
-#include "code_02094e54.h"
-#include "code_0208dc20.h"
-#include "code_02077ff0.h"
+#include "static_initializer_run.h"
+#include "file_buffer_reset_and_flush.h"
+#include "mutex_try_lock.h"
 #include "stream_write_and_wide_string_conversion.h"
-#include "code_02076f40.h"
-#include "code_020906a0.h"
-#include "main/code_02095618.h"
+#include "thread_creation_and_scheduling.h"
+#include "string_scan_source_and_raise.h"
+#include "System/ExitBySwi.h"
 
 void (*volatile gExitFunctions[64])(void);
 

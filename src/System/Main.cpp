@@ -1,0 +1,60 @@
+#include "Graphics/DLChainProcessorRelease.h"
+#include "Scene/SceneCreate.h"
+#include "Scene/SceneOverlayLoad.h"
+#include "main/code_0205ea50.h"
+#include "main/code_0205c000.h"
+#include "card_rom_backup_access.h"
+#include "main/scene_ids.h"
+
+struct GameSystemSetup gGameSystemSetup;
+
+const char *gArchiveNames[3] = {"data_game_us", "data_localize_us", NULL};
+
+#pragma define_section BUILD_INFO_TEXT ".text"                                                                         \
+                                       ".bss" abs32 RWX
+#pragma section BUILD_INFO_TEXT begin
+
+BuildInfoLayout BuildInfo = {
+    gAutoloadList,
+    gAutoloadListEnd,
+    &gGameSystemSetup,
+    &gGameSystemSetup,
+    (void *) 0x020d00c0,
+    NULL,
+    0x04027539,
+    0xdec00621,
+    0x2106c0de,
+    "[SDK+NINTENDO:BACKUP]",
+    "[SDK+NINTENDO:DWC-DL3.1.30006.20090131.2235_DWC-DL_3_1_PLUS6]",
+    "[SDK+NINTENDO:WiFi2.1.30003.0709200229]",
+    "[SDK+UBIQUITOUS:CPS]",
+    "[SDK+UBIQUITOUS:SSL]",
+};
+
+#pragma section BUILD_INFO_TEXT end
+
+int main(void) {
+    if (!(gGameSystemSetup.mInitFlags & 1)) {
+        gGameSystemSetup.mGameSystem = &gGameSystem;
+        gGameSystemSetup.mInitFlags |= 1;
+    }
+    InitGameSystemParams();
+    gGameSystemSetup.mGameSystem->InitSystem(&gGameSystemSetup.mParams);
+    SetCurrentHeap(0);
+    gGameSystemSetup.mGameSystem->SetSceneCreatorAndFirstScene(CreateScene, SCENE_ID_START);
+    gGameSystemSetup.mGameSystem->SetSceneHeapCallback(LoadSceneOverlayAndGetHeapRange);
+    InitStationedParamData(gStationedParamDataManage);
+    SetCurrentHeap(2);
+    gSaveData.ResetSaveData();
+    for (;;) {
+        gGameSystemSetup.mGameSystem->Update();
+    }
+}
+
+void InitGameSystemParams(void) {
+    gGameSystemSetup.mParams.mFirstHeapSize = 0xb9000;
+    gGameSystemSetup.mParams.mSecondHeapSize = 0x18000;
+    gGameSystemSetup.mParams.mArchiveCount = 3;
+    gGameSystemSetup.mParams.mArchiveNames = gArchiveNames;
+    gGameSystemSetup.mParams.mArchiveDir = (u8 *) "data";
+}

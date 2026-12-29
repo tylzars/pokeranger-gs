@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020646d4.h"
+#include "Script/TutorialSyscalls.h"
 #include "ov002/code_020d6408_types.h"
 
 /* The members of an overlay's script player: the script it loads, a second one that is asked first, the runner and

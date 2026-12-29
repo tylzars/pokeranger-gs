@@ -2,7 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "capture_records.h"
-#include "code_02085554.h"
+#include "other_elements_and_next_tgid.h"
 
 // CommuPlayerCommand.mCommand (also CommuPacketHeader.mCommand and mPlayerCommands), the player's command
 #define COMMU_COMMAND_NONE 0

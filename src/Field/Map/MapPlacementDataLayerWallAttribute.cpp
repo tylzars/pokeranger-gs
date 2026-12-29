@@ -1,0 +1,161 @@
+#include "Field/Map/MapPlacementDataLayerWallAttribute.h"
+#include "main/code_0203f8f4.h"
+#include "cpu_byte_fill_copy.h"
+
+BOOL CMapPlacementDataLayerWallAttribute::LoadData(u8 *data) {
+    CMapPlacementDataLayerWallAttribute *layer = this;
+    s32 i;
+    s32 tileValue;
+    s32 tileSize;
+    s32 tileCount;
+    s32 width;
+    s32 height;
+    s16 tile;
+
+    MI_CpuCopy8(data, &tileSize, 4);
+    MI_CpuCopy8(data + 4, &tileCount, 4);
+    MI_CpuCopy8(data + 8, &width, 4);
+    MI_CpuCopy8(data + 0xc, &height, 4);
+    data += 0x10;
+    layer->mEntryCount = tileCount;
+    layer->mWidth = width;
+    layer->mHeight = height;
+    layer->mTileSize = tileSize;
+    layer->mTiles = new u16[tileCount];
+    i = 0;
+    if (tileCount > 0) {
+        do {
+            MI_CpuCopy8(data, (&tile), 2);
+            tileValue = tile;
+            data += 2;
+            if (tileValue < 0 || tileValue >= 0x42) {
+                tile = 0;
+            }
+            layer->mTiles[i] = tile;
+            i++;
+        } while (i < tileCount);
+    }
+    return TRUE;
+}
+
+void CMapPlacementDataLayerWallAttribute::Release() {
+    if (mTiles != NULL) {
+        delete[] mTiles;
+        mTiles = NULL;
+    }
+    mEntryCount = 0;
+}
+
+s32 CMapPlacementDataLayerWallAttribute::GetTile(s32 index) {
+    if (index >= 0 && index < mEntryCount) {
+        return mTiles[index];
+    }
+    return -1;
+}
+
+BOOL CMapPlacementDataLayerWallAttribute::ComputeTilePosition(struct Vec2 *position, struct PointS16 *tile) {
+    s32 positionX;
+    s32 tileSize;
+    s32 positionY;
+
+    if (tile && (positionX = position->mX) >= 0) {
+        tileSize = mTileSize;
+        if (positionX <= mWidth * tileSize << 0xc && (positionY = position->mY) >= 0 &&
+            positionY <= mHeight * tileSize << 0xc) {
+            tile->mX = (positionX >> 0xc) / tileSize;
+            tile->mY = (position->mY >> 0xc) / mTileSize;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+s32 CMapPlacementDataLayerWallAttribute::GetTileIndex(struct PointS16 *tile) {
+    s32 column;
+    s32 width;
+    s32 row;
+
+    column = tile->mX;
+    if (column >= 0) {
+        width = mWidth;
+        if (column < width && (row = tile->mY) >= 0) {
+            return column + row * width;
+        }
+    }
+    return -1;
+}
+
+s32 CMapPlacementDataLayerWallAttribute::GetTileIndexAtPosition(struct Vec2 *position) {
+    struct PointS16 tile;
+
+    if (ComputeTilePosition(position, &tile) == FALSE) {
+        return -1;
+    }
+    return GetTileIndex(&tile);
+}
+
+BOOL IsLowRangeSolidTile(s32 tile) {
+    if (tile >= 1 && tile <= 0x19) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL IsHighRangeSolidTile(s32 tile) {
+    if (tile >= 0x1a && tile <= 0x32) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL IsSolidTile(s32 tile) {
+    if (tile >= 1 && tile <= 0x32) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL IsHighRangeSolidOrExtraTile(s32 tile) {
+    if (tile == 0x3f || IsHighRangeSolidTile(tile) != FALSE) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL CMapPlacementDataLayerWallAttribute::IsSquareBlocked(Vec2 position, s32 halfSize, s32 mask) {
+    Vec2 corner;
+    PointS16 firstCell;
+    PointS16 cell;
+
+    corner.mX = position.mX - halfSize;
+    corner.mY = position.mY - halfSize;
+    if (corner.mX < 0 || ((volatile Vec2 *) &position)->mX + halfSize > mWidth * mTileSize << 0xc || corner.mY < 0 ||
+        ((volatile Vec2 *) &position)->mY + halfSize > mHeight * mTileSize << 0xc) {
+        return TRUE;
+    }
+    s32 columnCount = (corner.mX + (halfSize << 1) >> 0xc) / mTileSize - (corner.mX >> 0xc) / mTileSize + 1;
+    s32 rowCount = (corner.mY + (halfSize << 1) >> 0xc) / mTileSize - (corner.mY >> 0xc) / mTileSize + 1;
+    ComputeTilePosition(&corner, &firstCell);
+    for (s32 y = 0; y < rowCount; y++) {
+        for (s32 x = 0; x < columnCount; x++) {
+            cell.mX = firstCell.mX + x;
+            cell.mY = firstCell.mY + y;
+            BOOL hit;
+            s32 value = GetTile(GetTileIndex(&cell));
+            hit = FALSE;
+            if (mask & 1) {
+                hit |= IsLowRangeSolidTile(value);
+            }
+            if (mask & 2) {
+                hit |= IsHighRangeSolidTile(value);
+            }
+            if (mask & 4) {
+                hit |= IsHighRangeSolidOrExtraTile(value);
+            }
+            if (hit != FALSE) {
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}

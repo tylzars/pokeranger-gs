@@ -2,12 +2,12 @@
 #include "ov004/exp_heap.h"
 #include "ov004/dispcnt_window.h"
 #include "ov004/menu_pair_loading.h"
-#include "ov004/main_menu.h"
+#include "ov004/main_start_quit.h"
 #include "ov004/edit.h"
 #include "ov004/nce_oam.h"
-#include "ov004/code_022969a4.h"
-#include "ov004/code_02298698.h"
-#include "code_020744a4.h"
+#include "ov004/text_canvas.h"
+#include "ov004/tasks.h"
+#include "background_screen_and_character_addresses.h"
 #include "display_blend_affine_setup.h"
 
 const u16 gMessageBoxWindowRect[4] = {4, 0x1d, 0xfc, 0x44};

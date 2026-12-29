@@ -1,8 +1,8 @@
 #include "ov004/blend_brightness_fade.h"
 #include "ov004/exp_heap.h"
-#include "ov004/code_02298698.h"
-#include "code_020724c8.h"
-#include "code_020744a4.h"
+#include "ov004/tasks.h"
+#include "fixed_hardware_divide.h"
+#include "background_screen_and_character_addresses.h"
 #include "display_blend_affine_setup.h"
 
 extern "C" {

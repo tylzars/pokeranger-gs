@@ -1,5 +1,5 @@
 #pragma once
 
-#include "ov003/code_020d18d8.h"
+#include "Capture/CaptureBuffers.h"
 
 extern struct CapturePlayerManage *gCapturePlayerManage;

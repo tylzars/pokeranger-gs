@@ -2,10 +2,10 @@
 
 #include "bg_numbers.h"
 #include "types.h"
-#include "code_0206ca58.h"
+#include "sound_sequence_players.h"
 #include "code_0206c0ec.h"
 #include "sound_archive_stream.h"
-#include "main/code_02000b98.h"
+#include "System/NitroStartUp.h"
 // Power saving mode: sleep, or only the LCD off.
 #define POWER_MANAGE_SLEEP 0
 #define POWER_MANAGE_LCD_OFF 1

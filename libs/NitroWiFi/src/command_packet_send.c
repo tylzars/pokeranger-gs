@@ -1,0 +1,46 @@
+#include "command_packet_send.h"
+#include "blocking_message_queue.h"
+#include "command_packet_free.h"
+
+SOCLiSocketCommandPipe *GetSocketCtrlPipe(SOCLSocket *socket) {
+    SOCLiSocketCommandPipe *pipe;
+
+    pipe = &socket->mReceiveBlock->mCommandPipe;
+    if (pipe == 0) {
+        pipe = &socket->mSendBlock->mCommandPipe;
+    }
+    return pipe;
+}
+
+s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet) {
+    s32 sendFlags;
+    s32 result;
+
+    sendFlags = !packet || (packet->mFlagBlock & SOCKET_COMMAND_WAIT_REPLY) != 0;
+    result = OS_SendMessage(&pipe->mQueue, packet, sendFlags);
+    if (result == 0) {
+        SOCLi_FreeCommandPacket(packet);
+    }
+    return result != 0 ? 0 : -0x2a;
+}
+
+void SendSocketCommandPacketInCtrlPipe(SOCLSocket *socket, SOCLiCommandPacket *packet) {
+    SOCLi_SendCommandPacket(GetSocketCtrlPipe(socket), packet);
+}
+
+s32 SOCLi_ExecCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet) {
+    s32 result;
+    OSMessage reply;
+    OSMessageQueue replyQueue;
+
+    if (packet->mFlagBlock == SOCKET_COMMAND_WAIT_REPLY) {
+        OS_InitMessageQueue(&replyQueue, &reply, 1);
+        packet->mResponse = &replyQueue;
+        SOCLi_SendCommandPacket(pipe, packet);
+        OS_ReceiveMessage(&replyQueue, (OSMessage *) &result, 1);
+    } else {
+        packet->mResponse = NULL;
+        result = SOCLi_SendCommandPacket(pipe, packet);
+    }
+    return result;
+}

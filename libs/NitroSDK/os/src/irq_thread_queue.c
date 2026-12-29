@@ -1,8 +1,8 @@
 #include "irq_thread_queue.h"
-#include "code_020766f0.h"
-#include "code_02076764.h"
-#include "code_020767f0.h"
-#include "code_02076810.h"
+#include "interrupt_wait.h"
+#include "interrupt_dummy_handler.h"
+#include "low_dma_interrupt_handlers.h"
+#include "interrupt_wait_handlers.h"
 
 // The handler of each interrupt, in the order of the bits of the interrupt flags.
 OSIrqFunction SDK_AUTOLOAD_DTCM_START[22] = {

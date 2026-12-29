@@ -1,7 +1,7 @@
 #pragma once
 
-#include "ov027/code_020d949c.h"
-#include "code_020858dc.h"
+#include "RangerNet/LinkCallbacks.h"
+#include "wireless_state_connection_and_data_requests.h"
 
 struct LinkPacket;
 #ifdef __cplusplus

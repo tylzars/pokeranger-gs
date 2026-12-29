@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0226c57c.h"
+#include "access_point_specify_and_memory.h"
 
 extern const SOCConfig gDefaultSocConfig;
 

@@ -3,9 +3,9 @@
 #include "unk_plain_types.h"
 #include "main/code_0201e2f0.h"
 #include "main/code_02006cf8.h"
-#include "main/code_02007794.h"
+#include "Message/MessagePrinter.h"
 #include "main/code_0201e2f0.h"
-#include "main/code_02008470.h"
+#include "Message/TextFont.h"
 
 // state of the two buttons, 0 when none is shown
 #define CHOICE_STATE_SLIDE_IN 1

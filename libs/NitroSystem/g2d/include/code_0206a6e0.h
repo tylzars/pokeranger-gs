@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206a574.h"
+#include "cell_animation.h"
 
 #ifdef __cplusplus
 extern "C" {

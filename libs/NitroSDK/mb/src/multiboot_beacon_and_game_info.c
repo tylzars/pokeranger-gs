@@ -1,8 +1,8 @@
 #include "multiboot_beacon_and_game_info.h"
-#include "code_02079c48.h"
-#include "code_0207d4d8.h"
+#include "processor_copy_and_fill_loops.h"
+#include "file_open_close_and_wait.h"
 #include "code_0207d6e4.h"
-#include "code_02089728.h"
+#include "multiboot_game_info_member.h"
 #include "mi_memory.h"
 
 void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record) {

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "main/code_0200da64.h"
-#include "main/code_02013b3c.h"
+#include "Graphics/LargeBmpMap.h"
 #include "main/code_02060000.h"
 #include "types.h"
 

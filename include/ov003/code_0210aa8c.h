@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov003/code_021030cc.h"
+#include "Sky/Script/SkyEnemySyscalls.h"
 
 class CActorDataManage;
 class CSkyActorIcon;

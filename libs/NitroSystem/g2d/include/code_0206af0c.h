@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206abb0.h"
+#include "font_glyph_lookup.h"
 #include "code_0206c0ec.h"
 
 struct LetterCharInfo;

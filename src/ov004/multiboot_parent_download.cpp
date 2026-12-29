@@ -1,15 +1,15 @@
-#include "ov004/code_022939c8.h"
-#include "ov004/child_wait_session.h"
+#include "ov004/wireless_parent.h"
+#include "ov004/transfer_session.h"
 #include "ov004/multiboot_parent_download.h"
 #include "ov004/message_box.h"
-#include "code_0207d4d8.h"
-#include "code_02088830.h"
+#include "file_open_close_and_wait.h"
+#include "multiboot_segment_length.h"
 #include "multiboot_segment_read.h"
-#include "code_02089e44.h"
-#include "code_02079d64.h"
-#include "code_020790cc.h"
+#include "multiboot_parent_control.h"
+#include "cpu_byte_fill_copy.h"
+#include "mac_address_getter.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_020792f0.h"
+#include "low_entropy_data_and_halt.h"
 
 void InitMultiBootParent(u8 *parent) {
     gMultiBootParent = (struct MultiBootParent *) parent;

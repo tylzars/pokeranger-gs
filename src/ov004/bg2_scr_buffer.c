@@ -1,7 +1,7 @@
 #include "ov004/bg2_scr_buffer.h"
-#include "ov004/code_0228f5a4.h"
+#include "ov004/bg2_scr_buffer_release.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_020757a8.h"
+#include "background_screen_and_character_loading.h"
 #include "mi_memory.h"
 
 void RequestBg2ScrUpload(void) {

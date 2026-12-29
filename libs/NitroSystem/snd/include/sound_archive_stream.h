@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_020680f0.h"
-#include "code_02068e10.h"
-#include "code_0206ca58.h"
+#include "linked_list_add_remove_and_walk.h"
+#include "mounted_archive_unmount.h"
+#include "sound_sequence_players.h"
 #include "sound_stream_control.h"
 
 struct DecoderState {

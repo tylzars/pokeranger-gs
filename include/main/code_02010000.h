@@ -4,7 +4,7 @@
 #include "main/code_02012000.h"
 #include "main/code_02013730.h"
 #include "main/code_02012214.h"
-#include "code_02072fbc.h"
+#include "graphics_init_and_modes.h"
 
 class CTextureBase;
 

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "main/code_020646d4.h"
+#include "Script/TutorialSyscalls.h"
 #include "main/code_02053858.h"
-#include "ov003/code_020edb9c.h"
+#include "Capture/Pokemon/CapturePokemon.h"
 
 class SoundManager;
 class CPokemonSkill;

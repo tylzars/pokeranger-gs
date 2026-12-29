@@ -9,7 +9,7 @@
 #include "ov004/hl_scr.h"
 #include "ov004/message_box.h"
 #include "ov004/sound_data.h"
-#include "code_020757a8.h"
+#include "background_screen_and_character_loading.h"
 #include "gx_inlines.h"
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"

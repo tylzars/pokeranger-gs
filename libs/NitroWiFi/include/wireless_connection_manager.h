@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0226d0e0.h"
-#include "code_022ab20c.h"
+#include "access_point_wifi_callback.h"
+#include "wireless_indication_callback.h"
 
 // The result of a wireless scan: the error code, state, channel list, the count of found devices and the found devices
 // with their link levels.

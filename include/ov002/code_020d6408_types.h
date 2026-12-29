@@ -4,12 +4,12 @@
 #include "matrix_4x3_basic_2.h"
 #include "main/code_02010000.h"
 #include "main/code_020596a0.h"
-#include "ov002/code_020d3a54.h"
+#include "Field/FieldTargetLineHandle.h"
 #include "ov002/code_020e8ff8.h"
 #include "ov002/code_020eb56c.h"
 
 class CActorEffect;
-#include "code_02074a94.h"
+#include "command_list_builder.h"
 #include "main/code_0200d080.h"
 #include "main/code_02052d68.h"
 #include "ov002/code_020d2f50_types.h"
