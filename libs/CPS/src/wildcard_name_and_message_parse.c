@@ -108,8 +108,8 @@ void ParseAnswerMessage(HttpsState *httpsState, u8 *cursor) {
     MI_CpuCopy8(cursor + 2, httpsState->mAnswerBlock, sizeof(httpsState->mAnswerBlock));
     reusedEntry = httpsState->mReusedEntry;
     fieldCursor = cursor + 0x22;
-    cursor = (u8 *) cursor + 0x23;
-    idLength = *fieldCursor;
+    idLength = fieldCursor[0];
+    cursor = &fieldCursor[1];
     if (reusedEntry != 0 && idLength == 0x20 && memcmp(httpsState->mDerivedBytes, cursor, 0x20) == 0) {
         httpsState->mAnswerMatchedEntry = 1;
     } else {

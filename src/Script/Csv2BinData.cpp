@@ -24,7 +24,7 @@ void *CCsv2BinData::GetRow(s32 index) {
 
     header = mHeader;
     if (header && index >= 0 && index < header->mRowCount) {
-        return (u8 *) header + 0x10 + header->mRowSize * index;
+        return (u8 *) (header + 1) + header->mRowSize * index;
     }
     return NULL;
 }

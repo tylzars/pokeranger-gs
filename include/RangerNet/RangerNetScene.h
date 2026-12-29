@@ -256,7 +256,8 @@ public:
 #define SEND_BIN_END_STEP_DONE 3
 #define SEND_BIN_END_STEP_NONE 5
 struct SendBinSenderWork {
-    /* 0000 */ u8 pad_00[0x1abc];
+    /* 0000 */ u8 pad_00[0x4];
+    /* 0004 */ u8 mShareContext[0x1ab8];
     /* 1abc */ s32 mUnused1ABC;
     /* 1ac0 */ s32 mUnused1AC0;
     /* 1ac4 */ s32 mState;

@@ -431,11 +431,8 @@ s32 CFieldPokemon::FindPlayerInSight(Vec2 pos, s32 angle, s32 range, u32 spread,
 }
 
 s32 CFieldPokemon::FindPlayerInSightFromSelf(s32 range, s32 spread, Vec2 *center, s32 radius) {
-    Vec2 *position;
-
-    position = GetPosition();
-    Vec2 start = *position;
-    return FindPlayerInSight(*(Vec2 *) &start, mFacingAngle, range, spread, center, radius);
+    Vec2 start = *GetPosition();
+    return FindPlayerInSight(start, mFacingAngle, range, spread, center, radius);
 }
 
 void CFieldPokemon::FindPlayerInSightFromEffect(s32 range, s32 spread, Vec2 *center, s32 radius) {

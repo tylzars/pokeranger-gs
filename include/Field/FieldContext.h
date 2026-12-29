@@ -62,6 +62,7 @@ struct Csv2BinHeader {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mRowSize;
     /* 08 */ s32 mRowCount;
+    /* 0c */ u8 pad_0c[0x4];
 };
 
 class CCsv2BinData : public CBinaryFile {
@@ -899,12 +900,6 @@ extern class CFieldPartyNpcManage gFieldPartyNpcManage;
 struct FieldManageCapacities {
     /* 00 */ s32 mCapacities[12];
 };
-// Bits of CFieldContext::mTouchFlags, the values of the FieldTouchFlags fields of those names
-#define FIELD_TOUCH_CHARGE 0x10
-#define FIELD_TOUCH_TELEPORT 0x20
-#define FIELD_TOUCH_RIDE 0x40
-#define FIELD_TOUCH_TARGET_CLEAR 0x80
-
 struct FieldTouchFlags {
     FieldTouchFlags() {
         mStartsPartyAbsorb = 0;

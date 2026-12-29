@@ -361,7 +361,7 @@ s32 SendBinSender::StartSendBinSession(SendBinSenderWork *work, s32 sendBinIndex
         variant = mScene->GetResultVariant();
     }
     LoadSendBin(gSendBinFileIds[sendBinIndex + variant]);
-    StartShare((u8 *) work + 4, 0xf);
+    StartShare(work->mShareContext, 0xf);
     return 0;
 }
 

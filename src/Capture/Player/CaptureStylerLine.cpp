@@ -591,12 +591,11 @@ void CCaptureStylerLine::AddPoint(s32 x, s32 y) {
     s32 count;
     u32 index;
     u32 capacity;
-    s32 points;
+    Vec2 *entry;
+    Vec2 *slot;
     LineSegment *segments;
     struct LineSegment *segment;
     s32 angleIndex;
-    s32 sine;
-    s32 sinCos;
     s32 startIndex;
 
     oldStartIndex = CLineBase::mStartIndex;
@@ -607,21 +606,20 @@ void CCaptureStylerLine::AddPoint(s32 x, s32 y) {
     }
     index = count - 2 + CLineBase::mStartIndex;
     capacity = CLineBase::mCapacity;
-    points = (s32) CLineBase::mPoints;
     if (index >= capacity) {
         index -= capacity;
     }
+    entry = &mPoints[index];
     segments = CLineBase::mSegments;
-    *(s32 *) ((u8 *) segments + (index << 4)) = *(s32 *) ((u8 *) points + (index << 3));
-    segment = &(segments)[index];
-    *(s32 *) ((u8 *) segment + 4) = *(s32 *) ((u8 *) points + (index << 3) + 4);
+    segments[index].mStart.mX = entry->mX;
+    segment = &segments[index];
+    segment->mStart.mY = entry->mY;
     segment->mEnd.mX = x;
     segment->mEnd.mY = y;
-    angleIndex = FX_Atan2Idx(y - segment->mStart.mY, segment->mEnd.mX - (segments)[index].mStart.mX) >> 4 << 1;
-    sine = FX_SinCosTable_[angleIndex];
-    sinCos = (s32) CLineBase::mSegmentSinCos;
-    *(s32 *) ((u8 *) sinCos + (index << 3)) = sine;
-    *(s32 *) ((u8 *) sinCos + (index << 3) + 4) = (*(s16 *) ((u8 *) FX_SinCosTable_ + (angleIndex + 1 << 1)));
+    angleIndex = FX_Atan2Idx(y - segment->mStart.mY, segment->mEnd.mX - segment->mStart.mX) >> 4;
+    slot = &mSegmentSinCos[index];
+    slot->mX = FX_SinCosTable_[angleIndex << 1];
+    slot->mY = FX_SinCosTable_[(angleIndex << 1) + 1];
     startIndex = CLineBase::mStartIndex;
     if (oldStartIndex != startIndex) {
         CCaptureStylerLine *linkedLine = mLinkedLine;

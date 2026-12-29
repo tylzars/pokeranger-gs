@@ -525,7 +525,7 @@ void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, s32 o
     }
     manager->GetAid();
     scale = GetMapScale();
-    // Only the low halves are read; a (u16) cast gives other code
+    // Only the low 16 bits of the origin are used
     mapOriginX = *(u16 *) &originX / scale;
     mapOriginY = *(u16 *) &originY / scale;
     if (aid >= 0) {

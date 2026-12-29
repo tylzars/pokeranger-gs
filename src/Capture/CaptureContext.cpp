@@ -1113,8 +1113,8 @@ BOOL CCaptureContext::NeedsPartyRelease() {
     CaptureData *captureData;
     s32 i;
     struct CapturePlayerManage *manager;
-    s32 player;
-    s32 partyCount;
+    CCapturePlayer *player;
+    u16 partyCount;
     s32 playerIndex;
     BOOL isKept;
 
@@ -1128,28 +1128,27 @@ BOOL CCaptureContext::NeedsPartyRelease() {
     playerIndex = 0;
     manager = gCapturePlayerManage;
     for (;;) {
-        player = (s32) manager->mPlayers[playerIndex];
-        if (!(player == 0 || ((CCapturePlayer *) player)->mKind != CAPTURE_PLAYER_KIND_OWN)) {
+        player = manager->mPlayers[playerIndex];
+        if (!(player == NULL || player->mKind != CAPTURE_PLAYER_KIND_OWN)) {
             break;
         }
         playerIndex++;
         if (playerIndex < 4) {
             continue;
         }
-        player = 0;
+        player = NULL;
         break;
     }
     partyCount = captureData->mPlayers[0].mPartyCount;
-    if ((u32) partyCount < 7) {
+    if (partyCount < 7) {
         return FALSE;
     }
     i = 0;
     for (; i < partyCount; i++) {
-        isKept = *((u8 *) player + 0x2b) != 0;
+        isKept = player->mParty[i].mUsesLeft != 0;
         if (isKept == FALSE) {
             return FALSE;
         }
-        player += 0xe;
     }
     return TRUE;
 }
