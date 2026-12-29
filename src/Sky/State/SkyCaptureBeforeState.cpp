@@ -115,7 +115,7 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     skyContext->mFlags &= ~SKY_CONTEXT_BOSS;
     struct CaptureSetup *setup = &gCaptureData.mSetup;
     ResetCaptureSetup(setup);
-    if (captureParam->mBarKind == 3) {
+    if (captureParam->mBarKind == CAPTURE_HP_BAR_KIND_BOSS) {
         setup->mFlags |= CAPTURE_SETUP_BOSS;
         skyContext->mFlags |= SKY_CONTEXT_BOSS;
         mHasLongIntro = TRUE;

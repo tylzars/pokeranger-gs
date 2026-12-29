@@ -124,6 +124,8 @@ struct CapturedEffect {
 /* the data record of a pokemon */
 // mBarKind of a HP bar: the kinds from this one on use the large bar
 #define CAPTURE_HP_BAR_KIND_FIRST_LARGE 3
+// mBarKind of the data record and of its HP bar: a boss
+#define CAPTURE_HP_BAR_KIND_BOSS 3
 struct CapturePokemonParam {
     /* 00 */ s32 mFlagBits;
     /* 04 */ s32 mSpeed;

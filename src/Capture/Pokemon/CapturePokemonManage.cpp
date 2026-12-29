@@ -135,9 +135,9 @@ CCapturePokemon *CCapturePokemonManage::AddInfoPokemon(struct CaptureParentPokem
     pokemon->mPoints = info->mPoints;
     pokemon->SetStatus(info->mStatus, 0);
     pokemon->Enable();
-    if (param->mBarKind == 3) {
+    if (param->mBarKind == CAPTURE_HP_BAR_KIND_BOSS) {
         points = pokemon->mPoints;
-        pokemon->mHPDisplay.Init(3, points, pokemon->GetMaxPoints());
+        pokemon->mHPDisplay.Init(CAPTURE_HP_BAR_KIND_BOSS, points, pokemon->GetMaxPoints());
     } else {
         points = pokemon->mPoints;
         pokemon->mHPDisplay.Init(4, points, pokemon->GetMaxPoints());
