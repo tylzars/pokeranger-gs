@@ -4,15 +4,7 @@
 #include "Capture/Player/CaptureStyler.h"
 #include "mi.h"
 
-/* the players and pokemon of a single play capture, in the parent info form */
-struct CaptureParentSnapshot gCaptureParentSnapshot;
-
 CCaptureCommandManage gCaptureCommandManageObject;
-
-void CaptureParentSnapshot::Clear() {
-    mPlayerCount = 0;
-    mPokemonCount = 0;
-}
 
 void CCaptureCommandManage::Clear() {
     CCaptureCommandManage *manage;
@@ -116,24 +108,22 @@ CCapturePokemonManage *GetPokemonManage(void) {
     return gCapturePokemonManage;
 }
 
-// non-matching: regs
 void CCaptureCommandManage::ProcessFrame() {
-    s32 isDispatched;
-
     if (mContext == NULL) {
         return;
     }
     mFrameCounter = mContext->GetFrameCounter();
-    isDispatched = 0;
+    BOOL isDispatched = FALSE;
     if (mPendingCommand != 0) {
-        if (mPendingCommand == CAPTURE_COMMAND_LINE_PAIRS) {
+        struct CaptureCommand *command = (struct CaptureCommand *) &mPendingTarget;
+        if (command->mCommand == CAPTURE_COMMAND_LINE_PAIRS) {
             HandleLinePairs();
         } else {
-            DispatchCommand(&mPendingTarget, 1);
-            isDispatched = 1;
+            DispatchCommand(command, 1);
+            isDispatched = TRUE;
         }
     }
-    if (isDispatched == 0 && mContext->mIsPlayStarted != FALSE && IsHostCapturing()) {
+    if (!isDispatched && mContext->mIsPlayStarted != FALSE && IsHostCapturing()) {
         ApplyPlayerRecords();
         ApplyPokemonRecords();
     }

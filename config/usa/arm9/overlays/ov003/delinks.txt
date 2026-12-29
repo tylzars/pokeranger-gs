@@ -16,12 +16,19 @@ src/Capture/CaptureScene.cpp:
     .bss        start:0x0211dde0 end:0x0211de30
 
 // provisional: file name and boundaries
+src/Capture/CaptureParentSnapshot.cpp:
+    complete
+    .text       start:0x020d0838 end:0x020d0848
+    .bss        start:0x0211de30 end:0x0211df30
+
+// provisional: file name and boundaries
 src/Capture/CaptureCommandManage.cpp:
-    .text       start:0x020d0838 end:0x020d1634
+    complete
+    .text       start:0x020d0848 end:0x020d1634
     .init       start:0x02119870 end:0x0211989c
     .ctor       start:0x0211a6b0 end:0x0211a6b4
     .data       start:0x0211a7f8 end:0x0211a870
-    .bss        start:0x0211de30 end:0x0211e128
+    .bss        start:0x0211df30 end:0x0211e128
 
 // provisional: file name and boundaries
 src/Capture/CaptureInfoGetters.cpp:

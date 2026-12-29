@@ -1995,7 +1995,7 @@ gSkyPlayerAnimSequence3 kind:data(any) addr:0x02119824
 gSkyPlayerActorDataIds kind:data(any) addr:0x0211982c
 gSkyMessageEndHalfHeights kind:data(any) addr:0x0211983c
 __sinit_CaptureScene.cpp kind:function(arm,size=0x2c) addr:0x02119844 local
-__sinit_ov003_02119870 kind:function(arm,size=0x2c) addr:0x02119870
+__sinit_CaptureCommandManage.cpp kind:function(arm,size=0x2c) addr:0x02119870 local
 __sinit_CaptureBuffers.cpp kind:function(arm,size=0x2c) addr:0x0211989c local
 __sinit_CaptureContext.cpp kind:function(arm,size=0x12c) addr:0x021198c8 local
 __sinit_CaptureActorDataManage.cpp kind:function(arm,size=0x130) addr:0x021199f4 local
@@ -2038,7 +2038,7 @@ __sinit_SkyShotObjectManage.cpp kind:function(arm,size=0x2c) addr:0x0211a650 loc
 __sinit_SkyAreaTriggerList.cpp kind:function(arm,size=0x2c) addr:0x0211a67c local
 __sinit_SkyCaptureGroupTable.cpp kind:function(arm,size=0x4) addr:0x0211a6a8 local
 .p__sinit_CaptureScene.cpp kind:data(word) addr:0x0211a6ac local
-.p__sinit_ov003_02119870 kind:data(word) addr:0x0211a6b0
+.p__sinit_CaptureCommandManage.cpp kind:data(word) addr:0x0211a6b0 local
 .p__sinit_CaptureBuffers.cpp kind:data(word) addr:0x0211a6b4 local
 .p__sinit_CaptureContext.cpp kind:data(word) addr:0x0211a6b8 local
 .p__sinit_CaptureActorDataManage.cpp kind:data(word) addr:0x0211a6bc local
