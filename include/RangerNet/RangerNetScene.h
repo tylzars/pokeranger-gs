@@ -149,8 +149,20 @@ struct LinkTextAndNumber;
 #define RANGER_NET_CONNECT_NOTICE_RECEIVED 5
 #define RANGER_NET_CONNECT_NO_PEER 6
 #define RANGER_NET_CONNECT_FAILED 7
-// mMissionIndex of the wireless link: no mission matches the chapter file
-#define RANGER_NET_MISSION_OTHER 0xb
+// mMissionIndex of the scene and of the wireless link: the UNUSED ones have no title and no message; OTHER has none
+// either and also stands for a chapter file that is not known
+#define RANGER_NET_MISSION_BLUE_SPHERE 0
+#define RANGER_NET_MISSION_ODD_ERUPTION 1
+#define RANGER_NET_MISSION_LOST_SHAYMIN 2
+#define RANGER_NET_MISSION_GRISEOUS_ORB 3
+#define RANGER_NET_MISSION_PLEDGE_TO_ARCEUS 4
+#define RANGER_NET_MISSION_UNUSED_5 5
+#define RANGER_NET_MISSION_ODD_TEMPLE 6
+#define RANGER_NET_MISSION_SPECIAL_MISSIONS_1 7
+#define RANGER_NET_MISSION_SPECIAL_MISSIONS_2 8
+#define RANGER_NET_MISSION_UNUSED_9 9
+#define RANGER_NET_MISSION_UNUSED_10 10
+#define RANGER_NET_MISSION_OTHER 11
 class RangerNetWireless {
 public:
     void RequestCancel(s32 action);
