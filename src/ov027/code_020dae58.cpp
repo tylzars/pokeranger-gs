@@ -1954,13 +1954,6 @@ void Deque::PushBack(struct Vec2 *value, struct DequeTag tag) {
     mSize = mSize + 1;
 }
 
-inline void AbortIfNoDequeBlock(s32 *block) {
-    if (!block) {
-        printf("Memory allocation failure");
-        abort();
-    }
-}
-
 static inline void PrependTaggedRange(CircularDeque *deque, CircularDequeIterator position, CircularDequeIterator first,
                                       CircularDequeIterator last, const DequeTag &firstTag, const DequeTag &lastTag) {
     deque->Insert(position, MakeMoveIterator(first, firstTag), MakeMoveIterator(last, lastTag), DequeTag());
@@ -1985,7 +1978,6 @@ static inline void PrependAllButLast(CircularDeque *deque, const CircularDeque *
     PrependUpToLast(deque, source);
 }
 
-// non-matching: regs
 void Deque::ReserveBack(u32 elementCount) {
     u32 blockCount = elementCount / 0x100 + (elementCount % 0x100 ? 1 : 0);
 

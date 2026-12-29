@@ -26,6 +26,13 @@ inline u32 GetMaxBlockCountTwin() {
     return maxCount;
 }
 
+inline void AbortIfNoDequeBlock(s32 *block) {
+    if (!block) {
+        printf("Memory allocation failure");
+        abort();
+    }
+}
+
 inline s32 **NewBlockArray(u32 count) {
     s32 **blocks = (s32 **) operator new(count << 2);
     if (!blocks) {

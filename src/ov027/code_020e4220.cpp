@@ -156,7 +156,6 @@ static inline void PrependAllButLastTwin(CircularDeque *deque, const CircularDeq
     PrependUpToLastTwin(deque, source);
 }
 
-// non-matching: regs
 void Deque::ReserveBackCommands(u32 elementCount) {
     u32 blockCount = elementCount / 0x33 + (elementCount % 0x33 ? 1 : 0);
 

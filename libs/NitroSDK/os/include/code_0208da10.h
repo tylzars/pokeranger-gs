@@ -17,7 +17,7 @@ extern "C" {
 
 extern struct ExitState gExitState;
 
-void abort(void);
+__declspec(noreturn) void abort(void);
 void exit(s32 status);
 void ExitTail(s32 status);
 
