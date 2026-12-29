@@ -6,7 +6,7 @@
 #include "ov004/inet_heap.h"
 #include "command_table.h"
 #include "ov004/application.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "access_point.h"
 
 struct AutoConnectMemoryBlocks gAutoConnectMemoryBlocks;

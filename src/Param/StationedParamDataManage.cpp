@@ -3,7 +3,7 @@
 #include "EnvEffect/EnvEffectManage.h"
 #include "Actor/PokemonSkill.h"
 #include "Save/SaveData.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "game_files.h"
 
 RangerNetMissionFlags gRangerNetMissionFlags;

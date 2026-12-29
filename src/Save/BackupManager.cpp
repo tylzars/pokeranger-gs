@@ -1,6 +1,6 @@
 #include "Save/BackupTwoStageSave.h"
 #include "card_backup.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "System/NitroStartUp.h"
 #include "cpu.h"
 

@@ -1,7 +1,7 @@
 #include "Field/State/FieldPokePortState.h"
 #include "Field/Actor/FieldNpc.h"
 #include "Field/Party/FieldParty.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "System/KeyInput.h"
 #include "Message/MessageWindow.h"
 #include "Field/State/FieldTargetClearState.h"

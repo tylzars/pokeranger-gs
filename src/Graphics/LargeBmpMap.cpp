@@ -12,7 +12,7 @@
 #include "command_list.h"
 #include "geometry_engine_reset_and_state.h"
 #include "g3.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "Scene/SceneIdMethods.h"
 #include "dc.h"
 #include "linked_vram_manager.h"

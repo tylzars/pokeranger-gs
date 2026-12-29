@@ -2,7 +2,7 @@
 #include "command.h"
 #include "cpu.h"
 #include "command_queue.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "session.h"
 
 s32 LoopForever(s32 unused) {

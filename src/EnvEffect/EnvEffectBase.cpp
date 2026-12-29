@@ -3,7 +3,7 @@
 #include "itcm.h"
 #include "command_list.h"
 #include "g3.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "dc.h"
 #include "texture.h"
 #include "env_effect_ids.h"

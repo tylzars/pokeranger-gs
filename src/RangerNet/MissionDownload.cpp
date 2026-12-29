@@ -6,7 +6,7 @@
 #include "ov004/download.h"
 #include "msl_string.h"
 #include "last_error.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "Save/BackupSlotBuffer.h"
 
 MissionDownload::MissionDownload(CRangerNetScene *scene) {

@@ -4,7 +4,7 @@
 #include "itcm.h"
 #include "g3.h"
 #include "fx.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "mi.h"
 #include "linked_vram_manager.h"
 #include "message_files.h"

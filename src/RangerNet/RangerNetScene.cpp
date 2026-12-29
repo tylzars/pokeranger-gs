@@ -29,7 +29,7 @@
 #include "menu_parts.h"
 #include "menu_anims.h"
 #include "message_ids.h"
-#include "ov027/ranger_net_windows.h"
+#include "RangerNet/RangerNetWindows.h"
 #include "text_colors.h"
 #include "msl.h"
 

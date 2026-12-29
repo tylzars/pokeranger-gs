@@ -1,7 +1,7 @@
 #include "cpu.h"
 #include "dwc.h"
 #include "command_table.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "session.h"
 
 u8 gDefaultSessionOpenData[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,

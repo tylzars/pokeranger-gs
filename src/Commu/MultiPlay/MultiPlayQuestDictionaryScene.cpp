@@ -9,7 +9,7 @@
 #include "os.h"
 #include "gx.h"
 #include "Scene/scene_ids.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "System/KeyInput.h"
 #include "sound_ids.h"
 #include "dc.h"

@@ -2,7 +2,7 @@
 #include "os.h"
 #include "cpu.h"
 #include "dwc.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 
 void CreateLinkWork(struct SessionOpenData *openData) {
     if (gLinkState.mWork != 0) {

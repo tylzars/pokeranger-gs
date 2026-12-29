@@ -6,7 +6,7 @@
 #include "command_list.h"
 #include "EnvEffect/EnvEffectMorpthPrimTri.h"
 #include "fx.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "texture.h"
 // The state of CEnvEffectMorpthPrimTri; the NO_FADE pair runs when the effect does not fade
 #define MORPTH_STATE_FADING_IN 0

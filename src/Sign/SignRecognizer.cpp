@@ -10,7 +10,7 @@
 #include "cpu.h"
 #include "stroke.h"
 #include "Menu/MessageBanner.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "sound_ids.h"
 #include "game_files.h"
 #include "actor_load_flags.h"

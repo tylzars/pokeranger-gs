@@ -3,7 +3,7 @@
 #include "itcm.h"
 #include "Graphics/DLChainProcessor.h"
 #include "g3.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "env_effect_ids.h"
 
 CEnvEffectGimickStorm::CEnvEffectGimickStorm() {

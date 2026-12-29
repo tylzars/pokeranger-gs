@@ -4,7 +4,7 @@
 #include "EnvEffect/EnvEffectAnims.h"
 #include "Graphics/DLChainProcessor.h"
 #include "g3.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 
 const struct AlphaRampPreset gRainSplashFadeOutRamp = {2, {0, 0}, 0x800, -256, 0};
 

@@ -6,7 +6,7 @@
 #include "g3.h"
 #include "matrix_4x3.h"
 #include "fixed_point.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "env_effect_ids.h"
 
 CEnvEffectLenzFlare::CEnvEffectLenzFlare() {

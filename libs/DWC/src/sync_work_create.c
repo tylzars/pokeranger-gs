@@ -1,5 +1,5 @@
 #include "cpu.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "dwc.h"
 
 s32 GetSessionOpenDataCopySize(void) {

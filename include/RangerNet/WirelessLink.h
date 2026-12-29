@@ -3,7 +3,7 @@
 #include "System/types.h"
 #include "multiboot.h"
 #include "RangerNet/LinkWork.h"
-#include "ov027/link_buffers.h"
+#include "RangerNet/LinkBuffers.h"
 #include "wm_wireless.h"
 
 // The parent parameter in the 64 bytes kept for it.

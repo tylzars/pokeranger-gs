@@ -13,7 +13,7 @@
 #include "Field/State/FieldPartyAndEnemyStates.h"
 #include "std_string.h"
 #include "mi.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "Graphics/DisplaySystem.h"
 #include "Field/State/FieldTargetClearState.h"
 #include "sound_ids.h"

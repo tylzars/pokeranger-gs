@@ -3,7 +3,7 @@
 #include "System/UncompStream.h"
 #include "fs.h"
 #include "thread.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "mi.h"
 
 s32 BinaryFileLoadThread(CBinaryFileLoadManage *manager) {

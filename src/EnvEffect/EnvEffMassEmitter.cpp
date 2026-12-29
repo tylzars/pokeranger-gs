@@ -6,7 +6,7 @@
 #include "g3.h"
 #include "geometry_engine_reset_and_state.h"
 #include "fx.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "env_effect_ids.h"
 
 // MassEmitterParticle.mState

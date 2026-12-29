@@ -2,7 +2,7 @@
 #include "cpu.h"
 #include "command_table.h"
 #include "share_update.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 
 const struct CommandHandler gShareCommands[2] = {{ReceiveShareData, GetShareBufferSize, GetShareBuffer},
                                                  {ReceiveShareReply, GetZeroCommandSize, 0}};

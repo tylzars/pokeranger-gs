@@ -1,5 +1,5 @@
 #include "Field/Map/MapPlacementDataLayers.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 
 CFieldActorEffectManage::CFieldActorEffectManage() {
     mUpdateBits = NULL;

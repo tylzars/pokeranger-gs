@@ -3,7 +3,7 @@
 #include "cpu.h"
 #include "System/VectorMath.h"
 #include "Graphics/DisplaySystem.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "actor_load_flags.h"
 
 static inline void InitCellBank(struct ActorCellBank *bank, s32 charsIndex, u32 cellCount, CActorDLCell **cells,

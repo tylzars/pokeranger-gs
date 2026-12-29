@@ -5,7 +5,7 @@
 #include "itcm.h"
 #include "geometry_engine_reset_and_state.h"
 #include "Graphics/DLChainProcessor.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 // CEnvEffectPokemonTeleport.mState
 #define TELEPORT_STATE_START 0
 #define TELEPORT_STATE_APPEARING 1

@@ -5,7 +5,7 @@
 #include "Graphics/DisplaySystem.h"
 #include "Graphics/DLChainProcessor.h"
 #include "g3.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "dc.h"
 #include "linked_vram_manager.h"
 #include "actor_load_flags.h"

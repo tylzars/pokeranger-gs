@@ -10,7 +10,7 @@
 #include "matrix_4x3.h"
 #include "vram_transfer.h"
 #include "g3.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "dc.h"
 #include "linked_vram_manager.h"
 #include "game_files.h"

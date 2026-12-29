@@ -9,7 +9,7 @@
 #include "itcm.h"
 #include "geometry_engine_reset_and_state.h"
 #include "Graphics/DLChainProcessor.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "env_effect_ids.h"
 
 const struct StormSmokeScalePreset gStormSmokeScalePresets[2] = {{0, 0x50, 0, 0}, {0, 0x28, 1, 1}};

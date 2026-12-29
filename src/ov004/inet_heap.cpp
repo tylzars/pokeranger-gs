@@ -1,7 +1,7 @@
 #include "ov004/inet_heap.h"
 #include "System/NitroStartUp.h"
 #include "ov004/tasks.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "error.h"
 
 InetConnect gInetConnect;

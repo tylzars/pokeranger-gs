@@ -1,5 +1,5 @@
 #include "command_table.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 
 s32 GetBeaconGgid(void) {
     return 0x401190;

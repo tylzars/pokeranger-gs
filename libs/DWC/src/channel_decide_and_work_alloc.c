@@ -1,6 +1,6 @@
 #include "channel.h"
 #include "parent.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 s32 WhDecideChannel(void) {

@@ -1,7 +1,7 @@
 #include "Scene/SceneManage.h"
 #include "System/NitroStartUp.h"
 #include "Graphics/DisplaySystem.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "Scene/scene_ids.h"
 
 struct SceneCallbacks gSceneCallbacks;

@@ -1,7 +1,7 @@
 #include "command.h"
 #include "cpu.h"
 #include "dwc.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "share_update.h"
 
 void CreateShareWork(s32 context) {

@@ -5,7 +5,7 @@
 #include "character_canvas.h"
 #include "Graphics/DisplaySystem.h"
 #include "text_canvas_string_and_align.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "Commu/CommuDataManager.h"
 #include "Field/Party/FieldFollowTrail.h"
 #include "dc.h"

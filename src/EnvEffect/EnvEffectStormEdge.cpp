@@ -5,7 +5,7 @@
 #include "matrix_4x3.h"
 #include "command_list.h"
 #include "Graphics/DLChainProcessor.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "texture.h"
 #include "env_effect_ids.h"
 

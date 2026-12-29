@@ -10,7 +10,7 @@
 #include "cpu.h"
 #include "packet.h"
 #include "System/bios_calls.h"
-#include "ov027/link_buffers.h"
+#include "RangerNet/LinkBuffers.h"
 
 void _Z12NopLinkErrori(void);
 void _Z13NopLinkPacketP10LinkPacket(struct LinkPacket *packet);

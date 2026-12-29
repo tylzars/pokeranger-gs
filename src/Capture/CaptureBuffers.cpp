@@ -2,7 +2,7 @@
 #include "Graphics/DisplaySystem.h"
 #include "Capture/CaptureCommandManage.h"
 #include "Actor/PokemonSkill.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 
 void CaptureSkillVram::Alloc(s32 layout) {
     s32 i;

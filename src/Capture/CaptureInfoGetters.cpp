@@ -3,7 +3,7 @@
 #include "Graphics/DisplaySystem.h"
 #include "Capture/Player/CaptureStyler.h"
 #include "Capture/Pokemon/CapturePokemonManage.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 
 BOOL IsCaptureHost(void) {
     return gCapturePlayerManageObject.mIsHost;

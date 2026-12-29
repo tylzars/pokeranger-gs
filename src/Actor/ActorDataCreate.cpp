@@ -2,7 +2,7 @@
 #include "System/VectorMath.h"
 #include "Graphics/DisplaySystem.h"
 #include "cell.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "actor_load_flags.h"
 
 static inline void InitG2dCellBank(struct ActorCellBank *bank, s32 charsIndex, s32 cellCount, s32 cells,

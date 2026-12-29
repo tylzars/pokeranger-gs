@@ -6,7 +6,7 @@
 #include "matrix_4x3.h"
 #include "Graphics/DLChainProcessor.h"
 #include "g3.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "env_effect_ids.h"
 
 const struct StormSmokeScalePreset gStormAnimRows[1] = {{2, 0x18, 0, 0}};

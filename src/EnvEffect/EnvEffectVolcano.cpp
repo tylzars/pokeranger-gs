@@ -3,7 +3,7 @@
 #include "itcm.h"
 #include "g3.h"
 #include "Graphics/DLChainProcessor.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 
 CEnvEffectVolcano::CEnvEffectVolcano() {
     mUnusedParticleBuffer = NULL;

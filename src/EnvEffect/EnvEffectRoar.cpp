@@ -4,7 +4,7 @@
 #include "geometry_engine_reset_and_state.h"
 #include "Graphics/DLChainProcessor.h"
 #include "EnvEffect/EnvEffectRoar.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 
 CEnvEffectRoar::CEnvEffectRoar() {
     mCenterParticles = NULL;

@@ -5,7 +5,7 @@
 #include "cpu.h"
 #include "mi.h"
 #include "Actor/DLCells.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "dc.h"
 #include "actor_load_flags.h"
 

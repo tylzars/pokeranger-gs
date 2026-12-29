@@ -14,7 +14,7 @@
 #include "RangerNet/LinkMembers.h"
 #include "wvr.h"
 #include "Save/BackupTwoStageSave.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 #include "cpu.h"
 #include "message_files.h"
 #include "game_files.h"

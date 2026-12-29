@@ -2,7 +2,7 @@
 #include "Actor/ActorSaveState.h"
 #include "os.h"
 #include "fx.h"
-#include "main/alloc_memory.h"
+#include "System/alloc_memory.h"
 
 // CellAnimPlayer commands, the low byte of a command word
 #define ANIM_COMMAND_NOP 0
