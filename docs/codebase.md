@@ -2,52 +2,40 @@
 What is where. How to work on it: [decompiling.md](decompiling.md); compiler versions and flags: [compiler.md](compiler.md).
 
 ## Top Level
-- `src/`: the game, one folder for the main program and one for each overlay (code that is loaded only while it is needed).
-- `include/`: the headers of the game, in the same folders. At its top stand the headers everything shares: `types.h`,
-  `registers.h`, `sound_ids.h`, `overlay_ids.h`, `script_args.h`.
+- `src/`: the game, one folder for each area. Which overlay (code that is loaded only while it is needed) a file belongs to
+  stands in `config/usa/`, not in its path.
+- `include/`: the headers of the game, in the same folders. At its top stand the lists of numbers everything shares:
+  `sound_ids.h`, `message_ids.h`, `overlay_ids.h`, `actor_anims.h`, `text_colors.h`; `types.h` and `registers.h` are in
+  `include/System`.
 - `libs/`: the libraries the game is linked with; each module has its own `include/` and `src/`.
 - `config/usa/`: for each module the symbols, the address ranges of the source files (`delinks.txt`) and the relocations.
 - `tools/`: the scripts of the build and the checks. `extract/`: where your own copy of the game goes.
 
 ## Game
-| Folder | What it holds |
+| Folder in `src/` and `include/` | What it holds |
 |---|---|
-| `src/main`, `include/main` | the part that is always loaded: startup, files, graphics, text, sound, scripts, save data, actors, effects, menus, parameter tables, quest and link data |
-| `src/itcm`, `include/itcm` | code that runs from the fast memory |
-| `src/ov000`, `include/ov000` | copy protection |
-| `src/ov001` | first scene after startup |
-| `src/ov002`, `include/ov002` | the field: maps, player, party, wild Pokemon, target objects, field states and script functions |
-| `src/ov003`, `include/ov003` | capture and the sky game: styler line, capture Pokemon, assists, sky player and enemies |
-| `src/ov004`, `include/ov004` | the Nintendo Wi-Fi settings program, with the access point and multiboot code |
-| `src/ov005`, `include/ov005` | area change while playing together |
-| `src/ov006` | message after a link error |
-| `src/ov007`, `include/ov007` | sign drawing |
-| `src/ov008`, `include/ov008` | Browser |
-| `src/ov009`, `include/ov009` | dictionary |
-| `src/ov010`, `include/ov010` | map |
-| `src/ov011`, `src/ov012`, `src/ov013`, `include/ov011` | the three sub maps |
-| `src/ov014` | mission screen |
-| `src/ov015`, `include/ov015` | quest screen |
-| `src/ov016`, `include/ov016` | field menu |
-| `src/ov017`, `include/ov017` | player status |
-| `src/ov018`, `include/ov018` | styler upgrades |
-| `src/ov019` | styler upgrade tutorial |
-| `src/ov020`, `include/ov020` | name entry |
-| `src/ov021`, `include/ov021` | name entry with the American letters |
-| `src/ov022`, `include/ov022` | introduction of a boss |
-| `src/ov023`, `include/ov023` | the water game |
-| `src/ov024`, `include/ov024` | choice of the player |
-| `src/ov025`, `include/ov025` | scenes that use both screens as one |
-| `src/ov026`, `include/ov026` | menus of the game for several players: partners, trade, quests, results |
-| `src/ov027`, `include/ov027` | Ranger Net: mission download and wireless link |
-| `src/ov028`, `include/ov028` | demos, title and staff roll |
-| `src/ov029`, `include/ov029` | way from the menus for several players to the field |
-| `src/ov030`, `include/ov030` | sign memo |
-| `src/ov031` | saving between chapters |
-| `src/ov032` | start, restart and end of a downloaded mission |
-| `src/ov033` | retry after a game over |
+| `System` | startup, files, input, sound, compression, copy protection |
+| `Scene` | the scene base, scene changes, save and retry scenes |
+| `Graphics` | display setup, sprites, backgrounds, textures, palettes, 3D drawing |
+| `Message` | message files, text printing, message windows and banners |
+| `Script` | the script player and the functions scripts can call |
+| `Save` | save data and its backup |
+| `Param` | tables of the game: Pokemon, skills, quests, partners |
+| `Actor` | characters and objects that stand on a map, their animations and effects |
+| `EnvEffect` | weather, water, light and other effects of a map |
+| `Field` | walking on the maps: player, party, wild Pokemon, objects, events; one folder for each |
+| `Capture` | catching Pokemon: styler line, Pokemon, assists, upper screen |
+| `Sky` | the sky game |
+| `Water` | the water game |
+| `Menu` | field menu, Browser, dictionary, map, missions, quests, player status, styler upgrades, name entry |
+| `Sign` | drawing signs and the sign memo |
+| `Demo` | demos, title, staff roll and the scenes that use both screens as one |
+| `Commu` | playing together: wireless link, field, capture and the menus for several players |
+| `RangerNet` | Ranger Net: mission download |
+| `ov004` | the Nintendo Wi-Fi settings program, with the access point and multiboot code |
+| `main` | the assembly code that starts the console |
 
-A header stands in the folder of the code that defines what it declares; a folder without headers of its own has no entry.
+A header holds one subject and is named after it; small headers of one subject are kept together.
 
 ## Libraries
 | Folder | What it holds |
@@ -64,6 +52,5 @@ A header stands in the folder of the code that defines what it declares; a folde
 ## Conventions
 - A type, function or variable carries a name that the code shows to be true. What nobody could read yet keeps its offset or address
   (`mUnk_00`, `func_0204...`); bytes that nothing reads are `pad_`.
-- File names with an address (`code_0204b264.cpp`) are not settled yet; the address is that of the file's first function.
 - Members start with `m`, globals with `g`; the comment in front of a member is its offset.
 - `// non-matching:` above a function says what still differs from the game.

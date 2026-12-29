@@ -4,10 +4,8 @@
 | Path | Contents |
 | --- | --- |
 | `config/usa/` | `dsd` configuration per module: symbols, relocations and file boundaries (`delinks.txt`) |
-| `src/main/` | Game code from the main ARM9 binary |
-| `src/itcm/`, `src/autoload_N/` | Game code and data of the blocks the start code copies into place |
-| `src/ovNNN/` | Game code from overlay `NNN` |
-| `include/` | Shared headers (`types.h`, `registers.h`) and the game headers, mirroring `src/` |
+| `src/<Area>/` | Game code, one folder for each area ([docs/codebase.md](docs/codebase.md)); `config/usa/` says which module a file belongs to |
+| `include/` | Shared headers and the game headers, in the same folders as `src/` |
 | `libs/<name>/` | Library code, each with `src/` and `include/` (an SDK has one folder per module) |
 | `tools/` | Build scripts and checks ([tools/README.md](tools/README.md)); `tools/project.py` has the game's settings |
 | `docs/` | Notes on the compiler and on decompiling |
@@ -15,8 +13,8 @@
 | `extract/`, `build/` | Your ROM, its extracted files and the build output (never committed) |
 
 ## Headers
-- Each file's header declares what that file defines and the types it uses; a .c or .cpp includes its own header
-  first.
+- A header declares what the files of one subject define and the types they use. Small headers of one subject are kept
+  together.
 - A declaration enters a header only when the code uses it.
 
 ## Naming
