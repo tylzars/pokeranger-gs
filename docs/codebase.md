@@ -50,7 +50,6 @@ A header holds one subject and is named after it; small headers of one subject a
 | `libs/itcm` | library code that runs from the fast memory |
 
 ## Conventions
-- A type, function or variable carries a name that the code shows to be true. What nobody could read yet keeps its offset or address
-  (`mUnk_00`, `func_0204...`); bytes that nothing reads are `pad_`.
+- A type, function or variable carries a name that the code shows to be true. A member nobody could read yet
+  keeps its offset (`mUnk_00`); bytes that nothing reads are `pad_`.
 - Members start with `m`, globals with `g`; the comment in front of a member is its offset.
-- `// non-matching:` above a function says what still differs from the game.

@@ -77,7 +77,7 @@ PATH_COMPILERS = {
     "src/System/Rc4Init.cpp": "1.2/sp2p3",
     "libs/": "2.0/sp1p5",
     "libs/msl/": "2.0/sp2p2",  # its type info records are one section each, which 2.0/sp1p6 and older never write
-    "libs/NitroSDK/": "2.0/sp1p2",  # func_0208d194 matches with 2.0/base to sp1p2 only (docs/compiler.md)
+    "libs/NitroSDK/": "2.0/sp1p2",  # OS_VSNPrintf matches with 2.0/base to sp1p2 only (docs/compiler.md)
     "libs/CPS/": "2.0/sp1p2",
     "libs/DWC/src/http_connection.c": "2.0/sp2p2",
     "libs/DWC/src/network_check.c": "2.0/sp2p2",

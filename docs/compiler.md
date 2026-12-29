@@ -4,10 +4,14 @@
 | Code | Compiler | Flags | Proof |
 | --- | --- | --- | --- |
 | Game code (`src/`) | 2.0/sp2p2 | `-O4,p -ipa file -inline on,noauto -str reuse -RTTI on` | 6,276 of 6,278 overlay functions have the habits of a 2.0 build, 132 of 134 64-bit products the short form that starts with 2.0/sp2p2 |
-| Wi-Fi setup program (`src/ov004/`) | 2.0/sp1p5 | as game code | 651 of 651 functions that tell builds apart match with 2.0/sp1 to sp1p5 |
-| NitroSDK | 2.0/sp1p2 | `-O4,p -inline on,noauto` | 131 of 132 functions that tell builds apart (2.0/base 125, no 1.2 build); `func_0208d194` matches with 2.0/base to sp1p2 only |
-| NitroSystem | 2.0/sp1p5 | `-O4,p -inline on,noauto` | 52 of 52 with every 2.0 build (1.2/sp3 21) |
-| C runtime (`libs/msl/`) | 2.0/sp1p5 | `-O4,p -inline on,noauto`, exceptions on | 39 of 39 (2.0/sp1p2 38) |
+| Wi-Fi setup program (`src/ov004/`) | 2.0/sp2p3 | as game code | every function matches; `essid_packet_steps.c`, `essid_wifi_session.c` and `simple_start_protocol.cpp` with 2.0/sp1p5 |
+| NitroSDK | 2.0/sp1p2 | `-O4,p -inline on,noauto` | 131 of 132 functions that tell builds apart (2.0/base 125, no 1.2 build); `OS_VSNPrintf` matches with 2.0/base to sp1p2 only |
+| CPS (`libs/CPS/`) | 2.0/sp1p2 | `-O4,p -inline on,noauto` | every function matches; `sha1_block_transform.cpp` with 2.0/sp2p2 |
+| NitroSystem, NitroWiFi, NitroDWC, DWC | 2.0/sp1p5 | `-O4,p -inline on,noauto` | NitroSystem: 52 of 52 with every 2.0 build (1.2/sp3 21); in DWC `http_connection.c` and `network_check.c` with 2.0/sp2p2 |
+| C and C++ runtime (`libs/msl/`) | 2.0/sp2p2 | `-O4,p -inline on,noauto`, exceptions on | its type records are one section each, which 2.0/sp1p6 and older never write |
+| `src/System/Rc4Init.cpp` | 1.2/sp2p3 | game code without `-ipa file` | matches |
+
+`PATH_COMPILERS`, `PATH_DROP_FLAGS` and `PATH_ADD_FLAGS` in `tools/project.py` are the settings the build uses.
 
 ## Method
 - Library code that other finished decompilations have in source is compiled with every installed build; the build whose functions are
@@ -24,14 +28,11 @@
 - A 64-bit product with a constant whose high word is 0: 2.0/base to sp2 also multiply by that 0, sp2p2 to sp2p4 do not.
 - The word before a vtable's first function points to a type record: `-RTTI on`. 3 of 464 type records stand directly behind their vtable;
   without `-ipa file` all would.
-- `func_ov004_022937d0` loads the address of a 116-byte object from two pool words: 2.0/sp2p2 or earlier for overlay 4. sp2p3 and sp2p4 use one
-  word for an object of 64 bytes or more defined in the same file.
-- `-str noreuse` gives every use of a string its own copy. In the ROM `func_0201c65c`, `func_0201c9b0` and `func_0201d7e4` load one copy of
+- `-str noreuse` gives every use of a string its own copy. In the ROM `MessageWindow::Init`, `InitGraphics` and `WindowInit` load one copy of
   the same string: `-str reuse`.
 
 ## Not Separated
-- Game code: not told apart from 2.0/sp2p3 and sp2p4; sp2p2 is in use, also for the game files of overlay 4 that stand before the setup program.
-- Wi-Fi setup program: 2.0/sp1, sp1p2 and sp1p5; sp1p5 is in use.
+- Game code: not told apart from 2.0/sp2p3 and sp2p4; sp2p2 is in use.
 - NitroSDK: 2.0/sp1 and sp1p2; sp1p2 is in use.
 - NitroSystem: every 2.0 build; sp1p5 is in use.
-- C runtime: 2.0/sp1p5 to sp2p4; sp1p5 is in use.
+- C and C++ runtime: 2.0/sp1p7 to sp2p4; sp2p2 is in use.
