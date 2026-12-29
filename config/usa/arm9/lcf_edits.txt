@@ -1,6 +1,8 @@
 # place / alias / inner edits for the linker script, see tools/lcf_force_active.py.
 drop_unused .exceptix
-alias gOverlayDigestsEnd gOverlayDigests 0
+# The table of overlay digests is empty: it starts and ends right behind the last data.
+alias gOverlayDigests gExceptionHandlers 8
+alias gOverlayDigestsEnd gExceptionHandlers 8
 
 alias OSi_IsThreadInitialized gThreadSystem 0xc
 alias OSi_ThreadInfo gThreadSystem 0x24
@@ -13,3 +15,28 @@ alias gNetcheckAuthParam gNetcheckGlobals 0x34
 # The list of memory blocks that BuildInfo points at: in the image it follows the static data, one 12-byte entry per block. The .bss lies over it.
 alias gAutoloadList gScreenOamBuffers 0xac
 alias gAutoloadListEnd gScreenOamBuffers 0xc4
+
+# Words these functions of overlay 0 keep behind their code: each run of them has a name inside its function.
+inner RunIfRomReadsDiffer 0x3c
+inner RunIfRomReadsMatch 0x3c
+inner RunIfListedConsole 0x3c
+inner RunUnlessListedConsole 0x3c
+inner RunNever 0x3c
+inner RunAlways 0x3c
+inner DecryptRunStubs 0x48
+inner CheckListedConsoleStub 0x3c
+inner CheckUnlistedConsoleStub 0x3c
+inner CheckRomDifferStub 0x3c
+inner CheckRomMatchStub 0x3c
+inner DecryptStubCheckers 0x34
+inner DecryptCallRoutines 0x2c
+inner GetListedConsoleValue 0x3c
+inner GetUnlistedConsoleValue 0x3c
+inner ReadRomByRegisters 0x3c
+inner ComputeCrc32 0x3c
+inner GetRomDifferValue 0x3c
+inner GetRomMatchValue 0x3c
+inner GetRunNeverValue 0x3c
+inner GetRunAlwaysValue 0x3c
+inner DecryptHelperStubs 0x54
+inner DecryptCipherFunctions 0x4c
