@@ -4,7 +4,7 @@
     .init       start:0x020959ec end:0x02096714 kind:code align:4
     .rodata     start:0x02096714 end:0x020a1b6c kind:rodata align:4
     .ctor       start:0x020a1b6c end:0x020a1c48 kind:rodata align:4
-    .data       start:0x020a1c60 end:0x020aa0a0 kind:data align:32
+    .data       start:0x020a1c60 end:0x020aa084 kind:data align:32
     .bss        start:0x020aa0a0 end:0x020d00c0 kind:bss align:32
 
 // provisional: file name and boundaries
@@ -2217,6 +2217,7 @@ libs/NitroSDK/os/src/code_02076f0c.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02076f40.c:
+    complete
     .text       start:0x02076f40 end:0x02077b10
     .bss        start:0x020c6560 end:0x020c67dc
 
@@ -2274,6 +2275,7 @@ libs/NitroSDK/os/src/code_020781a8.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020783a8.c:
+    complete
     .text       start:0x020783a8 end:0x02078534
 
 // provisional: file name and boundaries
@@ -3216,9 +3218,10 @@ libs/NitroSDK/os/src/code_0208d0b8.c:
     .text       start:0x0208d0b8 end:0x0208da10
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/code_0208da10.c:
+libs/msl/src/code_0208da10.c:
     complete
     .text       start:0x0208da10 end:0x0208dba8
+    .exceptix   start:0x020956d4 end:0x020956f8
     .bss        start:0x020cfb50 end:0x020cfc60
 
 // provisional: file name and boundaries
@@ -3511,6 +3514,7 @@ libs/msl/src/exception_rethrow.s:
 src/main/code_02095618.cpp:
     complete
     .text       start:0x02095618 end:0x02095624
+    .exceptix   start:0x020959e0 end:0x020959ec
 
 // provisional: file name and boundaries
 src/main/code_02096684.cpp:

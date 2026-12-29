@@ -94,6 +94,7 @@ PATH_COMPILERS = {
 PATH_DROP_FLAGS = {
     "src/main/code_02067d74.cpp": ["-ipa file"],
     "src/main/code_02093c98.cpp": ["-Cpp_exceptions off"],
+    "src/main/code_02095618.cpp": ["-Cpp_exceptions off"],
     "libs/msl/": ["-Cpp_exceptions off"],
 }
 # Flags added for sources under these paths. A game with Thumb code: "src/": ["-thumb"], with an empty list for an
@@ -104,6 +105,7 @@ PATH_DROP_FLAGS = {
 PATH_CPP_DIALECT = {"libs/msl/": "ec++"}
 PATH_ADD_FLAGS = {
     "src/main/code_02093c98.cpp": ["-Cpp_exceptions on"],
+    "src/main/code_02095618.cpp": ["-Cpp_exceptions on"],
     "libs/msl/": ["-Cpp_exceptions on"],
 }
 # Sources compiled with a precompiled prefix header: path -> header. The build precompiles the header with the
@@ -289,5 +291,5 @@ LCF_SYMBOLS = {
     "SDK_IRQ_STACKSIZE": "0x800",  # pool word in OS_SetIrqStackChecker
     "gStaticInitializers": "0x20a1b6c",  # pool word in __call_static_initializers
     # "SDK_IRQ_STACKSIZE": "0x1000",
-    # "SDK_SYS_STACKSIZE": "0",
+    "SDK_SYS_STACKSIZE": "0xfffff000",  # pool word in OS_GetInitArenaHi
 }

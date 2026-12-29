@@ -33,9 +33,3 @@ gUnusedExceptionWords  # nothing refers to it
 gUnusedHttpsWord  # nothing refers to it
 gVolumeDecibelSquareTable  # nothing refers to it
 gPitchTable  # nothing refers to it
-# Exception entries of abort, exit and the exit by software interrupt: their files are built without exceptions, so
-# nothing of ours refers to them.
-@EX@0208da10
-@EX@0208da34
-@EX@0208da80
-@EX@02095618
