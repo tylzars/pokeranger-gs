@@ -2640,7 +2640,7 @@ gFieldGetoffPokemonState kind:bss(size=0x68) addr:0x02128b94
 gUnusedActorLoadCount kind:bss addr:0x02128bfc
 @7197 kind:bss addr:0x02128c04 local
 gFieldAuthoringEventState kind:bss(size=0x3a4) addr:0x02128c10
-@6285 kind:bss addr:0x02128fb4 local
+@6297 kind:bss addr:0x02128fb4 local
 gFieldToSignState kind:bss(size=0x58) addr:0x02128fc0
 gFieldToTitleState kind:bss(size=0x4) addr:0x02129018
 gFieldMenuState kind:bss(size=0x4) addr:0x0212901c

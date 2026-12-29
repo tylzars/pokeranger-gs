@@ -5824,7 +5824,7 @@ gSceneCreatorPtr kind:bss addr:0x020b4d94
 gMessageWindow kind:bss(size=0x13b4) addr:0x020b4da4
 gSignThreadArg kind:bss(size=0x8) addr:0x020b6158
 gUnusedScriptData kind:bss addr:0x020b6160
-@5475 kind:bss(size=0xc) addr:0x020b6164 local
+@5495 kind:bss(size=0xc) addr:0x020b6164 local
 @5412 kind:bss addr:0x020b6170 local
 gSoundManager kind:bss(size=0x28) addr:0x020b617c
 @6280 kind:bss addr:0x020b61a4 local
