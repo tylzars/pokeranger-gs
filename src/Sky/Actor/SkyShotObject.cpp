@@ -128,7 +128,7 @@ void CSkyShotObject::UpdatePlayerHit() {
     if (IsHitting(&context->mPlayer) != TRUE) {
         return;
     }
-    mFlags = (mFlags | SKY_SHOT_NO_BODY_HIT) & ~2;
+    mFlags = (mFlags | SKY_SHOT_NO_BODY_HIT) & ~SKY_ACTOR_HITS_PLAYER;
     context->mPlayer.TakeDamage(0, 0, 0x3c, mDamage);
     Disable();
 }

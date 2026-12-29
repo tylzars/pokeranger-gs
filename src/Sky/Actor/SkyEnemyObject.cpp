@@ -876,7 +876,7 @@ BOOL CSkyEnemyObject::IsHittingPlayer() {
     s32 hitRange;
     s32 matrix[4];
 
-    if ((mFlags & 6) != 0) {
+    if ((mFlags & (SKY_ACTOR_HITS_PLAYER | SKY_ENEMY_HITS_IN_DEPTH)) != 0) {
         context = (CSkyContext *) gCurrentSkyContext;
         if ((context->mFlags & SKY_CONTEXT_PLAYER_HITTABLE) != 0) {
             playerPos = context->mPlayer.GetPosition();

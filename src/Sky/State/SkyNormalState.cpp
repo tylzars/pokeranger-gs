@@ -33,7 +33,12 @@ void CSkyNormalState::Proc(CSkyContext *context, s32 frames) {
     CSkyContext *skyContext = context;
     switch (mState) {
         case SKY_NORMAL_STATE_START:
-            skyContext->mEnableFlags = 0x8000ffff;
+            skyContext->mEnableFlags = SKY_ENABLE_PLAYER_UPDATE | SKY_ENABLE_PLAYER_DRAW | SKY_ENABLE_SHOTS_UPDATE |
+                                       SKY_ENABLE_SHOTS_DRAW | SKY_ENABLE_ENEMIES_UPDATE | SKY_ENABLE_ENEMIES_DRAW |
+                                       SKY_ENABLE_EFFECTS_UPDATE | SKY_ENABLE_EFFECTS_DRAW | SKY_ENABLE_GAUGE_UPDATE |
+                                       SKY_ENABLE_GAUGE_DRAW | SKY_ENABLE_MESSAGE_UPDATE | SKY_ENABLE_MESSAGE_DRAW |
+                                       SKY_ENABLE_CONTROLS_UPDATE | SKY_ENABLE_CONTROLS_DRAW |
+                                       SKY_ENABLE_AREA_TRIGGERS | 0xc00;
             mState = SKY_NORMAL_STATE_RUN;
         case SKY_NORMAL_STATE_RUN:
             if (skyContext->mScriptPlayer.Update() == 2) {

@@ -81,7 +81,10 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
 
     switch (mState) {
         case SKY_CAPTURE_STATE_START:
-            context->mEnableFlags = 0x1fc03c0;
+            context->mEnableFlags = SKY_ENABLE_EFFECTS_UPDATE | SKY_ENABLE_EFFECTS_DRAW | SKY_ENABLE_GAUGE_UPDATE |
+                                    SKY_ENABLE_GAUGE_DRAW | SKY_ENABLE_CAPTURE_PLAYER_UPDATE |
+                                    SKY_ENABLE_CAPTURE_PLAYER_DRAW | SKY_ENABLE_CAPTURE_POKEMON_UPDATE |
+                                    SKY_ENABLE_CAPTURE_POKEMON_DRAW | SKY_ENABLE_CAPTURE_RECORDS | 0xc00000;
             context->mCaptureContext->mState = CAPTURE_STATE_NORMAL;
             context->mCaptureContext->mNextState = CAPTURE_STATE_NONE;
             captureContext = gCurrentCaptureContext;

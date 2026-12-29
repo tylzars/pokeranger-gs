@@ -37,7 +37,7 @@ s32 CSkyShotObjectManage::InitShots() {
         shot->mUsesFixedSortKey = TRUE;
         shot->mFixedSortKey = 0xb80;
         shot->mDrawImp.mPolygonId = 2;
-        shot->mFlags = shot->mFlags | 2;
+        shot->mFlags = shot->mFlags | SKY_ACTOR_HITS_PLAYER;
         shot->Disable();
         shot->mObjectId = i | 0x20000000;
         shot->mCamera = &gSkyCameras[2];
@@ -189,15 +189,15 @@ void CSkyShotObjectManage::FireRay(s32 rayKind, struct Vec2 start, struct Vec2 g
     shot->Enable();
     EnvEffectParams params;
     switch (rayKind) {
-        case 0:
+        case SKY_RAY_KIND_SMALL:
             params.mEffectId = ENV_EFFECT_SKY_RAY_SMALL;
             shot->mHitRadius = 0x60000;
             break;
-        case 1:
+        case SKY_RAY_KIND_MEDIUM:
             params.mEffectId = ENV_EFFECT_SKY_RAY_MEDIUM;
             shot->mHitRadius = 0x68000;
             break;
-        case 2:
+        case SKY_RAY_KIND_LARGE:
             params.mEffectId = ENV_EFFECT_SKY_RAY_LARGE;
             shot->mHitRadius = 0x70000;
             break;

@@ -9,6 +9,11 @@ class CActorDLCell;
 struct SkyEnemyScriptSyscallArgs;
 // CSkyActor.mFlags: placed by the world position and projected by the camera
 #define SKY_ACTOR_IN_WORLD 1
+// CSkyActor.mFlags: CSkyEnemyObject::IsHittingPlayer needs this or SKY_ENEMY_HITS_IN_DEPTH; InitShots
+// sets it on each shot and SetupShot clears it before the shot is used
+#define SKY_ACTOR_HITS_PLAYER 2
+// CSkyActor.mFlags: set on an enemy added with SKY_ENEMY_ADD_FLY_DEPTH_HIT
+#define SKY_ENEMY_HITS_IN_DEPTH 4
 // CSkyActor.mFlags: the camera roll is taken off the draw angle
 #define SKY_ACTOR_CAMERA_ROLL 8
 // CSkyActor.mFlags: drawn tilted by the camera pitch

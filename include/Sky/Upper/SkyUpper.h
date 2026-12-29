@@ -107,6 +107,10 @@ public:
     /* 10 */ s32 mSwitchState;
 };
 
+// CSkyShotObjectManage::FireRay rayKind: picks the ray's effect and the radius of its hit
+#define SKY_RAY_KIND_SMALL 0
+#define SKY_RAY_KIND_MEDIUM 1
+#define SKY_RAY_KIND_LARGE 2
 // CSkyShotObject.mState: not fired
 #define SKY_SHOT_STATE_NONE 0
 // CSkyShotObject.mState: flies along mDirection

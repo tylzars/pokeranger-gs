@@ -114,7 +114,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, 
                 enemy->mUnusedA00 = 0xc00;
                 enemy->mFlags = enemy->mFlags | SKY_ACTOR_IN_WORLD;
                 enemy->mState = SKY_ENEMY_STATE_FLY_DEPTH_HIT;
-                enemy->mFlags = (enemy->mFlags & ~SKY_ACTOR_HAS_SHADOW) | 4;
+                enemy->mFlags = (enemy->mFlags & ~SKY_ACTOR_HAS_SHADOW) | SKY_ENEMY_HITS_IN_DEPTH;
                 enemy->mHitRadius = 0x10000;
                 break;
             case SKY_ENEMY_ADD_ON_SCREEN:

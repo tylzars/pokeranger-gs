@@ -39,7 +39,10 @@ void CSkyEventFlightState::Proc(CSkyContext *context, s32 frames) {
     currentState = state->mState;
     switch (currentState) {
         case SKY_EVENT_FLIGHT_STATE_START:
-            ctx->mEnableFlags = 0xfff;
+            ctx->mEnableFlags = SKY_ENABLE_PLAYER_UPDATE | SKY_ENABLE_PLAYER_DRAW | SKY_ENABLE_SHOTS_UPDATE |
+                                SKY_ENABLE_SHOTS_DRAW | SKY_ENABLE_ENEMIES_UPDATE | SKY_ENABLE_ENEMIES_DRAW |
+                                SKY_ENABLE_EFFECTS_UPDATE | SKY_ENABLE_EFFECTS_DRAW | SKY_ENABLE_GAUGE_UPDATE |
+                                SKY_ENABLE_GAUGE_DRAW | 0xc00;
             state->mState = SKY_EVENT_FLIGHT_STATE_FLY;
         case SKY_EVENT_FLIGHT_STATE_FLY:
             if (ctx->mPlayer.mGaugeValue <= 0) {
