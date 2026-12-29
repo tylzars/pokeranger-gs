@@ -282,7 +282,7 @@ void CCaptureContext::LoadGraphics() {
     if (setup->mWeather != WEATHER_NONE) {
         gEnvEffectManage.LoadWeatherEffects(setup->mWeather, 0x100);
     } else {
-        gEnvEffectManage.LoadWeatherEffects(4, 0x100);
+        gEnvEffectManage.LoadWeatherEffects(WEATHER_RAIN, 0x100);
         gEnvEffectManage.mIsFadeOutRequested = TRUE;
         gEnvEffectManage.mFadeRequestValue = 0;
     }

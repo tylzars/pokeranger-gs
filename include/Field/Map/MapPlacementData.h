@@ -83,15 +83,26 @@ struct MapActorPlacement {
 #define MAP_ID_SKY_FORTRESS 301
 #define MAP_ID_LOBBY 353
 #define MAP_ID_LOBBY_AFTER_ARCEUS 357
-// mWeather of a field map or a capture. 3, 0xa, 0xb and 0xf are snow and 0xc and 0xd the volcano with a filter over
-// the screen; 7 does the same as 6; 9 (no map has it) and 0xe pick another preset of the volcano and of snow.
+// mWeather of a field map or a capture. The snow values differ in how hard and how slanted it falls; the slanted
+// ones and the two _FILTER volcano values also put a filter over the screen.
 #define WEATHER_NONE 0
 #define WEATHER_DARK 1
 #define WEATHER_SNOW 2
+#define WEATHER_SNOW_SLANTED_HEAVIEST 3
 #define WEATHER_RAIN 4
 #define WEATHER_VOLCANO 5
 #define WEATHER_UNDERSEA 6
+// does the same as WEATHER_UNDERSEA
+#define WEATHER_UNDERSEA_2 7
 #define WEATHER_RECOLLECTION 8
+// no map has it
+#define WEATHER_VOLCANO_ALT 9
+#define WEATHER_SNOW_SLANTED_MEDIUM 0xa
+#define WEATHER_SNOW_SLANTED_HEAVY 0xb
+#define WEATHER_VOLCANO_STRONG_FILTER 0xc
+#define WEATHER_VOLCANO_FILTER 0xd
+#define WEATHER_SNOW_SPARSE 0xe
+#define WEATHER_SNOW_SLANTED_LIGHT 0xf
 
 struct FieldMapDataRow {
     s32 GetParty() {

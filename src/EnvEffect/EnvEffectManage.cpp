@@ -2049,27 +2049,27 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
     EnvEffectParams params;
 
     switch (weather) {
-        case 3:
-        case 0xa:
-        case 0xb:
-        case 0xf:
+        case WEATHER_SNOW_SLANTED_HEAVIEST:
+        case WEATHER_SNOW_SLANTED_MEDIUM:
+        case WEATHER_SNOW_SLANTED_HEAVY:
+        case WEATHER_SNOW_SLANTED_LIGHT:
             mCache.LoadTexture(FILE_ENV_EFFECT_WEATHER_FILTER_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_WEATHER_FILTER_PALETTE);
             AddEffectInstance(ENV_EFFECT_SNOW_FILTER, -1);
-            if (weather == 3) {
+            if (weather == WEATHER_SNOW_SLANTED_HEAVIEST) {
                 params.mEffectId = ENV_EFFECT_SNOW_SLANTED_HEAVIEST;
-            } else if (weather == 0xf) {
+            } else if (weather == WEATHER_SNOW_SLANTED_LIGHT) {
                 params.mEffectId = ENV_EFFECT_SNOW_SLANTED_LIGHT;
-            } else if (weather == 0xa) {
+            } else if (weather == WEATHER_SNOW_SLANTED_MEDIUM) {
                 params.mEffectId = ENV_EFFECT_SNOW_SLANTED_MEDIUM;
-            } else if (weather == 0xb) {
+            } else if (weather == WEATHER_SNOW_SLANTED_HEAVY) {
                 params.mEffectId = ENV_EFFECT_SNOW_SLANTED_HEAVY;
             }
             break;
-        case 9:
+        case WEATHER_VOLCANO_ALT:
             params.mEffectId = ENV_EFFECT_VOLCANO_ALT_DELAYED;
             break;
-        case 0xe:
+        case WEATHER_SNOW_SPARSE:
             params.mEffectId = ENV_EFFECT_SNOW_SPARSE;
             break;
         case WEATHER_SNOW:
@@ -2086,16 +2086,16 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
             params.mEffectId = ENV_EFFECT_RAIN;
             break;
         case WEATHER_VOLCANO:
-        case 0xc:
+        case WEATHER_VOLCANO_STRONG_FILTER:
             mCache.LoadTexture(FILE_ENV_EFFECT_WEATHER_FILTER_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_WEATHER_FILTER_PALETTE);
-            if (weather == 0xc) {
+            if (weather == WEATHER_VOLCANO_STRONG_FILTER) {
                 AddEffectInstance(ENV_EFFECT_VOLCANO_FILTER_STRONG, -1);
             }
             params.mEffectId = ENV_EFFECT_VOLCANO;
             params.mWeather = weather;
             break;
-        case 0xd:
+        case WEATHER_VOLCANO_FILTER:
             mCache.LoadTexture(FILE_ENV_EFFECT_WEATHER_FILTER_CHARS);
             mCache.LoadPalette(FILE_ENV_EFFECT_WEATHER_FILTER_PALETTE);
             params.mEffectId = ENV_EFFECT_VOLCANO;
@@ -2104,7 +2104,7 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
         case WEATHER_UNDERSEA:
             params.mEffectId = ENV_EFFECT_UNDERSEA;
             break;
-        case 7:
+        case WEATHER_UNDERSEA_2:
             params.mEffectId = ENV_EFFECT_UNDERSEA;
             break;
     }
