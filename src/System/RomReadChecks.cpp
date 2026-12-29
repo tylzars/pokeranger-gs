@@ -146,7 +146,7 @@ void ReadRomByRegistersBody(u8 *dest, u32 address, s32 size) {
         addressMiddle = address >> 8;
         dataPort = ioBase + 0x100000;
         command = 0xb7;
-        ioRegisters = (vu8 *) 0x04000000;
+        ioRegisters = (vu8 *) HW_REG_BASE;
         do {
             ioRegisters[0x1a8] = command;
             ioRegisters[0x1a8 + 1] = address >> 24;

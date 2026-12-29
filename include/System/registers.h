@@ -16,6 +16,7 @@
 #define HW_OAM 0x07000000
 #define HW_OBJ_PLTT 0x05000200
 #define HW_OBJ_VRAM 0x06400000
+#define HW_REG_BASE 0x04000000
 // the direction keys left out
 #define PAD_BUTTON_MASK 0x2f0f
 #define PAD_ALL_MASK 0x2fff

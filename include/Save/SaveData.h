@@ -8,6 +8,10 @@
 #include "System/geometry.h"
 #include "System/types.h"
 
+// The save block sits at a random word offset inside its buffer, at most the mask
+#define SAVE_BLOCK_OFFSET_MASK 0x1f
+#define SAVE_BUFFER_SIZE (sizeof(struct SaveBlock) + SAVE_BLOCK_OFFSET_MASK * sizeof(s32))
+
 // SaveData::GetSaveValue and SetSaveValue: SaveBlock.mSaveValues, set by the chapter scripts too
 // the first areas are off the region map
 #define SAVE_VALUE_FIRST_AREAS_HIDDEN 1

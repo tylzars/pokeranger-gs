@@ -2,17 +2,18 @@
 #include "card_backup.h"
 #include "System/alloc_memory.h"
 #include "System/NitroStartUp.h"
+#include "Save/SaveData.h"
 #include "cpu.h"
 
 struct BackupRegion gSlotBackupRegions[2] = {{GetBackupSlotData, 0x4000}, {0, 1}};
 
-struct BackupRegion gSingleCopyBackupRegions[5] = {{GetSaveBlockData, 0x8b9c},
+struct BackupRegion gSingleCopyBackupRegions[5] = {{GetSaveBlockData, SAVE_BUFFER_SIZE},
                                                    {GetSaveOffsetData, 4},
                                                    {GetRangerNetBufferData, 0x88},
                                                    {GetRangerNetOffsetData, 4},
                                                    {0, 1}};
 
-struct BackupRegion gTwoCopyBackupRegions[5] = {{GetSaveBlockData, 0x8b9c},
+struct BackupRegion gTwoCopyBackupRegions[5] = {{GetSaveBlockData, SAVE_BUFFER_SIZE},
                                                 {GetSaveOffsetData, 4},
                                                 {GetRangerNetBufferData, 0x88},
                                                 {GetRangerNetOffsetData, 4},

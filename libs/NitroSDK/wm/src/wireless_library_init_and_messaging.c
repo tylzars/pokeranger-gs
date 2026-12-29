@@ -56,8 +56,8 @@ s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size) {
     wmInitialized.work = wmSysBuf;
     wmSysBuf->mWM7 = (u32) wmSysBuf + WIRELESS_ARM9_BUF_AREA_SIZE;
     wmInitialized.work->st = (WMStatus *) (wmInitialized.work->mWM7 + 0x300);
-    wmInitialized.work->mRequestArea = (u8 *) wmInitialized.work->st + 0x800;
-    wmInitialized.work->mMessageArea = (u8 *) wmInitialized.work->mRequestArea + 0x100;
+    wmInitialized.work->mRequestArea = (u8 *) wmInitialized.work->st + WIRELESS_STATUS_AREA_SIZE;
+    wmInitialized.work->mMessageArea = (u8 *) wmInitialized.work->mRequestArea + WIRELESS_REQUEST_AREA_SIZE;
     WmClearFifoRecvFlag();
     wmInitialized.work->mDmaNo = dmaNo;
     wmInitialized.work->bitmap = 0;

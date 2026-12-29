@@ -18,8 +18,8 @@ s32 AllocSaveData(void) {
     s32 offset;
 
     random = RandomBelow(0x20);
-    gSaveData.mBlock = (s32 *) AllocMemory(0x8b9c, 4);
-    offset = ~random & 0x1f;
+    gSaveData.mBlock = (s32 *) AllocMemory(SAVE_BUFFER_SIZE, 4);
+    offset = ~random & SAVE_BLOCK_OFFSET_MASK;
     gSaveData.mWordOffset = offset;
     return offset;
 }
@@ -30,8 +30,8 @@ void SaveData::ResetSaveData() {
     s32 j;
     s32 k;
 
-    MI_CpuFill8(mBlock, 0, 0x8b9c);
-    mWordOffset = ~RandomBelow(0x20) & 0x1f;
+    MI_CpuFill8(mBlock, 0, SAVE_BUFFER_SIZE);
+    mWordOffset = ~RandomBelow(0x20) & SAVE_BLOCK_OFFSET_MASK;
     GetSaveBlock()->mMapId = 0;
     struct SaveBlock *record = GetSaveBlock();
     record->mFieldPosition.mX = 0x166000;

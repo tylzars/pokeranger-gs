@@ -22,11 +22,13 @@
 #include "message_files.h"
 #include "Scene/scene_ids.h"
 
-void *gVramThreadStack;
+u8 *gVramThreadStack;
 
 CGameSystem::CGameSystem() {
     mNextSceneId = SCENE_ID_UNSET;
-    *(s32 *) &mFlags = ((*(s32 *) &mFlags & ~1) | 3) & ~4;
+    mFlags.mUpdatesInput = 1;
+    mFlags.mUseVramThread = 1;
+    mFlags.mIsVramTransferPending = FALSE;
 }
 
 CGameSystem::~CGameSystem() {}
@@ -59,7 +61,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     gHeaps.SetCurrent(0);
     mSceneManage = new CSceneManage();
     EnableDtcm();
-    gVramThreadStack = OS_AllocFromArenaLo(ARENA_SLOT_DTCM, 0x200, 8);
+    gVramThreadStack = (u8 *) OS_AllocFromArenaLo(ARENA_SLOT_DTCM, VRAM_THREAD_STACK_SIZE, 8);
     gHeaps.SetCurrent(0);
     gDisplaySystem.Init();
     gIrqControl.Init();
@@ -101,7 +103,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     SetPowerManageMode(POWER_MANAGE_SLEEP);
     SetPowerManageWakeCallback(ReapplyScreenFades);
     OS_CreateThread(&gVramThread, (void (*)(void *)) WorkerVramTransferLoop, &gGameSystem,
-                    (u8 *) gVramThreadStack + 0x200, 0x200, 2);
+                    gVramThreadStack + VRAM_THREAD_STACK_SIZE, VRAM_THREAD_STACK_SIZE, 2);
     OS_SetThreadStackWarningOffset(&gVramThread, 0x40);
 }
 

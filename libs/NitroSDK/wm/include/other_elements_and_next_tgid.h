@@ -13,6 +13,8 @@
 #define WIRELESS_SCAN_BUFFER_MAX_SIZE 0x400
 // Size of the ARM9 part of the wireless work buffer
 #define WIRELESS_ARM9_BUF_AREA_SIZE 0x200
+#define WIRELESS_STATUS_AREA_SIZE 0x800
+#define WIRELESS_REQUEST_AREA_SIZE 0x100
 #include "System/types.h"
 
 typedef enum RTCResult {

@@ -90,7 +90,8 @@ public:
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
 extern struct CameraHolder gDefaultCamera;
-extern void *gVramThreadStack;
+#define VRAM_THREAD_STACK_SIZE 0x200
+extern u8 *gVramThreadStack;
 extern OSThread gVramThread;
 extern CGameSystem gGameSystem;
 class UnusedScriptData;
