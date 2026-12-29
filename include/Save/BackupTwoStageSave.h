@@ -143,7 +143,7 @@ public:
     /* c */ void (*mWakeCallback)(void);
 };
 
-void FinishBackupRequest(CBackup *backup);
+void FinishBackupRequest(void *arg);
 
 struct BackupManager;
 

@@ -88,7 +88,7 @@ s32 WVR_StartUpAsync(s32 vram, s32 (*callback)(), s32 arg) {
             return 3;
     }
     if (PXI_IsCallbackReady(0xf, 0) == FALSE) {
-        PXI_SetFifoRecvCallback(0xf, (PXIFifoCallback) WvrReceiveCallback);
+        PXI_SetFifoRecvCallback(0xf, WvrReceiveCallback);
     }
     if (callback == NULL) {
         gWvrState.mCallback = (int (*)(...))(WvrDummyAsyncCallback);
@@ -120,7 +120,7 @@ s32 WVR_TerminateAsync(s32 (*callback)(), s32 arg) {
         return 5;
     }
     if (PXI_IsCallbackReady(0xf, 0) == FALSE) {
-        PXI_SetFifoRecvCallback(0xf, (PXIFifoCallback) WvrReceiveCallback);
+        PXI_SetFifoRecvCallback(0xf, WvrReceiveCallback);
     }
     if (callback == NULL) {
         gWvrState.mCallback = (int (*)(...))(WvrDummyAsyncCallback);
@@ -137,7 +137,7 @@ s32 WVR_TerminateAsync(s32 (*callback)(), s32 arg) {
     return 1;
 }
 
-void WvrReceiveCallback(s32 tag, s32 data) {
+void WvrReceiveCallback(int tag, u32 data, BOOL err) {
     s32 (*callback)(...);
     s32 command;
     s32 callbackArg;

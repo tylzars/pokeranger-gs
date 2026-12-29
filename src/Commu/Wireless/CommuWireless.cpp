@@ -254,8 +254,7 @@ void CCommuWireless::UpdateGameInfo(s32 unused) {
     } else {
         entryFlag = FALSE;
     }
-    WM_SetGameInfo((WirelessMessageCallback) NopSetGameInfoCallback, gCommuData.mGameInfoName, 0x24, GetCommuGgid(),
-                   gTgid, entryFlag & 0xff);
+    WM_SetGameInfo(NopSetGameInfoCallback, gCommuData.mGameInfoName, 0x24, GetCommuGgid(), gTgid, entryFlag & 0xff);
 }
 
 void CCommuWireless::StartHosting() {
@@ -480,8 +479,7 @@ void CCommuWireless::UpdateState() {
                     return;
                 case WH_SYSSTATE_IDLE:
                     WhSetGgidTwin(GetCommuGgid());
-                    if (WM_SetLifeTime((WirelessMessageCallback) SetLifeTimeCallback, 0xffff, 0x14, 5, 0x14) ==
-                        WIRELESS_CALL_QUEUED) {
+                    if (WM_SetLifeTime(SetLifeTimeCallback, 0xffff, 0x14, 5, 0x14) == WIRELESS_CALL_QUEUED) {
                         gWirelessState = COMMU_LINK_STATE_SETTING_LIFE_TIME;
                         return;
                     }
@@ -578,9 +576,9 @@ BOOL CCommuWireless::IsEnding() {
     return FALSE;
 }
 
-void NopSetGameInfoCallback(void) {}
+void NopSetGameInfoCallback(WirelessMessage *message) {}
 
-void SetLifeTimeCallback(void) {
+void SetLifeTimeCallback(WirelessMessage *message) {
     gWirelessState = COMMU_LINK_STATE_READY;
 }
 

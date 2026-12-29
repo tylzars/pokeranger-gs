@@ -220,7 +220,7 @@ _ZN7CBackupD0Ev kind:function(arm,size=0x1c) addr:0x0200574c
 _ZN7CBackup5WriteEiPhiPFizE kind:function(arm,size=0x138) addr:0x02005768
 _ZN7CBackup4ReadEiPhiPFizE kind:function(arm,size=0x130) addr:0x020058a0
 _ZN7CBackup14AdvanceRequestEi kind:function(arm,size=0x2c) addr:0x020059d0
-_Z19FinishBackupRequestP7CBackup kind:function(arm,size=0x44) addr:0x020059fc
+_Z19FinishBackupRequestPv kind:function(arm,size=0x44) addr:0x020059fc
 _ZN11CBackupSyncC1Ev kind:function(arm,size=0x34) addr:0x02005a40
 _ZN11CBackupSyncD1Ev kind:function(arm,size=0x14) addr:0x02005a74
 _ZN11CBackupSyncD0Ev kind:function(arm,size=0x1c) addr:0x02005a88
@@ -2274,8 +2274,8 @@ _ZN14CCommuWireless11UpdateStateEv kind:function(arm,size=0x144) addr:0x020490b0
 _ZN14CCommuWireless16GetConnectStatusEv kind:function(arm,size=0xa0) addr:0x020491f4
 _ZN14CCommuWireless10DisconnectEv kind:function(arm,size=0x74) addr:0x02049294
 _ZN14CCommuWireless8IsEndingEv kind:function(arm,size=0x54) addr:0x02049308
-_Z22NopSetGameInfoCallbackv kind:function(arm,size=0x4) addr:0x0204935c
-_Z19SetLifeTimeCallbackv kind:function(arm,size=0x14) addr:0x02049360
+_Z22NopSetGameInfoCallbackP15WirelessMessage kind:function(arm,size=0x4) addr:0x0204935c
+_Z19SetLifeTimeCallbackP15WirelessMessage kind:function(arm,size=0x14) addr:0x02049360
 _Z24TerminateWvrCallbackTwinv kind:function(arm,size=0x14) addr:0x02049374
 _Z14UpdateHostListP9WMBssDesc kind:function(arm,size=0x230) addr:0x02049388
 _Z10RemoveHosti kind:function(arm,size=0x154) addr:0x020495b8
@@ -3234,7 +3234,7 @@ _Z14FindNameRecordP9NameTablei kind:function(arm,size=0xa4) addr:0x020678a4
 _Z16LookupNamedValueP9NameTablei kind:function(arm,size=0x34) addr:0x02067948
 WVR_StartUpAsync kind:function(arm,size=0x23c) addr:0x0206797c
 WVR_TerminateAsync kind:function(arm,size=0xe0) addr:0x02067bb8
-_Z18WvrReceiveCallbackii kind:function(arm,size=0xd8) addr:0x02067c98
+_Z18WvrReceiveCallbackiji kind:function(arm,size=0xd8) addr:0x02067c98
 _Z21WvrDummyAsyncCallbackv kind:function(arm,size=0x4) addr:0x02067d70
 _ZN8Rc4State4InitEPKhj kind:function(arm,size=0x98) addr:0x02067d74
 _Z16InitRc4ByteStateP12Rc4ByteStatePhj kind:function(arm,size=0x90) addr:0x02067e0c
@@ -5016,7 +5016,7 @@ gSlotBackupRegions kind:data(any) addr:0x020a1f14
 gBackupRegionTables kind:data(any) addr:0x020a1f24
 gSingleCopyBackupRegions kind:data(any) addr:0x020a1f48
 gTwoCopyBackupRegions kind:data(any) addr:0x020a1f70
-@2764 kind:data(byte[9]) addr:0x020a1f98 local
+@4961 kind:data(byte[9]) addr:0x020a1f98 local
 _ZTS7CBackup kind:data(byte[9]) addr:0x020a1fa4 weak
 _ZTI7CBackup kind:data(any) addr:0x020a1fb0 weak
 _ZTV7CBackup kind:data(any) addr:0x020a1fbc
@@ -5081,8 +5081,8 @@ _ZTI11CGameSystem kind:data(any) addr:0x020a26d0 weak
 __FUNCTION__$5668 kind:data(byte[11]) addr:0x020a26d8 local
 _ZTS11CGameSystem kind:data(byte[14]) addr:0x020a26e4 weak
 _ZTV11CGameSystem kind:data(any) addr:0x020a26f4
-@5879 kind:data(byte[10]) addr:0x020a2704 local
-@5880 kind:data(byte[15]) addr:0x020a2710 local
+@5885 kind:data(byte[10]) addr:0x020a2704 local
+@5886 kind:data(byte[15]) addr:0x020a2710 local
 _ZTS6CScene kind:data(any) addr:0x020a2720 weak
 _ZTI6CScene kind:data(any) addr:0x020a2728 weak
 _ZTV6CScene kind:data(any) addr:0x020a2730 weak
@@ -5353,7 +5353,7 @@ _ZTI10CCommuMenu kind:data(any) addr:0x020a4d94 weak
 _ZTS10CCommuMenu kind:data(byte[13]) addr:0x020a4d9c weak
 _ZTV10CCommuMenu kind:data(any) addr:0x020a4dac
 _ZTV17CCommuConnectBase kind:data(any) addr:0x020a4dc0
-@4322 kind:data(byte[19]) addr:0x020a4e14 local
+@4325 kind:data(byte[19]) addr:0x020a4e14 local
 gSoloQuestId kind:data(any) addr:0x020a4e28
 _ZTI11CCommuScene kind:data(any) addr:0x020a4e2c weak
 __FUNCTION__$7062 kind:data(byte[13]) addr:0x020a4e38 local
@@ -5364,9 +5364,9 @@ _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
-@7625 kind:data(byte[42]) addr:0x020a4f24 local
-@7626 kind:data(any) addr:0x020a4f50 local
-@7627 kind:data(byte[14]) addr:0x020a4f60 local
+@7627 kind:data(byte[42]) addr:0x020a4f24 local
+@7628 kind:data(any) addr:0x020a4f50 local
+@7629 kind:data(byte[14]) addr:0x020a4f60 local
 _ZTI14CCommuWireless kind:data(any) addr:0x020a4f70 weak
 _ZTS14CCommuWireless kind:data(byte[17]) addr:0x020a4f7c weak
 _ZTV14CCommuWireless kind:data(any) addr:0x020a4f90
@@ -5566,7 +5566,7 @@ gRepeatedSeqArcIndices kind:data(any) addr:0x020a833c
 gPokemonSkillScriptFileIds kind:data(any) addr:0x020a8360
 _ZTV20CCapturePokemonSkill kind:data(any) addr:0x020a8600
 _ZTV13CPokemonSkill kind:data(any) addr:0x020a8644
-@9334 kind:data(byte[5]) addr:0x020a8688 local
+@9335 kind:data(byte[5]) addr:0x020a8688 local
 _ZTI24CActorEffectPokemonSkill kind:data(any) addr:0x020a8690 weak
 _ZTS24CActorEffectPokemonSkill kind:data(byte[27]) addr:0x020a869c weak
 _ZTV24CActorEffectPokemonSkill kind:data(any) addr:0x020a86b8
@@ -5579,7 +5579,7 @@ _ZTS12CPlayerGauge kind:data(byte[15]) addr:0x020a8844 weak
 _ZTI18CPlayerMapLocation kind:data(any) addr:0x020a8854 weak
 _ZTS18CPlayerMapLocation kind:data(byte[21]) addr:0x020a8860 weak
 _ZTV18CPlayerMapLocation kind:data(any) addr:0x020a8878
-defaultNames$5934 kind:data(any) addr:0x020a8890 local
+defaultNames$5935 kind:data(any) addr:0x020a8890 local
 gStationedParamInitName kind:data(byte[5]) addr:0x020a8898
 @5716 kind:data(byte[29]) addr:0x020a88a0 local
 gQuestEntries kind:data(any) addr:0x020a88c0
@@ -5642,10 +5642,10 @@ _ZTS21CCaptureToFieldSceneP kind:data(any) addr:0x020a91ac weak
 _ZTV20CCaptureToFieldScene kind:data(any) addr:0x020a91c4
 _ZTV21CCaptureToFieldSceneP kind:data(any) addr:0x020a9204
 _ZTI19CMultiPlayMenuScene kind:data(any) addr:0x020a9244 weak
-__FUNCTION__$6633 kind:data(byte[13]) addr:0x020a9250 local
+__FUNCTION__$6636 kind:data(byte[13]) addr:0x020a9250 local
 _ZTS19CMultiPlayMenuScene kind:data(byte[22]) addr:0x020a9260 weak
 _ZTV19CMultiPlayMenuScene kind:data(any) addr:0x020a9278
-@6951 kind:data(byte[18]) addr:0x020a92f0 local
+@6954 kind:data(byte[18]) addr:0x020a92f0 local
 @3725 kind:data(any) addr:0x020a9304 local
 @3726 kind:data(byte[18]) addr:0x020a9308 local
 @3727 kind:data(byte[7]) addr:0x020a931c local
@@ -5673,8 +5673,8 @@ gScriptNameChars kind:data(any) addr:0x020a9588
 @1917 kind:data(byte[23]) addr:0x020a9674 local
 @1918 kind:data(byte[33]) addr:0x020a968c local
 gSyscallPage0 kind:data(any) addr:0x020a96b0
-@4273 kind:data(byte[3]) addr:0x020a97f0 local
-@4417 kind:data(byte[5]) addr:0x020a97f4 local
+@4274 kind:data(byte[3]) addr:0x020a97f0 local
+@4418 kind:data(byte[5]) addr:0x020a97f4 local
 gPtrSectionName kind:data(any) addr:0x020a97fc
 NNS_GfdDefaultFuncAllocTexVram kind:data(any) addr:0x020a9800
 NNS_GfdDefaultFuncFreeTexVram kind:data(any) addr:0x020a9804
@@ -5738,27 +5738,27 @@ sMonthNames kind:data(byte[134]) addr:0x020a9e00
 @1841 kind:data(any) addr:0x020a9ebc local
 @2202 kind:data(byte[2]) addr:0x020a9ec0 local
 @2203 kind:data(byte[1]) addr:0x020a9ec4 local
-@2331 kind:data(byte[46]) addr:0x020a9ec8 local
-@2332 kind:data(byte[39]) addr:0x020a9ef8 local
-@2333 kind:data(any) addr:0x020a9f20 local
-@2334 kind:data(byte[13]) addr:0x020a9f38 local
-@2335 kind:data(byte[7]) addr:0x020a9f48 local
-@2336 kind:data(byte[6]) addr:0x020a9f50 local
-@2337 kind:data(byte[6]) addr:0x020a9f58 local
-@2338 kind:data(byte[5]) addr:0x020a9f60 local
-@2339 kind:data(any) addr:0x020a9f68 local
-@2340 kind:data(any) addr:0x020a9f6c local
-@2341 kind:data(byte[3]) addr:0x020a9f70 local
-@2342 kind:data(byte[2]) addr:0x020a9f74 local
-@2343 kind:data(byte[2]) addr:0x020a9f78 local
-@2344 kind:data(byte[2]) addr:0x020a9f7c local
-@2345 kind:data(byte[2]) addr:0x020a9f80 local
-@2346 kind:data(byte[2]) addr:0x020a9f84 local
-@2347 kind:data(byte[3]) addr:0x020a9f88 local
-@2348 kind:data(byte[3]) addr:0x020a9f8c local
-@2349 kind:data(byte[3]) addr:0x020a9f90 local
-@2350 kind:data(any) addr:0x020a9f94 local
-@2351 kind:data(any) addr:0x020a9f98 local
+@2332 kind:data(byte[46]) addr:0x020a9ec8 local
+@2333 kind:data(byte[39]) addr:0x020a9ef8 local
+@2334 kind:data(any) addr:0x020a9f20 local
+@2335 kind:data(byte[13]) addr:0x020a9f38 local
+@2336 kind:data(byte[7]) addr:0x020a9f48 local
+@2337 kind:data(byte[6]) addr:0x020a9f50 local
+@2338 kind:data(byte[6]) addr:0x020a9f58 local
+@2339 kind:data(byte[5]) addr:0x020a9f60 local
+@2340 kind:data(any) addr:0x020a9f68 local
+@2341 kind:data(any) addr:0x020a9f6c local
+@2342 kind:data(byte[3]) addr:0x020a9f70 local
+@2343 kind:data(byte[2]) addr:0x020a9f74 local
+@2344 kind:data(byte[2]) addr:0x020a9f78 local
+@2345 kind:data(byte[2]) addr:0x020a9f7c local
+@2346 kind:data(byte[2]) addr:0x020a9f80 local
+@2347 kind:data(byte[2]) addr:0x020a9f84 local
+@2348 kind:data(byte[3]) addr:0x020a9f88 local
+@2349 kind:data(byte[3]) addr:0x020a9f8c local
+@2350 kind:data(byte[3]) addr:0x020a9f90 local
+@2351 kind:data(any) addr:0x020a9f94 local
+@2352 kind:data(any) addr:0x020a9f98 local
 _ZTISt9type_info kind:data(any) addr:0x020a9f9c weak
 _ZTIN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020a9fa4 weak
 _ZTIN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020a9fb0 weak
@@ -5787,7 +5787,7 @@ gUncompReadBuffer kind:bss(size=0x400) addr:0x020aa2e0
 gBackupIdentified kind:bss addr:0x020aa6e0
 gBackupPageSize kind:bss addr:0x020aa6e4
 gBackupTotalSize kind:bss(size=0x4) addr:0x020aa6e8
-@5801 kind:bss addr:0x020aa6ec local
+@5803 kind:bss addr:0x020aa6ec local
 gPowerManage kind:bss(size=0x10) addr:0x020aa6f8
 @3884 kind:bss addr:0x020aa708 local
 gPaletteFiles kind:bss(size=0x3c) addr:0x020aa714
@@ -5909,11 +5909,11 @@ gCommuAreaObjectTable kind:bss(size=0x1c) addr:0x020bcf5c
 gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
 @3301 kind:bss addr:0x020bd2a0 local
 gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac
-@6707 kind:bss addr:0x020bd2b8 local
+@6708 kind:bss addr:0x020bd2b8 local
 gPokemonSkillDataTables kind:bss(size=0x54) addr:0x020bd2c4
 gStubSaveFrames kind:bss(size=0x4) addr:0x020bd318
 gPlayerGauge kind:bss(size=0x4) addr:0x020bd31c
-@5876 kind:bss addr:0x020bd320 local
+@5877 kind:bss addr:0x020bd320 local
 gSaveData kind:bss(size=0x2c) addr:0x020bd32c
 gRangerNetMissionFlags kind:bss addr:0x020bd358
 @5366 kind:bss(size=0xc) addr:0x020bd360 local
@@ -5945,7 +5945,7 @@ gDoubleScreenSceneParams kind:bss(size=0x2) addr:0x020bd51c
 @3489 kind:bss addr:0x020bd520 local
 gBackupSlotBuffer kind:bss addr:0x020bd52c
 gChapterArchive kind:bss(size=0x68) addr:0x020c1534
-@8298 kind:bss addr:0x020c159c local
+@8299 kind:bss addr:0x020c159c local
 gTutorialManage kind:bss(size=0x6c0) addr:0x020c15a8
 @4454 kind:bss addr:0x020c1c68 local
 gMultiQuestResult kind:bss(size=0x34) addr:0x020c1c74

@@ -195,12 +195,12 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callba
     CARD_LockBackup((u16) mLockId);
     isEeprom = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_EEPROM;
     if (isEeprom != FALSE) {
-        CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1,
+        CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, FinishBackupRequest, this, 1,
                                    CARD_REQUEST_PROGRAM_BACKUP, 0xa, CARD_STREAM_WRITE_VERIFY);
     } else {
         isFlash = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_FLASH;
         if (isFlash != FALSE) {
-            CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, (CARDCallback) FinishBackupRequest, this, 1,
+            CARDi_RequestStreamCommand(source, (u8 *) backupOffset, size, FinishBackupRequest, this, 1,
                                        CARD_REQUEST_WRITE_BACKUP, 0xa, CARD_STREAM_WRITE_VERIFY);
         }
     }
@@ -232,12 +232,12 @@ s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, BackupCallback callbac
     CARD_LockBackup((u16) mLockId);
     isEeprom = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_EEPROM;
     if (isEeprom != FALSE) {
-        CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, (CARDCallback) FinishBackupRequest, this, 1,
+        CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, FinishBackupRequest, this, 1,
                                    CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
     } else {
         isFlash = (GetCardCommandType() & 0xff) == BACKUP_DEVICE_FLASH;
         if (isFlash != FALSE) {
-            CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, (CARDCallback) FinishBackupRequest, this, 1,
+            CARDi_RequestStreamCommand(backupOffset, (u8 *) dest, size, FinishBackupRequest, this, 1,
                                        CARD_REQUEST_READ_BACKUP, 1, CARD_STREAM_READ);
         }
     }
@@ -260,7 +260,8 @@ s32 CBackup::AdvanceRequest(s32 wait) {
     return mRequestPending == FALSE;
 }
 
-void FinishBackupRequest(CBackup *backup) {
+void FinishBackupRequest(void *arg) {
+    CBackup *backup = (CBackup *) arg;
     BackupCallback callback;
 
     if (!backup) {

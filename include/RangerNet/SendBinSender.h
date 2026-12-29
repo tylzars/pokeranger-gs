@@ -17,8 +17,8 @@ extern struct CharCodeRange gRangerNetCharCodeRanges[];
 extern s32 gRangerNetWirelessDone;
 
 void BroadcastSearchCallback(s32 event);
-void RangerNetResetCallback(void);
-void RangerNetEndCallback(void);
+void RangerNetResetCallback(WirelessMessage *message);
+void RangerNetEndCallback(WirelessMessage *message);
 s32 ReadMacAddressHead(u8 *macAddress);
 
 s32 SetNextLinkScanChannel(void);

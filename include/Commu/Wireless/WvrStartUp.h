@@ -18,5 +18,5 @@ s32 WVR_TerminateAsync(s32 (*callback)(), s32 arg);
 #ifdef __cplusplus
 }
 #endif
-void WvrReceiveCallback(s32 tag, s32 data);
+void WvrReceiveCallback(int tag, u32 data, BOOL err);
 void WvrDummyAsyncCallback(void);
