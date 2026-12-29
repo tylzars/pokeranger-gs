@@ -2,6 +2,20 @@
 
 #include "System/types.h"
 #include "System/unk_plain_types.h"
+// mSerialBits of both records: the command serial in the low bits and, three bits up, the hit serial of a pokemon or
+// the line serial of a player; the pair serials of the manager hold two line serials the same way. A serial counts from
+// 1 and goes back to 1 on reaching the end value
+#define CAPTURE_RECORD_SERIAL_MASK 7
+#define CAPTURE_RECORD_SERIAL_END 8
+// CapturePlayerRecord.mAssistSerialBits: the serial of the assist hit
+#define CAPTURE_RECORD_ASSIST_SERIAL_MASK 3
+#define CAPTURE_RECORD_ASSIST_SERIAL_END 4
+// CapturePokemonRecord.mDamage: the most one record carries
+#define CAPTURE_RECORD_MAX_DAMAGE 9999
+// CapturePokemonRecord.mStatusBits: the status
+#define CAPTURE_RECORD_STATUS_MASK 0x3f
+// CapturePlayerRecord.mDeltaStateBits: the delta state
+#define CAPTURE_RECORD_DELTA_STATE_MASK 7
 // CapturePokemonRecord.mHitFlags: the record carries damage
 #define CAPTURE_RECORD_HIT_DAMAGE 1
 // CapturePokemonRecord.mStatusBits, above the status: a delayed hit

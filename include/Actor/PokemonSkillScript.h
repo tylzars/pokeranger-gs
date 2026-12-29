@@ -45,6 +45,9 @@ struct PokemonSkillData {
     /* 1a */ u8 mScriptParams[1];
 };
 
+// PokemonSkillData.mScriptIndex: the script of a skill that moves its user
+#define SKILL_SCRIPT_INDEX_MOVES_USER 0xa3
+
 // CPokemonSkill.mLoadState
 #define SKILL_LOAD_NONE 0
 #define SKILL_LOAD_REQUESTED 1

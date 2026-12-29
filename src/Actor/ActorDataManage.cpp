@@ -259,7 +259,7 @@ struct ActorData *RequestActorData(void *managePtr, s32 fileId, s32 kindMask, s3
     request->mPaletteVramAddress = paletteAddress;
     request->mPaletteArg = paletteArg;
     if (manage->mRequestCount == 0) {
-        manage->mState = 0;
+        manage->mState = ACTOR_REQUEST_IDLE;
     }
     manage->mRequestCount++;
     return NULL;
@@ -285,29 +285,29 @@ BOOL CActorDataManage::UpdateRequests() {
     state = mState;
     request = &mRequests[mRequestIndex];
     switch (state) {
-        case 0:
+        case ACTOR_REQUEST_IDLE:
             loader = gBinaryFileLoadManage;
             loader->Load(&mFile, request->mFileId, NULL, 1);
-            mState = 1;
+            mState = ACTOR_REQUEST_READING;
             break;
-        case 1:
+        case ACTOR_REQUEST_READING:
             isLoaded = mFile.mFileLoadState == FILE_LOAD_LOADED;
             if (isLoaded != FALSE) {
                 mPendingFreeData = CreateData(&mFile, request->mKindMask, request->mLoadFlags | ACTOR_LOAD_DEFER_VRAM,
                                               request->mBuffer, request->mBufferSize, request->mCharVramAddress,
                                               request->mCharArg, request->mPaletteVramAddress, request->mPaletteArg);
                 mFile.Unload();
-                mState = 2;
+                mState = ACTOR_REQUEST_LOADED;
                 nextIndex = mRequestIndex + 1;
                 mRequestIndex = nextIndex;
                 if (nextIndex == mRequestCount) {
                     mRequestCount = 0;
                     mRequestIndex = 0;
-                    mState = 0;
+                    mState = ACTOR_REQUEST_IDLE;
                 } else {
                     nextLoader = gBinaryFileLoadManage;
                     nextLoader->Load(&mFile, mRequests[nextIndex].mFileId, NULL, 1);
-                    mState = 1;
+                    mState = ACTOR_REQUEST_READING;
                 }
             }
             break;
@@ -326,7 +326,7 @@ void CActorDataManage::CancelRequests() {
     mFile.Unload();
     mRequestCount = 0;
     mRequestIndex = 0;
-    mState = 0;
+    mState = ACTOR_REQUEST_IDLE;
     pending = mPendingFreeData;
     if (pending == NULL) {
         return;

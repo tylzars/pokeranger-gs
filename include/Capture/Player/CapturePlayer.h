@@ -77,6 +77,15 @@ struct CapturePlayerEntry;
 #define CAPTURE_STROKE_NONE 0
 #define CAPTURE_POINT_COUNT_RUNNING 0
 #define CAPTURE_POINT_COUNT_LEVEL_UP 1
+// CCapturePlayer.mLevel and mComboCount go no higher
+#define CAPTURE_PLAYER_MAX_LEVEL 99
+#define CAPTURE_PLAYER_MAX_COMBO 99
+// CCapturePlayer.mLoopFrames and CapturePlayerStats.mShortestLoopFrames stop counting here
+#define CAPTURE_PLAYER_MAX_LOOP_FRAMES 3599
+// CCapturePlayer.mTouchPos.mY and mPrevTouchY: from here down the pen is not on the touch screen
+#define CAPTURE_TOUCH_OFF_Y 0xc0
+// CCapturePlayer.mTouchPos.mY and mPrevTouchY while the pen is up
+#define CAPTURE_TOUCH_NONE_Y 0xff
 // CCapturePlayer.mLineBits: a line is drawn
 #define CAPTURE_PLAYER_LINE_DRAWN 1
 #define CAPTURE_PLAYER_LINE_CHARGING 2

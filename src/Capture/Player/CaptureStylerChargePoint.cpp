@@ -154,7 +154,7 @@ void CaptureStylerPoint::Draw(s32 level) {
             mChargePoint.mY = pointY2;
             mChargePoint.DrawPulse(drawLevel);
             break;
-        case 3:
+        case CAPTURE_STYLER_MAX_CHARGE_LEVEL:
             pointY3 = mY;
             mChargePoint.mX = mX;
             mChargePoint.mY = pointY3;

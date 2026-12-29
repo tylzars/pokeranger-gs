@@ -24,6 +24,9 @@ struct PokemonSkillScriptSlot {
     /* 04 */ CScriptData mScriptData;
 };
 
+// CCaptureStylerLine.mChargeLevel: the highest level the drawing and the power know; charging ends at 2
+#define CAPTURE_STYLER_MAX_CHARGE_LEVEL 3
+
 class CCaptureStylerLine : public CLineBase, public CDrawable {
 public:
     struct LineSegment *FindRayHit(struct Segment *ray, s32 radius);

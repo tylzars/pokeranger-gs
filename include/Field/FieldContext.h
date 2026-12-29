@@ -85,9 +85,13 @@ public:
 
 struct ActorDataRequest;
 struct ActorData;
+// CActorDataManage::mState: the file of the request at mRequestIndex
+#define ACTOR_REQUEST_IDLE 0
+#define ACTOR_REQUEST_READING 1
+#define ACTOR_REQUEST_LOADED 2
 class CActorDataManage {
 public:
-    CActorDataManage() : mActorData(0), mDataCount(0), mRequests(0), mState(0), mPendingFreeData(0) {}
+    CActorDataManage() : mActorData(0), mDataCount(0), mRequests(0), mState(ACTOR_REQUEST_IDLE), mPendingFreeData(0) {}
     virtual ~CActorDataManage();
     void Init(s32 count);
     BOOL DoesDataMatch(struct ActorData *data, s32 fileId, s32 kindMask, s32 loadFlags);

@@ -80,10 +80,10 @@ void CCaptureCommandManage::StorePokemonRecords() {
                 if (mDamageWaitFrames[i] != 0) {
                     if (mContext->IsSinglePlay() != 0 || mDamageWaitFrames[i] == 7) {
                         mPokemonRecords[i].mHitFlags = CAPTURE_RECORD_HIT_DAMAGE;
-                        if (mPendingDamage[i] < 0x270f) {
+                        if (mPendingDamage[i] < CAPTURE_RECORD_MAX_DAMAGE) {
                             mPokemonRecords[i].mDamage = mPendingDamage[i];
                         } else {
-                            mPokemonRecords[i].mDamage = 0x270f;
+                            mPokemonRecords[i].mDamage = CAPTURE_RECORD_MAX_DAMAGE;
                         }
                         mDamageWaitFrames[i] = 0;
                         mPendingDamage[i] = 0;
@@ -194,8 +194,8 @@ struct LinePairSerials {
 
 static inline LinePairSerials UnpackLinePairSerials(u8 packedSerials) {
     LinePairSerials serials;
-    serials.mFirst = packedSerials & 7;
-    serials.mSecond = (packedSerials >> 3) & 7;
+    serials.mFirst = packedSerials & CAPTURE_RECORD_SERIAL_MASK;
+    serials.mSecond = (packedSerials >> 3) & CAPTURE_RECORD_SERIAL_MASK;
     return serials;
 }
 
@@ -219,8 +219,9 @@ void CCaptureCommandManage::HandleLinePairs() {
     if (firstPlayer == NULL || secondPlayer == NULL) {
         return;
     }
-    LinkOrClearLines(this, ownIndex, mFirstPairSerials & 7, (mFirstPairSerials >> 3) & 7, firstIndex, secondIndex,
-                     firstPlayer, secondPlayer);
+    LinkOrClearLines(this, ownIndex, mFirstPairSerials & CAPTURE_RECORD_SERIAL_MASK,
+                     (mFirstPairSerials >> 3) & CAPTURE_RECORD_SERIAL_MASK, firstIndex, secondIndex, firstPlayer,
+                     secondPlayer);
     u8 secondPairMask = (linkMask & 0xf0) >> 4;
     if (secondPairMask == 0) {
         return;
@@ -310,11 +311,11 @@ void CCaptureCommandManage::AdvanceHitSerial(s32 pokemonIndex) {
     s32 serial;
 
     record = &mPokemonRecords[pokemonIndex];
-    serial = ((record->mSerialBits >> 3) & 7) + 1;
-    if (serial == 8) {
+    serial = ((record->mSerialBits >> 3) & CAPTURE_RECORD_SERIAL_MASK) + 1;
+    if (serial == CAPTURE_RECORD_SERIAL_END) {
         serial = 1;
     }
-    record->mSerialBits &= ~0x38;
+    record->mSerialBits &= ~(CAPTURE_RECORD_SERIAL_MASK << 3);
     record->mSerialBits |= (serial * 0x8);
 }
 
@@ -337,9 +338,9 @@ BOOL CCaptureCommandManage::IsPlayerCommandTaken(s32 playerIndex) {
 
     players = GetPlayerManage()->mPlayers;
     if (players) {
-        if (players[playerIndex] &&
-            ((serial = mPlayerRecords[playerIndex].mSerialBits & 7) == players[playerIndex]->mCommandSerial ||
-             serial == 0)) {
+        if (players[playerIndex] && ((serial = mPlayerRecords[playerIndex].mSerialBits & CAPTURE_RECORD_SERIAL_MASK) ==
+                                         players[playerIndex]->mCommandSerial ||
+                                     serial == 0)) {
             return TRUE;
         }
     }
@@ -356,11 +357,11 @@ void CCaptureCommandManage::StoreCommand(void *message, s32 flag) {
 
     if (command->mCommand < CAPTURE_PLAYER_COMMAND_FIRST) {
         pokemonRecord = &mPokemonRecords[command->mTarget];
-        serial = (pokemonRecord->mSerialBits & 7) + 1;
-        if (serial == 8) {
+        serial = (pokemonRecord->mSerialBits & CAPTURE_RECORD_SERIAL_MASK) + 1;
+        if (serial == CAPTURE_RECORD_SERIAL_END) {
             serial = 1;
         }
-        pokemonRecord->mSerialBits &= ~7;
+        pokemonRecord->mSerialBits &= ~CAPTURE_RECORD_SERIAL_MASK;
         pokemonRecord->mSerialBits |= serial;
         pokemonRecord->mCommand = command->mCommand;
         for (i = 0; i < 8; i++) {
@@ -372,11 +373,11 @@ void CCaptureCommandManage::StoreCommand(void *message, s32 flag) {
         playerRecord = &mPlayerRecords[command->mTarget];
         isSingle = mContext->IsSinglePlay();
         if (isSingle || command->mCommand != CAPTURE_PLAYER_COMMAND_ASSIST_HIT) {
-            serial = (playerRecord->mSerialBits & 7) + 1;
-            if (serial == 8) {
+            serial = (playerRecord->mSerialBits & CAPTURE_RECORD_SERIAL_MASK) + 1;
+            if (serial == CAPTURE_RECORD_SERIAL_END) {
                 serial = 1;
             }
-            playerRecord->mSerialBits &= ~7;
+            playerRecord->mSerialBits &= ~CAPTURE_RECORD_SERIAL_MASK;
             playerRecord->mSerialBits |= serial;
             playerRecord->mCommand = command->mCommand;
             for (i = 0; i < 8; i++) {
@@ -384,8 +385,8 @@ void CCaptureCommandManage::StoreCommand(void *message, s32 flag) {
             }
             return;
         }
-        serial = (playerRecord->mAssistSerialBits & 3) + 1;
-        if (serial == 4) {
+        serial = (playerRecord->mAssistSerialBits & CAPTURE_RECORD_ASSIST_SERIAL_MASK) + 1;
+        if (serial == CAPTURE_RECORD_ASSIST_SERIAL_END) {
             serial = 1;
         }
         playerRecord->mAssistSerialBits = 0;

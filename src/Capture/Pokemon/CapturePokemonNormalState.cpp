@@ -41,7 +41,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
     CaptureCommandArgs args;
 
     if (record->mCommand != 0) {
-        commandSerial = record->mSerialBits & 7;
+        commandSerial = record->mSerialBits & CAPTURE_RECORD_SERIAL_MASK;
         if (mCommandSerial != commandSerial) {
             mCommandSerial = commandSerial;
             StartAction(record->mCommand, &record->mArgs);
@@ -50,7 +50,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
     } else if (!IsCaptureHost()) {
         gScreenFaders.IsFading(0);
     }
-    hitSerial = (record->mSerialBits >> 3) & 7;
+    hitSerial = (record->mSerialBits >> 3) & CAPTURE_RECORD_SERIAL_MASK;
     if (mHitSerial != hitSerial) {
         mHitSerial = hitSerial;
         hitFlags = record->mHitFlags;
@@ -58,7 +58,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
             hitCommand = (hitFlags & CAPTURE_RECORD_HIT_DAMAGE) != 0 ? CAPTURE_POKEMON_COMMAND_DAMAGE
                                                                      : CAPTURE_POKEMON_COMMAND_OTHER_DAMAGE;
             args.mHalves[0] = record->mDamage;
-            args.mBytes[2] = record->mStatusBits & 0x3f;
+            args.mBytes[2] = record->mStatusBits & CAPTURE_RECORD_STATUS_MASK;
             args.mBytes[3] = 0;
             if (gCurrentCaptureContext->IsSinglePlay()) {
                 args.mBytes[4] = record->mValue;
@@ -72,7 +72,7 @@ void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
         }
     }
     if (!IsCaptureHost()) {
-        status = record->mStatusBits & 0x3f;
+        status = record->mStatusBits & CAPTURE_RECORD_STATUS_MASK;
         if (status != 0) {
             statusByte = status & 0xff;
             if (statusByte != mStatus) {

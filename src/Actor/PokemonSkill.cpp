@@ -1698,7 +1698,7 @@ BOOL DoesSkillMoveUser(CPokemonSkill *skill) {
     struct PokemonSkillData *skillData;
 
     skillData = skill->mSkillData;
-    if (skillData && skillData->mScriptIndex == 0xa3) {
+    if (skillData && skillData->mScriptIndex == SKILL_SCRIPT_INDEX_MOVES_USER) {
         return TRUE;
     }
     return FALSE;

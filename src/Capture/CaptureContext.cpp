@@ -720,7 +720,7 @@ void CCaptureContext::SendTouchPoint(s32 frames) {
     s32 count = 1;
     struct CapturePlayerManage *manager = gCapturePlayerManage;
     if (link->mDown == 0) {
-        touch[1] = 0xff;
+        touch[1] = CAPTURE_TOUCH_NONE_Y;
     } else {
         touch[0] = link->mX;
         touch[1] = link->mY;

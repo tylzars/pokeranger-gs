@@ -39,7 +39,7 @@ BOOL CCapturePlayer::ExecCircleCommand(union CaptureCommandArgs *command) {
         comboCount = self->mComboCount;
         this->SetComboCount((u16) (comboCount + 1));
         newComboCount = self->mComboCount;
-        if (comboCount < 0x63) {
+        if (comboCount < CAPTURE_PLAYER_MAX_COMBO) {
             self->mComboCounter->ShowCount(newComboCount, FALSE);
         }
     }

@@ -51,8 +51,8 @@ void CCapturePlayer::InitResultValues() {
     s32 overflow;
 
     s32 level = mLevel;
-    if (level == 0x63) {
-        mLevelUpValues.mNewLevel = 0x63;
+    if (level == CAPTURE_PLAYER_MAX_LEVEL) {
+        mLevelUpValues.mNewLevel = CAPTURE_PLAYER_MAX_LEVEL;
         mLevelUpValues.mNewLevelPoints = 0;
         mLevelUpValues.mNewPointsNeeded = 1;
         mLevelUpValues.mPowerGain = 0;
@@ -72,7 +72,7 @@ void CCapturePlayer::InitResultValues() {
         level = (level + 1) & 0xff;
         points -= pointsNeeded;
         newRow++;
-        if (level == 0x63) {
+        if (level == CAPTURE_PLAYER_MAX_LEVEL) {
             pointsNeeded = 1;
             points = 0;
             break;
@@ -136,7 +136,7 @@ void CCapturePlayer::SkipPointCount() {
     mBarPointsFx = pointsFx;
     neededFx = mLevelUpValues.mShownPointsNeeded << 0xc;
     mLevelUpValues.mPointsBarRate = (((s64) pointsFx << 0xc) / neededFx);
-    if (mLevel == 0x63) {
+    if (mLevel == CAPTURE_PLAYER_MAX_LEVEL) {
         mLevelUpValues.mPointsBarRate = FIXED12_UNIT;
     }
 }
@@ -164,7 +164,7 @@ s32 CCapturePlayer::UpdatePointCount() {
     s32 shownNeededFx;
 
     level = mLevel;
-    if (level == 0x63) {
+    if (level == CAPTURE_PLAYER_MAX_LEVEL) {
         return CAPTURE_POINT_COUNT_DONE;
     }
     if (mEarnedPoints == 0) {

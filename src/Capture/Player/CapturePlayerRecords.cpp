@@ -36,7 +36,7 @@ s32 CCapturePlayer::WritePlayerRecord() {
     if (mDeltaState == CAPTURE_PLAYER_DELTA_IN_DELTA) {
         record->mDeltaStateBits = record->mDeltaStateBits | (mJoinPlayerIndex << 3);
     }
-    serialByte = record->mSerialBits & ~0x38;
+    serialByte = record->mSerialBits & ~(CAPTURE_RECORD_SERIAL_MASK << 3);
     record->mSerialBits = serialByte;
     record->mSerialBits = (serialByte & 0xff) | (mLineSerial << 3);
     record->mDeltaStateBits = record->mDeltaStateBits & ~CAPTURE_RECORD_DELTA_ASSIST_LEAVE;
@@ -74,14 +74,14 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     union CaptureCommandArgs argData;
 
     if (record->mCommand != 0) {
-        commandSerial = record->mSerialBits & 7;
+        commandSerial = record->mSerialBits & CAPTURE_RECORD_SERIAL_MASK;
         if (mCommandSerial != commandSerial) {
             mCommandSerial = commandSerial;
             ExecCommand(record->mCommand, &record->mArgs);
         }
     }
     if (!mContext->IsSinglePlay()) {
-        assistSerial = record->mAssistSerialBits & 3;
+        assistSerial = record->mAssistSerialBits & CAPTURE_RECORD_ASSIST_SERIAL_MASK;
         if (assistSerial == 0) {
             mAssistCommandSerial = 0;
         }
@@ -104,11 +104,11 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     }
     if (mKind != CAPTURE_PLAYER_KIND_OWN) {
         mPrevDeltaState = mDeltaState;
-        mDeltaState = record->mDeltaStateBits & 7;
+        mDeltaState = record->mDeltaStateBits & CAPTURE_RECORD_DELTA_STATE_MASK;
         prevState = mPrevDeltaState;
-        if (prevState == 1) {
+        if (prevState == CAPTURE_PLAYER_DELTA_LINE) {
             newState = mDeltaState;
-            if (newState == 2) {
+            if (newState == CAPTURE_PLAYER_DELTA_CHARGED_LINE) {
                 linkedPlayer = mLinkedPlayer;
                 if (!linkedPlayer) {
                     mStylerLine.mChargeLevel = 1;
@@ -126,7 +126,8 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
         if (mPrevDeltaState == CAPTURE_PLAYER_DELTA_IN_DELTA && mDeltaState != CAPTURE_PLAYER_DELTA_IN_DELTA) {
             LeaveDelta();
         }
-        if (mPrevDeltaState != CAPTURE_PLAYER_DELTA_NONE && mLineSerial != ((record->mSerialBits >> 3) & 7)) {
+        if (mPrevDeltaState != CAPTURE_PLAYER_DELTA_NONE &&
+            mLineSerial != ((record->mSerialBits >> 3) & CAPTURE_RECORD_SERIAL_MASK)) {
             ClearCaptureLine(this);
         }
         if ((record->mDeltaStateBits & CAPTURE_RECORD_DELTA_ASSIST_LEAVE) != 0) {

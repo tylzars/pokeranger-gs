@@ -881,7 +881,7 @@ BOOL CCaptureStylerLine::UpdateColorAndLevelFrames() {
     u32 lowChargeColorByte;
 
     self = this;
-    if (mChargeLevel == 3) {
+    if (mChargeLevel == CAPTURE_STYLER_MAX_CHARGE_LEVEL) {
         if ((gCurrentCaptureContext->mUpdateFrames & 7) == 0) {
             nextColor = mColorIndex + 1;
             nextColorByte = nextColor & 0xff;
@@ -1042,7 +1042,7 @@ void CCaptureStylerLine::SubmitDraw(IDrawableListener *listener) {
         case 2:
             DrawHighCharged();
             break;
-        case 3:
+        case CAPTURE_STYLER_MAX_CHARGE_LEVEL:
             DrawHighCharged();
             break;
         default:

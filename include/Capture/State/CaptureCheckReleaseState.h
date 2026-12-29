@@ -89,10 +89,12 @@ public:
     /* 1c */ struct CaptureIntrusionIcon *mIcons;
     /* 20 */ s32 mIconCount;
 };
-// CaptureIntrusionIcon.mState, a new array element holds 4 until it is set up
+// CaptureIntrusionIcon.mState
 #define CAPTURE_INTRUSION_ICON_HIDDEN 0
 #define CAPTURE_INTRUSION_ICON_SLIDING 1
 #define CAPTURE_INTRUSION_ICON_SHOWN 2
+// a new array element, until it is set up
+#define CAPTURE_INTRUSION_ICON_UNSET 4
 
 struct CaptureIntrusionIcon {
     void Draw();

@@ -138,7 +138,7 @@ void CCaptureIntrusionState::Draw() {
 }
 
 CaptureIntrusionIcon::CaptureIntrusionIcon() {
-    mState = 4;
+    mState = CAPTURE_INTRUSION_ICON_UNSET;
     mCommuNotice = NULL;
     mSlideFrames = 0;
     mAid = -1;

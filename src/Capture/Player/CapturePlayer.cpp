@@ -52,7 +52,7 @@ void CCapturePlayer::Init(s32 isFullInit) {
     mGaugeMax = 0;
     mSecondGaugeValue = 0;
     mSecondGaugeMax = 0;
-    mTouchPos.mY = mPrevTouchY = 0xff;
+    mTouchPos.mY = mPrevTouchY = CAPTURE_TOUCH_NONE_Y;
     mComboCount = 0;
     mLineBits = 0;
     mPower = 0xf;
@@ -769,7 +769,7 @@ void CCapturePlayer::UpdateParts(s32 frames) {
     if (mStylerLine.CLineBase::mPointCount != 0) {
         mLineBits = mLineBits | CAPTURE_PLAYER_LINE_DRAWN;
     }
-    if (mStylerLine.mChargeLevel < 3 && mChargeFrames != 0) {
+    if (mStylerLine.mChargeLevel < CAPTURE_STYLER_MAX_CHARGE_LEVEL && mChargeFrames != 0) {
         mLineBits = mLineBits | CAPTURE_PLAYER_LINE_CHARGING;
         if (mHasChargeEnvEffect != FALSE) {
             touchY = mTouchPos.mY << 0xc;
@@ -920,7 +920,7 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
                     }
                 }
             }
-            if (self->mLoopFrames < 0xe0f) {
+            if (self->mLoopFrames < CAPTURE_PLAYER_MAX_LOOP_FRAMES) {
                 self->mLoopFrames++;
             }
             if (self->mMoveDelta.LengthSquared() >= 0x40000) {
@@ -1922,18 +1922,18 @@ s32 CCapturePlayer::CheckRunawayButton() {
 }
 
 BOOL CCapturePlayer::IsTouchPressed() {
-    if (mTouchPos.mY < 0xc0 && mPrevTouchY >= 0xc0) {
+    if (mTouchPos.mY < CAPTURE_TOUCH_OFF_Y && mPrevTouchY >= CAPTURE_TOUCH_OFF_Y) {
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL CCapturePlayer::IsTouching() {
-    return mTouchPos.mY < 0xc0;
+    return mTouchPos.mY < CAPTURE_TOUCH_OFF_Y;
 }
 
 BOOL CCapturePlayer::IsTouchReleased() {
-    if (mTouchPos.mY >= 0xc0 && mPrevTouchY < 0xc0) {
+    if (mTouchPos.mY >= CAPTURE_TOUCH_OFF_Y && mPrevTouchY < CAPTURE_TOUCH_OFF_Y) {
         return TRUE;
     }
     return FALSE;
@@ -1990,9 +1990,9 @@ s32 CCapturePlayer::TryStartLine() {
     if (CanDrawLine() == FALSE) {
         return 0;
     }
-    lineSerial = (record->mSerialBits >> 3) & 7;
+    lineSerial = (record->mSerialBits >> 3) & CAPTURE_RECORD_SERIAL_MASK;
     if (mKind != CAPTURE_PLAYER_KIND_OWN) {
-        if ((record->mDeltaStateBits & 7) != CAPTURE_PLAYER_DELTA_LINE) {
+        if ((record->mDeltaStateBits & CAPTURE_RECORD_DELTA_STATE_MASK) != CAPTURE_PLAYER_DELTA_LINE) {
             return 0;
         }
         if (mLineSerial == lineSerial) {
@@ -2003,7 +2003,7 @@ s32 CCapturePlayer::TryStartLine() {
     }
     if (mKind == CAPTURE_PLAYER_KIND_OWN) {
         mLineSerial++;
-        if (mLineSerial == 8) {
+        if (mLineSerial == CAPTURE_RECORD_SERIAL_END) {
             mLineSerial = 1;
         }
     } else {
@@ -2024,7 +2024,8 @@ s32 CCapturePlayer::TryEndLine() {
         isOver = TRUE;
     }
     if (isOver == FALSE && mKind != CAPTURE_PLAYER_KIND_OWN &&
-        (otherState = commandManage->mPlayerRecords[mPlayerIndex].mDeltaStateBits & 7) != CAPTURE_PLAYER_DELTA_LINE &&
+        (otherState = commandManage->mPlayerRecords[mPlayerIndex].mDeltaStateBits & CAPTURE_RECORD_DELTA_STATE_MASK) !=
+            CAPTURE_PLAYER_DELTA_LINE &&
         otherState != CAPTURE_PLAYER_DELTA_CHARGED_LINE && otherState != CAPTURE_PLAYER_DELTA_IN_DELTA) {
         isOver = TRUE;
     }
@@ -2236,8 +2237,8 @@ s32 CCapturePlayer::HitPokemonInCircle() {
         if (hitBits != 0) {
             if (mStats.mShortestLoopFrames == 0 || mStats.mShortestLoopFrames > mLoopFrames) {
                 mStats.mShortestLoopFrames = mLoopFrames;
-                if (mStats.mShortestLoopFrames > 0xe0f) {
-                    mStats.mShortestLoopFrames = 0xe0f;
+                if (mStats.mShortestLoopFrames > CAPTURE_PLAYER_MAX_LOOP_FRAMES) {
+                    mStats.mShortestLoopFrames = CAPTURE_PLAYER_MAX_LOOP_FRAMES;
                 }
             }
             if (mStats.mHitLoopCount < 50) {
@@ -2326,8 +2327,8 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
         if (hitBits != 0) {
             if (self->mStats.mShortestLoopFrames == 0 || self->mStats.mShortestLoopFrames > self->mLoopFrames) {
                 self->mStats.mShortestLoopFrames = self->mLoopFrames;
-                if (self->mStats.mShortestLoopFrames > 0xe0f) {
-                    self->mStats.mShortestLoopFrames = 0xe0f;
+                if (self->mStats.mShortestLoopFrames > CAPTURE_PLAYER_MAX_LOOP_FRAMES) {
+                    self->mStats.mShortestLoopFrames = CAPTURE_PLAYER_MAX_LOOP_FRAMES;
                 }
             }
             if (isAllImmune) {
@@ -2431,7 +2432,7 @@ s32 CCapturePlayer::CheckBodyHit() {
     isHit = FALSE;
     pokemonManage = gCapturePokemonManage;
     commandManage = gCaptureCommandManage;
-    if (mStylerLine.mChargeLevel == 3) {
+    if (mStylerLine.mChargeLevel == CAPTURE_STYLER_MAX_CHARGE_LEVEL) {
         return isHit;
     }
     iterator.Init(pokemonManage);
@@ -2825,8 +2826,8 @@ s32 CCapturePlayer::SetComboCount(s32 count) {
     s32 maxCombo;
 
     mStylerLine.mColor = COLOR15_WHITE;
-    if (mContext->IsSinglePlay() != 0 && (mComboCount = count) > 0x63) {
-        mComboCount = 0x63;
+    if (mContext->IsSinglePlay() != 0 && (mComboCount = count) > CAPTURE_PLAYER_MAX_COMBO) {
+        mComboCount = CAPTURE_PLAYER_MAX_COMBO;
     }
     comboCount = mComboCount;
     if ((u32) comboCount >= 5) {
@@ -2838,7 +2839,7 @@ s32 CCapturePlayer::SetComboCount(s32 count) {
     if (maxCombo >= count) {
         return maxCombo;
     }
-    if ((u32) maxCombo < 0x63) {
+    if ((u32) maxCombo < CAPTURE_PLAYER_MAX_COMBO) {
         mStats.mHighestCombo = count;
     }
     return maxCombo;
@@ -3002,7 +3003,7 @@ s32 CCapturePlayer::ComputeCircleDamage(CCapturePokemon *pokemon, s32 hitKind, s
                     basePower = mPower;
                     power = basePower + (basePower << 1);
                     break;
-                case 3:
+                case CAPTURE_STYLER_MAX_CHARGE_LEVEL:
                     power = mPower << 1;
                     break;
                 default:
