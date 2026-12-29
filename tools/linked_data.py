@@ -6,7 +6,8 @@ right in the ROM reads as unmatched when a symbol ends before its padding ("tych
 the compiler made two sections of it. For a `complete` unit the linked image settles it. Its data counts as matched when, over each of its
 data ranges in delinks.txt (KINDS), which must add up to all of its data:
   - the module the link wrote holds the ROM's bytes (.bss has none), and
-  - the unit's own compiled object defines what is linked there; what no object of it covers is zero, shorter than 32 bytes and holds no
+  - the unit's own compiled object defines what is linked there (an entry of .exceptix is found by the function address it begins with: the
+    link writes the @EX@ names of these entries one entry late); what no object of it covers is zero, shorter than 32 bytes and holds no
     symbol of another unit.
 Everything else stays as objdiff counted it; a linked unit that fails is named with the reason."""
 import json
@@ -57,6 +58,12 @@ def own(obj):
     return out
 
 
+def entry_of(names, at, linked, lo):
+    """Where the entry of an exception index section was linked: the place whose first word is the address of its function."""
+    functions = {a for n in names if n.startswith("@EX@") for a in at.get(n[4:], ())}
+    return next((lo + i for i in range(0, len(linked) - 11, 12) if int.from_bytes(linked[i:i + 4], "little") in functions), None)
+
+
 def wrong(module, kind, lo, hi, mine, image, rom, built, base):
     """Why the range is not proved, or None."""
     bss = kind == ".bss" or kind == ".dtcm" and lo - base >= len(rom)   # past the bytes the ROM has for DTCM
@@ -65,7 +72,10 @@ def wrong(module, kind, lo, hi, mine, image, rom, built, base):
         return "the linked bytes are not the ROM's"
     at, got = image.at.get(module, {}), []
     for size, names in mine:
-        start = next((a - off for n, off in names.items() for a in at.get(n, ()) if lo <= a - off < hi), None)
+        if kind == ".exceptix":
+            start = entry_of(names, at, linked, lo)
+        else:
+            start = next((a - off for n, off in names.items() for a in at.get(n, ()) if lo <= a - off < hi), None)
         if start is not None:
             got.append((start, start + size))
     end = lo
