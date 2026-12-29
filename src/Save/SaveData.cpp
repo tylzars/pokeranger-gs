@@ -241,13 +241,13 @@ s32 SaveData::AddPartyPokemon(s32 pokemonId, s32 objectId, s32 party) {
     if (party < 0) {
         mapKind = gFieldMapDataManage.GetRow(GetSaveBlock()->mMapId)->mMapKind;
         switch (mapKind) {
-            case 1:
+            case MAP_KIND_UNDERSEA:
                 party = 1;
                 break;
-            case 7:
+            case MAP_KIND_PARTY_2:
                 party = 2;
                 break;
-            case 0xa:
+            case MAP_KIND_LOBBY:
                 party = 3;
                 break;
             default:
@@ -279,13 +279,13 @@ BOOL RemovePartyPokemonAt(void *save, s32 position, s32 party) {
     if (party < 0) {
         mapKind = gFieldMapDataManage.GetRow(GetSaveBlock()->mMapId)->mMapKind;
         switch (mapKind) {
-            case 1:
+            case MAP_KIND_UNDERSEA:
                 party = 1;
                 break;
-            case 7:
+            case MAP_KIND_PARTY_2:
                 party = 2;
                 break;
-            case 0xa:
+            case MAP_KIND_LOBBY:
                 party = 3;
                 break;
             default:
@@ -350,13 +350,13 @@ s32 SaveData::GetPartyCount(s32 party) {
     if (party < 0) {
         mapKind = gFieldMapDataManage.GetRow(GetSaveBlock()->mMapId)->mMapKind;
         switch (mapKind) {
-            case 1:
+            case MAP_KIND_UNDERSEA:
                 party = 1;
                 break;
-            case 7:
+            case MAP_KIND_PARTY_2:
                 party = 2;
                 break;
-            case 0xa:
+            case MAP_KIND_LOBBY:
                 party = 3;
                 break;
             default:
@@ -378,13 +378,13 @@ s32 SaveData::GetPartyPokemonId(s32 index, s32 party) {
     if (party < 0) {
         mapKind = gFieldMapDataManage.GetRow(GetSaveBlock()->mMapId)->mMapKind;
         switch (mapKind) {
-            case 1:
+            case MAP_KIND_UNDERSEA:
                 party = 1;
                 break;
-            case 7:
+            case MAP_KIND_PARTY_2:
                 party = 2;
                 break;
-            case 0xa:
+            case MAP_KIND_LOBBY:
                 party = 3;
                 break;
             default:
@@ -401,13 +401,13 @@ u32 SaveData::GetPartyObjectId(s32 index, s32 party) {
     if (party < 0) {
         mapKind = gFieldMapDataManage.GetRow(GetSaveBlock()->mMapId)->mMapKind;
         switch (mapKind) {
-            case 1:
+            case MAP_KIND_UNDERSEA:
                 party = 1;
                 break;
-            case 7:
+            case MAP_KIND_PARTY_2:
                 party = 2;
                 break;
-            case 0xa:
+            case MAP_KIND_LOBBY:
                 party = 3;
                 break;
             default:

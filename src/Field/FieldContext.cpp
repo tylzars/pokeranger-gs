@@ -677,8 +677,8 @@ void CFieldContext::AddFieldDrawables() {
         }
     }
     flagsOrMapKind = GetActiveFlags();
-    if ((flagsOrMapKind & FIELD_ACTIVE_PARTY_DRAW) != 0 && (flagsOrMapKind = mMapKind) != 6 && flagsOrMapKind != 5 &&
-        flagsOrMapKind != 0xb) {
+    if ((flagsOrMapKind & FIELD_ACTIVE_PARTY_DRAW) != 0 && (flagsOrMapKind = mMapKind) != MAP_KIND_HOUSE &&
+        flagsOrMapKind != 5 && flagsOrMapKind != MAP_KIND_SLOW_WALK) {
         SaveBlock *saveBlock = gSaveData.GetBlock();
         if (saveBlock->mIsPartyAbsorbed == FALSE && saveBlock->mIsPartyHidden == FALSE) {
             gFieldPartyManage.Draw();
@@ -773,11 +773,11 @@ struct CFieldContext;
 
 static inline s32 GetMapKindParty(s32 mapKind) {
     switch (mapKind) {
-        case 1:
+        case MAP_KIND_UNDERSEA:
             return 1;
-        case 7:
+        case MAP_KIND_PARTY_2:
             return 2;
-        case 0xa:
+        case MAP_KIND_LOBBY:
             return 3;
     }
     return 0;
@@ -825,9 +825,9 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
             newMapKind = params->mMapKind;
             partnerId = -1;
             switch (newMapKind) {
-                case 1:
+                case MAP_KIND_UNDERSEA:
                     break;
-                case 0xa:
+                case MAP_KIND_LOBBY:
                     partnerId = gSaveData.GetMultiPartnerPokemonId();
                     break;
                 default:
@@ -836,13 +836,13 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
             }
             partyMapKind = params->mMapKind;
             switch (partyMapKind) {
-                case 1:
+                case MAP_KIND_UNDERSEA:
                     party = 1;
                     break;
-                case 7:
+                case MAP_KIND_PARTY_2:
                     party = 2;
                     break;
-                case 0xa:
+                case MAP_KIND_LOBBY:
                     party = 3;
                     break;
                 default:
@@ -1052,7 +1052,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     fixedX = params->mStartX << 12;
     position.mX = fixedX;
     position.mY = fixedY;
-    if (params->mStartPointNumber >= 0 && params->mStartPointNumber < 9) {
+    if (params->mStartPointNumber >= 0 && params->mStartPointNumber < FIELD_START_POINT_COUNT) {
         CMapPlacementDataLayerActor *startLayer =
             (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_START_POINT);
         BOOL isStartFound = FALSE;
@@ -1075,7 +1075,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     }
     GetPlayer(-1)->SetPosition(&position);
     GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
-    if (params->mStartPointNumber < 0 || params->mStartPointNumber >= 9) {
+    if (params->mStartPointNumber < 0 || params->mStartPointNumber >= FIELD_START_POINT_COUNT) {
         GetPlayer(-1)->SetFacingAngle(params->mFacingAngle);
     }
     mMap.LoadMap(params->mMapLetterIndex, params->mMapNumber, params->mMapSubNumber, position.mX >> 12,
@@ -1225,7 +1225,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                     mEffectManage.SetUpdating(spotEffect, 0);
                     mEffectManage.SetDrawing(spotEffect, 0);
                 }
-                if (objectEntry->mParamIndex == 0x94) {
+                if (objectEntry->mParamIndex == TARGET_PARAM_INDEX_ALWAYS_DRAWN) {
                     targetObject->mFieldFlags |= FIELD_ACTOR_ALWAYS_DRAWN;
                 }
             }
@@ -2523,9 +2523,9 @@ void CFieldContext::LoadPartyForMapKind() {
 
     mapKind = mMapKind;
     partnerId = -1;
-    if (mapKind != 1) {
+    if (mapKind != MAP_KIND_UNDERSEA) {
         switch (mapKind) {
-            case 0xa:
+            case MAP_KIND_LOBBY:
                 partnerId = gSaveData.GetMultiPartnerPokemonId();
                 break;
             default:
@@ -2535,13 +2535,13 @@ void CFieldContext::LoadPartyForMapKind() {
     }
     partyMapKind = mMapKind;
     switch (partyMapKind) {
-        case 1:
+        case MAP_KIND_UNDERSEA:
             party = 1;
             break;
-        case 7:
+        case MAP_KIND_PARTY_2:
             party = 2;
             break;
-        case 0xa:
+        case MAP_KIND_LOBBY:
             party = 3;
             break;
         default:
@@ -2562,9 +2562,9 @@ void CFieldContext::StartPartyLoad() {
     }
     mapKind = mMapKind;
     partnerId = -1;
-    if (mapKind != 1) {
+    if (mapKind != MAP_KIND_UNDERSEA) {
         switch (mapKind) {
-            case 0xa:
+            case MAP_KIND_LOBBY:
                 partnerId = gSaveData.GetMultiPartnerPokemonId();
                 break;
             default:
@@ -2577,12 +2577,12 @@ void CFieldContext::StartPartyLoad() {
     mPartyLoadIndex = 0;
     partyMapKind = mMapKind;
     switch (partyMapKind) {
-        case 1:
+        case MAP_KIND_UNDERSEA:
             break;
-        case 7:
+        case MAP_KIND_PARTY_2:
             party = 2;
             break;
-        case 0xa:
+        case MAP_KIND_LOBBY:
             party = 3;
             break;
         default:

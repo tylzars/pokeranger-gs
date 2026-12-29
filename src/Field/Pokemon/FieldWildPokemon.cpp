@@ -48,7 +48,7 @@ void CFieldWildPokemon::ApplyPokeParam() {
     CActor *child;
 
     mMoveSpeed = mPokeParam->mMoveSpeed;
-    if (mPokeParam->mSecondBehavior != 5) {
+    if (mPokeParam->mSecondBehavior != POKE_PARAM_SECOND_BEHAVIOR_SPLASHES) {
         return;
     }
     child = &mShadow;
@@ -483,7 +483,7 @@ void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
             mMover.mMoveFrameCount = 0;
             mActionStep = POKEMON_STEP_START;
             mStepTimer = mPokeParam->mStartFrameCount;
-            if (mPokeParam->mSecondBehavior == 5) {
+            if (mPokeParam->mSecondBehavior == POKE_PARAM_SECOND_BEHAVIOR_SPLASHES) {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
                 effectParams.mEffectId = ENV_EFFECT_POKEMON_JUMP_SPLASH;
                 Vec2 *position = GetPosition();
@@ -585,7 +585,7 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             mMover.HoldPosition();
             mActionStep = POKEMON_STEP_END;
             mStepTimer = mPokeParam->mEndFrameCount;
-            if (mPokeParam->mSecondBehavior == 5) {
+            if (mPokeParam->mSecondBehavior == POKE_PARAM_SECOND_BEHAVIOR_SPLASHES) {
                 EnvEffectParams effectParams;
                 effectParams.mEffectId = ENV_EFFECT_POKEMON_JUMP_SPLASH;
                 Vec2 *position = GetPosition();
@@ -605,7 +605,7 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             mMover.HoldPosition();
             mActionStep = POKEMON_STEP_END;
             mStepTimer = mPokeParam->mEndFrameCount;
-            if (mPokeParam->mSecondBehavior == 5) {
+            if (mPokeParam->mSecondBehavior == POKE_PARAM_SECOND_BEHAVIOR_SPLASHES) {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
                 effectParams.mEffectId = ENV_EFFECT_POKEMON_JUMP_SPLASH;
                 Vec2 *landPosition = GetPosition();

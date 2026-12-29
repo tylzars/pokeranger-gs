@@ -5,11 +5,11 @@
 
 static inline s32 GetMapKindParty(s32 mapKind) {
     switch (mapKind) {
-        case 1:
+        case MAP_KIND_UNDERSEA:
             return 1;
-        case 7:
+        case MAP_KIND_PARTY_2:
             return 2;
-        case 0xa:
+        case MAP_KIND_LOBBY:
             return 3;
         default:
             return 0;
@@ -96,13 +96,13 @@ s32 CCaptureToFieldSceneP::Update() {
         mapKind = captureData->mSetup.mMapKind;
         for (position = 6; position >= 0; position--) {
             switch (mapKind) {
-                case 1:
+                case MAP_KIND_UNDERSEA:
                     party = 1;
                     break;
-                case 7:
+                case MAP_KIND_PARTY_2:
                     party = 2;
                     break;
-                case 0xa:
+                case MAP_KIND_LOBBY:
                     party = 3;
                     break;
                 default:

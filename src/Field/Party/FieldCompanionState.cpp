@@ -223,13 +223,13 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
         if (nextStateId == FIELD_STATE_NONE) {
             mapKind = context->mMapKind;
             switch (mapKind) {
-                case 1:
+                case MAP_KIND_UNDERSEA:
                     mapGroup = 1;
                     break;
-                case 7:
+                case MAP_KIND_PARTY_2:
                     mapGroup = 2;
                     break;
-                case 0xa:
+                case MAP_KIND_LOBBY:
                     mapGroup = 3;
                     break;
                 default:

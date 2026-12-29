@@ -56,15 +56,19 @@ struct MapActorPlacement {
     /* 1c */ u16 mThirdBehaviorWeight;
 };
 
-// mMapKind of a field map. Kind 5 is tested but no map has it; 7 has a party list of its own; 2 to 4 are caves, ruins,
-// ships and boss rooms and are never tested.
+// mMapKind of a field map. Kind 5 is tested but no map has it; 2 to 4 are caves, ruins, ships and boss rooms; only
+// the teleport menu tests 2 and 3.
 #define MAP_KIND_OUTDOORS 0
 #define MAP_KIND_UNDERSEA 1
 #define MAP_KIND_HOUSE 6
+// a map with the saved party list 2; MAP_KIND_UNDERSEA has list 1, MAP_KIND_LOBBY list 3
+#define MAP_KIND_PARTY_2 7
 #define MAP_KIND_LOBBY 10
 #define MAP_KIND_SLOW_WALK 11
 // CFieldContext.mMapKind before the first map is entered
 #define MAP_KIND_NONE 0xffff
+// FieldMapParams.mStartPointNumber: a number below this names a start point of the map
+#define FIELD_START_POINT_COUNT 9
 // Rows of the field map table the code names itself: the places of the region map, and the lobby before and after
 // quest 23.
 #define MAP_ID_COCONA_VILLAGE 12
@@ -94,7 +98,7 @@ struct FieldMapDataRow {
         switch (mMapKind) {
             case MAP_KIND_UNDERSEA:
                 return 1;
-            case 7:
+            case MAP_KIND_PARTY_2:
                 return 2;
             case MAP_KIND_LOBBY:
                 return 3;

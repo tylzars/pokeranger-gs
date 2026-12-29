@@ -56,10 +56,10 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     mapKind = context->mMapKind;
     usesExtraValues = FALSE;
     showsPartner = FALSE;
-    if (IsDifferent(mapKind, 1) && gSaveData.GetBlock()->mShowsPartner) {
+    if (IsDifferent(mapKind, MAP_KIND_UNDERSEA) && gSaveData.GetBlock()->mShowsPartner) {
         showsPartner = TRUE;
     }
-    if (showsPartner && IsDifferent(mapKind, 10)) {
+    if (showsPartner && IsDifferent(mapKind, MAP_KIND_LOBBY)) {
         usesExtraValues = TRUE;
     }
     setup->mUsesPartner = usesExtraValues;
@@ -76,7 +76,7 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
         case MAP_KIND_UNDERSEA:
             partyIndex = 1;
             break;
-        case 7:
+        case MAP_KIND_PARTY_2:
             partyIndex = 2;
             break;
         case MAP_KIND_LOBBY:

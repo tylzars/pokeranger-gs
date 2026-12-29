@@ -10,6 +10,8 @@ struct Vec2;
 
 // CFieldTargetObject::mParamIndex: the parameter row of the treasure box of a multiplayer quest
 #define TARGET_PARAM_INDEX_TREASURE_BOX 0x10c
+// CFieldTargetObject::mParamIndex: a target object that is drawn at all times
+#define TARGET_PARAM_INDEX_ALWAYS_DRAWN 0x94
 
 // CFieldTargetObject::mState (SetState, IsOnState), also of the derived classes that keep this SetState
 #define TARGET_STATE_UNSET -1

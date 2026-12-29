@@ -44,6 +44,8 @@ struct BrowserNameOrderRow;
 #define POKEMON_ID_PIPLUP 0x2a4
 #define POKEMON_ID_DEOXYS 0x301
 #define POKEMON_ID_NONE 0xffff
+// PokeParam.mSecondBehavior: the Pokemon has no shadow and splashes where it jumps
+#define POKE_PARAM_SECOND_BEHAVIOR_SPLASHES 5
 struct PokeParam {
     /* 00 */ s32 mActorNumber;
     /* 04 */ s32 mMoveSpeed;
