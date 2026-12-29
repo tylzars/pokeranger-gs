@@ -7,6 +7,8 @@
 #include "Capture/CaptureBuffers.h"
 #include "Capture/Assist/CapturePichuSupportBigIconBounce.h"
 #include "Capture/Assist/PokeAssistTable.h"
+#include "Capture/Assist/PartyAssistMenuItem.h"
+#include "System/types.h"
 
 // The members of CCapturePlayer that the level up screen reads.
 struct CaptureLevelUpValues {
@@ -316,3 +318,18 @@ struct PokeAssistData {
 };
 
 extern s32 gComboDamageRates[];
+
+struct PartyAssistMenu;
+
+extern struct PartyAssistMenu gPartyAssistMenu;
+
+void ClearCaptureLine(CCapturePlayer *player);
+struct PartyAssistMenu *GetPartyMenu(void *unused);
+
+BOOL IsPartyAssistAttacking(CCapturePlayer *player);
+
+struct CaptureDeltaManage;
+
+BOOL IsHitCheckSkipped(void);
+
+extern struct CapturePlayerManage *gCapturePlayerManage;

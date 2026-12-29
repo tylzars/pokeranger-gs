@@ -5,7 +5,7 @@
 #include "geometry_engine_reset_and_state.h"
 #include "Graphics/BgPriority.h"
 #include "Script/SkillAndSaveSyscalls.h"
-#include "ov002/code_0210e584.h"
+#include "Commu/Field/CommuContext.h"
 #include "Commu/Field/CommuWaitingRoomState.h"
 #include "gx_inlines.h"
 #include "Commu/Field/CommuWaitingRoomContext.h"

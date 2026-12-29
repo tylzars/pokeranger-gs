@@ -1,4 +1,4 @@
-#include "ov002/code_020d4f3c.h"
+#include "Field/FieldButtonManage.h"
 #include "Field/Party/FieldFollowTrail.h"
 #include "Field/Pokemon/FieldWildPokemonManage.h"
 #include "Graphics/DLChainProcessorRelease.h"

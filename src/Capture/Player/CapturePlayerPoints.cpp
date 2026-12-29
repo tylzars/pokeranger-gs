@@ -1,5 +1,5 @@
 #include "Capture/Player/CapturePlayer.h"
-#include "main/code_0205d0e8.h"
+#include "Save/SaveData.h"
 
 void CCapturePlayer::OnPokemonCaptured(CCapturePokemon *pokemon) {
     u32 chargeLevel;

@@ -1,5 +1,5 @@
 #include "geometry_engine_reset_and_state.h"
-#include "code_02075988.h"
+#include "background_screen_and_character_loading.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "geometry_render_state.h"
 #include "mi_memory.h"

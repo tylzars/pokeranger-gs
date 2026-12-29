@@ -3,7 +3,7 @@
 #include "EnvEffect/EnvEffectStormSmoke.h"
 #include "EnvEffect/EnvEffectStormEdge.h"
 #include "g3_inlines.h"
-#include "main/code_0203271c.h"
+#include "EnvEffect/EnvEffectGimickStorm.h"
 #include "matrix_4x3_vector_multiply.h"
 #include "Commu/CommuAreaChangeScene.h"
 #include "mi_dma_itcm.h"

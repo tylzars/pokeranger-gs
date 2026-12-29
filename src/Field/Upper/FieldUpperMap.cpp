@@ -3,7 +3,7 @@
 #include "background_screen_and_character_addresses.h"
 #include "Graphics/DisplaySystem.h"
 #include "vram_transfer_task_register_and_run.h"
-#include "main/code_0200910c.h"
+#include "Message/MessageFileData.h"
 #include "cache_flush_and_invalidate.h"
 #include "game_files.h"
 

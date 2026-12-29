@@ -17,7 +17,6 @@
 #include "ov004/message_box.h"
 #include "address_check.h"
 #include "background_screen_and_character_loading.h"
-#include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "cpu_byte_fill_copy.h"
 #include "memory_copy_fill_and_search.h"

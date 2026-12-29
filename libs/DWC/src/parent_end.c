@@ -1,6 +1,6 @@
 #include "wireless_end_parent_and_scan.h"
-#include "ov027/code_020d57fc.h"
-#include "main/code_02049d20.h"
+#include "parent_and_child_end.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 s32 WhEndParent(void) {
     s32 result;

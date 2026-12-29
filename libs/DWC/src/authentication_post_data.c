@@ -7,7 +7,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "wifi_stack_bridge.h"
 #include "cache_flush_and_invalidate.h"
-#include "ov004/code_02275b70.h"
+#include "ov004/dwc_inet.h"
 #include "authentication_post_data.h"
 #include "number_parse_and_decimal_digits.h"
 #include "http_connection.h"

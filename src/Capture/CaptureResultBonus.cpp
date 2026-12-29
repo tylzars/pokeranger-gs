@@ -1,7 +1,5 @@
 #include "Capture/Player/CapturePlayer.h"
-#include "main/code_0205d0e8.h"
-#include "ov003/code_021198c8.h"
-#include "main/code_0205c000.h"
+#include "Save/SaveData.h"
 
 // Points of each result bonus, by bonus id.
 s32 gResultBonusPoints[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8, 9,

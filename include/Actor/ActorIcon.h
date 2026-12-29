@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Actor/Actor.h"
+#include "System/unk_plain_types.h"
 
 // CActorIcon.mKind and CSkyActorIcon.mKind: the pictures, then the first kind of each of the three looks of a number
 #define ACTOR_ICON_RISING_SWAY 0
@@ -66,4 +67,8 @@ public:
     /* 3cc */ s32 mHeight;
     /* 3d0 */ s32 mUnused3D0;
     /* 3d4 */ s32 mShownFrames;
+};
+
+struct IconHeightTable {
+    /* 00 */ s32 mHeights[10];
 };

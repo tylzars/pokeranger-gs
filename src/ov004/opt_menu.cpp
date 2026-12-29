@@ -19,7 +19,6 @@
 #include "cache_flush_and_invalidate.h"
 #include "fixed_hardware_divide.h"
 #include "background_screen_and_character_loading.h"
-#include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "cpu_byte_fill_copy.h"
 #include "gx_inlines.h"

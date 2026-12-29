@@ -1,6 +1,6 @@
 #include "Script/TutorialSyscalls.h"
 #include "Script/TutorialManage.h"
-#include "main/code_0201c000.h"
+#include "Message/MessageWindow.h"
 
 CTutorialObject *GetTutorialObject(s32 objectId) {
     return gTutorialManage.GetObject(objectId);

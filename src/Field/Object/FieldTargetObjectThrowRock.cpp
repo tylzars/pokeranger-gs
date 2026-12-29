@@ -1,5 +1,5 @@
 #include "Field/Object/FieldTargetObjectThrowRockMagmaSpout.h"
-#include "ov002/code_020d6408.h"
+#include "Field/FieldCollisionLists.h"
 #include "Field/Map/FieldMapCollision.h"
 #include "System/VectorMath.h"
 #include "sound_ids.h"

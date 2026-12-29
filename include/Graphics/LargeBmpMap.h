@@ -14,7 +14,7 @@ extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt, s32 opt);
 struct CLargeBmpMapBase;
 struct LargeBmpMapObject;
 #include "Graphics/ObjFiles.h"
-#include "main/code_0200910c.h"
+#include "Message/MessageFileData.h"
 #include "System/NitroStartUp.h"
 
 struct AcfHeader;

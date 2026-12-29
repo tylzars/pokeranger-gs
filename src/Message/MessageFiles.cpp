@@ -1,4 +1,4 @@
-#include "main/code_0200910c.h"
+#include "Message/MessageFileData.h"
 #include "vram_transfer_queue.h"
 
 MessageFiles gMessageFiles;

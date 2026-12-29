@@ -11,7 +11,7 @@
 #include "wireless_dcf_requests.h"
 #include "wireless_reset.h"
 #include "set_bit_count.h"
-#include "code_022ab1a8.h"
+#include "count_leading_zero_bits.h"
 #include "close_network.h"
 
 void WcmWmcbCommon(struct WirelessMessage *callback) {

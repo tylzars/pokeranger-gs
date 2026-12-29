@@ -3,6 +3,8 @@
 #include "System/unk_plain_types.h"
 #include "Actor/Mover.h"
 #include "Field/Map/MapPlacementData.h"
+#include "Field/FieldCollisionLists.h"
+#include "Field/Map/MapPlacementDataLayerEventRect.h"
 
 class CMapPlacementDataLayerActor;
 struct SpotOffset;

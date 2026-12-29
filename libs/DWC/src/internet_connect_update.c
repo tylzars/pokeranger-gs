@@ -3,7 +3,7 @@
 #include "wireless_connection_manager.h"
 #include "mi_memory.h"
 #include "auth_server_set.h"
-#include "ov004/code_02275b70.h"
+#include "ov004/dwc_inet.h"
 #include "ov004/inet_heap.h"
 #include "command_table_release.h"
 #include "ov004/application.h"

@@ -5,7 +5,6 @@
 #include "Capture/Player/CaptureDeltaManage.h"
 #include "Capture/Player/CapturePlayer.h"
 #include "Capture/Player/CaptureStylerLine.h"
-#include "ov003/code_021198c8.h"
 #include "Scene/SceneIdMethods.h"
 #include "sound_ids.h"
 

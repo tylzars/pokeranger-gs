@@ -1,5 +1,5 @@
 #include "Field/Object/FieldTargetObjectFalls.h"
-#include "ov002/code_020d1cec.h"
+#include "Field/CaptureToFieldCreator.h"
 #include "actor_anims.h"
 
 s32 gTreasureEffectSeqArcs[7] = {0x1ee, 0x1f0, 0x1f1, 0x1ef, 0x1ec, 0x1ed, 0x1eb};

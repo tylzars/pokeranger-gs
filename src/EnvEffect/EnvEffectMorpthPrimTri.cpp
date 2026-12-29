@@ -2,7 +2,7 @@
 #include "EnvEffect/EnvEffectAnims.h"
 #include "mi_dma_itcm.h"
 #include "Graphics/DLChainProcessorRelease.h"
-#include "main/code_0203c224.h"
+#include "EnvEffect/EnvEffectRoar.h"
 #include "command_list_vertex_commands.h"
 #include "command_list_polygon_commands.h"
 #include "EnvEffect/EnvEffectMorpthPrimTri.h"

@@ -13,7 +13,7 @@
 #include "sprintf_to_buffer.h"
 #include "gx_inlines.h"
 #include "g3_inlines.h"
-#include "main/code_0201c000.h"
+#include "Message/MessageWindow.h"
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"

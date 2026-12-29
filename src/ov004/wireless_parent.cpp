@@ -14,7 +14,7 @@
 #include "wireless_measure_channel_request.h"
 #include "low_entropy_data_and_halt.h"
 #include "power_management_commands.h"
-#include "main/code_0204a018.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 WhPrintFunction gWhPrintFunction;
 

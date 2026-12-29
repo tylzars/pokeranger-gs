@@ -4,7 +4,7 @@
 #include "Graphics/DisplaySystem.h"
 #include "Scene/SceneIdMethods.h"
 #include "Param/ParamRows.h"
-#include "main/code_02060010.h"
+#include "Menu/PokemonDetail.h"
 #include "gx_inlines.h"
 #include "sprintf_to_buffer.h"
 #include "Scene/scene_ids.h"

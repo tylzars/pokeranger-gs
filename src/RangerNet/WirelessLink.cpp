@@ -1,7 +1,7 @@
 #include "wireless_command_messaging.h"
 #include "wireless_role_and_tables.h"
 #include "connection_aid.h"
-#include "ov027/code_020da180.h"
+#include "RangerNet/LinkMembers.h"
 #include "RangerNet/WirelessLink.h"
 
 struct LinkParentParameterBuffer gLinkParentParameter

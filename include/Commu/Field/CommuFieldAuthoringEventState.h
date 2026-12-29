@@ -2,7 +2,7 @@
 
 #include "System/unk_plain_types.h"
 #include "text_canvas_string_and_align.h"
-#include "ov002/code_020d2f50.h"
+#include "Field/FieldScene.h"
 #include "Script/TutorialSyscalls.h"
 #include "System/geometry.h"
 #include "Graphics/Drawable.h"

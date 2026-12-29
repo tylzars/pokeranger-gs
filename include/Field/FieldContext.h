@@ -11,7 +11,7 @@
 class CActorEffect;
 #include "command_list_builder.h"
 #include "Graphics/Renderer.h"
-#include "main/code_02052d68.h"
+#include "Actor/PokemonSkillScript.h"
 #include "Field/State/FieldState.h"
 #include "Scene/scene_ids.h"
 class CMapPlacementDataLayerBase;

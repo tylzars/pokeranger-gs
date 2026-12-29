@@ -2,7 +2,7 @@
 
 #include "tick_counter_timer_reservation.h"
 #include "System/unk_plain_types.h"
-#include "main/code_02006cf8.h"
+#include "Message/OBJText.h"
 #include "Actor/ActorDataCreate.h"
 #include "Commu/Capture/CommuCaptureContext.h"
 

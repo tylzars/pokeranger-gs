@@ -10,7 +10,7 @@
 #include "crc16_and_bit_count.h"
 #include "cache_flush_and_invalidate.h"
 #include "cpu_byte_fill_copy.h"
-#include "ov004/code_02275b70.h"
+#include "ov004/dwc_inet.h"
 #include "wireless_connection_manager.h"
 #include "error_set_and_memory_alloc.h"
 #include "access_point_disconnect.h"

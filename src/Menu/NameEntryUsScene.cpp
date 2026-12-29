@@ -3,7 +3,6 @@
 #include "graphics_hardware_startup.h"
 #include "Graphics/BgPriority.h"
 #include "Graphics/DisplaySystem.h"
-#include "ov021/code_020d0be4.h"
 #include "Scene/SceneIdMethods.h"
 #include "gx_inlines.h"
 #include "background_screen_and_character_addresses.h"

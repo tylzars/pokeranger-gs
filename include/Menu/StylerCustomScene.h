@@ -131,7 +131,7 @@ public:
 };
 
 #include "System/SoundManager.h"
-#include "main/code_0205c000.h"
+#include "Save/SaveData.h"
 
 struct StatIncreaseTable;
 

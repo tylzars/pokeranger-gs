@@ -3,7 +3,7 @@
 #include "Graphics/DisplaySystem.h"
 #include "System/VectorMath.h"
 #include "cpu_byte_fill_copy.h"
-#include "code_02079fa8.h"
+#include "lz_uncompress.h"
 #include "Actor/ActorDataRelease.h"
 #include "Actor/DLCells.h"
 #include "main/alloc_memory.h"

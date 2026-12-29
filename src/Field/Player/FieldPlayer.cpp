@@ -6,7 +6,7 @@
 #include "Field/Party/FieldPartyManage.h"
 #include "Commu/Field/CommuPlayer.h"
 #include "fx_mtx44.h"
-#include "ov002/code_020d4140.h"
+#include "Field/FieldGlobals.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
 #include "game_files.h"

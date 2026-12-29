@@ -9,7 +9,7 @@
 #include "System/VectorMath.h"
 #include "Save/BackupTwoStageSave.h"
 #include "System/OSLockId.h"
-#include "main/code_0205c000.h"
+#include "Save/SaveData.h"
 #include "lock_id_allocate.h"
 
 BOOL gBackupIdentified;

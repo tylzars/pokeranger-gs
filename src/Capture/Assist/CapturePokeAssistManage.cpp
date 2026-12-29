@@ -1,6 +1,6 @@
 #include "Capture/Player/CapturePlayer.h"
 #include "Script/MessageSyscalls.h"
-#include "main/code_02059f14.h"
+#include "Actor/PlayerGauge.h"
 
 CapturePokeAssistManage::CapturePokeAssistManage() {
 

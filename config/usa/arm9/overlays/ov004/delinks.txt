@@ -1494,7 +1494,7 @@ libs/CPS/src/big_square.c:
     .text       start:0x022a95a0 end:0x022a96e0
 
 // provisional: file name and boundaries
-libs/CPS/src/code_02052ec4.s:
+libs/CPS/src/trial_division_digits.s:
     complete
     .text       start:0x022a96e0 end:0x022a9720
 
@@ -1568,7 +1568,7 @@ libs/NitroWiFi/src/set_bit_count.s:
     .text       start:0x022ab17c end:0x022ab1a8
 
 // provisional: file name and boundaries
-libs/NitroWiFi/src/code_022ab1a8.s:
+libs/NitroWiFi/src/count_leading_zero_bits.s:
     complete
     .text       start:0x022ab1a8 end:0x022ab1b0
 

@@ -3,6 +3,7 @@
 #include "System/unk_plain_types.h"
 #include "Actor/Actor.h"
 #include "Field/Map/PlayerMapLocation.h"
+#include "System/types.h"
 
 struct NumberActors {
     NumberActors() {}
@@ -179,3 +180,7 @@ struct CPlayerGauge {
     /* 2b54 */ CActorEffect mValueEffect;
     /* 2dc0 */ struct ActorData *mValueEffectData;
 };
+
+struct CPlayerGauge;
+
+void SetSecondGaugeValue(struct CPlayerGauge *gauge, s32 value);

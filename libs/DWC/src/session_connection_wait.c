@@ -2,11 +2,11 @@
 
 struct SessionOpenData;
 #include "session_update.h"
-#include "ov027/code_020d325c.h"
+#include "data_transfer_and_relay.h"
 #include "link_work_create.h"
-#include "ov027/code_020d0d58.h"
+#include "command_handlers_and_sizes.h"
 #include "received_commands.h"
-#include "ov027/code_020d26dc.h"
+#include "work_create.h"
 
 void WaitSessionConnection(void) {
     if (IsAidConnected(GetOwnAid()) != 0) {

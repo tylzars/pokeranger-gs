@@ -1,4 +1,4 @@
-#include "ov003/code_02116654.h"
+#include "Sky/SkyCaptureContext.h"
 #include "Sky/SkyCapturePokemon.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"

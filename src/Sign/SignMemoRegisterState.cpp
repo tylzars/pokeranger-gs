@@ -5,7 +5,7 @@
 #include "gx_inlines.h"
 #include "System/TouchPanel.h"
 #include "System/KeyInput.h"
-#include "main/code_0201c000.h"
+#include "Message/MessageWindow.h"
 #include "cache_flush_and_invalidate.h"
 #include "processor_copy_and_fill_loops.h"
 #include "message_files.h"

@@ -3,9 +3,8 @@
 #include "card_rom_backup_access.h"
 #include "card_command_type.h"
 #include "card_backup_identify_and_wait.h"
-#include "main/code_02004774.h"
-#include "card_backup_size_getters.h"
 #include "Save/BackupManager.h"
+#include "card_backup_size_getters.h"
 
 s32 BackupManager::UpdateTwoStageSave() {
     s32 result = BACKUP_RESULT_BUSY;

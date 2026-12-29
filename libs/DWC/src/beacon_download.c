@@ -2,8 +2,8 @@
 #include "processor_copy_and_fill_loops.h"
 #include "beacon_search_state.h"
 #include "beacon_radio_stop.h"
-#include "ov027/code_020d00c0_ov027.h"
-#include "main/code_02049d20.h"
+#include "beacon_scan.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void ReceiveBeaconResetReply(struct WirelessMessage *message) {
     if (message->mResultCode != 0) {

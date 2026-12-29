@@ -1,5 +1,4 @@
 #include "Capture/Player/CapturePlayer.h"
-#include "ov003/code_020dfa94.h"
 #include "Capture/Assist/CapturePartyAssist.h"
 #include "sound_ids.h"
 #include "actor_anims.h"

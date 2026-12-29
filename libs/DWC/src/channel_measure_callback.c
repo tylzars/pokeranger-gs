@@ -1,6 +1,6 @@
 #include "channel_measure_callback.h"
-#include "ov027/code_020d57fc.h"
-#include "main/code_02049d20.h"
+#include "parent_and_child_end.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void MeasureChannelCallback(struct WirelessMessage *message) {
     u16 channel;

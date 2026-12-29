@@ -24,7 +24,7 @@
 #include "ov004/sub_screen_message.h"
 #include "ov004/ap_list_message_close.h"
 #include "fixed_hardware_divide.h"
-#include "code_02075988.h"
+#include "background_screen_and_character_loading.h"
 #include "cpu_byte_fill_copy.h"
 #include "gx_inlines.h"
 #include "ov004/sound_seqs.h"

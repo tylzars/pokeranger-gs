@@ -8,7 +8,7 @@
 #include "Sky/State/SkyStates.h"
 #include "Param/ParamRows.h"
 #include "System/VectorMath.h"
-#include "ov003/code_021198c8.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"

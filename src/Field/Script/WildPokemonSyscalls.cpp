@@ -3,7 +3,7 @@
 #include "fixed_vector_math.h"
 #include "System/VectorMath.h"
 #include "Field/Script/TargetClearSyscalls.h"
-#include "ov002/code_020d6408.h"
+#include "Field/FieldCollisionLists.h"
 #include "actor_anims.h"
 
 ScriptSyscallFunc gWildPokemonSyscalls[90] = {

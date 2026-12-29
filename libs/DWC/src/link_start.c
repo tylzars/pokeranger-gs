@@ -6,7 +6,7 @@
 #include "shutdown_and_state_queries.h"
 #include "parent_connect.h"
 #include "channel_decide_and_work_alloc.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void LinkWmIndicationCallback(struct WirelessMessage *message) {
     if (message->mState == WIRELESS_STATE_EVENT_FORWARD_FIRST && gLinkState.mWork != 0) {

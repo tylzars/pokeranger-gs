@@ -38,3 +38,9 @@ extern const struct SkyAnimStep gSkyPlayerAnimSequence4[3];
 extern const struct SkyAnimStep gSkyPlayerAnimSequence3[4];
 extern const struct SkyAnimStep *gSkyPlayerAnimSequences[11];
 extern const struct SkyAnimStep *gSkyVariantAnimSequences[11];
+
+class CSkyPlayer;
+struct SkyCamera;
+class CActorDataManage;
+
+void InitSkyPlayer(CSkyPlayer *actor, SkyCamera *camera, CActorDataManage *actorDataManage);

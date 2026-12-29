@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ov004/download_file_info.h"
+#include "System/NitroStartUp.h"
 
 class RangerNetConfirmButton;
 class RangerNetInfoPanel;
@@ -147,3 +148,16 @@ extern const s32 gRangerNetSlotSubtitleMessages[];
 extern const s32 gRangerNetSlotTitleMessages[];
 extern const s32 gRangerNetSlotTextMessages[];
 extern const s32 gRangerNetSlotObjFileIds[];
+
+void MissionDownloadCallback(s32 requestType, s32 error, s32 returnCode);
+void MissionDownloadEndCallback(void);
+BOOL IsDownloadRequestDone();
+
+extern "C" {}
+
+struct MissionDownloadFlags {
+    /* 0 */ BOOL mError;
+    /* 4 */ BOOL mEndDone;
+    /* 8 */ BOOL mRequestDone;
+};
+extern struct MissionDownloadFlags gMissionDownloadFlags;

@@ -8,7 +8,7 @@
 #include "Field/Script/WildPokemonSyscalls.h"
 #include "Scene/scene_ids.h"
 #include "Commu/CommuScene.h"
-#include "ov002/code_020d6408.h"
+#include "Field/FieldCollisionLists.h"
 #include "env_effect_ids.h"
 
 ScriptSyscallFunc gSyscallPage4[78] = {

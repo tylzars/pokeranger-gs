@@ -1,5 +1,5 @@
 #include "Capture/Upper/CaptureUpperPokemonScreen.h"
-#include "main/code_02060010.h"
+#include "Menu/PokemonDetail.h"
 
 #pragma opt_strength_reduction off
 

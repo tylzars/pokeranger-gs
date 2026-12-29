@@ -3,7 +3,7 @@
 #include "Capture/Assist/CapturePartyAssist.h"
 #include "Capture/Assist/CapturePartyAssistAct.h"
 #include "Capture/Assist/PartyAssistMenuItem.h"
-#include "ov003/code_020f06f8.h"
+#include "Capture/CaptureBuffers.h"
 #include "fx_mtx44.h"
 #include "sound_ids.h"
 #include "game_files.h"

@@ -1,7 +1,7 @@
 #include "channel_decide_and_work_alloc.h"
-#include "ov027/code_020d57fc.h"
+#include "parent_and_child_end.h"
 #include "main/alloc_memory.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 s32 WhDecideChannel(void) {
     WhSetSysState(WH_SYSSTATE_IDLE);

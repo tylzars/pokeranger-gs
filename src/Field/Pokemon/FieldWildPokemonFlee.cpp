@@ -1,6 +1,6 @@
 #include "Field/Map/MapPlacementDataLayers.h"
 #include "Actor/SkillEffectRecord.h"
-#include "ov002/code_020d6408.h"
+#include "Field/FieldCollisionLists.h"
 #include "actor_anims.h"
 
 void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, BOOL playsStream) {

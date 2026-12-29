@@ -4,8 +4,8 @@
 #include "wireless_state_connection_and_data_requests.h"
 #include "beacon_search_state.h"
 #include "beacon_search_start.h"
-#include "ov027/code_020d00c0_ov027.h"
-#include "main/code_02049d20.h"
+#include "beacon_scan.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void ReceiveBeaconInitReply(struct WirelessMessage *message) {
     s32 result;

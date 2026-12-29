@@ -3,8 +3,8 @@
 #include "cache_flush_and_invalidate.h"
 #include "mac_address_getter.h"
 #include "Commu/Wireless/WvrStartUp.h"
-#include "ov027/code_020d57fc.h"
-#include "main/code_02049d20.h"
+#include "parent_and_child_end.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 s32 WhSendData(void *data, u16 size, s32 port, void *sendCallback) {
     struct WirelessHelperWork *work;

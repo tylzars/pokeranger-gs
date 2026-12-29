@@ -18,7 +18,6 @@
 #include "ov004/text_canvas.h"
 #include "access_point_manager.h"
 #include "background_screen_and_character_loading.h"
-#include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "processor_copy_and_fill_loops.h"
 #include "cpu_byte_fill_copy.h"

@@ -1,5 +1,5 @@
 #include "EnvEffect/EnvEffectManage.h"
-#include "ov003/code_020f06f8.h"
+#include "Capture/CaptureBuffers.h"
 #include "Capture/Pokemon/CapturePokemonNormalState.h"
 #include "Capture/CaptureActorDataManage.h"
 #include "fixed_vector_math.h"

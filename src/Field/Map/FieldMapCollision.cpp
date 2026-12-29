@@ -1,5 +1,5 @@
 #include "Field/Map/FieldCollisionList.h"
-#include "ov002/code_020d6408.h"
+#include "Field/FieldCollisionLists.h"
 #include "fx_mtx44.h"
 
 FieldMapCollision::~FieldMapCollision() {

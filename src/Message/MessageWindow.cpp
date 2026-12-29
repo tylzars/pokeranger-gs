@@ -7,7 +7,6 @@
 #include "vram_transfer_task_register_and_run.h"
 #include "System/TouchPanel.h"
 #include "System/KeyInput.h"
-#include "main/code_0201c000.h"
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "message_files.h"

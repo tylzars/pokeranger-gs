@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov002/field_follow_trail.h"
+#include "Field/Party/FieldFollowTrail.h"
 #include "Capture/Assist/CapturePartyAssistHits.h"
 
 class CActorEffect;

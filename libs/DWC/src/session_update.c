@@ -3,7 +3,7 @@
 #include "session_connection_wait.h"
 #include "command_table_release.h"
 #include "received_commands.h"
-#include "ov027/code_020d26dc.h"
+#include "work_create.h"
 
 void ReleaseSessionWork(void) {
     if (gSessionWork != 0) {

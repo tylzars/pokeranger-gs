@@ -3,8 +3,7 @@
 #include "System/unk_plain_types.h"
 #include "character_and_palette_data.h"
 #include "cell_data_unpack.h"
-
-#include "main/code_0200910c.h"
+#include "Message/MessageFileData.h"
 #include "Actor/Actor.h"
 
 class CFieldCompanionState;
@@ -112,3 +111,7 @@ void *FindAcfFileData(struct AcfHeader **archive, u32 fileIndex);
 void CreateCharsTexture(CTextureBase **texture, NNSG2dCharacterData *charData, s32 format);
 void DeleteCharsTexture(CTextureBase **texture);
 void CreateActorPalette(struct ActorPalette *palette, NNSG2dPaletteData *paletteData);
+
+class CTextureBase;
+
+class CActorEffect;

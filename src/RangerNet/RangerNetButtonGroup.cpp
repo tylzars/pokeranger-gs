@@ -4,7 +4,7 @@
 #include "background_screen_and_character_addresses.h"
 #include "sprintf_to_buffer.h"
 #include "gx_inlines.h"
-#include "main/code_0205c000.h"
+#include "Save/SaveData.h"
 #include "sound_ids.h"
 #include "message_files.h"
 #include "menu_parts.h"

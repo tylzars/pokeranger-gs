@@ -1,7 +1,8 @@
 #pragma once
 
-struct ObjFiles;
 #include "System/types.h"
+
+struct ObjFiles;
 #include "Graphics/upper_screen_base.h"
 #include "Graphics/LargeBmpMap.h"
 
@@ -120,3 +121,14 @@ u16 *AddToScreenEntries(u16 *entries, s32 size, s32 lowValue, s32 highValue);
 
 #include "Capture/Upper/CaptureUpper.h"
 #include "Capture/Assist/CapturePartyAssistHits.h"
+
+struct CaptureUpperRowComponents;
+
+struct CaptureUpperRowComponents {
+// [0] the row button; indices 0 to 6 of mComponentIds reach all seven ids, mRestComponentIds[3] is the name
+    /* 00 */ s32 mComponentIds[2];
+    /* 08 */ s32 mCountId;
+    /* 0c */ s32 mRestComponentIds[4];
+};
+
+extern struct CaptureUpperRowComponents gCaptureUpperRowComponents[4];

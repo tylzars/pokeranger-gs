@@ -2,7 +2,6 @@
 
 #include "System/unk_plain_types.h"
 #include "EnvEffect/EnvEfParamPrim.h"
-#include "EnvEffect/EnvEfParamPrim.h"
 #include "EnvEffect/EnvEffectLenzFlare.h"
 
 class IDrawableListener;

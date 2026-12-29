@@ -1,6 +1,5 @@
-#include "ov027/code_020d26dc.h"
-#include "ov027/code_020d0d58.h"
-#include "ov027/code_020d4b68.h"
+#include "work_create.h"
+#include "command_handlers_and_sizes.h"
 #include "cpu_byte_fill_copy.h"
 #include "command_queue_init.h"
 #include "main/alloc_memory.h"

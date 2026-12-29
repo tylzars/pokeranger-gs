@@ -1,6 +1,6 @@
 #include "Graphics/LargeBmpMap.h"
 #include "Menu/PartyList.h"
-#include "main/code_0205c000.h"
+#include "Save/SaveData.h"
 #include "Param/ParamTables.h"
 #include "Graphics/DisplaySystem.h"
 #include "display_and_blank_interrupts.h"

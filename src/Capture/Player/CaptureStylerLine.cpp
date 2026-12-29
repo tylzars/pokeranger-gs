@@ -1,7 +1,5 @@
 #include "Capture/Player/CaptureStylerLine.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "ov003/code_020dfa94.h"
-#include "ov003/code_020e062c.h"
 #include "Capture/Player/CaptureDeltaManage.h"
 #include "System/VectorMath.h"
 #include "g3_inlines.h"

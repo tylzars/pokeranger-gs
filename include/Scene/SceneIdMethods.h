@@ -11,7 +11,7 @@
 #include "Graphics/DLChainProcessorRelease.h"
 #include "Graphics/LargeBmpMap.h"
 #include "Menu/MenuFile.h"
-#include "ov008/code_020d00c0.h"
+#include "Menu/BrowserScene.h"
 #include "Menu/StylerCustomScene.h"
 #include "Actor/ActorDataCreate.h"
 class CDemoContext;

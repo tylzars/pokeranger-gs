@@ -4,7 +4,7 @@
 #include "ov004/pointer_stack.h"
 #include "file_open_close_and_wait.h"
 #include "file_read.h"
-#include "code_02079fa8.h"
+#include "lz_uncompress.h"
 #include "low_entropy_data_and_halt.h"
 #include "memory_copy_fill_and_search.h"
 #include "string.h"

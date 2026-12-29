@@ -4,7 +4,7 @@
 #include "System/VectorMath.h"
 #include "Field/Pokemon/FieldPokemonSaveState.h"
 #include "Commu/Field/CommuMessageBar.h"
-#include "ov002/code_020d6408.h"
+#include "Field/FieldCollisionLists.h"
 #include "Field/State/FieldPartyAndEnemyStates.h"
 #include "Field/Map/FieldMapCollision.h"
 #include "env_effect_ids.h"

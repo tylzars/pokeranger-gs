@@ -1,4 +1,4 @@
-#include "main/code_0204fea8.h"
+#include "Actor/ActorIcon.h"
 #include "Actor/ActorDataCreate.h"
 #include "game_files.h"
 #include "actor_load_flags.h"

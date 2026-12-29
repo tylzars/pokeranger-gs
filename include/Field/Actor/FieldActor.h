@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov002/code_020d4140.h"
+#include "Field/FieldGlobals.h"
 
 struct ActorDataAsyncLoad;
 class CFieldActor;

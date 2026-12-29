@@ -59,7 +59,6 @@ BOOL check_tcpudpsum(const void *buffer, u32 length, const IpHeader *header, u32
 }
 #endif
 
-#include "mounted_archive_unmount.h"
 #include "socket_and_https_types.h"
 
 #ifdef __cplusplus
@@ -650,8 +649,6 @@ s32 resolve_sub(const u8 *name, s32 dnsServer, u16 queryId);
 #ifdef __cplusplus
 }
 #endif
-
-#include "socket_and_https_types.h"
 
 #ifdef __cplusplus
 extern "C" {

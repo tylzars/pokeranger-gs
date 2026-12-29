@@ -1,6 +1,6 @@
 #include "Field/Object/FieldTargetObjectFloors.h"
-#include "ov002/code_020d6408.h"
-#include "main/code_0205c000.h"
+#include "Field/FieldCollisionLists.h"
+#include "Save/SaveData.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
 #include "actor_anims.h"

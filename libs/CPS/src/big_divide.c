@@ -4,7 +4,7 @@
 #include "sha1_rc4_and_big_add_subtract.h"
 #include "memory_move_and_set.h"
 #include "big_square.h"
-#include "code_02052ec4.h"
+#include "trial_division_digits.h"
 
 void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work) {
     s32 dividendDigits;

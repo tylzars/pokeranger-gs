@@ -1,5 +1,5 @@
 #include "Actor/PokemonSkill.h"
-#include "main/code_02052d68.h"
+#include "Actor/PokemonSkillScript.h"
 #include "Actor/ActorEffectPokemonSkill.h"
 #include "Capture/CaptureBuffers.h"
 #include "Actor/SkillEffectRecord.h"

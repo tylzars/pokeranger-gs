@@ -1,13 +1,11 @@
 #include "System/VectorMath.h"
-#include "main/code_0205c43c.h"
+#include "Save/SaveData.h"
 #include "EnvEffect/EnvEffectManage.h"
 #include "string_zero_fill_copy.h"
-#include "main/code_0205d0e8.h"
 #include "Param/ParamRows.h"
 #include "ov004/clock_date_and_time_getters.h"
 #include "string_bounded_copy.h"
 #include "main/alloc_memory.h"
-#include "main/code_0205c000.h"
 #include "cpu_byte_fill_copy.h"
 
 SaveData gSaveData;

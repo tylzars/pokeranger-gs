@@ -1,10 +1,12 @@
 #pragma once
 
 #include "System/types.h"
-#include "main/code_02052d68.h"
+#include "Actor/PokemonSkillScript.h"
 #include "Actor/ActorDataCreate.h"
 #include "EnvEffect/EnvEffectManage.h"
-#include "ov002/code_020d2f50.h"
+#include "Field/FieldScene.h"
+#include "System/unk_plain_types.h"
+#include "Field/State/FieldNormalState.h"
 
 class CFieldTargetObject;
 class CPokemonSkill;
@@ -284,3 +286,19 @@ public:
 };
 
 extern const struct FieldMoveKindEffect gFieldMoveKindEffects[];
+
+struct FieldMoveTexture {
+    /* 0 */ u16 mMoveKind;
+    /* 2 */ u16 mTextureFile;
+};
+
+extern const struct FieldMoveTexture gFieldMoveKindTextures[];
+
+extern CFieldEventActorManage gFieldEventActorManage;
+
+BOOL IsFileLoadPending(void);
+
+extern const u16 gClearSkillStepFrameCounts[];
+extern const u16 gClearSkillStepAnims[];
+
+s32 CompareBrowserNumbers(u16 *left, u16 *right);

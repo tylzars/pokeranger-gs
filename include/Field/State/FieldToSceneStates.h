@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "ov002/code_020d2f50.h"
+#include "Field/FieldScene.h"
 #include "Field/State/FieldState.h"
 #include "Field/FieldContext.h"
 #include "Field/Actor/FieldCollisionListener.h"

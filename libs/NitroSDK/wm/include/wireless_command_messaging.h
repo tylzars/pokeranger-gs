@@ -74,8 +74,6 @@ int WMi_CheckStateEx(int paramNum, ...);
 }
 #endif
 
-#include "wireless_power_requests.h"
-
 #ifdef __cplusplus
 extern "C" {
 #endif

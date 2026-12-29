@@ -14,7 +14,6 @@
 #include "ov004/way_menu.h"
 #include "ov004/message_box.h"
 #include "background_screen_and_character_loading.h"
-#include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "thread_timed_sleep.h"
 #include "gx_inlines.h"

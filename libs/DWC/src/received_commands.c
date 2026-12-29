@@ -1,6 +1,6 @@
 #include "received_commands.h"
 #include "cpu_byte_fill_copy.h"
-#include "ov027/code_020d0e0c.h"
+#include "command_handlers_and_sizes.h"
 #include "fixed_command.h"
 #include "link_queries.h"
 #include "session_connection_wait.h"
@@ -9,8 +9,7 @@
 #include "end_request_and_transfer_error.h"
 #include "data_send_and_link_state.h"
 #include "shutdown_and_state_queries.h"
-#include "ov027/code_020d0d58.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void FinishRecvCommand(s32 aid, s32 command, s32 size, void *data, struct RecvCommand *recvCommand) {
     RunCommandHandler(aid, command, size, data);

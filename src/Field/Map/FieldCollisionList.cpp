@@ -1,4 +1,3 @@
-#include "ov002/code_02120384.h"
 #include "Field/Map/FieldCollisionList.h"
 #include "fixed_vector_math.h"
 #include "System/VectorMath.h"

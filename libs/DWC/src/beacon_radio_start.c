@@ -1,8 +1,8 @@
 #include "beacon_radio_start.h"
 #include "low_entropy_data_and_halt.h"
 #include "beacon_search_state.h"
-#include "ov027/code_020d00c0_ov027.h"
-#include "main/code_02049d20.h"
+#include "beacon_scan.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void ReceiveBeaconEndReply(struct WirelessMessage *message) {
     if (message->mResultCode != 0) {

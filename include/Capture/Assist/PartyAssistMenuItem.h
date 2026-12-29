@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "main/code_02006cf8.h"
+#include "Message/OBJText.h"
 #include "Graphics/ObjFiles.h"
 #include "Actor/ActorDataCreate.h"
 

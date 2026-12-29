@@ -1,5 +1,5 @@
 #include "sub_sprite_extended_palette_load.h"
-#include "code_02075988.h"
+#include "background_screen_and_character_loading.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "processor_copy_and_fill_loops.h"
 

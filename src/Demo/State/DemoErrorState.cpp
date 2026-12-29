@@ -2,7 +2,7 @@
 #include "graphics_hardware_startup.h"
 #include "Demo/State/DemoErrorState.h"
 #include "background_screen_and_character_addresses.h"
-#include "main/code_0201c000.h"
+#include "Message/MessageWindow.h"
 #include "Save/BackupTwoStageSave.h"
 #include "Demo/DemoScene.h"
 #include "message_files.h"

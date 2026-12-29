@@ -4,7 +4,7 @@
 #include "Actor/ActorDataCreate.h"
 #include "Sky/SkyCapturePokemon.h"
 #include "Capture/Upper/CaptureUpperNormalScreen.h"
-#include "main/code_0200910c.h"
+#include "Message/MessageFileData.h"
 #include "Menu/PartyList.h"
 
 class CCapturePichuSupportBigIcon;

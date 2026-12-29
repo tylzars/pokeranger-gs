@@ -1,6 +1,6 @@
 #include "parent_mp_start.h"
 #include "wireless_start_mp_request.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 s32 WhStartParentMp(void) {
     struct WirelessHelperWork *work;

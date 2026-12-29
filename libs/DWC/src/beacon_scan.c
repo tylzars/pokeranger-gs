@@ -1,14 +1,13 @@
-#include "ov027/code_020d00c0_ov027.h"
+#include "beacon_scan.h"
 #include "link_level_and_allowed_channel.h"
 #include "cache_flush_and_invalidate.h"
 #include "low_entropy_data_and_halt.h"
 #include "wireless_end_parent_and_scan.h"
 #include "wireless_scan_and_connect.h"
 #include "beacon_search_state.h"
-#include "beacon_scan.h"
 #include "beacon_download.h"
 #include "command_table_create.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 #pragma push
 #pragma optimization_level 2

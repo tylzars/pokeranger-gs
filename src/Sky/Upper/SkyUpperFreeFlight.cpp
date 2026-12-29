@@ -2,7 +2,7 @@
 #include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "Graphics/DisplaySystem.h"
-#include "ov003/code_02116654.h"
+#include "Sky/SkyCaptureContext.h"
 #include "gx_inlines.h"
 #include "Sky/Script/SkySyscalls.h"
 #include "mi_memory.h"

@@ -1,6 +1,6 @@
 #include "Capture/Upper/CaptureUpperNormalScreenRows.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "ov003/code_020d68d4.h"
+#include "Capture/Upper/CaptureUpperNormalScreen.h"
 #include "message_files.h"
 #include "menu_anims.h"
 #include "text_colors.h"

@@ -1,9 +1,8 @@
 #include "Param/ParamRows.h"
 #include "System/VectorMath.h"
 #include "EnvEffect/EnvEffectManage.h"
-#include "main/code_0205341c.h"
-#include "main/code_0205c43c.h"
-#include "main/code_0205d0e8.h"
+#include "Actor/PokemonSkill.h"
+#include "Save/SaveData.h"
 #include "main/alloc_memory.h"
 #include "game_files.h"
 

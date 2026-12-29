@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Graphics/OamBuffer.h"
-#include "ov002/code_020d6408.h"
+#include "Field/FieldCollisionLists.h"
 #include "Field/Pokemon/FieldWildPokemonManage.h"
 #include "Field/Map/FieldEventRect.h"
 

@@ -3,7 +3,7 @@
 #include "beacon_search_state.h"
 #include "beacon_scan.h"
 #include "beacon_radio_start.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 struct BeaconDownloadControl gBeaconDownloadControl;
 

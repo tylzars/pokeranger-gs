@@ -2,6 +2,7 @@
 
 #include "System/unk_plain_types.h"
 #include "Graphics/LineBase.h"
+
 class CCapturePlayer;
 
 class CCaptureContext;
@@ -18,3 +19,6 @@ BOOL DoSegmentBoundsOverlap(struct Segment first, struct Segment second);
 BOOL DoSegmentsIntersect(struct Segment first, struct Segment second);
 
 extern const u16 gStylerLineColors[];
+
+class CCaptureStylerLine;
+void AddStylerLineToRenderer(CCaptureStylerLine *line);

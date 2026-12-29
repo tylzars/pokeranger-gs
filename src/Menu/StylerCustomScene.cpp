@@ -7,7 +7,7 @@
 #include "Scene/scene_ids.h"
 #include "System/TouchPanel.h"
 #include "System/KeyInput.h"
-#include "main/code_0201c000.h"
+#include "Message/MessageWindow.h"
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"

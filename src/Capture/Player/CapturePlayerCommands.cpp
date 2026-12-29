@@ -2,7 +2,6 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/Player/CapturePlayer.h"
 #include "Capture/Player/CaptureDeltaManage.h"
-#include "ov003/code_020dfa94.h"
 #include "Capture/Player/CaptureStylerLine.h"
 #include "sound_ids.h"
 #include "actor_anims.h"

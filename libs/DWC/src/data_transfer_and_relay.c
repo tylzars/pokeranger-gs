@@ -1,7 +1,7 @@
 #include "data_transfer_and_relay.h"
 #include "packet_build.h"
 #include "data_send_wrapper.h"
-#include "ov027/code_020d0d58.h"
+#include "command_handlers_and_sizes.h"
 #include "end_request_and_transfer_error.h"
 #include "link_queries.h"
 #include "link_beacon_setup.h"
@@ -13,7 +13,7 @@
 #include "session_update.h"
 #include "command_table_release.h"
 #include "link_end.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 s32 GetRelayState(void) {
     s32 relayState;

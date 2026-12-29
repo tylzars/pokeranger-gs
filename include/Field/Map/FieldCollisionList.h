@@ -28,3 +28,10 @@ struct FieldCollisionLineInit : public FieldCollisionLine {
 };
 
 class FieldMapCollision *CreateFieldMapCollision(s32 address, s32 fileSize);
+
+// A second FieldCollisionList class; shapes are added to its list but none are tested.
+struct FieldCollisionListTwin {
+    FieldCollisionListTwin();
+
+    /* 0 */ struct FieldCollisionShape *mFirst;
+};

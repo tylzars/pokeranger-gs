@@ -1,4 +1,4 @@
-#include "main/code_02043bdc.h"
+#include "Commu/CommuDataManager.h"
 #include "Commu/Field/CommuFieldStates.h"
 #include "Scene/scene_ids.h"
 

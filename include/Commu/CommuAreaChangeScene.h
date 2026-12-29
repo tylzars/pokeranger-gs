@@ -1,7 +1,6 @@
 #pragma once
 
 #include "System/types.h"
-
 #include "Commu/CommuDataManager.h"
 
 class CCommuAreaChangeScene;
@@ -30,3 +29,5 @@ struct CommuAreaPacket {
 };
 
 extern "C" s32 MATH_QSort(void *entries, u32 count, u32 entrySize, s32 (*compare)(...), void *workBuffer);
+
+s32 CompareCommuPickEntries(struct CommuPickEntry *left, struct CommuPickEntry *right);

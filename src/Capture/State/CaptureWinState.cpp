@@ -1,7 +1,7 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/State/CaptureStates.h"
 #include "Capture/CaptureCommandManage.h"
-#include "ov003/code_021198c8.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "sound_ids.h"
 
 CCaptureWinState gCaptureWinState;

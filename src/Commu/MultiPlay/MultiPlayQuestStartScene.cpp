@@ -9,7 +9,7 @@
 #include "graphics_hardware_startup.h"
 #include "background_screen_and_character_addresses.h"
 #include "geometry_engine_reset_and_state.h"
-#include "main/code_02043bdc.h"
+#include "Commu/CommuDataManager.h"
 #include "font_string_width_call.h"
 #include "Scene/scene_ids.h"
 #include "sound_ids.h"

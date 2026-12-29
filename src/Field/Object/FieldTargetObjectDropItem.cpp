@@ -1,5 +1,5 @@
-#include "ov002/code_020d2f50.h"
-#include "main/code_02043bdc.h"
+#include "Field/FieldScene.h"
+#include "Commu/CommuDataManager.h"
 #include "System/VectorMath.h"
 #include "Field/Object/FieldTargetObjectFloors.h"
 #include "Scene/scene_ids.h"

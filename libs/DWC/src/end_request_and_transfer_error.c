@@ -4,7 +4,7 @@
 #include "link_beacon_setup.h"
 #include "received_commands.h"
 #include "data_transfer_and_relay.h"
-#include "ov027/code_020d0d58.h"
+#include "command_handlers_and_sizes.h"
 
 s32 GetChildDataSize(u16 mode) {
     if (GetModeMaxEntry(mode) >= 5) {

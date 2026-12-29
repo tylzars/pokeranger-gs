@@ -1,8 +1,8 @@
 #include "wireless_end_mp_request.h"
-#include "ov027/code_020d57fc.h"
+#include "parent_and_child_end.h"
 #include "wireless_scan_and_connect.h"
 #include "shutdown_and_state_queries.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 s32 WhEndChildMp(void) {
     s32 result;

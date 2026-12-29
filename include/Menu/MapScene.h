@@ -1,7 +1,6 @@
 #pragma once
 
 #include "System/types.h"
-
 #include "Scene/Scene.h"
 #include "Graphics/LargeBmpMap.h"
 #include "Menu/PartyList.h"
@@ -39,3 +38,7 @@ public:
 };
 
 extern s32 gMapMarkerPositions[];
+
+// CMapScene.mState
+#define MAP_SCENE_STATE_INPUT 0
+#define MAP_SCENE_STATE_FADE_OUT 5

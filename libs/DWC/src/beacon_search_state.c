@@ -1,6 +1,6 @@
 #include "beacon_search_state.h"
-#include "ov027/code_020d00c0_ov027.h"
-#include "main/code_02049d20.h"
+#include "beacon_scan.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void SetBeaconState(s32 state) {
     if (gBeaconDownloadControl.mLog != NULL) {

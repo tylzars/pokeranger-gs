@@ -3,6 +3,7 @@
 #include "System/unk_plain_types.h"
 #include "memory_move_and_set.h"
 #include "System/geometry.h"
+#include "System/types.h"
 
 class CRangerNetScene;
 
@@ -306,3 +307,7 @@ static inline s32 **MoveElementsBackward(s32 *const *first, s32 *const *last, s3
 
 void AbortWithMessage(const char *message);
 void AbortDequeLength(void);
+
+inline u32 GetMaxU32() {
+    return 0xffffffff;
+}

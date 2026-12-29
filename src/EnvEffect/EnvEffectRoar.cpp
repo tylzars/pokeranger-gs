@@ -4,7 +4,6 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "Graphics/DLChainProcessorRelease.h"
 #include "EnvEffect/EnvEffectRoar.h"
-#include "main/code_0203c224.h"
 #include "main/alloc_memory.h"
 
 CEnvEffectRoar::CEnvEffectRoar() {

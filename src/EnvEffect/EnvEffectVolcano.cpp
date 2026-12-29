@@ -1,5 +1,4 @@
 #include "EnvEffect/EnvEffectVolcano.h"
-#include "main/code_02034a9c.h"
 #include "EnvEffect/EnvEffectAnims.h"
 #include "mi_dma_itcm.h"
 #include "g3_inlines.h"

@@ -1,9 +1,7 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "cpu_byte_fill_copy.h"
-#include "ov003/code_020dfa94.h"
-#include "Capture/Player/CaptureStylerLine.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "ov003/code_021198c8.h"
+#include "Capture/Player/CaptureStylerLine.h"
 #include "processor_copy_and_fill_loops.h"
 
 /* the players and pokemon of a single play capture, in the parent info form */

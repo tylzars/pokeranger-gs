@@ -12,7 +12,6 @@
 #include "ov004/usb.h"
 #include "ov004/text_canvas.h"
 #include "background_screen_and_character_loading.h"
-#include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "gx_inlines.h"
 #include "ov004/sound_seqs.h"

@@ -1,4 +1,4 @@
-#include "ov027/code_020d0d58.h"
+#include "command_handlers_and_sizes.h"
 #include "wvr_terminate.h"
 #include "Commu/Wireless/WvrStartUp.h"
 

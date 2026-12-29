@@ -1,6 +1,6 @@
 #include "Capture/CaptureSyscalls.h"
-#include "ov003/code_021198c8.h"
-#include "ov003/code_02116654.h"
+#include "Capture/Player/CapturePlayer.h"
+#include "Sky/SkyCaptureContext.h"
 #include "Capture/CaptureActorDataManage.h"
 #include "Sky/State/SkyStates.h"
 #include "Sky/SkyColorFilter.h"

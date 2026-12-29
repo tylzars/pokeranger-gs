@@ -3,7 +3,6 @@
 #include "Capture/CaptureCommuNotice.h"
 #include "Commu/CommuDataManager.h"
 #include "Capture/State/CaptureCheckReleaseState.h"
-#include "ov003/code_021198c8.h"
 #include "Capture/Player/CapturePlayer.h"
 #include "gx_inlines.h"
 #include "fx_mtx44.h"

@@ -1,6 +1,5 @@
 #include "Save/BackupManager.h"
 #include "card_backup_identify_and_wait.h"
-#include "main/code_02004774.h"
 #include "Save/BackupTwoStageSave.h"
 #include "main/alloc_memory.h"
 #include "System/NitroStartUp.h"

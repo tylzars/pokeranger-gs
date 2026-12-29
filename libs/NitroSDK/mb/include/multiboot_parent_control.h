@@ -6,7 +6,6 @@
 #include "wireless_state_connection_and_data_requests.h"
 #include "other_elements_and_next_tgid.h"
 #include "multiboot_child_user_queries.h"
-#include "other_elements_and_next_tgid.h"
 
 // The events the wireless layer of a multiboot session reports to the parent or child above it
 #define MULTIBOOT_EVENT_CHILD_CONNECTED 0

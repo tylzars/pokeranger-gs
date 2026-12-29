@@ -1,6 +1,6 @@
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
 #include "Menu/PartyListSubScreen.h"
-#include "main/code_02060010.h"
+#include "Menu/PokemonDetail.h"
 #include "Scene/SkyToFieldScene.h"
 #include "Capture/CaptureBuffers.h"
 #include "Capture/Upper/CaptureUpperPokemonScreen.h"

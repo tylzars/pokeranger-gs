@@ -2,7 +2,7 @@
 #include "System/VectorMath.h"
 #include "Script/Csv2BinData.h"
 #include "Sky/SkyCapturePokemon.h"
-#include "main/code_0205c000.h"
+#include "Save/SaveData.h"
 
 s32 RunSkillCommandSyscall(struct SkillCommand *args) {
     s32 command;

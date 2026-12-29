@@ -10,6 +10,8 @@
 #include "EnvEffect/EnvEffectAnimRecord.h"
 #include "Graphics/ObjFiles.h"
 #include "Graphics/TexturePool.h"
+#include "System/types.h"
+
 struct BackupManager;
 
 class CCapturePokemon;
@@ -642,3 +644,24 @@ extern const u16 gTextureGroupFileIds[];
 extern const s32 gModelDrawOrderBases[];
 extern const struct FilterRow gFilterRows[11];
 extern const struct AlphaRampPreset gGimickStormFadeOutRamp;
+
+struct MassEmitterRow {
+    /* 00 */ u16 mEffectId;
+    /* 02 */ u16 mFirstParamIndex;
+    /* 04 */ u16 mParamCount;
+    /* 06 */ u8 mKind;
+    /* 07 */ u8 pad_07[0x1];
+    /* 08 */ s16 mTiltDegrees;
+    /* 0a */ s16 mAnglePerCall;
+    /* 0c */ s16 mRadius;
+    /* 0e */ s16 mMaxRadius;
+    /* 10 */ u8 mPartParticleCount;
+    /* 11 */ u8 mPartCapacity;
+    /* 12 */ s16 mAnglePerParticle;
+    /* 14 */ s16 mStartAngle;
+    /* 16 */ s16 mEndAngle;
+    /* 18 */ u16 mPolygonId;
+    /* 1a */ u16 mDrawOrder;
+};
+
+extern const struct MassEmitterRow gMassEmitterRows[20];

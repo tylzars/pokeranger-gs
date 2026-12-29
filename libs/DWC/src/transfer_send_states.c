@@ -2,9 +2,9 @@
 #include "cpu_byte_fill_copy.h"
 #include "received_commands.h"
 #include "link_start.h"
-#include "ov027/code_020d26dc.h"
+#include "work_create.h"
 #include "end_request_and_transfer_error.h"
-#include "ov027/code_020d0d58.h"
+#include "command_handlers_and_sizes.h"
 #include "session_connection_wait.h"
 
 void InitTransferBuffers(void) {

@@ -5,6 +5,7 @@
 #include "Actor/Mover.h"
 #include "Actor/CellAnimPlayer.h"
 #include "graphics_init_and_modes.h"
+#include "System/types.h"
 
 class CTextureBase;
 
@@ -443,3 +444,13 @@ public:
 // One bit per slot; a set bit keeps the manager from deleting that actor.
     /* 10 */ s32 *mUnownedMask;
 };
+
+extern u8 gAfterimageAlphas1[1];
+extern u8 gAfterimageAlphas2[2];
+extern u8 gAfterimageAlphas3[3];
+extern u8 gAfterimageAlphas4[4];
+extern u8 gAfterimageAlphas5[5];
+extern u8 gAfterimageAlphas6[6];
+extern u8 gAfterimageAlphas7[7];
+extern u8 gAfterimageAlphas8[8];
+extern u8 *gAfterimageAlphaTables[8];

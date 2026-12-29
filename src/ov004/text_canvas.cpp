@@ -9,7 +9,7 @@
 #include "ov004/pointer_stack.h"
 #include "cache_flush_and_invalidate.h"
 #include "background_screen_and_character_addresses.h"
-#include "code_02075988.h"
+#include "background_screen_and_character_loading.h"
 #include "mi_memory.h"
 #include "font_init_by_encoding.h"
 #include "font_string_width.h"

@@ -3,7 +3,6 @@
 #include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "background_screen_and_character_loading.h"
-#include "code_02075988.h"
 #include "sub_background_extended_palette_loading.h"
 #include "geometry_engine_reset_and_state.h"
 #include "memory_arena_bounds_and_init.h"

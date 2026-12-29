@@ -1,7 +1,7 @@
 #include "beacon_search_state.h"
 #include "wireless_state_connection_and_data_requests.h"
 #include "beacon_download.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 s32 ResetBeaconRadio(void) {
     s32 result;

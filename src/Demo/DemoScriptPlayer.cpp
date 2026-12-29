@@ -1,7 +1,7 @@
 #include "fx_mtx44.h"
 #include "Demo/DemoScriptPlayer.h"
 #include "g3_inlines.h"
-#include "code_02079fa8.h"
+#include "lz_uncompress.h"
 #include "System/VectorMath.h"
 #include "Demo/DemoScene.h"
 #include "geometry_rotation_and_camera_matrices.h"

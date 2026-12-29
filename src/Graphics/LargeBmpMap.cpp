@@ -8,7 +8,7 @@
 #include "texture_load_state.h"
 #include "System/VectorMath.h"
 #include "vram_transfer_task_register_and_run.h"
-#include "code_02079fa8.h"
+#include "lz_uncompress.h"
 #include "EnvEffect/EnvEffectLenzFlare.h"
 #include "matrix_4x3_translate.h"
 #include "matrix_4x3_concat.h"

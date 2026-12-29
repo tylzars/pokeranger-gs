@@ -2,7 +2,7 @@
 #include "Capture/Pokemon/RunCapturePokemonSyscall.h"
 #include "Capture/CaptureCommandManage.h"
 #include "Capture/Player/CaptureStylerLine.h"
-#include "ov003/code_021198c8.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "EnvEffect/EnvEffectManage.h"
 
 #pragma push

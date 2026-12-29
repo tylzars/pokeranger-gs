@@ -1,7 +1,7 @@
 #include "RangerNet/LinkChannelSearch.h"
 #include "link_level_and_allowed_channel.h"
 #include "RangerNet/WirelessLink.h"
-#include "ov027/code_020da180.h"
+#include "RangerNet/LinkMembers.h"
 #include "dispersion_scan_period.h"
 #include "connection_aid.h"
 #include "wireless_command_messaging.h"

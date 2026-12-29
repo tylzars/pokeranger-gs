@@ -1,7 +1,7 @@
 #include "texture_and_clear_image_loading.h"
 #include "graphics_hardware_startup.h"
 #include "dma_and_halfword_copy_and_fill.h"
-#include "code_02075988.h"
+#include "background_screen_and_character_loading.h"
 #include "extended_palette_load_state.h"
 #include "texture_load_state.h"
 #include "processor_copy_and_fill_loops.h"

@@ -20,7 +20,6 @@
 #include "ov004/sub_screen_message.h"
 #include "ov004/bg_palette_row_copy.h"
 #include "background_screen_and_character_loading.h"
-#include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "gx_inlines.h"
 #include "ov004/sound_seqs.h"

@@ -1,6 +1,6 @@
 #include "graphics_init_and_modes.h"
 #include "display_and_blank_interrupts.h"
-#include "code_02075988.h"
+#include "background_screen_and_character_loading.h"
 #include "low_entropy_data_and_halt.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "graphics_hardware_startup.h"

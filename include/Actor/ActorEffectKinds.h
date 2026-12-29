@@ -2,7 +2,7 @@
 
 #include "System/unk_plain_types.h"
 #include "Field/FieldContext.h"
-#include "main/code_02011414.h"
+#include "Actor/ActorDataCreate.h"
 
 Vec2;
 class CActorEffect;

@@ -2,7 +2,7 @@
 #include "cpu_byte_fill_copy.h"
 #include "parent_start.h"
 #include "value_sync.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void ReceiveSyncPlayerData(s32 aid, s32 size, u8 *data) {
     gSyncWork->mHasPlayerData[aid] = 1;

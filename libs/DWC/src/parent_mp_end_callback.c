@@ -1,6 +1,6 @@
 #include "parent_mp_end_callback.h"
 #include "shutdown_and_state_queries.h"
-#include "ov027/code_020d57fc.h"
+#include "parent_and_child_end.h"
 
 void WhEndParentMpCallback(struct WirelessMessage *message) {
     s32 resultCode;

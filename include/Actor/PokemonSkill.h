@@ -77,3 +77,5 @@ extern s32 gPokemonSkillScriptFileIds[];
 s32 GetPokemonSkillScriptFileId(s32 scriptIndex);
 BOOL IsRepeatedSeqArc(s32 seqArcIndex);
 void RegisterPokemonSkillSyscalls(void);
+
+extern class PokemonSkillDataTables gPokemonSkillDataTables;

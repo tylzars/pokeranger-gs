@@ -1,9 +1,8 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/State/CaptureStates.h"
-#include "ov003/code_020f06f8.h"
-#include "ov003/code_020dfa94.h"
+#include "Capture/CaptureBuffers.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "Capture/Player/CaptureStylerLine.h"
-#include "ov003/code_021198c8.h"
 
 CCaptureNormalState::CCaptureNormalState() {}
 

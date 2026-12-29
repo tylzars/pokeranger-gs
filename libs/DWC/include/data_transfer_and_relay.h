@@ -43,3 +43,5 @@ s32 WritePacketHeaderBits(u8 *header);
 #ifdef __cplusplus
 }
 #endif
+
+void RequestRelayEnable(void);

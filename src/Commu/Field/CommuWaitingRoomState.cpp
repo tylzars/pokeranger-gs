@@ -2,7 +2,7 @@
 #include "Commu/Field/CommuWaitingRoomContext.h"
 #include "System/VectorMath.h"
 #include "Scene/scene_ids.h"
-#include "main/code_0201c000.h"
+#include "Message/MessageWindow.h"
 #include "message_files.h"
 #include "message_ids.h"
 

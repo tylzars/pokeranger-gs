@@ -1,5 +1,4 @@
-#include "ov027/code_020d0d58.h"
-#include "ov027/code_020d0e0c.h"
+#include "command_handlers_and_sizes.h"
 #include "cpu_byte_fill_copy.h"
 #include "command_table_create.h"
 #include "share_update.h"

@@ -1,4 +1,4 @@
-#include "ov002/code_020d4140.h"
+#include "Field/FieldGlobals.h"
 #include "game_files.h"
 
 struct Vec2 gFieldStationedFiles[13] = {

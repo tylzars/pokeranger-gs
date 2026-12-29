@@ -2,6 +2,7 @@
 
 #include "Actor/Mover.h"
 #include "Script/script_args.h"
+#include "Capture/CaptureCommandManage.h"
 
 struct CaptureBuffers;
 class CPokemonSkill;
@@ -125,7 +126,6 @@ class CCaptureDeltaChargePoint;
 class CCaptureCircle;
 class CCaptureDeltaLine;
 struct LineSegment;
-struct ActorData;
 struct Vec2;
 // CCaptureCircle.mLinkKind
 #define CAPTURE_LOOP_LINK_NONE 0
@@ -206,3 +206,5 @@ public:
 void SetVec2At(struct Vec2 *points, s32 x, s32 y, s32 index);
 
 extern s32 gUnusedComboCounterValue;
+
+extern struct CaptureBuffers gCaptureBuffers;

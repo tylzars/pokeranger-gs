@@ -1,7 +1,6 @@
 #include "vram_transfer_dispatch.h"
 #include "cache_flush_and_invalidate.h"
 #include "background_screen_and_character_loading.h"
-#include "code_02075988.h"
 #include "sub_background_extended_palette_loading.h"
 #include "sub_sprite_extended_palette_begin.h"
 #include "sub_sprite_extended_palette_load.h"

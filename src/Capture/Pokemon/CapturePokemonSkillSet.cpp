@@ -1,4 +1,4 @@
-#include "ov003/code_020f37b8.h"
+#include "Capture/Pokemon/CapturePokemon.h"
 #include "Capture/CaptureActorDataManage.h"
 #include "game_files.h"
 #include "actor_load_flags.h"

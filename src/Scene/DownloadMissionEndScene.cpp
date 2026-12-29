@@ -6,7 +6,7 @@
 #include "Graphics/DisplaySystem.h"
 #include "Scene/SceneIdMethods.h"
 #include "Script/SkillAndSaveSyscalls.h"
-#include "main/code_0205d0e8.h"
+#include "Save/SaveData.h"
 #include "gx_inlines.h"
 #include "Scene/scene_ids.h"
 #include "Save/BackupTwoStageSave.h"

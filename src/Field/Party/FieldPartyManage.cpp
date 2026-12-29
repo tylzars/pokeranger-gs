@@ -1,6 +1,5 @@
 #include "Field/State/FieldNormalState.h"
 #include "Field/Party/FieldPartyManage.h"
-#include "ov002/code_020ea8c0.h"
 #include "System/VectorMath.h"
 #include "cpu_byte_fill_copy.h"
 #include "Field/Map/MapPlacementDataLayers.h"

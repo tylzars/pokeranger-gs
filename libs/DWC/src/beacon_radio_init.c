@@ -1,8 +1,8 @@
-#include "ov027/code_020d00c0_ov027.h"
+#include "beacon_scan.h"
 #include "wireless_initialize_request.h"
 #include "beacon_search_state.h"
 #include "beacon_radio_stop.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 s32 InitBeaconRadio(void) {
     s32 result;

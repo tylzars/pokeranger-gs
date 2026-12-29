@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "main/code_0200910c.h"
+#include "Message/MessageFileData.h"
 #include "Scene/SceneIdMethods.h"
 #include "Capture/Assist/CapturePartyAssistHits.h"
 

@@ -3,7 +3,7 @@
 #include "link_state_update.h"
 #include "wvr_start.h"
 #include "data_send_and_link_state.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void UpdateLinkIfCreated(u16 connectedBitmap) {
     if (gLinkState.mWork == 0) {

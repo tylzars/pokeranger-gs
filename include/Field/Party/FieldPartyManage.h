@@ -2,7 +2,7 @@
 
 #include "System/unk_plain_types.h"
 #include "Field/FieldContext.h"
-#include "ov002/code_020d2f50.h"
+#include "Field/FieldScene.h"
 
 class CFieldContext;
 
@@ -93,3 +93,10 @@ extern class CFieldPokePortState gFieldPokePortState;
 extern class CMultiPlayPartnerAddFieldPartyState gMultiPlayPartnerAddFieldPartyState;
 extern class CFieldPartyAbsorbState gFieldPartyAbsorbState;
 extern class CFieldToGameOverState gFieldToGameOverState;
+
+class CFieldPartyManage;
+
+class CActorManage;
+struct Vec2;
+extern const s32 gPartySpotRadii[];
+extern const struct Vec2 gPartySpotSteps[7];

@@ -2,7 +2,7 @@
 #include "Script/SkillAndSaveSyscalls.h"
 #include "Field/Script/FieldSyscalls.h"
 #include "Sky/Script/SkyEnemyAndPlayerSyscalls.h"
-#include "ov003/code_021198c8.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "fx_mtx44.h"
 #include "Scene/scene_ids.h"
 #include "Sky/SkyCaptureGroupTable.h"

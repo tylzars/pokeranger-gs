@@ -4,7 +4,7 @@
 #include "session_connection_wait.h"
 #include "parent_mp_start.h"
 #include "data_send_and_link_state.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void WhStartParentCallbackTwin(struct WirelessMessage *message) {
     s32 resultCode;

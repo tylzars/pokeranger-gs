@@ -7,7 +7,7 @@
 #include "background_screen_and_character_addresses.h"
 #include "geometry_engine_reset_and_state.h"
 #include "Commu/Field/CommuFieldState.h"
-#include "ov002/code_0210e584.h"
+#include "Commu/Field/CommuContext.h"
 #include "processor_copy_and_fill_loops.h"
 #include "Scene/scene_ids.h"
 

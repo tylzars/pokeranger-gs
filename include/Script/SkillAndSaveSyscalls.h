@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Script/TutorialSyscalls.h"
-#include "main/code_0201c000.h"
+#include "Message/MessageWindow.h"
 
 class CActorEffectPokemonSkill;
 struct ScriptBlock;

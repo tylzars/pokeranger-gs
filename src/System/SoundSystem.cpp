@@ -21,7 +21,7 @@
 #include "sequence_player_volume.h"
 #include "sequence_player_track_pitch.h"
 #include "main/alloc_memory.h"
-#include "main/code_0205c000.h"
+#include "Save/SaveData.h"
 #include "sound_ids.h"
 
 void CPowerManage::Init() {

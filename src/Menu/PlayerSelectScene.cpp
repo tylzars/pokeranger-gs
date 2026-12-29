@@ -1,6 +1,6 @@
 #include "Menu/PlayerSelectScene.h"
 #include "color_blend_and_background_affine.h"
-#include "main/code_0201c000.h"
+#include "Message/MessageWindow.h"
 #include "Scene/SceneIdMethods.h"
 #include "Field/Script/FieldSyscalls.h"
 #include "Graphics/DisplaySystem.h"

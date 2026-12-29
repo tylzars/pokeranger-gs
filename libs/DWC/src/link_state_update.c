@@ -1,9 +1,9 @@
-#include "ov027/code_020d0d58.h"
+#include "command_handlers_and_sizes.h"
 #include "data_send_and_link_state.h"
 #include "link_connected_count.h"
 #include "shutdown_and_state_queries.h"
 #include "link_queries.h"
-#include "ov027/code_020d26dc.h"
+#include "work_create.h"
 #include "channel_decide_and_work_alloc.h"
 #include "parent_connect.h"
 #include "link_state_update.h"
@@ -11,7 +11,7 @@
 #include "link_work_create.h"
 #include "link_work_release.h"
 #include "session_connection_wait.h"
-#include "main/code_02049d20.h"
+#include "Commu/Wireless/WhFunctions.h"
 
 void UpdateLinkState(u32 connectedBitmap) {
     s32 sysState;

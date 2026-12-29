@@ -1,5 +1,5 @@
 #include "Field/Object/FieldTargetObjectClumbleFloor.h"
-#include "ov002/code_020d6408.h"
+#include "Field/FieldCollisionLists.h"
 
 void CFieldTargetObjectRaikouJump::Draw() {
     CFieldContext *context;

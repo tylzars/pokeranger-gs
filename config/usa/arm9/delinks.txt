@@ -18,7 +18,7 @@ src/main/entry.s:
     .text       start:0x02000800 end:0x02000954
 
 // provisional: file name and boundaries
-src/main/code_02000954.s:
+src/System/CpuClear32.s:
     complete
     .text       start:0x02000954 end:0x02000970
 
@@ -1908,7 +1908,7 @@ libs/NitroSDK/fx/src/matrix_4x4_basic.s:
     .text       start:0x02071934 end:0x02071960
 
 // provisional: file name and boundaries
-libs/NitroSDK/fx/src/code_02060078.s:
+libs/NitroSDK/fx/src/matrix_4x4_rotate_z.s:
     complete
     .text       start:0x02071960 end:0x02071984
 
@@ -2198,7 +2198,7 @@ libs/NitroSDK/os/src/lock_id_allocate.s:
     .text       start:0x02076e1c end:0x02076e84
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/code_02064ee0.s:
+libs/NitroSDK/os/src/lock_id_release.s:
     complete
     .text       start:0x02076e84 end:0x02076ecc
 
@@ -2377,7 +2377,7 @@ libs/NitroSDK/os/src/interrupt_mask_state.s:
     .text       start:0x02078f1c end:0x02078f28
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/asm_020673c8.s:
+libs/NitroSDK/os/src/processor_mode_and_spin_wait.s:
     complete
     .text       start:0x02078f28 end:0x02078f40
 
@@ -2424,7 +2424,7 @@ libs/NitroSDK/os/src/low_entropy_data_and_halt.c:
     .text       start:0x020792f0 end:0x020793d0
 
 // provisional: file name and boundaries
-libs/NitroSDK/os/src/asm_02067870.s:
+libs/NitroSDK/os/src/processor_halt.s:
     complete
     .text       start:0x020793d0 end:0x020793dc
 
@@ -2485,12 +2485,12 @@ libs/NitroSDK/mi/src/atomic_word_exchange.s:
     .text       start:0x02079fa0 end:0x02079fa8
 
 // provisional: file name and boundaries
-libs/NitroSDK/mi/src/code_02079fa8.s:
+libs/NitroSDK/mi/src/lz_uncompress.s:
     complete
     .text       start:0x02079fa8 end:0x0207a0a8
 
 // provisional: file name and boundaries
-libs/NitroSDK/mi/src/code_02068158.s:
+libs/NitroSDK/mi/src/huffman_and_run_length_uncompress.s:
     complete
     .text       start:0x0207a0a8 end:0x0207a20c
 
@@ -3190,7 +3190,7 @@ libs/NitroSDK/math/src/crc16_and_bit_count.c:
     .text       start:0x0208cacc end:0x0208cbbc
 
 // provisional: file name and boundaries
-libs/NitroSDK/math/src/code_0208cbbc.s:
+libs/NitroSDK/math/src/quick_sort.s:
     complete
     .text       start:0x0208cbbc end:0x0208ceac
 
@@ -3220,7 +3220,7 @@ libs/NitroSDK/os/src/bounded_formatted_print.c:
     .text       start:0x0208d0b8 end:0x0208da10
 
 // provisional: file name and boundaries
-libs/msl/src/code_0208da10.c:
+libs/msl/src/program_exit.c:
     complete
     .text       start:0x0208da10 end:0x0208dba8
     .exceptix   start:0x020956d4 end:0x020956f8
@@ -3362,7 +3362,7 @@ libs/msl/src/float_int_convert_multiply.s:
     .text       start:0x02092e6c end:0x02092eb4
 
 // provisional: file name and boundaries
-libs/msl/src/asm_02081184.s:
+libs/msl/src/float_multiply.s:
     complete
     .text       start:0x02092eb4 end:0x02093094
 
@@ -3503,7 +3503,7 @@ libs/msl/src/exception_record_header_skip.c:
     .exceptix   start:0x020959d4 end:0x020959e0
 
 // provisional: file name and boundaries
-libs/msl/src/code_02083980.s:
+libs/msl/src/catch_handler_jump.s:
     complete
     .text       start:0x0209559c end:0x020955cc
 

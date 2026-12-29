@@ -8,7 +8,6 @@
 #include "Sky/State/SkyCaptureBeforeState.h"
 #include "Sky/Actor/SkyDirectionActor.h"
 #include "Sky/Upper/SkyControls.h"
-#include "ov003/code_02114dc4.h"
 #include "Demo/StaffrollContext.h"
 #include "Scene/scene_ids.h"
 

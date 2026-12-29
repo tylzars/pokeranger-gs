@@ -83,3 +83,7 @@ public:
 };
 
 extern s32 gSoloQuestId;
+
+BOOL UpdateDisconnect(void);
+
+void OnCommuVBlank(void);

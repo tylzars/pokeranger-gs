@@ -1,6 +1,6 @@
 #include "System/Rc4Init.h"
 #include "beacon_data_decrypt.h"
-#include "ov027/code_020d00c0_ov027.h"
+#include "beacon_scan.h"
 
 void DecryptBeaconData(void *source, void *dest) {
     union {

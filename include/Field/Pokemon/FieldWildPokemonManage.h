@@ -3,7 +3,7 @@
 #include "System/types.h"
 #include "Actor/ActorManage.h"
 #include "Field/FieldContext.h"
-#include "ov002/code_020d6408.h"
+#include "Field/FieldCollisionLists.h"
 
 class CFieldPlayer;
 

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "System/types.h"
+
 // CDictionaryScene.mState
 #define DICTIONARY_SCENE_STATE_FADE_IN -1
 #define DICTIONARY_SCENE_STATE_INPUT 0
@@ -28,3 +30,9 @@
 #define DICTIONARY_ENTRY_NEW 1
 #define DICTIONARY_ENTRY_READ 2
 class CDictionaryScene;
+
+extern s32 gPrevButtonPageRanges[];
+extern s32 gFirstPageRanges[];
+extern s32 gLastPageRanges[];
+
+extern s32 gPictureCaptions[];

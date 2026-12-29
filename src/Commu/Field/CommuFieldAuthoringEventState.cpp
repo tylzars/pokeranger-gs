@@ -1,6 +1,6 @@
 #include "Commu/Field/CommuFieldAuthoringEventState.h"
 #include "Commu/Field/CommuFieldState.h"
-#include "ov002/code_020dcee0.h"
+#include "Field/State/FieldTargetClearState.h"
 #include "sound_ids.h"
 
 CCommuFieldAuthoringEventState gCommuFieldAuthoringEventState;

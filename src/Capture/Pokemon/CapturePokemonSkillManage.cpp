@@ -1,4 +1,4 @@
-#include "ov003/code_020f37b8.h"
+#include "Capture/Pokemon/CapturePokemon.h"
 #include "Capture/CaptureCommuNotice.h"
 #include "fx_mtx44.h"
 #include "Capture/CaptureBuffers.h"

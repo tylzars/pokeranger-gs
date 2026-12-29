@@ -1,6 +1,6 @@
 #include "Commu/Field/CommuFieldAreaStates.h"
 #include "Commu/Wireless/CommuChunkTransfer.h"
-#include "main/code_02043bdc.h"
+#include "Commu/CommuDataManager.h"
 #include "Scene/scene_ids.h"
 
 CCommuFieldAreaChangeState gCommuFieldAreaChangeState;

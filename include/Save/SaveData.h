@@ -4,6 +4,10 @@
 #include "Actor/Actor.h"
 #include "Actor/ActorSaveState.h"
 #include "Save/SaveBlock.h"
+#include "System/unk_plain_types.h"
+#include "System/geometry.h"
+#include "System/types.h"
+
 // SaveData::GetSaveValue and SetSaveValue: SaveBlock.mSaveValues, set by the chapter scripts too
 // the first areas are off the region map
 #define SAVE_VALUE_FIRST_AREAS_HIDDEN 1
@@ -217,3 +221,33 @@ extern SaveData gSaveData;
 static inline struct SaveBlock *GetSaveBlock(void) {
     return (struct SaveBlock *) ((s32) gSaveData.mBlock + (gSaveData.mWordOffset << 2));
 }
+
+extern SaveData gSaveData;
+
+class CFieldMapDataManage;
+class SaveData;
+
+extern CFieldMapDataManage gFieldMapDataManage;
+
+BOOL RemovePartyPokemonAt(void *save, s32 position, s32 party);
+BOOL RemovePartyNpc(SaveData *save, s32 objectId);
+void SetStoredTargetObjectPosition(SaveData *save, s32 index, const struct Vec2 *position);
+
+struct LevelRow;
+
+struct LevelRow {
+    /* 0 */ s32 mPointsNeeded;
+    /* 4 */ u16 mGaugeMax;
+    /* 6 */ u16 mPower;
+    /* 8 */ s32 pad_08[9];
+};
+
+extern const u8 gCustomUpgradeLimits[];
+extern class LevelTable gLevelTable;
+
+void SetMapStateStored(SaveData *save, s32 mapId);
+void SetTargetObjectState(SaveData *save, s32 mapId, s32 target, s32 state);
+s32 GetCaptureCount(SaveData *save, u32 number);
+void SetCaptureCount(SaveData *save, u32 number, s32 count);
+
+void SetMultiPlayLevel(SaveData *save, s32 level);

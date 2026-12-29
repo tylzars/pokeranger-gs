@@ -3,7 +3,7 @@
 #include "Sky/State/SkyCaptureState.h"
 #include "Script/SkillAndSaveSyscalls.h"
 #include "Sky/SkyColorFilter.h"
-#include "ov003/code_02116654.h"
+#include "Sky/SkyCaptureContext.h"
 #include "Script/MessageSyscalls.h"
 #include "gx_inlines.h"
 #include "game_files.h"

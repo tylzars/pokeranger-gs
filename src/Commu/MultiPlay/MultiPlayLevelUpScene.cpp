@@ -1,5 +1,4 @@
 #include "Scene/SceneIdMethods.h"
-#include "ov026/code_020d787c.h"
 #include "Param/PartnerListTable.h"
 #include "gx_inlines.h"
 #include "Scene/scene_ids.h"

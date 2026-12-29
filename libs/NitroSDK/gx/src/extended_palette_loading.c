@@ -2,7 +2,7 @@
 #include "graphics_hardware_startup.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "processor_copy_and_fill_loops.h"
-#include "code_02075988.h"
+#include "background_screen_and_character_loading.h"
 
 void GX_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
     u32 dest = gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase + offset -

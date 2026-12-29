@@ -1,14 +1,14 @@
 #include "Scene/SceneCreate.h"
-#include "ov007/code_020d0b1c.h"
+#include "Sign/SignScene.h"
 #include "Scene/SceneIdMethods.h"
 #include "Commu/Wireless/CommuWirelessScene.h"
-#include "ov020/code_020d11f0.h"
+#include "Menu/NameEntryScene.h"
 #include "Scene/scene_ids.h"
 #include "Menu/MapScene.h"
-#include "ov011/code_020d0454.h"
+#include "Menu/SubMap001Scene.h"
 #include "Menu/FieldMenuScene.h"
 #include "Menu/PlayerStatusScene.h"
-#include "ov021/code_020d0be4.h"
+#include "Menu/NameEntryUsScene.h"
 #include "RangerNet/RangerNetScene.h"
 
 CScene *CreateScene(s32 sceneId) {

@@ -8,6 +8,7 @@
 #include "Capture/CaptureComboCounter.h"
 #include "Capture/Pokemon/CapturePokemonScriptManage.h"
 #include "Capture/CaptureActor.h"
+#include "System/types.h"
 
 struct PokeParam;
 
@@ -469,3 +470,9 @@ public:
 
 extern struct CaptureHPBarSize gCaptureHPBarSizes[5];
 extern u16 gCaptureGuardBarColors[];
+
+class CaptureDamageNumber;
+
+struct CapturePokemonEntry;
+
+struct CaptureHitCircle;

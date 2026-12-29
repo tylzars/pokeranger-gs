@@ -1,6 +1,6 @@
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
 #include "Capture/CaptureActorDataManage.h"
-#include "main/code_0205d0e8.h"
+#include "Save/SaveData.h"
 #include "System/VectorMath.h"
 #include "Capture/Assist/PartyAssistMenu.h"
 #include "fx_mtx44.h"

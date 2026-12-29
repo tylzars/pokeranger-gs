@@ -7,7 +7,7 @@
 #include "geometry_engine_reset_and_state.h"
 #include "Commu/CommuAreaMap.h"
 #include "gx_inlines.h"
-#include "ov026/code_020e12f0.h"
+#include "Commu/MultiPlay/MultiPlayQuestResultScene.h"
 #include "Scene/scene_ids.h"
 #include "System/TouchPanel.h"
 #include "System/KeyInput.h"

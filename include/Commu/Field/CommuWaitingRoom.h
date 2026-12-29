@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Field/FieldContext.h"
-#include "ov002/code_020d4140.h"
+#include "Field/FieldGlobals.h"
 #include "Commu/Field/CommuContext.h"
 
 extern class CFieldTargetObjectManage gFieldTargetObjectManage;
