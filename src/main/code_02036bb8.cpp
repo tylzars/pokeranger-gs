@@ -216,7 +216,7 @@ static inline void DrawParticleGroup(CEnvEffMassEmitter *emitter, s32 group) {
             MI_SendGXCommand(3, emitter->mMaterialList, emitter->mMaterialListSize);
             draw->mQuads[group].mTexS = particle->mTexAnim.mTexS;
             draw->mQuads[group].mTexT = particle->mTexAnim.mTexT;
-            emitter->BuildQuad(&draw->mQuads[group], 0);
+            emitter->BuildQuad(&draw->mQuads[group], group);
             G3_Translate(particle->mX, particle->mY, 0);
             G3_RotZ(particle->mSin, particle->mCos);
             G3_Translate(particle->mPivotOffsetX, particle->mPivotOffsetY, 0);
@@ -227,7 +227,6 @@ static inline void DrawParticleGroup(CEnvEffMassEmitter *emitter, s32 group) {
     }
 }
 
-// non-matching: size
 void CEnvEffMassEmitter::SubmitDraw(IDrawableListener *listener) {
     if (mQuadListSizes[0] != 0 && mVisible == TRUE) {
         G3_MtxMode(GX_MTXMODE_TEXTURE);

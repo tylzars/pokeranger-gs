@@ -1961,22 +1961,31 @@ inline void AbortIfNoDequeBlock(s32 *block) {
     }
 }
 
+static inline void PrependTaggedRange(CircularDeque *deque, CircularDequeIterator position, CircularDequeIterator first,
+                                      CircularDequeIterator last, const DequeTag &firstTag, const DequeTag &lastTag) {
+    deque->Insert(position, MakeMoveIterator(first, firstTag), MakeMoveIterator(last, lastTag), DequeTag());
+}
+
 static inline void PrependMovedRange(CircularDeque *deque, CircularDequeIterator position, CircularDequeIterator first,
                                      CircularDequeIterator last) {
     CircularDequeIterator rangeLast = last;
     CircularDequeIterator rangeFirst = first;
-    deque->Insert(position, MakeMoveIteratorWrapper(rangeFirst), MakeMoveIteratorWrapper(rangeLast), DequeTag());
+    PrependTaggedRange(deque, position, rangeFirst, rangeLast, DequeTag(), DequeTag());
+}
+
+static inline void PrependUpTo(CircularDeque *deque, const CircularDeque *source, CircularDequeIterator last) {
+    PrependMovedRange(deque, deque->Begin(), source->Begin(), last);
 }
 
 static inline void PrependUpToLast(CircularDeque *deque, const CircularDeque *source) {
-    PrependMovedRange(deque, deque->Begin(), source->Begin(), source->End().GetAdvancedTwin(-1));
+    PrependUpTo(deque, source, source->End().GetAdvancedTwin(-1));
 }
 
 static inline void PrependAllButLast(CircularDeque *deque, const CircularDeque *source) {
     PrependUpToLast(deque, source);
 }
 
-// non-matching: regs, order
+// non-matching: regs
 void Deque::ReserveBack(u32 elementCount) {
     u32 blockCount = elementCount / 0x100 + (elementCount % 0x100 ? 1 : 0);
 
