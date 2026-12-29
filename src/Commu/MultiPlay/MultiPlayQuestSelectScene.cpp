@@ -1,7 +1,6 @@
 #include "Scene/SceneIdMethods.h"
-#include "gx_inlines.h"
+#include "gx.h"
 #include "Graphics/DisplaySystem.h"
-#include "System/TouchPanel.h"
 #include "System/KeyInput.h"
 #include "Param/ParamTables.h"
 #include "sound_ids.h"

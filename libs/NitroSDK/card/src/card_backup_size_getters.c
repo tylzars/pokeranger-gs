@@ -1,5 +1,4 @@
-#include "card_backup_size_getters.h"
-#include "card_backup_lock.h"
+#include "card_backup.h"
 
 u32 CARD_GetBackupTotalSize(void) {
     return gAccessState.mCmd->mTotalSize;

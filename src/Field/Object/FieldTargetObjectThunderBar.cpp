@@ -1,6 +1,6 @@
-#include "Field/Object/FieldTargetObjectThunderBarAndMine.h"
-#include "matrix_3x3_basic_3.h"
-#include "fx_vec.h"
+#include "Field/Object/FieldTargetObject.h"
+#include "matrix.h"
+#include "fx.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
 

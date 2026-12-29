@@ -1,5 +1,5 @@
-#include "cpu_byte_fill_copy.h"
-#include "wireless_role_and_tables.h"
+#include "cpu.h"
+#include "dwc_wireless.h"
 #include "RangerNet/LinkBeaconTags.h"
 #include "RangerNet/WirelessLink.h"
 

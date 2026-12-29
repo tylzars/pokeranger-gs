@@ -1,15 +1,14 @@
 #include "RangerNet/LinkCallbacks.h"
-#include "connection_aid.h"
-#include "wireless_role_and_tables.h"
+#include "dwc.h"
+#include "dwc_wireless.h"
 #include "RangerNet/LinkMembers.h"
-#include "cache_flush_and_invalidate.h"
-#include "cpu_byte_fill_copy.h"
-#include "mac_address_getter.h"
-#include "indication_and_port_callbacks.h"
-#include "low_entropy_data_and_halt.h"
+#include "dc.h"
+#include "cpu.h"
+#include "os.h"
+#include "wm.h"
 #include "RangerNet/WirelessLink.h"
-#include "link_packet_and_requests.h"
-#include "RangerNet/LinkChannelSearch.h"
+#include "link.h"
+#include "RangerNet/SendBinSender.h"
 
 void StartLinkByRole(void) {
     s32 role;

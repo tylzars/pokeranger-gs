@@ -1,5 +1,5 @@
-#include "access_point_list_alloc.h"
-#include "system_work_get.h"
+#include "access_point_list.h"
+#include "nitro_wifi.h"
 
 #pragma push
 #pragma opt_strength_reduction off

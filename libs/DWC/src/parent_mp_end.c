@@ -1,6 +1,6 @@
 #include "sync_player_data_and_parent_parameter.h"
-#include "wireless_end_mp_request.h"
-#include "parent_mp_end_callback.h"
+#include "wm_wireless.h"
+#include "parent.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 s32 WhEndParentMp(void) {

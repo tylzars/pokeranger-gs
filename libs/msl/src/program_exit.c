@@ -1,10 +1,7 @@
-#include "program_exit.h"
-#include "static_initializer_run.h"
-#include "file_buffer_reset_and_flush.h"
-#include "mutex_try_lock.h"
-#include "stream_write_and_wide_string_conversion.h"
-#include "thread_creation_and_scheduling.h"
-#include "string_scan_source_and_raise.h"
+#include "msl.h"
+#include "mutex.h"
+#include "thread.h"
+#include "msl_string.h"
 #include "System/ExitBySwi.h"
 
 void (*volatile gExitFunctions[64])(void);

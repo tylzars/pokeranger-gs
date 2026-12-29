@@ -1,7 +1,6 @@
-#include "multiboot_cache_init.h"
-#include "low_entropy_data_and_halt.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "cpu_byte_fill_copy.h"
+#include "multiboot_cache.h"
+#include "os.h"
+#include "cpu.h"
 
 void MBi_InitCache(MBiCacheList *table) {
     MI_CpuFill8(table, 0, sizeof(*table));

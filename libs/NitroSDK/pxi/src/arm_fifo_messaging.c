@@ -1,9 +1,7 @@
 #include "arm_fifo_messaging.h"
-#include "interrupt_wait_handlers.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "thread_join_sleep_and_wake.h"
-#include "os_interrupt.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "interrupt.h"
+#include "thread.h"
+#include "os.h"
 #include "System/registers.h"
 
 PXIFifoCallback pxiCallback[PXI_TAG_COUNT];

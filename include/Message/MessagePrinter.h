@@ -106,3 +106,5 @@ void PrintVerticalText(struct TextPrinter *printer, struct TextCanvas *textCanva
                        s32 color, u8 *text, s32 centered);
 
 extern const u8 gMessageIconSpaces[];
+
+class CBGText;

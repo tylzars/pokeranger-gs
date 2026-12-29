@@ -1,5 +1,4 @@
-#include "Demo/DoubleScreen/DoubleScreenObjectSyscalls.h"
-#include "Demo/DoubleScreen/DoubleScreenScene.h"
+#include "Demo/DoubleScreen/DoubleScreen.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 

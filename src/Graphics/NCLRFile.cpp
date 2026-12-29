@@ -1,6 +1,5 @@
-#include "Graphics/NCLRFile.h"
 #include "Graphics/BgFiles.h"
-#include "cache_flush_and_invalidate.h"
+#include "dc.h"
 
 BOOL CNCLRFile::UnpackPaletteData(NNSG2dPaletteData **outData) {
     NNSG2dBinaryBlockHeader *header;

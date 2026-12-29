@@ -1,4 +1,4 @@
-#include "background_screen_and_character_addresses.h"
+#include "background.h"
 
 void *G2_GetBG0ScrPtr(void) {
     u32 control;

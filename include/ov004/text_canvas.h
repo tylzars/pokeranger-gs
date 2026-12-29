@@ -1,8 +1,9 @@
 #pragma once
 
-#include "ov004/edit_keyboard_create.h"
+#include "ov004/edit_keyboard.h"
 #include "text_canvas_string_and_align.h"
 #include "ov004/messages.h"
+#include "mounted_archive_unmount.h"
 
 // A char canvas and the text canvas that draws into it.
 struct CharTextCanvas {

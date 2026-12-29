@@ -1,9 +1,6 @@
-#include "socket_startup.h"
-#include "cpu_byte_fill_copy.h"
-#include "socket_sizes.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "socket_commands.h"
-#include "socket_register.h"
+#include "nitro_wifi_socket.h"
+#include "cpu.h"
+#include "os.h"
 
 SOCLSocket *SOCLi_StartupSocket(SOCLSocketParam *param) {
     s32 size;

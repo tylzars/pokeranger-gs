@@ -1,8 +1,6 @@
-#include "wireless_parameter_requests.h"
-#include "cache_flush_and_invalidate.h"
-#include "wireless_command_messaging.h"
-#include "mi_memory.h"
-#include "wireless_state_connection_and_data_requests.h"
+#include "wm_wireless.h"
+#include "dc.h"
+#include "mi.h"
 
 u8 tmpUserGameInfoBuf[0x80];
 

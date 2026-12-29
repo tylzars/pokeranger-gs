@@ -1,14 +1,13 @@
-#include "Commu/Capture/CommuCaptureContext.h"
-#include "Commu/Wireless/CommuWirelessScene.h"
+#include "Commu/Capture/CommuCapture.h"
+#include "Commu/Wireless/CommuWireless.h"
 #include "Commu/CommuDataManager.h"
 #include "Commu/Wireless/CommuChunkTransfer.h"
 #include "Script/MessageSyscalls.h"
-#include "Capture/Player/CapturePlayerAssistCommands.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "Capture/CaptureActorDataManage.h"
 #include "Sky/State/SkyStates.h"
-#include "Capture/Player/CapturePlayer.h"
-#include "System/TouchPanel.h"
-#include "processor_copy_and_fill_loops.h"
+#include "System/KeyInput.h"
+#include "mi.h"
 
 CCommuCaptureContext gCommuCaptureContextObject;
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "font_glyph_lookup.h"
+#include "font.h"
 #include "text_canvas_string_and_align.h"
 
 struct LetterCharInfo;

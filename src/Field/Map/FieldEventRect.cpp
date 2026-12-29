@@ -1,7 +1,7 @@
 #include "Field/Map/FieldEventRect.h"
-#include "sprintf_to_buffer.h"
+#include "os.h"
 #include "main/alloc_memory.h"
-#include "mi_memory.h"
+#include "mi.h"
 
 FieldEventRect::FieldEventRect() {
     struct RectS32 emptyRect = {0, 0, 0, 0};

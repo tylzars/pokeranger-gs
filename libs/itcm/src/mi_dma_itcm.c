@@ -1,6 +1,6 @@
-#include "mi_dma_itcm.h"
-#include "dma_source_checks.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "itcm.h"
+#include "dma.h"
+#include "os.h"
 #include "System/registers.h"
 
 // Programs the source, destination and control words of DMA channel n with interrupts disabled.

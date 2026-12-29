@@ -1,10 +1,10 @@
-#include "Menu/PartyListSubScreen.h"
-#include "display_and_blank_interrupts.h"
-#include "graphics_hardware_startup.h"
+#include "Menu/PartyList.h"
+#include "display.h"
+#include "graphics.h"
 #include "Graphics/BgPriority.h"
 #include "Graphics/DisplaySystem.h"
 #include "Graphics/BgFiles.h"
-#include "gx_inlines.h"
+#include "gx.h"
 
 void InitPartyListSubScreen(PartyList *list) {
     BgControl bgControl;

@@ -1,8 +1,8 @@
-#include "ov004/sub_screen_message.h"
+#include "ov004/blend_brightness_fade.h"
 #include "ov004/text_canvas.h"
-#include "ov004/main_start_quit.h"
-#include "ov004/menu_pair_loading.h"
-#include "background_screen_and_character_loading.h"
+#include "ov004/top_menu.h"
+#include "ov004/menu_pair.h"
+#include "background.h"
 
 u8 gSubScreenMessageShown;
 

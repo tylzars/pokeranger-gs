@@ -1,7 +1,7 @@
-#include "link_end.h"
-#include "wvr_start.h"
-#include "scan_end.h"
-#include "shutdown_and_state_queries.h"
+#include "link.h"
+#include "wvr.h"
+#include "scan.h"
+#include "dwc.h"
 
 s32 UpdateLinkShutDown(void) {
     if (gLinkState.mWork == 0) {

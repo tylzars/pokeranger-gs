@@ -1,6 +1,6 @@
-#include "sound_stream_command_free.h"
-#include "sound_archive_current.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "sound_stream.h"
+#include "sound_archive.h"
+#include "os.h"
 
 void FreeCommandBuffer(LoadCommand *command) {
     u32 enabled;

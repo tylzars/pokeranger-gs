@@ -1,4 +1,4 @@
-#include "sound_archive_current.h"
+#include "sound_archive.h"
 
 NNSSndArc *NNS_SndArcGetCurrent(void) {
     return sCurrent;

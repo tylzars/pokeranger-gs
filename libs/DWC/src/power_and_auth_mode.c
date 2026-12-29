@@ -1,4 +1,4 @@
-#include "power_and_auth_mode.h"
+#include "dwc.h"
 
 s32 GetPowerMode(ACWORK *work) {
     return work->mPowerMode == 1 ? 0x30000 : 0x20000;

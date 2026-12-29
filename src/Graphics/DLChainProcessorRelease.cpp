@@ -1,4 +1,4 @@
-#include "Graphics/DLChainProcessorRelease.h"
+#include "Graphics/DLChainProcessor.h"
 
 CDLChainProcessor::~CDLChainProcessor() {
     if (mUnusedBuffer != NULL) {

@@ -1,9 +1,9 @@
 #include "Sky/Actor/SkyActor.h"
 #include "Sky/Script/SkyEnemyAndPlayerSyscalls.h"
-#include "geometry_rotation_and_camera_matrices.h"
-#include "matrix_2x2_basic.h"
-#include "fx_mtx44.h"
-#include "g3_inlines.h"
+#include "geometry_engine_reset_and_state.h"
+#include "matrix_2x2.h"
+#include "fx.h"
+#include "g3.h"
 
 CSkyActor::CSkyActor()
     : mState(0), mCamera(NULL), mFlags(0), mUnused1F8(0), mUnused1FC(0), mDrawOffsetX(0), mDrawOffsetY(0),

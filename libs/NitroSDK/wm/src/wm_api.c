@@ -1,6 +1,6 @@
-#include "wm_api.h"
-#include "card_removal_handling.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "wm.h"
+#include "card.h"
+#include "os.h"
 
 u16 WM_GetAID(void) {
     u32 enabled = OS_DisableInterrupts();

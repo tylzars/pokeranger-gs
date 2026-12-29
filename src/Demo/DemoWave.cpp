@@ -1,5 +1,5 @@
-#include "g3_inlines.h"
-#include "fx_mtx44.h"
+#include "g3.h"
+#include "fx.h"
 #include "Demo/DemoScene.h"
 
 void CDemoWave::Update(s32 frames) {

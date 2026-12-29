@@ -1,17 +1,12 @@
-#include "ov004/connect_done.h"
 #include "ov004/connect.h"
 #include "ov004/blend_brightness_fade.h"
-#include "ov004/dispcnt_window.h"
-#include "ov004/menu_pair_loading.h"
+#include "ov004/menu_pair.h"
 #include "ov004/application.h"
 #include "ov004/setting_list.h"
 #include "ov004/top_menu.h"
-#include "ov004/main_start_quit.h"
-#include "ov004/menu_pair_objects.h"
-#include "ov004/sub_screen_message.h"
-#include "background_screen_and_character_loading.h"
-#include "gx_inlines.h"
-#include "ov004/wifi_messages.h"
+#include "background.h"
+#include "gx.h"
+#include "ov004/wifi.h"
 
 char gConnectDoneXb4MultiNscName[20] = "char/xb4Multi.nsc.l";
 

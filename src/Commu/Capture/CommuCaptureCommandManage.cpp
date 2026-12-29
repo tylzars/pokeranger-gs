@@ -1,4 +1,4 @@
-#include "Commu/Capture/CommuCaptureContext.h"
+#include "Commu/Capture/CommuCapture.h"
 
 CCommuCaptureCommandManage gCommuCaptureCommandManageObject;
 

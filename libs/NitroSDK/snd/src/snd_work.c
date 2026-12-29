@@ -1,5 +1,5 @@
-#include "snd_work.h"
-#include "cache_flush_and_invalidate.h"
+#include "snd.h"
+#include "dc.h"
 
 SNDSharedWork *SNDi_SharedWork;
 

@@ -1,6 +1,5 @@
-#include "sound_channel_alarm_and_capture_locks.h"
-#include "sound_capture_effect.h"
-#include "track_and_channel_commands.h"
+#include "nns_snd_sound.h"
+#include "snd.h"
 
 u32 sChannelLock;
 u32 sCaptureLock;

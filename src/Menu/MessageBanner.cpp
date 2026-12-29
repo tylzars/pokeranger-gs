@@ -1,7 +1,7 @@
 #include "Menu/MessageBanner.h"
 #include "System/SoundManager.h"
 #include "sound_ids.h"
-#include "cache_flush_and_invalidate.h"
+#include "dc.h"
 #include "game_files.h"
 
 MessageBanner::MessageBanner() {}

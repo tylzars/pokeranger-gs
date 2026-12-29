@@ -1,7 +1,9 @@
 #pragma once
 
-#include "ov004/edit_keyboard_create.h"
-#include "ov004/pointer_stack.h"
+#include "ov004/edit_keyboard.h"
+#include "ov004/obj_char_ranges.h"
+#include "System/types.h"
+#include "arm_fifo_messaging.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -57,6 +59,35 @@ u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
 
 u32 StartBlendBrightnessFadeWait(u16 frameCount);
 void AdvanceBlendBrightnessFadeWait(TaskEntry *task, void *arg);
+
+void CombineDispcntBits(int screen, u32 bits);
+void ClearDispcntBits(int screen, u32 bits);
+void WriteWinRect(int screen, int window, const u16 *rect);
+void WriteWinInOutBits(int screen, int selector, u32 bits, int extraBitFlag);
+
+#ifdef __cplusplus
+}
+#endif
+
+extern char *gHlNscNames[20];
+extern void *gHlScr;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void InitHlScr(void);
+void ReleaseHlScr(void);
+void LoadHlScr(int scrIndex);
+void LoadHlSetScr(void);
+void LoadHlListScr(void);
+void UploadHlScr(TaskEntry *entry, void *arg);
+
+extern u8 gSubScreenMessageShown;
+
+void ClearSubScreenMessageShown(void);
+BOOL ShowSubScreenMessage(u32 index, s32 column, u32 value);
+BOOL HideSubScreenMessage(void);
 
 #ifdef __cplusplus
 }

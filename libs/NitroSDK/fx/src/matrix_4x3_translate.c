@@ -1,4 +1,4 @@
-#include "matrix_4x3_translate.h"
+#include "matrix_4x3.h"
 
 void TranslateApplyMatrix4x3(const MtxFx43 *src, MtxFx43 *dst, s32 xOffset, s32 yOffset, s32 zOffset) {
     s32 row1X;

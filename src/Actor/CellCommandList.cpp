@@ -1,12 +1,11 @@
-#include "Actor/CellCommandList.h"
+#include "Actor/DLCells.h"
 #include "System/VectorMath.h"
 #include "Graphics/OamBuffer.h"
-#include "command_list_vertex_commands.h"
-#include "command_list_polygon_commands.h"
-#include "fx_mtx44.h"
-#include "Actor/ActorDataCreate.h"
-#include "cache_flush_and_invalidate.h"
-#include "g3_inlines.h"
+#include "command_list.h"
+#include "fx.h"
+#include "Actor/ActorData.h"
+#include "dc.h"
+#include "g3.h"
 
 void CActorManage::Setup() {}
 

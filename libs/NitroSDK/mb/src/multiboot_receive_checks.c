@@ -1,6 +1,4 @@
-#include "multiboot_receive_checks.h"
-#include "multiboot_segment_read.h"
-#include "multiboot_file_register.h"
+#include "multiboot.h"
 
 s32 MBi_IsAbleToRecv(s32 rangeIndex, u32 address, u32 size) {
     switch (MBi_defaultLoadSegList[rangeIndex]) {

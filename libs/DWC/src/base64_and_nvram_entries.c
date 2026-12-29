@@ -1,8 +1,8 @@
 #include "ov004/network_check_thread.h"
-#include "cpu_byte_fill_copy.h"
-#include "nvram_access_and_backup_init.h"
-#include "service_locator_response.h"
-#include "base64_and_nvram_entries.h"
+#include "cpu.h"
+#include "dwc_bm_nvram.h"
+#include "dwc.h"
+#include "base64.h"
 
 const char *gBase64Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
 

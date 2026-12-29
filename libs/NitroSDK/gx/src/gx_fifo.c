@@ -1,4 +1,4 @@
-#include "gx_fifo.h"
+#include "gx.h"
 
 // Copies 16 words from src, eight at a time, to dst (dst to dst + 0x1c each time; dst is not advanced, so the same
 // eight words of a port window are written twice).

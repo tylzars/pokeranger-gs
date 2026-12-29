@@ -1,4 +1,4 @@
-#include "mac_address_halves.h"
+#include "dwc.h"
 
 s32 ReadMacTail(u8 *address) {
     u32 i;

@@ -1,4 +1,4 @@
-#include "font_string_width.h"
+#include "font.h"
 
 NNSG2dCharWidths *NNS_G2dFontGetCharWidthsFromIndex(NNSG2dFont *font, u32 idx) {
     NNSG2dFontWidth *range;

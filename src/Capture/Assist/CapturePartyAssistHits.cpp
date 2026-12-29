@@ -1,6 +1,5 @@
-#include "Capture/Assist/CapturePartyAssistHits.h"
 #include "Capture/Assist/CapturePartyAssist.h"
-#include "Actor/ActorEffectPokemonSkill.h"
+#include "Actor/ActorEffect.h"
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/Player/CapturePlayer.h"
 #include "System/VectorMath.h"

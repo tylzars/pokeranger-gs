@@ -1,6 +1,6 @@
 #include "Demo/DemoScene.h"
-#include "Menu/MenuManager.h"
-#include "cache_flush_and_invalidate.h"
+#include "Menu/MenuFile.h"
+#include "dc.h"
 #include "message_files.h"
 #include "game_files.h"
 #include "message_ids.h"

@@ -1,7 +1,7 @@
 #include "Capture/CaptureCommandManage.h"
 #include "Capture/CaptureBuffers.h"
 #include "Graphics/DisplaySystem.h"
-#include "Capture/Player/CaptureStylerLine.h"
+#include "Capture/Player/CaptureStyler.h"
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "main/alloc_memory.h"
 

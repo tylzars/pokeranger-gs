@@ -1,5 +1,5 @@
-#include "exception_record_header_skip.h"
-#include "variable_length_values.h"
+#include "msl_exception.h"
+#include "msl.h"
 
 u8 *SkipExceptionRecordHeader(u8 *cursor) {
     u32 skipped;

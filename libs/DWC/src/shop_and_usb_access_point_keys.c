@@ -1,9 +1,7 @@
-#include "shop_and_usb_access_point_keys.h"
-#include "cpu_byte_fill_copy.h"
-#include "memory_copy_fill_and_search.h"
-#include "usb_access_point_scan.h"
-#include "ssid_wep_decode.h"
-#include "usb_wep_key.h"
+#include "dwc.h"
+#include "cpu.h"
+#include "msl_memory.h"
+#include "dwc_usb.h"
 
 char gShopSsidPrefix[] = "NDWCSHAP";
 

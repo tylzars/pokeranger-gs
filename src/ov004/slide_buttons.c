@@ -1,7 +1,7 @@
 #include "ov004/slide_buttons.h"
 #include "ov004/nce_oam.h"
 #include "ov004/exp_heap.h"
-#include "ov004/task_input.h"
+#include "ov004/task.h"
 #include "ov004/tasks.h"
 
 const u16 gSlideButtonsPosition[2] = {0, 0xa8};

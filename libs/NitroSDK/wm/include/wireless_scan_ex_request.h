@@ -1,6 +1,6 @@
 #pragma once
 
-#include "wireless_indication_callback.h"
+#include "nitro_wifi_wireless.h"
 
 #ifdef __cplusplus
 extern "C" {

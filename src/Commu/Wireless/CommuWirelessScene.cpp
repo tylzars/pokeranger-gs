@@ -1,11 +1,11 @@
 #include "Commu/Wireless/CommuChunkTransfer.h"
 #include "Commu/CommuDataManager.h"
-#include "Commu/Wireless/CommuWirelessScene.h"
-#include "cpu_byte_fill_copy.h"
-#include "string_copy.h"
+#include "Commu/Wireless/CommuWireless.h"
+#include "cpu.h"
+#include "string_and_memory_compare.h"
 #include "Commu/Field/CommuPlayer.h"
-#include "cache_flush_and_invalidate.h"
-#include "processor_copy_and_fill_loops.h"
+#include "dc.h"
+#include "mi.h"
 
 void NopPrint(const char *format, ...) {}
 

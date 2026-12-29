@@ -1,4 +1,4 @@
-#include "read_buffer_size.h"
+#include "read_buffer.h"
 
 s32 SOCLi_GetReadBufferOccpiedSize(SOCLSocket *socket) {
     SOCLiSocketRecvCommandPipe *inPipe;

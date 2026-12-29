@@ -1,6 +1,7 @@
 #pragma once
 
 #include "System/types.h"
+#include "Capture/CaptureBuffers.h"
 
 class CCapturePokemon;
 
@@ -77,3 +78,7 @@ struct CapturePokemonSyscallArgs {
 };
 
 s32 RunCapturePokemonSyscall(struct CapturePokemonSyscallArgs *args);
+
+class CCaptureActorDataManage;
+
+void RequestCapturePokemonFiles(s32 pokemonId, CCaptureActorDataManage *dataManage);

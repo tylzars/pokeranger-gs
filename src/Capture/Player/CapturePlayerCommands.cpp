@@ -1,8 +1,8 @@
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "Capture/Player/CaptureDeltaManage.h"
-#include "Capture/Player/CaptureStylerLine.h"
+#include "Capture/Player/CaptureDelta.h"
+#include "Capture/Player/CaptureStyler.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
 

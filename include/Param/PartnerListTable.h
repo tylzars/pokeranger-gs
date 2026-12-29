@@ -2,6 +2,8 @@
 
 #include "System/types.h"
 #include "EnvEffect/EnvEffectManage.h"
+#include "Commu/CommuDataManager.h"
+#include "Param/ParamTables.h"
 
 class CMultiPlayLevelUpScene;
 struct PartnerListRow;
@@ -30,3 +32,8 @@ struct PartnerListRow {
 extern class PartnerListTable gPartnerListTable;
 
 extern BOOL gRestoresPartnerList;
+
+struct PokeParam;
+
+s32 FindPokemonSkillIndex(s32 pokemonId, s32 numberOverride);
+s32 GetLinkLevel(void);

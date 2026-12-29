@@ -1,8 +1,8 @@
-#include "extended_palette_load_state.h"
-#include "graphics_hardware_startup.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "processor_copy_and_fill_loops.h"
-#include "background_screen_and_character_loading.h"
+#include "gx.h"
+#include "graphics.h"
+#include "dma.h"
+#include "mi.h"
+#include "background.h"
 
 void GX_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
     u32 dest = gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase + offset -

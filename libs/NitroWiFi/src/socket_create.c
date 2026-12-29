@@ -1,9 +1,7 @@
-#include "socket_create.h"
-#include "command_packet_handler.h"
+#include "nitro_wifi_socket.h"
+#include "command_packet.h"
 #include "tcp_ip_stack.h"
-#include "udp_read_buffer.h"
-#include "socket_startup.h"
-#include "command_packet_create.h"
+#include "nitro_wifi.h"
 
 s32 SOCL_CreateSocket(SOCLSocketParam *param) {
     SOCLSocket *sockObj;

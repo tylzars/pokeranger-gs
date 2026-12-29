@@ -7,7 +7,7 @@
 #include "Save/BackupBase.h"
 #include "Graphics/BgFiles.h"
 #include "EnvEffect/EnvEffectSetups.h"
-#include "EnvEffect/EnvEffectAnimRecord.h"
+#include "EnvEffect/EnvEffect.h"
 #include "Graphics/ObjFiles.h"
 #include "Graphics/TexturePool.h"
 #include "System/types.h"

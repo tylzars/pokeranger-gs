@@ -1,14 +1,11 @@
 #include "sound_sequence_players.h"
-#include "sound_handle_init_and_count.h"
-#include "sound_fader_init_and_set.h"
-#include "sequence_and_player_commands.h"
-#include "track_and_channel_commands.h"
-#include "sound_heap_create_and_destroy.h"
-#include "sound_heap_alloc_and_save_state.h"
-#include "sequence_player_heap_dispose_and_priority.h"
-#include "sound_command_requests.h"
-#include "sound_player_init.h"
-#include "pitch_and_volume_tables.h"
+#include "sound_handle.h"
+#include "sound_fader.h"
+#include "snd.h"
+#include "sound_heap.h"
+#include "sequence_player.h"
+#include "snd_sound.h"
+#include "sound_player.h"
 
 // Sets NNSSndPlayer.mPlayableSeqCount.
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {

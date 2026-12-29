@@ -1,15 +1,13 @@
-#include "processor_interrupt_flags_and_halt.h"
-#include "nvram_first_entries.h"
-#include "wireless_connection_manager.h"
-#include "mi_memory.h"
-#include "auth_server_set.h"
+#include "os.h"
+#include "dwc.h"
+#include "nitro_wifi_wireless.h"
+#include "mi.h"
 #include "ov004/dwc_inet.h"
 #include "ov004/inet_heap.h"
-#include "command_table_release.h"
+#include "command_table.h"
 #include "ov004/application.h"
 #include "main/alloc_memory.h"
-#include "access_point_manager.h"
-#include "heap_cpp_names.h"
+#include "access_point.h"
 
 struct AutoConnectMemoryBlocks gAutoConnectMemoryBlocks;
 

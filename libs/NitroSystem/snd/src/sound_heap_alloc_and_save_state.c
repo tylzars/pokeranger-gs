@@ -1,6 +1,5 @@
-#include "sound_heap_alloc_and_save_state.h"
-#include "frame_heap_create_allocate_and_free.h"
-#include "sound_heap_allocation_and_levels.h"
+#include "sound_heap.h"
+#include "frame_heap.h"
 
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2) {
     NNSSndHeapBlock *block = NNS_FndAllocFromFrmHeapEx(heap->mHandle, ((size + 31) & ~31) + 32, 32);

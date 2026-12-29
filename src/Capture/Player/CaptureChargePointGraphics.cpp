@@ -1,10 +1,9 @@
-#include "Actor/ActorEffectKinds.h"
+#include "Actor/ActorEffect.h"
 #include "Graphics/DisplaySystem.h"
-#include "command_list_polygon_commands.h"
-#include "command_list_vertex_commands.h"
-#include "Capture/Player/CaptureStylerChargePoint.h"
-#include "cache_flush_and_invalidate.h"
-#include "texture_palette_and_clear_image.h"
+#include "command_list.h"
+#include "Capture/Player/CaptureStyler.h"
+#include "dc.h"
+#include "texture.h"
 #include "game_files.h"
 
 struct ChargePointGraphics gChargePointGraphics;

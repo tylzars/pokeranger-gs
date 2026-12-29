@@ -1,6 +1,6 @@
-#include "lock_word_try_lock.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "atomic_word_exchange.h"
+#include "lock_word.h"
+#include "os.h"
+#include "mi.h"
 
 s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
     u32 savedIrqState;

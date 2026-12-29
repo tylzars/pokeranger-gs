@@ -1,6 +1,5 @@
-#include "timer_alarm_queue.h"
-#include "low_entropy_data_and_halt.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "timer_alarm.h"
+#include "os.h"
 
 // Clears the handler and the tag of the alarm.
 void OS_CreateAlarm(OSAlarm *alarm) {

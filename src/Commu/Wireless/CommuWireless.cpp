@@ -1,12 +1,12 @@
 #include "Commu/Wireless/CommuWireless.h"
-#include "Commu/CommuAreaMap.h"
-#include "cpu_byte_fill_copy.h"
+#include "Commu/CommuArea.h"
+#include "cpu.h"
 #include "Commu/Wireless/WhFunctions.h"
-#include "wireless_parameter_requests.h"
+#include "wm_wireless.h"
 #include "Commu/CommuMenu.h"
-#include "wm_api.h"
+#include "wm.h"
 #include "Commu/Wireless/WvrStartUp.h"
-#include "processor_copy_and_fill_loops.h"
+#include "mi.h"
 
 const u8 gScanBssid[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
 

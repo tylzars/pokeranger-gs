@@ -1,7 +1,4 @@
-#include "overlay_load_and_unload.h"
-#include "overlay_load_start_and_unload.h"
-#include "overlay_digest_and_start.h"
-#include "overlay_image_unload.h"
+#include "overlay.h"
 
 // Loads an overlay and starts it.
 u32 FS_LoadOverlay(u32 selector, u32 index) {

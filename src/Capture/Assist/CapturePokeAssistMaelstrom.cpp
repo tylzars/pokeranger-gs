@@ -2,7 +2,7 @@
 #include "Capture/Assist/PokeAssistTable.h"
 #include "Capture/CaptureScene.h"
 #include "EnvEffect/EnvEffectBase.h"
-#include "Sky/SkyCapturePokemon.h"
+#include "Sky/SkyCapture.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
 

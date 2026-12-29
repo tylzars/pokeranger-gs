@@ -1,5 +1,5 @@
-#include "directory_change.h"
-#include "archive_proc_and_file_init.h"
+#include "fs.h"
+#include "archive.h"
 
 BOOL FS_ChangeDir(const char *path) {
     FileCommandData dirPos;

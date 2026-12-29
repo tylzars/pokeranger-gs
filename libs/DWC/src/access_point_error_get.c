@@ -1,10 +1,9 @@
 #include "ov004/inet_heap.h"
-#include "access_point_type_convert.h"
-#include "wifi_stack_bridge.h"
-#include "cache_flush_and_invalidate.h"
-#include "shop_and_usb_access_point_keys.h"
-#include "cpu_byte_fill_copy.h"
-#include "access_point_error_get.h"
+#include "access_point.h"
+#include "nitro_wifi.h"
+#include "dc.h"
+#include "dwc.h"
+#include "cpu.h"
 
 s32 DWCi_AC_GetError(void) {
     return gAutoConnectMemoryBlocks.mHold->mError;

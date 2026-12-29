@@ -1,8 +1,8 @@
-#include "ov004/animated_icon.h"
+#include "ov004/way_menu.h"
 #include "ov004/nce_oam.h"
 #include "ov004/exp_heap.h"
 #include "ov004/tasks.h"
-#include "fixed_hardware_divide.h"
+#include "fixed_point.h"
 
 const u8 gAnimatedIconPalettes[3] = {0xe, 4, 5};
 AnimatedIcon *gAnimatedIcon;

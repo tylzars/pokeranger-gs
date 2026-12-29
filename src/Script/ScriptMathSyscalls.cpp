@@ -1,14 +1,11 @@
-#include "string_concatenate_and_compare.h"
+#include "msl_string.h"
 #include "EnvEffect/EnvEffectEncounter.h"
 #include "Script/ScriptPrintSyscalls.h"
 #include "Script/ScriptNameTable.h"
 #include "Commu/Wireless/WvrStartUp.h"
-#include "fixed_divide_and_inverse.h"
-#include "fx_mtx44.h"
-#include "sine_cosine_and_arctangent.h"
-#include "number_parse_and_decimal_digits.h"
-#include "fixed_divide_and_square_root.h"
-#include "fixed_vector_math.h"
+#include "fixed_point.h"
+#include "fx.h"
+#include "number.h"
 #include "string.h"
 
 s32 NopSyscall0(void) {

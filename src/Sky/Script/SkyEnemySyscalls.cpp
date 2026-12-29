@@ -1,10 +1,10 @@
 #include "Sky/Script/SkyEnemySyscalls.h"
-#include "Sky/SkyCaptureGroupTable.h"
-#include "Sky/SkyEnvEffectManage.h"
+#include "Sky/SkyCapture.h"
+#include "Sky/SkyEnvEffect.h"
 #include "Sky/Script/SkySyscalls.h"
 #include "System/VectorMath.h"
 #include "Sky/Script/SkyEnemyAndPlayerSyscalls.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 
 s32 MoveSkyEnemyInArcToDepthSyscall(MoveSkyEnemyInArcToDepthSyscallArgs *args) {
     s32 arcHeight;

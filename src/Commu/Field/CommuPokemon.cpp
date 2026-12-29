@@ -1,4 +1,4 @@
-#include "Commu/Field/CommuFieldState.h"
+#include "Commu/Field/CommuField.h"
 #include "actor_anims.h"
 
 void CCommuPokemon::Update(s32 elapsedFrames) {

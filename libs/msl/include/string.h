@@ -1,6 +1,6 @@
 #pragma once
 
-#include "formatted_text_to_buffer.h"
+#include "os.h"
 
 #ifdef __cplusplus
 extern "C" {

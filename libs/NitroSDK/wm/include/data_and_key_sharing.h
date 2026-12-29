@@ -7,7 +7,7 @@
 #define WIRELESS_DATA_SHARING_RING_LAST_INDEX 3
 // Sequence number of a data set that was not sent
 #define WIRELESS_SEQ_NO_NONE 0xffff
-#include "indication_and_port_callbacks.h"
+#include "wm.h"
 
 // Buffer of 0x820 bytes handed to the data-sharing calls: four 0x200-byte sets, then the session state.
 // WMDataSharing.mStatus; RESEND: the last data set found the send queue full and goes out again

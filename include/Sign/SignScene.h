@@ -3,7 +3,7 @@
 #include "Graphics/BgFiles.h"
 #include "Scene/Scene.h"
 #include "Graphics/LargeBmpMap.h"
-#include "Menu/MessageBannerDropUpdate.h"
+#include "Menu/MessageBanner.h"
 #include "Menu/ScreenCopy.h"
 
 class CActor;

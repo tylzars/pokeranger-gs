@@ -1,5 +1,5 @@
 #include "Water/WaterContext.h"
-#include "g3_inlines.h"
+#include "g3.h"
 #include "Water/WaterInfoState.h"
 #include "Scene/SceneIdMethods.h"
 

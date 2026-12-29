@@ -1,12 +1,9 @@
-#include "file_buffer_reset_and_flush.h"
-#include "mutex_try_lock.h"
-#include "thread_creation_and_scheduling.h"
-#include "fwrite_body.h"
-#include "memory_copy_fill_and_search.h"
-#include "locale_data.h"
-#include "number_parse_and_decimal_digits.h"
+#include "msl.h"
+#include "mutex.h"
+#include "thread.h"
+#include "msl_memory.h"
+#include "number.h"
 #include "string.h"
-#include "formatted_print_to_buffer_and_stream.h"
 
 u32 fwrite(const void *source, u32 size, u32 count, FILE *file) {
     s32 slot;

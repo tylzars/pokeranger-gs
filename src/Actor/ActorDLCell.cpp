@@ -1,4 +1,4 @@
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
 #include "Graphics/DLChainProcessor.h"
 
 CActorDLCell::CActorDLCell(void *list, s32 listSize, u16 oamCount) {

@@ -1,6 +1,6 @@
 #include "Field/Map/FieldCollisionList.h"
 #include "Field/FieldCollisionLists.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 
 FieldMapCollision::~FieldMapCollision() {
     if (mSecondErclArray) {

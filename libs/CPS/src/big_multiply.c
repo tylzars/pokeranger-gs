@@ -1,6 +1,6 @@
-#include "big_multiply.h"
-#include "cpu_byte_fill_copy.h"
-#include "sha1_rc4_and_big_add_subtract.h"
+#include "big_number.h"
+#include "cpu.h"
+#include "sha1.h"
 
 void CPSi_big_add_part(u16 *digits, u32 addend, s32 position, s32 digitCount) {
     u16 digit;

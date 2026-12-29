@@ -1,7 +1,6 @@
-#include "reentrant_thread_mutex.h"
-#include "thread_join_sleep_and_wake.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "mutex_try_lock.h"
+#include "os.h"
+#include "thread.h"
+#include "mutex.h"
 
 BOOL OS_ReadMessage(OSMessageQueue *queue, OSMessage *message, s32 flags) {
     OSIntrMode enabled = OS_DisableInterrupts();

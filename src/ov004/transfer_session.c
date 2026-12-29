@@ -1,13 +1,13 @@
-#include "ov004/wireless_parent.h"
-#include "ov004/transfer_session.h"
+#include "ov004/wireless.h"
+#include "ov004/transfer.h"
 #include "ov004/message_box.h"
 #include "ov004/multiboot_parent_download.h"
-#include "ov004/ap_store.h"
-#include "nvram_entries_read.h"
-#include "multiboot_parent_control.h"
-#include "cpu_byte_fill_copy.h"
-#include "tick_count_and_alarm_timer.h"
-#include "low_entropy_data_and_halt.h"
+#include "ov004/ap.h"
+#include "dwc_bm_nvram.h"
+#include "multiboot_parent.h"
+#include "cpu.h"
+#include "tick.h"
+#include "os.h"
 
 TransferSessionState *gTransferSessionState;
 

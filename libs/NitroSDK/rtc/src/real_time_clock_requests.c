@@ -1,10 +1,9 @@
-#include "date_and_time_requests.h"
-#include "clock_result_callback.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "clock_library_init.h"
+#include "date.h"
+#include "clock.h"
+#include "os.h"
 #include "rtc.h"
-#include "arena_main_init.h"
-#include "mic.h"
+#include "arena.h"
+#include "spi.h"
 #include "other_elements_and_next_tgid.h"
 
 s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, RTCCallback callback, s32 callbackArg) {

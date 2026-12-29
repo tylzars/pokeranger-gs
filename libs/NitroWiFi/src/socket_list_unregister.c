@@ -1,4 +1,4 @@
-#include "socket_list_unregister.h"
+#include "nitro_wifi_socket.h"
 
 void SOCLi_SocketUnregisterList(SOCLSocket **head, SOCLSocket *node) {
     SOCLSocket **link = SOCLi_SocketGetNextPtr(head, node);

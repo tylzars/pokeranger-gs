@@ -1,4 +1,4 @@
-#include "vram_lock_init_and_release.h"
+#include "os.h"
 
 u16 OSi_vramLockId[9];
 u32 gVramLockedBanks;

@@ -1,11 +1,10 @@
-#include "access_point_search_list.h"
-#include "mi_memory.h"
-#include "string_concatenate_and_compare.h"
-#include "search_list_build.h"
-#include "cpu_byte_fill_copy.h"
-#include "search_list_skip_marks.h"
-#include "nintendo_ssid_check.h"
-#include "search_around.h"
+#include "access_point.h"
+#include "mi.h"
+#include "msl_string.h"
+#include "search_list.h"
+#include "cpu.h"
+#include "dwc.h"
+#include "search.h"
 
 s32 GetNotFoundInet(ACHOLD *hold) {
     s32 typeOffset __attribute__((aligned(4)));

@@ -1,4 +1,4 @@
-#include "cell_bank_unpack_call.h"
+#include "cell.h"
 #include "Graphics/ObjFiles.h"
 
 CNCERFile::CNCERFile() : mCellBank(NULL) {}

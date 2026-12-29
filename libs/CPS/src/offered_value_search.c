@@ -1,6 +1,6 @@
-#include "offered_value_search.h"
-#include "big_endian_value_search.h"
-#include "certificate_authority_and_parsing.h"
+#include "cps.h"
+#include "big_number.h"
+#include "certificate.h"
 
 s32 FindOfferedValueInList(u8 *list, s32 count, s32 width) {
     u32 offerIndex;

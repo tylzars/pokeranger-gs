@@ -1,8 +1,8 @@
-#include "EnvEffect/Filter/EnvEffectFilter.h"
-#include "mi_dma_itcm.h"
-#include "Graphics/DLChainProcessorRelease.h"
-#include "g3_inlines.h"
-#include "cache_flush_and_invalidate.h"
+#include "EnvEffect/Filter/filter_EnvEffect.h"
+#include "itcm.h"
+#include "Graphics/DLChainProcessor.h"
+#include "g3.h"
+#include "dc.h"
 
 CEnvEffectSpot::CEnvEffectSpot() {
     mCounter = 0;

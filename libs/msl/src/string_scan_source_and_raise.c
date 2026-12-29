@@ -1,11 +1,10 @@
-#include "string_scan_source_and_raise.h"
-#include "file_buffer_reset_and_flush.h"
-#include "mutex_try_lock.h"
-#include "program_exit.h"
-#include "thread_creation_and_scheduling.h"
+#include "msl_string.h"
+#include "msl.h"
+#include "mutex.h"
+#include "thread.h"
 #include "multibyte_conversion.h"
-#include "number_parse_and_decimal_digits.h"
-#include "unwind_action_code_read.h"
+#include "number.h"
+#include "unwind_action.h"
 
 int ScanStringSourceOp(void *context, int character, int operation) {
     const char *text;

@@ -1,8 +1,7 @@
 #include "Script/TutorialManage.h"
-#include "System/TouchPanel.h"
-#include "text_length.h"
-#include "Sky/SkyColorFilter.h"
 #include "System/KeyInput.h"
+#include "std_string.h"
+#include "Sky/SkyColorFilter.h"
 #include "actor_load_flags.h"
 
 CTutorialManage gTutorialManage;

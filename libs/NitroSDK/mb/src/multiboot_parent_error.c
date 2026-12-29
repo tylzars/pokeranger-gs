@@ -1,6 +1,5 @@
-#include "multiboot_parent_error.h"
-#include "multiboot_parent_state_change.h"
-#include "multiboot_child_user_queries.h"
+#include "multiboot_parent.h"
+#include "multiboot.h"
 
 void MBi_CommCallParentError(u32 aid, u16 errcode) {
     u16 errorStatus[1];

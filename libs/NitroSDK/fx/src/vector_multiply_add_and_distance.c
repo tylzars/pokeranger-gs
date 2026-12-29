@@ -1,4 +1,4 @@
-#include "vector_multiply_add_and_distance.h"
+#include "vector.h"
 
 // result = base + vector * scale, with scale in 20.12.
 void VEC_MultAdd(s32 scale, const Vec3 *vector, const Vec3 *base, Vec3 *result) {

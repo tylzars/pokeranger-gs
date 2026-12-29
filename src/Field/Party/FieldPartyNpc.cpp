@@ -1,6 +1,6 @@
-#include "Field/Party/FieldPartyManage.h"
+#include "Field/Party/FieldParty.h"
 #include "System/VectorMath.h"
-#include "string_bounded_copy.h"
+#include "string_and_memory_compare.h"
 #include "actor_anims.h"
 
 CFieldPartyNpc::CFieldPartyNpc() {

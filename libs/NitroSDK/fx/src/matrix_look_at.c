@@ -1,6 +1,6 @@
-#include "matrix_look_at.h"
-#include "fixed_vector_operations.h"
-#include "fx_vec.h"
+#include "matrix.h"
+#include "fixed_point.h"
+#include "fx.h"
 
 void MTX_LookAt(const Vec3 *cameraPosition, const Vec3 *cameraUp, const Vec3 *target, MtxFx43 *matrix) {
     Vec3 *zAxis;

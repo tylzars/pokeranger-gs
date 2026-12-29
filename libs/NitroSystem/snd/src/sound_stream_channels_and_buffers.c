@@ -1,6 +1,6 @@
-#include "sound_stream_channels_and_buffers.h"
-#include "channel_and_alarm_locks.h"
-#include "stream_buffer_and_sleep.h"
+#include "sound_stream.h"
+#include "nns_snd.h"
+#include "stream.h"
 
 s32 sStrmListInitialized;
 NNSFndList sStrmList;

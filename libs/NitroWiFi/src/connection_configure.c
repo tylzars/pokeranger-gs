@@ -1,6 +1,5 @@
-#include "connection_configure.h"
-#include "cpu_byte_fill_copy.h"
-#include "scan_parameter_edit.h"
+#include "nitro_wifi.h"
+#include "cpu.h"
 
 void WcmConfigure(WCMConfig *config, void (*notify)(WCMNotice *)) {
     u8 *bufferStart;

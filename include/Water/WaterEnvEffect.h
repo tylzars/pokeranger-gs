@@ -2,7 +2,7 @@
 
 #include "Script/script_player.h"
 #include "System/types.h"
-#include "Capture/Assist/CapturePartyAssistHits.h"
+#include "Capture/Assist/CapturePartyAssist.h"
 
 class CWaterObjTitle : public CActor {
 public:

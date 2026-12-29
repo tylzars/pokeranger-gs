@@ -3,7 +3,7 @@
 #include "System/unk_plain_types.h"
 #include "EnvEffect/EnvEffectManage.h"
 #include "EnvEffect/EnvEfParamPrim.h"
-#include "EnvEffect/EnvEffectAnimRecord.h"
+#include "EnvEffect/EnvEffect.h"
 
 class IDrawableListener;
 struct EncounterParticleGroup;

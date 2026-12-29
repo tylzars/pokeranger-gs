@@ -1,10 +1,9 @@
-#include "ov004/download_util.h"
-#include "ov004/http_text.h"
-#include "cpu_byte_fill_copy.h"
-#include "blocking_message_queue.h"
-#include "mutex_lock_and_unlock.h"
-#include "mac_address_getter.h"
-#include "text_length.h"
+#include "ov004/download.h"
+#include "ov004/http.h"
+#include "cpu.h"
+#include "os.h"
+#include "mutex.h"
+#include "std_string.h"
 #include "string_and_memory_compare.h"
 
 const u64 gDecimalPlaceValues[16] = {0x2386f26fc10000, 0x38d7ea4c68000, 0x5af3107a4000, 0x9184e72a000,

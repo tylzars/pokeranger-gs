@@ -1,4 +1,4 @@
-#include "sound_archive_open_and_lookup.h"
+#include "sound_archive.h"
 
 NNSSndArc *sCurrent;
 

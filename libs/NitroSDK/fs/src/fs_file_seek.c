@@ -1,4 +1,4 @@
-#include "fs_file_seek.h"
+#include "fs.h"
 
 // Moves the file position, clamped to the file range; origin 0 is the start, 1 the current position, 2 the end; any
 // other origin returns 0 and moves nothing.

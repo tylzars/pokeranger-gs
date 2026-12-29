@@ -1,5 +1,4 @@
-#include "frame_heap_create_allocate_and_free.h"
-#include "frame_heap_alloc_and_archive_files.h"
+#include "frame_heap.h"
 #include "heap_frame_allocator.h"
 
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when

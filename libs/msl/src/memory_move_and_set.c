@@ -1,5 +1,4 @@
-#include "memory_move_and_set.h"
-#include "memory_copy_fill_and_search.h"
+#include "msl_memory.h"
 
 void *memmove(void *dst, const void *src, u32 count) {
     s8 *dstBytes;

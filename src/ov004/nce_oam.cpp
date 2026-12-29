@@ -1,13 +1,11 @@
 #include "ov004/edit.h"
-#include "ov004/edit_keyboard_cursor_and_slide_out.h"
+#include "ov004/edit_keyboard.h"
 #include "ov004/nce_oam.h"
-#include "ov004/pointer_stack.h"
+#include "ov004/obj_char_ranges.h"
 #include "ov004/exp_heap.h"
-#include "processor_copy_and_fill_loops.h"
-#include "mi_memory.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "os_interrupt.h"
-#include "low_entropy_data_and_halt.h"
+#include "mi.h"
+#include "interrupt.h"
+#include "os.h"
 
 extern "C" {
 

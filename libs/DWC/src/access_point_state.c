@@ -1,7 +1,4 @@
-#include "access_point_state.h"
-#include "access_point_type_convert.h"
-#include "access_point_specify_and_memory.h"
-#include "access_point_manager.h"
+#include "access_point.h"
 
 void DWCi_AC_SetPhase(u8 phase) {
     ACHOLD *hold;

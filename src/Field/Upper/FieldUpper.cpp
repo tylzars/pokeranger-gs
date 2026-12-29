@@ -1,5 +1,5 @@
 #include "Field/Map/FieldEventRect.h"
-#include "Field/Upper/FieldUpperPokemon.h"
+#include "Field/Upper/FieldUpper.h"
 
 CFieldUpper::CFieldUpper() {
     mScreen = NULL;

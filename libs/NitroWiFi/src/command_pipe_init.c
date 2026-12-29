@@ -1,9 +1,8 @@
-#include "command_pipe_init.h"
-#include "thread_create_and_exit.h"
-#include "thread_join_sleep_and_wake.h"
-#include "mutex_lock_and_unlock.h"
-#include "socket_sizes.h"
-#include "command_packet_handler.h"
+#include "command_pipe.h"
+#include "thread.h"
+#include "mutex.h"
+#include "nitro_wifi_socket.h"
+#include "command_packet.h"
 
 u8 *SOCLi_InitCommandPipe(OSMessage *messages, SOCLiSocketCommandPipe *pipe, SOCLSocketCommandPipeParam *param) {
     u8 *stackBottom;

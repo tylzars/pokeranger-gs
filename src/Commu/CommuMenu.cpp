@@ -1,7 +1,6 @@
 #include "Commu/CommuMenu.h"
-#include "System/TouchPanel.h"
-#include "text_length.h"
 #include "System/KeyInput.h"
+#include "std_string.h"
 
 CCommuMenu::CCommuMenu() : mSelectedIndex(0), mItemCount(0), mUnused2DC(0), mIsEnabled(TRUE), mUnused544(1) {}
 

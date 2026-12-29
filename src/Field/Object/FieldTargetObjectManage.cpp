@@ -1,12 +1,5 @@
 #include "Field/Object/FieldTargetObjectManage.h"
-#include "Field/Object/FieldTargetObjectSwitchOnce.h"
-#include "Field/Object/FieldTargetObjectSwitches.h"
-#include "Field/Object/FieldTargetObjectThunderBarAndMine.h"
-#include "Field/Object/FieldTargetObjectFallRock.h"
-#include "Field/Object/FieldTargetObjectClumbleFloor.h"
-#include "Field/Object/FieldTargetObjectThrowRockMagmaSpout.h"
-#include "Field/Object/FieldTargetObjectTreasureBox.h"
-#include "Field/Object/FieldTargetObjectFalls.h"
+#include "Field/Object/FieldTargetObject.h"
 #include "Commu/Field/CommuFieldUpper.h"
 #include "System/KeyInput.h"
 

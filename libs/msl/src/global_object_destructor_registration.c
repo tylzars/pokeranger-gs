@@ -1,4 +1,4 @@
-#include "global_object_destructor_registration.h"
+#include "msl.h"
 
 MWiDestructorChain *gGlobalDestructorChain;
 

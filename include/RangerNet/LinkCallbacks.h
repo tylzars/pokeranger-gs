@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "wireless_power_requests.h"
+#include "wm_wireless.h"
 
 struct LinkTransfer;
 struct LinkParams;

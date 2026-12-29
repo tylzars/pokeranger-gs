@@ -1,12 +1,12 @@
 #pragma once
 
 #include "Actor/Mover.h"
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
 #include "Sky/Script/SkyEnemySyscalls.h"
-#include "Sky/Actor/SkyActorIcon.h"
-#include "Sky/Actor/SkyPlayerControl.h"
+#include "Sky/Actor/SkyActor.h"
+#include "Sky/Actor/SkyPlayer.h"
 #include "EnvEffect/EnvEffectCache.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 
 class IDrawableListener;
 class CSkyDirectionActor;

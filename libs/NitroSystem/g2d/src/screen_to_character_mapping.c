@@ -1,4 +1,4 @@
-#include "screen_to_character_mapping.h"
+#include "screen.h"
 
 void NNS_G2dMapScrToCharText(u16 *scnBase, s32 areaWidth, s32 areaHeight, s32 areaLeft, s32 areaTop, s32 scnWidth,
                              s32 charNo, u32 cplt) {

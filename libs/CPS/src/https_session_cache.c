@@ -1,9 +1,8 @@
-#include "https_session_cache.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "memory_copy_fill_and_search.h"
-#include "cpu_byte_fill_copy.h"
-#include "tick_count_and_alarm_timer.h"
-#include "https_session_upkeep.h"
+#include "https.h"
+#include "os.h"
+#include "msl_memory.h"
+#include "cpu.h"
+#include "tick.h"
 
 u8 gRandomByteStateMixed;
 // nothing reads it

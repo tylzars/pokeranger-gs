@@ -1,7 +1,7 @@
-#include "command_table_clear_messages.h"
-#include "fixed_command.h"
-#include "command_queueing.h"
-#include "received_commands.h"
+#include "command_table.h"
+#include "fixed_commands.h"
+#include "command.h"
+#include "dwc.h"
 
 void ReceiveCommandTableClearRequest(s32 aid) {
     s32 i;

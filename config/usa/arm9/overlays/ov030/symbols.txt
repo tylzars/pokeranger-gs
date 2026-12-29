@@ -137,11 +137,11 @@ __sinit_SignMemoRegisterState.cpp kind:function(arm,size=0x2c) addr:0x020d5948 l
 .p__sinit_SignMemoOverwriteState.cpp kind:data(word) addr:0x020d5984 local
 .p__sinit_SignMemoRegisterState.cpp kind:data(word) addr:0x020d5988 local
 _ZTI14CSignMemoScene kind:data(any) addr:0x020d59a0 weak
-__FUNCTION__$4823 kind:data(byte[13]) addr:0x020d59ac local
-__FUNCTION__$4831 kind:data(any) addr:0x020d59bc local
+__FUNCTION__$6448 kind:data(byte[13]) addr:0x020d59ac local
+__FUNCTION__$6456 kind:data(any) addr:0x020d59bc local
 _ZTS14CSignMemoScene kind:data(byte[17]) addr:0x020d59cc weak
 _ZTV14CSignMemoScene kind:data(any) addr:0x020d59e0
-@4936 kind:data(byte[18]) addr:0x020d5a2c local
+@6561 kind:data(byte[18]) addr:0x020d5a2c local
 _ZTI16CSignMemoContext kind:data(any) addr:0x020d5a40 weak
 _ZTV16CSignMemoContext kind:data(any) addr:0x020d5a48
 _ZTS16CSignMemoContext kind:data(byte[19]) addr:0x020d5a54 weak
@@ -172,20 +172,20 @@ _ZTI14CSignListScene kind:data(any) addr:0x020d5d10 weak
 _ZTS14CSignListScene kind:data(byte[17]) addr:0x020d5d1c weak
 _ZTV14CSignListScene kind:data(any) addr:0x020d5d30
 _ZTI18CSignRegisterScene kind:data(any) addr:0x020d5d7c weak
-__FUNCTION__$4639 kind:data(byte[13]) addr:0x020d5d88 local
+__FUNCTION__$6301 kind:data(byte[13]) addr:0x020d5d88 local
 _ZTS18CSignRegisterScene kind:data(byte[21]) addr:0x020d5d98 weak
 _ZTV18CSignRegisterScene kind:data(any) addr:0x020d5db0
-@4657 kind:data(byte[22]) addr:0x020d5dfc local
+@6319 kind:data(byte[22]) addr:0x020d5dfc local
 gCurrentSignMemoContext kind:bss addr:0x020d5e20
-@4801 kind:bss addr:0x020d5e24 local
+@6404 kind:bss addr:0x020d5e24 local
 gSignMemoContextObject kind:bss(size=0xa0) addr:0x020d5e30
 gSignMemoParamTable kind:bss addr:0x020d5ed0
-@4626 kind:bss(size=0xc) addr:0x020d5ed4 local
-@4702 kind:bss addr:0x020d5ee0 local
+@6288 kind:bss(size=0xc) addr:0x020d5ed4 local
+@6447 kind:bss addr:0x020d5ee0 local
 gSignMemoListState kind:bss(size=0x1b208) addr:0x020d5eec
-@4986 kind:bss addr:0x020f10f4 local
+@6480 kind:bss addr:0x020f10f4 local
 gSignMemoNewState kind:bss(size=0xc90) addr:0x020f1100
-@4988 kind:bss addr:0x020f1d90 local
+@6482 kind:bss addr:0x020f1d90 local
 gSignMemoOverwriteState kind:bss(size=0x18d0) addr:0x020f1d9c
-@4987 kind:bss addr:0x020f366c local
+@6470 kind:bss addr:0x020f366c local
 gSignMemoRegisterState kind:bss(size=0xc90) addr:0x020f3678

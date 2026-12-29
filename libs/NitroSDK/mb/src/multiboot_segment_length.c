@@ -1,7 +1,7 @@
-#include "multiboot_segment_length.h"
-#include "arena_main_init.h"
-#include "file_read.h"
-#include "fs_file_seek.h"
+#include "multiboot.h"
+#include "arena.h"
+#include "file.h"
+#include "fs.h"
 
 u32 MB_GetSegmentLength(FSFile *file) {
     RomHeaderStart buf;

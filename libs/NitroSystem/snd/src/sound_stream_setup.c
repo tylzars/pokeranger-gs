@@ -1,10 +1,8 @@
-#include "sound_stream_buffer_fill_and_sleep.h"
-#include "sound_stream_setup.h"
-#include "track_and_channel_commands.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "channel_and_alarm_locks.h"
-#include "stream_buffer_and_sleep.h"
-#include "sound_stream_channels_and_buffers.h"
+#include "sound_stream.h"
+#include "snd.h"
+#include "os.h"
+#include "nns_snd.h"
+#include "stream.h"
 
 // Sets up the channels, alarm and buffers of a stream and fills the first blocks.
 BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32 timer, s32 interval,

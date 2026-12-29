@@ -1,7 +1,5 @@
-#include "timer_alarm_cancel_and_handler.h"
-#include "timer_alarm_queue.h"
-#include "os_interrupt.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "timer_alarm.h"
+#include "os.h"
 
 struct VAlarmState sVAlarmState;
 

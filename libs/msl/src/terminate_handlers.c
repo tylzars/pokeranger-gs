@@ -1,5 +1,4 @@
-#include "terminate_handlers.h"
-#include "program_exit.h"
+#include "msl.h"
 
 void DefaultTerminateHandler(void) {
     abort();

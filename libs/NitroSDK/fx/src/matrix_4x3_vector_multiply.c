@@ -1,4 +1,4 @@
-#include "matrix_4x3_vector_multiply.h"
+#include "matrix_4x3.h"
 
 // Multiplies the vector vec by the 4x3 matrix m, translation included, and writes the result to dst.
 void MTX_MultVec43(const Vec3 *vec, const MtxFx43 *mtx, Vec3 *dst) {

@@ -1,16 +1,12 @@
-#include "ov004/transfer_session_object.h"
-#include "ov004/transfer_cancelled.h"
-#include "ov004/transfer_warning.h"
+#include "ov004/transfer.h"
 #include "ov004/blend_brightness_fade.h"
 #include "ov004/application.h"
-#include "ov004/dispcnt_window.h"
 #include "ov004/opt_menu.h"
 #include "ov004/text_canvas.h"
-#include "ov004/menu_pair_loading.h"
-#include "ov004/sub_screen_message.h"
-#include "background_screen_and_character_loading.h"
-#include "gx_inlines.h"
-#include "ov004/wifi_messages.h"
+#include "ov004/menu_pair.h"
+#include "background.h"
+#include "gx.h"
+#include "ov004/wifi.h"
 
 void SetupTransferCancelled(void) {
     gTransferCancelledFrames = 0;

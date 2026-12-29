@@ -1,12 +1,8 @@
-#include "dma_copy_fill_wait.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "mi_dma_itcm.h"
-#include "os_interrupt.h"
-#include "interrupt_wait_handlers.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "dma_source_checks.h"
+#include "dma.h"
+#include "interrupt.h"
+#include "itcm.h"
+#include "os.h"
 #include "System/registers.h"
-#include "dma_copy_fill_wait_6.h"
 
 // Starts the next piece (at most 0x1d8 bytes) of the transfer in MIi_GXDmaParams on its DMA channel. The last piece
 // registers MIi_DMACallback and raises an interrupt when it ends.

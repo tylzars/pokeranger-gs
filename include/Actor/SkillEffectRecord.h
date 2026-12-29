@@ -2,7 +2,7 @@
 
 #include "System/unk_plain_types.h"
 #include "Field/FieldContext.h"
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
 #include "EnvEffect/EnvEffectManage.h"
 #include "actor_anims.h"
 

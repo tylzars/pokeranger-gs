@@ -1,8 +1,5 @@
-#include "beacon_download.h"
-#include "processor_copy_and_fill_loops.h"
-#include "beacon_search_state.h"
-#include "beacon_radio_stop.h"
-#include "beacon_scan.h"
+#include "beacon.h"
+#include "mi.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 void ReceiveBeaconResetReply(struct WirelessMessage *message) {

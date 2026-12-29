@@ -1,5 +1,5 @@
-#include "RangerNet/RangerNetPeerForms.h"
-#include "sprintf_to_buffer.h"
+#include "RangerNet/RangerNet.h"
+#include "os.h"
 #include "RangerNet/MissionDownload.h"
 #include "RangerNet/RangerNetScene.h"
 #include "menu_parts.h"

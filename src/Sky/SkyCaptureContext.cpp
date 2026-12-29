@@ -1,6 +1,6 @@
 #include "Capture/CaptureSyscalls.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "Sky/SkyCaptureContext.h"
+#include "Sky/SkyCapture.h"
 #include "Capture/CaptureActorDataManage.h"
 #include "Sky/State/SkyStates.h"
 #include "Sky/SkyColorFilter.h"

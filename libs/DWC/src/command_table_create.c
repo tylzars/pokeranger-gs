@@ -1,5 +1,4 @@
-#include "command_table_create.h"
-#include "command_table_clear_messages.h"
+#include "command_table.h"
 #include "main/alloc_memory.h"
 
 s32 GetBeaconGgid(void) {

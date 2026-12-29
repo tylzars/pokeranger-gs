@@ -1,15 +1,12 @@
-#include "ov004/transfer_wait.h"
+#include "ov004/transfer.h"
 #include "ov004/text_canvas.h"
-#include "ov004/transfer_notice.h"
 #include "ov004/blend_brightness_fade.h"
 #include "ov004/slide_buttons.h"
-#include "ov004/dispcnt_window.h"
-#include "ov004/menu_pair_loading.h"
+#include "ov004/menu_pair.h"
 #include "ov004/application.h"
-#include "ov004/sound_data.h"
-#include "gx_inlines.h"
-#include "ov004/sound_seqs.h"
-#include "ov004/wifi_messages.h"
+#include "ov004/sound.h"
+#include "gx.h"
+#include "ov004/wifi.h"
 
 void SetupTransferNotice(void) {
     TransferNoticeSetBgPriorities();

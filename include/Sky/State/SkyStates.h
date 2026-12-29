@@ -5,7 +5,7 @@
 #include "Graphics/BgFiles.h"
 #include "Graphics/OamBuffer.h"
 #include "Actor/Actor.h"
-#include "Commu/Capture/CommuCaptureContext.h"
+#include "Commu/Capture/CommuCapture.h"
 #include "Sky/SkyGamePlayerControl.h"
 
 class IDrawableListener;

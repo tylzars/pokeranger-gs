@@ -1,5 +1,5 @@
-#include "fs_archive.h"
-#include "cpu_byte_fill_copy.h"
+#include "fs.h"
+#include "cpu.h"
 
 // Packs a name of at most three characters into a word, one byte each, upper case folded to lower; a longer name gives
 // 0.

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "System/types.h"
-#include "authentication_calls.h"
-#include "thread_join_sleep_and_wake.h"
+#include "authentication.h"
+#include "thread.h"
 
 static inline void JoinHttpThread(struct Http *http) {
     if (http->mThread.mId != 0) {

@@ -1,13 +1,10 @@
-#include "sequence_player_control.h"
-#include "sound_handle_init_and_count.h"
-#include "sequence_player_shutdown.h"
-#include "sequence_player_heap_dispose_and_priority.h"
-#include "sound_heap_clear.h"
-#include "sound_fader_init_and_set.h"
-#include "sequence_and_player_commands.h"
-#include "track_and_channel_commands.h"
-#include "sound_command_queue.h"
-#include "sound_player_init.h"
+#include "sequence_player.h"
+#include "sound_handle.h"
+#include "sound_heap.h"
+#include "sound_fader.h"
+#include "snd.h"
+#include "snd_sound.h"
+#include "sound_player.h"
 
 // Prepares the sequence at offset of data on the sequence player, restricts its tracks to the channels
 // of the player when it has any, and marks it as playing.

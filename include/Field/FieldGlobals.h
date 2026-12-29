@@ -2,7 +2,7 @@
 
 #include "Graphics/OamBuffer.h"
 #include "Field/FieldCollisionLists.h"
-#include "Field/Pokemon/FieldWildPokemonManage.h"
+#include "Field/Pokemon/FieldWildPokemon.h"
 #include "Field/Map/FieldEventRect.h"
 
 void *operator new(unsigned long size);

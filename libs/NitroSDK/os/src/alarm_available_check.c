@@ -1,5 +1,5 @@
-#include "alarm_available_check.h"
-#include "timer_alarm_queue.h"
+#include "os.h"
+#include "timer_alarm.h"
 
 u32 OS_IsAlarmAvailable(void) {
     return sAlarmQueue.initialized;

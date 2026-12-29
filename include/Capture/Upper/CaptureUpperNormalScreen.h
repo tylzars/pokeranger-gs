@@ -1,6 +1,7 @@
 #pragma once
 
 #include "System/types.h"
+#include "Capture/Player/CapturePlayer.h"
 
 struct ObjFiles;
 #include "Graphics/upper_screen_base.h"
@@ -120,7 +121,7 @@ public:
 u16 *AddToScreenEntries(u16 *entries, s32 size, s32 lowValue, s32 highValue);
 
 #include "Capture/Upper/CaptureUpper.h"
-#include "Capture/Assist/CapturePartyAssistHits.h"
+#include "Capture/Assist/CapturePartyAssist.h"
 
 struct CaptureUpperRowComponents;
 

@@ -1,8 +1,8 @@
-#include "wvr_start.h"
-#include "low_entropy_data_and_halt.h"
+#include "wvr.h"
+#include "os.h"
 #include "Commu/Wireless/WvrStartUp.h"
-#include "link_work_create.h"
-#include "graphics_hardware_startup.h"
+#include "link.h"
+#include "graphics.h"
 
 void StartWvr(void) {
     gLinkState.mWvrState = LINK_WVR_STARTING;

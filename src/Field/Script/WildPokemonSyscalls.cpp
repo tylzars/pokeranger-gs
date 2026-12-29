@@ -1,6 +1,6 @@
 #include "Field/Script/WildPokemonSyscalls.h"
 #include "Scene/SceneIdMethods.h"
-#include "fixed_vector_math.h"
+#include "fixed_point.h"
 #include "System/VectorMath.h"
 #include "Field/Script/TargetClearSyscalls.h"
 #include "Field/FieldCollisionLists.h"

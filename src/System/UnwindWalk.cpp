@@ -1,7 +1,6 @@
 #include "System/UnwindWalk.h"
-#include "exception_frame_record_parse.h"
-#include "exception_record_lookup.h"
-#include "variable_length_values.h"
+#include "msl_exception.h"
+#include "msl.h"
 
 static inline u32 ReadUnalignedWord(const u8 *bytes) {
     return bytes[0] | (bytes[1] << 8) | (bytes[2] << 0x10) | (bytes[3] << 0x18);

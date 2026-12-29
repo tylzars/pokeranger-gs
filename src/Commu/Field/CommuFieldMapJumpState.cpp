@@ -1,7 +1,6 @@
 #include "Commu/Field/CommuPlayer.h"
-#include "Commu/Field/CommuFieldState.h"
+#include "Commu/Field/CommuField.h"
 #include "Commu/CommuDataManager.h"
-#include "Commu/Field/CommuFieldStates.h"
 
 void CCommuFieldMapJumpState::Enter(CFieldContext *context) {
     mJumpStep = COMMU_JUMP_STEP_START;

@@ -1,6 +1,6 @@
 #include "sound_archive_stream.h"
-#include "sound_stream_command_free.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "sound_stream.h"
+#include "os.h"
 
 void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player) {
     u32 enabled;

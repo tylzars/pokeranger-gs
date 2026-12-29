@@ -1,15 +1,11 @@
-#include "https_transfer_and_shutdown.h"
-#include "https_record_processing.h"
-#include "received_bytes_read.h"
+#include "https.h"
+#include "cps.h"
 #include "tcp_ip_stack.h"
-#include "cpu_byte_fill_copy.h"
-#include "message_digest_checks.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "thread_join_sleep_and_wake.h"
-#include "https_session_upkeep.h"
-#include "card_rom_backup_access.h"
-#include "expected_records_read.h"
-#include "resolver_and_address_queries.h"
+#include "cpu.h"
+#include "os.h"
+#include "thread.h"
+#include "card_rom.h"
+#include "nitro_wifi.h"
 
 u8 *ReadHttpsRecordsUntilBytesReceived(s32 *unreadCount, CPSSoc *connection) {
     HttpsState *httpsState;

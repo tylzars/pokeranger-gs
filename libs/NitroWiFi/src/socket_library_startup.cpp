@@ -1,10 +1,9 @@
-#include "descriptor_create_bind_connect.h"
-#include "socket_library_startup.h"
+#include "socket_descriptor.h"
+#include "nitro_wifi_socket.h"
 #include "tcp_ip_stack.h"
-#include "cpu_byte_fill_copy.h"
-#include "socket_ssl_command_and_stack_startup.h"
-#include "wifi_stack_bridge.h"
-#include "card_rom_backup_access.h"
+#include "cpu.h"
+#include "nitro_wifi.h"
+#include "card_rom.h"
 
 struct SOCLSocket *SOCLiUDPSendSocket;
 u32 SOCLiDhcpState;

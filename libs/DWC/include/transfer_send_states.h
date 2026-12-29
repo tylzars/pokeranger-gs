@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "math_rand.h"
+#include "math_util.h"
 #include "command_queue_release_and_ring_buffer.h"
 
 struct SessionCommWork;

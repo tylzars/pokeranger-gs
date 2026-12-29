@@ -2,7 +2,7 @@
 
 #include "System/types.h"
 #include "Field/FieldScene.h"
-#include "Field/Party/FieldPartyManage.h"
+#include "Field/Party/FieldParty.h"
 
 class CFieldToCaptureStateP : public CFieldToCaptureState {
 public:

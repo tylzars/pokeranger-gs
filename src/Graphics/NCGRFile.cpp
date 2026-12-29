@@ -1,6 +1,5 @@
-#include "Graphics/NCGRFile.h"
-#include "Graphics/DLChainProcessorRelease.h"
 #include "Graphics/BgFiles.h"
+#include "Graphics/DLChainProcessor.h"
 
 BOOL CNCGRFile::UnpackObjCharsFile(NNSG2dCharacterData **outData) {
     NNSG2dBinaryBlockHeader *header;

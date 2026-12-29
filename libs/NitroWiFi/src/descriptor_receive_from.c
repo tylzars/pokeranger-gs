@@ -1,6 +1,5 @@
-#include "descriptor_receive_from.h"
-#include "socket_receive_from.h"
-#include "descriptor_create_bind_connect.h"
+#include "socket_descriptor.h"
+#include "nitro_wifi_socket.h"
 
 s32 SOC_RecvFrom(s32 sockObj, void *buffer, s32 length, s32 flags, void *sockFrom) {
     SOCSockAddrIn *addr;

@@ -1,7 +1,6 @@
-#include "matrix_4x3_inverse_and_concat.h"
-#include "matrix_4x3_concat.h"
-#include "fx_cp.h"
-#include "cpu_copy_fill.h"
+#include "matrix_4x3.h"
+#include "fx.h"
+#include "cpu.h"
 
 s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
     MtxFx43 resultBuffer;

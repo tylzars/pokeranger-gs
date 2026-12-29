@@ -1,6 +1,5 @@
-#include "animation_controller_tick.h"
-#include "frame_heap_create_allocate_and_free.h"
-#include "animation_controller_reset_and_bind.h"
+#include "animation.h"
+#include "frame_heap.h"
 
 void RelocateOffsetTable(struct ExtendedCellAttrBank *table) {
     u16 i;

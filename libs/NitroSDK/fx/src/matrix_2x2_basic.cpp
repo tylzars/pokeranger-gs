@@ -1,4 +1,4 @@
-#include "matrix_2x2_basic.h"
+#include "matrix_2x2.h"
 
 #pragma thumb on
 void *MTX_Rot22_(void *matrix, s32 sinValue, s32 cosValue) {

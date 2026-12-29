@@ -1,5 +1,5 @@
 #include "swi_runtime_support.h"
-#include "debugger_semihosting_calls.h"
+#include "msl.h"
 
 s32 SwiWriteBytes(s32 fileHandle, const u8 *buffer, const u32 *countPtr, u32 lastArg) {
     u32 index;

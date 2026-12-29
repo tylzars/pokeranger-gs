@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "authentication_calls.h"
+#include "authentication.h"
 
 #ifdef __cplusplus
 extern "C" {

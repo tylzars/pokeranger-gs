@@ -1,6 +1,5 @@
-#include "multiboot_block_info_table.h"
-#include "multiboot_receive_checks.h"
-#include "integer_multiply_and_divide.h"
+#include "multiboot.h"
+#include "msl.h"
 
 static inline s32 GetBlockSizeMax(MB_CommPWork *work) {
     return work->mBlockSizeMax;

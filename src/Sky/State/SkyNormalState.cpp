@@ -1,5 +1,5 @@
 #include "Sky/Script/SkySyscalls.h"
-#include "Sky/SkyCaptureGroupTable.h"
+#include "Sky/SkyCapture.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
 

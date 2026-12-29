@@ -1,12 +1,8 @@
-#include "archive_commands_and_registration.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "archive_register_load_and_command_queue.h"
-#include "thread_join_sleep_and_wake.h"
-#include "cpu_byte_fill_copy.h"
-#include "file_open_close_and_wait.h"
-#include "file_read.h"
-#include "file_direct_open.h"
-#include "file_command_handlers.h"
+#include "archive.h"
+#include "os.h"
+#include "thread.h"
+#include "cpu.h"
+#include "file.h"
 
 // the registered archives
 FSArchive *arc_list;

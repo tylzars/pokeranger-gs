@@ -1,6 +1,5 @@
-#include "md5_reset_and_update.h"
-#include "md5_block_and_hash_reset.h"
-#include "cpu_byte_fill_copy.h"
+#include "dgt_md5.h"
+#include "cpu.h"
 
 void DGT_Hash1Reset(DGTHash1Context *ctx) {
     ctx->mState[0] = 0x67452301;

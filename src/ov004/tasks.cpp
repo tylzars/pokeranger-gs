@@ -1,13 +1,13 @@
 #include "ov004/tasks.h"
-#include "ov004/packed_wifi_info.h"
+#include "ov004/vram_bank_settings.h"
 #include "ov004/exp_heap.h"
-#include "ov004/nvram_new_wifi_info.h"
-#include "ov004/pointer_stack.h"
-#include "wifi_id_need_check.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "os_interrupt.h"
-#include "led_pattern_command.h"
-#include "card_rom_backup_access.h"
+#include "ov004/nvram.h"
+#include "ov004/obj_char_ranges.h"
+#include "wifi_id.h"
+#include "interrupt.h"
+#include "os.h"
+#include "pm.h"
+#include "card_rom.h"
 
 struct TaskList *gTaskLists;
 

@@ -1,12 +1,6 @@
-#include "access_point_wifi_callback.h"
-#include "cpu_byte_fill_copy.h"
-#include "access_point_phase_get.h"
-#include "access_point_connect.h"
-#include "access_point_join.h"
-#include "access_point_beacons.h"
-#include "access_point_disconnect.h"
-#include "access_point_manager.h"
-#include "nintendo_ssid_check.h"
+#include "access_point.h"
+#include "cpu.h"
+#include "dwc.h"
 
 void DWCi_AC_CallBackWCM(WifiReportArgument *notice) {
     ACWORK *work;

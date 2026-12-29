@@ -1,5 +1,5 @@
-#include "socket_sizes.h"
-#include "round_up_size.h"
+#include "nitro_wifi_socket.h"
+#include "nitro_wifi.h"
 
 s32 SOCLi_GetSizeSocket(SOCLSocketParam *param) {
     s32 size = 0x80;

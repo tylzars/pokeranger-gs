@@ -1,6 +1,6 @@
-#include "Save/BackupScript.h"
+#include "Save/SaveBlock.h"
 #include "Save/BackupTwoStageSave.h"
-#include "Script/SkillAndBackupSyscallTables.h"
+#include "Script/SkillAnd.h"
 #include "System/SoundSystem.h"
 
 u8 gSaveFunctionName[9] = "savemain";

@@ -1,14 +1,9 @@
-#include "lock_id_allocate.h"
-#include "cartridge_access_and_detection.h"
-#include "cartridge_lock.h"
-#include "shared_lock_init.h"
-#include "card_bus_ownership.h"
+#include "lock.h"
+#include "cartridge.h"
+#include "os.h"
+#include "card_bus.h"
 #include "arm_fifo_messaging.h"
-#include "processor_interrupt_flags_and_halt.h"
 #include "System/bios_calls.h"
-#include "data_access_permissions.h"
-#include "lock_id_and_cartridge_unlock.h"
-#include "cartridge_init_and_removal_handling.h"
 
 CTRDGState gCartridgeWork;
 u32 gCtrdgEnabled;

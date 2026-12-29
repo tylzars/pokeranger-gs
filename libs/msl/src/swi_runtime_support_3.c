@@ -1,5 +1,5 @@
-#include "swi_runtime_support_3.h"
-#include "debugger_semihosting_calls.h"
+#include "swi_runtime_support.h"
+#include "msl.h"
 
 s32 SwiReadBytes(s32 fileHandle, u8 *buffer, u32 *countPtr) {
     u32 i;

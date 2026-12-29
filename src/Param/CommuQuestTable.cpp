@@ -1,4 +1,4 @@
-#include "Commu/CommuAreaMap.h"
+#include "Commu/CommuArea.h"
 #include "System/BinaryFileLoadManage.h"
 #include "EnvEffect/EnvEffectSetups.h"
 

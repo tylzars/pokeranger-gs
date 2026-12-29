@@ -1,4 +1,4 @@
-#include "sound_alarm_and_shared_work_init.h"
+#include "snd_sound.h"
 
 AlarmCallbackInfo sCallbackTable[8];
 

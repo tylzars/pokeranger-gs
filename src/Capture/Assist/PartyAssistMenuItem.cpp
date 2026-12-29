@@ -1,6 +1,6 @@
-#include "Graphics/gx_obj_vram_mode.h"
+#include "Graphics/DisplaySystem.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "Capture/Assist/PartyAssistMenuItem.h"
+#include "Capture/Assist/PartyAssistMenu.h"
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/Assist/CapturePartyAssist.h"
 #include "game_files.h"

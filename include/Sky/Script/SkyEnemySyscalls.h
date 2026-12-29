@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Script/TutorialSyscalls.h"
-#include "Actor/ActorDataCreate.h"
-#include "Commu/Capture/CommuCaptureContext.h"
+#include "Actor/ActorData.h"
+#include "Commu/Capture/CommuCapture.h"
 
 class IDrawableListener;
 class CActorDLCell;

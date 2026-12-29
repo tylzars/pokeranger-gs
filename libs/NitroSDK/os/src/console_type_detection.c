@@ -1,4 +1,4 @@
-#include "console_type_detection.h"
+#include "os.h"
 
 u32 gConsoleType = 0xffffffff;
 

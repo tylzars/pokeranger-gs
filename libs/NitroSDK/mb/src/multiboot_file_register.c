@@ -1,5 +1,5 @@
-#include "multiboot_file_register.h"
-#include "low_entropy_data_and_halt.h"
+#include "multiboot.h"
+#include "os.h"
 
 void MBi_SetSegmentInfo(SegmentBuffer *source, const u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress) {
     u32 outOfBounds;

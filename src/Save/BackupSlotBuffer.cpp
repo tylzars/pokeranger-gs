@@ -1,10 +1,9 @@
 #include "System/Rc4Init.h"
-#include "archive_memory_load.h"
-#include "sprintf_to_buffer.h"
-#include "file_open_close_and_wait.h"
-#include "file_read.h"
+#include "nns_fnd.h"
+#include "os.h"
+#include "file.h"
 #include "Save/BackupTwoStageSave.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 
 BackupSlotBuffer::BackupSlotBuffer() {
     mBackupManager = NULL;

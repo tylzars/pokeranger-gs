@@ -1,5 +1,5 @@
-#include "multiboot_game_info_member.h"
-#include "mi_memory.h"
+#include "multiboot.h"
+#include "mi.h"
 
 void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 recordMask, u32 value) {
     u8 count;

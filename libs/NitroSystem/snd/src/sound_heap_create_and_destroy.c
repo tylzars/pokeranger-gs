@@ -1,9 +1,7 @@
-#include "sound_heap_create_and_destroy.h"
-#include "frame_heap_destroy.h"
-#include "sound_heap_clear.h"
-#include "sound_heap_allocation_and_levels.h"
+#include "sound_heap.h"
+#include "frame_heap.h"
 #include "heap_frame_allocator.h"
-#include "sound_archive_open_and_lookup.h"
+#include "sound_archive.h"
 
 void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     NNSSndArc *arc = data1;

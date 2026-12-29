@@ -1,6 +1,5 @@
-#include "parent_mp_end_callback.h"
-#include "shutdown_and_state_queries.h"
-#include "parent_and_child_end.h"
+#include "parent.h"
+#include "dwc.h"
 
 void WhEndParentMpCallback(struct WirelessMessage *message) {
     s32 resultCode;

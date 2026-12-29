@@ -1,6 +1,6 @@
-#include "multiboot_block_header_checksum.h"
-#include "cache_flush_and_invalidate.h"
-#include "multiboot_parent_control.h"
+#include "multiboot.h"
+#include "dc.h"
+#include "multiboot_parent.h"
 
 int MBi_BlockHeaderEnd(int size, u32 childMask, void *data) {
     DC_FlushRange(data, (size + 0x1fU & 0xffffffe0));

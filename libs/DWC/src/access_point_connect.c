@@ -1,7 +1,6 @@
-#include "access_point_connect.h"
-#include "freespot_check.h"
-#include "string_concatenate_and_compare.h"
-#include "nintendo_ssid_check.h"
+#include "access_point.h"
+#include "dwc.h"
+#include "msl_string.h"
 
 u8 GetConnectType(ACWORK *work) {
     WMBssDesc *bssDesc;

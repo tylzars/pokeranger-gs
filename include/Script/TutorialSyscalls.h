@@ -2,7 +2,6 @@
 
 #include "System/unk_plain_types.h"
 #include "Script/script_args.h"
-#include "Script/script_block.h"
 #include "print_memory_multibyte_write.h"
 
 struct ScriptFunction;
@@ -315,3 +314,5 @@ union ScriptInstruction {
         /* 2 */ s16 mOperand;
     } mFields;
 };
+
+extern ScriptSyscallFunc gSyscallPage0[80];

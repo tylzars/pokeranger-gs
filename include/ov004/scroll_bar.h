@@ -1,7 +1,8 @@
 #pragma once
 
-#include "ov004/edit_keyboard_create.h"
+#include "ov004/edit_keyboard.h"
 #include "ov004/rect.h"
+#include "System/types.h"
 
 // A scroll bar: its screen object, step task, position, drag start, track length, size, thumb offset, state, event of
 // the last step and input flag.
@@ -99,13 +100,6 @@ void AdvanceScrollBar(TaskEntry *task, void *arg);
 void SetScrollBarDragSound(s32 targetOffset);
 void StartScrollBarArrowHold(int arrow);
 void GetScrollBarPartRect(s32 part, Rect *rect);
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void PlaceScrollBar(s32 offset);
 
@@ -116,3 +110,13 @@ void PlaceScrollBar(s32 offset);
 // The two largest scroll bar offsets: the smaller one for a short list.
 #define SCROLL_BAR_OFFSET_MAX_SMALL 0x1f
 #define SCROLL_BAR_OFFSET_MAX_LARGE 0x37
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 GetStringLengthWithLimit(const u8 *bytes, s32 limit);
+
+#ifdef __cplusplus
+}
+#endif

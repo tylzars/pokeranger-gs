@@ -1,11 +1,10 @@
-#include "link_start.h"
-#include "indication_and_port_callbacks.h"
-#include "wvr_start.h"
-#include "data_send_and_link_state.h"
+#include "link.h"
+#include "wm.h"
+#include "wvr.h"
+#include "dwc.h"
 #include "data_transfer_and_relay.h"
-#include "shutdown_and_state_queries.h"
-#include "parent_connect.h"
-#include "channel_decide_and_work_alloc.h"
+#include "parent.h"
+#include "channel.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 void LinkWmIndicationCallback(struct WirelessMessage *message) {

@@ -1,4 +1,4 @@
-#include "Sky/SkyEnvEffectManage.h"
+#include "Sky/SkyEnvEffect.h"
 #include "Sky/Script/SkySyscalls.h"
 #include "game_files.h"
 #include "actor_load_flags.h"

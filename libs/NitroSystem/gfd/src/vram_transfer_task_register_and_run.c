@@ -1,7 +1,5 @@
-#include "vram_transfer_task_register_and_run.h"
-#include "vram_transfer_dispatch.h"
-#include "transfer_queue_push_and_pop.h"
-#include "vram_transfer_queue.h"
+#include "vram_transfer.h"
+#include "transfer_queue.h"
 
 void NNS_GfdDoVramTransfer(void) {
     NNSGfdVramTransferTaskQueue *queue;

@@ -1,7 +1,7 @@
-#include "sub_sprite_extended_palette_load.h"
-#include "background_screen_and_character_loading.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "processor_copy_and_fill_loops.h"
+#include "sub_screen_palettes.h"
+#include "background.h"
+#include "dma.h"
+#include "mi.h"
 
 void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1) {

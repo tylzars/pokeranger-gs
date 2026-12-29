@@ -1,6 +1,6 @@
-#include "memory_copy_fill_and_search.h"
-#include "format_spec_parse.h"
-#include "unwind_action_code_read.h"
+#include "msl_memory.h"
+#include "msl.h"
+#include "unwind_action.h"
 
 void *memchr(const void *source, s32 value, u32 total) {
     const u8 *bytes = source;

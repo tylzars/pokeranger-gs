@@ -1,9 +1,8 @@
-#include "sound_main_init_and_channel_locks.h"
-#include "sound_player_main_and_allocation.h"
-#include "sound_capture_effect.h"
-#include "track_and_channel_commands.h"
-#include "sound_command_queue.h"
-#include "sound_archive_stream_player.h"
+#include "nns_snd_sound.h"
+#include "sound_player.h"
+#include "snd.h"
+#include "snd_sound.h"
+#include "sound_archive.h"
 
 void NNS_SndMain(void) {
     while (SND_RecvCommandReply(0) != NULL) {

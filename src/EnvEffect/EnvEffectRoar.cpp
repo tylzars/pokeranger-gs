@@ -1,8 +1,8 @@
-#include "g3_inlines.h"
+#include "g3.h"
 #include "EnvEffect/EnvEffectAnims.h"
-#include "mi_dma_itcm.h"
-#include "geometry_rotation_and_camera_matrices.h"
-#include "Graphics/DLChainProcessorRelease.h"
+#include "itcm.h"
+#include "geometry_engine_reset_and_state.h"
+#include "Graphics/DLChainProcessor.h"
 #include "EnvEffect/EnvEffectRoar.h"
 #include "main/alloc_memory.h"
 

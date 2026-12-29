@@ -6,6 +6,7 @@
 #include "Capture/CaptureBG.h"
 #include "Param/ParamTables.h"
 #include "Scene/scene_ids.h"
+#include "ov004/essid_packet_steps.h"
 
 class CCaptureScene;
 

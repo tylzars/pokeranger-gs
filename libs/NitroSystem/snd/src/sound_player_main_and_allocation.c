@@ -1,15 +1,9 @@
-#include "sound_player_main_and_allocation.h"
-#include "sound_handle_init_and_count.h"
-#include "sequence_player_control.h"
-#include "sequence_player_shutdown.h"
-#include "sound_fader_target_value.h"
-#include "sequence_and_player_commands.h"
-#include "sound_command_queue.h"
+#include "sound_player.h"
+#include "sound_handle.h"
+#include "sequence_player.h"
 #include "sound_fader.h"
-#include "sound_player_init.h"
-#include "pitch_and_volume_tables.h"
-#include "snd_work.h"
-#include "sound_handle_release.h"
+#include "snd.h"
+#include "snd_sound.h"
 
 void NNSi_SndPlayerMain(void) {
     u32 status;

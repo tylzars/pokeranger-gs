@@ -1,4 +1,4 @@
-#include "message_digest_reset_update_and_finish.h"
+#include "dgt.h"
 
 char gHash2TestTextAbc[4] = "abc";
 u8 gHash2TestDigestAlphabet[21] = "\x84\x98\x3e\x44\x1c\x3b\xd2\x6e\xba\xae\x4a\xa1\xf9\x51\x29\xe5\xe5\x46\x70\xf1";

@@ -7,7 +7,7 @@
 #include "Capture/Player/CapturePlayer.h"
 #include "Graphics/DisplaySystem.h"
 #include "sound_ids.h"
-#include "cache_flush_and_invalidate.h"
+#include "dc.h"
 #include "message_files.h"
 #include "game_files.h"
 #include "message_ids.h"

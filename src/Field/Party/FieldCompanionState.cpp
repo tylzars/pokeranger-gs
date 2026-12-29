@@ -1,6 +1,6 @@
 #include "Field/State/FieldNormalState.h"
-#include "Field/Party/FieldPartyManage.h"
-#include "fx_mtx44.h"
+#include "Field/Party/FieldParty.h"
+#include "fx.h"
 #include "System/VectorMath.h"
 #include "actor_anims.h"
 

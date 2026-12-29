@@ -1,5 +1,5 @@
-#include "expected_records_read.h"
-#include "https_record_processing.h"
+#include "cps.h"
+#include "https.h"
 
 u32 ReadRecordsExpectingStates7And6(CPSSoc *connection) {
     int state;

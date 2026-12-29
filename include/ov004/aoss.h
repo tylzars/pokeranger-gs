@@ -1,6 +1,8 @@
 #pragma once
 
-#include "ov004/edit_keyboard_create.h"
+#include "ov004/edit_keyboard.h"
+#include "System/types.h"
+#include "ov004/essid_packet_steps.h"
 
 extern u8 gAossShowNext;
 extern u16 gAossFrames;
@@ -45,6 +47,38 @@ extern "C" {
 #endif
 
 void StartAossCloseWithoutNext(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+extern char gAossDoneXb4MultiNscName[];
+extern u8 gAossDoneFrames;
+
+void SetupAossDone(void);
+s32 LoadAossDoneFileAndSetBgCnt(void);
+void StartAossDoneFadeIn(void);
+void UpdateAossDoneFadeIn(void);
+void UpdateAossDone(void);
+void UpdateAossDoneNop(void);
+void StartAossDoneFadeOut(void);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void UpdateAossDoneRelease(void);
+void UpdateAossDoneFrames(void);
+
+extern const u8 gNintendoDsItemBytes[12];
+extern u8 gAossRequestSucceeded;
+extern AossRequest *gAossRequest;
+
+void InitAossRequest(void);
+void ReleaseAossRequest(int succeeded);
+u32 RunAossRequestForStatus(void);
+void *EssidAllocExpHeapBlockWrapper(u32 size);
+void EssidFreeExpHeapBlockWrapper(void *block);
 
 #ifdef __cplusplus
 }

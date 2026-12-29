@@ -3,7 +3,7 @@
 #include "Save/SaveData.h"
 #include "System/VectorMath.h"
 #include "Capture/Assist/PartyAssistMenu.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "Capture/Player/CapturePlayer.h"
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "sound_ids.h"

@@ -1,9 +1,6 @@
-#include "session_update.h"
-#include "session_join_messages.h"
-#include "session_connection_wait.h"
-#include "command_table_release.h"
-#include "received_commands.h"
-#include "work_create.h"
+#include "session.h"
+#include "command_table.h"
+#include "dwc.h"
 
 void ReleaseSessionWork(void) {
     if (gSessionWork != 0) {

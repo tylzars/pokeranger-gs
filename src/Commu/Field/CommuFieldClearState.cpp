@@ -1,5 +1,5 @@
 #include "Commu/CommuDataManager.h"
-#include "Commu/Field/CommuFieldStates.h"
+#include "Commu/Field/CommuField.h"
 #include "Scene/scene_ids.h"
 
 void CCommuFieldClearState::Enter(CFieldContext *context) {

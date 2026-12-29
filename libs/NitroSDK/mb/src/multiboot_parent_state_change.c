@@ -1,6 +1,5 @@
-#include "multiboot_parent_state_change.h"
-#include "multiboot_block_info_table.h"
-#include "multiboot_child_aid_check.h"
+#include "multiboot_parent.h"
+#include "multiboot.h"
 
 void MBi_CommChangeParentState(u32 child, u32 value, void *data) {
     if (IsChildAidValid(child) != 0) {

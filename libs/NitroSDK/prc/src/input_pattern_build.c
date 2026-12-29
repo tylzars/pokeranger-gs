@@ -1,10 +1,7 @@
 #include "input_pattern_build.h"
-#include "fixed_divide_and_inverse.h"
+#include "fixed_point.h"
 #include "pattern_database_and_input_init.h"
-#include "stroke_pattern_recognition.h"
-#include "stroke_resampling_by_splitting.h"
-#include "fixed_arctangent.h"
-#include "fixed_vector_math.h"
+#include "stroke.h"
 
 static inline BOOL IsStrokeEndMarker(const struct StrokePoint *point) {
     return point->mX == -1;

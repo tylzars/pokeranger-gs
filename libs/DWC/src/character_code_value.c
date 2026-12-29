@@ -1,4 +1,4 @@
-#include "character_code_value.h"
+#include "dwc.h"
 
 s32 CodeToValue(u32 code) {
     s32 value;

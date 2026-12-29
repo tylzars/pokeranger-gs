@@ -1,3 +1,3 @@
-#include "interrupt_dummy_handler.h"
+#include "interrupt.h"
 
 void OS_IrqDummy(void) {}

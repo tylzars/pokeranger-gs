@@ -1,6 +1,5 @@
-#include "transfer_queue_push_and_pop.h"
-#include "transfer_queue_next_index.h"
-#include "vram_transfer_queue.h"
+#include "transfer_queue.h"
+#include "vram_transfer.h"
 
 void ResetTaskQueue_(NNSGfdVramTransferTaskQueue *queue) {
     u32 zero;

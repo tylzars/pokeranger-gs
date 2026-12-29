@@ -1,10 +1,7 @@
-#include "ov004/task_input.h"
-#include "ov004/task_vblank_irq.h"
+#include "ov004/task.h"
 #include "ov004/tasks.h"
-#include "interrupt_wait_handlers.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "idle_thread_loop.h"
-#include "os_interrupt.h"
+#include "interrupt.h"
+#include "os.h"
 
 struct SavedVBlankIrq gSavedVBlankIrq;
 

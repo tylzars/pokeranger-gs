@@ -1,9 +1,9 @@
-#include "Sky/Actor/SkyShotObjectManage.h"
-#include "fixed_vector_operations.h"
-#include "fx_vec.h"
+#include "Sky/Actor/SkyShotObject.h"
+#include "fixed_point.h"
+#include "fx.h"
 #include "Sky/Script/SkySyscalls.h"
 #include "sound_ids.h"
-#include "mi_memory.h"
+#include "mi.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
 

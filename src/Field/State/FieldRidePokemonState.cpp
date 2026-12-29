@@ -1,4 +1,4 @@
-#include "Field/Actor/FieldActor.h"
+#include "Field/Actor/FieldNpc.h"
 #include "Field/State/FieldRidePokemonState.h"
 #include "Commu/Field/CommuMessageBar.h"
 #include "Save/SaveData.h"

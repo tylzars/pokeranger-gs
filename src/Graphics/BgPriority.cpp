@@ -1,12 +1,8 @@
 #include "Graphics/BgPriority.h"
-#include "Graphics/SubBgPriority.h"
+#include "Graphics/SubBg.h"
 #include "Message/MessageFileData.h"
-#include "background_screen_and_character_loading.h"
-#include "background_screen_and_character_addresses.h"
-#include "vram_load_2d_graphics.h"
-#include "Graphics/MainBgMosaic.h"
-#include "Graphics/SubBg1Offset.h"
-#include "Graphics/SubBgMosaic.h"
+#include "background.h"
+#include "gx.h"
 #include "Graphics/DisplaySystem.h"
 
 void SetMainBg3Priority(s32 priority) {

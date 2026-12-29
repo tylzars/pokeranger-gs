@@ -1,10 +1,8 @@
-#include "ov004/edit_addr_keyboard.h"
-#include "ov004/edit_addr_keyboard_slide_out.h"
+#include "ov004/edit_addr.h"
 #include "ov004/nce_oam.h"
 #include "ov004/text_canvas.h"
 #include "ov004/tasks.h"
 #include "ov004/exp_heap.h"
-#include "ov004/edit_addr_keyboard_rows.h"
 
 const u8 gEditAddrKeyboardDigitInputs[] = "7894561230";
 EditAddrKeyboard *gEditAddrKeyboard;

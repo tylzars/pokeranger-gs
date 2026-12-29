@@ -1,6 +1,5 @@
-#include "command_packet_queue.h"
-#include "blocking_message_queue.h"
-#include "command_packet_free.h"
+#include "command_packet.h"
+#include "os.h"
 #include "linked_list_add_remove_and_walk.h"
 
 OSMessageQueue SOCLiCommandPacketQueue;

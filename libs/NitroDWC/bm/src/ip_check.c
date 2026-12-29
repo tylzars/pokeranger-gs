@@ -1,6 +1,5 @@
-#include "address_check.h"
-#include "cpu_byte_fill_copy.h"
-#include "ip_check.h"
+#include "dwc_bm.h"
+#include "cpu.h"
 
 s32 DWC_BACKUPlCheckIp(u8 *ipAddress, const u8 *mask) {
     s32 addressWord;

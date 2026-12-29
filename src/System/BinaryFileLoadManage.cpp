@@ -1,13 +1,10 @@
-#include "file_read.h"
+#include "file.h"
 #include "System/NitroStartUp.h"
 #include "System/UncompStream.h"
-#include "file_open_close_and_wait.h"
-#include "fs_file_seek.h"
-#include "thread_join_sleep_and_wake.h"
-#include "thread_stack_warning.h"
-#include "thread_create_and_exit.h"
+#include "fs.h"
+#include "thread.h"
 #include "main/alloc_memory.h"
-#include "processor_copy_and_fill_loops.h"
+#include "mi.h"
 
 s32 BinaryFileLoadThread(CBinaryFileLoadManage *manager) {
     BOOL hasRequests;

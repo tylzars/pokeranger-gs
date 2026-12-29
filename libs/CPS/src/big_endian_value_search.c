@@ -1,4 +1,4 @@
-#include "big_endian_value_search.h"
+#include "big_number.h"
 
 BOOL IsBigEndianValueInList(const u8 *list, s32 count, s32 width, u32 value) {
     s32 listIndex;

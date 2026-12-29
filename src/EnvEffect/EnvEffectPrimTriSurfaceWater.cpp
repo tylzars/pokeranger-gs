@@ -1,4 +1,4 @@
-#include "EnvEffect/Filter/EnvEffectSnowFilter.h"
+#include "EnvEffect/Filter/filter_EnvEffect.h"
 #include "EnvEffect/EnvEffectAnims.h"
 
 // CEnvEffectPrimTriSurfaceWater.mState

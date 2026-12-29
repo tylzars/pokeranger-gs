@@ -1,4 +1,4 @@
-#include "sequence_player_volume.h"
+#include "sequence_player.h"
 #include "Scene/scene_ids.h"
 #include "Sky/Script/SkySyscalls.h"
 #include "sound_ids.h"

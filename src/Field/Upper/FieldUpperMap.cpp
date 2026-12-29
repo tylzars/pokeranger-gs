@@ -1,10 +1,10 @@
-#include "Field/Upper/FieldUpperMap.h"
+#include "Field/Upper/FieldUpper.h"
 #include "Field/Map/MapPlacementDataLayerEventRect.h"
-#include "background_screen_and_character_addresses.h"
+#include "background.h"
 #include "Graphics/DisplaySystem.h"
-#include "vram_transfer_task_register_and_run.h"
+#include "vram_transfer.h"
 #include "Message/MessageFileData.h"
-#include "cache_flush_and_invalidate.h"
+#include "dc.h"
 #include "game_files.h"
 
 CFieldUpperMap::CFieldUpperMap() {

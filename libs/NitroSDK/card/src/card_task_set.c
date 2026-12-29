@@ -1,7 +1,6 @@
-#include "card_task_set.h"
-#include "thread_join_sleep_and_wake.h"
-#include "thread_priority.h"
-#include "card_rom_read_and_dma.h"
+#include "card.h"
+#include "thread.h"
+#include "card_rom.h"
 
 // Makes the worker thread run the task: sets its priority, CARDiCommon.mCurTh and CARDiCommon.mTaskFunc, sets the task
 // bit of CARDiCommon.mFlag and wakes the thread.

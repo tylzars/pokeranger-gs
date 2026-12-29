@@ -1,7 +1,7 @@
 #include "Field/Map/FieldCollisionList.h"
-#include "fixed_vector_math.h"
+#include "fixed_point.h"
 #include "System/VectorMath.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 
 FieldCollisionList::FieldCollisionList() {
     mFirst = NULL;

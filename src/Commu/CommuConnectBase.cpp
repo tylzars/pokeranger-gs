@@ -1,11 +1,10 @@
 #include "Commu/CommuMenu.h"
-#include "mac_address_getter.h"
-#include "low_entropy_data_and_halt.h"
+#include "os.h"
 #include "Commu/Wireless/CommuChunkTransfer.h"
-#include "Commu/CommuAreaMap.h"
+#include "Commu/CommuArea.h"
 #include "Commu/Wireless/WvrStartUp.h"
 #include "Commu/Wireless/CommuWireless.h"
-#include "graphics_hardware_startup.h"
+#include "graphics.h"
 
 s32 gWirelessState;
 

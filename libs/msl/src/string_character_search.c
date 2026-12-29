@@ -1,4 +1,4 @@
-#include "string_character_search.h"
+#include "msl_string.h"
 
 char *strchr(const char *string, int character) {
     char ch = character;

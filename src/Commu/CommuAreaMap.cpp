@@ -1,4 +1,4 @@
-#include "Commu/CommuAreaMap.h"
+#include "Commu/CommuArea.h"
 #include "Commu/Field/CommuFieldUpper.h"
 #include "Save/SaveBlock.h"
 

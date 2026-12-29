@@ -1,5 +1,5 @@
 #include "Scene/SceneIdMethods.h"
-#include "gx_inlines.h"
+#include "gx.h"
 #include "Scene/scene_ids.h"
 #include "System/KeyInput.h"
 #include "sound_ids.h"

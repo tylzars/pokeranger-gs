@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Commu/Capture/CommuCaptureContext.h"
+#include "Commu/Capture/CommuCapture.h"
 #include "System/types.h"
 
 struct SkyCamera;

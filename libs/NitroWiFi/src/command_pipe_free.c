@@ -1,9 +1,7 @@
-#include "command_pipe_free.h"
-#include "thread_join_sleep_and_wake.h"
-#include "scheduler_enable_and_destructor.h"
-#include "blocking_message_queue.h"
-#include "command_packet_free.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "command_pipe.h"
+#include "thread.h"
+#include "os.h"
+#include "command_packet.h"
 
 void SOCLi_FreeCommandPipe(SOCLiSocketCommandPipe *pipe) {
     SOCLiCommandPacket *cmdPacket;

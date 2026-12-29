@@ -1,11 +1,7 @@
-#include "search_progress_checks.h"
-#include "access_point_error_set.h"
-#include "search_list_make.h"
-#include "access_point_retry_and_stealth_channel.h"
-#include "access_point_search_restart.h"
-#include "wireless_connection_manager.h"
-#include "access_point_manager.h"
-#include "search_around.h"
+#include "search.h"
+#include "access_point.h"
+#include "search_list.h"
+#include "nitro_wifi_wireless.h"
 
 u32 NextSearchCheck(ACWORK *work, u32 phase) {
     switch (phase) {

@@ -1,5 +1,5 @@
-#include "parent_mp_start.h"
-#include "wireless_start_mp_request.h"
+#include "parent.h"
+#include "wireless_start.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 s32 WhStartParentMp(void) {

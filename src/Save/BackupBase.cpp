@@ -1,16 +1,13 @@
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "Save/BackupBase.h"
-#include "card_rom_backup_access.h"
-#include "lock_declaration.h"
-#include "card_command_type.h"
-#include "card_backup_size_getters.h"
-#include "card_backup_identify_and_wait.h"
-#include "card_rom_read_and_dma.h"
+#include "card_rom.h"
+#include "lock.h"
+#include "card.h"
+#include "card_backup.h"
 #include "System/VectorMath.h"
 #include "Save/BackupTwoStageSave.h"
 #include "System/OSLockId.h"
 #include "Save/SaveData.h"
-#include "lock_id_allocate.h"
 
 BOOL gBackupIdentified;
 s32 gBackupPageSize;

@@ -1,8 +1,9 @@
 #pragma once
 
 #include "System/unk_plain_types.h"
-#include "texture_palette_and_clear_image.h"
+#include "texture.h"
 #include "Actor/Actor.h"
+#include "matrix_4x3.h"
 
 class IDrawableListener;
 struct DemoLargeBmpMapObject;

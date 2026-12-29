@@ -1,4 +1,4 @@
-#include "Sky/Actor/SkyActorIcon.h"
+#include "Sky/Actor/SkyActor.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 

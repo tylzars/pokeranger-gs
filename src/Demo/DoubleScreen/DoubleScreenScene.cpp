@@ -1,11 +1,11 @@
-#include "Demo/DoubleScreen/DoubleScreenScene.h"
-#include "graphics_hardware_startup.h"
+#include "Demo/DoubleScreen/DoubleScreen.h"
+#include "graphics.h"
 #include "Scene/SceneIdMethods.h"
 #include "Graphics/DisplaySystem.h"
-#include "display_and_blank_interrupts.h"
-#include "background_screen_and_character_addresses.h"
+#include "display.h"
+#include "background.h"
 #include "geometry_engine_reset_and_state.h"
-#include "gx_inlines.h"
+#include "gx.h"
 #include "Scene/scene_ids.h"
 
 CDoubleScreenScene::CDoubleScreenScene() {}

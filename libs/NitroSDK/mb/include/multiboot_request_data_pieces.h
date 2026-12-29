@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "multiboot_cache_and_task_info.h"
+#include "multiboot_cache.h"
 
 // ChildMessage.mKind
 #define MULTIBOOT_CHILD_MESSAGE_FILE_REQUEST 7

@@ -1,5 +1,5 @@
-#include "power_callback_lists.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "power.h"
+#include "os.h"
 
 // Puts info last in *listp.
 void PMi_AppendList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {

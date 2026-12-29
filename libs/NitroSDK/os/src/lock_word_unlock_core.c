@@ -1,5 +1,5 @@
-#include "lock_word_unlock_core.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "lock_word.h"
+#include "os.h"
 
 s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
     u32 savedIrqState;

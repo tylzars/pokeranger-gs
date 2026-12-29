@@ -1,14 +1,9 @@
-#include "vram_transfer_dispatch.h"
-#include "cache_flush_and_invalidate.h"
-#include "background_screen_and_character_loading.h"
-#include "sub_background_extended_palette_loading.h"
-#include "sub_sprite_extended_palette_begin.h"
-#include "sub_sprite_extended_palette_load.h"
-#include "texture_and_clear_image_loading.h"
-#include "texture_load_state.h"
-#include "texture_palette_and_clear_image.h"
-#include "vram_load_2d_graphics.h"
-#include "extended_palette_load_state.h"
+#include "vram_transfer.h"
+#include "dc.h"
+#include "background.h"
+#include "sub_screen_palettes.h"
+#include "texture.h"
+#include "gx.h"
 
 void DoTransfer3dTex(void *source, s32 offset, s32 byteCount) {
     GX_BeginLoadTex();

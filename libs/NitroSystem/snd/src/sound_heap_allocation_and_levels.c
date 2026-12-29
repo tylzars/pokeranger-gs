@@ -1,7 +1,6 @@
-#include "sound_heap_allocation_and_levels.h"
-#include "frame_heap_create_allocate_and_free.h"
-#include "sound_heap_sizes_and_section.h"
-#include "sound_command_queue.h"
+#include "sound_heap.h"
+#include "frame_heap.h"
+#include "snd_sound.h"
 
 BOOL InitHeap(NNSSndHeap *heap, void *handle) {
     NNS_FndInitList(&heap->mSectionList, 12);

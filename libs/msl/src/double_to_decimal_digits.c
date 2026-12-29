@@ -1,7 +1,7 @@
-#include "double_to_decimal_digits.h"
-#include "number_parse_and_decimal_digits.h"
-#include "authentication_first_post.h"
-#include "string_scan_source_and_raise.h"
+#include "msl.h"
+#include "number.h"
+#include "authentication.h"
+#include "msl_string.h"
 #include "multibyte_conversion.h"
 
 char *strstr(const char *haystack, const char *needle) {

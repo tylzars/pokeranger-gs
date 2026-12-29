@@ -1,7 +1,7 @@
 #include "Sky/State/SkyStates.h"
 #include "Sky/Script/SkySyscalls.h"
-#include "g3_inlines.h"
-#include "Sky/SkyCaptureGroupTable.h"
+#include "g3.h"
+#include "Sky/SkyCapture.h"
 #include "sound_ids.h"
 
 CSkyEventFlightState gSkyEventFlightState;

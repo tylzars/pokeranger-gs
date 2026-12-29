@@ -1,8 +1,6 @@
-#include "formatted_print_to_buffer_and_stream.h"
-#include "string_concatenate_and_compare.h"
+#include "msl.h"
+#include "msl_string.h"
 #include "EnvEffect/EnvEffectEncounter.h"
-#include "stream_write_and_wide_string_conversion.h"
-#include "file_buffer_reset_and_flush.h"
 
 struct PrintOutputState gPrintOutputState;
 // gPrintSettings.mY bits, where PrintString writes

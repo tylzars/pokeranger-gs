@@ -1,9 +1,8 @@
-#include "Graphics/DLChainProcessorRelease.h"
+#include "Graphics/DLChainProcessor.h"
 #include "Scene/SceneCreate.h"
-#include "Scene/SceneOverlayLoad.h"
 #include "Param/ParamRows.h"
 #include "Save/SaveData.h"
-#include "card_rom_backup_access.h"
+#include "card_rom.h"
 #include "Scene/scene_ids.h"
 
 struct GameSystemSetup gGameSystemSetup;

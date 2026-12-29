@@ -1,13 +1,11 @@
-#include "player_records.h"
-#include "mac_address_getter.h"
-#include "cpu_byte_fill_copy.h"
-#include "wireless_scan_and_connect.h"
-#include "command_table_release.h"
-#include "player_data_init.h"
-#include "link_beacon_setup.h"
-#include "command_queueing.h"
-#include "received_commands.h"
-#include "end_request_and_transfer_error.h"
+#include "player.h"
+#include "os.h"
+#include "cpu.h"
+#include "wm_wireless.h"
+#include "command_table.h"
+#include "link.h"
+#include "command.h"
+#include "dwc.h"
 
 void ReleasePlayerTable(void) {
     s32 i;

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Graphics/oam_entry.h"
-#include "ov004/edit_keyboard_create.h"
+#include "ov004/edit_keyboard.h"
 #include "ov004/messages.h"
 
 void DeleteNodeList(void *list, ...);

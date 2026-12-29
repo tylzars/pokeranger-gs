@@ -1,7 +1,6 @@
-#include "shutdown_and_state_queries.h"
-#include "wireless_parameter_requests.h"
-#include "data_send_and_link_state.h"
-#include "parent_and_child_end.h"
+#include "dwc.h"
+#include "wm_wireless.h"
+#include "parent.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 void WhShutDownOrFail(void) {

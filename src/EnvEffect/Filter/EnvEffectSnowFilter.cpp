@@ -1,7 +1,7 @@
-#include "EnvEffect/Filter/EnvEffectSnowFilter.h"
-#include "mi_dma_itcm.h"
-#include "Graphics/DLChainProcessorRelease.h"
-#include "g3_inlines.h"
+#include "EnvEffect/Filter/filter_EnvEffect.h"
+#include "itcm.h"
+#include "Graphics/DLChainProcessor.h"
+#include "g3.h"
 
 CEnvEffectSnowFilter::CEnvEffectSnowFilter() {}
 

@@ -1,5 +1,5 @@
 #include "Field/Object/FieldTargetObjectManage.h"
-#include "Field/Object/FieldTargetObjectSwitchOnce.h"
+#include "Field/Object/FieldTargetObject.h"
 #include "System/VectorMath.h"
 
 CFieldTargetObjectSwitchOnce::CFieldTargetObjectSwitchOnce() {}

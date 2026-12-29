@@ -1,10 +1,9 @@
 #include "Message/TextFont.h"
 #include "Message/MessagePrinter.h"
 #include "Graphics/DisplaySystem.h"
-#include "sprintf_to_buffer.h"
-#include "font_init_by_encoding.h"
+#include "os.h"
+#include "font.h"
 #include "System/KeyInput.h"
-#include "System/TouchPanel.h"
 #include "message_files.h"
 
 PaletteFiles gPaletteFiles;

@@ -1,5 +1,5 @@
-#include "packed_wifi_info_write.h"
-#include "cpu_byte_fill_copy.h"
+#include "dwc_bm.h"
+#include "cpu.h"
 
 void WritePackedWiFiInfo(const u8 *packedWiFiInfo) {
     MI_CpuCopy8(packedWiFiInfo, gPackedWiFiInfo, 14);

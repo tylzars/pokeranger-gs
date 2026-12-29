@@ -2,7 +2,7 @@
 
 #include "System/unk_plain_types.h"
 #include "Field/Object/FieldTargetObject.h"
-#include "Field/Map/FieldMapCollision.h"
+#include "Field/Map/FieldMap.h"
 
 // Tags of the two blocks after the collision data.
 #define FIELD_COLLISION_OBCL_TAG 0x4c43424f

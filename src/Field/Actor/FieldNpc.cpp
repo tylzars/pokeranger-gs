@@ -1,5 +1,5 @@
 #include "Field/Map/FieldEventRect.h"
-#include "sprintf_to_buffer.h"
+#include "os.h"
 #include "System/VectorMath.h"
 #include "Sky/SkyColorFilter.h"
 #include "Field/Actor/FieldNpc.h"

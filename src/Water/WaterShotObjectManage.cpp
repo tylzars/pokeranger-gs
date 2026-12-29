@@ -1,7 +1,7 @@
 #include "Water/WaterShotObjectManage.h"
 #include "Water/WaterContext.h"
 #include "Water/WaterLaser.h"
-#include "mi_memory.h"
+#include "mi.h"
 #include "actor_load_flags.h"
 
 CWaterShotObjectManage::CWaterShotObjectManage() {

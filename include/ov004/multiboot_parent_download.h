@@ -1,9 +1,9 @@
 #pragma once
 
 #include "System/types.h"
-#include "multiboot_child_user_queries.h"
-#include "multiboot_parent_callback_and_block_info.h"
-#include "ov004/wireless_handler_work.h"
+#include "multiboot.h"
+#include "multiboot_parent.h"
+#include "ov004/wireless.h"
 
 #ifdef __cplusplus
 extern "C" {

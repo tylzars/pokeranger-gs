@@ -1,5 +1,4 @@
 #include "System/SoundManager.h"
-#include "Menu/MessageBannerDefaultUpdate.h"
 #include "Menu/MessageBanner.h"
 #include "sound_ids.h"
 

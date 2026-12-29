@@ -1,8 +1,6 @@
-#include "wireless_indication_callback.h"
-#include "scan_parameter_edit.h"
-#include "option_init_and_notify.h"
-#include "wireless_reset.h"
-#include "close_network.h"
+#include "nitro_wifi_wireless.h"
+#include "nitro_wifi.h"
+#include "dwc.h"
 
 void WcmWmcbIndication(struct WirelessMessage *callback) {
     if (callback->mResultCode == WIRELESS_RESULT_PIPE_ERROR && callback->mState == WIRELESS_STATE_EVENT_FATAL &&

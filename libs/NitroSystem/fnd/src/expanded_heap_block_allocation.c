@@ -1,7 +1,4 @@
-#include "expanded_heap_block_allocation.h"
-#include "expanded_heap_alloc_from_head.h"
-#include "expanded_heap_alloc_from_tail.h"
-#include "expanded_heap_create_and_recycle.h"
+#include "expanded_heap.h"
 
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when
 // alignment is negative.

@@ -1,5 +1,5 @@
-#include "session_open_data.h"
-#include "link_work_create.h"
+#include "session.h"
+#include "link.h"
 
 struct SessionOpenData *GetSessionOpenData(void) {
     return gLinkState.mWork->mOpenData;

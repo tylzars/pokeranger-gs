@@ -2,7 +2,7 @@
 
 #include "System/types.h"
 #include "linked_list_add_remove_and_walk.h"
-#include "command_table_release.h"
+#include "command_table.h"
 
 struct GameSystemSetup;
 class CHeap;

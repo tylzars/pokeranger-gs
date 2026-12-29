@@ -4,6 +4,7 @@
 #include "tp.h"
 #include "memory_init_and_decompression_context.h"
 #include "Field/FieldContext.h"
+#include "System/types.h"
 
 struct AcfArchive;
 class CBinaryFileLoadManage;
@@ -227,3 +228,9 @@ static inline CBinaryFileLoadManage *GetLoadManage() {
 }
 
 void UpdateTouchPoints(void);
+
+struct ReadFileArgs;
+void SetVBlankIntrFlag(void);
+void SetHBlankIntrFlag(void);
+s32 BinaryFileLoadThread(CBinaryFileLoadManage *manager);
+void ReadFileThread(struct ReadFileArgs *args);

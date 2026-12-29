@@ -1,4 +1,4 @@
-#include "Actor/ActorEffectKinds.h"
+#include "Actor/ActorEffect.h"
 
 void CActorEffectDirect::Update(s32 elapsedFrames) {
     CActorEffect::Update(elapsedFrames);

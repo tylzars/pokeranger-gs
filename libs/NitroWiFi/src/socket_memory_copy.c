@@ -1,5 +1,5 @@
-#include "socket_memory_copy.h"
-#include "cpu_byte_fill_copy.h"
+#include "nitro_wifi_socket.h"
+#include "cpu.h"
 
 s32 SOCLi_MemCpy(u8 *destination, s32 capacity, SOCLiCommandWrite *command) {
     s32 firstLength = command->mBuffer1Len;

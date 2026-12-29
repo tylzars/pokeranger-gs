@@ -4,7 +4,7 @@
 #include "Graphics/Drawable.h"
 #include "Actor/Mover.h"
 #include "Actor/CellAnimPlayer.h"
-#include "graphics_init_and_modes.h"
+#include "graphics.h"
 #include "System/types.h"
 
 class CTextureBase;
@@ -22,7 +22,7 @@ class CActor;
 struct ActorData;
 struct ActorAnim;
 
-#include "fx_sincos.h"
+#include "fx.h"
 
 // CActor::SetFacingMode: which way an actor looks
 // only as told

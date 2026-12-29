@@ -1,4 +1,4 @@
-#include "command_table_release.h"
+#include "command_table.h"
 
 void ReleaseCommandTable(void) {
     if (gCommandTable != 0) {

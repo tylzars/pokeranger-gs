@@ -1,11 +1,11 @@
-#include "Sky/Upper/SkyUpperFreeFlight.h"
-#include "display_and_blank_interrupts.h"
-#include "graphics_hardware_startup.h"
+#include "Sky/Upper/SkyUpper.h"
+#include "display.h"
+#include "graphics.h"
 #include "Graphics/DisplaySystem.h"
-#include "Sky/SkyCaptureContext.h"
-#include "gx_inlines.h"
+#include "Sky/SkyCapture.h"
+#include "gx.h"
 #include "Sky/Script/SkySyscalls.h"
-#include "mi_memory.h"
+#include "mi.h"
 #include "game_files.h"
 
 CSkyUpperFreeFlight::CSkyUpperFreeFlight() {

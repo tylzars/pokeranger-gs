@@ -1,8 +1,5 @@
-#include "beacon_search_start.h"
-#include "low_entropy_data_and_halt.h"
-#include "beacon_search_state.h"
-#include "beacon_scan.h"
-#include "beacon_radio_start.h"
+#include "beacon.h"
+#include "os.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 struct BeaconDownloadControl gBeaconDownloadControl;

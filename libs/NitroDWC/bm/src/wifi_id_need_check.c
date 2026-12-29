@@ -1,5 +1,5 @@
-#include "wifi_id_need_check.h"
-#include "wifi_info_get.h"
+#include "wifi_id.h"
+#include "dwc_bm_wifi.h"
 
 BOOL DWC_Auth_CheckWiFiIDNeedCreate(void) {
     DWCWiFiInfo info;

@@ -1,4 +1,4 @@
-#include "Field/Pokemon/FieldWildPokemonManage.h"
+#include "Field/Pokemon/FieldWildPokemon.h"
 #include "Actor/SkillEffectRecord.h"
 
 CFieldWildPokemonManage gFieldWildPokemonManage;

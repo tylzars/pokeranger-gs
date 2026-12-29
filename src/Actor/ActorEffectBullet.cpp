@@ -1,5 +1,5 @@
-#include "Actor/ActorEffectKinds.h"
-#include "processor_copy_and_fill_loops.h"
+#include "Actor/ActorEffect.h"
+#include "mi.h"
 
 void CActorEffectBullet::Update(s32 elapsedFrames) {
     CActorEffect::Update(elapsedFrames);

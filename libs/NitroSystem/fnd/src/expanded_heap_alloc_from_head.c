@@ -1,5 +1,4 @@
-#include "expanded_heap_alloc_from_head.h"
-#include "expanded_heap_used_block_split.h"
+#include "expanded_heap.h"
 
 // Takes size bytes from the start of a free block, aligned to alignment, and returns them or NULL. In the first-fit
 // allocation mode the first block that fits is used, otherwise the smallest one.

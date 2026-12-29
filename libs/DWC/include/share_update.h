@@ -1,8 +1,8 @@
 #pragma once
 
 #include "System/types.h"
-#include "math_rand.h"
-#include "player_records.h"
+#include "math_util.h"
+#include "player.h"
 
 struct PlayerExchangeWork;
 

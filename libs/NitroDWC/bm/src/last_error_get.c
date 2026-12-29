@@ -1,4 +1,4 @@
-#include "last_error_get.h"
+#include "last_error.h"
 
 s32 DWC_GetLastError(s32 *errorCode) {
     if (errorCode != NULL) {

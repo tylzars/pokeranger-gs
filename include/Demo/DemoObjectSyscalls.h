@@ -4,9 +4,9 @@
 #include "Script/TutorialSyscalls.h"
 class CActorDLCell;
 
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
 #include "Demo/DemoTextureDataManage.h"
-#include "Capture/Assist/CapturePartyAssistHits.h"
+#include "Capture/Assist/CapturePartyAssist.h"
 
 class IDrawableListener;
 struct Vec2;

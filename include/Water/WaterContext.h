@@ -2,7 +2,7 @@
 
 #include "Script/TutorialSyscalls.h"
 #include "Actor/Mover.h"
-#include "Graphics/DLChainProcessorRelease.h"
+#include "Graphics/DLChainProcessor.h"
 #include "Water/WaterBackground.h"
 #include "Water/WaterGauge.h"
 #include "Water/WaterEnvEffect.h"
@@ -228,3 +228,5 @@ s32 SetWaterEnemyAnimSyscall(struct EnemyAnimSyscallArgs *args);
 BOOL IsWaterEnemyAnimUnfinishedSyscall(s32 *args);
 
 extern ScriptSyscallFunc gWaterSyscalls[97];
+
+class CWaterPlayer;

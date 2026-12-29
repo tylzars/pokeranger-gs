@@ -1,9 +1,7 @@
-#include "ov004/bg2_scr_buffer_create.h"
-#include "ov004/bg2_scr_buffer_release.h"
 #include "ov004/bg2_scr_buffer.h"
 #include "ov004/tasks.h"
 #include "ov004/exp_heap.h"
-#include "processor_copy_and_fill_loops.h"
+#include "mi.h"
 
 void CreateBg2ScrBuffer(const void *scr) {
     Bg2ScrBuffer *bg2ScrBuffer = AllocZeroedExpHeapBlock(sizeof(*bg2ScrBuffer), 4);

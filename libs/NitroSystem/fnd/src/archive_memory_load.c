@@ -1,6 +1,6 @@
-#include "archive_memory_load.h"
-#include "frame_heap_create_allocate_and_free.h"
-#include "archive_load_and_suspend.h"
+#include "nns_fnd.h"
+#include "frame_heap.h"
+#include "archive.h"
 #include "string.h"
 
 u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header) {

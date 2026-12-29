@@ -1,12 +1,11 @@
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "Demo/DemoScriptPlayer.h"
-#include "g3_inlines.h"
-#include "lz_uncompress.h"
+#include "g3.h"
+#include "mi.h"
 #include "System/VectorMath.h"
 #include "Demo/DemoScene.h"
-#include "geometry_rotation_and_camera_matrices.h"
-#include "cache_flush_and_invalidate.h"
-#include "processor_copy_and_fill_loops.h"
+#include "geometry_engine_reset_and_state.h"
+#include "dc.h"
 
 static inline void SetDrawPositions(struct DemoLargeBmpMapObject *object, s16 left, s16 top) {
     if (object) {

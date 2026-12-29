@@ -1,9 +1,9 @@
-#include "service_locator_response.h"
-#include "thread_join_sleep_and_wake.h"
-#include "number_parse_and_decimal_digits.h"
-#include "authentication_first_post.h"
-#include "error_set_and_memory_alloc.h"
-#include "http_connection.h"
+#include "dwc.h"
+#include "thread.h"
+#include "number.h"
+#include "authentication.h"
+#include "error.h"
+#include "dwc_http.h"
 
 struct SvcLocWork *gSvcLocWork;
 

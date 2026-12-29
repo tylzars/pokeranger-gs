@@ -1,8 +1,7 @@
-#include "Sign/SignMemoScene.h"
-#include "graphics_hardware_startup.h"
+#include "Sign/SignMemo.h"
+#include "graphics.h"
 #include "Graphics/DisplaySystem.h"
-#include "Sign/SignMemoRegisterState.h"
-#include "gx_inlines.h"
+#include "gx.h"
 #include "Scene/scene_ids.h"
 
 CSignMemoContext gSignMemoContextObject;

@@ -1,4 +1,4 @@
-#include "Capture/Assist/CapturePichuSupportBigIconBounce.h"
+#include "Capture/Assist/CapturePichuSupportBigIcon.h"
 #include "Capture/Player/CapturePlayer.h"
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
 #include "Script/MessageSyscalls.h"

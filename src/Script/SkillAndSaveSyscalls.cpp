@@ -1,7 +1,7 @@
-#include "Script/SkillAndSaveSyscalls.h"
+#include "Script/SkillAnd.h"
 #include "System/VectorMath.h"
-#include "Script/Csv2BinData.h"
-#include "Sky/SkyCapturePokemon.h"
+#include "Script/UnusedScriptData.h"
+#include "Sky/SkyCapture.h"
 #include "Save/SaveData.h"
 
 s32 RunSkillCommandSyscall(struct SkillCommand *args) {

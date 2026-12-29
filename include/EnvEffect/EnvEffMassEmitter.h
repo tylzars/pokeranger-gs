@@ -4,7 +4,8 @@
 #include "EnvEffect/EnvEfParamPrim.h"
 #include "EnvEffect/EnvEffectLenzFlare.h"
 #include "EnvEffect/EnvEffectManage.h"
-#include "matrix_4x3_vector_multiply.h"
+#include "matrix_4x3.h"
+#include "Graphics/OamBuffer.h"
 
 struct EnvEffectParamRecord;
 

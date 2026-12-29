@@ -1,6 +1,6 @@
-#include "Field/Actor/FieldActor.h"
+#include "Field/Actor/FieldNpc.h"
 #include "Field/State/FieldGetoffPokemonState.h"
-#include "Field/Party/FieldPartyManage.h"
+#include "Field/Party/FieldParty.h"
 #include "Message/MessageWindow.h"
 #include "Field/State/FieldTargetClearState.h"
 #include "sound_ids.h"

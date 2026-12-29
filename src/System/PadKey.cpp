@@ -1,6 +1,6 @@
 #include "System/NitroStartUp.h"
-#include "power_management_commands.h"
-#include "processor_copy_and_fill_loops.h"
+#include "power.h"
+#include "mi.h"
 
 CPadKey::CPadKey() {
     Init();

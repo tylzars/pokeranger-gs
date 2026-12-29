@@ -1,8 +1,8 @@
 #include "Message/MessagePrinter.h"
 #include "glyph_and_area_drawing.h"
 #include "Save/SaveData.h"
-#include "font_string_width_call.h"
-#include "processor_copy_and_fill_loops.h"
+#include "font.h"
+#include "mi.h"
 #include "message_files.h"
 #include "text_colors.h"
 

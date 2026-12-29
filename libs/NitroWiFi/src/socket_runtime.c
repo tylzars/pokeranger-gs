@@ -1,7 +1,5 @@
-#include "socket_runtime.h"
-#include "socket_read_callbacks.h"
-#include "command_packet_pipe_exec.h"
-#include "command_packet_create.h"
+#include "nitro_wifi_socket.h"
+#include "command_packet.h"
 
 s32 SOCLi_ExecReadCommand(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remotePort, u32 *peerAddr) {
     SOCLiCommandRead *readPacket =

@@ -1,9 +1,7 @@
-#include "wireless_reset.h"
-#include "wireless_state_connection_and_data_requests.h"
-#include "option_init_and_notify.h"
-#include "wireless_request_callbacks.h"
-#include "scan_parameter_edit.h"
-#include "close_network.h"
+#include "nitro_wifi_wireless.h"
+#include "wm_wireless.h"
+#include "nitro_wifi.h"
+#include "dwc.h"
 
 void WcmWmReset(void) {
     WCMWork *work;

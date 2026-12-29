@@ -1,9 +1,7 @@
-#include "multiboot_parent_receive_data.h"
-#include "cpu_byte_fill_copy.h"
-#include "multiboot_parent_state_change.h"
-#include "multiboot_parent_state_machine.h"
-#include "multiboot_block_info_table.h"
-#include "mp_data_read_and_allowed_channel.h"
+#include "multiboot_parent.h"
+#include "cpu.h"
+#include "multiboot.h"
+#include "wm.h"
 #include "multiboot_request_data_pieces.h"
 
 void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {

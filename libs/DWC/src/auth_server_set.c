@@ -1,5 +1,5 @@
-#include "auth_server_set.h"
-#include "usb_scan_end_and_custom_nas.h"
+#include "dwc.h"
+#include "dwc_usb.h"
 
 void DWC_SetAuthServer(s32 type) {
     switch (type) {

@@ -1,4 +1,4 @@
-#include "font_glyph_lookup.h"
+#include "font.h"
 
 u32 NNS_G2dFontFindGlyphIndex(NNSG2dFont *pFont, u32 code) {
     FontCodeMap *charMap;

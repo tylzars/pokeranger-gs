@@ -1,6 +1,6 @@
-#include "sha1_block_transform.h"
-#include "md5_calls_and_schedule_word.h"
-#include "long_from_bytes.h"
+#include "sha1.h"
+#include "md5.h"
+#include "cps.h"
 
 void CPSi_sha1_block(Hash20Context *context, const u8 *block) {
     u32 words[16];

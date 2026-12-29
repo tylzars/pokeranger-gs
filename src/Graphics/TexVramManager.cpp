@@ -1,11 +1,9 @@
 #include "Graphics/TexturePool.h"
-#include "cache_flush_and_invalidate.h"
-#include "linked_vram_alloc.h"
-#include "linked_texture_vram_manager.h"
-#include "vram_transfer_task_register_and_run.h"
-#include "texture_load_state.h"
-#include "texture_palette_and_clear_image.h"
-#include "vram_transfer_queue.h"
+#include "dc.h"
+#include "linked_vram.h"
+#include "linked_vram_manager.h"
+#include "vram_transfer.h"
+#include "texture.h"
 
 void TexVramManagerWork::NopTexVramManagerWork() {}
 

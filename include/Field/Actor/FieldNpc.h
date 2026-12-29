@@ -4,6 +4,9 @@
 #include "Graphics/ObjFiles.h"
 #include "Menu/ScreenCopy.h"
 #include "Graphics/LargeBmpMap.h"
+#include "Field/FieldGlobals.h"
+#include "System/types.h"
+#include "Field/FieldContext.h"
 
 struct ObjFiles;
 class CUpperScreenBaseReload : public CUpperScreenBase {
@@ -159,3 +162,13 @@ public:
     /* 239c */ s32 mNewButtonFrames;
     /* 23a0 */ s32 mMarkedButtonMask;
 };
+
+struct ActorDataAsyncLoad;
+class CFieldActor;
+
+void ResetActorDataLoader(struct ActorDataAsyncLoad *loader);
+
+struct FieldMapScript;
+struct CFieldActorManage;
+
+extern u8 gProcFunctionName[];

@@ -1,8 +1,5 @@
-#include "offer_message_three_byte_parse.h"
-#include "cpu_byte_fill_copy.h"
-#include "argument_value_check.h"
-#include "offered_value_search.h"
-#include "expected_records_read.h"
+#include "cps.h"
+#include "cpu.h"
 
 void ParseOfferMessageWithThreeByteValues(HttpsState *httpsState, u8 *message) {
     s32 valueListLength;

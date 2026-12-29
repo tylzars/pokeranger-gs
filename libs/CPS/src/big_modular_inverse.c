@@ -1,8 +1,6 @@
-#include "big_modular_inverse.h"
-#include "cpu_byte_fill_copy.h"
-#include "sha1_rc4_and_big_add_subtract.h"
-#include "big_multiply.h"
-#include "big_divide.h"
+#include "big_number.h"
+#include "cpu.h"
+#include "sha1.h"
 
 void CPSi_big_modinv(u16 *inverse, u16 *value, u16 *modulus, s32 digitCount, u16 *work) {
     u16 *quotient;

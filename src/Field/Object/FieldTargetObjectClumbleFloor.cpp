@@ -1,5 +1,4 @@
-#include "Field/Object/FieldTargetObjectClumbleFloor.h"
-#include "Field/Object/FieldTargetObjectFallRock.h"
+#include "Field/Object/FieldTargetObject.h"
 #include "System/SoundManager.h"
 #include "sound_ids.h"
 

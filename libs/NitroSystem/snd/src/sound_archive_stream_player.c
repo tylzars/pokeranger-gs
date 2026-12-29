@@ -1,12 +1,9 @@
-#include "sound_archive_stream_player.h"
-#include "sound_heap_alloc_and_save_state.h"
-#include "sound_archive_info_and_file_lookup.h"
-#include "sound_stream_channel_pan.h"
-#include "sound_fader_target_value.h"
+#include "sound_archive.h"
+#include "sound_heap.h"
+#include "sound_stream.h"
 #include "sound_fader.h"
-#include "thread_create_and_exit.h"
-#include "thread_join_sleep_and_wake.h"
-#include "mutex_lock_and_unlock.h"
+#include "thread.h"
+#include "mutex.h"
 
 BOOL SetupStrmPlayers(NNSSndHeap *heap) {
     s32 i;
@@ -85,10 +82,7 @@ void InitStrmHandle(NNSSndStrmPlayer **handle) {
     *handle = 0;
 }
 
-#include "pitch_and_volume_tables.h"
-#include "sound_stream_setup.h"
-#include "sound_fader_init_and_set.h"
-#include "sound_stream_channels_and_buffers.h"
+#include "snd.h"
 
 void ReleaseStrmHandle(NNSSndStrmPlayer **handle) {
     NNSSndStrmPlayer *player = *handle;

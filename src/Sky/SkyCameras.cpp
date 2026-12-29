@@ -1,3 +1,3 @@
-#include "Commu/Capture/CommuCaptureContext.h"
+#include "Commu/Capture/CommuCapture.h"
 
 SkyCameraSet gSkyCameras;

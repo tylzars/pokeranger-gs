@@ -1,6 +1,6 @@
 #include "Graphics/ObjFiles.h"
 #include "Graphics/DisplaySystem.h"
-#include "cell_animation_tick.h"
+#include "cell_animation.h"
 
 ObjFiles::ObjFiles() {}
 

@@ -1,5 +1,5 @@
-#include "command_handlers_and_sizes.h"
-#include "wvr_terminate.h"
+#include "command.h"
+#include "wvr.h"
 #include "Commu/Wireless/WvrStartUp.h"
 
 void TerminateWvr(void) {

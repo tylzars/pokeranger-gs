@@ -1,4 +1,4 @@
-#include "scan_end.h"
+#include "scan.h"
 #include "sync_player_data_and_parent_parameter.h"
 #include "Commu/Wireless/WhFunctions.h"
 

@@ -1,10 +1,7 @@
-#include "beacon_radio_stop.h"
-#include "low_entropy_data_and_halt.h"
-#include "indication_and_port_callbacks.h"
-#include "wireless_state_connection_and_data_requests.h"
-#include "beacon_search_state.h"
-#include "beacon_search_start.h"
-#include "beacon_scan.h"
+#include "beacon.h"
+#include "os.h"
+#include "wm.h"
+#include "wm_wireless.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 void ReceiveBeaconInitReply(struct WirelessMessage *message) {

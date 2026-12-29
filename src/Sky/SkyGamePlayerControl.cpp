@@ -1,6 +1,5 @@
 #include "Sky/State/SkyStates.h"
 #include "Sky/Script/SkySyscalls.h"
-#include "System/TouchPanel.h"
 #include "System/KeyInput.h"
 
 void CSkyGamePlayerControl::Init(CSkyPlayer *player, SkyCamera *camera) {

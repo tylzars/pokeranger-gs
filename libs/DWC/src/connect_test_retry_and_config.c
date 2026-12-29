@@ -1,11 +1,9 @@
-#include "connect_test_retry_and_config.h"
-#include "descriptor_library_cleanup.h"
-#include "cpu_byte_fill_copy.h"
-#include "access_point_type_convert.h"
-#include "address_convert.h"
-#include "netmask_and_dns.h"
-#include "calm_down_and_resolve.h"
-#include "nintendo_ssid_check.h"
+#include "connect_test.h"
+#include "socket_descriptor.h"
+#include "cpu.h"
+#include "access_point.h"
+#include "dwc.h"
+#include "nitro_wifi.h"
 
 s32 ConnectTestRetry(void) {
     s32 result;

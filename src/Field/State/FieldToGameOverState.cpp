@@ -1,5 +1,5 @@
 #include "Field/State/FieldPartyAndEnemyStates.h"
-#include "Field/Party/FieldPartyManage.h"
+#include "Field/Party/FieldParty.h"
 #include "actor_anims.h"
 
 CFieldToGameOverState::CFieldToGameOverState() {}

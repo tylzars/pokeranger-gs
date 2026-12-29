@@ -1,5 +1,5 @@
 #include "sound_stream_control.h"
-#include "channel_and_alarm_locks.h"
+#include "nns_snd.h"
 
 void NNS_SndStrmFreeChannel(NNSSndStrm *stream) {
     if (stream->mChBitMask != 0) {

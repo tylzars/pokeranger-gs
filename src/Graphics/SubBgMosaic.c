@@ -1,4 +1,4 @@
-#include "Graphics/SubBgMosaic.h"
+#include "Graphics/SubBg.h"
 
 void SetSubBg1Mosaic(s32 enabled) {
     vu16 *reg = &reg_G2S_DB_BG1CNT;

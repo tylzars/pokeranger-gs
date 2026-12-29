@@ -2,7 +2,7 @@
 
 #include "System/types.h"
 #include "Actor/PokemonSkillScript.h"
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
 #include "EnvEffect/EnvEffectManage.h"
 #include "Field/FieldScene.h"
 #include "System/unk_plain_types.h"

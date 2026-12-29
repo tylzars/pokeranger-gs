@@ -7,7 +7,7 @@ class MenuManager;
 struct ObjFiles;
 #include "System/types.h"
 #include "Menu/MenuFile.h"
-#include "Graphics/DLChainProcessorRelease.h"
+#include "Graphics/DLChainProcessor.h"
 struct BackupManager;
 
 class CActor;

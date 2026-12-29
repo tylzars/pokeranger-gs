@@ -1,9 +1,7 @@
 #include "print_memory_multibyte_write.h"
-#include "exception_table_lookup.h"
+#include "msl_exception.h"
 #include "swi_runtime_support.h"
-#include "swi_runtime_support_3.h"
-#include "stream_write_and_wide_string_conversion.h"
-#include "formatted_print_to_buffer_and_stream.h"
+#include "msl.h"
 
 u8 gStdinBuffer[0x100];
 u8 gStdoutBuffer[0x100];

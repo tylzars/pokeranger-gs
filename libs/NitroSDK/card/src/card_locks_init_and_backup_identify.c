@@ -1,14 +1,11 @@
-#include "card_locks_init_and_backup_identify.h"
-#include "thread_join_sleep_and_wake.h"
-#include "low_entropy_data_and_halt.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "cache_flush_and_invalidate.h"
+#include "card.h"
+#include "thread.h"
+#include "os.h"
+#include "dc.h"
 #include "arm_fifo_messaging.h"
-#include "cpu_byte_fill_copy.h"
-#include "processor_copy_and_fill_loops.h"
-#include "card_request_thread_and_cache.h"
-#include "thread_create_and_exit.h"
-#include "card_rom_backup_access.h"
+#include "cpu.h"
+#include "mi.h"
+#include "card_rom.h"
 
 void CARDi_LockResource(u32 id, u32 target) {
     CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;

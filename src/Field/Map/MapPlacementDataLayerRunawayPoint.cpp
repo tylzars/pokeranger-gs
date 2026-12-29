@@ -1,7 +1,7 @@
 #include "Field/Map/MapPlacementDataLayers.h"
 #include "EnvEffect/EnvEffectEncounter.h"
-#include "fx_mtx44.h"
-#include "matrix_2x2_basic.h"
+#include "fx.h"
+#include "matrix_2x2.h"
 
 BOOL CMapPlacementDataLayerObject::LoadData(u8 *data) {
     return LoadEntries(data, gObjectEntryColumns, 0xb);

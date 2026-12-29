@@ -1,5 +1,5 @@
-#include "cpu_byte_fill_copy.h"
-#include "command_queue_init.h"
+#include "cpu.h"
+#include "command_queue.h"
 #include "main/alloc_memory.h"
 
 void InitCommandQueue(struct SendQueue *queue, s32 itemCount, struct RingBuffer *ring) {

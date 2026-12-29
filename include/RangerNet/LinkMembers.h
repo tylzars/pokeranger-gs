@@ -2,7 +2,7 @@
 
 #include "System/types.h"
 #include "RangerNet/LinkCallbacks.h"
-#include "wireless_state_connection_and_data_requests.h"
+#include "wm_wireless.h"
 
 void DisconnectOtherLinkMembers(s32 keptMacTail);
 s32 CountLinkPeers(void);

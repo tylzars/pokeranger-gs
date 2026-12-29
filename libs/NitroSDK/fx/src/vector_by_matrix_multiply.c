@@ -1,4 +1,4 @@
-#include "vector_by_matrix_multiply.h"
+#include "vector.h"
 
 // Multiplies the vector vec by the 3x3 matrix m and writes the result to dst.
 void MTX_MultVec33(const Vec3 *vec, const MtxFx33 *mtx, Vec3 *dst) {

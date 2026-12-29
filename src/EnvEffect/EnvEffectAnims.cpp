@@ -1,5 +1,5 @@
 #include "EnvEffect/EnvEffectAnims.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 
 const struct AlphaRampPreset gAlphaRampHoldPreset = {0, {0, 0}, 0, 0, 0};
 const u16 gPulseRampFrames[10] = {1, 4, 8, 0x10, 0x20, 0x30, 0x40, 0x40, 0x60, 0x80};

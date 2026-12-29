@@ -1,6 +1,6 @@
-#include "fx_mtx44.h"
-#include "Sky/SkyCapturePokemon.h"
-#include "Actor/PokemonSkillEffectData.h"
+#include "fx.h"
+#include "Sky/SkyCapture.h"
+#include "Actor/PokemonSkill.h"
 #include "Actor/SkillEffectRecord.h"
 #include "Actor/ActorSaveState.h"
 

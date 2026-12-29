@@ -1,6 +1,6 @@
 #include "Water/WaterLaser.h"
 #include "Scene/SceneIdMethods.h"
-#include "g3_inlines.h"
+#include "g3.h"
 
 void CWaterActor::Update(s32 frames) {
     CActor::Update(frames);

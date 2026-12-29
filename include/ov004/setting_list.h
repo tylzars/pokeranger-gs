@@ -11,54 +11,6 @@ void CreateSettingList(void);
 extern "C" {
 #endif
 
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void SetSettingListMode(u8 mode);
 
 #ifdef __cplusplus
@@ -181,3 +133,13 @@ void StartSettingListIdTimer(void);
 BOOL IsSettingListRecordValid(void);
 void UpdateSettingListMessageResult(void);
 void UpdateSettingListMessageClose(void);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 CopyNarrowToWideString(u16 *dest, u8 *text, s32 maxLength);
+
+#ifdef __cplusplus
+}
+#endif

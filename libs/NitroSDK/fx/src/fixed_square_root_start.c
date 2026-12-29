@@ -1,4 +1,4 @@
-#include "fixed_square_root_start.h"
+#include "fixed_point.h"
 
 s32 FX_SqrtAsync(s32 radicand) {
     if (radicand > 0) {

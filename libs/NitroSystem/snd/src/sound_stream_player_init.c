@@ -1,8 +1,7 @@
-#include "stream_thread_start.h"
-#include "mutex_lock_and_unlock.h"
-#include "archive_proc_and_file_init.h"
-#include "sound_stream_channels_and_buffers.h"
-#include "sound_stream_player_init.h"
+#include "stream.h"
+#include "mutex.h"
+#include "archive.h"
+#include "sound_stream.h"
 
 struct StreamWork gStreamWork;
 

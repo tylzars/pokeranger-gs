@@ -1,15 +1,9 @@
-#include "https_session_cache.h"
-#include "https_record_processing.h"
-#include "cpu_byte_fill_copy.h"
-#include "message_digest_checks.h"
-#include "https_protocol.h"
-#include "big_byte_conversion.h"
-#include "certificate_authority_and_parsing.h"
-#include "big_power.h"
-#include "handshake_record_send.h"
+#include "https.h"
+#include "cpu.h"
+#include "cps.h"
+#include "big_number.h"
+#include "certificate.h"
 #include "tcp_ip_stack.h"
-#include "expected_records_read.h"
-#include "https_session_upkeep.h"
 
 const u8 gNoCertificateAlert[8] = {SSL_RECORD_ALERT,        SSL_VERSION_MAJOR,        0, 0, 2,
                                    SSL_ALERT_LEVEL_WARNING, SSL_ALERT_NO_CERTIFICATE, 0};

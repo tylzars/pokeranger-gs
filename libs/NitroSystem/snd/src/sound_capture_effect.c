@@ -1,12 +1,11 @@
-#include "sound_capture_effect.h"
-#include "cache_flush_and_invalidate.h"
-#include "sound_fader_target_value.h"
-#include "blocking_message_queue.h"
-#include "track_and_channel_commands.h"
-#include "sound_command_queue.h"
-#include "mi_memory.h"
-#include "channel_and_alarm_locks.h"
+#include "nns_snd_sound.h"
+#include "dc.h"
 #include "sound_fader.h"
+#include "os.h"
+#include "snd.h"
+#include "snd_sound.h"
+#include "mi.h"
+#include "nns_snd.h"
 
 s32 sCaptureClearedWord[2];
 struct CaptureMessageQueue gCaptureMessageQueue;

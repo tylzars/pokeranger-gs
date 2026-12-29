@@ -2,7 +2,8 @@
 
 #include "Script/TutorialSyscalls.h"
 #include "Actor/Actor.h"
-#include "fixed_arctangent.h"
+#include "fixed_point.h"
+#include "System/unk_plain_types.h"
 
 struct ScriptBlock;
 struct PokemonSkillData;
@@ -241,3 +242,13 @@ public:
     virtual ~CCapturePokemonSkill();
     virtual struct PokemonSkillData *GetSkillData(s32 skillId);
 };
+
+struct SkillLaunchAngles {
+    /* 0 */ u16 mAngles[4];
+};
+
+struct SkillLaunchAngleTable {
+    /* 00 */ SkillLaunchAngles mRows[9];
+};
+
+extern const SkillLaunchAngleTable gSkillLaunchAngleTable;

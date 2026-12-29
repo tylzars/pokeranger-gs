@@ -1,6 +1,4 @@
-#include "socket_list_unregister.h"
-#include "socket_trash_unregister.h"
-#include "socket_cleanup.h"
+#include "nitro_wifi_socket.h"
 
 void SOCLi_SocketUnregisterTrash(SOCLSocket *socket) {
     SOCLi_SocketUnregisterList(&SOCLiSocketListTrash, socket);

@@ -1,5 +1,4 @@
-#include "Sign/SignMemoScene.h"
-#include "Sign/SignMemoStates.h"
+#include "Sign/SignMemo.h"
 #include "message_ids.h"
 
 SignMemoParamTable gSignMemoParamTable;

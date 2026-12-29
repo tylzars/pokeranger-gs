@@ -1,8 +1,7 @@
-#include "formatted_print_to_buffer_and_stream.h"
-#include "number_text_format.h"
-#include "file_buffer_reset_and_flush.h"
-#include "mutex_try_lock.h"
-#include "wireless_command_messaging.h"
+#include "msl.h"
+#include "number.h"
+#include "mutex.h"
+#include "wm_wireless.h"
 
 int printf(const char *format, ...) {
     va_list args;

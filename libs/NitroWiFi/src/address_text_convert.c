@@ -1,5 +1,4 @@
-#include "address_text_convert.h"
-#include "resolver_and_address_queries.h"
+#include "nitro_wifi.h"
 
 BOOL SOC_InetAtoN(const char *addressString, u32 *addressOut) {
     u32 hostAddress = SOCL_InetAtoH(addressString);

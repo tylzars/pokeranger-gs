@@ -1,5 +1,5 @@
-#include "socket_shutdown_callback.h"
-#include "descriptor_create_bind_connect.h"
+#include "nitro_wifi_socket.h"
+#include "socket_descriptor.h"
 #include "tcp_ip_stack.h"
 
 s32 SOCLi_ShutdownCallBack(SOCLiCommandPacket *command) {

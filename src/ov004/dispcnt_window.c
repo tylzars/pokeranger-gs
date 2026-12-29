@@ -1,4 +1,4 @@
-#include "ov004/dispcnt_window.h"
+#include "ov004/blend_brightness_fade.h"
 #include "ov004/rect.h"
 #include "System/registers.h"
 

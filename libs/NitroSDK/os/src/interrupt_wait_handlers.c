@@ -1,6 +1,6 @@
-#include "interrupt_wait_handlers.h"
+#include "interrupt.h"
 #include "os_irqtable.h"
-#include "irq_thread_queue.h"
+#include "os.h"
 
 void OSi_IrqDma2(void) {
     OSi_IrqCallback(2);

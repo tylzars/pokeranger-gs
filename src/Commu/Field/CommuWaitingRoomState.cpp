@@ -1,5 +1,4 @@
-#include "Commu/Field/CommuWaitingRoomState.h"
-#include "Commu/Field/CommuWaitingRoomContext.h"
+#include "Commu/Field/CommuWaitingRoom.h"
 #include "System/VectorMath.h"
 #include "Scene/scene_ids.h"
 #include "Message/MessageWindow.h"

@@ -1,5 +1,4 @@
-#include "file_command_handlers.h"
-#include "file_open_close_and_wait.h"
+#include "file.h"
 
 BOOL FS_ConvertPathToFileID(FSFileID *fileID, const char *path) {
     FSFile file;

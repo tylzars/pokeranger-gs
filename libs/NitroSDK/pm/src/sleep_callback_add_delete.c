@@ -1,16 +1,12 @@
-#include "sleep_callback_add_delete.h"
-#include "power_management_commands.h"
-#include "power_callback_list_prepend.h"
-#include "power_callback_lists.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "clock_library_init.h"
+#include "pm.h"
+#include "power.h"
+#include "os.h"
+#include "clock.h"
 #include "arm_fifo_messaging.h"
-#include "date_and_time_requests.h"
-#include "clock_result_callback.h"
+#include "date.h"
 #include "other_elements_and_next_tgid.h"
-#include "pxi_library_init.h"
-#include "clock_common_callback.h"
-#include "mic.h"
+#include "pxi.h"
+#include "spi.h"
 
 RTCWork gClockRequest;
 

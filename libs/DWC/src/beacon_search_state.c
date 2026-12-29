@@ -1,5 +1,4 @@
-#include "beacon_search_state.h"
-#include "beacon_scan.h"
+#include "beacon.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 void SetBeaconState(s32 state) {

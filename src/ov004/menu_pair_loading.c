@@ -1,13 +1,12 @@
-#include "ov004/menu_pair_loading.h"
+#include "ov004/menu_pair.h"
 #include "ov004/application.h"
-#include "ov004/menu_pair_objects.h"
 #include "ov004/load_file.h"
 #include "ov004/text_canvas.h"
-#include "ov004/main_start_quit.h"
+#include "ov004/top_menu.h"
 #include "ov004/slide_buttons.h"
-#include "cache_flush_and_invalidate.h"
+#include "dc.h"
 #include "string.h"
-#include "sprite_animation_control.h"
+#include "nns_g2d.h"
 
 const OriginSizeRect gPrintMessageAndTextRect = {0xd, 0x3c, 0xe6, 0x5e};
 const OriginSizeRect gPrintMessageRect = {0xd, 0x28, 0xe6, 0x70};

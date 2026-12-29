@@ -1,5 +1,4 @@
-#include "arena_bounds_setters.h"
-#include "arena_high_allocation_and_dtcm.h"
+#include "arena.h"
 
 s32 AllocFromArenaHi(s32 arenaId, s32 size, s32 align) {
     s32 arenaHi;

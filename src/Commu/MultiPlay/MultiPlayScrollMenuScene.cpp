@@ -1,4 +1,4 @@
-#include "Commu/MultiPlay/MultiPlayScrollMenuScene.h"
+#include "Commu/MultiPlay/MultiPlay.h"
 #include "Graphics/BgPriority.h"
 #include "Scene/SceneIdMethods.h"
 

@@ -1,6 +1,6 @@
-#include "parent_connect.h"
-#include "indication_and_port_callbacks.h"
-#include "data_send_and_link_state.h"
+#include "parent.h"
+#include "wm.h"
+#include "dwc.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 s32 WhConnectAsParent(s32 mode, s32 tgid, s32 channel, u32 maxEntry, u16 beaconPeriod, s32 entryFlag) {

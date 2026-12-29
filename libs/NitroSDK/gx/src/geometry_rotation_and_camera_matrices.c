@@ -1,4 +1,4 @@
-#include "geometry_rotation_and_camera_matrices.h"
+#include "geometry_engine_reset_and_state.h"
 
 void MultRotationX(s32 sine, s32 cosine) {
     reg_G3_MTX_MULT_3x3 = 0x1000;

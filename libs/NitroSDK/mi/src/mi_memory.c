@@ -1,4 +1,4 @@
-#include "mi_memory.h"
+#include "mi.h"
 
 // Stores the halfword data over size bytes at dest, two bytes at a time.
 // clang-format off

@@ -1,13 +1,7 @@
-#include "access_point_retry_and_stealth_channel.h"
-#include "wireless_connection_manager.h"
-#include "access_point_phase_get.h"
-#include "access_point_error_set.h"
-#include "access_point_search_restart.h"
-#include "search_around.h"
-#include "search_other_channel_and_stealth.h"
-#include "search_progress_checks.h"
-#include "access_point_manager.h"
-#include "close_network.h"
+#include "access_point.h"
+#include "nitro_wifi_wireless.h"
+#include "search.h"
+#include "dwc.h"
 
 u32 DWCi_AC_ConnectRetryAP(void) {
     ACWORK *work;

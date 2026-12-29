@@ -1,6 +1,5 @@
-#include "file_open_close_and_wait.h"
-#include "sound_archive_load.h"
-#include "sound_archive_init.h"
+#include "file.h"
+#include "sound_archive.h"
 
 void NNS_SndArcInit(NNSSndArc *arc, void *filePath, void *heap, s32 symbolLoadFlag) {
     arc->mInfo = 0;

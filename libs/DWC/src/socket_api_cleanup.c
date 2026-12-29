@@ -1,7 +1,6 @@
-#include "calm_down_and_resolve.h"
-#include "descriptor_library_startup.h"
-#include "descriptor_library_cleanup.h"
-#include "socket_api_cleanup.h"
+#include "nitro_wifi.h"
+#include "socket_descriptor.h"
+#include "socket.h"
 
 s32 CleanupSocketApi(void) {
     s32 result;

@@ -1,6 +1,6 @@
-#include "command_handlers_and_sizes.h"
-#include "cpu_byte_fill_copy.h"
-#include "command_table_create.h"
+#include "command.h"
+#include "cpu.h"
+#include "command_table.h"
 #include "share_update.h"
 #include "main/alloc_memory.h"
 

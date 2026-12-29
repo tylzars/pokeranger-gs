@@ -1,4 +1,4 @@
-#include "fx_cp.h"
+#include "fx.h"
 
 // Waits for the divider and returns the raw 64-bit quotient.
 fx64 FX_GetDivResultFx64c(void) {

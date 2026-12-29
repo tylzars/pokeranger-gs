@@ -1,6 +1,7 @@
 #pragma once
 
 #include "System/unk_plain_types.h"
+#include "System/types.h"
 
 /* The anim sequences of the sky player, one per entry of the two tables below: a count and flags (1: a request waits
  * for the running anim to end or loop), then an anim bit and flags per entry (1: play through before the next, 2: face
@@ -44,3 +45,28 @@ struct SkyCamera;
 class CActorDataManage;
 
 void InitSkyPlayer(CSkyPlayer *actor, SkyCamera *camera, CActorDataManage *actorDataManage);
+
+class CSkyContext;
+class CSkyEnemyObject;
+// Steers, speeds up and boosts the sky player from the control bits; also starts the move to the target enemy, the
+// descent or the menu
+class CSkyPlayerControl {
+public:
+    CSkyPlayerControl() : mPlayer(NULL), mRollAngle(0), mIsTurnSeqArcReady(FALSE) {}
+    void Init(CSkyContext *context);
+    void UpdateByControls(CSkyContext *context);
+    virtual void Update(CSkyContext *context);
+
+    /* 04 */ class CSkyPlayer *mPlayer;
+    /* 08 */ struct SkyCamera *mCamera;
+// Negated into the draw angle of the player
+    /* 0c */ s32 mRollAngle;
+// TRUE: the next turn with the accelerate bit starts seq arc 0x1c7 unless it is playing
+    /* 10 */ BOOL mIsTurnSeqArcReady;
+// Frames left until the boost blur stops
+    /* 14 */ s32 mBoostBlurTimer;
+    /* 18 */ s32 mSpeed;
+    /* 1c */ s32 mSpeedMax;
+    /* 20 */ s32 mNormalSpeedMax;
+    /* 24 */ s32 mBoostSpeedMax;
+};

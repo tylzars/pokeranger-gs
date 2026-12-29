@@ -1,7 +1,5 @@
-#include "fx_mtx44.h"
-#include "fx_cp.h"
-#include "fixed_divide_and_inverse.h"
-#include "fixed_hardware_divide.h"
+#include "fx.h"
+#include "fixed_point.h"
 
 void MTX_PerspectiveW(fx32 sinFov, fx32 cosFov, fx32 aspect, fx32 nearPlane, fx32 farPlane, fx32 scale, MtxFx44 *mtx) {
     fx32 cot;

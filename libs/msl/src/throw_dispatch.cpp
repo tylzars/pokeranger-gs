@@ -1,11 +1,7 @@
-#include "throw_dispatch.h"
-#include "variable_length_values.h"
-#include "exception_record_lookup.h"
-#include "terminate_handlers.h"
-#include "library_end_declaration.h"
-#include "exception_frame_record_parse.h"
-#include "unwind_action_run.h"
-#include "catch_handler_search.h"
+#include "msl.h"
+#include "msl_exception.h"
+#include "unwind_action.h"
+#include "catch.h"
 
 void StoreCaughtException(ThrowState *state, s32 recordOffset, s32 baseOffset) {
     struct CatchRecord *record;

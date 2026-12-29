@@ -1,7 +1,7 @@
 #include "command_queue_release_and_ring_buffer.h"
-#include "cpu_byte_fill_copy.h"
-#include "command_table_release.h"
-#include "end_request_and_transfer_error.h"
+#include "cpu.h"
+#include "command_table.h"
+#include "dwc.h"
 
 void ClearCommandQueue(struct SendQueue *queue) {
     MI_CpuFill8(queue->mItems, 0, queue->mItemCount << 4);

@@ -1,6 +1,6 @@
 #include "Scene/SceneIdMethods.h"
 #include "Field/State/FieldNormalState.h"
-#include "g3_inlines.h"
+#include "g3.h"
 
 void ReportFieldEvent(IFieldSystemEventListener **listenerSlot, s32 event, void *source) {
     IFieldSystemEventListener *listener = *listenerSlot;

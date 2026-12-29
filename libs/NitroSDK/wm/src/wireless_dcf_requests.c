@@ -1,7 +1,6 @@
-#include "wireless_dcf_requests.h"
-#include "cache_flush_and_invalidate.h"
-#include "wireless_command_messaging.h"
-#include "cpu_byte_fill_copy.h"
+#include "wm_wireless.h"
+#include "dc.h"
+#include "cpu.h"
 
 s32 WM_StartDCF(WirelessMessageCallback callback, void *recvBuf, u32 recvBufSize) {
     WMArm9Buf *work;

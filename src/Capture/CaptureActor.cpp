@@ -1,6 +1,6 @@
 #include "Capture/CaptureActor.h"
 #include "System/VectorMath.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "Save/BackupBase.h"
 
 CCaptureActor::CCaptureActor() {

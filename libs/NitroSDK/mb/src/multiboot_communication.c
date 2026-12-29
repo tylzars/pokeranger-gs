@@ -1,5 +1,5 @@
-#include "multiboot_communication.h"
-#include "link_level_and_allowed_channel.h"
+#include "multiboot.h"
+#include "wm.h"
 
 // Moves the scan to the next allowed channel; returns 0 when no channel is allowed.
 u32 changeScanChannel(ScanParam *scanParams) {

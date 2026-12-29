@@ -1,4 +1,3 @@
-#include "Commu/Field/CommuPokemonManage.h"
 #include "Commu/Field/CommuContext.h"
 #include "actor_anims.h"
 

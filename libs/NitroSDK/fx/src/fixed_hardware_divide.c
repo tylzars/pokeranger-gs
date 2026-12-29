@@ -1,5 +1,5 @@
-#include "fixed_hardware_divide.h"
-#include "fx_cp.h"
+#include "fixed_point.h"
+#include "fx.h"
 
 // Waits for the square root unit and returns the result rounded to 20.12.
 s32 FX_GetSqrtResult(void) {

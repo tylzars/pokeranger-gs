@@ -1,5 +1,5 @@
 #include "Sky/Upper/SkyUpperEventFlight.h"
-#include "cache_flush_and_invalidate.h"
+#include "dc.h"
 
 void CSkyUpperFreeFlight::UploadScreenFiles() {
     s32 charOffset;

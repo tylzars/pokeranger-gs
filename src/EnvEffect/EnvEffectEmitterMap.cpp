@@ -1,4 +1,4 @@
-#include "EnvEffect/EnvEffectEmitterMap.h"
+#include "EnvEffect/EnvEffect.h"
 #include "EnvEffect/EnvEfParamPrim.h"
 
 CEnvEffectEmitterMap::CEnvEffectEmitterMap() {}

@@ -1,4 +1,4 @@
-#include "date_to_seconds_and_weekday.h"
+#include "date.h"
 #include "time_to_seconds.h"
 
 s64 RTC_ConvertDateTimeToSecond(const RTCDate *date, const RTCTime *time) {

@@ -2,8 +2,7 @@
 #include "Sky/Script/SkySyscalls.h"
 #include "Script/MessageSyscalls.h"
 #include "Sky/Script/SkyEnemyAndPlayerSyscalls.h"
-#include "Sky/SkyCaptureContext.h"
-#include "Sky/SkyCaptureGroupTable.h"
+#include "Sky/SkyCapture.h"
 #include "env_effect_ids.h"
 
 CSkyCaptureAfterState::CSkyCaptureAfterState() {

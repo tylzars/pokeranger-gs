@@ -1,7 +1,7 @@
-#include "Commu/Field/CommuFieldState.h"
+#include "Commu/Field/CommuField.h"
 #include "Commu/Field/CommuPlayer.h"
-#include "text_length.h"
-#include "string_bounded_copy.h"
+#include "std_string.h"
+#include "string_and_memory_compare.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
 

@@ -1,6 +1,6 @@
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
 #include "Capture/CaptureActorDataManage.h"
-#include "System/TouchPanel.h"
+#include "System/KeyInput.h"
 #include "Capture/Player/CapturePlayer.h"
 #include "sound_ids.h"
 #include "game_files.h"

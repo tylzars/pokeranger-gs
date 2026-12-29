@@ -1,9 +1,6 @@
-#include "sound_stream_start_stop_and_volume.h"
-#include "sound_stream_force_stop.h"
-#include "track_and_channel_commands.h"
-#include "sleep_callback_add_delete.h"
-#include "finished_command_and_player_status.h"
-#include "sound_stream_buffer_fill_and_sleep.h"
+#include "sound_stream.h"
+#include "snd.h"
+#include "pm.h"
 
 void NNS_SndStrmStart(NNSSndStrm *stream) {
     SND_StartTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);

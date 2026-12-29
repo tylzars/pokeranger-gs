@@ -1,8 +1,7 @@
-#include "vram_load_2d_graphics.h"
-#include "background_screen_and_character_loading.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "mi_memory.h"
-#include "processor_copy_and_fill_loops.h"
+#include "gx.h"
+#include "background.h"
+#include "dma.h"
+#include "mi.h"
 
 void GX_LoadBGPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1 && size > 0x1c) {

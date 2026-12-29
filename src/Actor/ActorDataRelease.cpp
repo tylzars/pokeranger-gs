@@ -1,5 +1,4 @@
-#include "Actor/ActorDataRelease.h"
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
 #include "actor_load_flags.h"
 
 void ReleaseActorData(struct ActorData *data) {

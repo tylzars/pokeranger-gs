@@ -1,7 +1,7 @@
-#include "rom_archive_proc.h"
-#include "card_backup_lock.h"
-#include "archive_commands_and_registration.h"
-#include "fs_rom.h"
+#include "rom.h"
+#include "card_backup.h"
+#include "archive.h"
+#include "fs.h"
 
 // ROM archive callback: locks and unlocks the card.
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command) {

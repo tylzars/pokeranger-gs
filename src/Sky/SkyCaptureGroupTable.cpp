@@ -1,3 +1,3 @@
-#include "Sky/SkyCaptureGroupTable.h"
+#include "Sky/SkyCapture.h"
 
 SkyCaptureGroupTable gSkyCaptureGroupTable;

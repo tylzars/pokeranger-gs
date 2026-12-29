@@ -1,6 +1,4 @@
-#include "wireless_end_parent_and_scan.h"
-#include "wireless_command_messaging.h"
-#include "wireless_state_connection_and_data_requests.h"
+#include "wm_wireless.h"
 
 // Ends the parent (command 9). Needs state 7.
 int WM_EndParent(WirelessMessageCallback callback) {

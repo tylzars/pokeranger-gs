@@ -1,10 +1,10 @@
 #pragma once
 
 #include "System/types.h"
-#include "multiboot_communication.h"
+#include "multiboot.h"
 #include "RangerNet/LinkWork.h"
 #include "ov027/link_buffers.h"
-#include "wireless_state_connection_and_data_requests.h"
+#include "wm_wireless.h"
 
 // The parent parameter in the 64 bytes kept for it.
 struct LinkParentParameterBuffer {

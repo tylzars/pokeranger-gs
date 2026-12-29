@@ -1,10 +1,8 @@
 #include "cell_animation.h"
-#include "mi_memory.h"
-#include "srt_control_init.h"
-#include "cell_animation_sequence_set.h"
-#include "animation_controller_reset_and_bind.h"
-#include "cell_to_oam.h"
-#include "cell_transfer_state.h"
+#include "mi.h"
+#include "srt_control.h"
+#include "animation.h"
+#include "cell.h"
 
 void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *ctrl) {
     MIi_CpuClear16(0, &ctrl->mScaleX, 0x18);

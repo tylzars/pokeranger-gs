@@ -1,4 +1,4 @@
-#include "command_packet_create.h"
+#include "command_packet.h"
 
 SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag) {
     SOCLiCommandPacket *packet;

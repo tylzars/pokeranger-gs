@@ -1,9 +1,7 @@
-#include "dma_and_halfword_copy_and_fill.h"
-#include "dma_source_checks.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "low_entropy_data_and_halt.h"
-#include "mi_dma_itcm.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "dma.h"
+#include "interrupt.h"
+#include "os.h"
+#include "itcm.h"
 
 // Writes bank to the WRAM bank control byte at 0x4000247.
 void MI_SetWramBank(u32 bank) {

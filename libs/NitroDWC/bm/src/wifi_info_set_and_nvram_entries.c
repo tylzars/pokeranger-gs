@@ -1,12 +1,12 @@
-#include "wifi_info_set_and_nvram_entries.h"
-#include "low_entropy_data_and_halt.h"
-#include "cpu_byte_fill_copy.h"
-#include "crc16_and_bit_count.h"
-#include "nvram_access_and_backup_init.h"
-#include "service_locator_response.h"
-#include "ov004/nvram_callback_and_pages.h"
-#include "packed_wifi_info_write.h"
-#include "ov004/packed_wifi_info.h"
+#include "dwc_bm_wifi.h"
+#include "os.h"
+#include "cpu.h"
+#include "math_util.h"
+#include "dwc_bm_nvram.h"
+#include "dwc.h"
+#include "ov004/nvram.h"
+#include "dwc_bm.h"
+#include "ov004/vram_bank_settings.h"
 
 BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work) {
     s32 i;

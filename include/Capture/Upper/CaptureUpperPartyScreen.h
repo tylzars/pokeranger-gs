@@ -1,8 +1,8 @@
 #pragma once
 
 #include "System/types.h"
-#include "Actor/ActorDataCreate.h"
-#include "Sky/SkyCapturePokemon.h"
+#include "Actor/ActorData.h"
+#include "Sky/SkyCapture.h"
 #include "Capture/Upper/CaptureUpperNormalScreen.h"
 #include "Message/MessageFileData.h"
 #include "Menu/PartyList.h"

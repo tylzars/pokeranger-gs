@@ -1,9 +1,9 @@
-#include "linked_texture_vram_manager.h"
+#include "linked_vram_manager.h"
 #include "System/NitroStartUp.h"
 #include "Graphics/DisplaySystem.h"
-#include "graphics_hardware_startup.h"
-#include "cpu_byte_fill_copy.h"
-#include "g3_inlines.h"
+#include "graphics.h"
+#include "cpu.h"
+#include "g3.h"
 
 TexturePool gTexturePool;
 CTexture *gRampTexture;

@@ -1,5 +1,5 @@
-#include "channel_measure_callback.h"
-#include "parent_and_child_end.h"
+#include "channel.h"
+#include "parent.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 void MeasureChannelCallback(struct WirelessMessage *message) {

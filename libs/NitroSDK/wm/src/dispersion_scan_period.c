@@ -1,6 +1,6 @@
-#include "dispersion_scan_period.h"
-#include "mac_address_getter.h"
-#include "arena_main_init.h"
+#include "wm.h"
+#include "os.h"
+#include "arena.h"
 
 s32 WM_GetDispersionScanPeriod(void) {
     u8 macAddress[6];

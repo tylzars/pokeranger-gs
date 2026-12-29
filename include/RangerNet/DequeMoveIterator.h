@@ -2,6 +2,7 @@
 
 #include "System/types.h"
 #include "RangerNet/Deque.h"
+#include "System/unk_plain_types.h"
 
 struct DequeMoveIterator;
 
@@ -77,3 +78,6 @@ struct CircularDequeIterator MoveRangeBackward(struct CircularDequeIterator firs
                                                struct CircularDequeIterator dest);
 struct CircularDequeIterator MoveRange(struct CircularDequeIterator first, struct CircularDequeIterator last,
                                        struct CircularDequeIterator dest);
+
+/* message file and entry pairs */
+extern const s32 gRangerNetButtonMessages[66];

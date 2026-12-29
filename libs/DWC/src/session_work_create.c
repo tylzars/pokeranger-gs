@@ -1,8 +1,8 @@
-#include "cpu_byte_fill_copy.h"
-#include "end_request_and_transfer_error.h"
-#include "command_table_create.h"
+#include "cpu.h"
+#include "dwc.h"
+#include "command_table.h"
 #include "main/alloc_memory.h"
-#include "session_update.h"
+#include "session.h"
 
 u8 gDefaultSessionOpenData[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
                                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};

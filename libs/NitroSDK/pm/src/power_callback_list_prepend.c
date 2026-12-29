@@ -1,4 +1,4 @@
-#include "power_callback_list_prepend.h"
+#include "power.h"
 
 // Puts info first in *listp.
 void PMi_PrependList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {

@@ -1,12 +1,11 @@
 #include "ov004/load_file.h"
-#include "ov004/wifi_utility_archive.h"
+#include "ov004/wifi.h"
 #include "ov004/exp_heap.h"
-#include "ov004/pointer_stack.h"
-#include "file_open_close_and_wait.h"
-#include "file_read.h"
-#include "lz_uncompress.h"
-#include "low_entropy_data_and_halt.h"
-#include "memory_copy_fill_and_search.h"
+#include "ov004/obj_char_ranges.h"
+#include "file.h"
+#include "mi.h"
+#include "os.h"
+#include "msl_memory.h"
 #include "string.h"
 
 char gLzFileSuffix[3] = ".l";

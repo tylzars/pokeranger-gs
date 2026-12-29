@@ -1,4 +1,4 @@
-#include "cell_data_unpack.h"
+#include "cell.h"
 #include "linked_list_add_remove_and_walk.h"
 
 NNSG2dCellDataWithBR *NNS_G2dGetCellDataByIdx(NNSG2dCellDataBank *bank, u32 idx) {

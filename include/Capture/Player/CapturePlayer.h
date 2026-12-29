@@ -5,9 +5,9 @@
 #include "Actor/PokemonSkill.h"
 #include "Capture/CaptureCommandManage.h"
 #include "Capture/CaptureBuffers.h"
-#include "Capture/Assist/CapturePichuSupportBigIconBounce.h"
+#include "Capture/Assist/CapturePichuSupportBigIcon.h"
 #include "Capture/Assist/PokeAssistTable.h"
-#include "Capture/Assist/PartyAssistMenuItem.h"
+#include "Capture/Assist/PartyAssistMenu.h"
 #include "System/types.h"
 
 // The members of CCapturePlayer that the level up screen reads.
@@ -333,3 +333,8 @@ struct CaptureDeltaManage;
 BOOL IsHitCheckSkipped(void);
 
 extern struct CapturePlayerManage *gCapturePlayerManage;
+
+struct CapturePlayerManage;
+
+CCapturePlayer **NopPlayers(CCapturePlayer **players);
+void SetTouchPoint(struct CCapturePlayer **players, s32 index, struct PointU8 *point, s32 pointCount);

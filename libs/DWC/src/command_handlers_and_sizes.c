@@ -1,10 +1,7 @@
-#include "command_handlers_and_sizes.h"
-#include "player_records.h"
-#include "session_join_messages.h"
-#include "work_create.h"
-#include "received_commands.h"
-#include "end_request_and_transfer_error.h"
-#include "value_sync.h"
+#include "command.h"
+#include "player.h"
+#include "session.h"
+#include "dwc.h"
 #include "sync_player_data_and_parent_parameter.h"
 
 const struct CommandHandler gSystemCommands[21] = {{0, GetZeroCommandSize, 0},

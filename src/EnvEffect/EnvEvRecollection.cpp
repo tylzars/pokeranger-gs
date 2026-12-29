@@ -1,9 +1,9 @@
-#include "EnvEffect/Filter/EnvEffectSnowFilter.h"
-#include "mi_dma_itcm.h"
+#include "EnvEffect/Filter/filter_EnvEffect.h"
+#include "itcm.h"
 #include "EnvEffect/EnvEffectAnims.h"
-#include "Graphics/DLChainProcessorRelease.h"
-#include "g3_inlines.h"
-#include "fx_mtx44.h"
+#include "Graphics/DLChainProcessor.h"
+#include "g3.h"
+#include "fx.h"
 
 const struct AlphaRampPreset gRecollectionAlphaRamps[2] = {{4, {0, 0}, FIXED12_UNIT, -64, 0},
                                                            {3, {0, 0}, 0, 0x40, FIXED12_UNIT}};

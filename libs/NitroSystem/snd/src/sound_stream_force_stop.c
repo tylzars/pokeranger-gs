@@ -1,9 +1,8 @@
-#include "sound_stream_force_stop.h"
-#include "channel_and_alarm_locks.h"
-#include "track_and_channel_commands.h"
-#include "sound_command_queue.h"
-#include "sleep_callback_add_delete.h"
-#include "sound_stream_channels_and_buffers.h"
+#include "sound_stream.h"
+#include "nns_snd.h"
+#include "snd.h"
+#include "snd_sound.h"
+#include "pm.h"
 
 // Stops the timers and the sleep callbacks of a started stream, waits for the sound commands, and shuts it down.
 void ForceStopStrm(NNSSndStrm *stream) {

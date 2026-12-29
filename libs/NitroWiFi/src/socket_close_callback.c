@@ -1,12 +1,9 @@
-#include "socket_close_callback.h"
-#include "thread_join_sleep_and_wake.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "socket_trash_register_and_unregister.h"
-#include "socket_trash_unregister.h"
-#include "command_packet_send.h"
-#include "command_pipe_free.h"
+#include "nitro_wifi_socket.h"
+#include "thread.h"
+#include "os.h"
+#include "command_packet.h"
+#include "command_pipe.h"
 #include "tcp_ip_stack.h"
-#include "socket_bind_and_connect.h"
 
 s32 SOCLi_CloseCallBack(SOCLiCommandPacket *command) {
     SOCLSocket *sockObj = command->mSocket;

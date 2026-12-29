@@ -1,8 +1,6 @@
-#include "ov004/download_client.h"
+#include "ov004/download.h"
 #include "ov004/tasks.h"
-#include "ov004/http_text.h"
-#include "ov004/download_util.h"
-#include "ov004/download_header_values.h"
+#include "ov004/http.h"
 
 u8 *gDownloadEncodedToken;
 char *gDownloadUrl;

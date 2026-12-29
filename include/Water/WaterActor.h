@@ -2,8 +2,8 @@
 
 #include "Script/TutorialSyscalls.h"
 #include "Actor/Actor.h"
-#include "Actor/ActorDataCreate.h"
-#include "cpu_byte_fill_copy.h"
+#include "Actor/ActorData.h"
+#include "cpu.h"
 class CActorDLCell;
 class IDrawableListener;
 class CWaterEnemyObject;

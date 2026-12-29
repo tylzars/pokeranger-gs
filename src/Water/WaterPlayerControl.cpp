@@ -1,5 +1,5 @@
 #include "Water/WaterContext.h"
-#include "System/TouchPanel.h"
+#include "System/KeyInput.h"
 
 void CWaterPlayerControl::Init(CWaterPlayer *player) {
     mPlayer = player;

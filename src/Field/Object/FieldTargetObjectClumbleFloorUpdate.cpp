@@ -1,4 +1,4 @@
-#include "Field/Object/FieldTargetObjectFallRock.h"
+#include "Field/Object/FieldTargetObject.h"
 
 CFieldTargetObjectClumbleFloor::CFieldTargetObjectClumbleFloor() : mStandFrames(0) {}
 

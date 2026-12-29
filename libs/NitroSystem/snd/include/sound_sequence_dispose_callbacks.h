@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "sound_archive_open_and_lookup.h"
+#include "sound_archive.h"
 
 typedef u32 OSIntrMode;
 

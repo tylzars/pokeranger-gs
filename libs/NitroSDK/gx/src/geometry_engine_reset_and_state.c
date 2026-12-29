@@ -1,9 +1,8 @@
 #include "geometry_engine_reset_and_state.h"
-#include "background_screen_and_character_loading.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "geometry_render_state.h"
-#include "mi_memory.h"
-#include "g3_util.h"
+#include "background.h"
+#include "dma.h"
+#include "mi.h"
+#include "g3.h"
 
 // Resets the geometry engine and its registers to the start state: clears the FIFO and the matrix stacks, sets the
 // clear color, depth, fog and BG0 registers, clears the tables and sets the default polygon attributes.

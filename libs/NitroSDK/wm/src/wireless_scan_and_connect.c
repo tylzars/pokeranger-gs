@@ -1,7 +1,6 @@
-#include "wireless_scan_and_connect.h"
-#include "cache_flush_and_invalidate.h"
-#include "wireless_command_messaging.h"
-#include "cpu_byte_fill_copy.h"
+#include "wm_wireless.h"
+#include "dc.h"
+#include "cpu.h"
 
 // Ends the scan (command 11). Needs state 5.
 s32 WM_EndScan(WirelessMessageCallback callback) {

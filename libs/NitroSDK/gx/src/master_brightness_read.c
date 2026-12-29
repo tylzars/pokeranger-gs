@@ -1,4 +1,4 @@
-#include "master_brightness_read.h"
+#include "gx.h"
 
 s32 GetMasterBrightnessValue(vu16 *brightnessReg) {
     s32 modeBits = (u16) (*brightnessReg & 0xc000);

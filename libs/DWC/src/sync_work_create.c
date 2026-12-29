@@ -1,6 +1,6 @@
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 #include "main/alloc_memory.h"
-#include "value_sync.h"
+#include "dwc.h"
 
 s32 GetSessionOpenDataCopySize(void) {
     return 0x20;

@@ -1,4 +1,4 @@
-#include "reset_request_and_mac_address.h"
+#include "reset.h"
 #include "arm_fifo_messaging.h"
 
 void SendPxiWordUntilResultZero(s32 command) {

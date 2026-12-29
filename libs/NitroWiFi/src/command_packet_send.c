@@ -1,6 +1,5 @@
-#include "command_packet_send.h"
-#include "blocking_message_queue.h"
-#include "command_packet_free.h"
+#include "command_packet.h"
+#include "os.h"
 
 SOCLiSocketCommandPipe *GetSocketCtrlPipe(SOCLSocket *socket) {
     SOCLiSocketCommandPipe *pipe;

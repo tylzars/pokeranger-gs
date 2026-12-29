@@ -1,4 +1,4 @@
-#include "sound_handle_sequence_numbers.h"
+#include "sound_handle.h"
 
 void NNS_SndPlayerSetSeqNo(NNSSndHandle *handle, s32 number) {
     if (!IsSeqPlayerHandleSet(&handle->mPlayer)) {

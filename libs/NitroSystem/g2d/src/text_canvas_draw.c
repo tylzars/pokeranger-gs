@@ -1,13 +1,10 @@
-#include "text_canvas_draw.h"
+#include "text_canvas_string_and_align.h"
 #include "Graphics/oam_entry.h"
-#include "count_leading_zeros.h"
-#include "character_canvas_glyph_draw.h"
-#include "font_string_width_call.h"
-#include "font_text_rect.h"
-#include "text_canvas_rect_and_font.h"
-#include "low_entropy_data_and_halt.h"
+#include "nns_g2d.h"
+#include "character_canvas.h"
+#include "font.h"
+#include "os.h"
 #include "glyph_and_area_drawing.h"
-#include "sprite_animation_control.h"
 #include "animation_sequence_by_index.h"
 
 struct OamEntry;

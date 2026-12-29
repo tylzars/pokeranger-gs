@@ -1,4 +1,4 @@
-#include "font_file_unpack_and_char_split.h"
+#include "font.h"
 #include "linked_list_add_remove_and_walk.h"
 
 void NNSi_G2dUnpackNFT(NNSG2dBinaryFileHeader *file) {

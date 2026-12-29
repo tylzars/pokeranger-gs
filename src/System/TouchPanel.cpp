@@ -1,10 +1,8 @@
 #include "System/NitroStartUp.h"
 #include "System/BinaryFileLoadManage.h"
-#include "power_management_commands.h"
-#include "low_entropy_data_and_halt.h"
-#include "touch_sampling_requests.h"
-#include "touch_panel_calibration_and_sampling.h"
-#include "touch_error_check.h"
+#include "power.h"
+#include "os.h"
+#include "touch.h"
 
 static inline void ClearU16Pair(PointU16 *pair) {
     PointU16 zeroPoint __attribute__((aligned(4)));

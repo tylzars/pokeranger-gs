@@ -1,10 +1,8 @@
 #include "share_update.h"
-#include "command_table_release.h"
-#include "command_queueing.h"
-#include "received_commands.h"
-#include "command_handlers_and_sizes.h"
-#include "work_create.h"
-#include "session_update.h"
+#include "command_table.h"
+#include "command.h"
+#include "dwc.h"
+#include "session.h"
 
 void SetShareUpdateFunc(void (*updateFunc)(void), s32 value) {
     gShareWork->mUpdateFunc = updateFunc;

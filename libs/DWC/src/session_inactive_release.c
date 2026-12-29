@@ -1,5 +1,5 @@
-#include "received_commands.h"
-#include "session_update.h"
+#include "dwc.h"
+#include "session.h"
 
 void ReleaseInactiveSession(void) {
     if (IsLinkActive() != 0) {

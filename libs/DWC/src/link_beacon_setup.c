@@ -1,7 +1,7 @@
-#include "link_beacon_setup.h"
-#include "cpu_byte_fill_copy.h"
-#include "shutdown_and_state_queries.h"
-#include "command_handlers_and_sizes.h"
+#include "link.h"
+#include "cpu.h"
+#include "dwc.h"
+#include "command.h"
 
 void SetLinkMacAddress(void *macAddress, s32 aid) {
     if (gLinkState.mWork == 0) {

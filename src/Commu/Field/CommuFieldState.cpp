@@ -1,4 +1,4 @@
-#include "Commu/Field/CommuFieldState.h"
+#include "Commu/Field/CommuField.h"
 
 CCommuFieldState::CCommuFieldState() {
     mPlayerControl = &mCommuPlayerControl;

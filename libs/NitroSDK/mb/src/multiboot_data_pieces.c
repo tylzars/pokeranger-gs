@@ -1,4 +1,4 @@
-#include "multiboot_data_pieces.h"
+#include "multiboot.h"
 
 u8 *MBi_MakeParentSendBuffer(ParentMessage *message, u8 *output) {
     u8 *cursor;

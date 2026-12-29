@@ -1,5 +1,5 @@
 #include "Scene/SceneIdMethods.h"
-#include "g3_inlines.h"
+#include "g3.h"
 
 s32 CFieldTargetLine::SetupDraw(s32 depth, struct Vec2 *position) {
     G3_RestoreMtx(0);

@@ -1,5 +1,4 @@
-#include "Demo/DoubleScreen/DoubleScreenObjectSyscalls.h"
-#include "Demo/DoubleScreen/DoubleScreenScene.h"
+#include "Demo/DoubleScreen/DoubleScreen.h"
 #include "Scene/SkyToFieldScene.h"
 #include "Scene/scene_ids.h"
 #include "EnvEffect/EnvEffectSetups.h"

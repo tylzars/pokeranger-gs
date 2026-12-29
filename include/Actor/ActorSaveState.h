@@ -3,7 +3,7 @@
 #include "System/types.h"
 #include "Actor/Actor.h"
 
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
 
 struct ActorSaveState;
 struct ActorSavePosition {

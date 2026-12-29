@@ -1,7 +1,6 @@
-#include "wireless_end_mp_request.h"
-#include "parent_and_child_end.h"
-#include "wireless_scan_and_connect.h"
-#include "shutdown_and_state_queries.h"
+#include "wm_wireless.h"
+#include "parent.h"
+#include "dwc.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 s32 WhEndChildMp(void) {

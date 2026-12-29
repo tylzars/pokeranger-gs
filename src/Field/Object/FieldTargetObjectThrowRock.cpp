@@ -1,6 +1,6 @@
-#include "Field/Object/FieldTargetObjectThrowRockMagmaSpout.h"
+#include "Field/Object/FieldTargetObject.h"
 #include "Field/FieldCollisionLists.h"
-#include "Field/Map/FieldMapCollision.h"
+#include "Field/Map/FieldMap.h"
 #include "System/VectorMath.h"
 #include "sound_ids.h"
 #include "actor_anims.h"

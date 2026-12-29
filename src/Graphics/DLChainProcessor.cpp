@@ -1,8 +1,7 @@
 #include "Graphics/DLChainProcessor.h"
-#include "geometry_command_dma_send.h"
+#include "mi.h"
 #include "Graphics/TexturePool.h"
-#include "Graphics/DLChainProcessorRelease.h"
-#include "dma_copy_fill_wait.h"
+#include "dma.h"
 
 CDLChainProcessor gDLChainProcessor;
 

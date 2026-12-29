@@ -1,15 +1,10 @@
-#include "ov004/essid_alloc_calls.h"
+#include "ov004/essid.h"
 #include "ov004/essid_packet_steps.h"
-#include "ov004/ap_store.h"
-#include "ov004/essid_wifi_session.h"
+#include "ov004/ap.h"
 #include "tcp_ip_stack.h"
-#include "cpu_byte_fill_copy.h"
-#include "thread_timed_sleep.h"
-#include "descriptor_receive_from.h"
-#include "descriptor_send_to.h"
-#include "descriptor_shutdown_and_close.h"
-#include "descriptor_library_cleanup.h"
-#include "ov004/clock_date_and_time_getters.h"
+#include "cpu.h"
+#include "thread.h"
+#include "socket_descriptor.h"
 
 #pragma thumb on
 

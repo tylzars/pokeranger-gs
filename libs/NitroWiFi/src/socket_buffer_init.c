@@ -1,5 +1,5 @@
-#include "socket_buffer_init.h"
-#include "round_up_size.h"
+#include "nitro_wifi_socket.h"
+#include "nitro_wifi.h"
 
 u8 *SOCLi_InitSocketBuffer(u8 *cursor, SizedBuffer *buffer, s32 size) {
     u8 *start;

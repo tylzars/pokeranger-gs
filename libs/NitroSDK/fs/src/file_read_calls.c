@@ -1,6 +1,6 @@
-#include "file_read_calls.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "archive_proc_and_file_init.h"
+#include "file.h"
+#include "os.h"
+#include "archive.h"
 
 void FS_CancelFile(FSFile *file) {
     s32 savedInterrupts;

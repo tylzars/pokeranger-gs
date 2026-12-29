@@ -1,8 +1,7 @@
-#include "access_point_type_list.h"
-#include "processor_copy_and_fill_loops.h"
-#include "nintendo_ssid_check.h"
-#include "mi_memory.h"
-#include "string_concatenate_and_compare.h"
+#include "access_point.h"
+#include "mi.h"
+#include "dwc.h"
+#include "msl_string.h"
 
 s32 FindApTypeBySsid(WMBssDesc *bssdesc, ACWORK *work) {
     s32 listIndex;

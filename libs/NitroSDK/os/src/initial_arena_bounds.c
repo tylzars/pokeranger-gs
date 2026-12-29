@@ -1,6 +1,4 @@
-#include "initial_arena_bounds.h"
-#include "console_type_detection.h"
-#include "stack_sizes.h"
+#include "os.h"
 
 void *OS_GetInitArenaHi(OSArenaId id) {
     switch (id) {

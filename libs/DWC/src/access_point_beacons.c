@@ -1,11 +1,7 @@
 #include "ov004/inet_heap.h"
-#include "string_concatenate_and_compare.h"
-#include "access_point_retry_and_stealth_channel.h"
-#include "nintendo_ssid_check.h"
-#include "access_point_type_list.h"
-#include "access_point_phase_get.h"
-#include "access_point_beacons.h"
-#include "access_point_manager.h"
+#include "msl_string.h"
+#include "access_point.h"
+#include "dwc.h"
 
 void FreeDisused(void) {
     DWCi_AC_Free(AC_MEM_NETCHECK, gAutoConnectMemoryBlocks.mNetcheckParam, 0xc);

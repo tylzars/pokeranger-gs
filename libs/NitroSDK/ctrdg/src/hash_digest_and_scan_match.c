@@ -1,6 +1,6 @@
-#include "hash_digest_and_scan_match.h"
-#include "cpu_byte_fill_copy.h"
-#include "cache_flush_and_invalidate.h"
+#include "ctrdg.h"
+#include "cpu.h"
+#include "dc.h"
 
 s32 IsScanGameInfoMatch(WMBssDesc *bssDesc) {
     volatile u16 userData[4];

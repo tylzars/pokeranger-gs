@@ -1,12 +1,10 @@
-#include "sound_archive_lazy_load.h"
-#include "sound_heap_alloc_and_save_state.h"
-#include "sound_archive_current.h"
+#include "sound_archive.h"
+#include "sound_heap.h"
 #include "sound_sequence_dispose_callbacks.h"
-#include "sound_bank_dispose_callbacks.h"
+#include "nns_snd_sound.h"
 
-#include "cache_flush_and_invalidate.h"
-#include "cpu_byte_fill_copy.h"
-#include "sound_archive_sequence_start.h"
+#include "dc.h"
+#include "cpu.h"
 
 SNDWaveArc sWaveArcHeader;
 

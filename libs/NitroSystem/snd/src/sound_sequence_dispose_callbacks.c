@@ -1,7 +1,7 @@
 #include "sound_sequence_dispose_callbacks.h"
-#include "track_and_channel_commands.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "sound_archive_info_and_file_lookup.h"
+#include "snd.h"
+#include "os.h"
+#include "sound_archive.h"
 
 // Clears the file address when mem is still the loaded copy.
 void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId) {

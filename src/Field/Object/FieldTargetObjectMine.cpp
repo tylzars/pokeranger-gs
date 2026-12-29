@@ -1,7 +1,6 @@
-#include "Field/Object/FieldTargetObjectThunderBarAndMine.h"
+#include "Field/Object/FieldTargetObject.h"
 #include "System/VectorMath.h"
-#include "Field/Object/FieldTargetObjectFallRock.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
 

@@ -1,6 +1,6 @@
 #include "EnvEffect/EnvEfParamPrim.h"
-#include "g3_inlines.h"
-#include "geometry_rotation_and_camera_matrices.h"
+#include "g3.h"
+#include "geometry_engine_reset_and_state.h"
 #include "Demo/DemoScene.h"
 
 void CDemoCloud::Init() {

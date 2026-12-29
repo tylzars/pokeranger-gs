@@ -1,6 +1,5 @@
-#include "Capture/Assist/CapturePartyAssistMoves.h"
-#include "Capture/Player/CapturePlayer.h"
 #include "Capture/Assist/CapturePartyAssist.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "actor_anims.h"
 
 void CapturePartyAssist::SetPosition(struct CapturePartyAssistManage *assistManage, s32 angle) {

@@ -1,9 +1,8 @@
-#include "command_queueing.h"
-#include "command_queue_write.h"
-#include "session_connection_wait.h"
+#include "command.h"
+#include "command_queue.h"
+#include "session.h"
 #include "data_transfer_and_relay.h"
-#include "received_commands.h"
-#include "end_request_and_transfer_error.h"
+#include "dwc.h"
 
 s32 QueueCommand(s32 command, void *data, s32 size) {
     if (IsAidConnected(GetOwnAid()) == 0 && IsAlone() == 0) {

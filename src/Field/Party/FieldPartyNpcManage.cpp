@@ -1,5 +1,4 @@
-#include "Field/Party/FieldPartyNpcManage.h"
-#include "Field/Party/FieldPartyManage.h"
+#include "Field/Party/FieldParty.h"
 #include "System/VectorMath.h"
 
 CActor *CFieldPartyNpcManage::CreateActor() {

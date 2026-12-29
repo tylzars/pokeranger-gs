@@ -1,8 +1,7 @@
 #include "ov004/bg2_scr_buffer.h"
-#include "ov004/bg2_scr_buffer_release.h"
-#include "cache_flush_and_invalidate.h"
-#include "background_screen_and_character_loading.h"
-#include "mi_memory.h"
+#include "dc.h"
+#include "background.h"
+#include "mi.h"
 
 void RequestBg2ScrUpload(void) {
     gBg2ScrBuffer.mBuffer->mUploadRequested = TRUE;

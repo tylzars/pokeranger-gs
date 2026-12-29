@@ -1,12 +1,10 @@
-#include "card_request_thread_and_cache.h"
-#include "cache_flush_and_invalidate.h"
-#include "thread_join_sleep_and_wake.h"
-#include "low_entropy_data_and_halt.h"
-#include "pxi_library_init.h"
+#include "card.h"
+#include "dc.h"
+#include "thread.h"
+#include "os.h"
+#include "pxi.h"
 #include "arm_fifo_messaging.h"
-#include "card_removal_handling.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "card_rom_backup_access.h"
+#include "card_rom.h"
 
 CardPullout gCardPullout;
 

@@ -1,5 +1,4 @@
-#include "last_error_and_type.h"
-#include "last_error_get.h"
+#include "last_error.h"
 
 struct ErrorState gErrorState;
 

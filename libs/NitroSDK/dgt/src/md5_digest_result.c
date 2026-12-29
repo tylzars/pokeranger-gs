@@ -1,6 +1,5 @@
-#include "md5_digest_result.h"
-#include "cpu_byte_fill_copy.h"
-#include "md5_block_and_hash_reset.h"
+#include "dgt_md5.h"
+#include "cpu.h"
 
 u8 gHash1Padding[4] = {0x80, 0, 0, 0};
 

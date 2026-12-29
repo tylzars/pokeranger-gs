@@ -1,6 +1,6 @@
 #include "Sky/SkyColorFilter.h"
-#include "gx_inlines.h"
-#include "cache_flush_and_invalidate.h"
+#include "gx.h"
+#include "dc.h"
 #include "game_files.h"
 
 SkyPlaceTable gSkyPlaceTable;

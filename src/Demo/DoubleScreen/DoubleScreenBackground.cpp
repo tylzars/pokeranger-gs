@@ -1,10 +1,10 @@
-#include "Demo/DoubleScreen/DoubleScreenScene.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "graphics_hardware_startup.h"
-#include "gx_inlines.h"
+#include "Demo/DoubleScreen/DoubleScreen.h"
+#include "dma.h"
+#include "graphics.h"
+#include "gx.h"
 #include "Water/WaterBackground.h"
-#include "cache_flush_and_invalidate.h"
-#include "cpu_byte_fill_copy.h"
+#include "dc.h"
+#include "cpu.h"
 
 // LoadBg: BG 3 with a size from the square table
 #define DOUBLE_SCREEN_BG3_SQUARE 0x13

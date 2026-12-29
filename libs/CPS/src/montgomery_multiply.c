@@ -1,9 +1,8 @@
-#include "montgomery_multiply.h"
-#include "cpu_byte_fill_copy.h"
-#include "memory_move_and_set.h"
-#include "sha1_rc4_and_big_add_subtract.h"
-#include "big_multiply.h"
-#include "big_square.h"
+#include "montgomery.h"
+#include "cpu.h"
+#include "msl_memory.h"
+#include "sha1.h"
+#include "big_number.h"
 
 void CPSi_big_montmult(u16 *accumulator, u16 *savedCopy, u16 *multiplier, s32 digitCount, s32 modulusDigits,
                        u16 *modulus, u16 *modulusPrime, u16 *reduceFactor, u16 *reduceProduct) {

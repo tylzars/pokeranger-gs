@@ -1,8 +1,7 @@
-#include "Demo/DoubleScreen/DoubleScreenObjectSyscalls.h"
-#include "Demo/DoubleScreen/DoubleScreenScene.h"
-#include "matrix_2x2_basic.h"
+#include "Demo/DoubleScreen/DoubleScreen.h"
+#include "matrix_2x2.h"
 #include "System/VectorMath.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 
 class ScriptRunner;
 

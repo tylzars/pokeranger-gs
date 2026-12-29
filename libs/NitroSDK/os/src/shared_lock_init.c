@@ -1,8 +1,7 @@
-#include "shared_lock_init.h"
-#include "lock_word_lock.h"
-#include "lock_word_unlock.h"
-#include "mi_memory.h"
-#include "card_bus_ownership.h"
+#include "os.h"
+#include "lock_word.h"
+#include "mi.h"
+#include "card_bus.h"
 
 void OS_InitLock(void) {
     static BOOL isInitialized;

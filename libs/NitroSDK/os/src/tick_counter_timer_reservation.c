@@ -1,4 +1,4 @@
-#include "tick_counter_timer_reservation.h"
+#include "tick.h"
 
 u16 OSi_TimerReserved;
 

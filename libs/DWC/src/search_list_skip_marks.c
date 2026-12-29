@@ -1,5 +1,5 @@
-#include "search_list_skip_marks.h"
-#include "access_point_wifi_callback.h"
+#include "search_list.h"
+#include "access_point.h"
 
 u8 MarkSkipSearchEntries(ACWORK *work) {
     int i;

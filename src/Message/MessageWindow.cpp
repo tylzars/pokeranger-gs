@@ -1,19 +1,16 @@
 #include "Message/MessageWindow.h"
 #include "Message/OBJText.h"
 #include "Menu/MenuFile.h"
-#include "Menu/MenuManager.h"
-#include "background_screen_and_character_addresses.h"
+#include "background.h"
 #include "System/SoundManager.h"
-#include "vram_transfer_task_register_and_run.h"
-#include "System/TouchPanel.h"
+#include "vram_transfer.h"
 #include "System/KeyInput.h"
 #include "sound_ids.h"
-#include "cache_flush_and_invalidate.h"
+#include "dc.h"
 #include "message_files.h"
 #include "game_files.h"
-#include "gx_blend_planes.h"
+#include "gx.h"
 #include "text_colors.h"
-#include "vram_transfer_queue.h"
 
 void ScrollList::SetScrollAndRow(s32 scroll, s32 row) {
     s32 i;

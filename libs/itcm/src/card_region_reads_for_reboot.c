@@ -1,7 +1,7 @@
-#include "card_region_reads_for_reboot.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "cache_flush_and_invalidate.h"
-#include "arena_main_init.h"
+#include "itcm.h"
+#include "os.h"
+#include "dc.h"
+#include "arena.h"
 
 void ReadHeaderAndTwoRegionsFromCard(void) {
     u32 romOffset;

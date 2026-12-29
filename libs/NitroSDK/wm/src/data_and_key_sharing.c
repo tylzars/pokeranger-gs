@@ -1,11 +1,9 @@
 #include "data_and_key_sharing.h"
-#include "processor_copy_and_fill_loops.h"
-#include "wireless_command_messaging.h"
-#include "crc16_and_bit_count.h"
-#include "wm_api.h"
-#include "mi_memory.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "wireless_set_mp_data_request.h"
+#include "mi.h"
+#include "wm_wireless.h"
+#include "math_util.h"
+#include "wm.h"
+#include "os.h"
 
 // Starts sharing dataLength bytes per station on port between the stations in aidBitmap, using dsInfo as the work area.
 // The parent sends the first data sets itself; a child waits for them.

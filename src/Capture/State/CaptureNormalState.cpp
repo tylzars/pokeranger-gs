@@ -2,7 +2,7 @@
 #include "Capture/State/CaptureStates.h"
 #include "Capture/CaptureBuffers.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "Capture/Player/CaptureStylerLine.h"
+#include "Capture/Player/CaptureStyler.h"
 
 CCaptureNormalState::CCaptureNormalState() {}
 

@@ -1,7 +1,7 @@
-#include "fs_rom.h"
-#include "archive_proc_and_file_init.h"
-#include "card_rom_read_and_dma.h"
-#include "card_pulled_out_check.h"
+#include "fs.h"
+#include "archive.h"
+#include "card_rom.h"
+#include "card.h"
 
 // Ends the asynchronous ROM read of an archive.
 void FSi_OnRomReadDone(void *p_arc) {

@@ -1,6 +1,5 @@
-#include "md5_hash.h"
-#include "cpu_byte_fill_copy.h"
-#include "md5_block.h"
+#include "md5.h"
+#include "cpu.h"
 
 void Md5ResultCopyBytes(void *destination, const void *source, u32 size) {
     MI_CpuCopy8(source, destination, size);

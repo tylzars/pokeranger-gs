@@ -1,9 +1,8 @@
-#include "sound_stream_buffer_fill_and_sleep.h"
-#include "stream_buffer_and_sleep.h"
-#include "track_and_channel_commands.h"
-#include "sound_command_queue.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "sound_stream_setup.h"
+#include "sound_stream.h"
+#include "stream.h"
+#include "snd.h"
+#include "snd_sound.h"
+#include "os.h"
 
 void StrmAlarmCallback(void *stream) {
     FillStrmBuffer(stream, STRM_STATUS_INTERRUPT);

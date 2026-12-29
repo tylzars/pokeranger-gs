@@ -1,7 +1,6 @@
-#include "Demo/DoubleScreen/DoubleScreenScene.h"
+#include "Demo/DoubleScreen/DoubleScreen.h"
 #include "Scene/SceneIdMethods.h"
-#include "Demo/DoubleScreen/DoubleScreenObjectSyscalls.h"
-#include "g3_inlines.h"
+#include "g3.h"
 
 // Nothing reads this.
 u32 gUnusedDoubleScreenWords[8];

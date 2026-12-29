@@ -1,15 +1,17 @@
 #pragma once
 
 #include "System/unk_plain_types.h"
-#include "matrix_4x3_basic_2.h"
+#include "matrix_4x3.h"
 #include "Actor/Actor.h"
 #include "Actor/PlayerGauge.h"
 #include "Field/FieldTargetLineHandle.h"
 #include "Field/Pokemon/FieldPokemonStates.h"
 #include "Field/Actor/FieldCollisionListener.h"
+#include "Commu/CommuDataManager.h"
+#include "mounted_archive_unmount.h"
 
 class CActorEffect;
-#include "command_list_builder.h"
+#include "command_list.h"
 #include "Graphics/Renderer.h"
 #include "Actor/PokemonSkillScript.h"
 #include "Field/State/FieldState.h"

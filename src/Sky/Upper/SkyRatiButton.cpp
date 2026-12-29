@@ -1,7 +1,7 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/CaptureActorDataManage.h"
 #include "Field/Script/FieldSyscalls.h"
-#include "System/TouchPanel.h"
+#include "System/KeyInput.h"
 #include "Sky/Upper/SkyRatiButton.h"
 #include "game_files.h"
 #include "actor_load_flags.h"

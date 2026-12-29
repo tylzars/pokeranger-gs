@@ -1,7 +1,6 @@
-#include "track_and_channel_commands.h"
-#include "sound_command_queue.h"
-#include "mutex_lock_and_unlock.h"
-#include "sound_alarm_and_shared_work_init.h"
+#include "snd.h"
+#include "snd_sound.h"
+#include "mutex.h"
 
 OSMutex sSndMutex;
 

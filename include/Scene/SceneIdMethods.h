@@ -2,18 +2,19 @@
 
 #include "System/unk_plain_types.h"
 #include "Field/Player/FieldCaptureLine.h"
-#include "Menu/browser_entry.h"
-#include "Commu/MultiPlay/MultiPlayScrollMenuScene.h"
+#include "Menu/BrowserScene.h"
+#include "Commu/MultiPlay/MultiPlay.h"
 #include "Commu/MultiPlay/CatchList.h"
 #include "Menu/ScreenCopy.h"
 #include "Graphics/BgFiles.h"
 #include "Graphics/ObjFiles.h"
-#include "Graphics/DLChainProcessorRelease.h"
+#include "Graphics/DLChainProcessor.h"
 #include "Graphics/LargeBmpMap.h"
 #include "Menu/MenuFile.h"
-#include "Menu/BrowserScene.h"
 #include "Menu/StylerCustomScene.h"
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
+#include "Param/ParamTables.h"
+
 class CDemoContext;
 class CSignMemoContext;
 

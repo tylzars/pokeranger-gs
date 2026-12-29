@@ -1,4 +1,4 @@
-#include "Capture/Assist/CapturePichuSupportBigIconBounce.h"
+#include "Capture/Assist/CapturePichuSupportBigIcon.h"
 
 CapturePichuSupportSettings gPichuSupportSettings;
 

@@ -1,8 +1,8 @@
 #include "Sky/Upper/SkyUpperFreeMap.h"
-#include "display_and_blank_interrupts.h"
-#include "graphics_hardware_startup.h"
-#include "gx_inlines.h"
-#include "cache_flush_and_invalidate.h"
+#include "display.h"
+#include "graphics.h"
+#include "gx.h"
+#include "dc.h"
 #include "message_files.h"
 #include "text_colors.h"
 

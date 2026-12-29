@@ -1,6 +1,6 @@
-#include "os_interrupt.h"
+#include "os.h"
 #include "System/registers.h"
-#include "interrupt_callbacks_and_enable_mask.h"
+#include "interrupt.h"
 
 // Clears the bits of intr in the interrupt enable mask and returns the previous mask.
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr) {

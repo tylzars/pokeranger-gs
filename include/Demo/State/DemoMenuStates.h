@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Demo/DemoScene.h"
-#include "Demo/DemoMenu.h"
 
 class CDemoContext;
 struct BgFiles;

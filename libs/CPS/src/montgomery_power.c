@@ -1,11 +1,8 @@
 #include "tcp_ip_stack.h"
-#include "cpu_byte_fill_copy.h"
-#include "sha1_rc4_and_big_add_subtract.h"
-#include "big_modular_inverse.h"
-#include "big_multiply.h"
-#include "big_divide.h"
-#include "montgomery_multiply.h"
-#include "montgomery_power.h"
+#include "cpu.h"
+#include "sha1.h"
+#include "big_number.h"
+#include "montgomery.h"
 
 void CPSi_big_montpower(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u16 *modulus) {
     u16 *workBlock;

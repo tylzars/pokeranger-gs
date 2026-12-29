@@ -1,9 +1,8 @@
-#include "ov004/pointer_stack.h"
+#include "ov004/obj_char_ranges.h"
 #include "ov004/exp_heap.h"
-#include "fixed_hardware_divide.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "os_interrupt.h"
-#include "low_entropy_data_and_halt.h"
+#include "fixed_point.h"
+#include "interrupt.h"
+#include "os.h"
 
 extern "C" {
 

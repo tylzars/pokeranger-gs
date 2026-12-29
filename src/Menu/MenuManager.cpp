@@ -1,11 +1,10 @@
-#include "Menu/MenuManager.h"
-#include "Message/OBJText.h"
 #include "Menu/MenuFile.h"
+#include "Message/OBJText.h"
 #include "Graphics/DisplaySystem.h"
-#include "screen_to_character_mapping.h"
-#include "System/TouchPanel.h"
-#include "cache_flush_and_invalidate.h"
-#include "processor_copy_and_fill_loops.h"
+#include "screen.h"
+#include "System/KeyInput.h"
+#include "dc.h"
+#include "mi.h"
 #include "message_files.h"
 
 MenuManager::MenuManager() {

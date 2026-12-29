@@ -1,5 +1,5 @@
 #include "heap_frame_allocator.h"
-#include "frame_heap_init.h"
+#include "frame_heap.h"
 
 // Frees everything taken from the front of the heap and drops the recorded states.
 void FreeHead(NNSiFndHeapHead *heap) {

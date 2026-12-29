@@ -1,6 +1,7 @@
 #pragma once
 
 #include "System/types.h"
+#include "Script/TutorialSyscalls.h"
 
 struct ScriptPrintArgs;
 struct ScriptPrintArgList;

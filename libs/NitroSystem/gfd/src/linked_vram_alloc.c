@@ -1,5 +1,4 @@
-#include "linked_vram_alloc.h"
-#include "linked_vram_aligned_alloc_and_free.h"
+#include "linked_vram.h"
 
 s32 NNSi_GfdAllocLnkVram(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 *outAddr,
                          u32 size) {

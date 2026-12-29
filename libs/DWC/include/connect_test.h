@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "access_point_specify_and_memory.h"
+#include "access_point.h"
 
 // The allocator (mAlloc, called with a name and a size) and the release function (mFree, called with a name, the block
 // and 0) a network check is created with; mBmworkarea is only ever set to 0.
@@ -19,6 +19,8 @@ u32 GetIPAddress(ACWORK *work);
 u32 ConnectTestCreate(void);
 u32 ConnectTestProcess(ACWORK *work);
 s32 ConnectTestEnd(const ACWORK *work);
+
+s32 ConnectTestRetry(void);
 
 #ifdef __cplusplus
 }

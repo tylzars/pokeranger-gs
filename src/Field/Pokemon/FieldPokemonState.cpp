@@ -1,5 +1,5 @@
 #include "Field/State/FieldPartyAndEnemyStates.h"
-#include "Field/Pokemon/FieldWildPokemonManage.h"
+#include "Field/Pokemon/FieldWildPokemon.h"
 #include "Save/SaveData.h"
 #include "sound_ids.h"
 

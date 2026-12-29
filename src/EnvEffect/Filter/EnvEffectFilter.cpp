@@ -1,5 +1,5 @@
 #include "EnvEffect/EnvEffectAnims.h"
-#include "EnvEffect/Filter/EnvEffectFilter.h"
+#include "EnvEffect/Filter/filter_EnvEffect.h"
 
 const struct AlphaRampPreset gFilterSlowFadeInRamp = {1, {0, 0}, 1, 0x30, 0xc00};
 const struct AlphaRampPreset gFilterPulseRamp = {3, {0, 0}, 0, 0x40, 0x800};

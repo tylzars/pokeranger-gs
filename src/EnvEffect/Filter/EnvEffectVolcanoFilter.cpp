@@ -1,7 +1,7 @@
 #include "EnvEffect/EnvEffectVolcano.h"
-#include "mi_dma_itcm.h"
-#include "g3_inlines.h"
-#include "Graphics/DLChainProcessorRelease.h"
+#include "itcm.h"
+#include "g3.h"
+#include "Graphics/DLChainProcessor.h"
 
 CEnvEffectVolcanoFilter::CEnvEffectVolcanoFilter() {}
 

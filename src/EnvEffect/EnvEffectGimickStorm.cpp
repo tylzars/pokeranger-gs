@@ -1,8 +1,8 @@
 #include "EnvEffect/EnvEffectAnims.h"
 #include "EnvEffect/EnvEffectGimickStorm.h"
-#include "mi_dma_itcm.h"
-#include "Graphics/DLChainProcessorRelease.h"
-#include "g3_inlines.h"
+#include "itcm.h"
+#include "Graphics/DLChainProcessor.h"
+#include "g3.h"
 #include "main/alloc_memory.h"
 #include "env_effect_ids.h"
 

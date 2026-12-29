@@ -1,5 +1,5 @@
 #include "Script/TutorialManage.h"
-#include "System/TouchPanel.h"
+#include "System/KeyInput.h"
 
 CTouchEmulation::CTouchEmulation() {}
 

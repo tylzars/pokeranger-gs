@@ -1,11 +1,10 @@
 #pragma once
 
 #include "System/types.h"
-#include "wireless_power_requests.h"
+#include "wm_wireless.h"
 #include "data_and_key_sharing.h"
-#include "wireless_state_connection_and_data_requests.h"
 #include "System/unk_plain_types.h"
-#include "multiboot_communication.h"
+#include "multiboot.h"
 
 struct WhStartParentMessage;
 struct WhMacAddress;

@@ -1,6 +1,5 @@
 #include "Sky/SkyColorFilter.h"
-#include "Sky/SkyCaptureContext.h"
-#include "Sky/SkyCaptureGroupTable.h"
+#include "Sky/SkyCapture.h"
 #include "message_ids.h"
 #include "game_files.h"
 

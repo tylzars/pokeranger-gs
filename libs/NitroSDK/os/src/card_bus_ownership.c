@@ -1,4 +1,4 @@
-#include "card_bus_ownership.h"
+#include "card_bus.h"
 
 void OSi_AllocateCardBus(void) {
     reg_MI_EXMEMCNT &= ~0x800;

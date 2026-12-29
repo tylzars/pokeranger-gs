@@ -1,4 +1,4 @@
-#include "sound_fader_target_value.h"
+#include "sound_fader.h"
 
 s32 NNSi_SndFaderGet(NNSSndFader *fade) {
     s32 start;

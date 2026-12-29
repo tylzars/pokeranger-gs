@@ -1,6 +1,6 @@
 #include "Message/OBJText.h"
-#include "font_string_width_call.h"
-#include "character_canvas_background_init.h"
+#include "font.h"
+#include "character_canvas.h"
 #include "Save/SaveData.h"
 #include "message_files.h"
 #include "text_colors.h"

@@ -1,6 +1,6 @@
-#include "Field/Party/FieldPartyManage.h"
+#include "Field/Party/FieldParty.h"
 #include "Field/State/FieldTargetClearState.h"
-#include "Field/Actor/FieldActor.h"
+#include "Field/Actor/FieldNpc.h"
 #include "Param/ParamRows.h"
 #include "Field/State/FieldChargeState.h"
 #include "Message/MessageWindow.h"

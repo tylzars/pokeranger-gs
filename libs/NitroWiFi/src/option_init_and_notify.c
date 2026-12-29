@@ -1,11 +1,8 @@
-#include "option_init_and_notify.h"
-#include "timer_alarm_queue.h"
-#include "timer_alarm_cancel_and_handler.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "keep_alive_alarm.h"
-#include "scan_parameter_edit.h"
-#include "access_point_wifi_callback.h"
-#include "close_network.h"
+#include "nitro_wifi.h"
+#include "timer_alarm.h"
+#include "os.h"
+#include "access_point.h"
+#include "dwc.h"
 
 void WcmInitOption(void) {
     gWcmWork->mOption = WIFI_LINK_OPTION_SCAN_ROUND_NO_NOTICE | WIFI_LINK_OPTION_SCAN_TYPE_1 |

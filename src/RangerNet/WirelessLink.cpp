@@ -1,6 +1,6 @@
-#include "wireless_command_messaging.h"
-#include "wireless_role_and_tables.h"
-#include "connection_aid.h"
+#include "wm_wireless.h"
+#include "dwc_wireless.h"
+#include "dwc.h"
 #include "RangerNet/LinkMembers.h"
 #include "RangerNet/WirelessLink.h"
 

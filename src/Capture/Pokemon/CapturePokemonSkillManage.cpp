@@ -1,6 +1,6 @@
 #include "Capture/Pokemon/CapturePokemon.h"
 #include "Capture/CaptureCommuNotice.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "Capture/CaptureBuffers.h"
 #include "game_files.h"
 #include "actor_load_flags.h"

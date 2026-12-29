@@ -1,13 +1,10 @@
-#include "number_text_format.h"
-#include "memory_copy_fill_and_search.h"
-#include "format_spec_parse.h"
-#include "fwrite_body.h"
-#include "string_character_search.h"
-#include "printf.h"
+#include "number.h"
+#include "msl_memory.h"
+#include "msl.h"
+#include "msl_string.h"
 #include "string.h"
 #include "multibyte_conversion.h"
-#include "formatted_print_to_buffer_and_stream.h"
-#include "unwind_action_code_read.h"
+#include "unwind_action.h"
 
 /* the same for 64-bit values */
 char *FormatLongLong(long long val, char *end, FmtSpec spec) {

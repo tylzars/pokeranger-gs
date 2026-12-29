@@ -1,9 +1,7 @@
-#include "search_other_channel_and_stealth.h"
-#include "search_progress_checks.h"
-#include "access_point_retry_and_stealth_channel.h"
-#include "scan_start.h"
-#include "scan_parameter_edit.h"
-#include "access_point_manager.h"
+#include "search.h"
+#include "access_point.h"
+#include "scan.h"
+#include "nitro_wifi.h"
 
 u32 SearchDifferChannel(ACWORK *work) {
     if ((OS_GetTick() - work->mTimeOut) * 64 / 0x82ea >= 0x96 ||

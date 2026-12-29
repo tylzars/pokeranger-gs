@@ -1,8 +1,7 @@
-#include "multiboot_game_info_beacons.h"
-#include "multiboot_parent_control.h"
-#include "wireless_parameter_requests.h"
-#include "multiboot_block_header_checksum.h"
-#include "mi_memory.h"
+#include "multiboot.h"
+#include "multiboot_parent.h"
+#include "wm_wireless.h"
+#include "mi.h"
 
 struct GameInfoList {
     /* 00 */ u8 pad_00[0x10];

@@ -1,12 +1,12 @@
 #include "Commu/Wireless/WvrStartUp.h"
 #include "Script/ScriptNameTable.h"
-#include "pxi_library_init.h"
+#include "pxi.h"
 #include "arm_fifo_messaging.h"
 #include "System/OSLockId.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "model_texture_bind.h"
-#include "graphics_hardware_startup.h"
-#include "lock_id_allocate.h"
+#include "os.h"
+#include "nns_g3d.h"
+#include "graphics.h"
+#include "lock.h"
 
 // the command in the upper half of a message to and from the other processor
 #define WIRELESS_COMMAND_START_UP 0x10000

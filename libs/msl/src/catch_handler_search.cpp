@@ -1,10 +1,6 @@
-#include "catch_handler_search.h"
-#include "type_match_and_register_restore.h"
-#include "library_end_declaration.h"
-#include "unwind_action_run.h"
-#include "variable_length_values.h"
-#include "terminate_handlers.h"
-#include "throw_dispatch.h"
+#include "catch.h"
+#include "msl.h"
+#include "unwind_action.h"
 #include "System/UnwindWalk.h"
 
 struct CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info) {

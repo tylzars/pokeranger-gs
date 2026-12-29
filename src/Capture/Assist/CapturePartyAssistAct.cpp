@@ -1,6 +1,5 @@
-#include "Capture/Assist/CapturePartyAssistAct.h"
-#include "Param/CapturePokemonTable.h"
 #include "Capture/Assist/CapturePartyAssist.h"
+#include "Param/PartnerListTable.h"
 #include "Capture/Pokemon/CapturePokemon.h"
 #include "actor_anims.h"
 

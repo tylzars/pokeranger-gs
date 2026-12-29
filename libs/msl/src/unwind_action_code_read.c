@@ -1,4 +1,4 @@
-#include "unwind_action_code_read.h"
+#include "unwind_action.h"
 
 u8 GetCurrentCode(UnwindWalk *walk) {
     return walk->mInfo.mAction != 0 ? *walk->mInfo.mAction & 0x1f : UNWIND_ACTION_NONE;

@@ -1,5 +1,5 @@
 #include "Script/MessageSyscalls.h"
-#include "Script/SkillAndSaveSyscalls.h"
+#include "Script/SkillAnd.h"
 #include "System/SoundManager.h"
 
 s32 gStubSaveFrames;

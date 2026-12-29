@@ -1,11 +1,6 @@
-#include "socket_close.h"
-#include "socket_close_callback.h"
-#include "descriptor_create_bind_connect.h"
-#include "command_packet_ctrl_pipe_send.h"
-#include "command_packet_create.h"
-#include "command_packet_send.h"
-#include "socket_bind_and_connect.h"
-#include "socket_cleanup.h"
+#include "nitro_wifi_socket.h"
+#include "socket_descriptor.h"
+#include "command_packet.h"
 
 s32 SOCL_Close(SOCLSocket *socketHandle) {
     s32 isCreated;

@@ -1,6 +1,5 @@
-#include "wireless_state_connection_and_data_requests.h"
-#include "cache_flush_and_invalidate.h"
-#include "wireless_command_messaging.h"
+#include "wm_wireless.h"
+#include "dc.h"
 
 // Resets the wireless state back to idle (command 1). Needs state 2 or later.
 int WM_Reset(WirelessMessageCallback callback) {

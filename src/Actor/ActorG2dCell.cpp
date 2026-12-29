@@ -1,4 +1,4 @@
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
 
 void CActorG2dCell::Draw(IDrawableListener *listener, s32 ownAttr) {}
 

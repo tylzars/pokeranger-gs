@@ -1,10 +1,9 @@
-#include "end_request_and_transfer_error.h"
-#include "fixed_parent_command.h"
-#include "ov004/clock_date_and_time_getters.h"
-#include "link_beacon_setup.h"
-#include "received_commands.h"
+#include "dwc.h"
+#include "fixed_commands.h"
+#include "ov004/essid_packet_steps.h"
+#include "link.h"
 #include "data_transfer_and_relay.h"
-#include "command_handlers_and_sizes.h"
+#include "command.h"
 
 s32 GetChildDataSize(u16 mode) {
     if (GetModeMaxEntry(mode) >= 5) {

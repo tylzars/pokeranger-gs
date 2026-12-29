@@ -1,4 +1,3 @@
-#include "ov004/exp_heap_wrappers.h"
 #include "ov004/exp_heap.h"
 
 void *AllocZeroedExpHeapBlockWrapper(u32 size) {

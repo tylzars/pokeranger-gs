@@ -1,5 +1,4 @@
-#include "sound_fader_init_and_set.h"
-#include "sound_fader_target_value.h"
+#include "sound_fader.h"
 
 // Returns record number entry (12 bytes) of the sequence archive, or 0 when entry is out of range or the record's first
 // word is -1.

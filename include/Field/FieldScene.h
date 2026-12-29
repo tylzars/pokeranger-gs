@@ -8,7 +8,7 @@ class CScene;
 #include "System/unk_plain_types.h"
 #include "Menu/MessageBanner.h"
 #include "Scene/SceneIdMethods.h"
-#include "Actor/ActorEffectKinds.h"
+#include "Actor/ActorEffect.h"
 #include "Graphics/LineBase.h"
 #include "Field/FieldCollisionLists.h"
 

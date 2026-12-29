@@ -1,4 +1,4 @@
-#include "access_point_type_convert.h"
+#include "access_point.h"
 
 u8 DWCi_ConvConnectAPType(u8 apType) {
     if (apType > 2) {

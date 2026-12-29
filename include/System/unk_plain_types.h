@@ -2,6 +2,7 @@
 
 #include "System/types.h"
 #include "System/geometry.h"
+#include "mounted_archive_unmount.h"
 
 struct ActorAnim {
     /* 0 */ s32 mId;

@@ -1,13 +1,9 @@
 #include "connect_test.h"
-#include "tick_count_and_alarm_timer.h"
-#include "access_point_error_get.h"
-#include "access_point_error_set.h"
-#include "access_point_type_convert.h"
-#include "netmask_and_dns.h"
+#include "tick.h"
+#include "access_point.h"
+#include "dwc.h"
 #include "http_buffer_result_and_network_check.h"
-#include "descriptor_host_and_resolver.h"
-#include "access_point_manager.h"
-#include "access_point_wifi_callback.h"
+#include "socket_descriptor.h"
 
 u32 GetIPAddress(ACWORK *work) {
     if (SOC_GetHostID() != 0) {

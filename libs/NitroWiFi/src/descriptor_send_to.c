@@ -1,6 +1,5 @@
-#include "descriptor_send_to.h"
-#include "socket_write.h"
-#include "descriptor_create_bind_connect.h"
+#include "socket_descriptor.h"
+#include "nitro_wifi_socket.h"
 
 s32 SOC_SendTo(s32 sockObj, void *buffer, s32 length, s32 flags, void *sockTo) {
     SOCSockAddrIn *addr = sockTo;

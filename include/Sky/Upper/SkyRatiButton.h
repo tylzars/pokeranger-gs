@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "Capture/Assist/CapturePartyAssistHits.h"
+#include "Capture/Assist/CapturePartyAssist.h"
 class CSkyCaptureContext;
 
 // CSkyRatiButton.mFlags: Setup gave it its data

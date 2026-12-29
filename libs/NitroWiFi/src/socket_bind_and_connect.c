@@ -1,8 +1,6 @@
-#include "socket_bind_and_connect.h"
-#include "command_packet_pipe_exec.h"
-#include "socket_receive_from.h"
-#include "command_packet_create.h"
-#include "descriptor_create_bind_connect.h"
+#include "nitro_wifi_socket.h"
+#include "command_packet.h"
+#include "socket_descriptor.h"
 
 u32 SOCLiResultCodeInConnecting = -26;
 

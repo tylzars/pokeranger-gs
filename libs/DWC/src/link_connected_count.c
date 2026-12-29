@@ -1,9 +1,7 @@
-#include "link_connected_count.h"
-#include "cache_flush_and_invalidate.h"
-#include "wvr_start.h"
-#include "link_queries.h"
-#include "data_send_and_link_state.h"
-#include "shutdown_and_state_queries.h"
+#include "link.h"
+#include "dc.h"
+#include "wvr.h"
+#include "dwc.h"
 
 void UpdateLinkConnectedCount(void) {
     struct ConnectionWork *work;

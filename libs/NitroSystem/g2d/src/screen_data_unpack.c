@@ -1,4 +1,4 @@
-#include "screen_data_unpack.h"
+#include "screen.h"
 #include "linked_list_add_remove_and_walk.h"
 
 u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, struct NNSG2dBinaryBlockHeader **ppScrData) {

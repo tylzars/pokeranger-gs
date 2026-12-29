@@ -2,8 +2,7 @@
 #include "System/NitroStartUp.h"
 #include "ov004/tasks.h"
 #include "main/alloc_memory.h"
-#include "error_clear.h"
-#include "error_set_and_memory_alloc.h"
+#include "error.h"
 
 InetConnect gInetConnect;
 CHeap gInetHeap;

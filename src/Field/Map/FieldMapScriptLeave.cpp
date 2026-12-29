@@ -1,4 +1,4 @@
-#include "Field/Map/FieldMapScriptLeave.h"
+#include "Field/Map/FieldMap.h"
 
 u8 gLeaveFunctionName[6] = "Leave";
 

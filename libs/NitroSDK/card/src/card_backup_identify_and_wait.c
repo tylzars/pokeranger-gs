@@ -1,11 +1,8 @@
-#include "low_entropy_data_and_halt.h"
-#include "card_locks_init_and_backup_identify.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "thread_join_sleep_and_wake.h"
-#include "card_request_thread_and_cache.h"
-#include "card_rom_backup_access.h"
-#include "card_backup_identify_and_wait.h"
-#include "card_backup_identify_and_stream.h"
+#include "os.h"
+#include "card.h"
+#include "thread.h"
+#include "card_rom.h"
+#include "card_backup.h"
 
 s32 GetBackupPageSize(void) {
     return gAccessState.mCmd->mPageSize;

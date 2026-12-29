@@ -1,6 +1,7 @@
 #pragma once
 
 #include "System/types.h"
+#include "Graphics/LargeBmpMap.h"
 
 class PartyListBase {
 public:
@@ -80,3 +81,6 @@ public:
     /* 10 */ s32 mAreaEightValue;
     /* 14 */ s32 mAreaFlags[35];
 };
+
+class PartyList;
+void InitPartyListSubScreen(PartyList *list);

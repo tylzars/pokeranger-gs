@@ -1,6 +1,4 @@
-#include "access_point_error_set.h"
-#include "access_point_phase_get.h"
-#include "access_point_specify_and_memory.h"
+#include "access_point.h"
 
 void DWCi_AC_SetError(u32 error) {
     u32 value = error;

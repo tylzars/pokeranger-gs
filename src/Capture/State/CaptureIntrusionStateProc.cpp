@@ -4,8 +4,8 @@
 #include "Commu/CommuDataManager.h"
 #include "Capture/State/CaptureCheckReleaseState.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "gx_inlines.h"
-#include "fx_mtx44.h"
+#include "gx.h"
+#include "fx.h"
 #include "sound_ids.h"
 
 BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,

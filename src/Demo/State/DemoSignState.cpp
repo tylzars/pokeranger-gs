@@ -1,6 +1,6 @@
 #include "Demo/DemoScriptPlayer.h"
-#include "gx_inlines.h"
-#include "graphics_hardware_startup.h"
+#include "gx.h"
+#include "graphics.h"
 #include "Save/BackupTwoStageSave.h"
 #include "Demo/DemoScene.h"
 #include "sound_ids.h"

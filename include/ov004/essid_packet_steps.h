@@ -1,9 +1,12 @@
 #pragma once
 
 #include "System/types.h"
-#include "access_point_search.h"
-#include "descriptor_create_bind_connect.h"
-#include "socket_poll_and_ssl_setting.h"
+#include "access_point.h"
+#include "socket_descriptor.h"
+#include "nitro_wifi_socket.h"
+#include "rtc.h"
+#include "date.h"
+#include "other_elements_and_next_tgid.h"
 
 #define AOSS_STATUS_RETRY 0
 #define AOSS_STATUS_SUCCEEDED 1
@@ -413,6 +416,9 @@ int GetStringLength2(const void *string);
 u16 NextRandomValue(void);
 void SetPollEntryForRead(s32 value, struct SOCPollFD *object);
 void ClearPollEntry(struct SOCPollFD *entry);
+
+RTCResult RTC_GetDate(RTCDate *date);
+RTCResult RTC_GetTime(RTCTime *time);
 
 #ifdef __cplusplus
 }

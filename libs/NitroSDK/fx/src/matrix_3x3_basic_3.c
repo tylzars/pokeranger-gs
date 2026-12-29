@@ -1,4 +1,4 @@
-#include "matrix_3x3_basic_3.h"
+#include "matrix.h"
 
 void MTX_ScaleApply33(const MtxFx33 *src, MtxFx33 *dst, s32 scaleX, s32 scaleY, s32 scaleZ) {
     dst->mRows[0].x = MUL_FIXED12(scaleX, src->mRows[0].x);

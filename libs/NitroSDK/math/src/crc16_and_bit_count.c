@@ -1,4 +1,4 @@
-#include "crc16_and_bit_count.h"
+#include "math_util.h"
 
 u32 CountSetBits(u32 value) {
     value = value - ((value >> 1) & 0x55555555);

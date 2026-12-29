@@ -1,6 +1,6 @@
 #include "Field/State/FieldNormalState.h"
-#include "Field/Party/FieldPartyManage.h"
-#include "System/TouchPanel.h"
+#include "Field/Party/FieldParty.h"
+#include "System/KeyInput.h"
 
 CFieldNormalStateBase::CFieldNormalStateBase() {}
 

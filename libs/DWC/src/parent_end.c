@@ -1,5 +1,5 @@
-#include "wireless_end_parent_and_scan.h"
-#include "parent_and_child_end.h"
+#include "wm_wireless.h"
+#include "parent.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 s32 WhEndParent(void) {

@@ -1,6 +1,6 @@
-#include "Field/Map/MapPlacementDataLayerWallAttribute.h"
+#include "Field/Map/MapPlacementData.h"
 #include "Field/Map/MapPlacementDataLayers.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 
 BOOL CMapPlacementDataLayerWallAttribute::LoadData(u8 *data) {
     CMapPlacementDataLayerWallAttribute *layer = this;

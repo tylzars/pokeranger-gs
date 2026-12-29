@@ -1,13 +1,11 @@
-#include "cartridge_init_and_removal_handling.h"
-#include "pxi_library_init.h"
+#include "cartridge.h"
+#include "pxi.h"
 #include "arm_fifo_messaging.h"
-#include "cartridge_access_and_detection.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "low_entropy_data_and_halt.h"
-#include "cache_flush_and_invalidate.h"
-#include "shared_lock_init.h"
-#include "processor_copy_and_fill_loops.h"
+#include "interrupt.h"
+#include "dma.h"
+#include "os.h"
+#include "dc.h"
+#include "mi.h"
 
 static CTRDGWork sCtrdgWork;
 struct CartridgeHeaderCopy gCartridgeHeaderCopy __attribute__((aligned(32)));

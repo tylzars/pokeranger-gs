@@ -1,6 +1,6 @@
 #include "Water/WaterGauge.h"
 #include "Scene/SceneIdMethods.h"
-#include "g3_inlines.h"
+#include "g3.h"
 
 CWaterGauge::CWaterGauge()
     : mFlags(0), mOwner(NULL), mOffsetX(0), mOffsetY(0), mOffsetHeight(0), mX(0), mY(0), mHeight(0) {}

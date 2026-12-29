@@ -1,8 +1,7 @@
-#include "Capture/Player/CapturePlayerAssistCommands.h"
-#include "Capture/Pokemon/CapturePokemonManage.h"
-#include "Capture/Player/CaptureDeltaManage.h"
-#include "Capture/Assist/PartyAssistMenu.h"
 #include "Capture/Player/CapturePlayer.h"
+#include "Capture/Pokemon/CapturePokemonManage.h"
+#include "Capture/Player/CaptureDelta.h"
+#include "Capture/Assist/PartyAssistMenu.h"
 #include "actor_anims.h"
 
 BOOL CCapturePlayer::ExecCircleCommand(union CaptureCommandArgs *command) {

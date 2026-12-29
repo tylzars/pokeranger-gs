@@ -1,4 +1,4 @@
-#include "bounded_formatted_print.h"
+#include "bounded_print.h"
 #include "System/types.h"
 
 // Stores c at dst_string.mCur while dst_string.mLen is nonzero, and always advances dst_string.mCur.

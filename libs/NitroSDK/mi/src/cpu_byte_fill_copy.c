@@ -1,4 +1,4 @@
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 
 // Fills size bytes at dest with the low byte of data using halfword and word stores. An odd first or last byte
 // is merged into its halfword by read-modify-write. Does nothing when size is 0.

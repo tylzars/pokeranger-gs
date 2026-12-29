@@ -3,7 +3,7 @@
 #include "System/types.h"
 
 struct ArpPacket;
-#include "math_rand.h"
+#include "math_util.h"
 #include "mounted_archive_unmount.h"
 
 #ifdef __cplusplus

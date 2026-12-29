@@ -1,6 +1,6 @@
-#include "mutex_try_lock.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "thread_creation_and_scheduling.h"
+#include "mutex.h"
+#include "os.h"
+#include "thread.h"
 
 s32 OS_TryLockMutex(OSMutex *mutex) {
     s32 enabled;

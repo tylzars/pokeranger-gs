@@ -1,4 +1,4 @@
-#include "ov004/bg2_scr_buffer_release.h"
+#include "ov004/bg2_scr_buffer.h"
 #include "ov004/tasks.h"
 #include "ov004/exp_heap.h"
 

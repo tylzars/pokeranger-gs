@@ -1,11 +1,10 @@
 #include "System/NitroStartUp.h"
 #include "Field/Map/MapPlacementDataLayers.h"
-#include "default_vram_alloc_hooks.h"
+#include "default_vram.h"
 #include "Field/Map/MapPlacementDataLayerEventRect.h"
 #include "main/alloc_memory.h"
-#include "processor_copy_and_fill_loops.h"
-#include "cpu_byte_fill_copy.h"
-#include "mi_memory.h"
+#include "mi.h"
+#include "cpu.h"
 
 void CMapPlacementDataLayerActor::Release() {
     void *entries;

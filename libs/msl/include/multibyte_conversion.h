@@ -1,6 +1,6 @@
 #pragma once
 
-#include "formatted_text_to_buffer.h"
+#include "os.h"
 
 #define SCAN_OP_READ 0
 #define SCAN_OP_UNREAD 1

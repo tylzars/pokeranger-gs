@@ -1,12 +1,5 @@
-#include "access_point_manager.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "access_point_phase_get.h"
-#include "access_point_result.h"
-#include "access_point_search.h"
-#include "access_point_wifi_callback.h"
-#include "access_point_retry_and_stealth_channel.h"
-#include "access_point_state.h"
-#include "access_point_beacons.h"
+#include "access_point.h"
+#include "os.h"
 
 s32 DWC_AC_Process(void) {
     u8 phase;

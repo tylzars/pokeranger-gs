@@ -1,5 +1,5 @@
-#include "string_copy.h"
-#include "text_length.h"
+#include "string_and_memory_compare.h"
+#include "std_string.h"
 
 s32 CopyString(void *dst, const void *src) {
     u8 *result;

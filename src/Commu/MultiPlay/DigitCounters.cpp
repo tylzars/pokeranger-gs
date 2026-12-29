@@ -1,7 +1,7 @@
 #include "Commu/MultiPlay/DigitCounters.h"
-#include "Commu/MultiPlay/MultiPlayScrollMenuScene.h"
+#include "Commu/MultiPlay/MultiPlay.h"
 #include "Graphics/LargeBmpMap.h"
-#include "Capture/Assist/CapturePartyAssistAct.h"
+#include "Capture/Assist/CapturePartyAssist.h"
 #include "menu_anims.h"
 
 CSingleDigitCounter::CSingleDigitCounter() {

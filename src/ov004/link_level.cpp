@@ -3,7 +3,7 @@
 #include "ov004/nce_oam.h"
 #include "ov004/tasks.h"
 #include "System/registers.h"
-#include "link_level_and_allowed_channel.h"
+#include "wm.h"
 
 const struct LinkLevelImageRow gLinkLevelImages[2] = {{{0x18, 0x17, 0x16, 0x15}}, {{0x5f, 0x5e, 0x5d, 0x5c}}};
 

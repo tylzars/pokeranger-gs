@@ -1,9 +1,9 @@
 #include "Demo/DemoObjectSyscalls.h"
 #include "Scene/SceneIdMethods.h"
 #include "System/VectorMath.h"
-#include "matrix_2x2_basic.h"
-#include "g3_inlines.h"
-#include "fx_mtx44.h"
+#include "matrix_2x2.h"
+#include "g3.h"
+#include "fx.h"
 
 CDemoObject::CDemoObject() : mTextureDraw(this) {}
 

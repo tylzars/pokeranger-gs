@@ -1,6 +1,6 @@
-#include "graphics_hardware_startup.h"
-#include "display_and_blank_interrupts.h"
-#include "model_texture_bind.h"
+#include "graphics.h"
+#include "display.h"
+#include "nns_g3d.h"
 
 VramBankMasks gVramBankMasks;
 

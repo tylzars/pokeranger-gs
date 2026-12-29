@@ -1,6 +1,4 @@
-#include "exception_table_lookup.h"
-#include "exception_table_address.h"
-#include "exception_record_header_skip.h"
+#include "msl_exception.h"
 
 s32 SwiCloseFile(void) {
     return 0;

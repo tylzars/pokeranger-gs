@@ -1,6 +1,6 @@
 #include "RangerNet/LinkMembers.h"
 #include "RangerNet/WirelessLink.h"
-#include "wireless_role_and_tables.h"
+#include "dwc_wireless.h"
 
 void DisconnectOtherLinkMembers(s32 keptMacTail) {
     struct LinkMember *member;

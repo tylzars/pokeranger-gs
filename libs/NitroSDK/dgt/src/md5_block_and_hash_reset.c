@@ -1,4 +1,4 @@
-#include "md5_block_and_hash_reset.h"
+#include "dgt_md5.h"
 
 // Message word order of rounds 2 to 4, then the constant of every step.
 u32 gHash1WordOrder[48] = {1,  6, 11, 0, 5, 10, 15, 4, 9, 14, 3,  8, 13, 2, 7,  12, 5, 8,  11, 14, 1, 4,  7, 10,

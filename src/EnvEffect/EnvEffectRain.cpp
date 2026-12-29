@@ -1,9 +1,9 @@
 #include "EnvEffect/EnvEffectEncounter.h"
-#include "mi_dma_itcm.h"
-#include "geometry_rotation_and_camera_matrices.h"
+#include "itcm.h"
+#include "geometry_engine_reset_and_state.h"
 #include "EnvEffect/EnvEffectAnims.h"
-#include "Graphics/DLChainProcessorRelease.h"
-#include "g3_inlines.h"
+#include "Graphics/DLChainProcessor.h"
+#include "g3.h"
 #include "main/alloc_memory.h"
 
 const struct AlphaRampPreset gRainSplashFadeOutRamp = {2, {0, 0}, 0x800, -256, 0};

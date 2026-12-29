@@ -1,11 +1,10 @@
-#include "ov004/aoss_request.h"
+#include "ov004/aoss.h"
 #include "ov004/exp_heap.h"
-#include "ov004/essid_wifi_session.h"
-#include "ov004/ap_store.h"
-#include "cpu_byte_fill_copy.h"
-#include "mi_memory.h"
-#include "mac_address_getter.h"
-#include "low_entropy_data_and_halt.h"
+#include "ov004/essid.h"
+#include "ov004/ap.h"
+#include "cpu.h"
+#include "mi.h"
+#include "os.h"
 
 const u8 gNintendoDsItemBytes[12] = "NINTENDO-DS";
 u8 gAossRequestSucceeded;

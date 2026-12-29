@@ -1,17 +1,10 @@
-#include "https_record_processing.h"
+#include "https.h"
 #include "tcp_ip_stack.h"
-#include "cpu_byte_fill_copy.h"
-#include "received_bytes_read.h"
-#include "random_state_mix.h"
-#include "md5_calls_and_schedule_word.h"
-#include "sha1_rc4_and_big_add_subtract.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "answer_message_parse.h"
-#include "offer_message_three_byte_parse.h"
-#include "https_handshake.h"
-#include "master_secret_derivation.h"
-#include "message_digest_checks.h"
-#include "expected_records_read.h"
+#include "cpu.h"
+#include "cps.h"
+#include "md5.h"
+#include "sha1.h"
+#include "os.h"
 
 u8 gRandomByteState[SHA1_DIGEST_SIZE];
 

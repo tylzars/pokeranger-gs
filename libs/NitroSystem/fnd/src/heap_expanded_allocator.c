@@ -1,4 +1,4 @@
-#include "heap_expanded_allocator.h"
+#include "heap_frame_allocator.h"
 
 u16 NNS_FndSetGroupIDForExpHeap(NNSFndHeapHandle heap, u16 groupID) {
     NNSiFndExpHeapHead *expHeap;

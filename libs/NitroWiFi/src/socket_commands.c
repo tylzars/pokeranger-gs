@@ -1,7 +1,5 @@
-#include "command_pipe_init.h"
-#include "socket_commands.h"
-#include "socket_buffer_init.h"
-#include "socket_library_startup.h"
+#include "command_pipe.h"
+#include "nitro_wifi_socket.h"
 
 u8 *SOCLi_InitSocket(SOCLSocket *socket, SOCLSocketParam *param) {
     u8 *cursor;

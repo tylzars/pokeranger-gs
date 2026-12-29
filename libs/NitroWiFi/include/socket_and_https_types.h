@@ -1,8 +1,8 @@
 #pragma once
 
 #include "System/types.h"
-#include "console_type_detection.h"
-#include "wireless_command_messaging.h"
+#include "os.h"
+#include "wm_wireless.h"
 
 typedef struct HttpsState HttpsState;
 

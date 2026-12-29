@@ -1,14 +1,13 @@
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
-#include "Commu/Capture/CommuCaptureScene.h"
+#include "Commu/Capture/CommuCapture.h"
 #include "Graphics/DisplaySystem.h"
 #include "Commu/CommuDataManager.h"
 #include "Commu/Wireless/CommuChunkTransfer.h"
 #include "Script/MessageSyscalls.h"
-#include "gx_inlines.h"
+#include "gx.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "Commu/Capture/CommuCaptureContext.h"
 #include "Scene/scene_ids.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 
 struct UnusedCommuCaptureWord {
     UnusedCommuCaptureWord() {}

@@ -1,8 +1,5 @@
-#include "ov004/http_request.h"
-#include "ov004/http_thread.h"
-#include "ov004/http_util.h"
-#include "ov004/http_text.h"
-#include "socket_poll_and_ssl_setting.h"
+#include "ov004/http.h"
+#include "nitro_wifi_socket.h"
 
 const char gHttpFormDataHeader[] = "Content-Disposition: form-data; name=\"";
 const char gHttpBinaryHeader[] = "Content-Type: application/octet-stream\r\nContent-Transfer-Encoding: binary\r\n";

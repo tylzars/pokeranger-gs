@@ -1,13 +1,9 @@
-#include "https_session_cache.h"
-#include "https_connect.h"
-#include "expected_records_read.h"
-#include "md5_calls_and_schedule_word.h"
-#include "sha1_rc4_and_big_add_subtract.h"
-#include "handshake_record_send.h"
+#include "https.h"
+#include "cps.h"
+#include "md5.h"
+#include "sha1.h"
 #include "tcp_ip_stack.h"
-#include "master_secret_derivation.h"
-#include "https_record_processing.h"
-#include "resolver_and_address_queries.h"
+#include "nitro_wifi.h"
 
 s32 RunSetupBySendingOfferRecord(CPSSoc *connection) {
     HttpsState *httpsState;

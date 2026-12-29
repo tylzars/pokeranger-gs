@@ -1,7 +1,7 @@
 #include "Field/State/FieldNormalState.h"
-#include "Field/Party/FieldPartyManage.h"
+#include "Field/Party/FieldParty.h"
 #include "System/VectorMath.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 #include "Field/Map/MapPlacementDataLayers.h"
 #include "actor_anims.h"
 

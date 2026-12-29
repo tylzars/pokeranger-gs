@@ -1,6 +1,5 @@
 #include "Commu/Field/CommuPlayer.h"
-#include "Commu/Field/CommuFieldState.h"
-#include "Commu/Field/CommuFieldStates.h"
+#include "Commu/Field/CommuField.h"
 #include "Scene/SkyToFieldScene.h"
 #include "Scene/scene_ids.h"
 #include "sound_ids.h"

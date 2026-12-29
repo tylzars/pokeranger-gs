@@ -1,12 +1,10 @@
-#include "session_connection_wait.h"
+#include "session.h"
 
 struct SessionOpenData;
-#include "session_update.h"
 #include "data_transfer_and_relay.h"
-#include "link_work_create.h"
-#include "command_handlers_and_sizes.h"
-#include "received_commands.h"
-#include "work_create.h"
+#include "link.h"
+#include "command.h"
+#include "dwc.h"
 
 void WaitSessionConnection(void) {
     if (IsAidConnected(GetOwnAid()) != 0) {

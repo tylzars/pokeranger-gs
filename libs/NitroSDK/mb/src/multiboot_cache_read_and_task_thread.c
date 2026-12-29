@@ -1,11 +1,8 @@
-#include "multiboot_cache_read_and_task_thread.h"
-#include "cpu_byte_fill_copy.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "thread_create_and_exit.h"
-#include "thread_join_sleep_and_wake.h"
-#include "thread_priority.h"
-#include "multiboot_task_info_init.h"
-#include "multiboot_cache_init.h"
+#include "multiboot_cache.h"
+#include "cpu.h"
+#include "os.h"
+#include "thread.h"
+#include "multiboot_task.h"
 
 s32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount) {
     s32 result;

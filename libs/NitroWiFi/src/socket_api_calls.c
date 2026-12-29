@@ -1,4 +1,4 @@
-#include "socket_api_calls.h"
+#include "nitro_wifi_socket.h"
 
 void SOCLi_SocketRegisterList(SOCLSocket **list, SOCLSocket *socket) {
     SOCLSocket *oldHead;

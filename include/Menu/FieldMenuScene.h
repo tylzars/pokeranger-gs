@@ -42,3 +42,24 @@ public:
 #define FIELD_MENU_SUSPEND_STATE_FADE_IN 0
 #define FIELD_MENU_SUSPEND_STATE_SAVE 1
 #define FIELD_MENU_SUSPEND_STATE_FADE_OUT 2
+
+class MenuManager;
+void ReleasePartyList(void *list);
+class PokemonDetail;
+void SetPokemonDetailMenuManager(PokemonDetail *detail, MenuManager *menuManager);
+void InitPokemonDetailSubScreen(PokemonDetail *unused);
+void NopPokemonDetail(PokemonDetail *detail, s32 unused);
+
+struct TouchRect {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+    /* 8 */ s32 mWidth;
+    /* c */ s32 mHeight;
+
+    inline BOOL ContainsPoint(s32 x, s32 y) {
+        if (x >= mX && x < mX + mWidth && y >= mY && y < mY + mHeight) {
+            return TRUE;
+        }
+        return FALSE;
+    }
+};

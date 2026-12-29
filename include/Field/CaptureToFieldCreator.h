@@ -8,3 +8,5 @@
 
 extern "C" u32 RunNever(void (*a)(), void (*b)(), s32 c);
 void SetCaptureToFieldPCreator();
+
+extern class FieldButtonManage gFieldButtonManage;

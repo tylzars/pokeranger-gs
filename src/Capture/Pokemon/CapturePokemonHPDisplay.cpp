@@ -1,8 +1,8 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/CaptureCommandManage.h"
 #include "Capture/CaptureActorDataManage.h"
-#include "g3_inlines.h"
-#include "fx_mtx44.h"
+#include "g3.h"
+#include "fx.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 

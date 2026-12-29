@@ -1,5 +1,4 @@
-#include "fixed_arctangent.h"
-#include "fixed_divide_and_inverse.h"
+#include "fixed_point.h"
 
 // Angle index of atan(i / 128).
 const s16 FX_AtanIdxTable_[128 + 1] = {

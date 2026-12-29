@@ -1,4 +1,4 @@
-#include "text_length.h"
+#include "std_string.h"
 #include "System/types.h"
 
 int GetStringLength(const void *string) {

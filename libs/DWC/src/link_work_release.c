@@ -1,6 +1,6 @@
-#include "link_work_release.h"
-#include "wvr_start.h"
-#include "command_table_release.h"
+#include "link.h"
+#include "wvr.h"
+#include "command_table.h"
 
 void ReleaseLinkWork(void) {
     if (gLinkState.mWork->mWhWork != 0) {

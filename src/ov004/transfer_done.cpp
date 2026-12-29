@@ -1,15 +1,13 @@
-#include "ov004/transfer_done.h"
+#include "ov004/transfer.h"
 #include "ov004/blend_brightness_fade.h"
 #include "ov004/slide_buttons.h"
-#include "ov004/dispcnt_window.h"
-#include "ov004/menu_pair_loading.h"
+#include "ov004/menu_pair.h"
 #include "ov004/application.h"
-#include "ov004/sound_data.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "power_force_off.h"
-#include "gx_inlines.h"
-#include "ov004/sound_seqs.h"
-#include "ov004/wifi_messages.h"
+#include "ov004/sound.h"
+#include "os.h"
+#include "power.h"
+#include "gx.h"
+#include "ov004/wifi.h"
 
 void SetupTransferDone(void) {
     SetBgPriorities();

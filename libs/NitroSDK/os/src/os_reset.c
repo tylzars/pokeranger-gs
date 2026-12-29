@@ -1,7 +1,5 @@
-#include "os_reset.h"
-#include "shared_lock_init.h"
-#include "low_entropy_data_and_halt.h"
-#include "pxi_library_init.h"
+#include "os.h"
+#include "pxi.h"
 #include "arm_fifo_messaging.h"
 
 struct OSResetState sResetState;

@@ -1,4 +1,4 @@
-#include "usb_access_point_scan.h"
+#include "dwc_usb.h"
 
 char gUsbWepFirstXorKey[16] = "gwi'6&fs=0Nf~";
 char gUsbWepSecondXorKey[16] = "%(egEr)ag(s&m";

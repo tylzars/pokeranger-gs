@@ -1,4 +1,4 @@
-#include "lock_word_and_bus_ownership.h"
+#include "lock_word.h"
 #include "System/registers.h"
 
 void OSi_AllocateCartridgeBus(void) {

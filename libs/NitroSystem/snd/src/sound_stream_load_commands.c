@@ -1,6 +1,6 @@
-#include "sound_stream_load_commands.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "sound_archive_current.h"
+#include "sound_stream.h"
+#include "os.h"
+#include "sound_archive.h"
 
 LoadCommand *PopLoadCommand(struct NNSFndList *list) {
     s32 enabled;

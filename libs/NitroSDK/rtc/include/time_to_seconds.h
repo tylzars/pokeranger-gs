@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "date_to_seconds_and_weekday.h"
+#include "date.h"
 
 #ifdef __cplusplus
 extern "C" {

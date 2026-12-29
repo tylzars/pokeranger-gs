@@ -1,4 +1,4 @@
-#include "finished_command_and_player_status.h"
+#include "snd.h"
 
 const u8 VolumeTable[724] = {
     0,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,

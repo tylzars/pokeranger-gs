@@ -1,6 +1,8 @@
 #pragma once
 
 #include "System/unk_plain_types.h"
+#include "System/types.h"
+#include "wm_wireless.h"
 
 class CRangerNetScene;
 class SendBinSender;
@@ -18,3 +20,6 @@ void BroadcastSearchCallback(s32 event);
 void RangerNetResetCallback(void);
 void RangerNetEndCallback(void);
 s32 ReadMacAddressHead(u8 *macAddress);
+
+s32 SetNextLinkScanChannel(void);
+void LinkIndicationCallback(struct WirelessMessage *message);

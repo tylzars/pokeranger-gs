@@ -1,10 +1,8 @@
 #include "access_point_list.h"
-#include "processor_copy_and_fill_loops.h"
-#include "cpu_byte_fill_copy.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "system_work_get.h"
-#include "access_point_list_alloc.h"
-#include "access_point_list_search.h"
+#include "mi.h"
+#include "cpu.h"
+#include "os.h"
+#include "nitro_wifi.h"
 
 void WCM_ClearApList(void) {
     u32 savedInterrupts;

@@ -1,5 +1,5 @@
-#include "command_list_builder.h"
-#include "cpu_copy_fill.h"
+#include "command_list.h"
+#include "cpu.h"
 
 void WriteCommandListCommand(struct CommandListWriter *info, s32 command) {
     if (command != 0 && ((s32) info->mCurrent & 3) != 0) {

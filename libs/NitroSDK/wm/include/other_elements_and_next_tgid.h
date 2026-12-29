@@ -1,5 +1,7 @@
 #pragma once
 
+#include "mounted_archive_unmount.h"
+
 // Set in the command word of a request buffer that is free
 #define WIRELESS_FREE_FLAG 0x8000
 // Bits of the attribute byte of a parent's game info

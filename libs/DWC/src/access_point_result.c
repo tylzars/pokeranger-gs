@@ -1,8 +1,5 @@
-#include "access_point_result.h"
-#include "access_point_error_get.h"
-#include "access_point_search_list.h"
-#include "close_network.h"
-#include "access_point_manager.h"
+#include "access_point.h"
+#include "dwc.h"
 
 u8 DWCi_AC_Error(void) {
     ACHOLD *hold;

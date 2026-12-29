@@ -1,4 +1,4 @@
-#include "Field/Object/FieldTargetObjectThrowRockMagmaSpout.h"
+#include "Field/Object/FieldTargetObject.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
 

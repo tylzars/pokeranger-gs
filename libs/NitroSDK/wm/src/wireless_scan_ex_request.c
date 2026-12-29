@@ -1,6 +1,6 @@
 #include "wireless_scan_ex_request.h"
-#include "cpu_byte_fill_copy.h"
-#include "wireless_command_messaging.h"
+#include "cpu.h"
+#include "wm_wireless.h"
 
 s32 WM_StartScanEx(WirelessMessageCallback callback, ScanExParam *param) {
     s32 result;

@@ -1,10 +1,8 @@
-#include "background_screen_and_character_loading.h"
-#include "background_screen_and_character_addresses.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "mi_memory.h"
-#include "extended_palette_load_state.h"
-#include "graphics_hardware_startup.h"
-#include "processor_copy_and_fill_loops.h"
+#include "background.h"
+#include "dma.h"
+#include "mi.h"
+#include "gx.h"
+#include "graphics.h"
 
 void GX_LoadBG0Scr(const void *src, u32 offset, u32 size) {
     u8 *screenBase = G2_GetBG0ScrPtr();

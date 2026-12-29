@@ -1,11 +1,8 @@
-#include "session_connection_wait.h"
-#include "cpu_byte_fill_copy.h"
-#include "work_create.h"
-#include "shutdown_and_state_queries.h"
-#include "cache_flush_and_invalidate.h"
-#include "data_send_and_link_state.h"
-#include "session_open_data.h"
-#include "link_work_create.h"
+#include "session.h"
+#include "cpu.h"
+#include "dwc.h"
+#include "dc.h"
+#include "link.h"
 
 void BuildLinkGameInfo(void) {
     s32 mode;

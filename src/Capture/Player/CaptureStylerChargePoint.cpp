@@ -1,8 +1,8 @@
 #include "Capture/Player/CapturePlayer.h"
-#include "mi_dma_itcm.h"
-#include "g3_inlines.h"
-#include "geometry_rotation_and_camera_matrices.h"
-#include "fx_mtx44.h"
+#include "itcm.h"
+#include "g3.h"
+#include "geometry_engine_reset_and_state.h"
+#include "fx.h"
 #include "Scene/SceneIdMethods.h"
 #include "actor_anims.h"
 

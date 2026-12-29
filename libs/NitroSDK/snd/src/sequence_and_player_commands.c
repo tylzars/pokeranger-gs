@@ -1,5 +1,4 @@
-#include "sequence_and_player_commands.h"
-#include "track_and_channel_commands.h"
+#include "snd.h"
 
 // Stops the sequence on the player.
 void SND_StopSeq(int playerNo) {

@@ -1,5 +1,5 @@
-#include "command_packet_free.h"
-#include "blocking_message_queue.h"
+#include "command_packet.h"
+#include "os.h"
 
 void SOCLi_FreeCommandPacket(SOCLiCommandPacket *packet) {
     if (packet != NULL) {

@@ -1,6 +1,5 @@
-#include "link_level_and_allowed_channel.h"
-#include "channel_measure_start.h"
-#include "channel_measure_callback.h"
+#include "wm.h"
+#include "channel.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 s32 MeasureNextChannel(s32 channel) {

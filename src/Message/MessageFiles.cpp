@@ -1,5 +1,5 @@
 #include "Message/MessageFileData.h"
-#include "vram_transfer_queue.h"
+#include "vram_transfer.h"
 
 MessageFiles gMessageFiles;
 

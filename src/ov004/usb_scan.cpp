@@ -1,16 +1,13 @@
-#include "ov004/usb_scan.h"
+#include "ov004/usb.h"
 #include "ov004/tasks.h"
 #include "ov004/exp_heap.h"
-#include "cache_flush_and_invalidate.h"
-#include "cpu_byte_fill_copy.h"
-#include "mac_address_getter.h"
-#include "indication_and_port_callbacks.h"
-#include "dispersion_scan_period.h"
-#include "wireless_initialize_request.h"
-#include "wireless_state_connection_and_data_requests.h"
+#include "dc.h"
+#include "cpu.h"
+#include "os.h"
+#include "wm.h"
+#include "wm_wireless.h"
 #include "wireless_scan_ex_request.h"
-#include "low_entropy_data_and_halt.h"
-#include "memory_copy_fill_and_search.h"
+#include "msl_memory.h"
 
 const u8 gUsbScanEmptyBssid[6] = {0};
 const char gUsbSsidPrefix[] = "NWCUSBAP";

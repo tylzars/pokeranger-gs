@@ -4,8 +4,11 @@
 #include "System/unk_plain_types.h"
 #include "character_and_palette_data.h"
 #include "Graphics/TexturePool.h"
-#include "cell_to_oam.h"
+#include "cell.h"
 #include "Graphics/OamBuffer.h" // CTextureVramBlock
+#include "System/types.h"
+#include "System/registers.h"
+
 // reg_G3_VIEWPORT value that covers the whole screen
 #define VIEWPORT_WHOLE_SCREEN 0xbfff0000
 
@@ -158,3 +161,8 @@ void UploadBgExtPltt(s32 screen, void *src, s32 offset, s32 size);
 
 extern u8 gRampTexels[];
 extern u8 gWhitePaletteColors[];
+
+// How the object characters are mapped: the mapping bit and the boundary of the display control register.
+static inline u32 GX_GetOBJVRamModeChar(void) {
+    return reg_GX_DISPCNT & 0x300010;
+}

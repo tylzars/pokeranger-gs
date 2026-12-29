@@ -1,5 +1,5 @@
 #include "mounted_archive_unmount.h"
-#include "archive_load_and_suspend.h"
+#include "archive.h"
 
 u32 ArchiveUnload(FSArchive *archive) {
     if (FS_UnloadArchive(archive) == 0) {

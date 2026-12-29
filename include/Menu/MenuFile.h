@@ -6,6 +6,8 @@
 #include "Graphics/LargeBmpMap.h"
 #include "Menu/ScreenCopy.h"
 #include "Message/MessageFiles.h"
+#include "Message/TextFont.h"
+#include "System/types.h"
 
 struct MenuChunk;
 struct ScreenCopy;
@@ -335,3 +337,18 @@ struct BgFileSet {
     /* 178 */ s32 mLoadedScreenFileId;
     /* 17c */ s32 mLoadedPaletteFileId;
 };
+
+#include "System/types.h"
+
+extern s32 gLocalizedObjSourceIds[];
+extern s32 gLocalizedBgSourceIds[];
+
+s32 GetLocalizedBgFileId(s32 fileId);
+s32 GetLocalizedObjFileId(s32 fileId);
+
+class MenuManager;
+struct PaletteFiles;
+
+extern struct PaletteFiles gPaletteFiles;
+
+extern s32 gQuestMarkerPositions[];

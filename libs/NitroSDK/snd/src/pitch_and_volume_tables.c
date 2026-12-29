@@ -1,4 +1,4 @@
-#include "pitch_and_volume_tables.h"
+#include "snd.h"
 
 const s16 gVolumeDecibelTable[128] = {
     -32768, -421, -361, -325, -300, -281, -265, -252, -240, -230, -221, -212, -205, -198, -192, -186, -180, -175, -170,

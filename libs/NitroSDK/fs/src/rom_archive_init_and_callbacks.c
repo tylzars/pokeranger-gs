@@ -1,11 +1,8 @@
-#include "lock_id_allocate.h"
-#include "rom_archive_init_and_callbacks.h"
-#include "rom_dummy_write_callback.h"
-#include "card_rom_read_and_dma.h"
-#include "rom_dummy_read_callback.h"
-#include "archive_proc_and_file_init.h"
-#include "rom_archive_proc.h"
-#include "fs_rom.h"
+#include "lock.h"
+#include "rom.h"
+#include "card_rom.h"
+#include "archive.h"
+#include "fs.h"
 
 FSArchive fsi_arc_rom;
 char gRomArchiveLabel[] = "rom";

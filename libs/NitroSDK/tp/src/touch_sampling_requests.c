@@ -1,6 +1,5 @@
-#include "touch_sampling_requests.h"
-#include "touch_panel_calibration_and_sampling.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "touch.h"
+#include "os.h"
 
 s32 TP_WaitRawResult(TPData *result) {
     TP_WaitBusy(1);

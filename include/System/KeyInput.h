@@ -2,6 +2,7 @@
 
 #include "System/types.h"
 #include "System/NitroStartUp.h"
+#include "System/BinaryFileLoadManage.h"
 
 // Values of KeyInput.mSourceKind.
 #define KEY_SOURCE_PAD 0
@@ -21,3 +22,7 @@ public:
 };
 
 extern KeyInput gKeyInput;
+
+void ReapplyScreenFades(void);
+
+extern TouchInput gTouchInput;

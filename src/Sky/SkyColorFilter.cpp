@@ -1,5 +1,5 @@
 #include "Sky/Script/SkySyscalls.h"
-#include "g3_inlines.h"
+#include "g3.h"
 
 CSkyColorFilter::CSkyColorFilter() : mFlags(0), mColor(0), mAlpha(0) {
     mDrawSortKey = -0x80000001;

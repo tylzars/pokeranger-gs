@@ -1,3 +1,3 @@
-#include "Water/WaterSceneParams.h"
+#include "Water/WaterScene.h"
 
 WaterSceneParams gWaterSceneParams;

@@ -1,11 +1,9 @@
-#include "texture_and_clear_image_loading.h"
-#include "graphics_hardware_startup.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "background_screen_and_character_loading.h"
-#include "extended_palette_load_state.h"
-#include "texture_load_state.h"
-#include "processor_copy_and_fill_loops.h"
-#include "texture_palette_and_clear_image.h"
+#include "texture.h"
+#include "graphics.h"
+#include "dma.h"
+#include "background.h"
+#include "gx.h"
+#include "mi.h"
 
 void GXS_EndLoadOBJExtPltt(void) {
     s32 dmaId;

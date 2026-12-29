@@ -1,6 +1,6 @@
-#include "Field/Party/FieldPartyManage.h"
-#include "fx_mtx44.h"
-#include "cpu_byte_fill_copy.h"
+#include "Field/Party/FieldParty.h"
+#include "fx.h"
+#include "cpu.h"
 #include "actor_anims.h"
 
 void CFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon *pokemon) {

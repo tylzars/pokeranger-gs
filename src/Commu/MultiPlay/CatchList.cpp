@@ -1,10 +1,9 @@
 #include "Commu/MultiPlay/CatchList.h"
 #include "string_and_memory_compare.h"
 #include "Scene/SceneIdMethods.h"
-#include "System/TouchPanel.h"
 #include "System/KeyInput.h"
 #include "sound_ids.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 #include "Param/ParamTables.h"
 #include "menu_anims.h"
 

@@ -1,10 +1,8 @@
-#include "session_join_messages.h"
-#include "fixed_parent_command.h"
-#include "session_update.h"
-#include "received_commands.h"
-#include "work_create.h"
+#include "session.h"
+#include "fixed_commands.h"
+#include "dwc.h"
 #include "data_transfer_and_relay.h"
-#include "link_end.h"
+#include "link.h"
 
 void UpdateSessionShutDown(void) {
     struct SessionControlWork *work;

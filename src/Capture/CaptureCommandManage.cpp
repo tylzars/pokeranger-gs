@@ -1,8 +1,8 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "Capture/Player/CaptureStylerLine.h"
-#include "processor_copy_and_fill_loops.h"
+#include "Capture/Player/CaptureStyler.h"
+#include "mi.h"
 
 /* the players and pokemon of a single play capture, in the parent info form */
 struct CaptureParentSnapshot gCaptureParentSnapshot;

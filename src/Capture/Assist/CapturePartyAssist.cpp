@@ -2,7 +2,7 @@
 #include "Capture/CaptureActorDataManage.h"
 #include "Capture/Assist/PokeAssistTable.h"
 #include "Capture/CaptureBuffers.h"
-#include "System/TouchPanel.h"
+#include "System/KeyInput.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 

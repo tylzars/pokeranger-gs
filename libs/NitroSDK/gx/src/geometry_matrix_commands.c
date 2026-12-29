@@ -1,6 +1,6 @@
-#include "geometry_matrix_commands.h"
-#include "gx_fifo.h"
-#include "background_screen_and_character_addresses.h"
+#include "geometry_engine_reset_and_state.h"
+#include "gx.h"
+#include "background.h"
 
 // Sends the load 4x4 matrix command and the 16 words of mtx to the geometry FIFO.
 void G3_LoadMtx44(const void *mtx) {

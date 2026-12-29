@@ -1,12 +1,10 @@
-#include "reset_dma_stop_and_request.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "low_entropy_data_and_halt.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "dma_transfer_start_and_card_reboot.h"
-#include "lock_id_allocate.h"
-#include "os_interrupt.h"
-#include "reset_request_and_mac_address.h"
-#include "card_locks_init_and_backup_identify.h"
+#include "reset.h"
+#include "interrupt.h"
+#include "os.h"
+#include "dma.h"
+#include "itcm.h"
+#include "lock.h"
+#include "card.h"
 
 static inline BOOL IsBootedFromMultiboot(void) {
     return *(vu16 *) 0x027ffc40 == BOOT_TYPE_MULTIBOOT;

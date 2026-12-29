@@ -1,8 +1,8 @@
-#include "ov004/bg_palette_row_copy.h"
-#include "ov004/bg2_scr_buffer_release.h"
+#include "ov004/bg_palette.h"
+#include "ov004/bg2_scr_buffer.h"
 #include "ov004/tasks.h"
 #include "System/registers.h"
-#include "mi_memory.h"
+#include "mi.h"
 
 TaskEntry *RequestBgPaletteRowCopy(void *palette, s32 srcRow, s32 dstRow) {
     gBg2ScrBuffer.mPaletteSource = (u8 *) palette + (srcRow << 5);

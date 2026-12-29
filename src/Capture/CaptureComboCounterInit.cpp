@@ -1,6 +1,6 @@
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
 #include "Capture/CaptureActorDataManage.h"
-#include "low_entropy_data_and_halt.h"
+#include "os.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 #include "game_files.h"

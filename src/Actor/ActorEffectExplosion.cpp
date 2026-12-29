@@ -1,4 +1,4 @@
-#include "Actor/ActorEffectKinds.h"
+#include "Actor/ActorEffect.h"
 
 void CActorEffectExplosion::Update(s32 elapsedFrames) {
     CActorEffect::Update(elapsedFrames);

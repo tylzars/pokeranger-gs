@@ -24,7 +24,7 @@ void LoadCaptureSkillVram(struct CaptureSkillVram *vram, CPokemonSkill *skill);
 #include "Graphics/OamBuffer.h"
 #include "Script/TutorialManage.h"
 #include "Capture/CaptureScene.h"
-#include "Capture/Player/CaptureStylerChargePoint.h"
+#include "Capture/Player/CaptureStyler.h"
 
 struct CG2DCell;
 struct ActorData;
@@ -185,7 +185,7 @@ extern struct CapturePokemonSkillManage gCapturePokemonSkillManageObject;
 void LoadPlayer(void *context, s32 playerIndex);
 
 #include "Field/State/FieldNormalState.h"
-#include "Capture/Assist/CapturePartyAssistHits.h"
+#include "Capture/Assist/CapturePartyAssist.h"
 
 struct CaptureCommand;
 class CCaptureActorDataManage : public CActorDataManage {

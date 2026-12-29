@@ -1,6 +1,5 @@
-#include "ov004/http_text.h"
-#include "ov004/download_util.h"
-#include "ov004/download_client.h"
+#include "ov004/http.h"
+#include "ov004/download.h"
 
 const char gDownloadBase64Chars[68] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
 

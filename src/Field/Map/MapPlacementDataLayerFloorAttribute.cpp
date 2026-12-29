@@ -1,5 +1,5 @@
 #include "Field/Map/MapPlacementDataLayerEventRect.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 
 BOOL CMapPlacementDataLayerFloorAttribute::LoadData(u8 *data) {
     CMapPlacementDataLayerFloorAttribute *layer = this;

@@ -1,9 +1,5 @@
-#include "ov004/download_header_values.h"
-#include "ov004/download_file_info.h"
-#include "ov004/download_client.h"
-#include "ov004/http_util.h"
-#include "ov004/http_text.h"
-#include "ov004/download_util.h"
+#include "ov004/download.h"
+#include "ov004/http.h"
 
 CPSCaInfo *gDownloadAuthorities[1] = {&gDownloadAuthority};
 u8 gDownloadEncodedRhGameCode[0xc];

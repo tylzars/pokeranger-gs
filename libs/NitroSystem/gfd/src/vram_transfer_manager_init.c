@@ -1,5 +1,5 @@
-#include "vram_transfer_manager_init.h"
-#include "transfer_queue_push_and_pop.h"
+#include "vram_transfer.h"
+#include "transfer_queue.h"
 
 NNSGfdVramTransferTaskQueue s_VramTransferManager;
 

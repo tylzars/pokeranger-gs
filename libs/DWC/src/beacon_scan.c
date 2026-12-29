@@ -1,12 +1,9 @@
-#include "beacon_scan.h"
-#include "link_level_and_allowed_channel.h"
-#include "cache_flush_and_invalidate.h"
-#include "low_entropy_data_and_halt.h"
-#include "wireless_end_parent_and_scan.h"
-#include "wireless_scan_and_connect.h"
-#include "beacon_search_state.h"
-#include "beacon_download.h"
-#include "command_table_create.h"
+#include "beacon.h"
+#include "wm.h"
+#include "dc.h"
+#include "os.h"
+#include "wm_wireless.h"
+#include "command_table.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 #pragma push

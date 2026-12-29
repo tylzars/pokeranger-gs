@@ -1,7 +1,7 @@
-#include "mac_address_getter.h"
-#include "cpu_byte_fill_copy.h"
-#include "mi_memory.h"
-#include "arena_main_init.h"
+#include "os.h"
+#include "cpu.h"
+#include "mi.h"
+#include "arena.h"
 
 // Copies the 6-byte MAC address from the fixed system block into macAddress.
 void OS_GetMacAddress(void *macAddress) {

@@ -1,4 +1,4 @@
-#include "gx_inlines.h"
+#include "gx.h"
 #include "Demo/State/DemoSkyAndTitleStates.h"
 #include "Demo/DemoScene.h"
 

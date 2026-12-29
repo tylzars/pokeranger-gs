@@ -1,4 +1,4 @@
-#include "Field/Actor/FieldNpcManage.h"
+#include "Field/Actor/FieldNpc.h"
 #include "Field/Map/FieldEventRect.h"
 #include "Param/ParamRows.h"
 #include "Sky/SkyColorFilter.h"

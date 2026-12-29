@@ -1,11 +1,10 @@
-#include "command_queue_read.h"
-#include "session_connection_wait.h"
+#include "command_queue.h"
+#include "session.h"
 #include "transfer_send_states.h"
 #include "data_transfer_and_relay.h"
-#include "end_request_and_transfer_error.h"
-#include "data_send_and_link_state.h"
-#include "packet_build.h"
-#include "command_handlers_and_sizes.h"
+#include "dwc.h"
+#include "packet.h"
+#include "command.h"
 
 #pragma push
 #pragma opt_propagation off

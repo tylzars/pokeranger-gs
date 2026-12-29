@@ -1,4 +1,4 @@
-#include "g3_inlines.h"
+#include "g3.h"
 #include "Demo/DemoScene.h"
 
 CDemoColorFilter::CDraw::CDraw() {}

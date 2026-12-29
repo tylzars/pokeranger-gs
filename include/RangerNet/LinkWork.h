@@ -1,7 +1,7 @@
 #pragma once
 
 #include "RangerNet/LinkCallbacks.h"
-#include "multiboot_communication.h"
+#include "multiboot.h"
 
 struct LinkMember;
 struct LinkParentWork;

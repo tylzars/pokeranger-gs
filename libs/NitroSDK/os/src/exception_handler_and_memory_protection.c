@@ -1,5 +1,4 @@
-#include "exception_handler_and_memory_protection.h"
-#include "exception_handler.h"
+#include "exception.h"
 
 struct {
     u32 handler;

@@ -1,5 +1,4 @@
-#include "Actor/ActorEffectManage.h"
-#include "Actor/ActorEffectKinds.h"
+#include "Actor/ActorEffect.h"
 
 CActorEffectManage::CActorEffectManage() {}
 

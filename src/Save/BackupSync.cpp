@@ -1,7 +1,7 @@
 #include "Save/BackupTwoStageSave.h"
-#include "card_backup_lock.h"
-#include "card_rom_backup_access.h"
-#include "card_command_type.h"
+#include "card_backup.h"
+#include "card_rom.h"
+#include "card.h"
 
 CBackupSync::CBackupSync() {
     mSizeRemaining = 0;

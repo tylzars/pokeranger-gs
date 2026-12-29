@@ -1,7 +1,7 @@
-#include "Field/FieldButtonManage.h"
+#include "Field/CaptureToFieldCreator.h"
 #include "Field/Party/FieldFollowTrail.h"
-#include "Field/Pokemon/FieldWildPokemonManage.h"
-#include "Graphics/DLChainProcessorRelease.h"
+#include "Field/Pokemon/FieldWildPokemon.h"
+#include "Graphics/DLChainProcessor.h"
 
 CFieldPlayerGauge::CFieldPlayerGauge() {
     mTouchable.mListener = this;

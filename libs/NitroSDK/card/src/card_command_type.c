@@ -1,5 +1,5 @@
-#include "card_command_type.h"
-#include "card_backup_lock.h"
+#include "card.h"
+#include "card_backup.h"
 
 s32 GetCardCommandType(void) {
     return gAccessState.mCmd->mType;

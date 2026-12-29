@@ -1,5 +1,5 @@
-#include "channel_decide_and_work_alloc.h"
-#include "parent_and_child_end.h"
+#include "channel.h"
+#include "parent.h"
 #include "main/alloc_memory.h"
 #include "Commu/Wireless/WhFunctions.h"
 

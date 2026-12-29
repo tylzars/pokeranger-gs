@@ -1,11 +1,9 @@
 #include "transfer_send_states.h"
-#include "cpu_byte_fill_copy.h"
-#include "received_commands.h"
-#include "link_start.h"
-#include "work_create.h"
-#include "end_request_and_transfer_error.h"
-#include "command_handlers_and_sizes.h"
-#include "session_connection_wait.h"
+#include "cpu.h"
+#include "dwc.h"
+#include "link.h"
+#include "command.h"
+#include "session.h"
 
 void InitTransferBuffers(void) {
     s32 i;

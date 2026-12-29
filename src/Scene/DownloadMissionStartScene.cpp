@@ -1,13 +1,13 @@
-#include "display_and_blank_interrupts.h"
-#include "graphics_hardware_startup.h"
-#include "background_screen_and_character_addresses.h"
+#include "display.h"
+#include "graphics.h"
+#include "background.h"
 #include "geometry_engine_reset_and_state.h"
 #include "Graphics/BgPriority.h"
 #include "Graphics/DisplaySystem.h"
 #include "Scene/SceneIdMethods.h"
 #include "Param/ParamRows.h"
-#include "sprintf_to_buffer.h"
-#include "gx_inlines.h"
+#include "os.h"
+#include "gx.h"
 #include "Scene/scene_ids.h"
 
 static inline void setPosition(Vec2 *pos, s32 x, s32 y) {

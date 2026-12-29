@@ -1,13 +1,13 @@
-#include "Capture/Player/CaptureStylerLine.h"
+#include "Capture/Player/CaptureStyler.h"
 #include "Capture/Player/CapturePlayer.h"
-#include "Capture/Player/CaptureDeltaManage.h"
+#include "Capture/Player/CaptureDelta.h"
 #include "System/VectorMath.h"
-#include "g3_inlines.h"
-#include "fx_mtx44.h"
+#include "g3.h"
+#include "fx.h"
 #include "EnvEffect/EnvEffectSetups.h"
 #include "Scene/SceneIdMethods.h"
 #include "sound_ids.h"
-#include "processor_copy_and_fill_loops.h"
+#include "mi.h"
 
 void CapturePlayerManage::Update(s32 frames) {
     SoundManager *soundManager;

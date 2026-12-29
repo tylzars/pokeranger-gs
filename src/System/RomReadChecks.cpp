@@ -1,9 +1,9 @@
 #include "System/RunIfChecks.h"
 #include "System/FunctionEncryption.h"
 #include "System/RomReadChecks.h"
-#include "mac_address_getter.h"
-#include "lock_declaration.h"
-#include "card_rom_read_and_dma.h"
+#include "os.h"
+#include "lock.h"
+#include "card_rom.h"
 #include "System/OSLockId.h"
 #include "System/registers.h"
 

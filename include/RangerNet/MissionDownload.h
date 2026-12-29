@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov004/download_file_info.h"
+#include "ov004/download.h"
 #include "System/NitroStartUp.h"
 
 class RangerNetConfirmButton;

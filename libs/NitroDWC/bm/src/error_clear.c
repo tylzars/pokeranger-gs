@@ -1,5 +1,5 @@
-#include "error_clear.h"
-#include "last_error_get.h"
+#include "error.h"
+#include "last_error.h"
 
 void DWC_ClearError(void) {
     if (gErrorState.mError != 9) {

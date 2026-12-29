@@ -1,4 +1,4 @@
-#include "player_records.h"
+#include "player.h"
 
 struct PlayerProfile *GetPlayerData(s32 aid) {
     if (gPlayerTable == 0) {

@@ -1,5 +1,4 @@
-#include "wireless_power_requests.h"
-#include "wireless_command_messaging.h"
+#include "wm_wireless.h"
 
 // Disables the wireless hardware (command 4). Needs state 1.
 s32 WM_Disable(WirelessMessageCallback callback) {

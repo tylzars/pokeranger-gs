@@ -1,8 +1,6 @@
-#include "dma_transfer_start_and_card_reboot.h"
+#include "itcm.h"
 
-#include "os_reset.h"
-#include "card_region_reads_for_reboot.h"
-#include "boot_jump.h"
+#include "os.h"
 
 void WaitForResetThenReadCardAndBoot(void) {
     while (sResetState.mIsResetOccurred == 0) {

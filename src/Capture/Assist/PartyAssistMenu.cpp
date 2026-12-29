@@ -1,6 +1,6 @@
 #include "Capture/Assist/PartyAssistMenu.h"
 #include "Capture/CaptureActorDataManage.h"
-#include "cache_flush_and_invalidate.h"
+#include "dc.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 #include "game_files.h"

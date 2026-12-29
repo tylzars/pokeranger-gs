@@ -1,12 +1,12 @@
-#include "Param/CapturePokemonTable.h"
-#include "link_level_and_allowed_channel.h"
+#include "Param/PartnerListTable.h"
+#include "wm.h"
 #include "Commu/CommuDataManager.h"
 #include "Commu/Wireless/CommuChunkTransfer.h"
 #include "Commu/CommuMenu.h"
-#include "string_copy.h"
+#include "string_and_memory_compare.h"
 #include "Commu/Wireless/WhFunctions.h"
-#include "processor_copy_and_fill_loops.h"
-#include "cpu_byte_fill_copy.h"
+#include "mi.h"
+#include "cpu.h"
 
 CommuConnectStub::CommuConnectStub() {}
 

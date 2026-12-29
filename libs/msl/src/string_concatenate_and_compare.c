@@ -1,4 +1,4 @@
-#include "string_concatenate_and_compare.h"
+#include "msl_string.h"
 
 char *strcat(char *dst, char *src) {
     char *scan;

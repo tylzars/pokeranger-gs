@@ -1,7 +1,7 @@
 #include "EnvEffect/EnvEffectManage.h"
 #include "Capture/CaptureCommandManage.h"
 #include "Capture/Pokemon/CapturePokemonNormalState.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "Capture/CaptureBuffers.h"
 
 CCapturePokemonNormalState::CCapturePokemonNormalState() {

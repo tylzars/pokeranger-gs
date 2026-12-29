@@ -1,7 +1,6 @@
-#include "timer_alarm_queue.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "os_interrupt.h"
-#include "timer_alarm_cancel_and_handler.h"
+#include "timer_alarm.h"
+#include "interrupt.h"
+#include "os.h"
 
 struct AlarmState sAlarmQueue;
 

@@ -1,14 +1,13 @@
-#include "Commu/CommuAreaChangeScene.h"
+#include "Commu/CommuArea.h"
 #include "Scene/SceneIdMethods.h"
 #include "System/VectorMath.h"
 #include "Field/Map/MapPlacementDataLayers.h"
 #include "Commu/CommuDataManager.h"
-#include "Commu/CommuAreaMap.h"
 #include "Commu/Field/CommuFieldUpper.h"
 #include "Param/ParamRows.h"
 #include "Scene/scene_ids.h"
 #include "Actor/SkillEffectRecord.h"
-#include "processor_copy_and_fill_loops.h"
+#include "mi.h"
 #include "game_files.h"
 
 CCommuAreaChangeScene::CCommuAreaChangeScene() {

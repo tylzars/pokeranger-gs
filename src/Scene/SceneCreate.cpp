@@ -1,14 +1,13 @@
 #include "Scene/SceneCreate.h"
 #include "Sign/SignScene.h"
 #include "Scene/SceneIdMethods.h"
-#include "Commu/Wireless/CommuWirelessScene.h"
-#include "Menu/NameEntryScene.h"
+#include "Commu/Wireless/CommuWireless.h"
+#include "Menu/NameEntry.h"
 #include "Scene/scene_ids.h"
 #include "Menu/MapScene.h"
-#include "Menu/SubMap001Scene.h"
+#include "Menu/SubMap.h"
 #include "Menu/FieldMenuScene.h"
 #include "Menu/PlayerStatusScene.h"
-#include "Menu/NameEntryUsScene.h"
 #include "RangerNet/RangerNetScene.h"
 
 CScene *CreateScene(s32 sceneId) {

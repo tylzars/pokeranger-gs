@@ -1,7 +1,7 @@
 #include "Scene/SceneIdMethods.h"
 #include "EnvEffect/EnvEffectManage.h"
-#include "display_and_blank_interrupts.h"
-#include "master_brightness_read.h"
+#include "display.h"
+#include "gx.h"
 #include "sound_ids.h"
 
 SoundManager::SoundManager() {

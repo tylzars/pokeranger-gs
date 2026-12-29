@@ -2,8 +2,8 @@
 #include "Scene/Scene.h"
 #include "Actor/ActorData.h"
 #include "System/VectorMath.h"
-#include "matrix_2x2_basic.h"
-#include "fx_mtx44.h"
+#include "matrix_2x2.h"
+#include "fx.h"
 
 CTutorialObject::CTutorialObject() {
     mState = 0;

@@ -1,11 +1,7 @@
-#include "calm_down_and_resolve.h"
-#include "cpu_byte_fill_copy.h"
-#include "socket_shutdown_callback.h"
-#include "socket_cleanup.h"
+#include "nitro_wifi.h"
+#include "cpu.h"
+#include "nitro_wifi_socket.h"
 #include "tcp_ip_stack.h"
-#include "wifi_stack_bridge.h"
-#include "socket_close.h"
-#include "socket_library_startup.h"
 
 s32 SOCL_CalmDown(void) {
     s32 result;

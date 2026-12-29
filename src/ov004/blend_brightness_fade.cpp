@@ -1,9 +1,9 @@
 #include "ov004/blend_brightness_fade.h"
 #include "ov004/exp_heap.h"
 #include "ov004/tasks.h"
-#include "fixed_hardware_divide.h"
-#include "background_screen_and_character_addresses.h"
-#include "display_blend_affine_setup.h"
+#include "fixed_point.h"
+#include "background.h"
+#include "display.h"
 
 extern "C" {
 

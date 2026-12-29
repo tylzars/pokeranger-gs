@@ -5,11 +5,15 @@
 #include "Scene/Scene.h"
 #include "Demo/State/DemoState.h"
 #include "Demo/DemoLargeBmpMapLayers.h"
-#include "Commu/Capture/CommuCaptureContext.h"
+#include "Commu/Capture/CommuCapture.h"
 #include "Demo/DemoColorFilter.h"
 #include "Demo/DemoTextureDataManage.h"
 #include "Demo/DemoScenery.h"
 #include "Scene/scene_ids.h"
+#include "System/unk_plain_types.h"
+#include "System/geometry.h"
+#include "System/types.h"
+#include "Script/script_args.h"
 
 class IDrawableListener;
 class CDemoScene;
@@ -247,3 +251,31 @@ s32 RunAndInvertTwin(s32 (*func)());
 void ClearSceneHeapCallback(void);
 void RestoreSceneHeapCallback(s32 unused, s32 (*callback)(s32, void **, void **));
 void SetupCaptureOams(void);
+
+struct DemoBlinkingMessage;
+struct DemoMenuSprite;
+struct DemoMenu;
+struct DemoMenuItem;
+
+struct DemoMenuItem {
+    /* 0 */ BOOL mIsShown;
+    /* 4 */ const struct RectS16 *mRect;
+};
+
+extern const struct RectS16 gDemoMenuRects[];
+extern const struct RectS16 gDemoSaveMenuRects[];
+
+struct CBGText;
+
+// One line of the menu text: x (0 centers it), y, message id (-1 is the player name, or Prologue in some languages in
+// chapter 2), color
+struct DemoMenuLine {
+    /* 00 */ s16 mX;
+    /* 02 */ s16 mY;
+    /* 04 */ s16 mMessageId;
+    /* 06 */ s16 mColor;
+};
+
+extern ScriptSyscallFunc gDemoSyscalls[66];
+
+s32 PrintDemoMenuLines(DemoMenu *menu, CBGText *text, const DemoMenuLine *lines, s32 lineCount, s32 charOffset);

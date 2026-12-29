@@ -1,8 +1,6 @@
-#include "access_point_search_restart.h"
-#include "scan_start.h"
-#include "scan_parameter_edit.h"
-#include "access_point_specify_and_memory.h"
-#include "access_point_manager.h"
+#include "access_point.h"
+#include "scan.h"
+#include "nitro_wifi.h"
 
 void DWCi_AC_SearchReStart(u32 phase) {
     ACWORK *work;

@@ -3,6 +3,8 @@
 #include "System/unk_plain_types.h"
 #include "System/geometry.h"
 #include "Graphics/Drawable.h"
+#include "System/types.h"
+#include "mounted_archive_unmount.h"
 
 class IDrawableListener;
 struct MapPlacementData;
@@ -251,3 +253,9 @@ public:
     /* 1c */ s32 mEndY;
     /* 20 */ u16 mColor;
 };
+
+class CMapPlacementDataLayerWallAttribute;
+BOOL IsLowRangeSolidTile(s32 tile);
+BOOL IsHighRangeSolidTile(s32 tile);
+BOOL IsSolidTile(s32 tile);
+BOOL IsHighRangeSolidOrExtraTile(s32 tile);

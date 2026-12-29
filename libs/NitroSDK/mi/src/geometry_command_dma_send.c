@@ -1,12 +1,8 @@
 #include "System/registers.h"
-#include "dma_source_checks.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "interrupt_wait_handlers.h"
-#include "dma_copy_fill_wait.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "geometry_command_dma_send.h"
-#include "dma_copy_fill_wait_6.h"
+#include "dma.h"
+#include "os.h"
+#include "interrupt.h"
+#include "mi.h"
 
 MIiGXDmaParams MIi_GXDmaParams;
 

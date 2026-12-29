@@ -1,5 +1,5 @@
 #include "Demo/DemoScene.h"
-#include "g3_inlines.h"
+#include "g3.h"
 
 void CDemoActor::Update(s32 frames) {
     CActor::Update(frames);

@@ -1,4 +1,4 @@
-#include "frame_heap_init.h"
+#include "frame_heap.h"
 
 // Sets up a frame heap over startAddress to endAddress with nothing allocated.
 NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag) {

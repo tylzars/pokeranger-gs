@@ -1,6 +1,6 @@
 #include "Actor/ActorIcon.h"
-#include "fx_mtx44.h"
-#include "processor_copy_and_fill_loops.h"
+#include "fx.h"
+#include "mi.h"
 
 CActorEffect::CActorEffect() {
     mEffectKind = EFFECT_KIND_BASE;

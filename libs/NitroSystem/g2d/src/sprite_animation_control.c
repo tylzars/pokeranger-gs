@@ -1,4 +1,4 @@
-#include "sprite_animation_control.h"
+#include "nns_g2d.h"
 
 void NNS_G2dInitAnimCallBackFunctor(NNSG2dCallBackFunctor *pCallBack) {
     pCallBack->mType = CELL_ANIM_CALLBACK_OFF;

@@ -1,6 +1,5 @@
-#include "sound_bank_wave_archive.h"
-#include "cache_flush_and_invalidate.h"
-#include "sound_command_queue.h"
+#include "snd_sound.h"
+#include "dc.h"
 
 void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
     SNDWaveArc *oldArc;

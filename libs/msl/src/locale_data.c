@@ -1,4 +1,4 @@
-#include "locale_data.h"
+#include "msl.h"
 
 char sTimeFormat[3] = "%T";
 char sAmPmNames[6] = "AM|PM";

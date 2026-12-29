@@ -1,4 +1,4 @@
-#include "ov004/wide_string.h"
+#include "ov004/setting_list.h"
 
 // Copies text to 16-bit characters, at most `maxLength` with the end; the length without the end.
 s32 CopyNarrowToWideString(u16 *dest, u8 *text, s32 maxLength) {

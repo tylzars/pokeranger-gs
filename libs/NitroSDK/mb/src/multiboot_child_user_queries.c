@@ -1,8 +1,6 @@
-#include "multiboot_child_user_queries.h"
-#include "multiboot_block_info_table.h"
-#include "multiboot_child_aid_check.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "cpu_byte_fill_copy.h"
+#include "multiboot.h"
+#include "os.h"
+#include "cpu.h"
 
 void MB_CommSetParentStateCallback(MBParentStateCallback parentStateCallback) {
     u32 enabled = (OS_DisableInterrupts());

@@ -1,6 +1,6 @@
-#include "file_open_close_and_wait.h"
-#include "thread_join_sleep_and_wake.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "file.h"
+#include "thread.h"
+#include "os.h"
 
 BOOL FS_OpenFileFast(FSFile *file, FSFileID fileID) {
     FSArchive *arc = fileID.mArc;

@@ -1,7 +1,6 @@
-#include "sha1_rc4_and_big_add_subtract.h"
-#include "cpu_byte_fill_copy.h"
-#include "sha1_block_transform.h"
-#include "bytes_from_long.h"
+#include "sha1.h"
+#include "cpu.h"
+#include "cps.h"
 
 u8 gSha1PaddingBytes[0x40] = {0x80};
 

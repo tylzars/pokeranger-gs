@@ -1,5 +1,4 @@
-#include "file_buffer_reset_and_flush.h"
-#include "absolute_value_of_integer.h"
+#include "msl.h"
 
 void FileResetBuffer(FILE *stream) {
     stream->mBufferNext = stream->mBuffer;

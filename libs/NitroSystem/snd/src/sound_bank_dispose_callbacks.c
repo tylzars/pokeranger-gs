@@ -1,7 +1,7 @@
-#include "sound_bank_dispose_callbacks.h"
+#include "nns_snd_sound.h"
 #include "sound_sequence_dispose_callbacks.h"
-#include "track_and_channel_commands.h"
-#include "sound_bank_wave_archive.h"
+#include "snd.h"
+#include "snd_sound.h"
 
 void BankDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     DisposeCallback(mem, data1, data2);

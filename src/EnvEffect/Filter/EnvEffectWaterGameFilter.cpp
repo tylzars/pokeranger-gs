@@ -1,10 +1,9 @@
-#include "EnvEffect/Filter/EnvEffectSnowFilter.h"
-#include "mi_dma_itcm.h"
+#include "EnvEffect/Filter/filter_EnvEffect.h"
+#include "itcm.h"
 #include "EnvEffect/EnvEffectAnims.h"
-#include "EnvEffect/Filter/EnvEffectWaterGameFilter.h"
-#include "Graphics/DLChainProcessorRelease.h"
-#include "g3_inlines.h"
-#include "fx_mtx44.h"
+#include "Graphics/DLChainProcessor.h"
+#include "g3.h"
+#include "fx.h"
 
 const struct AlphaRampPreset gWaterGameFadeOutRamp = {2, {0, 0}, 0x4d0, -64, 0};
 const struct AlphaRampPreset gWaterGameFadeInRamp = {1, {0, 0}, 0, 0x100, 0x4d0};

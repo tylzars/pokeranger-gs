@@ -1,13 +1,11 @@
 #include "System/unk_plain_types.h"
-#include "sound_archive_stream_player.h"
-#include "System/StrmLoadQueue.h"
-#include "sound_archive_info_and_file_lookup.h"
-#include "System/StrmLoadCommand.h"
-#include "cpu_byte_fill_copy.h"
-#include "thread_join_sleep_and_wake.h"
-#include "sound_stream_command_free.h"
-#include "mutex_lock_and_unlock.h"
-#include "stream_load_command_alloc.h"
+#include "sound_archive.h"
+#include "System/StrmLoad.h"
+#include "cpu.h"
+#include "thread.h"
+#include "sound_stream.h"
+#include "mutex.h"
+#include "stream.h"
 
 static inline void LockLoadMutexes(void) {
     OS_LockMutex(&sStrmThread.mLoadMutex);

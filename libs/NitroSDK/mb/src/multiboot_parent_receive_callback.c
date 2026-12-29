@@ -1,14 +1,8 @@
-#include "multiboot_parent_receive_callback.h"
-#include "processor_copy_and_fill_loops.h"
-#include "cpu_byte_fill_copy.h"
-#include "multiboot_parent_state_change.h"
-#include "multiboot_parent_error.h"
-#include "multiboot_block_info_table.h"
-#include "multiboot_cache_and_task_info.h"
-#include "multiboot_send_data.h"
-#include "multiboot_parent_control.h"
-#include "multiboot_parent_state_machine_2.h"
-#include "multiboot_game_info_beacons.h"
+#include "multiboot_parent.h"
+#include "mi.h"
+#include "cpu.h"
+#include "multiboot.h"
+#include "multiboot_cache.h"
 
 void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
     s32 i;

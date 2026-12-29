@@ -1,6 +1,6 @@
-#include "wifi_info_get.h"
-#include "cpu_byte_fill_copy.h"
-#include "packed_wifi_info_write.h"
+#include "dwc_bm_wifi.h"
+#include "cpu.h"
+#include "dwc_bm.h"
 
 void DWCi_BM_GetWiFiInfo(DWCWiFiInfo *buf) {
     MI_CpuCopy8(gPackedWiFiInfo, buf, 6);

@@ -3,10 +3,9 @@
 #include "Capture/CaptureSyscalls.h"
 #include "Scene/SkyToFieldScene.h"
 #include "Capture/CaptureActorDataManage.h"
-#include "Capture/Pokemon/CapturePokemonFiles.h"
-#include "Capture/Player/CaptureStylerLine.h"
-#include "Commu/Capture/CommuCaptureScene.h"
 #include "Capture/Pokemon/RunCapturePokemonSyscall.h"
+#include "Capture/Player/CaptureStyler.h"
+#include "Commu/Capture/CommuCapture.h"
 
 ScriptSyscallFunc gCapturePokemonPlayerSyscalls[2] = {
     (ScriptSyscallFunc) RunCapturePokemonSyscall,

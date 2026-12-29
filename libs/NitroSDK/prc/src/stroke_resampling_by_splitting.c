@@ -1,4 +1,4 @@
-#include "stroke_resampling_by_splitting.h"
+#include "stroke.h"
 #include "pattern_database_and_input_init.h"
 
 s32 ResampleStrokesBySplitting(u16 *indices, s32 *countPtr, s32 maxPointCount, s32 maxStrokeCount,

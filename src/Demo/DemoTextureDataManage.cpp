@@ -1,7 +1,7 @@
 #include "Graphics/DisplaySystem.h"
 #include "Demo/DemoScene.h"
-#include "cpu_byte_fill_copy.h"
-#include "cache_flush_and_invalidate.h"
+#include "cpu.h"
+#include "dc.h"
 
 CDemoTextureDataManage::~CDemoTextureDataManage() {
     Release();

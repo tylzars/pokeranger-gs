@@ -1,4 +1,4 @@
-#include "linked_vram_block_pool.h"
+#include "linked_vram.h"
 
 s32 NNSi_GfdAddNewFreeBlock(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 addr,
                             u32 size) {

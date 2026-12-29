@@ -1,9 +1,8 @@
-#include "search_around.h"
-#include "search_list_make.h"
-#include "search_progress_checks.h"
-#include "scan_start.h"
-#include "scan_parameter_edit.h"
-#include "access_point_manager.h"
+#include "search.h"
+#include "search_list.h"
+#include "scan.h"
+#include "nitro_wifi.h"
+#include "access_point.h"
 
 u32 SearchStart(ACWORK *work) {
     work->mTimeOut = OS_GetTick();

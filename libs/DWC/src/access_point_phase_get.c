@@ -1,5 +1,5 @@
 #include "ov004/inet_heap.h"
-#include "access_point_phase_get.h"
+#include "access_point.h"
 
 s32 DWCi_AC_GetPhase(void) {
     ACHOLD *hold;

@@ -1,9 +1,9 @@
 #include "Field/Party/FieldFollowTrail.h"
-#include "fixed_vector_math.h"
+#include "fixed_point.h"
 #include "System/VectorMath.h"
-#include "Field/Party/FieldPartyManage.h"
-#include "fx_mtx44.h"
-#include "System/TouchPanel.h"
+#include "Field/Party/FieldParty.h"
+#include "fx.h"
+#include "System/KeyInput.h"
 
 FieldTouchManage gFieldTouchManage;
 

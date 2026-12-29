@@ -1,5 +1,5 @@
-#include "error_set_and_memory_alloc.h"
-#include "last_error_get.h"
+#include "error.h"
+#include "last_error.h"
 
 struct MemFuncs gMemFuncs;
 

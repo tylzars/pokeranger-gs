@@ -1,7 +1,7 @@
-#include "error_set_and_memory_alloc.h"
-#include "memory_free_and_internet_init.h"
-#include "cpu_byte_fill_copy.h"
-#include "certificate_authority_and_parsing.h"
+#include "error.h"
+#include "dwc_bm.h"
+#include "cpu.h"
+#include "certificate.h"
 
 struct InetGlobals gInetGlobals;
 

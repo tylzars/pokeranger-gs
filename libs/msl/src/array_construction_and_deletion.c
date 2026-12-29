@@ -1,9 +1,8 @@
-#include "array_construction_and_deletion.h"
-#include "array_delete.h"
+#include "array.h"
 
 #pragma cplusplus on
 #pragma exceptions on
-#include "call_terminate_handler.h"
+#include "msl.h"
 
 void DestructElementsDownTo(void *array, u8 *end, s32 size, s32 (*destructor)(...)) {
     try {

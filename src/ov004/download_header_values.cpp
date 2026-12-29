@@ -1,9 +1,8 @@
-#include "ov004/download_header_values.h"
-#include "ov004/ap_info.h"
-#include "ov004/http_text.h"
-#include "ov004/download_util.h"
-#include "wifi_info_get.h"
-#include "bounded_string_format.h"
+#include "ov004/download.h"
+#include "ov004/ap.h"
+#include "ov004/http.h"
+#include "dwc_bm_wifi.h"
+#include "bounded_print.h"
 
 u8 gDownloadAuthorityExponent[4] = {0x01, 0x00, 0x01, 0x00};
 u8 gDownloadAuthorityModulus[0x80] = {

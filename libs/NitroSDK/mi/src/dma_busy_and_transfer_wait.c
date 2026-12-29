@@ -1,7 +1,5 @@
-#include "dma_busy_and_transfer_wait.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "dma_source_checks.h"
-#include "mi_dma_itcm.h"
+#include "dma.h"
+#include "itcm.h"
 
 void WaitAndStartDmaTransfer(u32 dmaNo, const void *src, void *dest, u32 size) {
     MIi_CheckAnotherAutoDMA(dmaNo, 0x10000000);

@@ -1,7 +1,6 @@
-#include "ov004/http_request.h"
-#include "ov004/http_util.h"
-#include "cpu_byte_fill_copy.h"
-#include "text_length.h"
+#include "ov004/http.h"
+#include "cpu.h"
+#include "std_string.h"
 
 struct HttpClosingSocket gHttpClosingSockets[8];
 

@@ -1,5 +1,5 @@
-#include "player_data_init.h"
-#include "memory_set_declaration.h"
+#include "player.h"
+#include "dwc.h"
 
 void InitPlayerData(struct PlayerProfile *playerData) {
     memset(playerData, 0, sizeof(struct PlayerProfile));

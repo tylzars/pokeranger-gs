@@ -1,8 +1,7 @@
-#include "scan_parameter_edit.h"
-#include "wireless_connection_manager.h"
-#include "option_init_and_notify.h"
-#include "dispersion_scan_period.h"
-#include "cpu_byte_fill_copy.h"
+#include "nitro_wifi.h"
+#include "nitro_wifi_wireless.h"
+#include "wm.h"
+#include "cpu.h"
 
 const u8 WCM_Bssid_Any[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 const u8 WCM_Essid_Any[32] = {

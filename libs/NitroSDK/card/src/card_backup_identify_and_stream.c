@@ -1,12 +1,10 @@
-#include "card_backup_size_getters.h"
-#include "card_command_type.h"
-#include "cache_flush_and_invalidate.h"
-#include "cpu_byte_fill_copy.h"
-#include "card_rom_backup_access.h"
-#include "card_request_thread_and_cache.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "thread_join_sleep_and_wake.h"
-#include "card_backup_identify_and_stream.h"
+#include "card_backup.h"
+#include "card.h"
+#include "dc.h"
+#include "cpu.h"
+#include "card_rom.h"
+#include "os.h"
+#include "thread.h"
 
 void CARDi_IdentifyBackupCore(s32 id) {
     CardCommandArg *commandArg = gAccessState.mCmd;

@@ -1,9 +1,6 @@
-#include "socket_shutdown.h"
-#include "command_packet_pipe_exec.h"
-#include "socket_shutdown_callback.h"
-#include "descriptor_create_bind_connect.h"
-#include "command_packet_create.h"
-#include "socket_bind_and_connect.h"
+#include "nitro_wifi_socket.h"
+#include "command_packet.h"
+#include "socket_descriptor.h"
 
 s32 SOCL_Shutdown(SOCLSocket *socketHandle) {
     SOCLSocket *exeSocket;

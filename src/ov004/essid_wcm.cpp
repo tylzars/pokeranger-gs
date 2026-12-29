@@ -1,9 +1,9 @@
-#include "ov004/essid_wcm.h"
-#include "processor_copy_and_fill_loops.h"
-#include "cpu_byte_fill_copy.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "wireless_connection_manager.h"
-#include "scan_parameter_edit.h"
+#include "ov004/essid.h"
+#include "mi.h"
+#include "cpu.h"
+#include "os.h"
+#include "nitro_wifi_wireless.h"
+#include "nitro_wifi.h"
 #include "access_point_list.h"
 
 WCMWork *gEssidWcmWork;

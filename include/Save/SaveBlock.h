@@ -2,7 +2,9 @@
 
 #include "System/unk_plain_types.h"
 #include "Actor/ActorSaveState.h"
-#include "Menu/browser_entry.h"
+#include "Menu/BrowserScene.h"
+#include "System/types.h"
+
 // A multi play quest's state: SaveBlock.mMultiQuestStates (low four bits), mStoredMultiQuestState and
 // MultiQuestResult.mQuestState
 #define MULTI_QUEST_STATE_NONE (-1)
@@ -200,3 +202,9 @@ static inline u8 GetBlockPlayerSex(const struct SaveBlock *saveBlock) {
 }
 
 s32 AllocSaveData(void);
+
+void RegisterBackupSyscalls(void);
+void RegisterStubSaveSyscalls(void);
+
+extern u8 gSaveFunctionName[];
+extern u8 gLoadFunctionName[];

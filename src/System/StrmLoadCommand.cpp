@@ -1,9 +1,8 @@
-#include "sound_archive_stream_player.h"
-#include "System/StrmLoadCommand.h"
-#include "System/StrmLoadQueue.h"
-#include "cache_flush_and_invalidate.h"
-#include "cpu_byte_fill_copy.h"
-#include "mutex_lock_and_unlock.h"
+#include "sound_archive.h"
+#include "System/StrmLoad.h"
+#include "dc.h"
+#include "cpu.h"
+#include "mutex.h"
 
 const s8 sStepIndexDeltas[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
 const s16 sStepSizes[90] = {

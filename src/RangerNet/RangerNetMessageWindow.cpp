@@ -1,5 +1,5 @@
-#include "RangerNet/RangerNetMessageWindow.h"
-#include "sprintf_to_buffer.h"
+#include "RangerNet/RangerNet.h"
+#include "os.h"
 #include "RangerNet/MissionDownload.h"
 #include "string.h"
 #include "RangerNet/RangerNetScene.h"

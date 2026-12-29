@@ -1,6 +1,6 @@
-#include "Field/Upper/FieldUpperPokemon.h"
+#include "Field/Upper/FieldUpper.h"
 #include "Scene/SceneIdMethods.h"
-#include "Menu/PokemonDetail.h"
+#include "Menu/FieldMenuScene.h"
 #include "sound_ids.h"
 #include "menu_parts.h"
 #include "menu_anims.h"

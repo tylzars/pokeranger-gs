@@ -1,14 +1,10 @@
-#include "socket_poll_and_ssl_setting.h"
-#include "resolver_and_address_queries.h"
-#include "thread_timed_sleep.h"
-#include "socket_ssl_setting.h"
-#include "descriptor_create_bind_connect.h"
-#include "socket_ssl_command_and_stack_startup.h"
-#include "command_packet_create.h"
-#include "command_packet_pipe_exec.h"
-#include "mutex_lock_and_unlock.h"
-#include "https_transfer_and_shutdown.h"
-#include "socket_bind_and_connect.h"
+#include "nitro_wifi_socket.h"
+#include "nitro_wifi.h"
+#include "thread.h"
+#include "socket_descriptor.h"
+#include "command_packet.h"
+#include "mutex.h"
+#include "https.h"
 
 s32 SOC_Poll(struct SOCPollFD *entries, u32 entryCount, s64 ticksLeft) {
     struct SOCPollFD *entry;

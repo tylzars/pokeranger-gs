@@ -1,4 +1,4 @@
-#include "type_match_and_register_restore.h"
+#include "msl.h"
 
 BOOL MatchEncodedTypeStrings(const u8 *throwType, const u8 *catchType, u32 *offsetOut) {
     const u8 *catchCursor;

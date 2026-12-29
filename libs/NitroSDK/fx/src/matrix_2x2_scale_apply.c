@@ -1,4 +1,4 @@
-#include "matrix_2x2_scale_apply.h"
+#include "matrix_2x2.h"
 
 void ScaleApplyMatrix2x2(MtxFx22 *src, MtxFx22 *dst, s32 xScale, s32 yScale) {
     s32 element00;

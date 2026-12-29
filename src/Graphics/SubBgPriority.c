@@ -1,4 +1,4 @@
-#include "Graphics/SubBgPriority.h"
+#include "Graphics/SubBg.h"
 
 void SetSubBg1Priority(s32 priority) {
     vu16 *reg = &reg_G2S_DB_BG1CNT;

@@ -1,7 +1,6 @@
 #include "memory_init_and_decompression_context.h"
-#include "dma_source_checks.h"
-#include "mi_dma_itcm.h"
-#include "dma_and_halfword_copy_and_fill.h"
+#include "dma.h"
+#include "itcm.h"
 
 // Starts a 32-bit card DMA transfer of size bytes from src to dest on channel dmaNo; the source address stays fixed.
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {

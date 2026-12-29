@@ -1,6 +1,6 @@
-#include "wave_data_and_bank_access.h"
-#include "cache_flush_and_invalidate.h"
-#include "sound_command_queue.h"
+#include "snd.h"
+#include "dc.h"
+#include "snd_sound.h"
 
 // Returns the number of wave data entries of waveArc.
 u32 SND_GetWaveDataCount(SNDWaveArc *waveArc) {

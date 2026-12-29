@@ -1,4 +1,4 @@
-#include "bank_instrument_iteration.h"
+#include "snd.h"
 
 u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
     u32 entry;

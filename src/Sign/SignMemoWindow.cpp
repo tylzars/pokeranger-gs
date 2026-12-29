@@ -1,4 +1,4 @@
-#include "Sign/SignMemoWindow.h"
+#include "Sign/SignMemo.h"
 
 CSignMemoWindow::CSignMemoWindow() {}
 

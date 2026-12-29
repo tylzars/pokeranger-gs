@@ -1,14 +1,9 @@
-#include "text_length_up_to_dot.h"
-#include "https_session_cache.h"
-#include "certificate_tagged_item.h"
-#include "cpu_byte_fill_copy.h"
-#include "memory_copy_fill_and_search.h"
-#include "certificate_item_check.h"
-#include "ov004/clock_date_and_time_getters.h"
-#include "certificate_authority_and_parsing.h"
-#include "wildcard_name_and_message_parse.h"
-#include "expected_records_read.h"
-#include "https_session_upkeep.h"
+#include "cps.h"
+#include "https.h"
+#include "certificate.h"
+#include "cpu.h"
+#include "msl_memory.h"
+#include "ov004/essid_packet_steps.h"
 
 s32 CompareTextWithWildcard(s8 *text, s8 *pattern) {
     s32 textPartLength;

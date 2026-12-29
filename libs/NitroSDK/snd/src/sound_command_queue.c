@@ -1,11 +1,9 @@
-#include "sound_command_queue.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "snd_work.h"
-#include "mutex_lock_and_unlock.h"
-#include "cache_flush_and_invalidate.h"
-#include "emulator_run_check.h"
+#include "snd_sound.h"
+#include "os.h"
+#include "snd.h"
+#include "mutex.h"
+#include "dc.h"
 #include "arm_fifo_messaging.h"
-#include "sound_alarm_and_shared_work_init.h"
 
 u32 sFinishedTag;
 u32 sCurrentTag;

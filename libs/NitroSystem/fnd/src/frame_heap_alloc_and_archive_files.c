@@ -1,5 +1,5 @@
-#include "frame_heap_alloc_and_archive_files.h"
-#include "mi_memory.h"
+#include "frame_heap.h"
+#include "mi.h"
 
 void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
     s32 oldHead;

@@ -1,9 +1,8 @@
-#include "Save/BackupManager.h"
-#include "card_backup_identify_and_wait.h"
 #include "Save/BackupTwoStageSave.h"
+#include "card_backup.h"
 #include "main/alloc_memory.h"
 #include "System/NitroStartUp.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 
 struct BackupRegion gSlotBackupRegions[2] = {{GetBackupSlotData, 0x4000}, {0, 1}};
 

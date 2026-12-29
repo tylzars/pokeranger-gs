@@ -1,5 +1,5 @@
 #include "Graphics/LineBase.h"
-#include "Actor/ActorEffectKinds.h"
+#include "Actor/ActorEffect.h"
 #include "System/VectorMath.h"
 
 CLineBase::CLineBase() {

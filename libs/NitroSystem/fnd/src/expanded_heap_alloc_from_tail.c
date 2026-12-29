@@ -1,5 +1,4 @@
-#include "expanded_heap_alloc_from_tail.h"
-#include "expanded_heap_used_block_split.h"
+#include "expanded_heap.h"
 
 void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment) {
     int blockSize;

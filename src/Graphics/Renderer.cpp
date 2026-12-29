@@ -1,7 +1,6 @@
-#include "Graphics/DLChainProcessorRelease.h"
-#include "g3_util.h"
-#include "geometry_rotation_and_camera_matrices.h"
-#include "g3_inlines.h"
+#include "Graphics/DLChainProcessor.h"
+#include "g3.h"
+#include "geometry_engine_reset_and_state.h"
 
 CRenderer gRenderer;
 CameraHolder gDefaultCamera;

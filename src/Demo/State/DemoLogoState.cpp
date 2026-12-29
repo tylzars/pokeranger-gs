@@ -1,11 +1,9 @@
 #include "Demo/State/DemoLogoState.h"
-#include "master_brightness_read.h"
+#include "gx.h"
 #include "System/KeyInput.h"
-#include "gx_inlines.h"
 #include "Save/BackupTwoStageSave.h"
-#include "System/TouchPanel.h"
 #include "Demo/DemoScene.h"
-#include "cache_flush_and_invalidate.h"
+#include "dc.h"
 
 CDemoLogoState::CDemoLogoState() {}
 

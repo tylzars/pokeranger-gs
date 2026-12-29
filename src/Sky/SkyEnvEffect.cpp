@@ -1,8 +1,7 @@
 #include "Sky/SkyEnvEffect.h"
-#include "Sky/SkyEnvEffectManage.h"
 #include "Sky/SkyColorFilter.h"
 #include "System/VectorMath.h"
-#include "g3_inlines.h"
+#include "g3.h"
 
 void CSkyEnvEffect::SetAlphaToMin() {
     mAlpha = 1;

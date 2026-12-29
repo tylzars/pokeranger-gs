@@ -1,7 +1,7 @@
-#include "random_state_mix.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "https_record_processing.h"
-#include "sha1_rc4_and_big_add_subtract.h"
+#include "cps.h"
+#include "os.h"
+#include "https.h"
+#include "sha1.h"
 
 void MixBytesIntoRandomState(void *bytes, u32 byteCount) {
     Hash20Context hashState;

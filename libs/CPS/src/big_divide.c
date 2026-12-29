@@ -1,10 +1,8 @@
-#include "big_divide.h"
-#include "big_integer_power_and_rc4.h"
-#include "cpu_byte_fill_copy.h"
-#include "sha1_rc4_and_big_add_subtract.h"
-#include "memory_move_and_set.h"
-#include "big_square.h"
-#include "trial_division_digits.h"
+#include "big_number.h"
+#include "cpu.h"
+#include "sha1.h"
+#include "msl_memory.h"
+#include "cps.h"
 
 void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work) {
     s32 dividendDigits;

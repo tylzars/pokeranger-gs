@@ -1,7 +1,7 @@
 #include "Sky/Script/SkyEnemyAndPlayerSyscalls.h"
 #include "Sky/Script/SkySyscalls.h"
-#include "Sky/SkyEnvEffectManage.h"
-#include "sprintf_to_buffer.h"
+#include "Sky/SkyEnvEffect.h"
+#include "os.h"
 #include "Field/Script/FieldSyscalls.h"
 #include "game_files.h"
 

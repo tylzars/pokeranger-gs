@@ -1,8 +1,8 @@
 #include "Water/WaterShotObjectManage.h"
 #include "Water/WaterContext.h"
-#include "matrix_2x2_basic.h"
+#include "matrix_2x2.h"
 #include "System/VectorMath.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "actor_anims.h"
 
 CWaterEnemyObject::CWaterEnemyObject() : mSwayAngle(0), mSwayAnglePerCall(0), mScaleFrameCount(0), mAlphaFrameCount(0) {

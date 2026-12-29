@@ -1,7 +1,5 @@
-#include "sound_heap_load_state.h"
-#include "frame_heap_create_allocate_and_free.h"
-#include "sound_heap_allocation_and_levels.h"
-#include "sound_heap_clear.h"
+#include "sound_heap.h"
+#include "frame_heap.h"
 
 s32 NNS_SndHeapLoadState(NNSSndHeap *heap, s32 level) {
     NNSSndHeapDisposeCallback callback;

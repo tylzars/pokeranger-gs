@@ -1,4 +1,4 @@
-#include "expanded_heap_used_block_split.h"
+#include "expanded_heap.h"
 
 void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
                                   u32 size, u16 direction) {

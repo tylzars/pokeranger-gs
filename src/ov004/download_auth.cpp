@@ -1,9 +1,9 @@
-#include "ov004/download_auth.h"
-#include "low_entropy_data_and_halt.h"
-#include "cpu_byte_fill_copy.h"
+#include "ov004/download.h"
+#include "os.h"
+#include "cpu.h"
 #include "ov004/network_check_thread.h"
 #include "ov004/dwc_inet.h"
-#include "error_set_and_memory_alloc.h"
+#include "error.h"
 
 struct DownloadAuthWork *gDownloadAuthWork;
 

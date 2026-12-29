@@ -1,9 +1,8 @@
-#include "character_canvas_glyph_draw.h"
-#include "count_leading_zeros.h"
+#include "character_canvas.h"
+#include "nns_g2d.h"
 #include "glyph_and_area_drawing.h"
-#include "font_file_unpack_and_char_split.h"
-#include "processor_copy_and_fill_loops.h"
-#include "font_string_width.h"
+#include "font.h"
+#include "mi.h"
 
 const u8 gObjSizes[4][4][2] = {{{0, 0}, {1, 0}, {2, 0}, {2, 0}},
                                {{0, 1}, {1, 1}, {2, 1}, {2, 1}},

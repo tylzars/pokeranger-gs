@@ -2,7 +2,7 @@
 
 #include "System/types.h"
 #include "Commu/CommuDataManager.h"
-#include "wireless_power_requests.h"
+#include "wm_wireless.h"
 
 class CCommuDataManager;
 struct CommuMenuItem {

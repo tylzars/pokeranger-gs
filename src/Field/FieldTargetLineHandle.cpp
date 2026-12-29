@@ -1,8 +1,8 @@
 #include "Field/FieldTargetLineHandle.h"
 #include "Field/State/FieldNormalState.h"
 #include "System/VectorMath.h"
-#include "fixed_vector_math.h"
-#include "fx_mtx44.h"
+#include "fixed_point.h"
+#include "fx.h"
 
 void FieldCamera::SetViewPosition(struct Vec2 position) {
     s32 boundsLeft;

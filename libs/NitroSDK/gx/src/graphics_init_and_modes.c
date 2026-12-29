@@ -1,11 +1,10 @@
-#include "graphics_init_and_modes.h"
-#include "display_and_blank_interrupts.h"
-#include "background_screen_and_character_loading.h"
-#include "low_entropy_data_and_halt.h"
-#include "dma_and_halfword_copy_and_fill.h"
-#include "graphics_hardware_startup.h"
+#include "graphics.h"
+#include "display.h"
+#include "background.h"
+#include "os.h"
+#include "dma.h"
 #include "System/OSLockId.h"
-#include "mi_memory.h"
+#include "mi.h"
 
 void NopSystemInit(void) {}
 

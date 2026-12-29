@@ -1,8 +1,6 @@
-#include "value_sync.h"
-#include "fixed_parent_command.h"
-#include "fixed_command.h"
-#include "command_table_release.h"
-#include "received_commands.h"
+#include "dwc.h"
+#include "fixed_commands.h"
+#include "command_table.h"
 
 void ReleaseSyncWork(void) {
     if (gSyncWork != 0) {

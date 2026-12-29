@@ -1,6 +1,5 @@
-#include "fixed_square_root_start.h"
-#include "fixed_divide_and_square_root.h"
-#include "fx_cp.h"
+#include "fixed_point.h"
+#include "fx.h"
 
 s32 ComputeInverseSqrt(s32 radicand) {
     s64 inverse;

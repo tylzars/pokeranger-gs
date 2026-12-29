@@ -1,5 +1,4 @@
-#include "sprintf_to_buffer.h"
-#include "formatted_text_to_buffer.h"
+#include "os.h"
 #include "System/types.h"
 
 int OS_SPrintf(char *dst, const char *fmt, ...) {

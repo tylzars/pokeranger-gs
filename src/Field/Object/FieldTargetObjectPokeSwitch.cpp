@@ -1,5 +1,5 @@
-#include "Field/Object/FieldTargetObjectClumbleFloor.h"
-#include "Field/Pokemon/FieldWildPokemonManage.h"
+#include "Field/Object/FieldTargetObject.h"
+#include "Field/Pokemon/FieldWildPokemon.h"
 #include "Commu/CommuDataManager.h"
 #include "System/VectorMath.h"
 #include "Actor/SkillEffectRecord.h"

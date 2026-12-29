@@ -1,6 +1,6 @@
 #include "Capture/CaptureComboCounter.h"
 #include "Scene/SceneIdMethods.h"
-#include "g3_inlines.h"
+#include "g3.h"
 
 void CaptureComboCounter::Update(s32 frames) {
     for (s32 i = 0; i < 3; i++) {

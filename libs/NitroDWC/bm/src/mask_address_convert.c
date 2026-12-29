@@ -1,4 +1,4 @@
-#include "mask_address_convert.h"
+#include "dwc_bm.h"
 
 void DWCi_BACKUPlConvMaskAddr(s32 mask, u8 *buf) {
     u32 maskWord;

@@ -1,6 +1,5 @@
 #include "System/Rc4Init.h"
-#include "beacon_data_decrypt.h"
-#include "beacon_scan.h"
+#include "beacon.h"
 
 void DecryptBeaconData(void *source, void *dest) {
     union {

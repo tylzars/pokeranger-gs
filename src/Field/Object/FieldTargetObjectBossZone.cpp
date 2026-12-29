@@ -1,4 +1,4 @@
-#include "Field/Object/FieldTargetObjectSwitches.h"
+#include "Field/Object/FieldTargetObject.h"
 
 CFieldTargetObjectBossZone::CFieldTargetObjectBossZone() {}
 

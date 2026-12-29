@@ -1,5 +1,5 @@
-#include "received_bytes_read.h"
-#include "cpu_byte_fill_copy.h"
+#include "cps.h"
+#include "cpu.h"
 #include "tcp_ip_stack.h"
 
 u32 ReadExactReceivedBytes(u8 *dest, s32 count, CPSSoc *connection) {

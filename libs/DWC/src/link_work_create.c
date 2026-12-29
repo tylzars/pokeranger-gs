@@ -1,8 +1,7 @@
-#include "link_work_create.h"
-#include "low_entropy_data_and_halt.h"
-#include "cpu_byte_fill_copy.h"
-#include "link_start.h"
-#include "work_size.h"
+#include "link.h"
+#include "os.h"
+#include "cpu.h"
+#include "dwc.h"
 #include "main/alloc_memory.h"
 
 void CreateLinkWork(struct SessionOpenData *openData) {

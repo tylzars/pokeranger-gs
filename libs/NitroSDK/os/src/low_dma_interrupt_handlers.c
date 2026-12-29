@@ -1,4 +1,4 @@
-#include "low_dma_interrupt_handlers.h"
+#include "os.h"
 #include "os_irqtable.h"
 
 void IrqDma0(void) {

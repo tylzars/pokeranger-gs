@@ -1,10 +1,8 @@
-#include "ov004/simple_start_status_record.h"
-#include "ov004/simple_start_protocol.h"
-#include "ov004/exp_heap_wrappers.h"
-#include "ov004/ap_store.h"
+#include "ov004/simple_start.h"
 #include "ov004/exp_heap.h"
-#include "thread_timed_sleep.h"
-#include "low_entropy_data_and_halt.h"
+#include "ov004/ap.h"
+#include "thread.h"
+#include "os.h"
 
 SimpleStartStatus *gSimpleStartStatusRecord;
 

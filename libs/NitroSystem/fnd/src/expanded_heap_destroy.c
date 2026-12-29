@@ -1,4 +1,4 @@
-#include "expanded_heap_destroy.h"
+#include "expanded_heap.h"
 
 void NNS_FndDestroyExpHeap(NNSFndHeapHandle heap) {
     NNSi_FndFinalizeHeap(heap);

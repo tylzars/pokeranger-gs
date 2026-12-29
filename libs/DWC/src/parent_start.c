@@ -1,9 +1,7 @@
-#include "parent_and_child_end.h"
-#include "parent_start.h"
-#include "wireless_status_address.h"
-#include "cache_flush_and_invalidate.h"
-#include "wireless_start_parent_request.h"
-#include "parent_start_state_callback.h"
+#include "parent.h"
+#include "wm_wireless.h"
+#include "dc.h"
+#include "wireless_start.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 void WhSetParentParamCallback(struct WirelessMessage *message) {

@@ -2,6 +2,8 @@
 
 #include "ov004/messages.h"
 #include "ov004/oam_buffers.h"
+#include "ov004/edit_keyboard.h"
+#include "mounted_archive_unmount.h"
 
 // The units of the object character memory the ranges are cut from: the first one and the one after the last.
 #define OBJ_CHAR_RANGE_FIRST_UNIT 0x300
@@ -43,15 +45,32 @@ extern "C" {
 
 ObjCharRange *CreateObjCharRange(s32 screen, s32 charCount, s32 fromFront, s32 *outStart);
 
+void DeleteObjCharRange(ObjCharRange *range);
+
+PointerStack *CreatePointerStack(u32 count);
+PointerStack *CreateFilledPointerStack(s32 count, void *buffer, s32 stride);
+
 #ifdef __cplusplus
 }
 #endif
+
+void DeletePointerStack(PointerStack *stack, ...);
+
+// One brightness fade: its task, frame counts, kind and whether it is enabled.
+typedef struct BlendBrightnessFadeSlot {
+    /* 00 */ TaskEntry *mTask;
+    /* 04 */ s16 mFrames;
+    /* 06 */ u16 mFrameCount;
+    /* 08 */ u8 mKind;
+    /* 09 */ u8 mEnabled;
+} BlendBrightnessFadeSlot;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void DeleteObjCharRange(ObjCharRange *range);
+void PushPointerStack(PointerStack *stack, void *pointer);
+void *PopPointerStack(PointerStack *stack);
 
 #ifdef __cplusplus
 }

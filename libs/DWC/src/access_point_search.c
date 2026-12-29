@@ -1,14 +1,11 @@
-#include "access_point_search.h"
-#include "access_point_error_set.h"
-#include "wireless_connection_manager.h"
-#include "access_point_phase_get.h"
-#include "search_list_make.h"
-#include "connect_test_retry_and_config.h"
-#include "socket_config.h"
+#include "access_point.h"
+#include "nitro_wifi_wireless.h"
+#include "search_list.h"
+#include "connect_test.h"
+#include "socket.h"
 #include "http_buffer_result_and_network_check.h"
-#include "access_point_manager.h"
-#include "close_network.h"
-#include "search_around.h"
+#include "dwc.h"
+#include "search.h"
 
 u8 DWCi_AC_Start(void) {
     u32 linkPhase;

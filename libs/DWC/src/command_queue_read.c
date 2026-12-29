@@ -1,5 +1,5 @@
-#include "command_queue_read.h"
-#include "cpu_byte_fill_copy.h"
+#include "command_queue.h"
+#include "cpu.h"
 #include "transfer_send_states.h"
 
 struct SendItem *GetNextQueueItem(struct SendQueue *queue) {

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Field/Party/FieldFollowTrail.h"
-#include "Capture/Assist/CapturePartyAssistHits.h"
+#include "Capture/Assist/CapturePartyAssist.h"
 
 class CActorEffect;
 #include "Message/TextFont.h"

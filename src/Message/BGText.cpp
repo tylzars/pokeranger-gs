@@ -1,11 +1,10 @@
-#include "Message/BGText.h"
-#include "font_string_width_call.h"
-#include "character_canvas_background_init.h"
-#include "screen_to_character_mapping.h"
-#include "Message/OBJText.h"
 #include "Message/MessagePrinter.h"
-#include "gx_inlines.h"
-#include "processor_copy_and_fill_loops.h"
+#include "font.h"
+#include "character_canvas.h"
+#include "screen.h"
+#include "Message/OBJText.h"
+#include "gx.h"
+#include "mi.h"
 
 CBGText::CBGText() : mBg(8) {}
 

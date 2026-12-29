@@ -1,10 +1,8 @@
-#include "card_removal_handling.h"
-#include "shared_lock_init.h"
-#include "low_entropy_data_and_halt.h"
-#include "dma_and_halfword_copy_and_fill.h"
+#include "card.h"
+#include "os.h"
+#include "dma.h"
 #include "arm_fifo_messaging.h"
-#include "power_force_off.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "power.h"
 
 void CARD_TerminateForPulledOut(void) {
     int doit = 1;

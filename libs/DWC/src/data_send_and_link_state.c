@@ -1,9 +1,9 @@
-#include "wireless_set_mp_data_request.h"
-#include "data_send_and_link_state.h"
-#include "cache_flush_and_invalidate.h"
-#include "mac_address_getter.h"
+#include "wm_wireless.h"
+#include "dwc.h"
+#include "dc.h"
+#include "os.h"
 #include "Commu/Wireless/WvrStartUp.h"
-#include "parent_and_child_end.h"
+#include "parent.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 s32 WhSendData(void *data, u16 size, s32 port, void *sendCallback) {

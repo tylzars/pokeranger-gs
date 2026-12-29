@@ -1,6 +1,5 @@
-#include "os_spinlock.h"
-#include "shared_lock_init.h"
-#include "lock_word_try_lock.h"
+#include "os.h"
+#include "lock_word.h"
 
 s32 OSi_DoLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOOL disableFiq) {
     s32 previousFlag = OSi_DoTryLockByWord(lockID, lockp, ctrlFuncp, disableFiq);

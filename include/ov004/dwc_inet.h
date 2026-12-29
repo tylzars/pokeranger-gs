@@ -1,7 +1,7 @@
 #pragma once
 
-#include "ov004/ap_info.h"
-#include "memory_free_and_internet_init.h"
+#include "ov004/ap.h"
+#include "dwc_bm.h"
 #include "server_time_and_service_locator.h"
 
 #ifdef __cplusplus

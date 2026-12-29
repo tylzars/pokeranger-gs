@@ -1,8 +1,8 @@
 #include "Capture/Upper/CaptureUpperNormalScreenRows.h"
 #include "Capture/Upper/CaptureUpperPokemonScreen.h"
 #include "Sky/Upper/SkyUpperEventFlight.h"
-#include "background_screen_and_character_addresses.h"
-#include "gx_blend_planes.h"
+#include "background.h"
+#include "gx.h"
 
 CSkyUpper::CSkyUpper() : mScreen(NULL) {
     mScreenKind = SKY_UPPER_SCREEN_NONE;

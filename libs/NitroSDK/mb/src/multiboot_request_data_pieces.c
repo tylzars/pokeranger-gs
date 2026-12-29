@@ -1,6 +1,6 @@
 #include "multiboot_request_data_pieces.h"
-#include "cpu_byte_fill_copy.h"
-#include "multiboot_task_set_and_piece_buffers.h"
+#include "cpu.h"
+#include "multiboot_task.h"
 
 u8 *MBi_SetRecvBufferFromChild(u8 *bytes, struct ChildMessage *message, u32 child) {
     u8 *result;

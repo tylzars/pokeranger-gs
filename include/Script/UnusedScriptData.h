@@ -1,6 +1,7 @@
 #pragma once
 
 #include "System/types.h"
+#include "Save/BackupBase.h"
 
 class UnusedScriptData {
 public:
@@ -14,3 +15,6 @@ s32 NopPage2Syscall2(void);
 s32 NopPage2Syscall3(void);
 void InitScripts(void *unusedArg);
 extern s32 (*gSyscallPage2[5])(void);
+
+struct BackupScript;
+struct BackupScript *GetBackupScript(void);

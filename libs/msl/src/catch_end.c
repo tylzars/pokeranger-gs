@@ -1,4 +1,4 @@
-#include "catch_end.h"
+#include "catch.h"
 
 void __end__catch(struct CatchRecord *record) {
     void (*destructor)(void *object, s32 mode);

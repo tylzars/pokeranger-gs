@@ -1,9 +1,8 @@
-#include "parent_start_state_callback.h"
-#include "wireless_scan_and_connect.h"
-#include "memory_copy_fill_and_search.h"
-#include "session_connection_wait.h"
-#include "parent_mp_start.h"
-#include "data_send_and_link_state.h"
+#include "parent.h"
+#include "wm_wireless.h"
+#include "msl_memory.h"
+#include "session.h"
+#include "dwc.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 void WhStartParentCallbackTwin(struct WirelessMessage *message) {

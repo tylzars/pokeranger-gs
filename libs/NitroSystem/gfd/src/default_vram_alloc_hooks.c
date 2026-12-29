@@ -1,4 +1,4 @@
-#include "default_vram_alloc_hooks.h"
+#include "default_vram.h"
 
 u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *archive, u32 index) {
     ArchiveBlock *fatData;

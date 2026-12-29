@@ -1,4 +1,4 @@
-#include "raw_clock_commands_and_day_count.h"
+#include "rtc.h"
 #include "time_to_seconds.h"
 #include "arm_fifo_messaging.h"
 

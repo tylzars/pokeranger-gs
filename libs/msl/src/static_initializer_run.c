@@ -1,5 +1,4 @@
-#include "static_initializer_run.h"
-#include "global_object_destructor_registration.h"
+#include "msl.h"
 
 void __call_static_initializers(void) {
     void (**initializer)(void);

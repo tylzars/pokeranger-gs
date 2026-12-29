@@ -1,5 +1,5 @@
-#include "packet_scramble.h"
-#include "tick_count_and_alarm_timer.h"
+#include "packet.h"
+#include "tick.h"
 
 s32 MakeScrambleSeed(void) {
     u16 lineCount = reg_GX_VCOUNT;

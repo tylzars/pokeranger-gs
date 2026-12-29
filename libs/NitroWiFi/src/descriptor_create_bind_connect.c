@@ -1,6 +1,5 @@
-#include "descriptor_create_bind_connect.h"
-#include "socket_bind_and_connect.h"
-#include "socket_list_unregister.h"
+#include "socket_descriptor.h"
+#include "nitro_wifi_socket.h"
 
 SOCLSocket *SOCLiSocketList;
 SOCLSocket *SOCLiSocketListTrash;

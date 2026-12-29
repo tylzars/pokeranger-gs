@@ -1,6 +1,6 @@
-#include "command_queue_write.h"
-#include "cpu_byte_fill_copy.h"
-#include "command_handlers_and_sizes.h"
+#include "command_queue.h"
+#include "cpu.h"
+#include "command.h"
 
 struct SendItem *FindFreeQueueItem(struct SendQueue *queue) {
     s32 i;

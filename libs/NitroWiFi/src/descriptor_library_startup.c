@@ -1,5 +1,5 @@
-#include "descriptor_library_startup.h"
-#include "socket_library_startup.h"
+#include "socket_descriptor.h"
+#include "nitro_wifi_socket.h"
 
 struct SocketLibraryWork gSocketLibraryWork;
 

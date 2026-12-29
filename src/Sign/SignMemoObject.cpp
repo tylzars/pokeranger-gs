@@ -1,5 +1,5 @@
-#include "Sign/SignMemoStates.h"
-#include "g3_inlines.h"
+#include "Sign/SignMemo.h"
+#include "g3.h"
 
 CSignMemoObject::CSignMemoObject() {
     mScale = FIXED12_UNIT;

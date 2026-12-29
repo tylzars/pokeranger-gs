@@ -1,10 +1,9 @@
-#include "work_create.h"
-#include "command_handlers_and_sizes.h"
-#include "cpu_byte_fill_copy.h"
-#include "command_queue_init.h"
+#include "dwc.h"
+#include "command.h"
+#include "cpu.h"
+#include "command_queue.h"
 #include "main/alloc_memory.h"
-#include "session_connection_wait.h"
-#include "end_request_and_transfer_error.h"
+#include "session.h"
 
 s32 LoopForever(s32 unused) {
     while (TRUE) {

@@ -1,7 +1,7 @@
 #include "sync_player_data_and_parent_parameter.h"
-#include "cpu_byte_fill_copy.h"
-#include "parent_start.h"
-#include "value_sync.h"
+#include "cpu.h"
+#include "parent.h"
+#include "dwc.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 void ReceiveSyncPlayerData(s32 aid, s32 size, u8 *data) {

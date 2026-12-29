@@ -1,6 +1,6 @@
 #include "Field/State/FieldToSceneStates.h"
 #include "Param/ParamRows.h"
-#include "sprintf_to_buffer.h"
+#include "os.h"
 
 CFieldChapterJumpState gFieldChapterJumpState;
 

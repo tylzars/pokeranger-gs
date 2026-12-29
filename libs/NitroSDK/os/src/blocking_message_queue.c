@@ -1,6 +1,5 @@
-#include "blocking_message_queue.h"
-#include "thread_join_sleep_and_wake.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "os.h"
+#include "thread.h"
 
 // Appends message at the end of the queue and wakes the receivers. When it is full, waits for room if bit 0 of flags is
 // set, else returns 0.

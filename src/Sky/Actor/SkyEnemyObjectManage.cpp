@@ -1,8 +1,8 @@
-#include "Sky/Actor/SkyEnemyObjectManage.h"
-#include "Sky/SkyEnvEffectManage.h"
+#include "Sky/Actor/SkyEnemyObject.h"
+#include "Sky/SkyEnvEffect.h"
 #include "Sky/SkyColorFilter.h"
 #include "Sky/Script/SkyEnemyAndPlayerSyscalls.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
 

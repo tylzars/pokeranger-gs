@@ -1,5 +1,5 @@
-#include "mic.h"
-#include "clock_library_init.h"
+#include "spi.h"
+#include "clock.h"
 
 // Waits while a request is still pending (spins on gClockRequest.busy).
 // clang-format off

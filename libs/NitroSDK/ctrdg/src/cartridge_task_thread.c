@@ -1,8 +1,7 @@
-#include "cartridge_task_thread.h"
-#include "thread_create_and_exit.h"
-#include "thread_join_sleep_and_wake.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "cpu_byte_fill_copy.h"
+#include "cartridge.h"
+#include "thread.h"
+#include "os.h"
+#include "cpu.h"
 
 CTRDGGlobal gCtrdgGlobal;
 u8 gCtrdgThreadStack[0x400];

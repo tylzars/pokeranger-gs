@@ -1,4 +1,4 @@
-#include "arena_bounds_setters.h"
+#include "arena.h"
 
 void OS_SetArenaHi(OSArenaId id, void *newHi) {
     SYSTEM_WORK_PTR->mArenaInfo.hi[id] = newHi;

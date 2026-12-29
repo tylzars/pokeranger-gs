@@ -1,5 +1,5 @@
-#include "scan_start.h"
-#include "wireless_connection_manager.h"
+#include "scan.h"
+#include "nitro_wifi_wireless.h"
 
 const u32 gWcmChannelOptions[13] = {0x8002, 0x8004, 0x8008, 0x8010, 0x8020, 0x8040, 0x8080,
                                     0x8100, 0x8200, 0x8400, 0x8800, 0x9000, 0xa000};

@@ -132,3 +132,7 @@ s32 SetSubBg1Control(BgControl *bgControl, struct BgControlParams *params);
 s32 SetSubBg2Control(BgControl *bgControl, struct BgControlParams *params);
 s32 SetSubBg3Control(BgControl *bgControl, struct BgControlParams *params);
 void UploadBgFilesExtPalette(struct BgFilesView *files, s32 srcOffset, s32 size);
+
+class CNCGRFile;
+
+class CNCLRFile;

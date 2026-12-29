@@ -1,4 +1,4 @@
-#include "text_length_up_to_dot.h"
+#include "cps.h"
 
 s32 GetTextLengthUpToDot(const s8 *text) {
     const s8 *start = text;

@@ -1,5 +1,4 @@
-#include "wireless_initialize_request.h"
-#include "wireless_command_messaging.h"
+#include "wm_wireless.h"
 
 s32 WM_Initialize(void *workBuffer, WirelessMessageCallback callback, u16 dmaNo) {
     return SendWmInitializeRequest(workBuffer, callback, dmaNo, 0);

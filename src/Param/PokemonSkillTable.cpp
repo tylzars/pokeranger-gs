@@ -1,4 +1,4 @@
-#include "Param/CapturePokemonTable.h"
+#include "Param/PartnerListTable.h"
 #include "System/BinaryFileLoadManage.h"
 #include "game_files.h"
 

@@ -1,9 +1,8 @@
-#include "Menu/MessageBannerSlideUpdate.h"
 #include "Menu/MessageBanner.h"
 #include "System/SoundManager.h"
-#include "background_screen_and_character_addresses.h"
+#include "background.h"
 #include "sound_ids.h"
-#include "gx_blend_planes.h"
+#include "gx.h"
 
 static inline BOOL IsLoadStateLoaded(s32 loadState) {
     return loadState == FILE_LOAD_LOADED;

@@ -1,4 +1,4 @@
-#include "animation_controller_reset_and_bind.h"
+#include "animation.h"
 
 s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *animCtrl) {
     if (((animCtrl->mSpeed > 0) ^ animCtrl->mReverse) != 0) {

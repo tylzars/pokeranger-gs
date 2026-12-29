@@ -1,6 +1,6 @@
 #include "Field/Map/MapPlacementDataLayerEventRect.h"
 #include "System/NitroStartUp.h"
-#include "cpu_byte_fill_copy.h"
+#include "cpu.h"
 #include "main/alloc_memory.h"
 
 BOOL CMapPlacementDataLayerEventRect::LoadData(u8 *data) {

@@ -1,6 +1,5 @@
-#include "nintendo_ssid_check.h"
-#include "string_concatenate_and_compare.h"
-#include "shop_and_usb_access_point_keys.h"
+#include "dwc.h"
+#include "msl_string.h"
 
 s32 DWCi_AC_CheckNintendoSSID(WMBssDesc *bssdesc) {
     ACWORK *work;

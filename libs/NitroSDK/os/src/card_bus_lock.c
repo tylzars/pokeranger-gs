@@ -1,7 +1,5 @@
-#include "card_bus_lock.h"
-#include "lock_word_lock.h"
-#include "lock_word_unlock.h"
-#include "card_bus_ownership.h"
+#include "card_bus.h"
+#include "lock_word.h"
 
 s32 OS_LockCard(u16 lockID) {
     return OS_LockByWord(lockID, OS_CARD_LOCK, OSi_AllocateCardBus);

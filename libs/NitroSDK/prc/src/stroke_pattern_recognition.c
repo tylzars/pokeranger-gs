@@ -1,7 +1,7 @@
-#include "stroke_pattern_recognition.h"
+#include "stroke.h"
 #include "pattern_database_and_input_init.h"
 #include "input_pattern_build.h"
-#include "fixed_arctangent.h"
+#include "fixed_point.h"
 
 s32 RecognizeStrokePattern(struct PrototypeEntry **entries, s32 *scores, s32 resultCount, void *workBuffer,
                            struct PatternData *input, struct PrototypePatternSet *patternSet, s32 kindMask,

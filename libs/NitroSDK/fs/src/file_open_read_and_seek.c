@@ -1,5 +1,5 @@
-#include "file_open_close_and_wait.h"
-#include "rom_archive_init_and_callbacks.h"
+#include "file.h"
+#include "rom.h"
 
 int is_init;
 

@@ -2,8 +2,8 @@
 
 #include "System/types.h"
 #include "animation_sequence_by_index.h"
-#include "animation_controller_tick.h"
-#include "srt_control_setters.h"
+#include "animation.h"
+#include "srt_control.h"
 
 struct NNSG2dCellAnimation;
 
@@ -40,6 +40,10 @@ void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *ctrl);
 void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *cellAnim);
 void NNS_G2dInitCellAnimation(struct NNSG2dCellAnimation *cellAnim, NNSG2dAnimSequenceData *animSeq,
                               NNSG2dCellDataBank *cellDataBank);
+
+void NNS_G2dSetCellAnimationSequence(struct NNSG2dCellAnimation *cellAnim, NNSG2dAnimSequenceData *animSeq);
+
+void NNS_G2dTickCellAnimation(struct NNSG2dCellAnimation *cellAnim, s32 frames);
 
 #ifdef __cplusplus
 }

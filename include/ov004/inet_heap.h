@@ -1,7 +1,7 @@
 #pragma once
 
-#include "access_point_config.h"
-#include "internet_connect_reset.h"
+#include "access_point.h"
+#include "internet.h"
 
 struct WCMWork;
 struct SOCConfig;

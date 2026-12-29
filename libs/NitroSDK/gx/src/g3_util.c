@@ -1,6 +1,6 @@
-#include "g3_util.h"
-#include "fx_mtx44.h"
-#include "geometry_matrix_commands.h"
+#include "g3.h"
+#include "fx.h"
+#include "geometry_engine_reset_and_state.h"
 #include "System/registers.h"
 
 // Builds an orthographic projection matrix from the six edge values, scaled by scaleW. With draw nonzero it sets the

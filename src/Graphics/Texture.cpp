@@ -1,10 +1,9 @@
 #include "Graphics/OamBuffer.h"
-#include "vram_transfer_task_register_and_run.h"
-#include "texture_load_state.h"
-#include "low_entropy_data_and_halt.h"
-#include "cache_flush_and_invalidate.h"
-#include "linked_texture_vram_manager.h"
-#include "vram_transfer_queue.h"
+#include "vram_transfer.h"
+#include "texture.h"
+#include "os.h"
+#include "dc.h"
+#include "linked_vram_manager.h"
 
 void CTextureBase::SetCharData(NNSG2dCharacterData *charData, s32 unused) {
     u8 *size;

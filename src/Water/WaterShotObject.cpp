@@ -1,7 +1,7 @@
 #include "Water/WaterShotObjectManage.h"
-#include "fixed_vector_math.h"
+#include "fixed_point.h"
 #include "Water/WaterContext.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
 

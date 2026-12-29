@@ -1,9 +1,6 @@
-#include "multiboot_beacon_and_game_info.h"
-#include "processor_copy_and_fill_loops.h"
-#include "file_open_close_and_wait.h"
-#include "file_read.h"
-#include "multiboot_game_info_member.h"
-#include "mi_memory.h"
+#include "multiboot.h"
+#include "mi.h"
+#include "file.h"
 
 void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record) {
     u32 charFailed;

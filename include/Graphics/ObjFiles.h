@@ -1,8 +1,10 @@
 #pragma once
 
-#include "matrix_2x2_scale_apply.h"
+#include "matrix_2x2.h"
+#include "System/types.h"
+
 struct ObjFiles;
-#include "cell_to_oam.h"
+#include "cell.h"
 #include "System/UncompStream.h"
 #include "Graphics/BgFiles.h"
 
@@ -105,3 +107,5 @@ struct ObjFiles {
 
 void LoadBinaryFile(void *file, s32 fileId);
 BOOL RemapOamCharNames(s32 mappingMode, s32 objCharMode, GXOamAttr *oams, s32 oamCount);
+
+s32 CallAndComplement(void (*func)(void));

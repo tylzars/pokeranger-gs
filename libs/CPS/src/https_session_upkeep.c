@@ -1,5 +1,5 @@
-#include "https_session_upkeep.h"
-#include "cpu_byte_fill_copy.h"
+#include "https.h"
+#include "cpu.h"
 
 void CPSi_SslCleanup(void) {
     void *table;

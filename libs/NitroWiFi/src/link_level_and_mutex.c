@@ -1,9 +1,8 @@
-#include "link_level_and_mutex.h"
-#include "thread_join_sleep_and_wake.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "system_work_get.h"
-#include "interrupt_handler.h"
-#include "close_network.h"
+#include "nitro_wifi.h"
+#include "thread.h"
+#include "os.h"
+#include "itcm.h"
+#include "dwc.h"
 
 u8 gWcmRssiIndex;
 u8 gWcmRssi[16];

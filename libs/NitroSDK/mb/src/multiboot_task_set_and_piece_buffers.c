@@ -1,10 +1,9 @@
-#include "multiboot_task_set_and_piece_buffers.h"
-#include "thread_join_sleep_and_wake.h"
-#include "thread_priority.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "multiboot_cache_and_task_info.h"
-#include "cpu_byte_fill_copy.h"
-#include "multiboot_parent_control.h"
+#include "multiboot_task.h"
+#include "thread.h"
+#include "os.h"
+#include "multiboot_cache.h"
+#include "cpu.h"
+#include "multiboot_parent.h"
 
 void MBi_SetTask(WorkerTask *task, void *run, void *done, s32 priority) {
     WorkerQueue *workerQueue;

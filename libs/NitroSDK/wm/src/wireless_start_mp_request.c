@@ -1,7 +1,5 @@
-#include "wireless_start_mp_request.h"
-#include "wireless_start_mp_core.h"
-#include "mi_memory.h"
-#include "wireless_start_mp_ex_request.h"
+#include "wireless_start.h"
+#include "mi.h"
 
 int WM_StartMP(WirelessMessageCallback cb, u32 recvBuf, u32 recvBufSize, u32 sendBuf, u16 sendBufSize,
                u16 mpFrequency) {

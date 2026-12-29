@@ -1,7 +1,7 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/Pokemon/RunCapturePokemonSyscall.h"
 #include "Capture/CaptureCommandManage.h"
-#include "Capture/Player/CaptureStylerLine.h"
+#include "Capture/Player/CaptureStyler.h"
 #include "Capture/Player/CapturePlayer.h"
 #include "EnvEffect/EnvEffectManage.h"
 

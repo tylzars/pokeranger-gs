@@ -1,12 +1,8 @@
-#include "socket_cleanup.h"
-#include "thread_timed_sleep.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "socket_ssl_command_and_stack_startup.h"
+#include "nitro_wifi_socket.h"
+#include "thread.h"
+#include "os.h"
 #include "tcp_ip_stack.h"
-#include "socket_close.h"
-#include "socket_close_callback.h"
-#include "calm_down_and_resolve.h"
-#include "socket_library_startup.h"
+#include "nitro_wifi.h"
 
 void SOCLi_TrashSocket(void) {
     u32 interruptState = OS_DisableInterrupts();

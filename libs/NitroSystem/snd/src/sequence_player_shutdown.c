@@ -1,6 +1,6 @@
-#include "sequence_player_shutdown.h"
-#include "sound_handle_init_and_count.h"
-#include "sound_player_init.h"
+#include "sequence_player.h"
+#include "sound_handle.h"
+#include "sound_player.h"
 
 void ShutdownPlayer(NNSSndSeqPlayer *seq) {
     NNSSndPlayer *playerSlot;

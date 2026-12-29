@@ -1,5 +1,4 @@
-#include "ov004/essid_alloc_calls.h"
-#include "ov004/essid_wifi_session.h"
+#include "ov004/essid.h"
 
 #pragma thumb on
 

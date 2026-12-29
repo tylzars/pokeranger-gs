@@ -1,4 +1,4 @@
-#include "sound_player_init.h"
+#include "sound_player.h"
 
 NNSFndList sPrioList;
 

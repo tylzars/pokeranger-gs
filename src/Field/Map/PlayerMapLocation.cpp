@@ -1,11 +1,9 @@
 #include "Scene/SceneIdMethods.h"
-#include "command_list_polygon_commands.h"
-#include "command_list_vertex_commands.h"
-#include "command_list_matrix_pop.h"
-#include "g3_inlines.h"
-#include "mi_dma_itcm.h"
-#include "cache_flush_and_invalidate.h"
-#include "texture_palette_and_clear_image.h"
+#include "command_list.h"
+#include "g3.h"
+#include "itcm.h"
+#include "dc.h"
+#include "texture.h"
 
 CPlayerMapLocation::CPlayerMapLocation() {
     ResetMapLocation();

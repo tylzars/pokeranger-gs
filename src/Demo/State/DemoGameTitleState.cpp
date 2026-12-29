@@ -1,4 +1,4 @@
-#include "gx_inlines.h"
+#include "gx.h"
 #include "Demo/State/DemoMenuStates.h"
 #include "Scene/scene_ids.h"
 #include "sound_ids.h"

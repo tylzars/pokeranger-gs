@@ -1,12 +1,9 @@
-#include "ov004/aoss_done_release.h"
+#include "ov004/aoss.h"
 #include "ov004/blend_brightness_fade.h"
-#include "ov004/dispcnt_window.h"
 #include "ov004/application.h"
-#include "ov004/aoss_done.h"
-#include "ov004/connect_message.h"
+#include "ov004/connect.h"
 #include "ov004/text_canvas.h"
-#include "ov004/sub_screen_message.h"
-#include "gx_inlines.h"
+#include "gx.h"
 
 void UpdateAossDoneRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {

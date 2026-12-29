@@ -4,7 +4,7 @@
 #include "Actor/Mover.h"
 
 #include "Graphics/ObjFiles.h"
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
 
 struct ScriptBlock;
 struct LoadedMessageFile;

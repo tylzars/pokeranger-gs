@@ -1,8 +1,6 @@
-#include "netmask_and_dns.h"
-#include "address_convert.h"
-#include "access_point_type_convert.h"
-#include "descriptor_host_and_resolver.h"
-#include "nintendo_ssid_check.h"
+#include "dwc.h"
+#include "access_point.h"
+#include "socket_descriptor.h"
 
 s32 ConvNetMask(s32 prefixLength) {
     s32 shiftCount;

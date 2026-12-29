@@ -1,6 +1,6 @@
-#include "sound_archive_info_and_file_lookup.h"
-#include "file_read.h"
-#include "fs_file_seek.h"
+#include "sound_archive.h"
+#include "file.h"
+#include "fs.h"
 
 NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo) {
     NNSSndArc *arc = sCurrent;

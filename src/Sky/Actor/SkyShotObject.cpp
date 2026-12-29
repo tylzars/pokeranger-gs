@@ -1,6 +1,6 @@
 #include "Sky/Actor/SkyShotObject.h"
-#include "vector_multiply_add_and_distance.h"
-#include "fx_mtx44.h"
+#include "vector.h"
+#include "fx.h"
 #include "Sky/Script/SkySyscalls.h"
 
 CSkyShotObject::CSkyShotObject() {}

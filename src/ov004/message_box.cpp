@@ -1,14 +1,14 @@
 #include "ov004/message_box.h"
 #include "ov004/exp_heap.h"
-#include "ov004/dispcnt_window.h"
-#include "ov004/menu_pair_loading.h"
-#include "ov004/main_start_quit.h"
+#include "ov004/blend_brightness_fade.h"
+#include "ov004/menu_pair.h"
+#include "ov004/top_menu.h"
 #include "ov004/edit.h"
 #include "ov004/nce_oam.h"
 #include "ov004/text_canvas.h"
 #include "ov004/tasks.h"
-#include "background_screen_and_character_addresses.h"
-#include "display_blend_affine_setup.h"
+#include "background.h"
+#include "display.h"
 
 const u16 gMessageBoxWindowRect[4] = {4, 0x1d, 0xfc, 0x44};
 const struct MessageBoxKeyResult gMessageBoxKeyResults[5] = {

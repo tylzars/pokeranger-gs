@@ -1,7 +1,6 @@
-#include "Menu/Menu.h"
-#include "cache_flush_and_invalidate.h"
 #include "Menu/MenuFile.h"
-#include "processor_copy_and_fill_loops.h"
+#include "dc.h"
+#include "mi.h"
 #include "game_files.h"
 
 s32 gLocalizedObjSourceIds[77] = {

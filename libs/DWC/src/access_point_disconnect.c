@@ -1,13 +1,9 @@
-#include "access_point_disconnect.h"
-#include "cpu_byte_fill_copy.h"
-#include "shop_and_usb_access_point_keys.h"
-#include "nintendo_ssid_check.h"
-#include "close_network.h"
-#include "wireless_connection_manager.h"
-#include "access_point_error_set.h"
+#include "access_point.h"
+#include "cpu.h"
+#include "dwc.h"
+#include "nitro_wifi_wireless.h"
 #include "http_buffer_result_and_network_check.h"
-#include "socket_api_cleanup.h"
-#include "access_point_manager.h"
+#include "socket.h"
 
 u32 FillApWepKey(struct ACWORK *work, u32 type, WCMWepDesc *wepKey) {
     DWCMemPage *userInfo;

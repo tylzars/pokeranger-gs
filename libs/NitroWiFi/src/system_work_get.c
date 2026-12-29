@@ -1,5 +1,4 @@
-#include "system_work_get.h"
-#include "scan_parameter_edit.h"
+#include "nitro_wifi.h"
 
 WCMWork *WCMi_GetSystemWork(void) {
     return gWcmWork;

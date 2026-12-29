@@ -1,7 +1,7 @@
-#include "indication_and_port_callbacks.h"
-#include "radio_indication_callback.h"
-#include "wireless_initialize_request.h"
-#include "parent_and_child_end.h"
+#include "wm.h"
+#include "dwc.h"
+#include "wm_wireless.h"
+#include "parent.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 s32 WhStartInitialize(void) {

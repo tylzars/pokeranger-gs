@@ -1,5 +1,5 @@
-#include "descriptor_host_and_resolver.h"
-#include "resolver_and_address_queries.h"
+#include "socket_descriptor.h"
+#include "nitro_wifi.h"
 
 u32 SOC_GetHostID(void) {
     return SwapEndian32(SOCL_GetHostID());

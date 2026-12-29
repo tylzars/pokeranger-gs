@@ -1,7 +1,6 @@
-#include "card_bus_lock.h"
-#include "card_backup_lock.h"
-#include "card_locks_init_and_backup_identify.h"
-#include "card_backup_identify_and_wait.h"
+#include "card_bus.h"
+#include "card_backup.h"
+#include "card.h"
 
 // Returns 1 when no transfer is running.
 int CARDi_TryWaitAsync(void) {

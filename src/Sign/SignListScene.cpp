@@ -1,10 +1,8 @@
-#include "vram_transfer_task_register_and_run.h"
-#include "Sign/SignMemoScene.h"
-#include "Sign/SignMemoStates.h"
+#include "vram_transfer.h"
+#include "Sign/SignMemo.h"
 #include "sound_ids.h"
-#include "cache_flush_and_invalidate.h"
+#include "dc.h"
 #include "game_files.h"
-#include "vram_transfer_queue.h"
 
 void CSignMemoWindow::LoadIcon(s32 charOffset, s32 paletteNo, s32 signIndex) {
     s32 pokemonId;

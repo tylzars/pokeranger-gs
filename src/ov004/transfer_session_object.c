@@ -1,12 +1,11 @@
-#include "ov004/transfer_session_object.h"
+#include "ov004/transfer.h"
 #include "ov004/application.h"
-#include "ov004/transfer_session.h"
 #include "ov004/exp_heap.h"
 #include "ov004/tasks.h"
-#include "ov004/main_start_quit.h"
-#include "mi_memory.h"
-#include "low_entropy_data_and_halt.h"
-#include "ov004/wifi_messages.h"
+#include "ov004/top_menu.h"
+#include "mi.h"
+#include "os.h"
+#include "ov004/wifi.h"
 
 TransferParams gTransferParams = {
     "dwc:/move/child.srl", NULL, NULL, "dwc:/move/banner.char", "dwc:/move/banner.plt", 345, 0,

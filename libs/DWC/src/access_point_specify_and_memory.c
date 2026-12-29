@@ -1,13 +1,8 @@
-#include "access_point_specify_and_memory.h"
-#include "access_point_phase_get.h"
-#include "cpu_byte_fill_copy.h"
-#include "processor_copy_and_fill_loops.h"
+#include "access_point.h"
+#include "cpu.h"
+#include "mi.h"
 #include "ov004/inet_heap.h"
-#include "access_point_state.h"
-#include "close_network.h"
-#include "access_point_manager.h"
-#include "access_point_disconnect.h"
-#include "nintendo_ssid_check.h"
+#include "dwc.h"
 
 BOOL DWC_AC_Destroy(void) {
     u8 phase;

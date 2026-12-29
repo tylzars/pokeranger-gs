@@ -1,8 +1,6 @@
 #include "System/NitroStartUp.h"
-#include "expanded_heap_create_and_recycle.h"
-#include "expanded_heap_destroy.h"
-#include "expanded_heap_block_allocation.h"
-#include "heap_expanded_allocator.h"
+#include "expanded_heap.h"
+#include "heap_frame_allocator.h"
 
 CHeap::CHeap() : mHeapHandle(NULL) {}
 

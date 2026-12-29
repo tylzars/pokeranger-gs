@@ -1,4 +1,4 @@
-#include "Graphics/MainBgMosaic.h"
+#include "Graphics/BgPriority.h"
 #include "System/registers.h"
 
 void SetMainBg3Mosaic(s32 enabled) {

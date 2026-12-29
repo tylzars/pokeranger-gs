@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Sky/Script/SkyTriggerAndMessageSyscalls.h"
-#include "Sky/Actor/SkyPlayerControl.h"
-#include "Commu/Capture/CommuCaptureContext.h"
+#include "Sky/Actor/SkyPlayer.h"
+#include "Commu/Capture/CommuCapture.h"
 
 class CSkyContext;
 struct SkyScriptPlayer;

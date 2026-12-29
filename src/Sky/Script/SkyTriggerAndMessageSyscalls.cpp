@@ -1,11 +1,11 @@
 #include "Sky/Script/SkyEnemyAndPlayerSyscalls.h"
 #include "Sky/Script/SkyTriggerAndMessageSyscalls.h"
-#include "Sky/State/SkyCaptureState.h"
-#include "Script/SkillAndSaveSyscalls.h"
+#include "Sky/State/state_SkyCapture.h"
+#include "Script/SkillAnd.h"
 #include "Sky/SkyColorFilter.h"
-#include "Sky/SkyCaptureContext.h"
+#include "Sky/SkyCapture.h"
 #include "Script/MessageSyscalls.h"
-#include "gx_inlines.h"
+#include "gx.h"
 #include "game_files.h"
 
 s32 SetSkyPlayerMapPositionSyscall(SetSkyPlayerMapPositionSyscallArgs *args) {

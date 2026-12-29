@@ -1,14 +1,13 @@
-#include "g3_inlines.h"
+#include "g3.h"
 #include "EnvEffect/EnvEffectAnims.h"
-#include "mi_dma_itcm.h"
-#include "Graphics/DLChainProcessorRelease.h"
+#include "itcm.h"
+#include "Graphics/DLChainProcessor.h"
 #include "EnvEffect/EnvEffectRoar.h"
-#include "command_list_vertex_commands.h"
-#include "command_list_polygon_commands.h"
+#include "command_list.h"
 #include "EnvEffect/EnvEffectMorpthPrimTri.h"
-#include "fx_mtx44.h"
+#include "fx.h"
 #include "main/alloc_memory.h"
-#include "texture_palette_and_clear_image.h"
+#include "texture.h"
 // The state of CEnvEffectMorpthPrimTri; the NO_FADE pair runs when the effect does not fade
 #define MORPTH_STATE_FADING_IN 0
 #define MORPTH_STATE_SHOWN 1

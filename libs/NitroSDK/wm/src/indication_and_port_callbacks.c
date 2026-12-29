@@ -1,11 +1,9 @@
-#include "indication_and_port_callbacks.h"
-#include "cache_flush_and_invalidate.h"
-#include "wireless_command_messaging.h"
-#include "mac_address_getter.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "wm_api.h"
-#include "cpu_byte_fill_copy.h"
-#include "processor_copy_and_fill_loops.h"
+#include "wm.h"
+#include "dc.h"
+#include "wm_wireless.h"
+#include "os.h"
+#include "cpu.h"
+#include "mi.h"
 #include "data_and_key_sharing.h"
 
 s32 WM_SetIndCallback(WirelessMessageCallback callback) {

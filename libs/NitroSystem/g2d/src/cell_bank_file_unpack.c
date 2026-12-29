@@ -1,5 +1,5 @@
-#include "cell_bank_file_unpack.h"
-#include "animation_controller_tick.h"
+#include "cell.h"
+#include "animation.h"
 
 void RelocateExtendedCellBlock(struct ExtendedCellBlock *block) {
     RelocateOffsetTable(&block->mCellAttrBank);

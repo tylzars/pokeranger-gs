@@ -1,8 +1,6 @@
-#include "Menu/ScrollList.h"
-#include "System/TouchPanel.h"
 #include "Menu/MenuFile.h"
-#include "System/SoundManager.h"
 #include "System/KeyInput.h"
+#include "System/SoundManager.h"
 #include "sound_ids.h"
 
 void ScrollList::Reset(s32 itemCount) {

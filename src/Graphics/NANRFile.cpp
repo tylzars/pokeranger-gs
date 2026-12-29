@@ -1,6 +1,5 @@
-#include "Graphics/NANRFile.h"
-#include "linked_palette_vram_manager.h"
 #include "Graphics/ObjFiles.h"
+#include "linked_vram_manager.h"
 
 CNANRFile::CNANRFile() : mAnimBank(NULL) {}
 

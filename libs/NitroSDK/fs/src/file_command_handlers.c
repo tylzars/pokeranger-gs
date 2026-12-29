@@ -1,10 +1,9 @@
-#include "file_command_handlers.h"
-#include "thread_join_sleep_and_wake.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "rom_archive_proc.h"
-#include "close_file_command.h"
-#include "cpu_byte_fill_copy.h"
-#include "file_open_close_and_wait.h"
+#include "file.h"
+#include "thread.h"
+#include "os.h"
+#include "rom.h"
+#include "fs.h"
+#include "cpu.h"
 
 FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command) {
     FSResult result;

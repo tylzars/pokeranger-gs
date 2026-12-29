@@ -1,5 +1,4 @@
-#include "Commu/Field/CommuFieldUpperNormal.h"
-#include "Commu/Field/CommuFieldState.h"
+#include "Commu/Field/CommuField.h"
 
 CCommuFieldUpper::CCommuFieldUpper() : mNormalScreen(NULL), mIsLoaded(FALSE) {}
 

@@ -1,9 +1,9 @@
 #pragma once
 
 #include "System/types.h"
-#include "interrupt_wait.h"
-#include "arena_main_init.h"
-#include "os_reset.h"
+#include "interrupt.h"
+#include "arena.h"
+#include "os.h"
 
 #define FILE_STAT_BUSY 0x01
 

@@ -1,8 +1,6 @@
-#include "access_point_join.h"
-#include "wireless_connection_manager.h"
-#include "power_and_auth_mode.h"
-#include "close_network.h"
-#include "access_point_manager.h"
+#include "access_point.h"
+#include "nitro_wifi_wireless.h"
+#include "dwc.h"
 
 u32 ConnectAP(ACWORK *work) {
     s32 connPhase;

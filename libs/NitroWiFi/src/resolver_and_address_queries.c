@@ -1,14 +1,11 @@
-#include "resolver_and_address_queries.h"
-#include "thread_timed_sleep.h"
-#include "processor_interrupt_flags_and_halt.h"
+#include "nitro_wifi.h"
+#include "thread.h"
+#include "os.h"
 #include "tcp_ip_stack.h"
-#include "power_management_commands.h"
-#include "socket_write.h"
-#include "read_buffer_size.h"
-#include "descriptor_create_bind_connect.h"
-#include "socket_cleanup.h"
-#include "socket_bind_and_connect.h"
-#include "socket_poll_and_ssl_setting.h"
+#include "power.h"
+#include "nitro_wifi_socket.h"
+#include "read_buffer.h"
+#include "socket_descriptor.h"
 
 s32 SOCL_InetAtoH(const char *hostname) {
     u32 interruptState = OS_DisableInterrupts();

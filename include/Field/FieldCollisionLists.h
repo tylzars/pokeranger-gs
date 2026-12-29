@@ -2,7 +2,7 @@
 
 #include "System/BinaryFileLoadManage.h"
 #include "Param/ParamTables.h"
-#include "Actor/ActorDataCreate.h"
+#include "Actor/ActorData.h"
 #include "EnvEffect/EnvEffectManage.h"
 
 extern const s32 gPokemonScriptNumbers[];

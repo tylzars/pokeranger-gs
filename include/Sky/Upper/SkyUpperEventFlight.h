@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "Sky/Upper/SkyUpperFreeFlight.h"
+#include "Sky/Upper/SkyUpper.h"
 #include "Sky/SkyColorFilter.h"
 
 class SkyAreaMessage;

@@ -1,4 +1,4 @@
-#include "srt_control_setters.h"
+#include "srt_control.h"
 
 void NNSi_G2dSrtcSetTrans(NNSG2dSRTControl *pCtrl, s16 x, s16 y) {
     if (pCtrl->mType == 1) {

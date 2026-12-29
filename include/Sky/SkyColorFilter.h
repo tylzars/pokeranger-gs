@@ -5,7 +5,7 @@
 #include "Sky/Upper/SkyUpper.h"
 #include "Sky/Script/SkyScriptPlayer.h"
 #include "EnvEffect/EnvEffectCache.h"
-#include "Sky/State/SkyCaptureBeforeState.h"
+#include "Sky/State/state_SkyCapture.h"
 #include "Sky/Actor/SkyDirectionActor.h"
 #include "Sky/Upper/SkyControls.h"
 #include "Demo/StaffrollContext.h"

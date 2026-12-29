@@ -1,6 +1,6 @@
 #include "Field/Script/FieldSyscalls.h"
 #include "Field/Object/FieldTargetObject.h"
-#include "Water/WaterSceneParams.h"
+#include "Water/WaterScene.h"
 #include "Scene/SceneIdMethods.h"
 #include "Script/TutorialManage.h"
 #include "Field/Script/FieldSyscallArgs.h"

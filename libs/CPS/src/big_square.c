@@ -1,7 +1,6 @@
-#include "big_square.h"
-#include "cpu_byte_fill_copy.h"
-#include "sha1_rc4_and_big_add_subtract.h"
-#include "big_multiply.h"
+#include "big_number.h"
+#include "cpu.h"
+#include "sha1.h"
 
 void CPSi_big_sqr(u16 *result, const u16 *value, s32 digitCount) {
     s32 i;

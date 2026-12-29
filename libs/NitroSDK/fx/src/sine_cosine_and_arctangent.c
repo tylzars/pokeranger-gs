@@ -1,5 +1,5 @@
-#include "sine_cosine_and_arctangent.h"
-#include "fixed_divide_and_inverse.h"
+#include "fx.h"
+#include "fixed_point.h"
 
 u64 SinePolynomial(u64 x) {
     u64 squared;

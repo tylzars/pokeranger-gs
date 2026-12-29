@@ -1,9 +1,6 @@
-#include "linked_texture_vram_manager.h"
-#include "linked_vram_free.h"
-#include "linked_vram_alloc.h"
-#include "linked_vram_block_pool_init.h"
-#include "linked_vram_manager_setup.h"
-#include "vram_block_walk_and_sum.h"
+#include "linked_vram_manager.h"
+#include "linked_vram.h"
+#include "vram_block.h"
 
 void SumTexVramBlockSizes(void) {
     SumVramBlockSizes(gTexVramManager.mMgrNrm, gTexVramManager.mSzByte);

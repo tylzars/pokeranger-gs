@@ -1,4 +1,4 @@
-#include "fx_vec.h"
+#include "fx.h"
 
 // Scales a vector to length 1.0 using the divider and square root coprocessors.
 void VEC_Normalize(const Vec3 *src, Vec3 *dst) {

@@ -1,4 +1,4 @@
-#include "matrix_4x4_concat.h"
+#include "matrix.h"
 
 void MTX_Concat44(const MtxFx44 *lhs, const MtxFx44 *rhs, MtxFx44 *product) {
     MtxFx44 scratch;

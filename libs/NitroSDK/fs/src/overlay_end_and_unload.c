@@ -1,6 +1,6 @@
-#include "overlay_end_and_unload.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "global_object_destructor_registration.h"
+#include "overlay.h"
+#include "os.h"
+#include "msl.h"
 
 // Runs and removes the end handlers whose function or object lies inside the overlay.
 void FS_EndOverlay(FSOverlayInfo *info) {

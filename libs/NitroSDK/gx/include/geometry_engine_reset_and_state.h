@@ -20,6 +20,16 @@ void G3X_InitTable(void);
 int G3X_GetMtxStackLevelPV(u32 *level);
 int G3X_GetMtxStackLevelPJ(u32 *level);
 
+void GX_SendFifo48B(const void *pSrc, void *pDest);
+
+void G3_LoadMtx44(const void *mtx);
+
+void GXi_NopClearFifo128_(volatile void *fifo);
+
+void MultRotationX(s32 sine, s32 cosine);
+void MultRotationY(s32 sine, s32 cosine);
+void G3_RotZ(fx32 sine, fx32 cosine);
+
 #ifdef __cplusplus
 }
 #endif

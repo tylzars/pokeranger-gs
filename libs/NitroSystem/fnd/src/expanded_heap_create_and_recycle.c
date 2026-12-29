@@ -1,4 +1,4 @@
-#include "expanded_heap_create_and_recycle.h"
+#include "expanded_heap.h"
 
 BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region) {
     NNSiFndExpHeapMBlockHead *block;

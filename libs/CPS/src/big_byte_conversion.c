@@ -1,5 +1,5 @@
-#include "big_byte_conversion.h"
-#include "cpu_byte_fill_copy.h"
+#include "big_number.h"
+#include "cpu.h"
 
 void CPSi_big_from_char(u16 *digits, const u8 *bytes, s32 byteCount, s32 digitCount) {
     MI_CpuFill8(digits, 0, digitCount * 2);

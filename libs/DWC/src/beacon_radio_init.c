@@ -1,7 +1,5 @@
-#include "beacon_scan.h"
-#include "wireless_initialize_request.h"
-#include "beacon_search_state.h"
-#include "beacon_radio_stop.h"
+#include "beacon.h"
+#include "wm_wireless.h"
 #include "Commu/Wireless/WhFunctions.h"
 
 s32 InitBeaconRadio(void) {
