@@ -14,6 +14,7 @@
 #include "sound_ids.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
+#include "Sign/SignScene.h"
 
 static inline void AddStrokePoint(StrokePointList *stroke, u16 x, u16 y) {
     stroke->mPoints[stroke->mCount].mX = x;
@@ -245,126 +246,127 @@ void SignRecognizer::RejectDisallowedPattern() {
         return;
     }
     if (patternIndex < 2) {
-        if ((saveValue == 0 || saveValue == 1 || saveValue == 5) && (firstMask & 1) != 0) {
+        if ((saveValue == SIGN_MODE_FREE || saveValue == SIGN_MODE_FIRST_SUMMON || saveValue == SIGN_MODE_PRACTICE) &&
+            (firstMask & 1) != 0) {
             return;
         }
     } else if (patternIndex < 4) {
-        if (saveValue <= 1 && (firstMask & 2) != 0) {
+        if (saveValue <= SIGN_MODE_FIRST_SUMMON && (firstMask & 2) != 0) {
             return;
         }
     } else if (patternIndex < 6) {
-        if (saveValue <= 1 && (firstMask & 4) != 0) {
+        if (saveValue <= SIGN_MODE_FIRST_SUMMON && (firstMask & 4) != 0) {
             return;
         }
     } else if (patternIndex < 8) {
-        if (saveValue <= 1 && (firstMask & 8) != 0) {
+        if (saveValue <= SIGN_MODE_FIRST_SUMMON && (firstMask & 8) != 0) {
             return;
         }
     } else if (patternIndex < 0xa) {
-        if (saveValue == 3 && otherValue == 7 && (secondMask & 1) != 0) {
+        if (saveValue == SIGN_MODE_SKY_FORTRESS && otherValue == 7 && (secondMask & 1) != 0) {
             return;
         }
     } else if (patternIndex < 0xc) {
-        if ((saveValue == 0 || saveValue == 2) && (secondMask & 2) != 0) {
+        if ((saveValue == SIGN_MODE_FREE || saveValue == SIGN_MODE_RAINBOW_DAIS_CAPTURE) && (secondMask & 2) != 0) {
             return;
         }
     } else if (patternIndex < 0xe) {
-        if ((saveValue == 0 || saveValue == 4) && (secondMask & 0x10) != 0) {
+        if ((saveValue == SIGN_MODE_FREE || saveValue == SIGN_MODE_OTHER_CAPTURE) && (secondMask & 0x10) != 0) {
             return;
         }
     } else if (patternIndex < 0x10) {
-        if ((saveValue == 0 || saveValue == 4) && (secondMask & 8) != 0) {
+        if ((saveValue == SIGN_MODE_FREE || saveValue == SIGN_MODE_OTHER_CAPTURE) && (secondMask & 8) != 0) {
             return;
         }
     } else if (patternIndex < 0x12) {
-        if ((saveValue == 0 || saveValue == 4) && (secondMask & 4) != 0) {
+        if ((saveValue == SIGN_MODE_FREE || saveValue == SIGN_MODE_OTHER_CAPTURE) && (secondMask & 4) != 0) {
             return;
         }
     } else if (patternIndex < 0x14) {
-        if ((saveValue == 0 || saveValue == 4) && (secondMask & 0x20) != 0) {
+        if ((saveValue == SIGN_MODE_FREE || saveValue == SIGN_MODE_OTHER_CAPTURE) && (secondMask & 0x20) != 0) {
             return;
         }
     } else if (patternIndex < 0x16) {
-        if (saveValue == 0 && (thirdMask & 1) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (thirdMask & 1) != 0) {
             return;
         }
     } else if (patternIndex < 0x18) {
-        if (saveValue == 0 && (thirdMask & 2) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (thirdMask & 2) != 0) {
             return;
         }
     } else if (patternIndex < 0x1a) {
-        if (saveValue == 0 && (thirdMask & 4) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (thirdMask & 4) != 0) {
             return;
         }
     } else if (patternIndex < 0x1c) {
-        if (saveValue == 0 && (thirdMask & 8) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (thirdMask & 8) != 0) {
             return;
         }
     } else if (patternIndex < 0x1e) {
-        if (saveValue == 0 && (thirdMask & 0x10) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (thirdMask & 0x10) != 0) {
             return;
         }
     } else if (patternIndex < 0x20) {
-        if (saveValue == 0 && (thirdMask & 0x20) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (thirdMask & 0x20) != 0) {
             return;
         }
     } else if (patternIndex < 0x22) {
-        if (saveValue == 0 && (thirdMask & 0x40) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (thirdMask & 0x40) != 0) {
             return;
         }
     } else if (patternIndex < 0x24) {
-        if (saveValue == 0 && (thirdMask & 0x80) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (thirdMask & 0x80) != 0) {
             return;
         }
     } else if (patternIndex < 0x26) {
-        if (saveValue == 0 && (fourthMask & 1) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fourthMask & 1) != 0) {
             return;
         }
     } else if (patternIndex < 0x28) {
-        if (saveValue == 0 && (fourthMask & 2) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fourthMask & 2) != 0) {
             return;
         }
     } else if (patternIndex < 0x2a) {
-        if (saveValue == 0 && (fourthMask & 4) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fourthMask & 4) != 0) {
             return;
         }
     } else if (patternIndex < 0x2c) {
-        if (saveValue == 0 && (fourthMask & 8) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fourthMask & 8) != 0) {
             return;
         }
     } else if (patternIndex < 0x2e) {
-        if (saveValue == 0 && (fourthMask & 0x10) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fourthMask & 0x10) != 0) {
             return;
         }
     } else if (patternIndex < 0x30) {
-        if (saveValue == 0 && (fourthMask & 0x20) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fourthMask & 0x20) != 0) {
             return;
         }
     } else if (patternIndex < 0x32) {
-        if (saveValue == 0 && (fourthMask & 0x40) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fourthMask & 0x40) != 0) {
             return;
         }
     } else if (patternIndex < 0x34) {
-        if (saveValue == 0 && (fifthMask & 1) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fifthMask & 1) != 0) {
             return;
         }
     } else if (patternIndex < 0x36) {
-        if (saveValue == 0 && (fifthMask & 2) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fifthMask & 2) != 0) {
             return;
         }
     } else if (patternIndex < 0x38) {
-        if (saveValue == 0 && (fifthMask & 4) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fifthMask & 4) != 0) {
             return;
         }
     } else if (patternIndex < 0x3a) {
-        if (saveValue == 0 && (fifthMask & 8) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fifthMask & 8) != 0) {
             return;
         }
     } else if (patternIndex < 0x3c) {
-        if (saveValue == 0 && (fifthMask & 0x10) != 0) {
+        if (saveValue == SIGN_MODE_FREE && (fifthMask & 0x10) != 0) {
             return;
         }
-    } else if (patternIndex < 0x3e && saveValue == 0 && (fifthMask & 0x20) != 0) {
+    } else if (patternIndex < 0x3e && saveValue == SIGN_MODE_FREE && (fifthMask & 0x20) != 0) {
         return;
     }
     mPatternIndex = -1;

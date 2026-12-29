@@ -1,6 +1,7 @@
 #include "Menu/MenuFile.h"
 #include "Menu/MessageBanner.h"
 #include "Sign/SignMemo.h"
+#include "Sign/SignScene.h"
 #include "gx.h"
 #include "graphics.h"
 #include "System/KeyInput.h"
@@ -21,7 +22,7 @@ void CSignMemoNewState::Enter(CSignMemoContext *context) {
     GX_SetBankForSubOBJ(VRAM_BANK_D);
     GXS_SetVisiblePlane(GX_PLANEMASK_OBJ);
     self->CSignMemoInputState::Enter(context);
-    gSaveData.SetSaveValue(SAVE_VALUE_SIGN_MODE, 0);
+    gSaveData.SetSaveValue(SAVE_VALUE_SIGN_MODE, SIGN_MODE_FREE);
     gScreenFaders.StartFadeIn(0, 0xf, FADE_COLOR_BLACK);
     gScreenFaders.StartFadeIn(1, 0xf, FADE_COLOR_BLACK);
     self->mState = SIGN_MEMO_STEP_FADE_IN;

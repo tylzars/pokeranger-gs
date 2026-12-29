@@ -22,8 +22,16 @@ struct SignSceneActor {
 #define SIGN_SCENE_STATE_DRAW 1
 #define SIGN_SCENE_STATE_CLEAR 2
 #define SIGN_SCENE_STATE_LEAVE 3
-// CSignScene.mMode, saved as SAVE_VALUE_SIGN_MODE: a practice drawing
+// CSignScene.mMode, saved as SAVE_VALUE_SIGN_MODE and set from SignMemoParam.mSignMode or by the scripts
+#define SIGN_MODE_FREE 0
+// the first drawing of the signs of Raikou, Entei and Suicune in the story
+#define SIGN_MODE_FIRST_SUMMON 1
+#define SIGN_MODE_RAINBOW_DAIS_CAPTURE 2
+#define SIGN_MODE_SKY_FORTRESS 3
+#define SIGN_MODE_OTHER_CAPTURE 4
 #define SIGN_MODE_PRACTICE 5
+// shows which steps of a chapter are done; nothing starts it
+#define SIGN_MODE_UNUSED_PROGRESS 6
 class CSignScene : public CScene {
 public:
     CSignScene();

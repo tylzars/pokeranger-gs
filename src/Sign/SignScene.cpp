@@ -132,25 +132,25 @@ void CSignScene::LoadResource() {
     gSignSceneData.SetSignIndex(mSignIndex);
     gCaptureBG.Load(FILE_CAPTURE_BG_INDEX_2_CHARS, FILE_CAPTURE_BG_INDEX_2_PALETTE);
     switch (mMode) {
-        case 0:
+        case SIGN_MODE_FREE:
             gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
-        case 1:
+        case SIGN_MODE_FIRST_SUMMON:
             gCaptureBG.LoadByIndex(0x1d);
             break;
-        case 2:
+        case SIGN_MODE_RAINBOW_DAIS_CAPTURE:
             gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
-        case 3:
+        case SIGN_MODE_SKY_FORTRESS:
             gCaptureBG.LoadByIndex(0x1e);
             break;
-        case 4:
+        case SIGN_MODE_OTHER_CAPTURE:
             gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
-        case 5:
+        case SIGN_MODE_PRACTICE:
             gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
-        case 6:
+        case SIGN_MODE_UNUSED_PROGRESS:
             gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
     }
@@ -312,7 +312,7 @@ s32 CSignScene::Update() {
             gFieldCaptureLine.mColor = level | (level << 5) | (level << 10);
         }
         mTimer++;
-        if (mMode == 1 || mMode == 3 || mMode == 4) {
+        if (mMode == SIGN_MODE_FIRST_SUMMON || mMode == SIGN_MODE_SKY_FORTRESS || mMode == SIGN_MODE_OTHER_CAPTURE) {
             if (mTimer == 100) {
                 soundManager->StartSeqArc(SE_MEN_SIGN_MARK_01);
             }
@@ -415,7 +415,7 @@ s32 CSignScene::UpdateButtons() {
     soundManager = &gSoundManager;
     if (mState == SIGN_SCENE_STATE_DRAW) {
         mode = mMode;
-        if (mode != 1 && mode != 2 && mode != 5) {
+        if (mode != SIGN_MODE_FIRST_SUMMON && mode != SIGN_MODE_RAINBOW_DAIS_CAPTURE && mode != SIGN_MODE_PRACTICE) {
             if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) != 0) {
                 mActors[SIGN_SCENE_ACTOR_BACK].mAnimIndex = 1;
                 keyBackActor = mActors[SIGN_SCENE_ACTOR_BACK].mActor;
@@ -726,88 +726,94 @@ void CSignScene::DrawTimeGauge() {
 void CSignScene::LoadModeMenu() {
     mMenuManager.Init(1, 0);
     switch (mMode) {
-        case 0:
-        case 2:
-        case 4:
-        case 5:
+        case SIGN_MODE_FREE:
+        case SIGN_MODE_RAINBOW_DAIS_CAPTURE:
+        case SIGN_MODE_OTHER_CAPTURE:
+        case SIGN_MODE_PRACTICE:
             mMenuFileId = FILE_SIGN_UPPER_MENU;
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
             break;
-        case 1:
+        case SIGN_MODE_FIRST_SUMMON:
             mMenuFileId = FILE_COMMON_UPPER_MENU;
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
             break;
-        case 3:
-            mMenuFileId = FILE_SIGN_UPPER_MODE3_MENU;
+        case SIGN_MODE_SKY_FORTRESS:
+            mMenuFileId = FILE_SIGN_UPPER_FORTRESS_MENU;
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
-            mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE3_MENU_IMAGE_1, FALSE);
-            mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE3_MENU_IMAGE_2, FALSE);
-            mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE3_MENU_IMAGE_3, FALSE);
+            mMenuManager.SetButtonVisible(1, SIGN_UPPER_FORTRESS_MENU_IMAGE_1, FALSE);
+            mMenuManager.SetButtonVisible(1, SIGN_UPPER_FORTRESS_MENU_IMAGE_2, FALSE);
+            mMenuManager.SetButtonVisible(1, SIGN_UPPER_FORTRESS_MENU_IMAGE_3, FALSE);
             if (mButtonMask & 1) {
-                mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE3_MENU_IMAGE_1, TRUE);
+                mMenuManager.SetButtonVisible(1, SIGN_UPPER_FORTRESS_MENU_IMAGE_1, TRUE);
             }
             if (mButtonMask & 4) {
-                mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE3_MENU_IMAGE_2, TRUE);
+                mMenuManager.SetButtonVisible(1, SIGN_UPPER_FORTRESS_MENU_IMAGE_2, TRUE);
             }
             if (mButtonMask & 2) {
-                mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE3_MENU_IMAGE_3, TRUE);
+                mMenuManager.SetButtonVisible(1, SIGN_UPPER_FORTRESS_MENU_IMAGE_3, TRUE);
             }
             break;
-        case 6: {
+        case SIGN_MODE_UNUSED_PROGRESS: {
             s32 clearedBits = 1;
-            mMenuFileId = FILE_SIGN_UPPER_MODE6_MENU;
+            mMenuFileId = FILE_SIGN_UPPER_PROGRESS_MENU;
             mMenuManager.StartLoadMenu(1, mMenuFileId, 0, 0x6000, 0, 1, 0);
             u16 chapter = gSaveData.GetBlock()->mChapter;
             if (chapter == 0x21) {
-                mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE6_MENU_MARK_1, TRUE);
-                mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE6_MENU_MARK_2, TRUE);
-                mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE6_MENU_MARK_3, TRUE);
-                mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE6_MENU_MARK_4, TRUE);
-                mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE6_MENU_MARK_5, TRUE);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_1, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonVisible(1, SIGN_UPPER_PROGRESS_MENU_MARK_1, TRUE);
+                mMenuManager.SetButtonVisible(1, SIGN_UPPER_PROGRESS_MENU_MARK_2, TRUE);
+                mMenuManager.SetButtonVisible(1, SIGN_UPPER_PROGRESS_MENU_MARK_3, TRUE);
+                mMenuManager.SetButtonVisible(1, SIGN_UPPER_PROGRESS_MENU_MARK_4, TRUE);
+                mMenuManager.SetButtonVisible(1, SIGN_UPPER_PROGRESS_MENU_MARK_5, TRUE);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_MARK_1,
+                                                SIGN_UPPER_PROGRESS_MENU_ANIM_MARK_SET);
                 if (gSaveData.GetChapterValue(1) == 1) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_2,
-                                                    SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_MARK_2,
+                                                    SIGN_UPPER_PROGRESS_MENU_ANIM_MARK_SET);
                     clearedBits |= 2;
                 }
                 if (gSaveData.GetChapterValue(2) == 1) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_3,
-                                                    SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_MARK_3,
+                                                    SIGN_UPPER_PROGRESS_MENU_ANIM_MARK_SET);
                     clearedBits |= 4;
                 }
                 if (gSaveData.GetChapterValue(4) == 1) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_4,
-                                                    SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_MARK_4,
+                                                    SIGN_UPPER_PROGRESS_MENU_ANIM_MARK_SET);
                     clearedBits |= 8;
                 }
                 if (gSaveData.GetChapterValue(5) == 5) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_5,
-                                                    SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_MARK_5,
+                                                    SIGN_UPPER_PROGRESS_MENU_ANIM_MARK_SET);
                     clearedBits |= 0x10;
                 }
                 if ((clearedBits & 0x1f) == 0x1f) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON,
-                                                    SIGN_UPPER_MODE6_MENU_ANIM_COUNT_5);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_PROGRESS_ICON,
+                                                    SIGN_UPPER_PROGRESS_MENU_ANIM_COUNT_5);
                 } else if ((clearedBits & 0xf) == 0xf) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON,
-                                                    SIGN_UPPER_MODE6_MENU_ANIM_COUNT_4);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_PROGRESS_ICON,
+                                                    SIGN_UPPER_PROGRESS_MENU_ANIM_COUNT_4);
                 } else if ((clearedBits & 7) == 7) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON,
-                                                    SIGN_UPPER_MODE6_MENU_ANIM_COUNT_3);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_PROGRESS_ICON,
+                                                    SIGN_UPPER_PROGRESS_MENU_ANIM_COUNT_3);
                 } else if ((clearedBits & 3) == 3) {
-                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON,
-                                                    SIGN_UPPER_MODE6_MENU_ANIM_COUNT_2);
+                    mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_PROGRESS_ICON,
+                                                    SIGN_UPPER_PROGRESS_MENU_ANIM_COUNT_2);
                 } else {
-                    mMenuManager.SetButtonVisible(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON, FALSE);
+                    mMenuManager.SetButtonVisible(1, SIGN_UPPER_PROGRESS_MENU_PROGRESS_ICON, FALSE);
                 }
             } else if (chapter > 0x21) {
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_1, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_2, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_3, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_4, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_MARK_5, SIGN_UPPER_MODE6_MENU_ANIM_MARK_SET);
-                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_MODE6_MENU_PROGRESS_ICON,
-                                                SIGN_UPPER_MODE6_MENU_ANIM_COUNT_5);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_MARK_1,
+                                                SIGN_UPPER_PROGRESS_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_MARK_2,
+                                                SIGN_UPPER_PROGRESS_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_MARK_3,
+                                                SIGN_UPPER_PROGRESS_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_MARK_4,
+                                                SIGN_UPPER_PROGRESS_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_MARK_5,
+                                                SIGN_UPPER_PROGRESS_MENU_ANIM_MARK_SET);
+                mMenuManager.SetButtonAnimation(1, SIGN_UPPER_PROGRESS_MENU_PROGRESS_ICON,
+                                                SIGN_UPPER_PROGRESS_MENU_ANIM_COUNT_5);
             }
             break;
         }

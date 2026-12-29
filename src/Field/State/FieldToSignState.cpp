@@ -1,6 +1,7 @@
 #include "Field/State/FieldToSceneStates.h"
 #include "Field/State/FieldTargetClearState.h"
 #include "Commu/Field/CommuMessageBar.h"
+#include "Sign/SignScene.h"
 #include "Scene/scene_ids.h"
 #include "sound_ids.h"
 #include "actor_load_flags.h"
@@ -17,7 +18,7 @@ void CFieldToSignState::Enter(CFieldContext *context) {
     mState = TO_SIGN_STATE_LOAD;
     mTimer = 0;
     context->mActiveFlags = FIELD_ACTIVE_ALL_DRAW | FIELD_ACTIVE_ACTORS_UPDATE | FIELD_ACTIVE_UNTESTED;
-    if (gSaveData.GetSaveValue(SAVE_VALUE_SIGN_MODE) != 0) {
+    if (gSaveData.GetSaveValue(SAVE_VALUE_SIGN_MODE) != SIGN_MODE_FREE) {
         gScreenFaders.StartFadeOut(0, 0x1e, FADE_COLOR_WHITE);
         gScreenFaders.StartFadeOut(1, 0x1e, FADE_COLOR_WHITE);
         mState = TO_SIGN_STATE_WAIT_FADE;
