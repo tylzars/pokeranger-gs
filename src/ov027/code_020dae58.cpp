@@ -36,6 +36,41 @@
 #include "message_ids.h"
 #include "ov027/ranger_net_windows.h"
 #include "text_colors.h"
+#include "code_0208da10.h"
+#include "code_02090620.h"
+
+const s32 gRangerNetBannerActorIds[7] = {0x973, 0x81e, 0x824, 0x7ac, 0x7ad, 0x7ae, 0x7af};
+
+inline u32 GetMaxBlockCount() {
+    static const u32 maxCount = GetMaxU32() / 4 - 1;
+    return maxCount;
+}
+
+inline u32 GetMaxBlockCountTwin() {
+    static const u32 maxCount = GetMaxU32() / 4 - 1;
+    return maxCount;
+}
+
+inline u32 GetMaxDequeSize() {
+    static const u32 maxSize = (GetMaxU32() / 0x100 - 1) * 0x100;
+    return maxSize;
+}
+
+inline void AbortIfNoDequeBlock(s32 *block) {
+    if (!block) {
+        printf("Memory allocation failure");
+        abort();
+    }
+}
+
+inline s32 **NewBlockArray(u32 count) {
+    s32 **blocks = (s32 **) operator new(count << 2);
+    if (!blocks) {
+        printf("Memory allocation failure");
+        abort();
+    }
+    return blocks;
+}
 
 CRangerNetScene::CRangerNetScene()
     : CMultiPlayMenuScene(TRUE), mBackupManager(NULL), mState(RANGER_NET_SCENE_INIT), mIsInputEnabled(FALSE),
@@ -2310,8 +2345,6 @@ void CircularDeque::AllocateBuffer(u32 capacity, struct DequeTag tag) {
     mBuffer = slots;
     mSlotCount = capacity + 1;
 }
-
-const s32 gRangerNetBannerActorIds[7] = {0x973, 0x81e, 0x824, 0x7ac, 0x7ad, 0x7ae, 0x7af};
 
 void CircularDeque::PrependRange(const struct CircularDequeIterator &first, const struct CircularDequeIterator &last,
                                  struct DequeTag tag) {

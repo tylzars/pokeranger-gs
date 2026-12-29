@@ -2,17 +2,12 @@
 #include "code_0208da10.h"
 #include "code_02090620.h"
 #include "ov027/code_020e03e4.h"
+#include "ov027/code_020e03e4_deque.h"
 #include "ov027/code_020db65c_types.h"
 #include "message_files.h"
 #include "menu_anims.h"
 #include "text_colors.h"
 #include "message_ids.h"
-
-s32 gCommandDequeMaxSizeGuard;
-
-#pragma explicit_zero_data on
-u32 gCommandDequeMaxSize = 0;
-#pragma explicit_zero_data reset
 
 const s32 gRangerNetButtonMessages[66] = {MESSAGE_FILE_RANGER_NET_MENU,   0,
                                           MESSAGE_FILE_RANGER_NET_MENU,   0,
@@ -114,14 +109,9 @@ void Deque::PushBackCommand(const RangerNetCommand &command, DequeTag tag) {
     mSize = mSize + 1;
 }
 
-static inline u32 GetMaxCommandDequeSize() {
-    s32 guardBits = gCommandDequeMaxSizeGuard;
-
-    if ((guardBits & 1) == 0) {
-        gCommandDequeMaxSize = -0x34;
-        gCommandDequeMaxSizeGuard = guardBits | 1;
-    }
-    return gCommandDequeMaxSize;
+inline u32 GetMaxCommandDequeSize() {
+    static const u32 maxSize = (GetMaxU32() / 0x33 - 1) * 0x33;
+    return maxSize;
 }
 
 inline void AbortIfNoCommandBlock(s32 *block) {

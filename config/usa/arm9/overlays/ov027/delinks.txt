@@ -478,6 +478,7 @@ libs/DWC/src/code_020da840.c:
 
 // provisional: file name and boundaries
 src/ov027/code_020dae58.cpp:
+    complete
     .text       start:0x020dae58 end:0x020e28a4
     .rodata     start:0x020e9fe8 end:0x020ea004
     .data       start:0x020eaaa0 end:0x020eaba8

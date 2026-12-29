@@ -790,9 +790,9 @@ _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
 @3811 kind:data(byte[2]) addr:0x020eabc8 local
 @3816 kind:data(byte[6]) addr:0x020eabcc local
 @3830 kind:data(any) addr:0x020eabd4 local
-gCommandDequeMaxSize kind:data(any) addr:0x020eabdc
+_ZZ22GetMaxCommandDequeSizevE7maxSize kind:data(any) addr:0x020eabdc weak
 _ZZ21AbortIfNoCommandBlockPiEs kind:data(byte[26]) addr:0x020eabe0 weak
-@4661 kind:data(byte[21]) addr:0x020eabfc local
+@4654 kind:data(byte[21]) addr:0x020eabfc local
 @6431 kind:data(byte[14]) addr:0x020eac14 local
 @6432 kind:data(byte[2]) addr:0x020eac24 local
 @6437 kind:data(byte[6]) addr:0x020eac28 local
@@ -818,5 +818,5 @@ gWirelessLink kind:bss(size=0xec) addr:0x020eacdc
 _ZGVZ16GetMaxBlockCountvE8maxCount kind:bss addr:0x020eadc8 weak
 _ZGVZ15GetMaxDequeSizevE7maxSize kind:bss addr:0x020eadcc weak
 _ZGVZ20GetMaxBlockCountTwinvE8maxCount kind:bss(size=0x4) addr:0x020eadd0 weak
-gCommandDequeMaxSizeGuard kind:bss(size=0x4) addr:0x020eadd4
+_ZGVZ22GetMaxCommandDequeSizevE7maxSize kind:bss(size=0x4) addr:0x020eadd4 weak
 gMissionDownloadFlags kind:bss(size=0xc) addr:0x020eadd8
