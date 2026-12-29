@@ -289,7 +289,7 @@ void StartLinkParentCallback(struct WirelessMessage *message) {
                 }
                 SetOwnAid(0);
                 return;
-            case 2:
+            case RANGER_NET_LINK_EVENT_BEACON_SENT:
                 break;
             case RANGER_NET_LINK_EVENT_CONNECTED:
                 GetChildTable();
@@ -490,7 +490,7 @@ void ConnectLinkCallback(WirelessMessage *message) {
             return;
         }
         switch (message->mReplyState) {
-            case 6:
+            case RANGER_NET_LINK_EVENT_CONNECT_START:
                 break;
             case RANGER_NET_LINK_EVENT_CONNECTED:
                 SetOwnAid(message->mOwnAid);
@@ -500,7 +500,7 @@ void ConnectLinkCallback(WirelessMessage *message) {
                     ResetLinkOnError();
                 }
                 return;
-            case 8:
+            case RANGER_NET_LINK_EVENT_BEACON_LOST:
                 break;
             case RANGER_NET_LINK_EVENT_DISCONNECTED:
                 if (IsWirelessConnected() != FALSE) {
