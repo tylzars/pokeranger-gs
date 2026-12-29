@@ -135,6 +135,10 @@ BOOL MapPlacementData::CreateLayers() {
     NNSFndArchive layerArchive;
     NNSFndArchive groupArchive;
     s32 magic;
+    // "LYR", the mark in front of the layer file. Nothing reads the text: only the order of the data shows that a small
+    // object stood here.
+    const s32 layerMagic = 0x52594c;
+    const char layerMagicText[4] = "LYR";
 
     if (mIsCreated == FALSE) {
         isLoaded = mFile.mFileLoadState == FILE_LOAD_LOADED;
@@ -146,7 +150,7 @@ BOOL MapPlacementData::CreateLayers() {
                     file = NNS_FndGetArchiveFileByIndex(&mapArchive, i);
                     if (file != NULL) {
                         MIi_CpuCopyFast(file, (&magic), 4);
-                        if (magic == 0x52594c) {
+                        if (magic == layerMagic) {
                             layerData = file + 4;
                         }
                     }
