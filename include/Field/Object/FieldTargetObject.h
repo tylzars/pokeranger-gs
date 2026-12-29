@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Actor/ActorData.h"
 #include "Field/FieldTargetLineHandle.h"
 #include "Field/FieldContext.h"

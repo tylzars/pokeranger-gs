@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "tp.h"
 #include "memory_init_and_decompression_context.h"
 #include "Field/FieldContext.h"

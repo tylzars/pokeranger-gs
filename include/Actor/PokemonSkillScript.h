@@ -3,7 +3,7 @@
 #include "Script/TutorialSyscalls.h"
 #include "Actor/Actor.h"
 #include "fixed_point.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 
 struct ScriptBlock;
 struct PokemonSkillData;

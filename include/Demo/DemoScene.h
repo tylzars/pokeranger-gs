@@ -10,7 +10,7 @@
 #include "Demo/DemoTextureDataManage.h"
 #include "Demo/DemoScenery.h"
 #include "Scene/scene_ids.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "System/geometry.h"
 #include "System/types.h"
 #include "Script/script_args.h"

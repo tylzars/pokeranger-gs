@@ -4,7 +4,7 @@
 #include "Message/MessageFileData.h"
 #include "Scene/SceneIdMethods.h"
 #include "Capture/Assist/CapturePartyAssist.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "text_canvas_string_and_align.h"
 #include "Field/FieldScene.h"
 #include "Script/TutorialSyscalls.h"

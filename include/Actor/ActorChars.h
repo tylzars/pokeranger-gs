@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 
 struct AcfHeader;
 struct ActorAnim;

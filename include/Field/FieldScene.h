@@ -5,7 +5,7 @@
 s32 RunAndInvert(s32 func);
 
 class CScene;
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Menu/MessageBanner.h"
 #include "Scene/SceneIdMethods.h"
 #include "Actor/ActorEffect.h"

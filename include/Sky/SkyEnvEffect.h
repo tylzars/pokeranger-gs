@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Actor/ActorData.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Actor/Actor.h"
 
 class CSkyEnvEffect;

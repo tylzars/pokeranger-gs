@@ -2,7 +2,7 @@
 
 #include "Capture/CaptureScene.h"
 #include "Sky/Upper/SkyRatiButton.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Sky/Upper/SkyObjMessage.h"
 #include "Field/State/FieldNormalState.h"
 #include "Field/FieldScene.h"

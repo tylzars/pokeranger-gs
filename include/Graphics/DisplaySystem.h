@@ -1,7 +1,7 @@
 #pragma once
 
 #include "bg_numbers.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "character_and_palette_data.h"
 #include "Graphics/TexturePool.h"
 #include "cell.h"

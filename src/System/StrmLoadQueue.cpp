@@ -1,4 +1,4 @@
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "sound_archive.h"
 #include "System/StrmLoad.h"
 #include "cpu.h"

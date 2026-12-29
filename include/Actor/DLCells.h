@@ -2,7 +2,7 @@
 
 #include "System/types.h"
 #include "Actor/ActorData.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 
 struct AcfHeader;
 struct ActorData;

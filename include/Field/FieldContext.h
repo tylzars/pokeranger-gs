@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "matrix_4x3.h"
 #include "Actor/Actor.h"
 #include "Actor/PlayerGauge.h"

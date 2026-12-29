@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "System/types.h"
 
 /* The anim sequences of the sky player, one per entry of the two tables below: a count and flags (1: a request waits

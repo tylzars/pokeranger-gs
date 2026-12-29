@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Actor/Mover.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Field/FieldContext.h"
 #include "System/SoundManager.h"
 #include "Save/BackupBase.h"

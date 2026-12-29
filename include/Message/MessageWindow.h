@@ -3,7 +3,7 @@
 #include "Message/OBJText.h"
 #include "Message/MessagePrinter.h"
 #include "Menu/MessageBanner.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Message/TextFont.h"
 
 struct ScrollList;

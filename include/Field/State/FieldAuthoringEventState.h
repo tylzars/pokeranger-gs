@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Script/TutorialSyscalls.h"
 #include "Field/State/FieldState.h"
 #include "Field/FieldContext.h"

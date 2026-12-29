@@ -3,7 +3,7 @@
 #include "System/types.h"
 #include "wm_wireless.h"
 #include "data_and_key_sharing.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "multiboot.h"
 
 struct WhStartParentMessage;

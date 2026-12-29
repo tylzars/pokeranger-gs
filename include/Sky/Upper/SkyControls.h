@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Actor/Actor.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "System/SoundSystem.h"
 
 class CActorDataManage;

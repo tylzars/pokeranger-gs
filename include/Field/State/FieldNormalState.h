@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Field/Map/FieldMap.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Field/FieldContext.h"
 #include "Graphics/LargeBmpMap.h"
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Field/Object/FieldTargetObject.h"
 #include "Field/Map/FieldMap.h"
 

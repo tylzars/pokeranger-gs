@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Actor/Mover.h"
 #include "Field/Map/MapPlacementData.h"
 #include "Field/FieldCollisionLists.h"

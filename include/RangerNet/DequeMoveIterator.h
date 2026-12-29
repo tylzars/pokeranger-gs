@@ -2,7 +2,7 @@
 
 #include "System/types.h"
 #include "RangerNet/Deque.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 
 struct DequeMoveIterator;
 

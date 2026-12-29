@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "EnvEffect/EnvEffectCache.h"
 #include "Sky/SkyColorFilter.h"
 

@@ -5,7 +5,7 @@
 #include "Actor/ActorData.h"
 #include "EnvEffect/EnvEffectManage.h"
 #include "Field/FieldScene.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Field/State/FieldNormalState.h"
 
 class CFieldTargetObject;

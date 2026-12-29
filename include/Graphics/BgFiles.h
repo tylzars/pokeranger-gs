@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "character_and_palette_data.h"
 #include "System/UncompStream.h"
 #include "Field/FieldContext.h"

@@ -4,7 +4,7 @@
 #include "Actor/Mover.h"
 #include "Actor/Actor.h"
 #include "Actor/ActorData.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Script/script_args.h"
 #include "Actor/ActorManage.h"
 #include "Graphics/DLChainProcessor.h"

@@ -2,7 +2,7 @@
 
 #include "System/types.h"
 #include "Commu/CommuDataManager.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Param/ParamTables.h"
 #include "wm_wireless.h"
 #include "data_and_key_sharing.h"

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Script/script_args.h"
 #include "print_memory_multibyte_write.h"
 

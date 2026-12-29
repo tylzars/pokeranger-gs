@@ -4,7 +4,7 @@
 #include "Scene/Scene.h"
 #include "Capture/CaptureActor.h"
 #include "System/types.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Actor/Actor.h"
 
 struct CapturePokemonParam;

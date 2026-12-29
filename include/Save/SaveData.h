@@ -4,7 +4,7 @@
 #include "Actor/Actor.h"
 #include "Actor/ActorSaveState.h"
 #include "Save/SaveBlock.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "System/geometry.h"
 #include "System/types.h"
 

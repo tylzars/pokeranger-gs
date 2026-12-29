@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Field/Player/FieldCaptureLine.h"
 #include "Menu/BrowserScene.h"
 #include "Commu/MultiPlay/MultiPlay.h"

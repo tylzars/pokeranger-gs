@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "msl_memory.h"
 #include "System/geometry.h"
 #include "System/types.h"

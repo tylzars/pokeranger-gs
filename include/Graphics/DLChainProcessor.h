@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "character_and_palette_data.h"
 #include "Graphics/Renderer.h"
 #include "arena.h"

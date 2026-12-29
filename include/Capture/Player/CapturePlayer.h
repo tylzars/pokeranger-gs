@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Actor/Mover.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Actor/PokemonSkill.h"
 #include "Capture/CaptureCommandManage.h"
 #include "Capture/CaptureBuffers.h"

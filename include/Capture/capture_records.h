@@ -1,7 +1,7 @@
 #pragma once
 
 #include "System/types.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 // mSerialBits of both records: the command serial in the low bits and, three bits up, the hit serial of a pokemon or
 // the line serial of a player; the pair serials of the manager hold two line serials the same way. A serial counts from
 // 1 and goes back to 1 on reaching the end value

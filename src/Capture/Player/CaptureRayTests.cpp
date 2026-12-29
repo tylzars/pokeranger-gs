@@ -1,4 +1,4 @@
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "fx.h"
 
 BOOL IsCrossNotPositive(Segment segment, struct Vec2 point) {

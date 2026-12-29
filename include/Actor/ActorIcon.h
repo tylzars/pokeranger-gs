@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Actor/Actor.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 
 // CActorIcon.mKind and CSkyActorIcon.mKind: the pictures, then the first kind of each of the three looks of a number
 #define ACTOR_ICON_RISING_SWAY 0

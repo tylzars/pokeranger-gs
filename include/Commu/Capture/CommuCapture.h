@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Commu/Field/CommuFieldUpper.h"
 #include "Capture/CaptureScene.h"
 #include "Script/script_args.h"

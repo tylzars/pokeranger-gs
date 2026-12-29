@@ -7,7 +7,7 @@
 #include "wm_wireless.h"
 #include "command_queue_release_and_ring_buffer.h"
 #include "transfer_send_states.h"
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 
 #ifdef __cplusplus
 extern "C" {

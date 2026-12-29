@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Message/MessageFileData.h"
 #include "System/geometry.h"
 #include "Actor/Actor.h"

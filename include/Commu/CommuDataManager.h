@@ -1,6 +1,6 @@
 #pragma once
 
-#include "System/unk_plain_types.h"
+#include "System/shared_structs.h"
 #include "Capture/capture_records.h"
 #include "other_elements_and_next_tgid.h"
 #include "System/types.h"
