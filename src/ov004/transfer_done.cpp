@@ -6,7 +6,7 @@
 #include "ov004/application.h"
 #include "ov004/sound_data.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_0207ff84.h"
+#include "power_force_off.h"
 #include "gx_inlines.h"
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"

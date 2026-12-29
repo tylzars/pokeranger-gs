@@ -3,14 +3,14 @@
 #include "cpu_byte_fill_copy.h"
 #include "received_bytes_read.h"
 #include "random_state_mix.h"
-#include "code_022a8624.h"
+#include "md5_calls_and_schedule_word.h"
 #include "sha1_rc4_and_big_add_subtract.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_022a5d60.h"
+#include "answer_message_parse.h"
 #include "offer_message_three_byte_parse.h"
 #include "https_handshake.h"
-#include "code_022a6498.h"
-#include "code_022a679c.h"
+#include "master_secret_derivation.h"
+#include "message_digest_checks.h"
 #include "expected_records_read.h"
 
 u8 gRandomByteState[SHA1_DIGEST_SIZE];

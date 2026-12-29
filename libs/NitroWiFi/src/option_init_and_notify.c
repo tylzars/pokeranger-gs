@@ -5,7 +5,7 @@
 #include "keep_alive_alarm.h"
 #include "scan_parameter_edit.h"
 #include "access_point_wifi_callback.h"
-#include "code_0226d6a4.h"
+#include "close_network.h"
 
 void WcmInitOption(void) {
     gWcmWork->mOption = WIFI_LINK_OPTION_SCAN_ROUND_NO_NOTICE | WIFI_LINK_OPTION_SCAN_TYPE_1 |

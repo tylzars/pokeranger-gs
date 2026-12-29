@@ -1,6 +1,6 @@
 #include "Script/TutorialManage.h"
-#include "main/code_0200da64.h"
-#include "main/code_0200e724.h"
+#include "Scene/Scene.h"
+#include "Actor/ActorData.h"
 #include "System/VectorMath.h"
 #include "matrix_2x2_basic.h"
 #include "fx_mtx44.h"

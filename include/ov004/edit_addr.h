@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/oam_entry.h"
+#include "Graphics/oam_entry.h"
 
 // The address entry screen: its canvas, cursor object, entered address text, digit group and result.
 typedef struct EditAddr {

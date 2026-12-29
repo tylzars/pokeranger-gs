@@ -1,8 +1,8 @@
 #include "System/IrqControl.h"
-#include "main/code_0200191c.h"
+#include "System/BinaryFileLoadManage.h"
 #include "interrupt_wait_handlers.h"
 #include "interrupt_callbacks_and_enable_mask.h"
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "os_interrupt.h"
 
 CIrqControl gIrqControl;

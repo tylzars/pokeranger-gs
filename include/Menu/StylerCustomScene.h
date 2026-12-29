@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
-#include "main/code_0200da64.h"
+#include "Scene/Scene.h"
 #include "Graphics/LargeBmpMap.h"
 
 class MessageFiles;
@@ -130,7 +130,7 @@ public:
     /* 2460 */ s32 mDemoPressY;
 };
 
-#include "main/code_02022000.h"
+#include "System/SoundManager.h"
 #include "main/code_0205c000.h"
 
 struct StatIncreaseTable;

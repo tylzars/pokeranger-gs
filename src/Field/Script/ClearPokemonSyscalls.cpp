@@ -1,12 +1,12 @@
 #include "Field/Script/ClearPokemonSyscalls.h"
 #include "Field/State/FieldTargetClearState.h"
-#include "ov002/code_020ed988.h"
-#include "ov002/code_020d8404_ov002.h"
-#include "ov002/code_020ffa8c.h"
+#include "Field/Object/FieldTargetObject.h"
+#include "Field/Party/FieldPartyManage.h"
+#include "Field/Pokemon/FieldWildPokemonManage.h"
 #include "Field/Script/TargetClearSyscalls.h"
-#include "main/code_020422a4.h"
+#include "Commu/CommuDataManager.h"
 #include "actor_anims.h"
-#include "ov002/code_021180a8.h"
+#include "Scene/ReleaseScene.h"
 
 ScriptSyscallFunc gCommuSyscalls[8] = {
     (ScriptSyscallFunc) SendFieldSignalSyscall,

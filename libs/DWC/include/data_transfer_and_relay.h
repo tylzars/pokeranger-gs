@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // The first byte of a packet of the session
 #define PACKET_HEADER_SPLIT 1

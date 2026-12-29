@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // GameInfoList.mState: the step of sending the beacons of the registered games
 #define MULTIBOOT_BEACON_STATE_UNSET 0

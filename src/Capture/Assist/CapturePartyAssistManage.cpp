@@ -1,5 +1,5 @@
 #include "Capture/Assist/CapturePartyAssistManage.h"
-#include "ov003/code_020dd640.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "Capture/Assist/CapturePartyAssist.h"
 #include "Capture/Assist/CapturePartyAssistAct.h"
 #include "Capture/Assist/PartyAssistMenuItem.h"

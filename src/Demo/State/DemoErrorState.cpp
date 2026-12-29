@@ -1,6 +1,6 @@
 #include "gx_inlines.h"
 #include "graphics_hardware_startup.h"
-#include "ov028/code_020d9e90.h"
+#include "Demo/State/DemoErrorState.h"
 #include "background_screen_and_character_addresses.h"
 #include "main/code_0201c000.h"
 #include "Save/BackupTwoStageSave.h"

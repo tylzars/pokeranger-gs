@@ -1,6 +1,6 @@
 #include "interrupt_stack_checker.h"
 #include "stack_sizes.h"
-#include "code_02077350.h"
+#include "thread_create_and_exit.h"
 #include "interrupt_wait_handlers.h"
 
 // Writes the check values at both ends of the interrupt stack.

@@ -3,12 +3,12 @@
 #include "mi_dma_itcm.h"
 #include "Graphics/DLChainProcessorRelease.h"
 #include "main/code_0203c224.h"
-#include "code_02074cc8.h"
-#include "code_02074ddc.h"
-#include "main/code_02026a44.h"
+#include "command_list_vertex_commands.h"
+#include "command_list_polygon_commands.h"
+#include "EnvEffect/EnvEffectMorpthPrimTri.h"
 #include "fx_mtx44.h"
 #include "main/alloc_memory.h"
-#include "code_0207638c.h"
+#include "texture_palette_and_clear_image.h"
 // The state of CEnvEffectMorpthPrimTri; the NO_FADE pair runs when the effect does not fade
 #define MORPTH_STATE_FADING_IN 0
 #define MORPTH_STATE_SHOWN 1

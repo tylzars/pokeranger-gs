@@ -1,7 +1,7 @@
-#include "ov002/code_02105590.h"
+#include "Field/Map/FieldEventRect.h"
 #include "sprintf_to_buffer.h"
 #include "System/VectorMath.h"
-#include "ov003/code_021018e4.h"
+#include "Sky/SkyColorFilter.h"
 #include "Field/Actor/FieldNpc.h"
 
 CFieldUpper gFieldUpper;

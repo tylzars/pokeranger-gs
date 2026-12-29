@@ -5,7 +5,7 @@
 #include "wireless_scan_and_connect.h"
 #include "wireless_initialize_request.h"
 #include "wireless_scan_ex_request.h"
-#include "code_02085380.h"
+#include "link_level_and_allowed_channel.h"
 #include "dispersion_scan_period.h"
 #include "crc16_and_bit_count.h"
 #include "cache_flush_and_invalidate.h"

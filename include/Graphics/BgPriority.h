@@ -1,7 +1,7 @@
 #pragma once
 
 #include "bg_numbers.h"
-#include "types.h"
+#include "System/types.h"
 
 // loads a block to its place in video memory
 typedef void (*VramLoadFunc)(const void *src, u32 offset, u32 size);

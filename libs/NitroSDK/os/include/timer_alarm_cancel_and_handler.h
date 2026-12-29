@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "code_02078944.h"
+#include "System/types.h"
+#include "tick_count_and_alarm_timer.h"
 
 struct OSVAlarm;
 

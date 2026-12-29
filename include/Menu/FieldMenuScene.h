@@ -1,9 +1,9 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_0200da64.h"
+#include "System/types.h"
+#include "Scene/Scene.h"
 #include "Graphics/LargeBmpMap.h"
-#include "main/code_02060000.h"
+#include "Menu/PartyList.h"
 
 class CFieldMenuScene : public CScene {
 public:

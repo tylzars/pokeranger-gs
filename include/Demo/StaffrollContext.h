@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_02005e20.h"
+#include "System/types.h"
+#include "System/SoundSystem.h"
 
 struct LoadedMessageFile;
 struct StaffrollText;

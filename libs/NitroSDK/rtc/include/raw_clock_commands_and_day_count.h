@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 // RTCRawStatus2.mIntrMode: no interrupt, and the interrupt of the first alarm
 #define CLOCK_ALARM_INTR_MODE_NONE 0
 #define CLOCK_ALARM_INTR_MODE_ALARM1 4

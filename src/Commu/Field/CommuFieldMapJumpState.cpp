@@ -1,7 +1,7 @@
-#include "ov002/code_0210b420.h"
+#include "Commu/Field/CommuPlayer.h"
 #include "Commu/Field/CommuFieldState.h"
 #include "main/code_02043bdc.h"
-#include "ov002/code_02110c48.h"
+#include "Commu/Field/CommuFieldStates.h"
 
 void CCommuFieldMapJumpState::Enter(CFieldContext *context) {
     mJumpStep = COMMU_JUMP_STEP_START;

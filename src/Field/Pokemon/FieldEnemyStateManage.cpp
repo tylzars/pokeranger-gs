@@ -1,4 +1,4 @@
-#include "ov002/code_020e8a64.h"
+#include "Field/State/FieldPartyAndEnemyStates.h"
 
 FieldEnemyStateManage::FieldEnemyStateManage() : mUsedStateMask(0) {}
 

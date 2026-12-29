@@ -1,5 +1,5 @@
-#include "ov023/code_020d0d98.h"
-#include "main/code_02001000.h"
+#include "Water/WaterContext.h"
+#include "System/TouchPanel.h"
 
 void CWaterPlayerControl::Init(CWaterPlayer *player) {
     mPlayer = player;

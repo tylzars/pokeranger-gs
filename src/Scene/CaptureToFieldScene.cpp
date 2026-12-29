@@ -1,7 +1,7 @@
 #include "Scene/SkyToFieldScene.h"
 #include "main/code_0205c43c.h"
-#include "main/scene_ids.h"
-#include "main/code_0205f000.h"
+#include "Scene/scene_ids.h"
+#include "Param/ParamTables.h"
 
 static inline s32 GetMapKindParty(s32 mapKind) {
     switch (mapKind) {

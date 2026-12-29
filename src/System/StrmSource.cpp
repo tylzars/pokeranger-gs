@@ -5,12 +5,12 @@
 #include "file_read_calls.h"
 #include "sound_stream_load_commands.h"
 #include "file_open_close_and_wait.h"
-#include "code_0207d6e4.h"
+#include "file_read.h"
 #include "fs_file_seek.h"
 #include "cpu_byte_fill_copy.h"
-#include "code_020776b4.h"
+#include "thread_join_sleep_and_wake.h"
 #include "sound_stream_command_free.h"
-#include "code_02077ebc.h"
+#include "mutex_lock_and_unlock.h"
 
 void SetStrmSourceFuncs(NNSSndStrmPlayer *player, s32 fileId) {
     if (!NNS_SndArcGetFileAddress(fileId)) {

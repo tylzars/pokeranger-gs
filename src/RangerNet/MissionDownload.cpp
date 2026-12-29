@@ -1,5 +1,5 @@
-#include "ov027/code_020db65c_types.h"
-#include "ov027/code_020e7c50.h"
+#include "RangerNet/RangerNetScene.h"
+#include "RangerNet/MissionDownload.h"
 #include "sprintf_to_buffer.h"
 #include "ov004/inet_heap.h"
 #include "ov004/code_02275b70.h"
@@ -10,7 +10,7 @@
 #include "low_entropy_data_and_halt.h"
 #include "last_error_and_type.h"
 #include "main/alloc_memory.h"
-#include "main/code_020620e8.h"
+#include "Save/BackupSlotBuffer.h"
 
 MissionDownload::MissionDownload(CRangerNetScene *scene) {
     mCancelRequested = FALSE;

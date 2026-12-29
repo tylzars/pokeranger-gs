@@ -6,10 +6,10 @@
 #include "sub_sprite_extended_palette_begin.h"
 #include "sub_sprite_extended_palette_load.h"
 #include "texture_and_clear_image_loading.h"
-#include "code_02076170.h"
-#include "code_0207638c.h"
+#include "texture_load_state.h"
+#include "texture_palette_and_clear_image.h"
 #include "vram_load_2d_graphics.h"
-#include "code_02075da8.h"
+#include "extended_palette_load_state.h"
 
 void DoTransfer3dTex(void *source, s32 offset, s32 byteCount) {
     GX_BeginLoadTex();

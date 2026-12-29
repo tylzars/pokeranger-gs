@@ -1,9 +1,9 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/Pokemon/RunCapturePokemonSyscall.h"
-#include "ov003/code_020d0c58.h"
+#include "Capture/CaptureCommandManage.h"
 #include "Capture/Player/CaptureStylerLine.h"
 #include "ov003/code_021198c8.h"
-#include "main/code_02022580.h"
+#include "EnvEffect/EnvEffectManage.h"
 
 #pragma push
 #pragma opt_propagation off

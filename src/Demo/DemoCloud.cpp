@@ -1,4 +1,4 @@
-#include "main/code_02025fc4.h"
+#include "EnvEffect/EnvEfParamPrim.h"
 #include "g3_inlines.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "Demo/DemoScene.h"

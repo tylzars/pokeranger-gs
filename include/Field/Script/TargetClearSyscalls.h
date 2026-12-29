@@ -1,8 +1,8 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "script_args.h"
-#include "main/code_02055f40.h"
+#include "System/unk_plain_types.h"
+#include "Script/script_args.h"
+#include "Actor/SkillEffectRecord.h"
 
 class CActor;
 class CFieldActor;

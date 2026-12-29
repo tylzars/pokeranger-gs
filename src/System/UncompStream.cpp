@@ -1,5 +1,5 @@
-#include "code_0207d6e4.h"
-#include "main/code_020023ac.h"
+#include "file_read.h"
+#include "System/UncompStream.h"
 
 struct UncompReadBuffer gUncompReadBuffer __attribute__((aligned(32)));
 

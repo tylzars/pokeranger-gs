@@ -1,7 +1,7 @@
 #include "Commu/Field/CommuFieldState.h"
-#include "ov002/code_0210b420.h"
+#include "Commu/Field/CommuPlayer.h"
 #include "text_length.h"
-#include "code_0208cfc4.h"
+#include "string_bounded_copy.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
 

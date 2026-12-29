@@ -1,5 +1,5 @@
 #include "gx_inlines.h"
-#include "ov028/code_020d8888.h"
+#include "Demo/State/DemoSkyAndTitleStates.h"
 #include "Demo/DemoScene.h"
 
 // states of CDemoSkyState

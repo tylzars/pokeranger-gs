@@ -1,5 +1,5 @@
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_0227425c.h"
+#include "nvram_first_entries.h"
 #include "wireless_connection_manager.h"
 #include "mi_memory.h"
 #include "auth_server_set.h"

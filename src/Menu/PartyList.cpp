@@ -1,4 +1,4 @@
-#include "main/code_02060000.h"
+#include "Menu/PartyList.h"
 
 PartyList::PartyList() {}
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 extern const u16 gClearSkillStepFrameCounts[];
 extern const u16 gClearSkillStepAnims[];

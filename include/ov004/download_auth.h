@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "code_02271c74.h"
-#include "ov004/code_02285ce0_types.h"
+#include "System/types.h"
+#include "http_buffer_result_and_network_check.h"
+#include "ov004/download_file_info.h"
 
 // UpdateDownloadAuth
 #define DOWNLOAD_AUTH_NONE 0

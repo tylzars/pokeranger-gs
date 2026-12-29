@@ -1,8 +1,8 @@
 #include "ov002/code_020d2f50.h"
 #include "main/code_02043bdc.h"
 #include "System/VectorMath.h"
-#include "ov002/code_020f22d8.h"
-#include "main/scene_ids.h"
+#include "Field/Object/FieldTargetObjectFloors.h"
+#include "Scene/scene_ids.h"
 
 static inline s32 HasMoreActors(ActorIterator *iterator) {
     return iterator->mIndex >= 0;

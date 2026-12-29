@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,7 +13,7 @@ BOOL DWC_AC_Destroy(void);
 #endif
 
 #include "other_elements_and_next_tgid.h"
-#include "code_022aa5b0.h"
+#include "wep_descriptor.h"
 #include "descriptor_library_startup.h"
 
 // An access point to scan for (a received-beacon flag, a duplicate-match flag, type, channel, SSID length and SSID)

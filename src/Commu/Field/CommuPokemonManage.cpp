@@ -1,5 +1,5 @@
 #include "ov002/code_0210c5e8.h"
-#include "ov002/code_0210d3ec.h"
+#include "Commu/Field/CommuContext.h"
 #include "actor_anims.h"
 
 void CCommuPokemonManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData) {

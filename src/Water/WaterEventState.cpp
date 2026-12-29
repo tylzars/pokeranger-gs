@@ -1,5 +1,5 @@
 #include "Water/WaterEnemyAndPlayerSyscalls.h"
-#include "ov023/code_020d0d98.h"
+#include "Water/WaterContext.h"
 
 CWaterEventState gWaterEventState;
 

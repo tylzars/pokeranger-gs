@@ -1,7 +1,7 @@
 #include "linked_vram_manager_init.h"
 #include "vram_transfer_task_register_and_run.h"
-#include "code_02069360.h"
-#include "code_02069444.h"
+#include "vram_block_merge.h"
+#include "vram_block_walk_and_sum.h"
 
 s32 GetVramTransferTotalSize(void) {
     return s_VramTransferManager.mTotalSize;

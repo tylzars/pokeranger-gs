@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 class SaveData;
 void SetMultiPlayLevel(SaveData *save, s32 level);

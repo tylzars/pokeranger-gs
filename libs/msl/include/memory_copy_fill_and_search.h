@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "formatted_text_to_buffer.h"
 
 #define IS_UPPER_LETTER(c) (((c) < 0 || (c) >= 128) ? 0 : (gCharTypeMap[c] & 0x200))

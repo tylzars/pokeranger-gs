@@ -1,6 +1,6 @@
 #include "Menu/MessageBannerSlideUpdate.h"
-#include "main/code_0201e2f0.h"
-#include "main/code_02022000.h"
+#include "Menu/MessageBanner.h"
+#include "System/SoundManager.h"
 #include "background_screen_and_character_addresses.h"
 #include "sound_ids.h"
 #include "gx_blend_planes.h"

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "sound_main_init_and_channel_locks.h"
 // SNDCommand.mId of the command that gives the other processor the shared work
 #define SOUND_COMMAND_ID_PASS_WORK_POINTER 29

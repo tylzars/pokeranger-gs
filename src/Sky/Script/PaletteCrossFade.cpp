@@ -2,7 +2,7 @@
 #include "Sky/Script/SkySyscalls.h"
 #include "Field/Script/FieldSyscalls.h"
 #include "vram_transfer_task_register_and_run.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 #include "mi_memory.h"
 #include "vram_transfer_queue.h"
 

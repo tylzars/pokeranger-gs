@@ -1,4 +1,4 @@
-#include "main/code_0205b768.h"
+#include "Save/SaveBlock.h"
 
 MultiQuestResult gMultiQuestResult;
 

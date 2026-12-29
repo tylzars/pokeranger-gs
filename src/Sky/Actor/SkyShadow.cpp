@@ -1,4 +1,4 @@
-#include "ov003/code_021018e4.h"
+#include "Sky/SkyColorFilter.h"
 #include "fx_mtx44.h"
 #include "game_files.h"
 #include "actor_load_flags.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ov004/edit_keyboard_create.h"
-#include "main/oam_entry.h"
+#include "Graphics/oam_entry.h"
 
 // Cursor key indexes: the digit keys come first, then the extra keys and the bottom row.
 #define EDIT_ADDR_KEY_TOP_MIDDLE 1

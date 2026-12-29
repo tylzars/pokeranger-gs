@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "animation_sequence_by_index.h"
 #include "character_and_palette_data_unpack.h"
 #include "sprite_animation_control.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 struct ObjFiles;
-#include "types.h"
+#include "System/types.h"
 
 extern s32 gLocalizedObjSourceIds[];
 extern s32 gLocalizedBgSourceIds[];

@@ -1,5 +1,5 @@
 #include "animation_data_unpack.h"
-#include "code_02069d70.h"
+#include "extended_animation_attributes.h"
 #include "linked_list_add_remove_and_walk.h"
 
 s32 UnpackAnimBankFile(NNSG2dBinaryFileHeader *file, AnimBank **bank) {

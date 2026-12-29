@@ -1,5 +1,5 @@
 #include "Sign/SignMemoScene.h"
-#include "ov030/code_020d0b7c_ov030.h"
+#include "Sign/SignMemoStates.h"
 #include "message_ids.h"
 
 SignMemoParamTable gSignMemoParamTable;

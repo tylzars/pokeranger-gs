@@ -1,11 +1,11 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "code_0206a008.h"
-#include "main/code_0200d080.h"
+#include "System/unk_plain_types.h"
+#include "character_and_palette_data.h"
+#include "Graphics/Renderer.h"
 #include "arena_main_init.h"
-#include "main/code_0200da64.h"
-#include "main/code_02022000.h"
+#include "Scene/Scene.h"
+#include "System/SoundManager.h"
 
 class CDrawable;
 struct Camera;

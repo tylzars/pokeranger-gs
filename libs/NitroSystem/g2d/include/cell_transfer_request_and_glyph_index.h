@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 typedef struct NNSG2dCellTransferState {
     /* 00 */ u32 mUnk_00[9];

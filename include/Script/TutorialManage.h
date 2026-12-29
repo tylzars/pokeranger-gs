@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Script/TutorialSyscalls.h"
-#include "main/code_02013730.h"
+#include "Actor/Mover.h"
 
 #include "Graphics/ObjFiles.h"
 #include "Actor/ActorDataCreate.h"

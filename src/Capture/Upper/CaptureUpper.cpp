@@ -1,6 +1,6 @@
-#include "ov003/code_020da4c8.h"
+#include "Capture/CaptureActorDataManage.h"
 #include "Capture/Upper/CaptureUpperNormalScreenRows.h"
-#include "ov003/code_020d8cc8_ov003.h"
+#include "Capture/Upper/CaptureUpperPokemonScreen.h"
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
 #include "sound_ids.h"
 #include "game_files.h"

@@ -1,7 +1,7 @@
-#include "ov002/code_0211192c.h"
-#include "main/code_02046f1c.h"
+#include "Commu/Field/CommuFieldAreaStates.h"
+#include "Commu/Wireless/CommuChunkTransfer.h"
 #include "main/code_02043bdc.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CCommuFieldAreaChangeState gCommuFieldAreaChangeState;
 

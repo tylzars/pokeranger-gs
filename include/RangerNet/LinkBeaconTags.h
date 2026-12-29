@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 s32 GetWirelessGgid(void);
 s32 GetGameTagMatchId(void);

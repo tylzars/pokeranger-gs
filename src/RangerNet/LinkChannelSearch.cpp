@@ -1,16 +1,16 @@
 #include "RangerNet/LinkChannelSearch.h"
-#include "code_02085380.h"
+#include "link_level_and_allowed_channel.h"
 #include "RangerNet/WirelessLink.h"
 #include "ov027/code_020da180.h"
 #include "dispersion_scan_period.h"
-#include "code_020da500.h"
-#include "code_020846d0.h"
+#include "connection_aid.h"
+#include "wireless_command_messaging.h"
 #include "low_entropy_data_and_halt.h"
 #include "RangerNet/SendBinSender.h"
 #include "cache_flush_and_invalidate.h"
 #include "link_packet_and_requests.h"
 #include "RangerNet/LinkBeaconTags.h"
-#include "code_020da510.h"
+#include "wireless_role_and_tables.h"
 
 struct LinkMember *DisconnectLinkMember(s32 aid) {
     struct LinkMember *member = GetChildTable()->mMembers;

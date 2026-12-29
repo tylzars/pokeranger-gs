@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // Value of NNSG2dCallBackFunctor.mType after NNS_G2dInitAnimCallBackFunctor.
 #define CELL_ANIM_CALLBACK_OFF 0

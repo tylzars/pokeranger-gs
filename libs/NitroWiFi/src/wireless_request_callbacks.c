@@ -5,14 +5,14 @@
 #include "wireless_parameter_requests.h"
 #include "option_init_and_notify.h"
 #include "access_point_list.h"
-#include "code_022ac5e0.h"
+#include "bridge_receive_callback.h"
 #include "link_level_and_mutex.h"
 #include "scan_parameter_edit.h"
 #include "wireless_dcf_requests.h"
 #include "wireless_reset.h"
 #include "set_bit_count.h"
 #include "code_022ab1a8.h"
-#include "code_0226d6a4.h"
+#include "close_network.h"
 
 void WcmWmcbCommon(struct WirelessMessage *callback) {
     s32 result;

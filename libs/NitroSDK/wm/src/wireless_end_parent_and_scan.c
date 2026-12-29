@@ -1,5 +1,5 @@
 #include "wireless_end_parent_and_scan.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 #include "wireless_state_connection_and_data_requests.h"
 
 // Ends the parent (command 9). Needs state 7.

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "unk_plain_types.h"
+#include "System/unk_plain_types.h"
 #include "Actor/ActorDataCreate.h"
-#include "ov003/code_020e6140.h"
+#include "Capture/Player/CaptureStylerChargePoint.h"
 #include "Capture/Assist/CapturePartyAssistHits.h"
 
 class CCapturePlayer;

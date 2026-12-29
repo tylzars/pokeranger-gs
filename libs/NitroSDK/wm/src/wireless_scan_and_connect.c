@@ -1,6 +1,6 @@
 #include "wireless_scan_and_connect.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 #include "cpu_byte_fill_copy.h"
 
 // Ends the scan (command 11). Needs state 5.

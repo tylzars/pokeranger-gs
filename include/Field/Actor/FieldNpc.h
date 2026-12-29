@@ -1,8 +1,8 @@
 #pragma once
 
-#include "upper_screen_base.h"
+#include "Graphics/upper_screen_base.h"
 #include "Graphics/ObjFiles.h"
-#include "main/code_0201ab68.h"
+#include "Menu/ScreenCopy.h"
 #include "Graphics/LargeBmpMap.h"
 
 struct ObjFiles;

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "main/oam_entry.h"
+#include "System/types.h"
+#include "Graphics/oam_entry.h"
 #include "ov004/text_canvas.h"
 #include "ov004/rect.h"
 

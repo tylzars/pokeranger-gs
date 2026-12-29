@@ -1,7 +1,7 @@
 #include "Save/BackupBase.h"
 #include "Scene/SceneIdMethods.h"
 #include "gx_inlines.h"
-#include "main/code_0204ac88.h"
+#include "Commu/CommuAreaMap.h"
 #include "sprintf_to_buffer.h"
 #include "sound_ids.h"
 #include "menu_parts.h"

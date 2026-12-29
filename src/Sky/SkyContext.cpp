@@ -19,9 +19,9 @@
 #include "ov003/code_0210cff4.h"
 #include "Sky/Actor/SkyEnemyObjectManage.h"
 #include "text_length.h"
-#include "ov003/code_02107b10.h"
-#include "ov003/code_021062ac.h"
-#include "ov003/code_0210919c.h"
+#include "Sky/State/SkyStates.h"
+#include "Sky/State/SkyCaptureState.h"
+#include "Sky/State/SkyCaptureAddBrowserState.h"
 #include "fx_cp.h"
 #include "Sky/Actor/SkyShotObjectManage.h"
 #include "ov003/code_02114a34_ov003.h"
@@ -29,7 +29,7 @@
 #include "game_files.h"
 #include "env_effect_ids.h"
 #include "actor_load_flags.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CSkyContext *gCurrentSkyContext;
 CSkyContext gSkyContextObject;

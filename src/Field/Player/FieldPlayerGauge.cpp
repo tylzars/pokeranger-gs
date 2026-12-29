@@ -1,6 +1,6 @@
 #include "ov002/code_020d4f3c.h"
 #include "Field/Party/FieldFollowTrail.h"
-#include "ov002/code_020ffa8c.h"
+#include "Field/Pokemon/FieldWildPokemonManage.h"
 #include "Graphics/DLChainProcessorRelease.h"
 
 CFieldPlayerGauge::CFieldPlayerGauge() {

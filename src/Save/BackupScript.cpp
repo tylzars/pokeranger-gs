@@ -1,7 +1,7 @@
 #include "Save/BackupScript.h"
 #include "Save/BackupTwoStageSave.h"
 #include "Script/SkillAndBackupSyscallTables.h"
-#include "main/code_02005e20.h"
+#include "System/SoundSystem.h"
 
 u8 gSaveFunctionName[9] = "savemain";
 u8 gLoadFunctionName[9] = "loadmain";

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "main/code_0200da64.h"
+#include "Scene/Scene.h"
 #include "Graphics/DLChainProcessorRelease.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 // CSignMemoContext.mFlags
 #define SIGN_MEMO_FLAG_DUAL_CAPTURE 4

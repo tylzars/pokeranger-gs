@@ -4,7 +4,7 @@
 #pragma cplusplus on
 #pragma exceptions on
 #include "array_construction_and_deletion.h"
-#include "code_02095268.h"
+#include "call_terminate_handler.h"
 
 void DestructElementsDownTo(void *array, u8 *end, s32 size, s32 (*destructor)(...)) {
     try {

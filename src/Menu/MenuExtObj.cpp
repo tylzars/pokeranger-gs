@@ -1,6 +1,6 @@
 #include "Graphics/DisplaySystem.h"
-#include "main/code_020179ac.h"
-#include "gx_obj_vram_mode.h"
+#include "Menu/MenuFile.h"
+#include "Graphics/gx_obj_vram_mode.h"
 #include "vram_transfer_task_register_and_run.h"
 #include "background_screen_and_character_addresses.h"
 #include "cache_flush_and_invalidate.h"

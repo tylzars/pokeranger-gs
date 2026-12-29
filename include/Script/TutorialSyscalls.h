@@ -1,8 +1,8 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "script_args.h"
-#include "main/script_block.h"
+#include "System/unk_plain_types.h"
+#include "Script/script_args.h"
+#include "Script/script_block.h"
 #include "print_memory_multibyte_write.h"
 
 struct ScriptFunction;

@@ -1,8 +1,8 @@
 #include "Capture/Player/CapturePlayerAssistCommands.h"
 #include "Capture/Pokemon/CapturePokemonManage.h"
-#include "ov003/code_020e8508.h"
+#include "Capture/Player/CaptureDeltaManage.h"
 #include "Capture/Assist/PartyAssistMenu.h"
-#include "ov003/code_020dd640.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "actor_anims.h"
 
 BOOL CCapturePlayer::ExecCircleCommand(union CaptureCommandArgs *command) {

@@ -1,5 +1,5 @@
 #include "font_text_rect.h"
-#include "code_0206ac44.h"
+#include "font_string_width_call.h"
 
 s32 NNSi_G2dFontGetTextHeight(NNSG2dFont *pFont, s32 vSpace, u8 *txt) {
     u8 *pos = txt;

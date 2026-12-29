@@ -1,5 +1,5 @@
 #include "Menu/MessageBannerDropUpdate.h"
-#include "main/code_0201e2f0.h"
+#include "Menu/MessageBanner.h"
 #include "Scene/SceneIdMethods.h"
 #include "sound_ids.h"
 #include "linked_texture_vram_manager.h"

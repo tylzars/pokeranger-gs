@@ -4,7 +4,7 @@
 #include "ov004/text_canvas.h"
 #include "ov004/tasks.h"
 #include "ov004/exp_heap.h"
-#include "ov004/code_02280bd0.h"
+#include "ov004/edit_addr_keyboard_rows.h"
 
 const u8 gEditAddrKeyboardDigitInputs[] = "7894561230";
 EditAddrKeyboard *gEditAddrKeyboard;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 #define WIFI_LINK_OPTION_SETS_CHANNELS 0x00008000
 

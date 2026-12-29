@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "code_02271c74.h"
+#include "System/types.h"
+#include "http_buffer_result_and_network_check.h"
 
 #ifdef __cplusplus
 extern "C" {

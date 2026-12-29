@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/oam_entry.h"
+#include "Graphics/oam_entry.h"
 #include "ov004/ap_scan.h"
 #include "ov004/text_canvas.h"
 #include "ov004/rect.h"

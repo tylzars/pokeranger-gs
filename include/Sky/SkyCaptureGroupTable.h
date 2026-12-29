@@ -1,6 +1,6 @@
 #pragma once
 
-#include "unk_plain_types.h"
+#include "System/unk_plain_types.h"
 
 struct SkyCaptureGroupPokemon {
     /* 0 */ s32 mEnemyId;

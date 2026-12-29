@@ -7,7 +7,7 @@
 #include "search_other_channel_and_stealth.h"
 #include "search_progress_checks.h"
 #include "access_point_manager.h"
-#include "code_0226d6a4.h"
+#include "close_network.h"
 
 u32 DWCi_AC_ConnectRetryAP(void) {
     ACWORK *work;

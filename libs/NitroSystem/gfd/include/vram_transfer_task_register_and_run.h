@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // A VRAM transfer task: the type that selects the transfer function, the source, the destination and the size.
 typedef struct NNSGfdVramTransferTask {

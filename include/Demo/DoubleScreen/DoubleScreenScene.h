@@ -1,10 +1,10 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "script_args.h"
-#include "ov025/code_020d1a34_ov025.h"
+#include "System/unk_plain_types.h"
+#include "Script/script_args.h"
+#include "Demo/DoubleScreen/DoubleScreenObject.h"
 #include "Graphics/DLChainProcessorRelease.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 class IDrawableListener;
 class CDoubleScreenObject;

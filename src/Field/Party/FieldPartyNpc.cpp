@@ -1,6 +1,6 @@
-#include "ov002/code_020d8404_ov002.h"
+#include "Field/Party/FieldPartyManage.h"
 #include "System/VectorMath.h"
-#include "code_0208cfc4.h"
+#include "string_bounded_copy.h"
 #include "actor_anims.h"
 
 CFieldPartyNpc::CFieldPartyNpc() {

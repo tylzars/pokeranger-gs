@@ -1,5 +1,5 @@
 #include "Menu/PartyListSubScreen.h"
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "Graphics/BgPriority.h"
 #include "Graphics/DisplaySystem.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Field/Party/FieldFollowTrail.h"
-#include "ov002/code_020f22d8.h"
+#include "Field/Object/FieldTargetObjectFloors.h"
 
 class CFieldContext;
 

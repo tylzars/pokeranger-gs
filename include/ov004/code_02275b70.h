@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov004/code_02288a84_types.h"
+#include "ov004/ap_info.h"
 #include "memory_free_and_internet_init.h"
 #include "server_time_and_service_locator.h"
 

@@ -1,4 +1,4 @@
-#include "ov002/code_02105590.h"
+#include "Field/Map/FieldEventRect.h"
 #include "Field/Upper/FieldUpperPokemon.h"
 
 CFieldUpper::CFieldUpper() {

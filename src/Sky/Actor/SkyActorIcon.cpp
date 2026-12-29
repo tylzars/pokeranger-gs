@@ -1,4 +1,4 @@
-#include "ov003/code_0210aa8c.h"
+#include "Sky/Actor/SkyActorIcon.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/oam_entry.h"
+#include "Graphics/oam_entry.h"
 #include "ov004/edit_keyboard_create.h"
 
 typedef struct AnimatedIcon {

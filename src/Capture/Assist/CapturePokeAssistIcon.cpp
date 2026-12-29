@@ -1,5 +1,5 @@
-#include "ov003/code_020dd640.h"
-#include "ov003/code_02119bf8.h"
+#include "Capture/Player/CapturePlayer.h"
+#include "Capture/Assist/CapturePokeAssistIcon.h"
 
 PokeAssistIconPosition gPokeAssistIconPositions[7] = {
     PokeAssistIconPosition(0x50000, 0x3c000), PokeAssistIconPosition(0x80000, 0x3c000),

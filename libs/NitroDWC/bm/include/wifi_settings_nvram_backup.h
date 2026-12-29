@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 typedef struct DWCWiFiInfo {
     /* 00 */ u64 mAttestedUserId;

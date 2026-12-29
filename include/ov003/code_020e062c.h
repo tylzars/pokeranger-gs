@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 class CCapturePlayer;
 BOOL IsPartyAssistAttacking(CCapturePlayer *player);

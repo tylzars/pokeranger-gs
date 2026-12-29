@@ -1,4 +1,4 @@
-#include "ov030/code_020d0b7c_ov030.h"
+#include "Sign/SignMemoStates.h"
 #include "ov007/code_020d0b1c.h"
 #include "Sign/SignMemoScene.h"
 #include "graphics_hardware_startup.h"

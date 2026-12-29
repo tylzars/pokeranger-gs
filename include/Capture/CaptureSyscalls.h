@@ -1,6 +1,6 @@
 #pragma once
 
-#include "unk_plain_types.h"
+#include "System/unk_plain_types.h"
 #include "Script/TutorialSyscalls.h"
 
 s32 StartScriptedModeSyscall(void);

@@ -1,4 +1,4 @@
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "Graphics/BgPriority.h"
 #include "Graphics/DisplaySystem.h"
@@ -10,8 +10,8 @@
 #include "background_screen_and_character_addresses.h"
 #include "geometry_engine_reset_and_state.h"
 #include "Scene/SceneIdMethods.h"
-#include "main/code_02056bc8.h"
-#include "main/scene_ids.h"
+#include "Script/SkillAndSaveSyscalls.h"
+#include "Scene/scene_ids.h"
 #include "message_files.h"
 
 CFieldMenuSuspendScene::CFieldMenuSuspendScene() {

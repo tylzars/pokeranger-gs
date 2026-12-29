@@ -1,5 +1,5 @@
 #include "Capture/Assist/PartyAssistMenu.h"
-#include "ov003/code_020da4c8.h"
+#include "Capture/CaptureActorDataManage.h"
 #include "cache_flush_and_invalidate.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"

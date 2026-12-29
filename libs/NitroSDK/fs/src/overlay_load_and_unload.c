@@ -1,6 +1,6 @@
 #include "overlay_load_and_unload.h"
 #include "overlay_load_start_and_unload.h"
-#include "code_0207dcf4.h"
+#include "overlay_digest_and_start.h"
 #include "overlay_image_unload.h"
 
 // Loads an overlay and starts it.

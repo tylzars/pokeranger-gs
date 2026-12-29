@@ -1,17 +1,17 @@
 #include "Water/WaterSceneParams.h"
-#include "ov023/code_020d0d98.h"
-#include "ov023/code_020d26bc.h"
+#include "Water/WaterContext.h"
+#include "Water/WaterInfoState.h"
 #include "main/code_02059f14.h"
 #include "Water/WaterShotObjectManage.h"
 #include "text_length.h"
-#include "main/code_02022580.h"
+#include "EnvEffect/EnvEffectManage.h"
 #include "main/code_0205c000.h"
 #include "Water/WaterUpper.h"
 #include "message_files.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "message_ids.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CWaterContext *gCurrentWaterContext;
 const u8 gWaterInfoMessageIds[12] = {MSG_SIGN_INPUT_CATCH_UP_POKEMON,

@@ -1,9 +1,9 @@
 #include "Field/Party/FieldFollowTrail.h"
 #include "fixed_vector_math.h"
 #include "System/VectorMath.h"
-#include "ov002/code_020d8404_ov002.h"
+#include "Field/Party/FieldPartyManage.h"
 #include "fx_mtx44.h"
-#include "main/code_02001000.h"
+#include "System/TouchPanel.h"
 
 FieldTouchManage gFieldTouchManage;
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // The error reported to the download callback and kept as the client's last error.
 #define DOWNLOAD_ERROR_NONE 0

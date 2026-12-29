@@ -1,5 +1,5 @@
-#include "ov002/code_020e2f54.h"
-#include "main/code_0205ea50.h"
+#include "Field/State/FieldToSceneStates.h"
+#include "Param/ParamRows.h"
 #include "sprintf_to_buffer.h"
 
 CFieldChapterJumpState gFieldChapterJumpState;

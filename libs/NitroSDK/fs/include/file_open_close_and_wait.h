@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "code_0207d19c.h"
+#include "System/types.h"
+#include "archive_proc_and_file_init.h"
 
 #define ARCHIVE_RESULT_USE_DEFAULT 7
 #define FILE_STAT_IS_FILE 0x10

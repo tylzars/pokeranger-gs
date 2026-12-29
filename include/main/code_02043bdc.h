@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_020422a4.h"
+#include "System/types.h"
+#include "Commu/CommuDataManager.h"
 
 class CCommuDataManager;
 

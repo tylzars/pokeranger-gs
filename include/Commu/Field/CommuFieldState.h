@@ -1,15 +1,15 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_0204b960.h"
+#include "System/unk_plain_types.h"
+#include "Commu/Field/CommuFieldUpper.h"
 #include "Graphics/LargeBmpMap.h"
-#include "main/code_02055f40.h"
-#include "ov002/code_020d8404_ov002.h"
-#include "ov002/code_020da1d0.h"
-#include "ov002/code_020ffa8c.h"
-#include "ov002/code_0211192c.h"
+#include "Actor/SkillEffectRecord.h"
+#include "Field/Party/FieldPartyManage.h"
+#include "Field/State/FieldNormalState.h"
+#include "Field/Pokemon/FieldWildPokemonManage.h"
+#include "Commu/Field/CommuFieldAreaStates.h"
 #include "Commu/Field/CommuContextWarpPoints.h"
-#include "main/code_020422a4.h"
+#include "Commu/CommuDataManager.h"
 
 struct Vec2;
 FieldMapParams;

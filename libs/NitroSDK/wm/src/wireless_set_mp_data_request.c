@@ -1,5 +1,5 @@
 #include "wireless_set_mp_data_request.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 #include "cache_flush_and_invalidate.h"
 
 int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 destBitmap,

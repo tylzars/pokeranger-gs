@@ -1,5 +1,5 @@
 #include "Field/FieldTargetLineHandle.h"
-#include "ov002/code_020da1d0.h"
+#include "Field/State/FieldNormalState.h"
 #include "System/VectorMath.h"
 #include "fixed_vector_math.h"
 #include "fx_mtx44.h"

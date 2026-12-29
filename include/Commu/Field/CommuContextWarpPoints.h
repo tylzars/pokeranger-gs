@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_02012314.h"
+#include "System/types.h"
+#include "Actor/ActorManage.h"
 #include "Field/Player/FieldPlayerControl.h"
 
 class CCommuDataManager;

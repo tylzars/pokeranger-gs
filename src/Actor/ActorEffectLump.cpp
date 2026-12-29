@@ -1,4 +1,4 @@
-#include "main/code_02051c24.h"
+#include "Actor/ActorEffectKinds.h"
 
 void CActorEffectLump::Update(s32 elapsedFrames) {
     CActorEffect::Update(elapsedFrames);

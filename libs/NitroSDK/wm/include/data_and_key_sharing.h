@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 // The most bytes of station data in one data set
 #define WIRELESS_DATA_SHARING_MAX_SET_LENGTH 0x1fc
 // Last index of the ring of data sets, also the mask that wraps an index

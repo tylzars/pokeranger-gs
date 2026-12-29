@@ -1,9 +1,9 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_0203ed84.h"
-#include "ov002/code_020eb56c.h"
-#include "ov002/code_020d2f50_types.h"
+#include "System/types.h"
+#include "Field/Map/MapPlacementData.h"
+#include "Field/Actor/FieldCollisionListener.h"
+#include "Field/State/FieldState.h"
 
 struct FieldCamera;
 class CActor;

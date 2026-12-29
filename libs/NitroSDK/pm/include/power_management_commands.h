@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "sound_stream_control.h"
 
 typedef struct {
@@ -153,7 +153,7 @@ void PMi_SendPxiData(u32 data);
 }
 #endif
 
-#include "registers.h"
+#include "System/registers.h"
 
 #define REG_IF (*(vu32 *) 0x4000214)
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 #define HW_DTCM ((u32) SDK_AUTOLOAD_DTCM_START)
 

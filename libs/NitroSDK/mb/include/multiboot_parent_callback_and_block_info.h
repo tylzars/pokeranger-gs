@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // The second argument of MB_CommResponseRequest: refuse the child, accept it, start sending the program, boot it.
 #define MULTIBOOT_RESPONSE_REFUSE 0

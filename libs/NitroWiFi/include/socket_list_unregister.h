@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02274d3c_types.h"
+#include "socket_and_https_types.h"
 
 #ifdef __cplusplus
 extern "C" {

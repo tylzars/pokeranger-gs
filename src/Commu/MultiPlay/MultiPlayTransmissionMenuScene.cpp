@@ -1,5 +1,5 @@
 #include "Scene/SceneIdMethods.h"
-#include "main/code_020422a4.h"
+#include "Commu/CommuDataManager.h"
 
 CMultiPlayTransmissionMenuScene::CMultiPlayTransmissionMenuScene(s32 disconnectExitKind) : CMultiPlayMenuScene(TRUE) {
     mDisconnectExitKind = disconnectExitKind;

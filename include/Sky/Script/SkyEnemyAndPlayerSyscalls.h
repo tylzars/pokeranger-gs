@@ -1,9 +1,9 @@
 #pragma once
 
-#include "main/code_0204f000.h"
-#include "script_args.h"
+#include "Actor/ActorIcon.h"
+#include "Script/script_args.h"
 #include "Script/TutorialSyscalls.h"
-#include "ov003/code_0210aa8c.h"
+#include "Sky/Actor/SkyActorIcon.h"
 
 // CSkyEnemyObject.mState: nothing steps it
 #define SKY_ENEMY_STATE_IDLE 1

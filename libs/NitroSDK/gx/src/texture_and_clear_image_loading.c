@@ -2,10 +2,10 @@
 #include "graphics_hardware_startup.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "code_02075988.h"
-#include "code_02075da8.h"
-#include "code_02076170.h"
+#include "extended_palette_load_state.h"
+#include "texture_load_state.h"
 #include "processor_copy_and_fill_loops.h"
-#include "code_0207638c.h"
+#include "texture_palette_and_clear_image.h"
 
 void GXS_EndLoadOBJExtPltt(void) {
     s32 dmaId;

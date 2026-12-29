@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "track_and_channel_commands.h"
 
 typedef struct AlarmCallbackInfo {

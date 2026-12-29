@@ -1,4 +1,4 @@
-#include "ov002/code_020f2f9c.h"
+#include "Field/Object/FieldTargetObjectThrowRockMagmaSpout.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
 

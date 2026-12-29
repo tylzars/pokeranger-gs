@@ -1,7 +1,7 @@
 #include "Capture/CaptureBuffers.h"
 #include "Graphics/DisplaySystem.h"
-#include "ov003/code_020d0c58.h"
-#include "main/code_02055370.h"
+#include "Capture/CaptureCommandManage.h"
+#include "Actor/PokemonSkillEffectData.h"
 #include "main/alloc_memory.h"
 
 void CaptureSkillVram::Alloc(s32 layout) {

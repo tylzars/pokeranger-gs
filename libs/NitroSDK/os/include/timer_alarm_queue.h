@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "tick_counter_timer_reservation.h"
-#include "code_02078944.h"
+#include "tick_count_and_alarm_timer.h"
 
 struct AlarmState;
 

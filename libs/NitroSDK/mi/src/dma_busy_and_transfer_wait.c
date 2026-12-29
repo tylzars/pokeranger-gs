@@ -1,6 +1,6 @@
 #include "dma_busy_and_transfer_wait.h"
 #include "dma_and_halfword_copy_and_fill.h"
-#include "code_020797b0.h"
+#include "dma_source_checks.h"
 #include "mi_dma_itcm.h"
 
 void WaitAndStartDmaTransfer(u32 dmaNo, const void *src, void *dest, u32 size) {

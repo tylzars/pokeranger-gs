@@ -1,6 +1,6 @@
-#include "main/code_0204ac88.h"
-#include "main/code_0200191c.h"
-#include "main/code_02023f64.h"
+#include "Commu/CommuAreaMap.h"
+#include "System/BinaryFileLoadManage.h"
+#include "EnvEffect/EnvEffectSetups.h"
 
 void CommuQuestTable::NopCommuQuestTable() {}
 

@@ -1,6 +1,6 @@
 #include "Water/WaterShotObjectManage.h"
 #include "fixed_vector_math.h"
-#include "ov023/code_020d0d98.h"
+#include "Water/WaterContext.h"
 #include "fx_mtx44.h"
 #include "sound_ids.h"
 #include "actor_anims.h"

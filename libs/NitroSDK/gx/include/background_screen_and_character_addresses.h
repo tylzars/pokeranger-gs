@@ -4,7 +4,7 @@
 #define G3_CMD_LOAD_MTX44 0x16
 #define G3_CMD_LOAD_MTX43 0x17
 #include "gx_display_modes.h"
-#include "registers.h"
+#include "System/registers.h"
 
 #define TO_FIXED12(x) ((x) << 12)
 

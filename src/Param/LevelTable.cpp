@@ -1,5 +1,5 @@
-#include "main/code_0205ea50.h"
-#include "main/code_0205b768.h"
+#include "Param/ParamRows.h"
+#include "Save/SaveBlock.h"
 
 LevelTable gLevelTable;
 

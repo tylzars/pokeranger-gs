@@ -1,15 +1,15 @@
 #pragma once
 
-#include "main/script_player.h"
+#include "Script/script_player.h"
 #include "Script/TutorialSyscalls.h"
-#include "main/code_0200da64.h"
-#include "ov028/code_020dd2bc.h"
-#include "ov028/code_020d6780.h"
+#include "Scene/Scene.h"
+#include "Demo/State/DemoState.h"
+#include "Demo/DemoLargeBmpMapLayers.h"
 #include "Commu/Capture/CommuCaptureContext.h"
-#include "ov028/code_020d2854.h"
-#include "ov028/code_020d4e70.h"
-#include "ov028/code_020dab74.h"
-#include "main/scene_ids.h"
+#include "Demo/DemoColorFilter.h"
+#include "Demo/DemoTextureDataManage.h"
+#include "Demo/DemoScenery.h"
+#include "Scene/scene_ids.h"
 
 class IDrawableListener;
 class CDemoScene;

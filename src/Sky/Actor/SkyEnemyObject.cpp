@@ -1,5 +1,5 @@
 #include "Sky/Actor/SkyEnemyObject.h"
-#include "ov003/code_021018e4.h"
+#include "Sky/SkyColorFilter.h"
 #include "Sky/Script/SkyEnemyAndPlayerSyscalls.h"
 #include "System/VectorMath.h"
 #include "matrix_2x2_basic.h"

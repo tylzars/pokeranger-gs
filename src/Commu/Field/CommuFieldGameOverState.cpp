@@ -1,6 +1,6 @@
 #include "main/code_02043bdc.h"
-#include "ov002/code_02110c48.h"
-#include "main/scene_ids.h"
+#include "Commu/Field/CommuFieldStates.h"
+#include "Scene/scene_ids.h"
 #include "sound_ids.h"
 
 void CCommuFieldGameOverState::Enter(CFieldContext *context) {

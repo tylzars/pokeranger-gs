@@ -1,5 +1,5 @@
 #include "ov003/code_020f37b8.h"
-#include "ov003/code_020f81fc.h"
+#include "Capture/CaptureCommuNotice.h"
 #include "fx_mtx44.h"
 #include "Capture/CaptureBuffers.h"
 #include "game_files.h"

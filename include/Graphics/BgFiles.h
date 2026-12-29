@@ -1,9 +1,9 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "code_0206a008.h"
-#include "main/code_020023ac.h"
-#include "ov002/code_020d6408_types.h"
+#include "System/unk_plain_types.h"
+#include "character_and_palette_data.h"
+#include "System/UncompStream.h"
+#include "Field/FieldContext.h"
 
 struct BgControlParams;
 struct BgFiles;

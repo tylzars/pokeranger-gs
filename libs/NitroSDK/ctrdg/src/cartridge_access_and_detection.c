@@ -5,7 +5,7 @@
 #include "card_bus_ownership.h"
 #include "arm_fifo_messaging.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "main/bios_calls.h"
+#include "System/bios_calls.h"
 #include "data_access_permissions.h"
 #include "lock_id_and_cartridge_unlock.h"
 #include "cartridge_init_and_removal_handling.h"

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "parent_mp_start.h"
 
 s32 WhStartParent(void);

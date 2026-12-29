@@ -11,7 +11,7 @@
 #include "ov004/hl_scr.h"
 #include "ov004/menu_pair_loading.h"
 #include "ov004/sound_data.h"
-#include "ov004/code_0227e698.h"
+#include "ov004/edit_keyboard_slide_in.h"
 #include "ov004/setting_list.h"
 #include "ov004/connect_message.h"
 #include "ov004/sub_screen_message.h"

@@ -1,10 +1,10 @@
-#include "main/code_0200c14c.h"
+#include "Graphics/TexturePool.h"
 #include "cache_flush_and_invalidate.h"
 #include "linked_vram_alloc.h"
 #include "linked_texture_vram_manager.h"
 #include "vram_transfer_task_register_and_run.h"
-#include "code_02076170.h"
-#include "code_0207638c.h"
+#include "texture_load_state.h"
+#include "texture_palette_and_clear_image.h"
 #include "vram_transfer_queue.h"
 
 void TexVramManagerWork::NopTexVramManagerWork() {}

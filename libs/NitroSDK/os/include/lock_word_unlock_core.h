@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 typedef struct OSLockWord {
     /* 00 */ u32 mLockFlag;

@@ -1,5 +1,5 @@
 #include "Scene/SceneIdMethods.h"
-#include "ov002/code_020da1d0.h"
+#include "Field/State/FieldNormalState.h"
 #include "g3_inlines.h"
 
 void ReportFieldEvent(IFieldSystemEventListener **listenerSlot, s32 event, void *source) {

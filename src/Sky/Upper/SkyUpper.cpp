@@ -1,5 +1,5 @@
 #include "Capture/Upper/CaptureUpperNormalScreenRows.h"
-#include "ov003/code_020d8cc8_ov003.h"
+#include "Capture/Upper/CaptureUpperPokemonScreen.h"
 #include "Sky/Upper/SkyUpperEventFlight.h"
 #include "background_screen_and_character_addresses.h"
 #include "gx_blend_planes.h"

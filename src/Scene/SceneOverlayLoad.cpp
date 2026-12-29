@@ -1,6 +1,6 @@
 #include "Scene/SceneOverlayLoad.h"
 #include "Scene/SceneIdMethods.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 #include "overlay_ids.h"
 
 s32 LoadSceneOverlayAndGetHeapRange(s32 sceneId, void **heapStart, void **heapEnd) {

@@ -1,4 +1,4 @@
-#include "ov026/code_020d98fc.h"
+#include "Param/PartnerListTable.h"
 
 PartnerListTable gPartnerListTable;
 

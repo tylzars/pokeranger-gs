@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "sound_sequence_players.h"
 
 static inline BOOL IsSeqPlayerHandleSet(NNSSndSeqPlayer *const *handle) {

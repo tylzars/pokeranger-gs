@@ -5,7 +5,7 @@
 #include "track_and_channel_commands.h"
 #include "sound_command_queue.h"
 #include "mi_memory.h"
-#include "code_0206c928.h"
+#include "channel_and_alarm_locks.h"
 #include "sound_fader.h"
 
 s32 sCaptureClearedWord[2];

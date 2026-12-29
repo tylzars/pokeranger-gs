@@ -1,8 +1,8 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/Assist/PokeAssistTable.h"
 #include "Capture/CaptureScene.h"
-#include "main/code_02028e3c.h"
-#include "main/code_02053fac.h"
+#include "EnvEffect/EnvEffectBase.h"
+#include "Sky/SkyCapturePokemon.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
 

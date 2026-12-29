@@ -3,7 +3,7 @@
 #include "option_init_and_notify.h"
 #include "wireless_request_callbacks.h"
 #include "scan_parameter_edit.h"
-#include "code_0226d6a4.h"
+#include "close_network.h"
 
 void WcmWmReset(void) {
     WCMWork *work;

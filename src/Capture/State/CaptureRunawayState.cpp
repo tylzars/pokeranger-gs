@@ -1,5 +1,5 @@
-#include "ov003/code_020fa7c8.h"
-#include "ov003/code_020d0c58.h"
+#include "Capture/State/CaptureStates.h"
+#include "Capture/CaptureCommandManage.h"
 #include "ov003/code_021198c8.h"
 
 CCaptureRunawayState gCaptureRunawayState;

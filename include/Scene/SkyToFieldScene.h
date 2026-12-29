@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "Scene/SceneIdMethods.h"
 
 struct CapturePokemonEntry;

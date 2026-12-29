@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // Called with the argument stored beside it; the registered functions take it or nothing, so it is left unprototyped.
 typedef void (*OSIrqCallback)();

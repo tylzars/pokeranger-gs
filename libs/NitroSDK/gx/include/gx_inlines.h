@@ -1,7 +1,7 @@
 #pragma once
 
 #include "gx_blend_planes.h"
-#include "registers.h"
+#include "System/registers.h"
 
 // the planes GX_SetVisiblePlane (main engine) and GXS_SetVisiblePlane (sub engine) turn on
 #define GX_PLANEMASK_BG0 1

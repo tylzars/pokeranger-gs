@@ -1,7 +1,7 @@
 #include "mi_dma_itcm.h"
-#include "code_020797b0.h"
+#include "dma_source_checks.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "registers.h"
+#include "System/registers.h"
 
 // Programs the source, destination and control words of DMA channel n with interrupts disabled.
 void MIi_DmaSetParams(u32 dmaNo, u32 src, u32 dst, u32 cnt) {

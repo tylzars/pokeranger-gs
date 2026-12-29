@@ -1,11 +1,11 @@
 #include "ov004/ap_store.h"
-#include "ov004/code_02274d3c.h"
+#include "ov004/packed_wifi_info.h"
 #include "ov004/exp_heap.h"
 #include "wifi_id_scramble.h"
 #include "ov004/string_length.h"
 #include "access_point_disconnect.h"
-#include "code_02274480.h"
-#include "code_022744ac.h"
+#include "nvram_entries_read.h"
+#include "flagged_nvram_entries_write.h"
 #include "packed_wifi_info_write.h"
 #include "mask_address_convert.h"
 #include "crc16_and_bit_count.h"
@@ -13,7 +13,7 @@
 #include "mi_memory.h"
 #include "sprintf_to_buffer.h"
 #include "memory_copy_fill_and_search.h"
-#include "code_02090ba8.h"
+#include "number_parse_and_decimal_digits.h"
 
 struct ApStore *gApStore;
 

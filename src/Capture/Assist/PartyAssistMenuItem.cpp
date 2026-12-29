@@ -1,5 +1,5 @@
-#include "gx_obj_vram_mode.h"
-#include "ov003/code_020dd640.h"
+#include "Graphics/gx_obj_vram_mode.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "Capture/Assist/PartyAssistMenuItem.h"
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "Capture/Assist/CapturePartyAssist.h"

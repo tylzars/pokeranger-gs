@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "access_point_specify_and_memory.h"
 
 // Values of the type argument of DWCi_AC_MakeSearchList: which access points the scan list is made from.

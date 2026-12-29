@@ -1,8 +1,8 @@
 #pragma once
 
-#include "main/code_02022580.h"
-#include "main/code_02037054.h"
-#include "main/code_0202bfd0.h"
+#include "EnvEffect/EnvEffectManage.h"
+#include "EnvEffect/EnvEffMassEmitter.h"
+#include "EnvEffect/EnvEffectLenzFlare.h"
 #include "matrix_4x3_vector_multiply.h"
 
 struct MassEmitterSprite;

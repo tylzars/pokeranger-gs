@@ -1,5 +1,5 @@
 #include "date_to_seconds_and_weekday.h"
-#include "code_02081158.h"
+#include "time_to_seconds.h"
 
 s64 RTC_ConvertDateTimeToSecond(const RTCDate *date, const RTCTime *time) {
     s32 day;

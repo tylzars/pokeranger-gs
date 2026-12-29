@@ -1,4 +1,4 @@
-#include "main/code_02022580.h"
+#include "EnvEffect/EnvEffectManage.h"
 #include "game_files.h"
 
 BackupScript::BackupScript() {}

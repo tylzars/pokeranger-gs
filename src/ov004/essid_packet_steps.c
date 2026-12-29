@@ -4,12 +4,12 @@
 #include "ov004/essid_wifi_session.h"
 #include "tcp_ip_stack.h"
 #include "cpu_byte_fill_copy.h"
-#include "code_020779a0.h"
+#include "thread_timed_sleep.h"
 #include "descriptor_receive_from.h"
 #include "descriptor_send_to.h"
 #include "descriptor_shutdown_and_close.h"
 #include "descriptor_library_cleanup.h"
-#include "ov004/code_020808dc.h"
+#include "ov004/clock_date_and_time_getters.h"
 
 #pragma thumb on
 

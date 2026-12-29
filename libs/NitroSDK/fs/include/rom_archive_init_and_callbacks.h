@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "archive_commands_and_registration.h"
 
 // With this value in the mode halfword the archive gets no tables and refuses every command.

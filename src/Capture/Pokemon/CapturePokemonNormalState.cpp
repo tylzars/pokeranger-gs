@@ -1,6 +1,6 @@
-#include "main/code_02022580.h"
-#include "ov003/code_020d0c58.h"
-#include "ov003/code_020f4420.h"
+#include "EnvEffect/EnvEffectManage.h"
+#include "Capture/CaptureCommandManage.h"
+#include "Capture/Pokemon/CapturePokemonNormalState.h"
 #include "fx_mtx44.h"
 #include "Capture/CaptureBuffers.h"
 

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "script_args.h"
+#include "System/types.h"
+#include "Script/script_args.h"
 
 class CPlayerGauge;
 

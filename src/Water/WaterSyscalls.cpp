@@ -1,8 +1,8 @@
-#include "ov023/code_020d0d98.h"
-#include "ov023/code_020d26bc.h"
-#include "main/code_02056bc8.h"
+#include "Water/WaterContext.h"
+#include "Water/WaterInfoState.h"
+#include "Script/SkillAndSaveSyscalls.h"
 #include "Scene/SkyToFieldScene.h"
-#include "main/code_02023f64.h"
+#include "EnvEffect/EnvEffectSetups.h"
 #include "actor_load_flags.h"
 
 CWaterEnemyObject *FindWaterEnemyObject(s32 enemyId) {

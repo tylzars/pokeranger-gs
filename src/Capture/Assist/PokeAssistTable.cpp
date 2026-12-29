@@ -1,5 +1,5 @@
 #include "Capture/Assist/PokeAssistTable.h"
-#include "ov003/code_020dd640.h"
+#include "Capture/Player/CapturePlayer.h"
 
 const PokeAssistData gPokeAssistData[7] = {
     {{0, 0, 1}, 10}, {{0, 0, 0}, 0},        {{5242930, 150, 1}, 15}, {{20, 0, 1}, 15},

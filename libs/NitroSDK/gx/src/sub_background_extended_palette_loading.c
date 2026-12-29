@@ -1,7 +1,7 @@
 #include "sub_background_extended_palette_loading.h"
 #include "graphics_hardware_startup.h"
 #include "code_02075988.h"
-#include "code_02075da8.h"
+#include "extended_palette_load_state.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "processor_copy_and_fill_loops.h"
 

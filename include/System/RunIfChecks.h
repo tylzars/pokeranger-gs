@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 extern const u8 gUnusedProtectionBytes[];
 extern u8 DSProt_BSS[];

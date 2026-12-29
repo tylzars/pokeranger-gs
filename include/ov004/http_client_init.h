@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "code_020846d0.h"
-#include "code_02274d3c_types.h"
+#include "System/types.h"
+#include "wireless_command_messaging.h"
+#include "socket_and_https_types.h"
 
 struct DownloadRequest;
 struct HttpField;

@@ -4,9 +4,9 @@
 #include "sound_stream_channel_pan.h"
 #include "sound_fader_target_value.h"
 #include "sound_fader.h"
-#include "code_02077350.h"
-#include "code_020776b4.h"
-#include "code_02077ebc.h"
+#include "thread_create_and_exit.h"
+#include "thread_join_sleep_and_wake.h"
+#include "mutex_lock_and_unlock.h"
 
 BOOL SetupStrmPlayers(NNSSndHeap *heap) {
     s32 i;

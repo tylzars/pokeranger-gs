@@ -1,7 +1,7 @@
 #include "unwind_action_run.h"
-#include "code_020939f8.h"
-#include "code_02093b74.h"
-#include "code_02095268.h"
+#include "variable_length_values.h"
+#include "exception_record_lookup.h"
+#include "call_terminate_handler.h"
 #include "exception_frame_record_parse.h"
 
 static inline u32 ReadUnalignedU32(const u8 *bytes) {

@@ -1,5 +1,5 @@
 #include "ov004/download_header_values.h"
-#include "ov004/code_02288a84_types.h"
+#include "ov004/ap_info.h"
 #include "ov004/http_text.h"
 #include "ov004/download_util.h"
 #include "wifi_info_get.h"

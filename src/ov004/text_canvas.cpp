@@ -13,11 +13,11 @@
 #include "mi_memory.h"
 #include "font_init_by_encoding.h"
 #include "font_string_width.h"
-#include "code_0206bab4.h"
-#include "code_0206bbd8.h"
+#include "character_canvas_background_init.h"
+#include "character_canvas_sprite_init.h"
 #include "screen_to_character_mapping.h"
-#include "code_0206c308.h"
-#include "code_0206c42c.h"
+#include "text_canvas_text_call.h"
+#include "text_canvas_rect_and_font.h"
 
 u8 *gTextCanvasKcNftrNames[2] = {(u8 *) "msg/kc_m.NFTR.l", (u8 *) "msg/lc_s.NFTR.l"};
 const u16 gBgTextCanvasCharOffsets[2] = {0, 0x180};

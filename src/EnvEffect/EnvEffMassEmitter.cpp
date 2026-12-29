@@ -3,7 +3,7 @@
 #include "main/code_02037c78.h"
 #include "main/code_020388a0.h"
 #include "main/code_020392e4.h"
-#include "main/code_02039e60.h"
+#include "EnvEffect/Filter/EnvEffectWaterGameFilter.h"
 #include "Graphics/DLChainProcessorRelease.h"
 #include "g3_inlines.h"
 #include "geometry_rotation_and_camera_matrices.h"

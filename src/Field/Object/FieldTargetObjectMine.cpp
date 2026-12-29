@@ -1,4 +1,4 @@
-#include "ov002/code_020efe14.h"
+#include "Field/Object/FieldTargetObjectThunderBarAndMine.h"
 #include "System/VectorMath.h"
 #include "Field/Object/FieldTargetObjectFallRock.h"
 #include "fx_mtx44.h"

@@ -1,4 +1,4 @@
-#include "main/code_0205ea50.h"
+#include "Param/ParamRows.h"
 #include "Graphics/LargeBmpMap.h"
 
 MultiPartnerTable gMultiPartnerTable;

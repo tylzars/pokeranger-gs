@@ -1,8 +1,8 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "code_0206a008.h"
-#include "main/code_0200191c.h"
+#include "System/unk_plain_types.h"
+#include "character_and_palette_data.h"
+#include "System/BinaryFileLoadManage.h"
 
 struct OamAffineEntry;
 struct OamBuffer;

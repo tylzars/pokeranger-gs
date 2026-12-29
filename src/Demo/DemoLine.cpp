@@ -3,8 +3,8 @@
 #include "System/VectorMath.h"
 #include "Demo/DemoScene.h"
 #include "fx_mtx44.h"
-#include "ov003/code_020e7934.h"
-#include "main/code_02001000.h"
+#include "Capture/Player/CaptureDeltaPolygon.h"
+#include "System/TouchPanel.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 

@@ -1,7 +1,7 @@
 #include "command_pipe_init.h"
-#include "code_02077350.h"
-#include "code_020776b4.h"
-#include "code_02077ebc.h"
+#include "thread_create_and_exit.h"
+#include "thread_join_sleep_and_wake.h"
+#include "mutex_lock_and_unlock.h"
 #include "socket_sizes.h"
 #include "command_packet_handler.h"
 

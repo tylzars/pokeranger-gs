@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 typedef struct {
     /* 00 */ s16 variable[16];

@@ -1,5 +1,5 @@
 #include "System/NitroStartUp.h"
-#include "main/code_0200191c.h"
+#include "System/BinaryFileLoadManage.h"
 #include "power_management_commands.h"
 #include "low_entropy_data_and_halt.h"
 #include "touch_sampling_requests.h"

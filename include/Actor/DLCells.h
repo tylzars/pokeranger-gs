@@ -1,11 +1,11 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "Actor/ActorDataCreate.h"
 
 struct AcfHeader;
 struct ActorData;
-#include "main/code_0200e724.h"
+#include "Actor/ActorData.h"
 
 struct ActorFileHeader;
 

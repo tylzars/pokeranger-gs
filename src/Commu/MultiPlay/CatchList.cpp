@@ -1,11 +1,11 @@
 #include "Commu/MultiPlay/CatchList.h"
 #include "string_and_memory_compare.h"
 #include "Scene/SceneIdMethods.h"
-#include "main/code_02001000.h"
-#include "main/code_0200148c.h"
+#include "System/TouchPanel.h"
+#include "System/KeyInput.h"
 #include "sound_ids.h"
 #include "cpu_byte_fill_copy.h"
-#include "main/code_0205f000.h"
+#include "Param/ParamTables.h"
 #include "menu_anims.h"
 
 void TwoButtonPrompt::Update() {

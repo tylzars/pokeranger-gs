@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "ov002/code_020da1d0.h"
+#include "System/types.h"
+#include "Field/State/FieldNormalState.h"
 
 extern CFieldEventActorManage gFieldEventActorManage;
 

@@ -2,18 +2,18 @@
 #include "Graphics/DisplaySystem.h"
 #include "graphics_hardware_startup.h"
 #include "background_screen_and_character_addresses.h"
-#include "ov023/code_020d0d98.h"
+#include "Water/WaterContext.h"
 #include "fx_mtx44.h"
 #include "matrix_4x4_concat.h"
 #include "geometry_matrix_commands.h"
 #include "Water/WaterEnemyAndPlayerSyscalls.h"
 #include "g3_inlines.h"
 #include "gx_inlines.h"
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "geometry_engine_reset_and_state.h"
 #include "Scene/SceneIdMethods.h"
 #include "sound_ids.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CWaterScene::CWaterScene() {}
 

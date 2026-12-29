@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Script/TutorialSyscalls.h"
-#include "main/code_0200da64.h"
+#include "Scene/Scene.h"
 #include "Capture/CaptureActor.h"
 
 struct CapturePokemonParam;

@@ -1,4 +1,4 @@
-#include "main/code_02022580.h"
+#include "EnvEffect/EnvEffectManage.h"
 #include "game_files.h"
 
 CFieldMapDataManage::CFieldMapDataManage() : mRows(0), mRowCount(0) {}

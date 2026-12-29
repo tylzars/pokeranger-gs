@@ -1,6 +1,6 @@
-#include "main/code_02022000.h"
+#include "System/SoundManager.h"
 #include "Menu/MessageBannerDefaultUpdate.h"
-#include "main/code_0201e2f0.h"
+#include "Menu/MessageBanner.h"
 #include "sound_ids.h"
 
 void MessageBanner::UpdateDefaultKind() {

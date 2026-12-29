@@ -1,5 +1,5 @@
 #include "bounded_formatted_print.h"
-#include "types.h"
+#include "System/types.h"
 
 // Stores c at dst_string.mCur while dst_string.mLen is nonzero, and always advances dst_string.mCur.
 void string_put_char(dst_string *str, char character) {

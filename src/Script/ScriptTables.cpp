@@ -1,5 +1,5 @@
 #include "Script/TutorialSyscalls.h"
-#include "main/data_020a96b0.h"
+#include "Script/ScriptMathSyscalls.h"
 
 struct ScriptTables gScriptTables;
 ScriptSyscallFunc *gSyscallPages[64];

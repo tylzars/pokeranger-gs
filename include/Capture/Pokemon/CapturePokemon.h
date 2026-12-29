@@ -1,12 +1,12 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_02010000.h"
-#include "main/code_02022000.h"
-#include "main/code_0204f000.h"
+#include "System/unk_plain_types.h"
+#include "Actor/Actor.h"
+#include "System/SoundManager.h"
+#include "Actor/ActorIcon.h"
 #include "Script/TutorialSyscalls.h"
 #include "Capture/CaptureComboCounter.h"
-#include "ov003/code_020f79e8.h"
+#include "Capture/Pokemon/CapturePokemonScriptManage.h"
 #include "Capture/CaptureActor.h"
 
 struct PokeParam;

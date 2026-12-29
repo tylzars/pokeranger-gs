@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 typedef struct CTRDGState {
     /* 00 */ u16 flag;

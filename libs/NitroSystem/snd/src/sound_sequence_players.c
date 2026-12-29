@@ -1,5 +1,5 @@
 #include "sound_sequence_players.h"
-#include "code_0206cb98.h"
+#include "sound_handle_init_and_count.h"
 #include "sound_fader_init_and_set.h"
 #include "sequence_and_player_commands.h"
 #include "track_and_channel_commands.h"

@@ -1,4 +1,4 @@
-#include "code_02078944.h"
+#include "tick_count_and_alarm_timer.h"
 #include "EnvEffect/EnvEffectEncounter.h"
 
 struct Random32BitState gRandContext;

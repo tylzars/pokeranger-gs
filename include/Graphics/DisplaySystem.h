@@ -1,10 +1,10 @@
 #pragma once
 
 #include "bg_numbers.h"
-#include "unk_plain_types.h"
-#include "code_0206a008.h"
-#include "main/code_0200c14c.h"
-#include "code_0206a700.h"
+#include "System/unk_plain_types.h"
+#include "character_and_palette_data.h"
+#include "Graphics/TexturePool.h"
+#include "cell_to_oam.h"
 #include "Graphics/OamBuffer.h" // CTextureVramBlock
 // reg_G3_VIEWPORT value that covers the whole screen
 #define VIEWPORT_WHOLE_SCREEN 0xbfff0000

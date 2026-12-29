@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 extern const char gDownloadBase64Chars[];
 extern void *(*gDownloadAlloc)(u32, s32);

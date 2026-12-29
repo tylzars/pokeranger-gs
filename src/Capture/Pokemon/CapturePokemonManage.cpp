@@ -1,5 +1,5 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
-#include "ov003/code_020d0c58.h"
+#include "Capture/CaptureCommandManage.h"
 #include "Capture/Assist/PartyAssistMenu.h"
 #include "Capture/CaptureBuffers.h"
 

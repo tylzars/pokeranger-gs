@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "ov003/code_02112c34.h"
-#include "ov003/code_021018e4.h"
+#include "System/types.h"
+#include "Sky/Upper/SkyUpperFreeFlight.h"
+#include "Sky/SkyColorFilter.h"
 
 class SkyAreaMessage;
 

@@ -1,4 +1,4 @@
-#include "main/code_0200148c.h"
+#include "System/KeyInput.h"
 
 KeyInput::KeyInput() {
     mSourceKind = KEY_SOURCE_PAD;

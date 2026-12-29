@@ -1,6 +1,6 @@
 #include "Capture/Pokemon/CapturePokemon.h"
 #include "Graphics/BgFiles.h"
-#include "main/code_0205f000.h"
+#include "Param/ParamTables.h"
 #include "game_files.h"
 
 void CapturePokemonTable::Init() {

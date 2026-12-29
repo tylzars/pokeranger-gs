@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_02010000.h"
+#include "Actor/Actor.h"
 
 class CActorDataManage;
 

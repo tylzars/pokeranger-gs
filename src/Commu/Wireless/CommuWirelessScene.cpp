@@ -1,9 +1,9 @@
-#include "main/code_02046f1c.h"
+#include "Commu/Wireless/CommuChunkTransfer.h"
 #include "main/code_02043bdc.h"
-#include "main/code_02047974.h"
+#include "Commu/Wireless/CommuWirelessScene.h"
 #include "cpu_byte_fill_copy.h"
 #include "string_copy.h"
-#include "ov002/code_0210b420.h"
+#include "Commu/Field/CommuPlayer.h"
 #include "cache_flush_and_invalidate.h"
 #include "processor_copy_and_fill_loops.h"
 

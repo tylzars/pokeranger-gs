@@ -1,5 +1,5 @@
 #include "sound_archive_group_and_sequence_loads.h"
-#include "code_0206ec74.h"
+#include "sound_file_loaders.h"
 #include "sound_bank_wave_archive.h"
 
 NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap) {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 // Sector size of the larger backup devices
 #define BACKUP_DEVICE_LARGE_SECTOR_SIZE 0x10000
 // The value of mInitialStatus for a chip whose status is left alone

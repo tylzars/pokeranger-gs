@@ -1,4 +1,4 @@
-#include "main/code_0204d88c.h"
+#include "Commu/Field/CommuFieldUpperNormal.h"
 #include "Commu/Field/CommuFieldState.h"
 
 CCommuFieldUpper::CCommuFieldUpper() : mNormalScreen(NULL), mIsLoaded(FALSE) {}

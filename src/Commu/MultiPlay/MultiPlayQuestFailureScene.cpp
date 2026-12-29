@@ -1,15 +1,15 @@
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "Graphics/DisplaySystem.h"
 #include "Scene/SceneIdMethods.h"
 #include "cpu_byte_fill_copy.h"
 #include "background_screen_and_character_addresses.h"
 #include "geometry_engine_reset_and_state.h"
-#include "main/code_0204ac88.h"
+#include "Commu/CommuAreaMap.h"
 #include "sprintf_to_buffer.h"
 #include "gx_inlines.h"
-#include "main/code_02001000.h"
-#include "main/code_0200148c.h"
+#include "System/TouchPanel.h"
+#include "System/KeyInput.h"
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
@@ -19,7 +19,7 @@
 #include "menu_anims.h"
 #include "message_ids.h"
 #include "text_colors.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 // CMultiPlayQuestFailureScene::mState
 #define QUEST_FAILURE_STATE_START 0

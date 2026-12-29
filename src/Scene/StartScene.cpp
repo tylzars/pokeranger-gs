@@ -1,5 +1,5 @@
 #include "Scene/SceneIdMethods.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CStartScene::CStartScene() : mWaitFrames(0) {}
 

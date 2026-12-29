@@ -2,12 +2,12 @@
 #include "Commu/Capture/CommuCaptureScene.h"
 #include "Graphics/DisplaySystem.h"
 #include "main/code_02043bdc.h"
-#include "main/code_02046f1c.h"
+#include "Commu/Wireless/CommuChunkTransfer.h"
 #include "Script/MessageSyscalls.h"
 #include "gx_inlines.h"
 #include "ov003/code_021198c8.h"
 #include "Commu/Capture/CommuCaptureContext.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 #include "cpu_byte_fill_copy.h"
 
 struct UnusedCommuCaptureWord {

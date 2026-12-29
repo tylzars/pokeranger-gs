@@ -2,8 +2,8 @@
 
 #include "matrix_2x2_scale_apply.h"
 struct ObjFiles;
-#include "code_0206a700.h"
-#include "main/code_020023ac.h"
+#include "cell_to_oam.h"
+#include "System/UncompStream.h"
 #include "Graphics/BgFiles.h"
 
 struct CG2DCell;

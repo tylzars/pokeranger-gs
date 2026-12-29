@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 struct QuestReturnRow {
     /* 00 */ s32 mMapId;

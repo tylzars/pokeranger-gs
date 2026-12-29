@@ -1,7 +1,7 @@
 #pragma once
 
-#include "main/script_player.h"
-#include "types.h"
+#include "Script/script_player.h"
+#include "System/types.h"
 #include "Capture/Assist/CapturePartyAssistHits.h"
 
 class CWaterObjTitle : public CActor {

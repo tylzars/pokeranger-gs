@@ -1,8 +1,8 @@
 #include "double_to_decimal_digits.h"
-#include "code_02090ba8.h"
-#include "code_022705fc.h"
+#include "number_parse_and_decimal_digits.h"
+#include "authentication_first_post.h"
 #include "string_scan_source_and_raise.h"
-#include "code_0208e190.h"
+#include "multibyte_conversion.h"
 
 char *strstr(const char *haystack, const char *needle) {
     const u8 *cursor;

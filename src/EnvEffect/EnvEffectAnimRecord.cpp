@@ -1,4 +1,4 @@
-#include "main/code_02028e3c.h"
+#include "EnvEffect/EnvEffectBase.h"
 
 void EnvEffectAnimRecord::InitScaleAnim(struct ScaleAnim *scaleAnim) {
     scaleAnim->mValues.mIsPingPong = FALSE;

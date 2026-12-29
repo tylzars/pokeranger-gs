@@ -1,5 +1,5 @@
 #include "sequence_player_control.h"
-#include "code_0206cb98.h"
+#include "sound_handle_init_and_count.h"
 #include "sequence_player_shutdown.h"
 #include "sequence_player_heap_dispose_and_priority.h"
 #include "sound_heap_clear.h"

@@ -1,6 +1,6 @@
 #include "mp_data_read_and_allowed_channel.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
     s32 recordIndex;

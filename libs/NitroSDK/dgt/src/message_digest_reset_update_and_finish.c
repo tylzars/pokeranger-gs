@@ -1,7 +1,7 @@
 #include "message_digest_reset_update_and_finish.h"
 #include "cpu_byte_fill_copy.h"
 #include "mi_memory.h"
-#include "code_0207e9c4.h"
+#include "hmac_compute.h"
 #include "digest_hash_block.h"
 
 char gHash2TestTextA[2] = "a";

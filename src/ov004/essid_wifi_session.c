@@ -3,7 +3,7 @@
 #include "ov004/ap_store.h"
 #include "cpu_byte_fill_copy.h"
 #include "mi_memory.h"
-#include "code_020779a0.h"
+#include "thread_timed_sleep.h"
 #include "blocking_message_queue.h"
 #include "timer_alarm_queue.h"
 #include "timer_alarm_cancel_and_handler.h"

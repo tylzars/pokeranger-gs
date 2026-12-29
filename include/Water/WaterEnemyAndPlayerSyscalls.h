@@ -1,10 +1,10 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "script_args.h"
-#include "ov023/code_020d70bc.h"
-#include "main/code_0200da64.h"
-#include "ov023/code_020d59f4.h"
+#include "System/unk_plain_types.h"
+#include "Script/script_args.h"
+#include "Water/WaterGauge.h"
+#include "Scene/Scene.h"
+#include "Water/WaterBackground.h"
 
 class CWaterContext;
 struct WaterBackground;

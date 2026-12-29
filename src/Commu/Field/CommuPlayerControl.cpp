@@ -1,5 +1,5 @@
 #include "Commu/Field/CommuContextWarpPoints.h"
-#include "registers.h"
+#include "System/registers.h"
 
 s32 CCommuPlayerControl::UpdateMovement(CFieldContext *context) {
     return CFieldPlayerControl::UpdateMovement(context);

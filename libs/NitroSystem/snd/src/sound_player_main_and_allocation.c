@@ -1,5 +1,5 @@
 #include "sound_player_main_and_allocation.h"
-#include "code_0206cb98.h"
+#include "sound_handle_init_and_count.h"
 #include "sequence_player_control.h"
 #include "sequence_player_shutdown.h"
 #include "sound_fader_target_value.h"
@@ -9,7 +9,7 @@
 #include "sound_player_init.h"
 #include "pitch_and_volume_tables.h"
 #include "snd_work.h"
-#include "code_0206cba4.h"
+#include "sound_handle_release.h"
 
 void NNSi_SndPlayerMain(void) {
     u32 status;

@@ -1,7 +1,7 @@
 #include "sound_command_queue.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "snd_work.h"
-#include "code_02077ebc.h"
+#include "mutex_lock_and_unlock.h"
 #include "cache_flush_and_invalidate.h"
 #include "emulator_run_check.h"
 #include "arm_fifo_messaging.h"

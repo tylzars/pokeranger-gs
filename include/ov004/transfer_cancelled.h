@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 void SetupTransferCancelled(void);
 void LoadTransferCancelledFileAndSetBgCnt(void);

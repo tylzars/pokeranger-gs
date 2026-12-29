@@ -4,7 +4,7 @@
 #include "cpu_byte_fill_copy.h"
 #include "mi_memory.h"
 #include "indication_and_port_callbacks.h"
-#include "code_02085380.h"
+#include "link_level_and_allowed_channel.h"
 #include "dispersion_scan_period.h"
 #include "wireless_initialize_request.h"
 #include "wireless_state_connection_and_data_requests.h"

@@ -1,6 +1,6 @@
-#include "ov002/code_020e2f54.h"
-#include "main/code_0204e55c.h"
-#include "main/scene_ids.h"
+#include "Field/State/FieldToSceneStates.h"
+#include "Commu/Field/CommuMessageBar.h"
+#include "Scene/scene_ids.h"
 
 CFieldMenuState gFieldMenuState;
 

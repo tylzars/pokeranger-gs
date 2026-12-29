@@ -1,6 +1,6 @@
 #include "RangerNet/LinkCallbacks.h"
-#include "code_020da500.h"
-#include "code_020da510.h"
+#include "connection_aid.h"
+#include "wireless_role_and_tables.h"
 #include "ov027/code_020da180.h"
 #include "cache_flush_and_invalidate.h"
 #include "cpu_byte_fill_copy.h"

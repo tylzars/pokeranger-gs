@@ -1,5 +1,5 @@
-#include "ov002/code_020e8a64.h"
-#include "ov002/code_020d8404_ov002.h"
+#include "Field/State/FieldPartyAndEnemyStates.h"
+#include "Field/Party/FieldPartyManage.h"
 #include "actor_anims.h"
 
 CFieldToGameOverState::CFieldToGameOverState() {}

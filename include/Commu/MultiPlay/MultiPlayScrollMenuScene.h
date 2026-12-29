@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 class MenuManager;
 class CSingleDigitCounter;
@@ -88,7 +88,7 @@ public:
 class CMultiPlayMenuScene;
 BOOL IsMenuScreenMoving(CMultiPlayMenuScene *scene);
 
-#include "ov016/code_020d0b0c_types.h"
+#include "Menu/TouchRect.h"
 
 class CAnimatedDoubleDigitCounter : public CDoubleDigitCounter {
 public:

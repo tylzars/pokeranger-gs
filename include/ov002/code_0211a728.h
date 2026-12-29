@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_0204e55c.h"
+#include "System/types.h"
+#include "Commu/Field/CommuMessageBar.h"
 
 s32 GetCaptureResultSyscall(void);
 s32 SetCaptureBgIndexSyscall(s32 *args);

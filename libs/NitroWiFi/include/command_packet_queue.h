@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "console_type_detection.h"
-#include "code_02274d3c_types.h"
+#include "socket_and_https_types.h"
 
 typedef struct SOCLiCommandPacket SOCLiCommandPacket;
 

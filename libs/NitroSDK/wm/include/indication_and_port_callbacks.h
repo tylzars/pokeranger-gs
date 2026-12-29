@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "wireless_power_requests.h"
 
 // Indication block (0x44 bytes) handed to the indication callbacks.

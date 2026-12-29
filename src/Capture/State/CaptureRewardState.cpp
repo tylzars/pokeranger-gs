@@ -1,4 +1,4 @@
-#include "ov003/code_020fa7c8.h"
+#include "Capture/State/CaptureStates.h"
 #include "sound_ids.h"
 
 CCaptureRewardState gCaptureRewardState;

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "Graphics/LargeBmpMap.h"
-#include "main/code_02060000.h"
+#include "Menu/PartyList.h"
 #include "Field/Actor/FieldNpc.h"
 
 struct ObjFiles;

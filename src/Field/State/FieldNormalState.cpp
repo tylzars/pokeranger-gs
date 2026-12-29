@@ -1,6 +1,6 @@
-#include "ov002/code_020da1d0.h"
+#include "Field/State/FieldNormalState.h"
 #include "ov002/code_020e9be0.h"
-#include "main/code_02001000.h"
+#include "System/TouchPanel.h"
 
 CFieldNormalStateBase::CFieldNormalStateBase() {}
 

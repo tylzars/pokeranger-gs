@@ -1,5 +1,5 @@
 #include "fx_mtx44.h"
-#include "main/code_0203a9c8.h"
+#include "EnvEffect/EnvEffectPokemonTeleport.h"
 #include "g3_inlines.h"
 #include "EnvEffect/EnvEffectAnims.h"
 #include "mi_dma_itcm.h"

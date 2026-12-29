@@ -2,7 +2,7 @@
 #include "sound_player_init.h"
 #include "track_and_channel_commands.h"
 #include "sound_main_init_and_channel_locks.h"
-#include "code_0206ca24.h"
+#include "sound_resource_manager_init.h"
 #include "sound_channel_alarm_and_capture_locks.h"
 #include "sound_capture_effect.h"
 #include "sleep_callback_add_delete.h"

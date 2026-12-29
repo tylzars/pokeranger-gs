@@ -1,14 +1,14 @@
 #include "EnvEffect/EnvEffectPrimTri.h"
-#include "code_02074cc8.h"
-#include "code_02074ddc.h"
+#include "command_list_vertex_commands.h"
+#include "command_list_polygon_commands.h"
 #include "fx_mtx44.h"
-#include "main/code_02026a44.h"
+#include "EnvEffect/EnvEffectMorpthPrimTri.h"
 #include "EnvEffect/EnvEffectAnims.h"
 #include "mi_dma_itcm.h"
 #include "Graphics/DLChainProcessorRelease.h"
 #include "g3_inlines.h"
 #include "main/alloc_memory.h"
-#include "code_0207638c.h"
+#include "texture_palette_and_clear_image.h"
 #include "env_effect_ids.h"
 
 const struct AlphaRampPreset gPrimTriFadeOutRamp = {2, {0, 0}, FIXED12_UNIT, -0x100, 0};

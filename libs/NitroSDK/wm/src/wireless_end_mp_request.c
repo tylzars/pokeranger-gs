@@ -1,6 +1,6 @@
 #include "wireless_end_mp_request.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 
 // Ends the MP protocol (command 16). Needs state 9 or 10 and MP running.
 int WM_EndMP(WirelessMessageCallback callback) {

@@ -1,5 +1,5 @@
 #include "memory_init_and_decompression_context.h"
-#include "code_020797b0.h"
+#include "dma_source_checks.h"
 #include "mi_dma_itcm.h"
 #include "dma_and_halfword_copy_and_fill.h"
 

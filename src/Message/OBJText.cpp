@@ -1,8 +1,8 @@
 #include "Message/OBJText.h"
-#include "code_0206ac44.h"
+#include "font_string_width_call.h"
 #include "background_screen_and_character_addresses.h"
 #include "Message/MessagePrinter.h"
-#include "code_0206bbd8.h"
+#include "character_canvas_sprite_init.h"
 #include "gx_inlines.h"
 
 void CBGText::ClearBoxArea(s32 index, s32 color, s32 left, s32 top, s32 width, s32 height) {

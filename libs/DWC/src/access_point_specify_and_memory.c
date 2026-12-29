@@ -4,7 +4,7 @@
 #include "processor_copy_and_fill_loops.h"
 #include "ov004/inet_heap.h"
 #include "access_point_state.h"
-#include "code_0226d6a4.h"
+#include "close_network.h"
 #include "access_point_manager.h"
 #include "access_point_disconnect.h"
 #include "nintendo_ssid_check.h"

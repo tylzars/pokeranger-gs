@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "sub_background_extended_palette_loading.h"
 
 #define MI_DMA_IF_ENABLE 0x40000000

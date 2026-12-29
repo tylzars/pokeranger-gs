@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "ov004/edit_keyboard_create.h"
 
 extern const u8 gEditKeyboardKeyPalettes[2];

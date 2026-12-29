@@ -1,5 +1,5 @@
 #include "text_length.h"
-#include "types.h"
+#include "System/types.h"
 
 int GetStringLength(const void *string) {
     const s8 *chars = string;

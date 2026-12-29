@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "code_020846d0.h"
+#include "System/types.h"
+#include "wireless_command_messaging.h"
 #include "sound_sequence_players.h"
 
 struct CaptureWork;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "wireless_state_connection_and_data_requests.h"
 
 struct WirelessHelperWork;

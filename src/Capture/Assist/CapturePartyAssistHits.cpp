@@ -1,10 +1,10 @@
 #include "Capture/Assist/CapturePartyAssistHits.h"
 #include "Capture/Assist/CapturePartyAssist.h"
-#include "main/code_02053858.h"
+#include "Actor/ActorEffectPokemonSkill.h"
 #include "Capture/Pokemon/CapturePokemonManage.h"
-#include "ov003/code_020dd640.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "System/VectorMath.h"
-#include "ov003/code_020da4c8.h"
+#include "Capture/CaptureActorDataManage.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 

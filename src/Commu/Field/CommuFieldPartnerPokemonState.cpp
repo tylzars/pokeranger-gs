@@ -1,4 +1,4 @@
-#include "ov002/code_0211192c.h"
+#include "Commu/Field/CommuFieldAreaStates.h"
 
 void CCommuFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon *pokemon) {
     CFieldPlayer *player;

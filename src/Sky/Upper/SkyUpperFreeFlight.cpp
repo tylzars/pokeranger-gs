@@ -1,5 +1,5 @@
-#include "ov003/code_02112c34.h"
-#include "code_02073038.h"
+#include "Sky/Upper/SkyUpperFreeFlight.h"
+#include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "Graphics/DisplaySystem.h"
 #include "ov003/code_02116654.h"

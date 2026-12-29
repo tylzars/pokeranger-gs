@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // A sound command: mNext, its id mId and four arguments mArg; the free list, the list waiting to be sent and the sent
 // lists are chained through mNext.

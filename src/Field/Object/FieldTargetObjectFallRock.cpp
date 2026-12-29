@@ -1,6 +1,6 @@
 #include "Field/Object/FieldTargetObjectFallRock.h"
 #include "System/VectorMath.h"
-#include "main/code_0205ea50.h"
+#include "Param/ParamRows.h"
 #include "sound_ids.h"
 #include "actor_anims.h"
 

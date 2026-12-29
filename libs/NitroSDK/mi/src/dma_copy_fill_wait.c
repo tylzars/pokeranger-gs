@@ -4,8 +4,8 @@
 #include "os_interrupt.h"
 #include "interrupt_wait_handlers.h"
 #include "dma_and_halfword_copy_and_fill.h"
-#include "code_020797b0.h"
-#include "registers.h"
+#include "dma_source_checks.h"
+#include "System/registers.h"
 #include "dma_copy_fill_wait_6.h"
 
 // Starts the next piece (at most 0x1d8 bytes) of the transfer in MIi_GXDmaParams on its DMA channel. The last piece

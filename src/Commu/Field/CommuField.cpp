@@ -1,15 +1,15 @@
 #include "Graphics/DisplaySystem.h"
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "Graphics/BgPriority.h"
 #include "gx_inlines.h"
-#include "main/code_02056bc8.h"
+#include "Script/SkillAndSaveSyscalls.h"
 #include "background_screen_and_character_addresses.h"
 #include "geometry_engine_reset_and_state.h"
 #include "Commu/Field/CommuFieldState.h"
 #include "ov002/code_0210e584.h"
 #include "processor_copy_and_fill_loops.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CCommuField::CCommuField() : mPlayer(NULL) {}
 

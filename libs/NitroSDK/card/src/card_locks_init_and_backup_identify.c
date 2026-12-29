@@ -1,5 +1,5 @@
 #include "card_locks_init_and_backup_identify.h"
-#include "code_020776b4.h"
+#include "thread_join_sleep_and_wake.h"
 #include "low_entropy_data_and_halt.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "cache_flush_and_invalidate.h"
@@ -7,7 +7,7 @@
 #include "cpu_byte_fill_copy.h"
 #include "processor_copy_and_fill_loops.h"
 #include "card_request_thread_and_cache.h"
-#include "code_02077350.h"
+#include "thread_create_and_exit.h"
 #include "card_rom_backup_access.h"
 
 void CARDi_LockResource(u32 id, u32 target) {

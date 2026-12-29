@@ -1,9 +1,9 @@
 #pragma once
 
-#include "main/code_0200191c.h"
-#include "main/code_0205f000.h"
+#include "System/BinaryFileLoadManage.h"
+#include "Param/ParamTables.h"
 #include "Actor/ActorDataCreate.h"
-#include "main/code_02022580.h"
+#include "EnvEffect/EnvEffectManage.h"
 
 extern const s32 gPokemonScriptNumbers[];
 extern FieldCollisionList gTargetBlockCollisions;

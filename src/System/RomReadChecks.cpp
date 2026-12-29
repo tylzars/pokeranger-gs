@@ -2,10 +2,10 @@
 #include "System/FunctionEncryption.h"
 #include "System/RomReadChecks.h"
 #include "mac_address_getter.h"
-#include "code_02076e84.h"
+#include "lock_declaration.h"
 #include "card_rom_read_and_dma.h"
-#include "main/code_02274d3c_types.h"
-#include "registers.h"
+#include "System/OSLockId.h"
+#include "System/registers.h"
 
 const u8 gListedMacInverted[8] = {0xff, 0xf6, 0x40, 0xff, 0xff, 0xce, 0, 0};
 

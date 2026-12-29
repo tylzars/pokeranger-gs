@@ -1,6 +1,6 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
-#include "ov003/code_020d0c58.h"
-#include "ov003/code_020da4c8.h"
+#include "Capture/CaptureCommandManage.h"
+#include "Capture/CaptureActorDataManage.h"
 #include "g3_inlines.h"
 #include "fx_mtx44.h"
 #include "game_files.h"

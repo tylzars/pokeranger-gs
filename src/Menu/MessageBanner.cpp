@@ -1,5 +1,5 @@
-#include "main/code_0201e2f0.h"
-#include "main/code_02022000.h"
+#include "Menu/MessageBanner.h"
+#include "System/SoundManager.h"
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "game_files.h"

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 // The largest FSArchive.mName of one character and of two
 #define ARCHIVE_NAME_SINGLE_CHAR_MAX 0xff
 #define ARCHIVE_NAME_DOUBLE_CHAR_MAX 0xff00

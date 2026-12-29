@@ -1,9 +1,9 @@
 #include "Sign/SignMemoScene.h"
 #include "graphics_hardware_startup.h"
 #include "Graphics/DisplaySystem.h"
-#include "ov030/code_020d4640_ov030.h"
+#include "Sign/SignMemoRegisterState.h"
 #include "gx_inlines.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CSignMemoContext gSignMemoContextObject;
 

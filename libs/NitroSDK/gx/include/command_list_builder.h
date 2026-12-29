@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // The commands of the geometry engine that the command list writers put in a list
 #define GEOMETRY_CMD_NOP 0

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "mounted_archive_unmount.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 
 extern const u64 gDecimalPlaceValues[];
 extern BOOL gDownloadBusy;

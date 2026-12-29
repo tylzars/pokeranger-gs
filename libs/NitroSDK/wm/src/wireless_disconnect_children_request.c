@@ -1,6 +1,6 @@
 #include "wireless_disconnect_children_request.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 
 s32 WM_DisconnectChildren(WirelessMessageCallback callback, s32 aidBitmap) {
     WMArm9Buf *work;

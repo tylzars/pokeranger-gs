@@ -1,4 +1,4 @@
-#include "ov003/code_020d0c58.h"
+#include "Capture/CaptureCommandManage.h"
 #include "Capture/CaptureBuffers.h"
 #include "Capture/Assist/CapturePartyAssist.h"
 

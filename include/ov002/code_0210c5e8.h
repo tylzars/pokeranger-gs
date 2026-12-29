@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_02055f40.h"
+#include "Actor/SkillEffectRecord.h"
 
 class CCommuPokemon;
 class CCommuDataManager;

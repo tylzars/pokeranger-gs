@@ -1,6 +1,6 @@
 #include "Scene/SceneIdMethods.h"
-#include "main/code_02022580.h"
-#include "code_02073038.h"
+#include "EnvEffect/EnvEffectManage.h"
+#include "display_and_blank_interrupts.h"
 #include "master_brightness_read.h"
 #include "sound_ids.h"
 

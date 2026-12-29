@@ -1,6 +1,6 @@
-#include "ov003/code_02107b10.h"
+#include "Sky/State/SkyStates.h"
 #include "Sky/Script/SkySyscalls.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CSkyExitState gSkyExitState;
 

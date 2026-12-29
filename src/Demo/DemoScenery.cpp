@@ -1,4 +1,4 @@
-#include "main/code_02022580.h"
+#include "EnvEffect/EnvEffectManage.h"
 #include "cpu_byte_fill_copy.h"
 #include "Demo/DemoScene.h"
 #include "mi_memory.h"

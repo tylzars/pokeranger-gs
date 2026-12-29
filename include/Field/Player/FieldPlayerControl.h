@@ -1,8 +1,8 @@
 #pragma once
 
-#include "unk_plain_types.h"
+#include "System/unk_plain_types.h"
 #include "Field/FieldTargetLineHandle.h"
-#include "ov002/code_020d6408_types.h"
+#include "Field/FieldContext.h"
 
 class CFieldPlayer;
 

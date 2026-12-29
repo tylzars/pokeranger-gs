@@ -1,13 +1,13 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "code_0206c0ec.h"
+#include "System/unk_plain_types.h"
+#include "text_canvas_string_and_align.h"
 #include "ov002/code_020d2f50.h"
 #include "Script/TutorialSyscalls.h"
-#include "geometry.h"
-#include "main/code_02012000.h"
-#include "main/code_02022580.h"
-#include "ov002/code_020d2f50_types.h"
+#include "System/geometry.h"
+#include "Graphics/Drawable.h"
+#include "EnvEffect/EnvEffectManage.h"
+#include "Field/State/FieldState.h"
 
 class IDrawableListener;
 struct CommuTextQuad;

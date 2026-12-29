@@ -5,7 +5,7 @@
 
 class CActorEffect;
 #include "Message/TextFont.h"
-#include "main/code_02010668.h"
+#include "Actor/ActorChars.h"
 
 struct LoadedMessageFile;
 struct MessageFileData;

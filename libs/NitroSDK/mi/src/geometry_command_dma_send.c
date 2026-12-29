@@ -1,5 +1,5 @@
-#include "registers.h"
-#include "code_020797b0.h"
+#include "System/registers.h"
+#include "dma_source_checks.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "interrupt_wait_handlers.h"

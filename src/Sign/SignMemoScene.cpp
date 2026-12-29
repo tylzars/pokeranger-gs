@@ -2,11 +2,11 @@
 #include "graphics_hardware_startup.h"
 #include "Graphics/DisplaySystem.h"
 #include "geometry_engine_reset_and_state.h"
-#include "ov030/code_020d0b7c_ov030.h"
+#include "Sign/SignMemoStates.h"
 #include "gx_inlines.h"
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "sound_ids.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CSignMemoScene::CSignMemoScene() {}
 

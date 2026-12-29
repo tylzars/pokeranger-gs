@@ -62,7 +62,7 @@ const struct SkyToFieldEntry gSkyToFieldTable[59] = {{8, 0x280, 0xc0, "sGetOffFl
 
 s32 gSkyToFieldIndex;
 
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 s32 CSkyToFieldScene::Update() {
     const struct SkyToFieldEntry *entry = &gSkyToFieldTable[gSkyToFieldIndex];
     gSaveData.GetBlock()->mMapId = entry->mMapId;

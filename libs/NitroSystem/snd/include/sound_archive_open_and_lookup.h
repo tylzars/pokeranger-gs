@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "mounted_archive_unmount.h"
 
 // File table entry: offset and size in the archive file, and the address it is loaded at.

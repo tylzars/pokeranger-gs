@@ -1,7 +1,7 @@
-#include "main/code_02044308.h"
-#include "main/code_02001000.h"
+#include "Commu/CommuMenu.h"
+#include "System/TouchPanel.h"
 #include "text_length.h"
-#include "main/code_0200148c.h"
+#include "System/KeyInput.h"
 
 CCommuMenu::CCommuMenu() : mSelectedIndex(0), mItemCount(0), mUnused2DC(0), mIsEnabled(TRUE), mUnused544(1) {}
 

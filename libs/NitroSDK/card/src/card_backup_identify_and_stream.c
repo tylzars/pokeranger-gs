@@ -5,7 +5,7 @@
 #include "card_rom_backup_access.h"
 #include "card_request_thread_and_cache.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_020776b4.h"
+#include "thread_join_sleep_and_wake.h"
 #include "card_backup_identify_and_stream.h"
 
 void CARDi_IdentifyBackupCore(s32 id) {

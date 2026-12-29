@@ -1,6 +1,6 @@
-#include "ov002/code_020f2f9c.h"
+#include "Field/Object/FieldTargetObjectThrowRockMagmaSpout.h"
 #include "ov002/code_020d6408.h"
-#include "ov002/code_020f88ac.h"
+#include "Field/Map/FieldMapCollision.h"
 #include "System/VectorMath.h"
 #include "sound_ids.h"
 #include "actor_anims.h"

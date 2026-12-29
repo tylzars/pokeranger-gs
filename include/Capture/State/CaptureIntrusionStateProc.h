@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_02010000.h"
+#include "System/types.h"
+#include "Actor/Actor.h"
 #include "Capture/CaptureScene.h"
 
 struct CG2DCell;

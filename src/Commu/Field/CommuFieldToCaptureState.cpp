@@ -1,8 +1,8 @@
-#include "ov002/code_0210b420.h"
+#include "Commu/Field/CommuPlayer.h"
 #include "Commu/Field/CommuFieldState.h"
-#include "ov002/code_02110c48.h"
+#include "Commu/Field/CommuFieldStates.h"
 #include "Scene/SkyToFieldScene.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 #include "sound_ids.h"
 
 void CCommuFieldToCaptureState::Enter(CFieldContext *context) {

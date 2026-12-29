@@ -1,9 +1,9 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_02012314.h"
-#include "main/code_02022580.h"
-#include "main/code_02025fc4.h"
+#include "System/unk_plain_types.h"
+#include "Actor/ActorManage.h"
+#include "EnvEffect/EnvEffectManage.h"
+#include "EnvEffect/EnvEfParamPrim.h"
 
 class IDrawableListener;
 class EnvEffectCache;

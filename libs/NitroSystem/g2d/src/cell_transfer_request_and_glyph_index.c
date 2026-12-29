@@ -1,5 +1,5 @@
 #include "cell_transfer_request_and_glyph_index.h"
-#include "code_0206aa64.h"
+#include "cell_transfer_state.h"
 
 void NNS_G2dSetCellTransferStateRequested(u32 handle, u32 srcOffset, u32 szByte) {
     NNSG2dCellTransferState *state;

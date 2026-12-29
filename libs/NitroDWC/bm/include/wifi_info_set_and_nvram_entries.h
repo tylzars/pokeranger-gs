@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 struct NvramPages;
 #include "wifi_settings_nvram_backup.h"

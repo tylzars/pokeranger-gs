@@ -1,6 +1,6 @@
-#include "main/code_0205ea50.h"
+#include "Param/ParamRows.h"
 #include "System/VectorMath.h"
-#include "main/code_02022580.h"
+#include "EnvEffect/EnvEffectManage.h"
 #include "main/code_0205341c.h"
 #include "main/code_0205c43c.h"
 #include "main/code_0205d0e8.h"

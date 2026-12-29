@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "Graphics/BgFiles.h"
 #include "Graphics/ObjFiles.h"
 #include "Graphics/OamBuffer.h"

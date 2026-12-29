@@ -1,5 +1,0 @@
-#pragma once
-
-#include "unk_plain_types.h"
-#include "main/code_02022580.h"
-#include "main/code_02025fc4.h"

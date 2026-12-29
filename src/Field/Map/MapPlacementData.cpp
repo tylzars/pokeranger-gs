@@ -1,5 +1,5 @@
 #include "System/NitroStartUp.h"
-#include "main/code_0203f8f4.h"
+#include "Field/Map/MapPlacementDataLayers.h"
 #include "default_vram_alloc_hooks.h"
 #include "Field/Map/MapPlacementDataLayerEventRect.h"
 #include "main/alloc_memory.h"

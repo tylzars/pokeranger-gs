@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 BOOL SimpleStartKeyPAD_DetectFold(void);
 void SetupSimpleStartKey(void);

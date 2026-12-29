@@ -1,6 +1,6 @@
-#include "main/code_0204b960.h"
-#include "main/code_0205f000.h"
-#include "main/code_02023f64.h"
+#include "Commu/Field/CommuFieldUpper.h"
+#include "Param/ParamTables.h"
+#include "EnvEffect/EnvEffectSetups.h"
 
 void CommuAreaObjectTable::Load(s32 fileId) {
     gBinaryFileLoadManage->Load(&mFile, fileId, 0, 0);

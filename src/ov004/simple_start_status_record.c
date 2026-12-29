@@ -3,7 +3,7 @@
 #include "ov004/exp_heap_wrappers.h"
 #include "ov004/ap_store.h"
 #include "ov004/exp_heap.h"
-#include "code_020779a0.h"
+#include "thread_timed_sleep.h"
 #include "low_entropy_data_and_halt.h"
 
 SimpleStartStatus *gSimpleStartStatusRecord;

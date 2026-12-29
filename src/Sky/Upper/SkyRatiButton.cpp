@@ -1,8 +1,8 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
-#include "ov003/code_020da4c8.h"
+#include "Capture/CaptureActorDataManage.h"
 #include "Field/Script/FieldSyscalls.h"
-#include "main/code_02001000.h"
-#include "ov003/code_02117324.h"
+#include "System/TouchPanel.h"
+#include "Sky/Upper/SkyRatiButton.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "geometry.h"
+#include "System/unk_plain_types.h"
+#include "System/geometry.h"
 
 class FieldMapCollision;
 

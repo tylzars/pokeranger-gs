@@ -1,4 +1,4 @@
-#include "ov002/code_020ef150.h"
+#include "Field/Object/FieldTargetObjectSwitches.h"
 
 CFieldTargetObjectBossZone::CFieldTargetObjectBossZone() {}
 

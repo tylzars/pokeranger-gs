@@ -1,11 +1,11 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "Actor/ActorDataCreate.h"
-#include "main/code_02053fac.h"
-#include "ov003/code_020d55cc.h"
+#include "Sky/SkyCapturePokemon.h"
+#include "Capture/Upper/CaptureUpperNormalScreen.h"
 #include "main/code_0200910c.h"
-#include "main/code_02060000.h"
+#include "Menu/PartyList.h"
 
 class CCapturePichuSupportBigIcon;
 class CCapturePichuSupport;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/oam_entry.h"
+#include "Graphics/oam_entry.h"
 
 typedef struct TaskEntry TaskEntry;
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "sound_archive_open_and_lookup.h"
 
 // Table in the info block: mCount offsets from the start of the block.

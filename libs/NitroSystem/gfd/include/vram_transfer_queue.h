@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "vram_transfer_task_register_and_run.h"
 
 // The type parameter of NNS_GfdRegisterNewVramTransferTask: where the data is copied to.

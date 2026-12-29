@@ -1,14 +1,14 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "code_0206a008.h"
+#include "System/unk_plain_types.h"
+#include "character_and_palette_data.h"
 #include "cell_data_unpack.h"
 
 #include "main/code_0200910c.h"
-#include "main/code_02010000.h"
+#include "Actor/Actor.h"
 
 class CFieldCompanionState;
-#include "main/code_0200c14c.h"
+#include "Graphics/TexturePool.h"
 #include "System/NitroStartUp.h"
 
 class CActorDLCell;

@@ -1,4 +1,4 @@
-#include "main/code_02036460.h"
+#include "EnvEffect/Filter/EnvEffectSnowFilter.h"
 #include "EnvEffect/EnvEffectAnims.h"
 
 // CEnvEffectPrimTriSurfaceWater.mState

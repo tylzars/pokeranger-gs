@@ -1,8 +1,8 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "ov002/code_020ed988.h"
-#include "ov002/code_020f88ac.h"
+#include "System/unk_plain_types.h"
+#include "Field/Object/FieldTargetObject.h"
+#include "Field/Map/FieldMapCollision.h"
 
 // Tags of the two blocks after the collision data.
 #define FIELD_COLLISION_OBCL_TAG 0x4c43424f

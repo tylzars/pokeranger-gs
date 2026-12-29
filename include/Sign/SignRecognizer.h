@@ -2,7 +2,7 @@
 
 #include "blocking_message_queue.h"
 #include "pattern_database_and_input_init.h"
-#include "main/code_02010000.h"
+#include "Actor/Actor.h"
 
 struct ActorData;
 

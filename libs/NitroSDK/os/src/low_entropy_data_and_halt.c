@@ -1,7 +1,7 @@
 #include "low_entropy_data_and_halt.h"
-#include "code_02078944.h"
+#include "tick_count_and_alarm_timer.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_02077a90.h"
+#include "idle_thread_loop.h"
 
 void OS_GetLowEntropyData(void *buffer) {
     u16 vcount;

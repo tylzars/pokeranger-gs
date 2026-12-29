@@ -1,5 +1,5 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
-#include "ov003/code_020fa7c8.h"
+#include "Capture/State/CaptureStates.h"
 #include "ov003/code_020f06f8.h"
 #include "ov003/code_020dfa94.h"
 #include "Capture/Player/CaptureStylerLine.h"

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "System/registers.h"
 #include "card_request_thread_and_cache.h"
 
 // Callback of a command or an indication; called with a pointer to the message block.

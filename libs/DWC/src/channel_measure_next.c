@@ -1,4 +1,4 @@
-#include "code_02085380.h"
+#include "link_level_and_allowed_channel.h"
 #include "channel_measure_start.h"
 #include "channel_measure_callback.h"
 #include "main/code_02049d20.h"

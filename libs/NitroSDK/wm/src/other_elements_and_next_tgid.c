@@ -1,6 +1,6 @@
 #include "other_elements_and_next_tgid.h"
-#include "code_02080800.h"
-#include "ov004/code_020808dc.h"
+#include "clock_library_init.h"
+#include "ov004/clock_date_and_time_getters.h"
 
 u32 tgid_bak = 0x10000;
 

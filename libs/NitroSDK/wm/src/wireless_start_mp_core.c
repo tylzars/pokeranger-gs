@@ -1,6 +1,6 @@
 #include "wireless_start_mp_core.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 #include "indication_and_port_callbacks.h"
 #include "mi_memory.h"
 #include "processor_copy_and_fill_loops.h"

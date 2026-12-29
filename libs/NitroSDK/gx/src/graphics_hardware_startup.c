@@ -1,5 +1,5 @@
 #include "graphics_hardware_startup.h"
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "model_texture_bind.h"
 
 VramBankMasks gVramBankMasks;

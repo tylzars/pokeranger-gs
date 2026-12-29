@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "multiboot_game_info_member.h"
 #include "wireless_power_requests.h"
 

@@ -1,11 +1,11 @@
 #pragma once
 
-#include "main/code_02013730.h"
+#include "Actor/Mover.h"
 #include "Script/TutorialSyscalls.h"
 class CActorDLCell;
 
 #include "Actor/ActorDataCreate.h"
-#include "ov028/code_020d4e70.h"
+#include "Demo/DemoTextureDataManage.h"
 #include "Capture/Assist/CapturePartyAssistHits.h"
 
 class IDrawableListener;

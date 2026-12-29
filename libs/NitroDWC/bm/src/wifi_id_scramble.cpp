@@ -1,11 +1,11 @@
 #include "wifi_id_scramble.h"
-#include "ov004/code_020808dc.h"
+#include "ov004/clock_date_and_time_getters.h"
 #include "wifi_info_get.h"
 #include "cpu_byte_fill_copy.h"
-#include "code_02078934.h"
-#include "code_02078944.h"
+#include "tick_available_check.h"
+#include "tick_count_and_alarm_timer.h"
 #include "mac_address_getter.h"
-#include "code_02080800.h"
+#include "clock_library_init.h"
 
 const u8 DWCi_util_wifiid_exctable[8] = {1, 2, 0, 4, 3, 5, 6, 7};
 const u8 DWCi_util_wifiid_ttable[16] = {5, 9, 1, 0xe, 0xc, 2, 0xa, 0, 0xb, 0xd, 3, 4, 8, 6, 0xf, 7};

@@ -1,4 +1,4 @@
-#include "ov003/code_020fc174.h"
+#include "Capture/State/CaptureCheckReleaseState.h"
 #include "Capture/State/CaptureIntrusionStateProc.h"
 
 CCaptureIntrusionState::CCaptureIntrusionState() {

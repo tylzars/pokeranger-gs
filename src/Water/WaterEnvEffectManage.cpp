@@ -1,5 +1,5 @@
-#include "ov023/code_020d70bc.h"
-#include "main/code_02023f64.h"
+#include "Water/WaterGauge.h"
+#include "EnvEffect/EnvEffectSetups.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"

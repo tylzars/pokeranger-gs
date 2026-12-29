@@ -1,4 +1,4 @@
-#include "ov003/code_020dd640.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "ov003/code_020dfa94.h"
 #include "Capture/Assist/CapturePartyAssist.h"
 #include "sound_ids.h"

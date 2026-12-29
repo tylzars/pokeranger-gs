@@ -13,7 +13,7 @@
 #define CELL_ANIM_TYPE_TRANSLATE 2
 // Tag of a font file
 #define FONT_FILE_MAGIC 0x4e465452
-#include "types.h"
+#include "System/types.h"
 
 // Element of an animation sequence: mPContent is the address of the record of the frame, mFrames how long it lasts.
 typedef struct NNSG2dAnimFrameData {

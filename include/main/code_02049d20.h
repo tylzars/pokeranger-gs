@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 #define WH_SYSSTATE_STOP 0
 #define WH_SYSSTATE_IDLE 1

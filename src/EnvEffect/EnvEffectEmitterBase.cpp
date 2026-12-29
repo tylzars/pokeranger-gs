@@ -1,4 +1,4 @@
-#include "main/code_0202d984.h"
+#include "EnvEffect/EnvEffectStormEdge.h"
 
 CEnvEffectEmitterBase::CEnvEffectEmitterBase() {}
 

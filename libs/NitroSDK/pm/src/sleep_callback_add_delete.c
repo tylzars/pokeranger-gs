@@ -3,13 +3,13 @@
 #include "power_callback_list_prepend.h"
 #include "power_callback_lists.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_02080800.h"
+#include "clock_library_init.h"
 #include "arm_fifo_messaging.h"
-#include "code_0208086c.h"
+#include "date_and_time_requests.h"
 #include "clock_result_callback.h"
 #include "other_elements_and_next_tgid.h"
 #include "pxi_library_init.h"
-#include "code_02080a74.h"
+#include "clock_common_callback.h"
 #include "mic.h"
 
 RTCWork gClockRequest;

@@ -1,5 +1,5 @@
 #include "Capture/Upper/CaptureUpperNormalScreenRows.h"
-#include "ov003/code_020dd640.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "ov003/code_020d68d4.h"
 #include "message_files.h"
 #include "menu_anims.h"

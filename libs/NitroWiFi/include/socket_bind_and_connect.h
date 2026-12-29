@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "code_02274d3c_types.h"
+#include "System/types.h"
+#include "socket_and_https_types.h"
 
 #define SOCKET_STATUS_CLOSING 0x0008
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "sound_stream_control.h"
 
 // A stream channel: its buffer and its volume.

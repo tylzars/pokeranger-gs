@@ -1,10 +1,10 @@
 #pragma once
 
 class CScene;
-#include "unk_plain_types.h"
-#include "main/code_0201e2f0.h"
+#include "System/unk_plain_types.h"
+#include "Menu/MessageBanner.h"
 #include "Scene/SceneIdMethods.h"
-#include "main/code_02051c24.h"
+#include "Actor/ActorEffectKinds.h"
 #include "Graphics/LineBase.h"
 #include "ov002/code_020d6408.h"
 

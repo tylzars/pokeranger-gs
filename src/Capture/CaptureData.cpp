@@ -1,5 +1,5 @@
 #include "Scene/SkyToFieldScene.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 struct CaptureData gCaptureData;
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 typedef struct MIiGXDmaParams {
     /* 00 */ vu32 mIsBusy;

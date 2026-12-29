@@ -1,5 +1,5 @@
 #include "sound_stream_buffer_fill_and_sleep.h"
-#include "code_0206d878.h"
+#include "stream_buffer_and_sleep.h"
 #include "track_and_channel_commands.h"
 #include "sound_command_queue.h"
 #include "processor_interrupt_flags_and_halt.h"

@@ -1,7 +1,7 @@
 #include "access_point_result.h"
 #include "access_point_error_get.h"
 #include "access_point_search_list.h"
-#include "code_0226d6a4.h"
+#include "close_network.h"
 #include "access_point_manager.h"
 
 u8 DWCi_AC_Error(void) {

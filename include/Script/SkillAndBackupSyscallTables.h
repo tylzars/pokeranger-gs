@@ -1,6 +1,6 @@
 #pragma once
 
-#include "script_args.h"
+#include "Script/script_args.h"
 
 extern ScriptSyscallFunc gPokemonSkillSyscalls[2];
 extern ScriptSyscallFunc gBackupSyscalls[31];

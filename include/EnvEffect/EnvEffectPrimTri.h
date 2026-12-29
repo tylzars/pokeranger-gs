@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_02022580.h"
-#include "main/code_02025fc4.h"
+#include "System/types.h"
+#include "EnvEffect/EnvEffectManage.h"
+#include "EnvEffect/EnvEfParamPrim.h"
 
 class IDrawableListener;
 struct AlphaRamp;

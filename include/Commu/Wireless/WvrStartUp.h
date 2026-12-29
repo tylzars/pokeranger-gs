@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 struct NameTable;
 s32 LookupNamedValue(struct NameTable *table, s32 name);

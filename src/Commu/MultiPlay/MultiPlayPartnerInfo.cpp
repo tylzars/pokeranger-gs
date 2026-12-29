@@ -1,7 +1,7 @@
 #include "Scene/SceneIdMethods.h"
 #include "background_screen_and_character_addresses.h"
 #include "ov026/code_020d787c.h"
-#include "ov026/code_020d98fc.h"
+#include "Param/PartnerListTable.h"
 #include "main/code_02041f14.h"
 #include "gx_inlines.h"
 #include "fx_mtx44.h"

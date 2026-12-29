@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 extern char gUsbDoneXb4MultiNscName[];
 extern u8 gUsbDoneFrames;

@@ -4,9 +4,9 @@
 #include "crc16_and_bit_count.h"
 #include "nvram_access_and_backup_init.h"
 #include "service_locator_response.h"
-#include "ov004/code_02274d3c_2.h"
+#include "ov004/nvram_callback_and_pages.h"
 #include "packed_wifi_info_write.h"
-#include "ov004/code_02274d3c.h"
+#include "ov004/packed_wifi_info.h"
 
 BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work) {
     s32 i;

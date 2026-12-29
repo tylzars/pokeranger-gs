@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Script/TutorialSyscalls.h"
-#include "main/code_02010000.h"
+#include "Actor/Actor.h"
 #include "fixed_arctangent.h"
 
 struct ScriptBlock;

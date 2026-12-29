@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "cell_transfer_request_and_glyph_index.h"
 
 // The widths of a character: its left offset, glyph width and character width.

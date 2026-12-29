@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "vram_transfer_task_register_and_run.h"
 
 #ifdef __cplusplus

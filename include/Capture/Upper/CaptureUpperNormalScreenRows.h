@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Graphics/LargeBmpMap.h"
-#include "ov003/code_020d55cc.h"
+#include "Capture/Upper/CaptureUpperNormalScreen.h"
 
 class CCaptureUpperResultScreen;
 struct CaptureLevelUpValues;

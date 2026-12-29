@@ -5,7 +5,7 @@
 #include "multiboot_parent_error.h"
 #include "multiboot_block_info_table.h"
 #include "multiboot_cache_and_task_info.h"
-#include "code_020885f0.h"
+#include "multiboot_send_data.h"
 #include "multiboot_parent_control.h"
 #include "multiboot_parent_state_machine_2.h"
 #include "multiboot_game_info_beacons.h"

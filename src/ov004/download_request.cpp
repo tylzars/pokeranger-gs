@@ -1,5 +1,5 @@
 #include "ov004/download_header_values.h"
-#include "ov004/code_02285ce0_types.h"
+#include "ov004/download_file_info.h"
 #include "ov004/download_client.h"
 #include "ov004/http_util.h"
 #include "ov004/http_text.h"

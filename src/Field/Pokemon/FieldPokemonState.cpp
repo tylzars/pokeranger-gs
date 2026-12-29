@@ -1,5 +1,5 @@
-#include "ov002/code_020e8a64.h"
-#include "ov002/code_020ffa8c.h"
+#include "Field/State/FieldPartyAndEnemyStates.h"
+#include "Field/Pokemon/FieldWildPokemonManage.h"
 #include "main/code_0205c000.h"
 #include "sound_ids.h"
 

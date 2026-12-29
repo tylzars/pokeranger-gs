@@ -1,4 +1,4 @@
-#include "ov002/code_020ef150.h"
+#include "Field/Object/FieldTargetObjectSwitches.h"
 #include "System/VectorMath.h"
 
 static inline s32 GetActorDistance(CActor *actor, CActor *obj) {

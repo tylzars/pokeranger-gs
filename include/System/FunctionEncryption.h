@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // GetInstructionKind: whether an instruction is a branch, and which
 #define INSTRUCTION_KIND_OTHER 0

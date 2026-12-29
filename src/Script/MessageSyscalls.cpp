@@ -1,6 +1,6 @@
 #include "Script/MessageSyscalls.h"
-#include "main/code_02056bc8.h"
-#include "main/code_02022000.h"
+#include "Script/SkillAndSaveSyscalls.h"
+#include "System/SoundManager.h"
 
 s32 gStubSaveFrames;
 

@@ -1,10 +1,10 @@
 #include "arm_fifo_messaging.h"
 #include "interrupt_wait_handlers.h"
 #include "interrupt_callbacks_and_enable_mask.h"
-#include "code_020776b4.h"
+#include "thread_join_sleep_and_wake.h"
 #include "os_interrupt.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "registers.h"
+#include "System/registers.h"
 
 PXIFifoCallback pxiCallback[PXI_TAG_COUNT];
 vu16 pxiInitialized;

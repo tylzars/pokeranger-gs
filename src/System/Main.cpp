@@ -1,10 +1,10 @@
 #include "Graphics/DLChainProcessorRelease.h"
 #include "Scene/SceneCreate.h"
 #include "Scene/SceneOverlayLoad.h"
-#include "main/code_0205ea50.h"
+#include "Param/ParamRows.h"
 #include "main/code_0205c000.h"
 #include "card_rom_backup_access.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 struct GameSystemSetup gGameSystemSetup;
 

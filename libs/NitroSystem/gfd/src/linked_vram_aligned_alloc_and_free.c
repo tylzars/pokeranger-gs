@@ -1,5 +1,5 @@
 #include "linked_vram_aligned_alloc_and_free.h"
-#include "code_02069360.h"
+#include "vram_block_merge.h"
 
 s32 NNSi_GfdAllocLnkVramAligned(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 *outAddr,
                                 u32 size, u32 alignment) {

@@ -1,5 +1,5 @@
 #include "ov003/code_02116654.h"
-#include "main/code_02053fac.h"
+#include "Sky/SkyCapturePokemon.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"
 

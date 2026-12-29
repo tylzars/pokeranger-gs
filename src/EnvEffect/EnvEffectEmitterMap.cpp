@@ -1,5 +1,5 @@
-#include "main/code_0203ce5c.h"
-#include "main/code_02025fc4.h"
+#include "EnvEffect/EnvEffectEmitterMap.h"
+#include "EnvEffect/EnvEfParamPrim.h"
 
 CEnvEffectEmitterMap::CEnvEffectEmitterMap() {}
 

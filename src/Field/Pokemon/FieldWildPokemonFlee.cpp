@@ -1,5 +1,5 @@
-#include "main/code_0203f8f4.h"
-#include "main/code_02055f40.h"
+#include "Field/Map/MapPlacementDataLayers.h"
+#include "Actor/SkillEffectRecord.h"
 #include "ov002/code_020d6408.h"
 #include "actor_anims.h"
 

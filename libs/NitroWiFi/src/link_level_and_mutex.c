@@ -1,9 +1,9 @@
 #include "link_level_and_mutex.h"
-#include "code_020776b4.h"
+#include "thread_join_sleep_and_wake.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "system_work_get.h"
 #include "interrupt_handler.h"
-#include "code_0226d6a4.h"
+#include "close_network.h"
 
 u8 gWcmRssiIndex;
 u8 gWcmRssi[16];

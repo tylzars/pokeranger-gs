@@ -1,7 +1,7 @@
 #include "Demo/DemoScriptPlayer.h"
 #include "Demo/DemoScene.h"
 #include "System/VectorMath.h"
-#include "main/code_02023f64.h"
+#include "EnvEffect/EnvEffectSetups.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 

@@ -1,4 +1,4 @@
-#include "main/code_0203f8f4.h"
+#include "Field/Map/MapPlacementDataLayers.h"
 
 BOOL CMapPlacementDataLayerEnemy::LoadData(u8 *data) {
     LoadEntries(data, gEnemyEntryColumns, 0xe);

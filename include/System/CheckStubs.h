@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 s32 CheckListedConsoleStubBody(void);
 s32 CheckUnlistedConsoleStubBody(void);

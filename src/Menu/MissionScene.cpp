@@ -1,6 +1,6 @@
 #include "Scene/SceneIdMethods.h"
-#include "main/scene_ids.h"
-#include "main/code_0200148c.h"
+#include "Scene/scene_ids.h"
+#include "System/KeyInput.h"
 
 CMissionScene::CMissionScene() {}
 

@@ -1,6 +1,6 @@
-#include "ov023/code_020d0d98.h"
+#include "Water/WaterContext.h"
 #include "g3_inlines.h"
-#include "ov023/code_020d26bc.h"
+#include "Water/WaterInfoState.h"
 #include "Scene/SceneIdMethods.h"
 
 CWaterColorFilter::CWaterColorFilter() : mFlags(0), mColor(0), mAlpha(0) {

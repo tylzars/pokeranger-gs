@@ -1,15 +1,15 @@
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "Graphics/DisplaySystem.h"
 #include "main/code_02041f14.h"
 #include "reset_dma_stop_and_request.h"
 #include "Graphics/BgPriority.h"
 #include "ov004/code_02275b70.h"
-#include "code_02085380.h"
+#include "link_level_and_allowed_channel.h"
 #include "gx_inlines.h"
-#include "ov027/code_020db65c_types.h"
+#include "RangerNet/RangerNetScene.h"
 #include "mi_memory.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CMultiPlayMenuScene::CMultiPlayMenuScene(BOOL usesFade) {
     mNextSceneId = SCENE_ID_UNSET;

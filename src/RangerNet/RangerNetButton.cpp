@@ -1,4 +1,4 @@
-#include "ov027/code_020db65c_types.h"
+#include "RangerNet/RangerNetScene.h"
 #include "sound_ids.h"
 #include "menu_parts.h"
 #include "menu_anims.h"

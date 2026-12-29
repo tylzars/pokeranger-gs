@@ -1,6 +1,6 @@
-#include "main/code_0204ac88.h"
-#include "main/code_0204b960.h"
-#include "main/code_0205b768.h"
+#include "Commu/CommuAreaMap.h"
+#include "Commu/Field/CommuFieldUpper.h"
+#include "Save/SaveBlock.h"
 
 struct CommuExit gCommuExits1[2][9] = {
     {{-2, -1}, {-4, 1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}, {-1, -1}},

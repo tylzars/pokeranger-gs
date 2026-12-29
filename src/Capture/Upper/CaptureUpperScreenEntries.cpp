@@ -1,4 +1,4 @@
-#include "unk_plain_types.h"
+#include "System/unk_plain_types.h"
 
 // Adds lowValue + (highValue << 12) to every halfword of a screen map; size is in bytes.
 u16 *AddToScreenEntries(u16 *entries, s32 size, s32 lowValue, s32 highValue) {

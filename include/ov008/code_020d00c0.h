@@ -1,9 +1,9 @@
 #pragma once
 
-#include "main/code_0200da64.h"
+#include "Scene/Scene.h"
 #include "Graphics/LargeBmpMap.h"
-#include "main/code_02060000.h"
-#include "types.h"
+#include "Menu/PartyList.h"
+#include "System/types.h"
 
 // CBrowserScene.mViewKind and mListedViewKind
 #define BROWSER_VIEW_LIST 0

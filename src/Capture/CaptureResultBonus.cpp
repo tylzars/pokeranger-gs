@@ -1,4 +1,4 @@
-#include "ov003/code_020dd640.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "main/code_0205d0e8.h"
 #include "ov003/code_021198c8.h"
 #include "main/code_0205c000.h"

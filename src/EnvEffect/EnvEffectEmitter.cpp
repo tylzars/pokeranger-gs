@@ -1,5 +1,5 @@
-#include "main/code_0202d984.h"
-#include "main/code_02026a44.h"
+#include "EnvEffect/EnvEffectStormEdge.h"
+#include "EnvEffect/EnvEffectMorpthPrimTri.h"
 #include "env_effect_ids.h"
 
 CEnvEffectEmitter::CEnvEffectEmitter() {}

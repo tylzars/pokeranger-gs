@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 extern s32 gPrevButtonPageRanges[];
 extern s32 gFirstPageRanges[];

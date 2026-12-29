@@ -4,7 +4,7 @@
 #include "mi_dma_itcm.h"
 #include "Graphics/DLChainProcessorRelease.h"
 #include "g3_inlines.h"
-#include "code_020714b8.h"
+#include "matrix_4x3_concat.h"
 #include "matrix_4x3_vector_multiply.h"
 #include "fixed_vector_operations.h"
 #include "fx_vec.h"

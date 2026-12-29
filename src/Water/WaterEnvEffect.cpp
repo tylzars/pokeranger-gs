@@ -1,5 +1,5 @@
 #include "Water/WaterEnvEffect.h"
-#include "ov023/code_020d33a0.h"
+#include "Water/WaterActor.h"
 #include "game_files.h"
 
 void CWaterEnvEffect::Update(s32 frames) {

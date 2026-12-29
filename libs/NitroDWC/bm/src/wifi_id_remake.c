@@ -1,11 +1,11 @@
 #include "wifi_id_remake.h"
-#include "code_02078934.h"
-#include "code_02078944.h"
+#include "tick_available_check.h"
+#include "tick_count_and_alarm_timer.h"
 #include "mac_address_getter.h"
-#include "code_02080800.h"
+#include "clock_library_init.h"
 #include "wifi_info_get.h"
 #include "wifi_id_scramble.h"
-#include "ov004/code_020808dc.h"
+#include "ov004/clock_date_and_time_getters.h"
 
 BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *info) {
     u8 vendor;

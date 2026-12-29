@@ -1,7 +1,7 @@
 #include "g3_util.h"
 #include "fx_mtx44.h"
 #include "geometry_matrix_commands.h"
-#include "registers.h"
+#include "System/registers.h"
 
 // Builds an orthographic projection matrix from the six edge values, scaled by scaleW. With draw nonzero it sets the
 // projection matrix mode and loads the 16 words with the 4x4 load command; with mtx not null it stores them there.

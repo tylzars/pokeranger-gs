@@ -3,7 +3,7 @@
 #include "background_screen_and_character_addresses.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "mi_memory.h"
-#include "code_02075da8.h"
+#include "extended_palette_load_state.h"
 #include "graphics_hardware_startup.h"
 #include "processor_copy_and_fill_loops.h"
 

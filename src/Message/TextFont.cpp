@@ -3,8 +3,8 @@
 #include "Graphics/DisplaySystem.h"
 #include "sprintf_to_buffer.h"
 #include "font_init_by_encoding.h"
-#include "main/code_0200148c.h"
-#include "main/code_02001000.h"
+#include "System/KeyInput.h"
+#include "System/TouchPanel.h"
 #include "message_files.h"
 
 PaletteFiles gPaletteFiles;

@@ -1,12 +1,12 @@
-#include "main/code_02022580.h"
+#include "EnvEffect/EnvEffectManage.h"
 #include "Scene/SceneIdMethods.h"
 #include "mi_dma_itcm.h"
-#include "code_02074cc8.h"
-#include "code_02074ddc.h"
+#include "command_list_vertex_commands.h"
+#include "command_list_polygon_commands.h"
 #include "g3_inlines.h"
 #include "main/alloc_memory.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_0207638c.h"
+#include "texture_palette_and_clear_image.h"
 #include "env_effect_ids.h"
 
 CEnvEffectBase::CEnvEffectBase() {

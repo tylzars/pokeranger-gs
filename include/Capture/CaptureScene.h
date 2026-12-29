@@ -1,11 +1,11 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_0200e724.h"
-#include "capture_records.h"
-#include "main/code_0204123c.h"
-#include "main/code_0205f000.h"
-#include "main/scene_ids.h"
+#include "System/types.h"
+#include "Actor/ActorData.h"
+#include "Capture/capture_records.h"
+#include "Capture/CaptureBG.h"
+#include "Param/ParamTables.h"
+#include "Scene/scene_ids.h"
 
 class CCaptureScene;
 

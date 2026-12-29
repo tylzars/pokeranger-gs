@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
-#include "main/code_020422a4.h"
+#include "Commu/CommuDataManager.h"
 
 class CCommuAreaChangeScene;
 struct CommuPickEntry;

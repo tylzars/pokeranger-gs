@@ -1,7 +1,7 @@
-#include "ov002/code_020e2f54.h"
+#include "Field/State/FieldToSceneStates.h"
 #include "main/code_0205c43c.h"
 #include "Field/Script/FieldSyscalls.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CFieldToFreeSkyState gFieldToFreeSkyState;
 

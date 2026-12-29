@@ -1,8 +1,8 @@
 #include "Actor/ActorDataCreate.h"
 #include "System/VectorMath.h"
 #include "Graphics/DisplaySystem.h"
-#include "main/code_0200e724.h"
-#include "code_02069f08.h"
+#include "Actor/ActorData.h"
+#include "cell_bank_unpack_call.h"
 #include "main/alloc_memory.h"
 #include "actor_load_flags.h"
 

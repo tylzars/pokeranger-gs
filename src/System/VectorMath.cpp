@@ -1,6 +1,6 @@
 #include "System/VectorMath.h"
-#include "main/code_020023ac.h"
-#include "main/code_02023f64.h"
+#include "System/UncompStream.h"
+#include "EnvEffect/EnvEffectSetups.h"
 #include "fx_mtx44.h"
 
 const s32 gShuffledBytes[256] = {

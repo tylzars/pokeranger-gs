@@ -1,8 +1,8 @@
 #include "Field/Object/FieldTargetObjectClumbleFloor.h"
-#include "ov002/code_020ffa8c.h"
-#include "main/code_020422a4.h"
+#include "Field/Pokemon/FieldWildPokemonManage.h"
+#include "Commu/CommuDataManager.h"
 #include "System/VectorMath.h"
-#include "main/code_02055f40.h"
+#include "Actor/SkillEffectRecord.h"
 #include "sound_ids.h"
 
 CFieldTargetObjectPokeSwitch::CFieldTargetObjectPokeSwitch() {

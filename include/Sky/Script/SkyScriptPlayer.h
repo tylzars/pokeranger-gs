@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Sky/Script/SkyTriggerAndMessageSyscalls.h"
-#include "ov003/code_0210dc60.h"
+#include "Sky/Actor/SkyPlayerControl.h"
 #include "Commu/Capture/CommuCaptureContext.h"
 
 class CSkyContext;

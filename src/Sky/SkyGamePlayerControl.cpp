@@ -1,7 +1,7 @@
-#include "ov003/code_02107b10.h"
+#include "Sky/State/SkyStates.h"
 #include "Sky/Script/SkySyscalls.h"
-#include "main/code_02001000.h"
-#include "main/code_0200148c.h"
+#include "System/TouchPanel.h"
+#include "System/KeyInput.h"
 
 void CSkyGamePlayerControl::Init(CSkyPlayer *player, SkyCamera *camera) {
     class CSkyPlayer *skyPlayer;

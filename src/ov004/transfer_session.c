@@ -3,10 +3,10 @@
 #include "ov004/message_box.h"
 #include "ov004/multiboot_parent_download.h"
 #include "ov004/ap_store.h"
-#include "code_02274480.h"
+#include "nvram_entries_read.h"
 #include "multiboot_parent_control.h"
 #include "cpu_byte_fill_copy.h"
-#include "code_02078944.h"
+#include "tick_count_and_alarm_timer.h"
 #include "low_entropy_data_and_halt.h"
 
 TransferSessionState *gTransferSessionState;

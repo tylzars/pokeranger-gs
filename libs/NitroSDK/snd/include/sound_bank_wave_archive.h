@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "sequence_player_control.h"
 #include "sound_archive_sequence_start.h"
 

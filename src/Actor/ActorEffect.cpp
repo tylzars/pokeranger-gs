@@ -1,4 +1,4 @@
-#include "main/code_0204f000.h"
+#include "Actor/ActorIcon.h"
 #include "fx_mtx44.h"
 #include "processor_copy_and_fill_loops.h"
 

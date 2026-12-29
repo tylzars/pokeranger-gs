@@ -3,7 +3,7 @@
 #include "main/code_02060010.h"
 #include "Scene/SkyToFieldScene.h"
 #include "Capture/CaptureBuffers.h"
-#include "ov003/code_020d8cc8_ov003.h"
+#include "Capture/Upper/CaptureUpperPokemonScreen.h"
 #include "message_files.h"
 #include "game_files.h"
 #include "menu_parts.h"

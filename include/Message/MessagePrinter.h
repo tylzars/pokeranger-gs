@@ -1,8 +1,8 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_02005e20.h"
-#include "geometry.h"
+#include "System/unk_plain_types.h"
+#include "System/SoundSystem.h"
+#include "System/geometry.h"
 
 struct NNSG2dCharCanvas;
 struct CG2DCell;

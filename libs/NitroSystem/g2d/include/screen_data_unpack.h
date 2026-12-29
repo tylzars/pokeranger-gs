@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 typedef struct NNSG2dBinaryFileHeader {
     /* 00 */ u32 mSignature;

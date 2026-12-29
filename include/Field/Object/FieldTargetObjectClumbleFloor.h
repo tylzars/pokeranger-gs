@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "ov002/code_020ed988.h"
+#include "System/types.h"
+#include "Field/Object/FieldTargetObject.h"
 
 class CFieldTargetObjectPokeSwitch : private CFieldTargetObject {
 public:

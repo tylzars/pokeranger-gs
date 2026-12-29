@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 void DisconnectOtherLinkMembers(s32 keptMacTail);
 s32 CountLinkPeers(void);

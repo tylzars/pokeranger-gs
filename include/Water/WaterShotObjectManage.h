@@ -1,9 +1,9 @@
 #pragma once
 
-#include "unk_plain_types.h"
+#include "System/unk_plain_types.h"
 #include "main/code_0200910c.h"
-#include "geometry.h"
-#include "main/code_02010000.h"
+#include "System/geometry.h"
+#include "Actor/Actor.h"
 
 class CActor;
 

@@ -1,4 +1,4 @@
-#include "main/code_0204e55c.h"
+#include "Commu/Field/CommuMessageBar.h"
 
 SignSceneData gSignSceneData;
 

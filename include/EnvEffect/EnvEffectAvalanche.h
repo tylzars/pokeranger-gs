@@ -1,9 +1,9 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_02025fc4.h"
-#include "main/code_02025fc4.h"
-#include "main/code_0202bfd0.h"
+#include "System/unk_plain_types.h"
+#include "EnvEffect/EnvEfParamPrim.h"
+#include "EnvEffect/EnvEfParamPrim.h"
+#include "EnvEffect/EnvEffectLenzFlare.h"
 
 class IDrawableListener;
 struct EnvEffectAnimRecord;

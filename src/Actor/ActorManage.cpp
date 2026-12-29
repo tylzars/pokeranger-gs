@@ -1,5 +1,5 @@
 #include "cpu_byte_fill_copy.h"
-#include "main/code_0201071c.h"
+#include "Actor/ActorSaveState.h"
 #include "low_entropy_data_and_halt.h"
 #include "fx_mtx44.h"
 #include "main/alloc_memory.h"

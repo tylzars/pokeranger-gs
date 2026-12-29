@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "wireless_indication_callback.h"
 
 extern const u8 WCM_Bssid_Any[];

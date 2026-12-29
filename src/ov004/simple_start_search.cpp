@@ -16,7 +16,7 @@
 #include "background_screen_and_character_loading.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
-#include "code_020779a0.h"
+#include "thread_timed_sleep.h"
 #include "gx_inlines.h"
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"

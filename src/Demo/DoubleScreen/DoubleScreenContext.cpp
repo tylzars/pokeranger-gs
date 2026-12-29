@@ -2,7 +2,7 @@
 #include "Water/WaterSceneParams.h"
 #include "Graphics/DisplaySystem.h"
 #include "Demo/DoubleScreen/DoubleScreenObjectSyscalls.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 

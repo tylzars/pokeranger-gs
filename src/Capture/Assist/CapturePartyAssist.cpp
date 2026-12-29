@@ -1,8 +1,8 @@
 #include "Capture/Assist/CapturePartyAssist.h"
-#include "ov003/code_020da4c8.h"
+#include "Capture/CaptureActorDataManage.h"
 #include "Capture/Assist/PokeAssistTable.h"
 #include "ov003/code_020f06f8.h"
-#include "main/code_02001000.h"
+#include "System/TouchPanel.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 

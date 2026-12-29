@@ -1,4 +1,4 @@
-#include "main/code_02051c24.h"
+#include "Actor/ActorEffectKinds.h"
 #include "processor_copy_and_fill_loops.h"
 
 void CActorEffectBullet::Update(s32 elapsedFrames) {

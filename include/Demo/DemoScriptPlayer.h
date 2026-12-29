@@ -1,9 +1,9 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "ov028/code_020dd2bc.h"
-#include "geometry.h"
-#include "main/code_02012000.h"
+#include "System/unk_plain_types.h"
+#include "Demo/State/DemoState.h"
+#include "System/geometry.h"
+#include "Graphics/Drawable.h"
 
 class CDemoContext;
 class IDrawableListener;

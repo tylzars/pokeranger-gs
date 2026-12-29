@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "code_02078944.h"
+#include "System/types.h"
+#include "tick_count_and_alarm_timer.h"
 #include "other_elements_and_next_tgid.h"
 #include "wireless_power_requests.h"
 

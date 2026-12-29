@@ -1,5 +1,5 @@
 #include "auth_server_set.h"
-#include "code_0226f19c.h"
+#include "usb_scan_end_and_custom_nas.h"
 
 void DWC_SetAuthServer(s32 type) {
     switch (type) {

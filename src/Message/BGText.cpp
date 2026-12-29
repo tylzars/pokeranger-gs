@@ -1,6 +1,6 @@
 #include "Message/BGText.h"
-#include "code_0206ac44.h"
-#include "code_0206bab4.h"
+#include "font_string_width_call.h"
+#include "character_canvas_background_init.h"
 #include "screen_to_character_mapping.h"
 #include "Message/OBJText.h"
 #include "Message/MessagePrinter.h"

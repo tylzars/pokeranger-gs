@@ -1,4 +1,4 @@
-#include "types.h"
+#include "System/types.h"
 
 void SplitPeerId(u32 peerId, s32 *lowPart, s32 *highPart) {
     u32 quotient;

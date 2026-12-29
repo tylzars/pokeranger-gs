@@ -1,5 +1,5 @@
 #include "input_pattern_build.h"
-#include "code_0207233c.h"
+#include "fixed_divide_and_inverse.h"
 #include "pattern_database_and_input_init.h"
 #include "stroke_pattern_recognition.h"
 #include "stroke_resampling_by_splitting.h"

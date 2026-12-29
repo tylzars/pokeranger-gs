@@ -1,5 +1,5 @@
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
-#include "ov003/code_020da4c8.h"
+#include "Capture/CaptureActorDataManage.h"
 #include "low_entropy_data_and_halt.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"

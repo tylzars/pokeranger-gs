@@ -1,5 +1,5 @@
 #include "Script/TutorialManage.h"
-#include "main/code_02001000.h"
+#include "System/TouchPanel.h"
 
 CTouchEmulation::CTouchEmulation() {}
 

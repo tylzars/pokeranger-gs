@@ -1,4 +1,4 @@
-#include "ov003/code_020d8cc8_ov003.h"
+#include "Capture/Upper/CaptureUpperPokemonScreen.h"
 #include "main/code_02060010.h"
 
 #pragma opt_strength_reduction off

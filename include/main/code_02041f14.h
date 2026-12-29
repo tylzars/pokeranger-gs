@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_020422a4.h"
-#include "main/code_0205f000.h"
+#include "System/types.h"
+#include "Commu/CommuDataManager.h"
+#include "Param/ParamTables.h"
 
 struct PokeParam;
 

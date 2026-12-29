@@ -1,5 +1,5 @@
 #include "dma_and_halfword_copy_and_fill.h"
-#include "code_020797b0.h"
+#include "dma_source_checks.h"
 #include "interrupt_callbacks_and_enable_mask.h"
 #include "low_entropy_data_and_halt.h"
 #include "mi_dma_itcm.h"

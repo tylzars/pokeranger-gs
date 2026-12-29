@@ -1,5 +1,5 @@
 #include "ov003/code_020f37b8.h"
-#include "ov003/code_020da4c8.h"
+#include "Capture/CaptureActorDataManage.h"
 #include "game_files.h"
 #include "actor_load_flags.h"
 

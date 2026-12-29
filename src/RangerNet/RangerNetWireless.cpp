@@ -4,7 +4,7 @@
 #include "mi_memory.h"
 #include "RangerNet/WirelessLink.h"
 #include "ov027/code_020d7130.h"
-#include "ov027/code_020db65c_types.h"
+#include "RangerNet/RangerNetScene.h"
 #include "RangerNet/LinkMembers.h"
 #include "ov027/code_020d00c0_ov027.h"
 #include "sprintf_to_buffer.h"

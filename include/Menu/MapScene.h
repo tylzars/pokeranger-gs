@@ -1,11 +1,11 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
-#include "main/code_0200da64.h"
+#include "Scene/Scene.h"
 #include "Graphics/LargeBmpMap.h"
-#include "main/code_02060000.h"
-#include "main/code_0201ab68.h"
+#include "Menu/PartyList.h"
+#include "Menu/ScreenCopy.h"
 
 class CMapScene : public CScene {
 public:

@@ -1,4 +1,4 @@
-#include "main/code_02036460.h"
+#include "EnvEffect/Filter/EnvEffectSnowFilter.h"
 #include "mi_dma_itcm.h"
 #include "EnvEffect/EnvEffectAnims.h"
 #include "Graphics/DLChainProcessorRelease.h"

@@ -1,9 +1,9 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_02022580.h"
-#include "main/code_02025fc4.h"
-#include "main/code_0202f9c8.h"
+#include "System/unk_plain_types.h"
+#include "EnvEffect/EnvEffectManage.h"
+#include "EnvEffect/EnvEfParamPrim.h"
+#include "EnvEffect/EnvEffectAnimRecord.h"
 
 class IDrawableListener;
 struct EncounterParticleGroup;

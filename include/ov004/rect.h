@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // Selectors of WriteWinInOutBits: the layers shown inside window 0, inside window 1, inside the object window, and
 // outside every window.

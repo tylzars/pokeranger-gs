@@ -1,5 +1,5 @@
 #include "wireless_measure_channel_request.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 
 s32 WM_MeasureChannel(WirelessMessageCallback callback, s32 ccaMode, s32 edThreshold, s32 channel, u16 measureTime) {
     MeasureChannelRequest request;

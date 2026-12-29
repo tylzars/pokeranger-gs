@@ -1,5 +1,5 @@
 #include "file_open_close_and_wait.h"
-#include "code_020776b4.h"
+#include "thread_join_sleep_and_wake.h"
 #include "processor_interrupt_flags_and_halt.h"
 
 BOOL FS_OpenFileFast(FSFile *file, FSFileID fileID) {

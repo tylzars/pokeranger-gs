@@ -2,10 +2,10 @@
 #include "cpu_byte_fill_copy.h"
 #include "shop_and_usb_access_point_keys.h"
 #include "nintendo_ssid_check.h"
-#include "code_0226d6a4.h"
+#include "close_network.h"
 #include "wireless_connection_manager.h"
 #include "access_point_error_set.h"
-#include "code_02271c74.h"
+#include "http_buffer_result_and_network_check.h"
 #include "socket_api_cleanup.h"
 #include "access_point_manager.h"
 

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "main/code_02013730.h"
-#include "script_args.h"
+#include "Actor/Mover.h"
+#include "Script/script_args.h"
 
 struct CaptureBuffers;
 class CPokemonSkill;
@@ -19,11 +19,11 @@ extern class CCapturePokemon *gCapturePokemonPool;
 
 void LoadCaptureSkillVram(struct CaptureSkillVram *vram, CPokemonSkill *skill);
 
-#include "ov003/code_020f752c.h"
+#include "Capture/Pokemon/CapturePokemonSkillSet.h"
 #include "Graphics/OamBuffer.h"
 #include "Script/TutorialManage.h"
 #include "Capture/CaptureScene.h"
-#include "ov003/code_020e6140.h"
+#include "Capture/Player/CaptureStylerChargePoint.h"
 
 struct CG2DCell;
 struct ActorData;
@@ -184,7 +184,7 @@ extern struct CapturePokemonSkillManage gCapturePokemonSkillManageObject;
 
 void LoadPlayer(void *context, s32 playerIndex);
 
-#include "ov002/code_020da1d0.h"
+#include "Field/State/FieldNormalState.h"
 #include "Capture/Assist/CapturePartyAssistHits.h"
 
 struct CaptureCommand;

@@ -2,7 +2,7 @@
 #include "System/NitroStartUp.h"
 #include "Graphics/DisplaySystem.h"
 #include "main/alloc_memory.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 struct SceneCallbacks gSceneCallbacks;
 

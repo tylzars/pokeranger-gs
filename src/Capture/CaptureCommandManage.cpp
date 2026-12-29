@@ -2,7 +2,7 @@
 #include "cpu_byte_fill_copy.h"
 #include "ov003/code_020dfa94.h"
 #include "Capture/Player/CaptureStylerLine.h"
-#include "ov003/code_020dd640.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "ov003/code_021198c8.h"
 #include "processor_copy_and_fill_loops.h"
 

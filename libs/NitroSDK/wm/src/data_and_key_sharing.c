@@ -1,6 +1,6 @@
 #include "data_and_key_sharing.h"
 #include "processor_copy_and_fill_loops.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 #include "crc16_and_bit_count.h"
 #include "wm_api.h"
 #include "mi_memory.h"

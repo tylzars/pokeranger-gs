@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "code_0208e190.h"
+#include "System/types.h"
+#include "multibyte_conversion.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "sound_sequence_dispose_callbacks.h"
 
 #ifdef __cplusplus

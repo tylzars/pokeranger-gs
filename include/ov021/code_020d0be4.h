@@ -1,7 +1,7 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_0200da64.h"
+#include "System/unk_plain_types.h"
+#include "Scene/Scene.h"
 #include "Graphics/LargeBmpMap.h"
 
 // CNameEntryUsScene.mState

@@ -1,5 +1,5 @@
 #include "EnvEffect/EnvEffectAnims.h"
-#include "main/code_02031c6c.h"
+#include "EnvEffect/EnvEffectGimickStorm.h"
 #include "mi_dma_itcm.h"
 #include "Graphics/DLChainProcessorRelease.h"
 #include "g3_inlines.h"

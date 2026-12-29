@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 struct CipherState {
     /* 00 */ s32 mFeedback;

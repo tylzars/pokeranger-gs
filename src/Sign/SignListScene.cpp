@@ -1,6 +1,6 @@
 #include "vram_transfer_task_register_and_run.h"
 #include "Sign/SignMemoScene.h"
-#include "ov030/code_020d0b7c_ov030.h"
+#include "Sign/SignMemoStates.h"
 #include "sound_ids.h"
 #include "cache_flush_and_invalidate.h"
 #include "game_files.h"

@@ -1,9 +1,9 @@
-#include "ov028/code_020d7cac.h"
+#include "Demo/State/DemoLogoState.h"
 #include "master_brightness_read.h"
-#include "main/code_0200148c.h"
+#include "System/KeyInput.h"
 #include "gx_inlines.h"
 #include "Save/BackupTwoStageSave.h"
-#include "main/code_02001000.h"
+#include "System/TouchPanel.h"
 #include "Demo/DemoScene.h"
 #include "cache_flush_and_invalidate.h"
 

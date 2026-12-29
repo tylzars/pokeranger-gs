@@ -2,7 +2,7 @@
 #include "socket_library_startup.h"
 #include "tcp_ip_stack.h"
 #include "cpu_byte_fill_copy.h"
-#include "code_022a0358.h"
+#include "socket_ssl_command_and_stack_startup.h"
 #include "wifi_stack_bridge.h"
 #include "card_rom_backup_access.h"
 

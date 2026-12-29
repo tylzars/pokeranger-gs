@@ -1,7 +1,7 @@
 #pragma once
 
-#include "ov002/code_020d6408_types.h"
-#include "main/code_020023ac.h"
+#include "Field/FieldContext.h"
+#include "System/UncompStream.h"
 
 struct ScriptBlock;
 class SoundManager;

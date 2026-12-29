@@ -1,5 +1,5 @@
-#include "ov002/code_020e2f54.h"
-#include "main/scene_ids.h"
+#include "Field/State/FieldToSceneStates.h"
+#include "Scene/scene_ids.h"
 
 CFieldToTitleState gFieldToTitleState;
 

@@ -1,6 +1,6 @@
 #include "Field/Actor/FieldActor.h"
-#include "ov002/code_020e1638.h"
-#include "ov002/code_020d8404_ov002.h"
+#include "Field/State/FieldGetoffPokemonState.h"
+#include "Field/Party/FieldPartyManage.h"
 #include "main/code_0201c000.h"
 #include "ov002/code_020dcee0.h"
 #include "sound_ids.h"

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "script_args.h"
+#include "System/unk_plain_types.h"
+#include "Script/script_args.h"
 
 struct CommuPlayerCommand;
 class CCommuDataManager;

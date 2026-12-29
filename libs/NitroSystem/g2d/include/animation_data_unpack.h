@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "animation_sequence_by_index.h"
 #include "screen_data_unpack.h"
 

@@ -1,5 +1,5 @@
-#include "main/code_0204b960.h"
-#include "main/code_0204e55c.h"
+#include "Commu/Field/CommuFieldUpper.h"
+#include "Commu/Field/CommuMessageBar.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 #include "message_ids.h"

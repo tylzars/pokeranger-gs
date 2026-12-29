@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02274d3c_types.h"
+#include "socket_and_https_types.h"
 #include "socket_create.h"
 
 // A socket address with a port: length, family, port and address.

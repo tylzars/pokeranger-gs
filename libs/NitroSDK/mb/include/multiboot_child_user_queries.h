@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 // Bytes of request pieces one child has in the piece buffer
 #define MULTIBOOT_CHILD_PIECE_BUFFER_SIZE 0x1e
 // Bytes of game description one beacon carries

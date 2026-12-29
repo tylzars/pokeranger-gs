@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ov003/code_021018e4.h"
+#include "Sky/SkyColorFilter.h"
 
 // SkyAreaMessage flags: asked for since the last Update
 #define SKY_AREA_MESSAGE_REQUESTED 1

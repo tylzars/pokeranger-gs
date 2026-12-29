@@ -1,10 +1,10 @@
 #include "nvram_access_and_backup_init.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_02078944.h"
+#include "tick_count_and_alarm_timer.h"
 #include "arm_fifo_messaging.h"
 #include "service_locator_response.h"
 #include "memory_copy_fill_and_search.h"
-#include "ov004/code_02274d3c_2.h"
+#include "ov004/nvram_callback_and_pages.h"
 #include "ov004/ap_store.h"
 #include "wifi_info_set_and_nvram_entries.h"
 #include "packed_wifi_info_write.h"
@@ -16,9 +16,9 @@
 #include "crc16_and_bit_count.h"
 #include "cpu_byte_fill_copy.h"
 #include "mi_memory.h"
-#include "code_0227443c.h"
+#include "nvram_entries_offset.h"
 #include "shared_lock_init.h"
-#include "code_02274480.h"
+#include "nvram_entries_read.h"
 
 u8 gNvramStatusBuffer[32] __attribute__((aligned(32)));
 

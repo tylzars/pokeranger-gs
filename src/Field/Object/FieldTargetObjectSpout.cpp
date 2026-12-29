@@ -1,5 +1,5 @@
-#include "ov002/code_020f2f9c.h"
-#include "ov002/code_020f3c80_ov002.h"
+#include "Field/Object/FieldTargetObjectThrowRockMagmaSpout.h"
+#include "Field/Object/FieldTargetObjectTreasureBox.h"
 #include "Commu/Field/CommuFieldState.h"
 #include "matrix_2x2_basic.h"
 #include "fx_mtx44.h"

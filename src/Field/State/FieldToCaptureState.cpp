@@ -1,7 +1,7 @@
-#include "ov002/code_020df450.h"
+#include "Field/State/FieldMapJumpState.h"
 #include "Scene/SkyToFieldScene.h"
-#include "main/code_0204e55c.h"
-#include "main/scene_ids.h"
+#include "Commu/Field/CommuMessageBar.h"
+#include "Scene/scene_ids.h"
 
 CFieldToCaptureState gFieldToCaptureState;
 CFieldToCaptureStateP gFieldToCaptureStateP;

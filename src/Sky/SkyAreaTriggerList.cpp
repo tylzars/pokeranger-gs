@@ -1,5 +1,5 @@
 #include "Sky/Upper/SkyObjMessage.h"
-#include "ov003/code_021018e4.h"
+#include "Sky/SkyColorFilter.h"
 
 SkyAreaTriggerList gSkyAreaTriggerList;
 

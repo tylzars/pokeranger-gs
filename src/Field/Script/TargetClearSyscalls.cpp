@@ -1,17 +1,17 @@
 #include "Field/State/FieldTargetClearState.h"
-#include "ov002/code_020ed988.h"
+#include "Field/Object/FieldTargetObject.h"
 #include "Field/Script/TargetClearSyscalls.h"
-#include "main/code_0203f8f4.h"
-#include "ov002/code_020d8404_ov002.h"
+#include "Field/Map/MapPlacementDataLayers.h"
+#include "Field/Party/FieldPartyManage.h"
 #include "ov002/code_020dcee0.h"
-#include "ov002/code_020ffa8c.h"
+#include "Field/Pokemon/FieldWildPokemonManage.h"
 #include "Field/Script/WildPokemonSyscalls.h"
 #include "System/VectorMath.h"
 #include "Field/Script/ClearPokemonSyscalls.h"
 #include "main/code_0201c000.h"
 #include "env_effect_ids.h"
 #include "actor_anims.h"
-#include "ov002/code_021180a8.h"
+#include "Scene/ReleaseScene.h"
 
 ScriptSyscallFunc gTargetClearSyscalls[57] = {
     (ScriptSyscallFunc) NopTargetClearSyscall0,

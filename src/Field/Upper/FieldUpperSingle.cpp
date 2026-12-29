@@ -1,6 +1,6 @@
-#include "ov003/code_021018e4.h"
+#include "Sky/SkyColorFilter.h"
 #include "Field/Actor/FieldNpc.h"
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "Graphics/DisplaySystem.h"
 #include "Graphics/BgPriority.h"

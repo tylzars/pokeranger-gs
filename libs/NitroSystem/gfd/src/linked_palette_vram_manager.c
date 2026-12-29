@@ -1,8 +1,8 @@
 #include "linked_palette_vram_manager.h"
-#include "code_0206969c.h"
-#include "code_020694a0.h"
-#include "code_02069494.h"
-#include "code_02069444.h"
+#include "linked_vram_free.h"
+#include "linked_vram_block_pool_init.h"
+#include "linked_vram_manager_setup.h"
+#include "vram_block_walk_and_sum.h"
 #include "linked_vram_aligned_alloc_and_free.h"
 
 void SumPlttVramBlockSizes(void) {

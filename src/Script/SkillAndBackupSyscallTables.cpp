@@ -1,6 +1,6 @@
 #include "Script/SkillAndBackupSyscallTables.h"
 #include "Script/MessageSyscalls.h"
-#include "main/code_02056bc8.h"
+#include "Script/SkillAndSaveSyscalls.h"
 
 ScriptSyscallFunc gPokemonSkillSyscalls[2] = {(ScriptSyscallFunc) RunSkillCommandSyscall,
                                               (ScriptSyscallFunc) RunSkillEffectSyscall};

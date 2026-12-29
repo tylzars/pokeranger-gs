@@ -1,10 +1,10 @@
-#include "main/code_02051c24.h"
+#include "Actor/ActorEffectKinds.h"
 #include "Graphics/DisplaySystem.h"
-#include "code_02074ddc.h"
-#include "code_02074cc8.h"
-#include "ov003/code_020e6140.h"
+#include "command_list_polygon_commands.h"
+#include "command_list_vertex_commands.h"
+#include "Capture/Player/CaptureStylerChargePoint.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_0207638c.h"
+#include "texture_palette_and_clear_image.h"
 #include "game_files.h"
 
 struct ChargePointGraphics gChargePointGraphics;

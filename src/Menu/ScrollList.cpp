@@ -1,8 +1,8 @@
 #include "Menu/ScrollList.h"
-#include "main/code_02001000.h"
-#include "main/code_020179ac.h"
-#include "main/code_02022000.h"
-#include "main/code_0200148c.h"
+#include "System/TouchPanel.h"
+#include "Menu/MenuFile.h"
+#include "System/SoundManager.h"
+#include "System/KeyInput.h"
 #include "sound_ids.h"
 
 void ScrollList::Reset(s32 itemCount) {

@@ -1,6 +1,6 @@
 #include "bounded_string_format.h"
 #include "bounded_formatted_print.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 
 int OS_SNPrintf(void *dst, size_t len, const char *fmt, ...) {
     va_list args;

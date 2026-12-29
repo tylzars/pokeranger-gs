@@ -1,10 +1,10 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "pattern_database_and_input_init.h"
 #include "input_pattern_build.h"
 #include "Graphics/BgFiles.h"
-#include "main/code_0200da64.h"
+#include "Scene/Scene.h"
 #include "Sign/SignRecognizer.h"
 #include "console_type_detection.h"
 

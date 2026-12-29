@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // The settings of an access point found by the search.
 typedef struct UsbApResult {

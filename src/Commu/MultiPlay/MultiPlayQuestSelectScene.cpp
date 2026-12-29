@@ -1,9 +1,9 @@
 #include "Scene/SceneIdMethods.h"
 #include "gx_inlines.h"
 #include "Graphics/DisplaySystem.h"
-#include "main/code_02001000.h"
-#include "main/code_0200148c.h"
-#include "main/code_0205f000.h"
+#include "System/TouchPanel.h"
+#include "System/KeyInput.h"
+#include "Param/ParamTables.h"
 #include "sound_ids.h"
 #include "message_files.h"
 #include "game_files.h"
@@ -11,7 +11,7 @@
 #include "menu_anims.h"
 #include "message_ids.h"
 #include "text_colors.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 
 CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene()
     : CMultiPlayScrollMenuScene(1), mSelectedIndex(0), mNeedsDetailsRedraw(FALSE) {}

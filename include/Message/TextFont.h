@@ -1,9 +1,9 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_02005e20.h"
+#include "System/unk_plain_types.h"
+#include "System/SoundSystem.h"
 #include "Graphics/ObjFiles.h"
-#include "main/code_02009000.h"
+#include "Message/MessageFiles.h"
 
 struct MessagePrinter;
 struct TextFont;

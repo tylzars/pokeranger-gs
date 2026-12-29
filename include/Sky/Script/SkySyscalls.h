@@ -1,8 +1,8 @@
 #pragma once
 
-#include "unk_plain_types.h"
+#include "System/unk_plain_types.h"
 #include "EnvEffect/EnvEffectCache.h"
-#include "ov003/code_021018e4.h"
+#include "Sky/SkyColorFilter.h"
 
 struct SkyCamera;
 

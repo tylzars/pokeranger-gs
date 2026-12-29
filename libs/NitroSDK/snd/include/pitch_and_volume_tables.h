@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 extern const s16 gVolumeDecibelSquareTable[128];
 extern const s16 gVolumeDecibelTable[];

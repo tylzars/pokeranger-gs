@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "sound_sequence_players.h"
 
 typedef struct SNDWaveArc SNDWaveArc;

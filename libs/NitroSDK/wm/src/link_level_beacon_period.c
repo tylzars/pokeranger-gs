@@ -1,6 +1,6 @@
 #include "cache_flush_and_invalidate.h"
 #include "mac_address_getter.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 
 // Returns the signal strength of the link, 0 when there is no link.
 u32 WM_GetLinkLevel(void) {

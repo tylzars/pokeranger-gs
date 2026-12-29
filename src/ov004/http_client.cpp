@@ -2,11 +2,11 @@
 #include "ov004/http_util.h"
 #include "ov004/http_thread.h"
 #include "ov004/http_text.h"
-#include "code_02077340.h"
-#include "code_02077350.h"
-#include "code_020776b4.h"
+#include "thread_available_check.h"
+#include "thread_create_and_exit.h"
+#include "thread_join_sleep_and_wake.h"
 #include "blocking_message_queue.h"
-#include "code_02077ebc.h"
+#include "mutex_lock_and_unlock.h"
 
 void *gHttpMessages[1];
 OSMutex gHttpMutex;

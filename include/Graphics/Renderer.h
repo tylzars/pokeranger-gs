@@ -1,0 +1,16 @@
+#pragma once
+
+#include "System/types.h"
+#include "Actor/Mover.h"
+
+struct Camera {
+    Camera();
+    void SetAngle(u16 angle);
+    ~Camera() {}
+
+    /* 00 */ struct Vec2 mPos;
+    /* 08 */ s32 mSin;
+    /* 0c */ s32 mCos;
+    /* 10 */ u16 mAngle;
+    /* 12 */ u8 pad_12[0x2];
+};

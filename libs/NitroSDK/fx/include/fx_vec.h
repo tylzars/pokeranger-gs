@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "System/registers.h"
 
 #define REG_DIVCNT (reg_CP_DIVCNT)
 

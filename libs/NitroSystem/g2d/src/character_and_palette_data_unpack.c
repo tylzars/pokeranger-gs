@@ -1,7 +1,7 @@
 #include "character_and_palette_data_unpack.h"
 #include "cell_data_unpack.h"
 #include "cell_bank_file_unpack.h"
-#include "code_0206a008.h"
+#include "character_and_palette_data.h"
 #include "linked_list_add_remove_and_walk.h"
 
 void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank) {

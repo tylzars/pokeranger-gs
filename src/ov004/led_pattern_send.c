@@ -1,5 +1,5 @@
 #include "ov004/led_pattern_send.h"
-#include "code_020805dc.h"
+#include "led_pattern_command.h"
 
 void SendLedPatternWirelessIfDifferent(void) {
     int result;

@@ -1,8 +1,8 @@
 #include "multiboot_segment_read.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_0207d490.h"
+#include "file_direct_open.h"
 #include "file_open_close_and_wait.h"
-#include "code_0207d6e4.h"
+#include "file_read.h"
 #include "multiboot_cache_init.h"
 #include "fs_file_seek.h"
 #include "System/AutoloadCallback.h"
@@ -12,8 +12,8 @@
 #include "cpu_byte_fill_copy.h"
 #include "multiboot_beacon_and_game_info.h"
 #include "multiboot_game_info_beacons.h"
-#include "code_0208bd44.h"
-#include "code_0208bdc4.h"
+#include "multiboot_task_thread_init.h"
+#include "multiboot_task_info_init.h"
 #include "multiboot_file_register.h"
 
 const u32 MBi_defaultLoadSegList[3] = {2, 0, 1};

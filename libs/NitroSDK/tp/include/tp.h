@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "System/registers.h"
 // Command flags of automatic sampling, on and off, for TP_WaitBusy and TP_CheckError
 #define TOUCH_FLAG_AUTO_ON 2
 #define TOUCH_FLAG_AUTO_OFF 4

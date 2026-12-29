@@ -7,8 +7,8 @@
 #include "fixed_vector_operations.h"
 #include "fx_vec.h"
 #include "matrix_4x3_inverse_and_concat.h"
-#include "main/scene_ids.h"
-#include "main/code_02023f64.h"
+#include "Scene/scene_ids.h"
+#include "EnvEffect/EnvEffectSetups.h"
 
 void DemoCamera::Init(s32 pitch, Vec3 *target) {
     mFlags = mFlags | DEMO_CAMERA_ON;

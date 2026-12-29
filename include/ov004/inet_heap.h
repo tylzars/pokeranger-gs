@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_022752ec_types.h"
+#include "access_point_config.h"
 #include "internet_connect_reset.h"
 
 struct WCMWork;

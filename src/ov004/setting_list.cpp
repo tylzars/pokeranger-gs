@@ -26,7 +26,7 @@
 #include "ov004/sound_data.h"
 #include "ov004/string_length.h"
 #include "ov004/sub_screen_message.h"
-#include "code_0208e2dc.h"
+#include "memory_set_declaration.h"
 #include "packed_wifi_info_write.h"
 #include "ip_check.h"
 #include "address_check.h"

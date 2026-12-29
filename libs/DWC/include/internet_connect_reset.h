@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "internet_connection.h"
 
 // InetConnect.mState: the step of the connection

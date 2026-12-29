@@ -1,10 +1,10 @@
 #pragma once
 
-#include "unk_plain_types.h"
+#include "System/unk_plain_types.h"
 #include "Sky/Upper/SkyObjMessage.h"
-#include "ov002/code_020da1d0.h"
+#include "Field/State/FieldNormalState.h"
 #include "Capture/CaptureScene.h"
-#include "ov003/code_02117324.h"
+#include "Sky/Upper/SkyRatiButton.h"
 #include "ov002/code_020d2f50.h"
 
 class CCaptureContext;

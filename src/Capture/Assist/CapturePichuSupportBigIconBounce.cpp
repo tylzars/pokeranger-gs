@@ -1,5 +1,5 @@
 #include "Capture/Assist/CapturePichuSupportBigIconBounce.h"
-#include "ov003/code_020dd640.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
 #include "Script/MessageSyscalls.h"
 

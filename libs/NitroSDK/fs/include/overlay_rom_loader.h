@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 // The bits of the flags of an overlay (mCompressedSizeAndFlags.f.mFlag)
 #define OVERLAY_FLAG_COMPRESSED 1
 #define OVERLAY_FLAG_HAS_DIGEST 2

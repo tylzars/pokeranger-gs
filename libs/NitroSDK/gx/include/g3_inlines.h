@@ -1,7 +1,7 @@
 #pragma once
 
 #include "gx_polygon_attr.h"
-#include "registers.h"
+#include "System/registers.h"
 
 enum G3TexFormat {
     G3_TEX_FORMAT_NONE,

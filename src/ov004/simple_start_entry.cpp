@@ -14,7 +14,7 @@
 #include "ov004/sub_screen_message.h"
 #include "ov004/message_box.h"
 #include "background_screen_and_character_loading.h"
-#include "code_020779a0.h"
+#include "thread_timed_sleep.h"
 #include "gx_inlines.h"
 #include "ov004/sound_seqs.h"
 #include "ov004/wifi_messages.h"

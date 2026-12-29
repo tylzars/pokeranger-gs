@@ -1,6 +1,6 @@
 #include "Field/Object/FieldTargetObjectClumbleFloor.h"
 #include "Field/Object/FieldTargetObjectFallRock.h"
-#include "main/code_02022000.h"
+#include "System/SoundManager.h"
 #include "sound_ids.h"
 
 inline BOOL CFieldTargetObject::IsInArea(Vec2 *point) {

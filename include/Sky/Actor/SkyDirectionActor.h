@@ -1,10 +1,10 @@
 #pragma once
 
-#include "main/code_02013730.h"
+#include "Actor/Mover.h"
 #include "Actor/ActorDataCreate.h"
 #include "Sky/Script/SkyEnemySyscalls.h"
-#include "ov003/code_0210aa8c.h"
-#include "ov003/code_0210dc60.h"
+#include "Sky/Actor/SkyActorIcon.h"
+#include "Sky/Actor/SkyPlayerControl.h"
 #include "EnvEffect/EnvEffectCache.h"
 #include "cpu_byte_fill_copy.h"
 

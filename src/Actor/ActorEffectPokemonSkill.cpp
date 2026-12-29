@@ -1,8 +1,8 @@
 #include "fx_mtx44.h"
-#include "main/code_02053fac.h"
-#include "main/code_02055370.h"
-#include "main/code_02055f40.h"
-#include "main/code_0201071c.h"
+#include "Sky/SkyCapturePokemon.h"
+#include "Actor/PokemonSkillEffectData.h"
+#include "Actor/SkillEffectRecord.h"
+#include "Actor/ActorSaveState.h"
 
 void CActorEffectPokemonSkill::SetEffectData(struct PokemonSkillEffectData *effectData) {
     mEffectData = effectData;

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "code_020846d0.h"
-#include "code_02274d3c_types.h"
+#include "System/types.h"
+#include "wireless_command_messaging.h"
+#include "socket_and_https_types.h"
 #include "command_packet_queue.h"
 
 // A SOCLiCommandPacket filled for a read: the buffer to fill and its length, and where to put the sender port and

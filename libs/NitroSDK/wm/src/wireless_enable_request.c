@@ -1,5 +1,5 @@
 #include "wireless_enable_request.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 
 s32 WM_Enable(WirelessMessageCallback callback) {
     return SendWmEnableRequest(callback, 0);

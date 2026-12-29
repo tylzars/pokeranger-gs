@@ -1,5 +1,5 @@
 #include "Sky/Upper/SkyUpperFreeMap.h"
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "gx_inlines.h"
 #include "cache_flush_and_invalidate.h"

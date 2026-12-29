@@ -1,7 +1,7 @@
 #include "ov004/bg_palette_copy.h"
 #include "ov004/bg2_scr_buffer_release.h"
 #include "ov004/tasks.h"
-#include "registers.h"
+#include "System/registers.h"
 #include "mi_memory.h"
 
 void RequestBgPaletteCopy(void *palette) {

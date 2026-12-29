@@ -1,5 +1,5 @@
-#include "ov023/code_020d26bc.h"
-#include "ov023/code_020d0d98.h"
+#include "Water/WaterInfoState.h"
+#include "Water/WaterContext.h"
 #include "actor_load_flags.h"
 #include "actor_anims.h"
 

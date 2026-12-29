@@ -1,9 +1,9 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "Graphics/ObjFiles.h"
-#include "main/code_0200da64.h"
-#include "main/code_02044308.h"
+#include "Scene/Scene.h"
+#include "Commu/CommuMenu.h"
 
 class CMultiPlayQuestFailureScene;
 class CMultiPlayQuestStartScene;

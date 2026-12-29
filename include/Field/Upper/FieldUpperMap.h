@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 class CFieldUpperMap;
 s32 NopFieldUpperMapUpdate(void);

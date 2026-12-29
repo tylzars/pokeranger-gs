@@ -1,10 +1,10 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_0201e2f0.h"
+#include "System/unk_plain_types.h"
+#include "Menu/MessageBanner.h"
 #include "main/code_02006cf8.h"
 #include "Message/MessagePrinter.h"
-#include "main/code_0201e2f0.h"
+#include "Menu/MessageBanner.h"
 #include "Message/TextFont.h"
 
 // state of the two buttons, 0 when none is shown

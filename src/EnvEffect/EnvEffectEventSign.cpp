@@ -1,8 +1,8 @@
 #include "mi_dma_itcm.h"
-#include "main/code_02039e60.h"
+#include "EnvEffect/Filter/EnvEffectWaterGameFilter.h"
 #include "Graphics/DLChainProcessorRelease.h"
 #include "g3_inlines.h"
-#include "main/code_0203a9c8.h"
+#include "EnvEffect/EnvEffectPokemonTeleport.h"
 #include "main/alloc_memory.h"
 #include "env_effect_ids.h"
 // CEnvEffectEventSign.mState

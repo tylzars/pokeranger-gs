@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Script/TutorialSyscalls.h"
-#include "main/script_player.h"
+#include "Script/script_player.h"
 
 struct SkyScriptPlayer;
 struct SkyCircleTriggerSyscallArgs;

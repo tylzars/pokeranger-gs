@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "other_elements_and_next_tgid.h"
-#include "code_022aa5b0.h"
+#include "wep_descriptor.h"
 #include "wireless_indication_callback.h"
 #include "wireless_connection_manager.h"
 

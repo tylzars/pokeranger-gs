@@ -4,16 +4,16 @@
 #include "overlay_load_and_unload.h"
 #include "overlay_load_start_and_unload.h"
 #include "Scene/SkyToFieldScene.h"
-#include "main/code_02047974.h"
+#include "Commu/Wireless/CommuWirelessScene.h"
 #include "ov020/code_020d11f0.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 #include "overlay_ids.h"
 #include "Menu/MapScene.h"
 #include "ov011/code_020d0454.h"
 #include "Menu/FieldMenuScene.h"
 #include "Menu/PlayerStatusScene.h"
 #include "ov021/code_020d0be4.h"
-#include "ov027/code_020db65c_types.h"
+#include "RangerNet/RangerNetScene.h"
 
 s32 gLoadedOverlayId = -1;
 BOOL gIsWifiOverlayLoaded;

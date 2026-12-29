@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "multiboot_communication.h"
-#include "ov027/code_020d8a60.h"
+#include "RangerNet/LinkWork.h"
 #include "ov027/link_buffers.h"
 #include "wireless_state_connection_and_data_requests.h"
 

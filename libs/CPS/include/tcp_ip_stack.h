@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 struct ArpPacket;
 #include "math_rand.h"
@@ -60,7 +60,7 @@ BOOL check_tcpudpsum(const void *buffer, u32 length, const IpHeader *header, u32
 #endif
 
 #include "mounted_archive_unmount.h"
-#include "code_02274d3c_types.h"
+#include "socket_and_https_types.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -651,7 +651,7 @@ s32 resolve_sub(const u8 *name, s32 dnsServer, u16 queryId);
 }
 #endif
 
-#include "code_02274d3c_types.h"
+#include "socket_and_https_types.h"
 
 #ifdef __cplusplus
 extern "C" {

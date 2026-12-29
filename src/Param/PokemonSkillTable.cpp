@@ -1,5 +1,5 @@
 #include "main/code_02041f14.h"
-#include "main/code_0200191c.h"
+#include "System/BinaryFileLoadManage.h"
 #include "game_files.h"
 
 void PokemonSkillTable::NopPokemonSkillTable() {}

@@ -1,5 +1,5 @@
 #include "Graphics/MainBgMosaic.h"
-#include "registers.h"
+#include "System/registers.h"
 
 void SetMainBg3Mosaic(s32 enabled) {
     if (enabled != 0) {

@@ -1,5 +1,5 @@
 #include "mutex_release_all.h"
-#include "code_020776b4.h"
+#include "thread_join_sleep_and_wake.h"
 
 // Releases every mutex in the mutex list of thread and wakes the threads waiting on them.
 void OSi_UnlockAllMutex(OSThread *thread) {

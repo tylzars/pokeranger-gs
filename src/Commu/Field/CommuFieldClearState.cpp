@@ -1,6 +1,6 @@
 #include "main/code_02043bdc.h"
-#include "ov002/code_02110c48.h"
-#include "main/scene_ids.h"
+#include "Commu/Field/CommuFieldStates.h"
+#include "Scene/scene_ids.h"
 
 void CCommuFieldClearState::Enter(CFieldContext *context) {
     if (gCommuData.mExitKind == COMMU_EXIT_KIND_LOST_AFTER_END) {

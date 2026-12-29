@@ -1,6 +1,6 @@
 #include "card_request_thread_and_cache.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_020776b4.h"
+#include "thread_join_sleep_and_wake.h"
 #include "low_entropy_data_and_halt.h"
 #include "pxi_library_init.h"
 #include "arm_fifo_messaging.h"

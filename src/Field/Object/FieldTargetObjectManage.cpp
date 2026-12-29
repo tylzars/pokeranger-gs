@@ -1,14 +1,14 @@
 #include "Field/Object/FieldTargetObjectManage.h"
-#include "ov002/code_020ee594.h"
-#include "ov002/code_020ef150.h"
-#include "ov002/code_020efe14.h"
+#include "Field/Object/FieldTargetObjectSwitchOnce.h"
+#include "Field/Object/FieldTargetObjectSwitches.h"
+#include "Field/Object/FieldTargetObjectThunderBarAndMine.h"
 #include "Field/Object/FieldTargetObjectFallRock.h"
 #include "Field/Object/FieldTargetObjectClumbleFloor.h"
-#include "ov002/code_020f2f9c.h"
-#include "ov002/code_020f3c80_ov002.h"
-#include "ov002/code_020f5544.h"
-#include "main/code_0204b960.h"
-#include "main/code_0200148c.h"
+#include "Field/Object/FieldTargetObjectThrowRockMagmaSpout.h"
+#include "Field/Object/FieldTargetObjectTreasureBox.h"
+#include "Field/Object/FieldTargetObjectFalls.h"
+#include "Commu/Field/CommuFieldUpper.h"
+#include "System/KeyInput.h"
 
 void FieldButtonManage::Release() {
     if (mButtonables == NULL) {

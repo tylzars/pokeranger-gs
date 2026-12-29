@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "Capture/Pokemon/CapturePokemon.h"
 
 class CaptureDamageNumber;

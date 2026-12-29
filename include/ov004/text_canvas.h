@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ov004/edit_keyboard_create.h"
-#include "code_0206c0ec.h"
+#include "text_canvas_string_and_align.h"
 #include "ov004/messages.h"
 
 // A char canvas and the text canvas that draws into it.

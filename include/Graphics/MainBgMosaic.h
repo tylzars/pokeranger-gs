@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 void SetMainBg3Mosaic(s32 enabled);
 void SetMainBg2Mosaic(s32 enabled);

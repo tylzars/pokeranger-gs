@@ -1,5 +1,5 @@
 #pragma once
 
-#include "ov023/code_020d70bc.h"
+#include "Water/WaterGauge.h"
 
 class CWaterPlayer;

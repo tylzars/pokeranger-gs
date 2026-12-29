@@ -1,13 +1,13 @@
-#include "main/code_02024ca4.h"
-#include "main/code_0202d984.h"
+#include "EnvEffect/EnvEffectStormSetups.h"
+#include "EnvEffect/EnvEffectStormEdge.h"
 #include "g3_inlines.h"
 #include "main/code_0203271c.h"
 #include "matrix_4x3_vector_multiply.h"
-#include "code_02074ddc.h"
-#include "code_02074cc8.h"
+#include "command_list_polygon_commands.h"
+#include "command_list_vertex_commands.h"
 #include "Graphics/DLChainProcessorRelease.h"
 #include "main/alloc_memory.h"
-#include "code_0207638c.h"
+#include "texture_palette_and_clear_image.h"
 #include "env_effect_ids.h"
 
 const struct AlphaRampPreset gStormEdgeRampPresets[2] = {{1, {0, 0}, 0, 0x80, FIXED12_UNIT},

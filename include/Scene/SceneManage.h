@@ -1,8 +1,8 @@
 #pragma once
 
-#include "main/code_0200191c.h"
+#include "System/BinaryFileLoadManage.h"
 #include "Graphics/OamBuffer.h"
-#include "main/code_0200da64.h"
+#include "Scene/Scene.h"
 
 class CSceneManage;
 class CScene;

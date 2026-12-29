@@ -1,6 +1,6 @@
 #include "command_pipe_free.h"
-#include "code_020776b4.h"
-#include "code_02077aa0.h"
+#include "thread_join_sleep_and_wake.h"
+#include "scheduler_enable_and_destructor.h"
 #include "blocking_message_queue.h"
 #include "command_packet_free.h"
 #include "processor_interrupt_flags_and_halt.h"

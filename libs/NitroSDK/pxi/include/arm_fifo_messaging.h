@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "interrupt_wait.h"
 #include "arena_main_init.h"
 #include "os_reset.h"

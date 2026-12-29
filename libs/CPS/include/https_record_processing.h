@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "code_02274d3c_types.h"
+#include "System/types.h"
+#include "socket_and_https_types.h"
 // The first byte of an SSL protocol version
 #define SSL_VERSION_MAJOR 3
 // The type byte of an SSL record

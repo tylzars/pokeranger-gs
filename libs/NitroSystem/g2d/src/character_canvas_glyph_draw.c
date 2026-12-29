@@ -1,6 +1,6 @@
 #include "character_canvas_glyph_draw.h"
 #include "count_leading_zeros.h"
-#include "code_0206af0c.h"
+#include "glyph_and_area_drawing.h"
 #include "font_file_unpack_and_char_split.h"
 #include "processor_copy_and_fill_loops.h"
 #include "font_string_width.h"

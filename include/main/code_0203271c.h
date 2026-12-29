@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_0202bfd0.h"
+#include "System/types.h"
+#include "EnvEffect/EnvEffectLenzFlare.h"
 
 struct ScaleAnim;
 struct AlphaRamp;

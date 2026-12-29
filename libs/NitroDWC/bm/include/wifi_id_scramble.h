@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "wifi_settings_nvram_backup.h"
 
 extern const u8 DWCi_util_wifiid_exctable[];

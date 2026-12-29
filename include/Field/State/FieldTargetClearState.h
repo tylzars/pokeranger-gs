@@ -1,9 +1,9 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "main/code_02052d68.h"
 #include "Actor/ActorDataCreate.h"
-#include "main/code_02022580.h"
+#include "EnvEffect/EnvEffectManage.h"
 #include "ov002/code_020d2f50.h"
 
 class CFieldTargetObject;

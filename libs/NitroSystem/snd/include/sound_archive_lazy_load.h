@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "sound_sequence_players.h"
 
 // Called with the memory of a block, its size and the two values given to NNS_SndHeapAlloc when the heap frees it.

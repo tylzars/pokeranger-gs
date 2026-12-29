@@ -1,7 +1,7 @@
 #include "ov004/http_client_init.h"
 #include "ov004/http_request.h"
-#include "code_02077350.h"
-#include "code_020776b4.h"
+#include "thread_create_and_exit.h"
+#include "thread_join_sleep_and_wake.h"
 
 BOOL gHttpClientInitialized;
 struct HttpQueueEntry *gHttpQueue;

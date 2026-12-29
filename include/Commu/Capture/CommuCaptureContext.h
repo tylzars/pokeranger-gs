@@ -1,7 +1,7 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_0204b960.h"
+#include "System/unk_plain_types.h"
+#include "Commu/Field/CommuFieldUpper.h"
 #include "Capture/CaptureScene.h"
 
 class CCommuCaptureContext;
@@ -64,10 +64,10 @@ extern struct CaptureParentInfo gCaptureParentInfo;
 
 s32 GetPlayerCommandArg(s32 aid);
 
-#include "ov003/code_020f4420.h"
+#include "Capture/Pokemon/CapturePokemonNormalState.h"
 #include "g3_util.h"
-#include "ov003/code_020d0c58.h"
-#include "ov003/code_020dd640.h"
+#include "Capture/CaptureCommandManage.h"
+#include "Capture/Player/CapturePlayer.h"
 
 class CCaptureContext;
 class CCapturePokemon;

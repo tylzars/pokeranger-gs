@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // Values of gApScanState.mKind: still scanning, entries found, none found, or every entry at capability level 2.
 #define AP_SCAN_KIND_SCANNING 0

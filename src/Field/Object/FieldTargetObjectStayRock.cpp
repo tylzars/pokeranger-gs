@@ -1,7 +1,7 @@
 #include "fx_mtx44.h"
 #include "Field/Object/FieldTargetObjectFallRock.h"
 #include "System/VectorMath.h"
-#include "main/code_0205ea50.h"
+#include "Param/ParamRows.h"
 #include "actor_anims.h"
 
 CFieldTargetObjectStayRock::CFieldTargetObjectStayRock() {}

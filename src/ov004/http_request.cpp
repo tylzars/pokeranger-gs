@@ -3,7 +3,7 @@
 #include "ov004/http_text.h"
 #include "ov004/essid_packet_steps.h"
 #include "random_state_mix.h"
-#include "code_020779a0.h"
+#include "thread_timed_sleep.h"
 #include "string_and_memory_compare.h"
 #include "low_entropy_data_and_halt.h"
 #include "calm_down_and_resolve.h"
@@ -11,8 +11,8 @@
 #include "descriptor_send.h"
 #include "descriptor_shutdown_and_close.h"
 #include "address_text_convert.h"
-#include "code_022a02d8.h"
-#include "code_02271c74.h"
+#include "socket_ssl_setting.h"
+#include "http_buffer_result_and_network_check.h"
 
 const char gHttpBoundaryTemplate[] = "--t9Sf4yfjf1RtvDu3AA";
 u8 gHttpEntropy[0x20];

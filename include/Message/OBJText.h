@@ -1,10 +1,10 @@
 #pragma once
 
-#include "types.h"
-#include "main/oam_entry.h"
+#include "System/types.h"
+#include "Graphics/oam_entry.h"
 
 struct OamEntry;
-#include "main/code_02005e20.h"
+#include "System/SoundSystem.h"
 #include "main/code_02006cf8.h"
 
 class COBJText;

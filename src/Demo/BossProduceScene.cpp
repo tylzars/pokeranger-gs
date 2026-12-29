@@ -2,11 +2,11 @@
 #include "background_screen_and_character_addresses.h"
 #include "Scene/SceneIdMethods.h"
 #include "Graphics/DisplaySystem.h"
-#include "code_02073038.h"
+#include "display_and_blank_interrupts.h"
 #include "graphics_hardware_startup.h"
 #include "Graphics/BgPriority.h"
 #include "gx_inlines.h"
-#include "main/scene_ids.h"
+#include "Scene/scene_ids.h"
 #include "sound_ids.h"
 #include "game_files.h"
 

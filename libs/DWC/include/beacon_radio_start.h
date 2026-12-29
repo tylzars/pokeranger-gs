@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "multiboot_communication.h"
 #include "wireless_power_requests.h"
 #include "System/Rc4Init.h"

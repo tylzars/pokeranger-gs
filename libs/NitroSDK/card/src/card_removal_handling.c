@@ -3,7 +3,7 @@
 #include "low_entropy_data_and_halt.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "arm_fifo_messaging.h"
-#include "code_0207ff84.h"
+#include "power_force_off.h"
 #include "processor_interrupt_flags_and_halt.h"
 
 void CARD_TerminateForPulledOut(void) {

@@ -1,5 +1,5 @@
 #include "sequence_player_shutdown.h"
-#include "code_0206cb98.h"
+#include "sound_handle_init_and_count.h"
 #include "sound_player_init.h"
 
 void ShutdownPlayer(NNSSndSeqPlayer *seq) {

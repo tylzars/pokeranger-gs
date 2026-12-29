@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 // DWC_SetAuthServer: which authentication server to use
 #define DWC_AUTH_SERVER_TEST 0

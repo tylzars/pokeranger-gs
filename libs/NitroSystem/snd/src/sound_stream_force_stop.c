@@ -1,5 +1,5 @@
 #include "sound_stream_force_stop.h"
-#include "code_0206c928.h"
+#include "channel_and_alarm_locks.h"
 #include "track_and_channel_commands.h"
 #include "sound_command_queue.h"
 #include "sleep_callback_add_delete.h"

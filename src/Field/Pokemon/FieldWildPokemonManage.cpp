@@ -1,5 +1,5 @@
-#include "ov002/code_020ffa8c.h"
-#include "main/code_02055f40.h"
+#include "Field/Pokemon/FieldWildPokemonManage.h"
+#include "Actor/SkillEffectRecord.h"
 
 CFieldWildPokemonManage gFieldWildPokemonManage;
 

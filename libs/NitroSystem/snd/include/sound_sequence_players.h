@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "linked_list_add_remove_and_walk.h"
 
 // Values of NNSSndSeqPlayer.mSeqType; NONE: the player has no sequence

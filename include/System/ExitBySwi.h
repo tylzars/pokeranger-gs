@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 #ifdef __cplusplus
 extern "C" s32 SwiCall24(s32 status);

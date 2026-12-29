@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 typedef struct NNSiGfdLnkVramBlock {
     /* 00 */ u32 mAddr;

@@ -1,5 +1,5 @@
 #include "https_protocol.h"
-#include "ov004/code_020808dc.h"
+#include "ov004/clock_date_and_time_getters.h"
 
 // The clock's date and time as seconds, plus 0x386d4380.
 u32 GetRtcSecondsPlusFixedOffset(void) {

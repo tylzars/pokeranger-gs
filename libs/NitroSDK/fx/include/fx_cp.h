@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "System/registers.h"
 
 #define DIVCNT_MODE_64_32 1
 

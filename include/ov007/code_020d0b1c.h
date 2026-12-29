@@ -1,10 +1,10 @@
 #pragma once
 
 #include "Graphics/BgFiles.h"
-#include "main/code_0200da64.h"
+#include "Scene/Scene.h"
 #include "Graphics/LargeBmpMap.h"
 #include "Menu/MessageBannerDropUpdate.h"
-#include "main/code_0201ab68.h"
+#include "Menu/ScreenCopy.h"
 
 class CActor;
 

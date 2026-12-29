@@ -1,7 +1,7 @@
 #include "ov004/inet_heap.h"
 #include "cpu_byte_fill_copy.h"
 #include "access_point_phase_get.h"
-#include "ov004/code_02288a84_types.h"
+#include "ov004/ap_info.h"
 
 s32 GetApType(void) {
     s32 apType;

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "main/code_0200da64.h"
-#include "ov027/code_020df994.h"
+#include "Scene/Scene.h"
+#include "RangerNet/Deque.h"
 
 extern const s32 gRangerNetBannerActorIds[];
 

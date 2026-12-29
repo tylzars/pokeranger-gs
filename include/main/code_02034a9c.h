@@ -1,7 +1,7 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_02025fc4.h"
+#include "System/unk_plain_types.h"
+#include "EnvEffect/EnvEfParamPrim.h"
 
 class IDrawableListener;
 

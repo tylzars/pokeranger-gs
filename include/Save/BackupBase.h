@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Script/TutorialSyscalls.h"
-#include "ov002/code_020d6408_types.h"
-#include "main/code_020620e8.h"
+#include "Field/FieldContext.h"
+#include "Save/BackupSlotBuffer.h"
 struct BackupManager;
 typedef s32 (*BackupCallback)(...);
 

@@ -1,7 +1,7 @@
 #include "Field/Actor/FieldNpcManage.h"
-#include "ov002/code_02105590.h"
-#include "main/code_0205ea50.h"
-#include "ov003/code_021018e4.h"
+#include "Field/Map/FieldEventRect.h"
+#include "Param/ParamRows.h"
+#include "Sky/SkyColorFilter.h"
 
 u8 gProcFunctionName[5] = "Proc";
 

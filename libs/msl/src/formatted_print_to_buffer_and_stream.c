@@ -2,7 +2,7 @@
 #include "number_text_format.h"
 #include "file_buffer_reset_and_flush.h"
 #include "mutex_try_lock.h"
-#include "code_020846d0.h"
+#include "wireless_command_messaging.h"
 
 int printf(const char *format, ...) {
     va_list args;

@@ -1,0 +1,13 @@
+#pragma once
+
+#include "System/types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u8 DWCi_AC_MakeSearchList(u32 type);
+
+#ifdef __cplusplus
+}
+#endif

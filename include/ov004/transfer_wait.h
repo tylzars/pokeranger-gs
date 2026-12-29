@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 
 BOOL TransferWaitPAD_DetectFold(void);
 void SetupTransferWait(void);

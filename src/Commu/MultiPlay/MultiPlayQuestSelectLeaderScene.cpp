@@ -1,6 +1,6 @@
 #include "Save/BackupBase.h"
 #include "Scene/SceneIdMethods.h"
-#include "main/code_0204ac88.h"
+#include "Commu/CommuAreaMap.h"
 #include "main/alloc_memory.h"
 #include "processor_copy_and_fill_loops.h"
 #include "menu_parts.h"

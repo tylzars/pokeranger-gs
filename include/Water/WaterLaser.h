@@ -1,7 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "ov023/code_020d33a0.h"
+#include "System/types.h"
+#include "Water/WaterActor.h"
 #include "Water/WaterShotObjectManage.h"
 
 class CActor;

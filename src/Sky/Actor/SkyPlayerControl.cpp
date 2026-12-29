@@ -1,5 +1,5 @@
-#include "code_0206cc18.h"
-#include "main/scene_ids.h"
+#include "sequence_player_volume.h"
+#include "Scene/scene_ids.h"
 #include "Sky/Script/SkySyscalls.h"
 #include "sound_ids.h"
 #include "env_effect_ids.h"

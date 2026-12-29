@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/types.h"
 #include "multiboot_parent_send_message.h"
 
 // ParentMessage.mKind of the message that says nothing

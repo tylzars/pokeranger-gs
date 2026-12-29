@@ -1,5 +1,5 @@
 #include "player_data_init.h"
-#include "code_0208e2dc.h"
+#include "memory_set_declaration.h"
 
 void InitPlayerData(struct PlayerProfile *playerData) {
     memset(playerData, 0, sizeof(struct PlayerProfile));

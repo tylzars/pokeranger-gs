@@ -1,13 +1,13 @@
 #include "Commu/Capture/CommuCaptureContext.h"
-#include "main/code_02047974.h"
+#include "Commu/Wireless/CommuWirelessScene.h"
 #include "main/code_02043bdc.h"
-#include "main/code_02046f1c.h"
+#include "Commu/Wireless/CommuChunkTransfer.h"
 #include "Script/MessageSyscalls.h"
 #include "Capture/Player/CapturePlayerAssistCommands.h"
-#include "ov003/code_020da4c8.h"
-#include "ov003/code_02107b10.h"
+#include "Capture/CaptureActorDataManage.h"
+#include "Sky/State/SkyStates.h"
 #include "ov003/code_021198c8.h"
-#include "main/code_02001000.h"
+#include "System/TouchPanel.h"
 #include "processor_copy_and_fill_loops.h"
 
 CCommuCaptureContext gCommuCaptureContextObject;

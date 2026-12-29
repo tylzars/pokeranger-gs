@@ -4,7 +4,7 @@
 #include "Graphics/DisplaySystem.h"
 #include "mi_dma_itcm.h"
 #include "graphics_hardware_startup.h"
-#include "code_0207638c.h"
+#include "texture_palette_and_clear_image.h"
 #include "cpu_byte_fill_copy.h"
 #include "g3_inlines.h"
 

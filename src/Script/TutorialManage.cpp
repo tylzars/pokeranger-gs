@@ -1,8 +1,8 @@
 #include "Script/TutorialManage.h"
-#include "main/code_02001000.h"
+#include "System/TouchPanel.h"
 #include "text_length.h"
-#include "ov003/code_021018e4.h"
-#include "main/code_0200148c.h"
+#include "Sky/SkyColorFilter.h"
+#include "System/KeyInput.h"
 #include "actor_load_flags.h"
 
 CTutorialManage gTutorialManage;

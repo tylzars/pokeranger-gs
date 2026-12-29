@@ -1,5 +1,5 @@
 #include "access_point_connect.h"
-#include "code_0226da84.h"
+#include "freespot_check.h"
 #include "string_concatenate_and_compare.h"
 #include "nintendo_ssid_check.h"
 

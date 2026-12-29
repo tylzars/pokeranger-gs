@@ -1,11 +1,11 @@
 #include "Graphics/OamBuffer.h"
-#include "code_02070df0.h"
+#include "matrix_2x2_identity.h"
 #include "Message/TextFont.h"
 #include "Graphics/DisplaySystem.h"
 #include "matrix_2x2_basic.h"
 #include "cell_animation.h"
 #include "cache_flush_and_invalidate.h"
-#include "main/oam_entry.h"
+#include "Graphics/oam_entry.h"
 
 s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oamIndex, s32 oamLimit,
                                   struct Vec2 *position, s32 affineIndex) {

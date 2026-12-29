@@ -1,8 +1,8 @@
 #include "Demo/DoubleScreen/DoubleScreenObjectSyscalls.h"
 #include "Demo/DoubleScreen/DoubleScreenScene.h"
 #include "Scene/SkyToFieldScene.h"
-#include "main/scene_ids.h"
-#include "main/code_02023f64.h"
+#include "Scene/scene_ids.h"
+#include "EnvEffect/EnvEffectSetups.h"
 #include "actor_load_flags.h"
 
 CDoubleScreenObject *FindDoubleScreenObject(s32 objectIndex) {

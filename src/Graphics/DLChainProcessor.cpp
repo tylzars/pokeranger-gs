@@ -1,6 +1,6 @@
 #include "Graphics/DLChainProcessor.h"
 #include "geometry_command_dma_send.h"
-#include "main/code_0200c14c.h"
+#include "Graphics/TexturePool.h"
 #include "Graphics/DLChainProcessorRelease.h"
 #include "dma_copy_fill_wait.h"
 

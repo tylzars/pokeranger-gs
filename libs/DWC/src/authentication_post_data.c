@@ -3,15 +3,15 @@
 #include "low_entropy_data_and_halt.h"
 #include "mac_address_getter.h"
 #include "sprintf_to_buffer.h"
-#include "code_0208086c.h"
+#include "date_and_time_requests.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "wifi_stack_bridge.h"
 #include "cache_flush_and_invalidate.h"
 #include "ov004/code_02275b70.h"
 #include "authentication_post_data.h"
-#include "code_02090ba8.h"
+#include "number_parse_and_decimal_digits.h"
 #include "http_connection.h"
-#include "ov004/code_02272790.h"
+#include "ov004/network_check_thread.h"
 #include "string.h"
 
 s32 FillAuthPostData(struct AuthPostData *postData, DWCWiFiInfo *wifiInfo) {

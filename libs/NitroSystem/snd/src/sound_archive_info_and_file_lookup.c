@@ -1,5 +1,5 @@
 #include "sound_archive_info_and_file_lookup.h"
-#include "code_0207d6e4.h"
+#include "file_read.h"
 #include "fs_file_seek.h"
 
 NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo) {

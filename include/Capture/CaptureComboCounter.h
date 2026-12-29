@@ -1,8 +1,8 @@
 #pragma once
 
-#include "unk_plain_types.h"
-#include "main/code_02010000.h"
-#include "main/code_020596a0.h"
+#include "System/unk_plain_types.h"
+#include "Actor/Actor.h"
+#include "Actor/PlayerGauge.h"
 
 class IDrawableListener;
 

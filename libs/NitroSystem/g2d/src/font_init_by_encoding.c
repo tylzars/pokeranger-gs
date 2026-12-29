@@ -1,5 +1,5 @@
 #include "font_init_by_encoding.h"
-#include "code_0206c42c.h"
+#include "text_canvas_rect_and_font.h"
 
 void InitFontUtf8(NNSG2dFont *font, NNSG2dBinaryFileHeader *file) {
     NNSi_G2dGetUnpackedFont(file, &font->mPRes);

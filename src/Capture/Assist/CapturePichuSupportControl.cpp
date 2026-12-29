@@ -1,7 +1,7 @@
 #include "Capture/Upper/CaptureUpperPartyScreen.h"
-#include "ov003/code_020dbd2c_ov003.h"
-#include "main/code_02055f40.h"
-#include "ov003/code_020dd640.h"
+#include "Capture/Assist/CapturePichuSupportBigIcon.h"
+#include "Actor/SkillEffectRecord.h"
+#include "Capture/Player/CapturePlayer.h"
 #include "Capture/Pokemon/CapturePokemonManage.h"
 #include "sound_ids.h"
 

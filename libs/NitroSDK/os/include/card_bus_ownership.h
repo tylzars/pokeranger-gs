@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "System/registers.h"
 #include "lock_word_unlock_core.h"
 
 #define OS_CARD_LOCK ((OSLockWord *) 0x27fffe0)
