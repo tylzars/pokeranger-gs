@@ -147,6 +147,7 @@ src/ov003/code_020dcb38.cpp:
     .bss        start:0x0211e538 end:0x0211e54c
 
 src/ov003/code_020dcb58.cpp:
+    complete
     .text       start:0x020dcb58 end:0x020e2ec4
     .rodata     start:0x02119628 end:0x02119654
     .data       start:0x0211b188 end:0x0211b458
@@ -767,6 +768,7 @@ src/ov003/code_0211617c.cpp:
 
 // provisional: file name and boundaries
 src/ov003/code_0211644c.cpp:
+    complete
     .text       start:0x0211644c end:0x02116ad0
     .data       start:0x0211d8e8 end:0x0211d954
 

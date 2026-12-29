@@ -13,9 +13,9 @@ s32 GetCapturePlayerCount(void) {
     return CountPlayers(gCapturePlayerManageObject.mPlayers);
 }
 
-// the class table holds this one as CCapturePlayerData::GetGaugeValue, which is inline in the class
-s32 GetGaugeValueTwin(CCapturePlayerData *playerData) {
-    return playerData->mGaugeValue;
+// Nothing calls this function, so it is not in the game: only its place shows, by the getter it uses, which follows it.
+BOOL IsCapturePlayerGaugeEmpty(CCapturePlayerData *playerData) {
+    return playerData->GetGaugeValue() == 0;
 }
 
 s32 GetCapturePokemonCount(void) {
