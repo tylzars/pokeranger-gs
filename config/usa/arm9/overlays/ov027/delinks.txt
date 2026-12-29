@@ -4,110 +4,90 @@
     .data       start:0x020ea860 end:0x020eac80 kind:data align:32
     .bss        start:0x020eac80 end:0x020eae00 kind:bss align:32
 
-// provisional: file name and boundaries
 libs/DWC/src/beacon_search_state.c:
     complete
     .text       start:0x020d00c0 end:0x020d0164
     .data       start:0x020ea860 end:0x020ea988
 
-// provisional: file name and boundaries
 libs/DWC/src/beacon_search_start.c:
     complete
     .text       start:0x020d0164 end:0x020d0234
     .bss        start:0x020eac80 end:0x020eac8c
 
-// provisional: file name and boundaries
 libs/DWC/src/beacon_scan.c:
     complete
     .text       start:0x020d0234 end:0x020d05fc
     .data       start:0x020ea988 end:0x020ea9a8
 
-// provisional: file name and boundaries
 libs/DWC/src/beacon_radio_start.c:
     complete
     .text       start:0x020d05fc end:0x020d06c0
 
-// provisional: file name and boundaries
 libs/DWC/src/beacon_radio_init.c:
     complete
     .text       start:0x020d06c0 end:0x020d070c
 
-// provisional: file name and boundaries
 libs/DWC/src/beacon_radio_stop.c:
     complete
     .text       start:0x020d070c end:0x020d0818
 
-// provisional: file name and boundaries
 libs/DWC/src/beacon_radio_reset.c:
     complete
     .text       start:0x020d0818 end:0x020d0848
 
-// provisional: file name and boundaries
 libs/DWC/src/beacon_download.c:
     complete
     .text       start:0x020d0848 end:0x020d0c74
 
-// provisional: file name and boundaries
 libs/DWC/src/beacon_radio_check.c:
     complete
     .text       start:0x020d0c74 end:0x020d0c84
 
-// provisional: file name and boundaries
 libs/DWC/src/beacon_data_decrypt.c:
     complete
     .text       start:0x020d0c84 end:0x020d0d4c
 
-// provisional: file name and boundaries
 libs/DWC/src/command_table_create.c:
     complete
     .text       start:0x020d0d4c end:0x020d0ddc
     .bss        start:0x020eac8c end:0x020eac90
 
-// provisional: file name and boundaries
 libs/DWC/src/command_table_release.c:
     complete
     .text       start:0x020d0ddc end:0x020d0e0c
 
-// provisional: file name and boundaries
 libs/DWC/src/command_handlers_and_sizes.c:
     complete
     .text       start:0x020d0e0c end:0x020d1004
     .rodata     start:0x020e9e80 end:0x020e9f7c
 
-// provisional: file name and boundaries
 libs/DWC/src/command_table_clear_messages.c:
     complete
     .text       start:0x020d1004 end:0x020d10f0
 
-// provisional: file name and boundaries
 libs/DWC/src/share_command_and_player_tables.c:
     complete
     .text       start:0x020d10f0 end:0x020d11a0
     .rodata     start:0x020e9f7c end:0x020e9f94
     .bss        start:0x020eac90 end:0x020eac94
 
-// provisional: file name and boundaries
 libs/DWC/src/player_records.c:
     complete
     .text       start:0x020d11a0 end:0x020d1484
 
-// provisional: file name and boundaries
 libs/DWC/src/player_data_get.c:
     complete
     .text       start:0x020d1484 end:0x020d14c8
 
-// provisional: file name and boundaries
 libs/DWC/src/player_data_init.c:
     complete
     .text       start:0x020d14c8 end:0x020d14e8
 
-// provisional: file name and boundaries
 libs/DWC/src/mode_max_entries.c:
     complete
     .text       start:0x020d14e8 end:0x020d1530
     .rodata     start:0x020e9f94 end:0x020e9fc8
 
-// provisional: file name and boundaries
 libs/DWC/src/link_work_create.c:
     complete
     complete
@@ -115,137 +95,111 @@ libs/DWC/src/link_work_create.c:
     .text       start:0x020d1530 end:0x020d15ec
     .bss        start:0x020eac94 end:0x020eaca0
 
-// provisional: file name and boundaries
 libs/DWC/src/wvr_terminate_callback.c:
     complete
     .text       start:0x020d15ec end:0x020d1600
 
-// provisional: file name and boundaries
 libs/DWC/src/wvr_start.c:
     complete
     .text       start:0x020d1600 end:0x020d1654
 
-// provisional: file name and boundaries
 libs/DWC/src/wvr_terminate.c:
     complete
     .text       start:0x020d1654 end:0x020d166c
 
-// provisional: file name and boundaries
 libs/DWC/src/link_start.c:
     complete
     .text       start:0x020d166c end:0x020d17f0
 
-// provisional: file name and boundaries
 libs/DWC/src/link_end.c:
     complete
     .text       start:0x020d17f0 end:0x020d190c
 
-// provisional: file name and boundaries
 libs/DWC/src/link_work_release.c:
     complete
     .text       start:0x020d190c end:0x020d1960
 
-// provisional: file name and boundaries
 libs/DWC/src/link_game_info.c:
     complete
     .text       start:0x020d1960 end:0x020d1a14
 
-// provisional: file name and boundaries
 libs/DWC/src/link_connected_count.c:
     complete
     .text       start:0x020d1a14 end:0x020d1a78
 
-// provisional: file name and boundaries
 libs/DWC/src/link_state_update.c:
     complete
     .text       start:0x020d1a78 end:0x020d1ce0
 
-// provisional: file name and boundaries
 libs/DWC/src/link_queries.c:
     complete
     .text       start:0x020d1ce0 end:0x020d1e04
 
-// provisional: file name and boundaries
 libs/DWC/src/session_open_data.c:
     complete
     .text       start:0x020d1e04 end:0x020d1e18
 
-// provisional: file name and boundaries
 libs/DWC/src/link_beacon_setup.c:
     complete
     .text       start:0x020d1e18 end:0x020d1edc
 
-// provisional: file name and boundaries
 libs/DWC/src/share_work_create.c:
     complete
     .text       start:0x020d1edc end:0x020d1f44
     .bss        start:0x020eaca0 end:0x020eaca4
 
-// provisional: file name and boundaries
 libs/DWC/src/share_update.c:
     complete
     .text       start:0x020d1f44 end:0x020d2124
 
-// provisional: file name and boundaries
 libs/DWC/src/command_queue_write.c:
     complete
     .text       start:0x020d2124 end:0x020d24e0
 
-// provisional: file name and boundaries
 libs/DWC/src/command_queue_read.c:
     complete
     .text       start:0x020d24e0 end:0x020d261c
 
-// provisional: file name and boundaries
 libs/DWC/src/command_queue_init.c:
     complete
     .text       start:0x020d261c end:0x020d2664
 
-// provisional: file name and boundaries
 libs/DWC/src/command_queue_release_and_ring_buffer.c:
     complete
     .text       start:0x020d2664 end:0x020d2884
 
-// provisional: file name and boundaries
 libs/DWC/src/session_work_create.c:
     complete
     .text       start:0x020d2884 end:0x020d2934
     .data       start:0x020ea9a8 end:0x020ea9c8
     .bss        start:0x020eaca4 end:0x020eaca8
 
-// provisional: file name and boundaries
 libs/DWC/src/session_update.c:
     complete
     .text       start:0x020d2934 end:0x020d2a24
 
-// provisional: file name and boundaries
 libs/DWC/src/session_inactive_release.c:
     complete
     .text       start:0x020d2a24 end:0x020d2a3c
 
-// provisional: file name and boundaries
 libs/DWC/src/session_join_messages.c:
     complete
     .text       start:0x020d2a3c end:0x020d2bfc
     .data       start:0x020ea9c8 end:0x020ea9e0
 
-// provisional: file name and boundaries
 libs/DWC/src/join_message_size.c:
     complete
     .text       start:0x020d2bfc end:0x020d2c04
 
-// provisional: file name and boundaries
 libs/DWC/src/session_connection_wait.c:
     complete
     .text       start:0x020d2c04 end:0x020d2ce4
 
-// provisional: file name and boundaries
 libs/DWC/src/transfer_work_create.c:
     complete
     .text       start:0x020d2ce4 end:0x020d2f00
     .bss        start:0x020eaca8 end:0x020eacb0
 
-// provisional: file name and boundaries
 libs/DWC/src/transfer_send_states.c:
     complete
     complete
@@ -253,74 +207,60 @@ libs/DWC/src/transfer_send_states.c:
     .text       start:0x020d2f00 end:0x020d37cc
     .data       start:0x020ea9e0 end:0x020ea9e4
 
-// provisional: file name and boundaries
 libs/DWC/src/relay_enable_request.c:
     complete
     .text       start:0x020d37cc end:0x020d37dc
 
-// provisional: file name and boundaries
 libs/DWC/src/data_transfer_and_relay.c:
     complete
     .text       start:0x020d37dc end:0x020d4848
 
-// provisional: file name and boundaries
 libs/DWC/src/packet_build.c:
     complete
     .text       start:0x020d4848 end:0x020d4a3c
 
-// provisional: file name and boundaries
 libs/DWC/src/command_queueing.c:
     complete
     .text       start:0x020d4a3c end:0x020d4d08
 
-// provisional: file name and boundaries
 libs/DWC/src/fixed_parent_command.c:
     complete
     .text       start:0x020d4d08 end:0x020d4d18
 
-// provisional: file name and boundaries
 libs/DWC/src/received_commands.c:
     complete
     .text       start:0x020d4d18 end:0x020d5334
 
-// provisional: file name and boundaries
 libs/DWC/src/fixed_command.c:
     complete
     .text       start:0x020d5334 end:0x020d5344
 
-// provisional: file name and boundaries
 libs/DWC/src/end_request_and_transfer_error.c:
     complete
     .text       start:0x020d5344 end:0x020d5498
 
-// provisional: file name and boundaries
 libs/DWC/src/sync_work_create.c:
     complete
     .text       start:0x020d5498 end:0x020d5524
     .bss        start:0x020eacb0 end:0x020eacb4
 
-// provisional: file name and boundaries
 libs/DWC/src/value_sync.c:
     complete
     .text       start:0x020d5524 end:0x020d56f4
 
-// provisional: file name and boundaries
 libs/DWC/src/sync_byte_pair_size.c:
     complete
     .text       start:0x020d56f4 end:0x020d56fc
 
-// provisional: file name and boundaries
 libs/DWC/src/sync_player_data_and_parent_parameter.c:
     complete
     .text       start:0x020d56fc end:0x020d57c4
     .bss        start:0x020eacb4 end:0x020eacbc
 
-// provisional: file name and boundaries
 libs/DWC/src/parent_start.c:
     complete
     .text       start:0x020d57c4 end:0x020d5894
 
-// provisional: file name and boundaries
 libs/DWC/src/parent_start_state_callback.c:
     complete
     complete
@@ -328,92 +268,74 @@ libs/DWC/src/parent_start_state_callback.c:
     .text       start:0x020d5894 end:0x020d5a2c
     .data       start:0x020ea9e4 end:0x020ea9e8
 
-// provisional: file name and boundaries
 libs/DWC/src/parent_mp_start.c:
     complete
     .text       start:0x020d5a2c end:0x020d5b48
 
-// provisional: file name and boundaries
 libs/DWC/src/parent_mp_end.c:
     complete
     .text       start:0x020d5b48 end:0x020d5b78
 
-// provisional: file name and boundaries
 libs/DWC/src/parent_mp_end_callback.c:
     complete
     .text       start:0x020d5b78 end:0x020d5ba8
 
-// provisional: file name and boundaries
 libs/DWC/src/parent_end.c:
     complete
     .text       start:0x020d5ba8 end:0x020d5bf4
 
-// provisional: file name and boundaries
 libs/DWC/src/scan_end.c:
     complete
     .text       start:0x020d5bf4 end:0x020d5c28
 
-// provisional: file name and boundaries
 libs/DWC/src/child_end_and_shutdown.c:
     complete
     .text       start:0x020d5c28 end:0x020d5d4c
 
-// provisional: file name and boundaries
 libs/DWC/src/data_send_and_link_state.c:
     complete
     .text       start:0x020d5d4c end:0x020d6068
 
-// provisional: file name and boundaries
 libs/DWC/src/channel_measure_next.c:
     complete
     .text       start:0x020d6068 end:0x020d6104
 
-// provisional: file name and boundaries
 libs/DWC/src/channel_measure_callback.c:
     complete
     .text       start:0x020d6104 end:0x020d61c4
 
-// provisional: file name and boundaries
 libs/DWC/src/channel_measure_start.c:
     complete
     .text       start:0x020d61c4 end:0x020d61e4
 
-// provisional: file name and boundaries
 libs/DWC/src/channel_decide_and_work_alloc.c:
     complete
     .text       start:0x020d61e4 end:0x020d63ec
 
-// provisional: file name and boundaries
 libs/DWC/src/work_size.c:
     complete
     .text       start:0x020d63ec end:0x020d63f8
 
-// provisional: file name and boundaries
 libs/DWC/src/radio_indication_callback.c:
     complete
     .text       start:0x020d63f8 end:0x020d641c
 
-// provisional: file name and boundaries
 libs/DWC/src/radio_initialize_start.c:
     complete
     .text       start:0x020d641c end:0x020d64b4
 
-// provisional: file name and boundaries
 libs/DWC/src/parent_connect.c:
     complete
     .text       start:0x020d64b4 end:0x020d665c
 
-// provisional: file name and boundaries
 libs/DWC/src/data_send_wrapper.c:
     complete
     .text       start:0x020d665c end:0x020d6668
 
-// provisional: file name and boundaries
 libs/DWC/src/shutdown_and_state_queries.c:
     complete
     .text       start:0x020d6668 end:0x020d68c0
 
-// provisional: file name and boundaries
 src/RangerNet/RangerNetWireless.cpp:
     complete
     .text       start:0x020d68c0 end:0x020d7df8
@@ -421,7 +343,6 @@ src/RangerNet/RangerNetWireless.cpp:
     .data       start:0x020ea9e8 end:0x020eaa1c
     .bss        start:0x020eacbc end:0x020eacc4
 
-// provisional: file name and boundaries
 src/RangerNet/SendBinSender.cpp:
     complete
     .text       start:0x020d7df8 end:0x020d8ad8
@@ -429,54 +350,44 @@ src/RangerNet/SendBinSender.cpp:
     .data       start:0x020eaa1c end:0x020eaa60
     .bss        start:0x020eacc4 end:0x020eacc8
 
-// provisional: file name and boundaries
 src/RangerNet/LinkChannelSearch.cpp:
     complete
     .text       start:0x020d8ad8 end:0x020d949c
 
-// provisional: file name and boundaries
 src/RangerNet/LinkCallbacks.cpp:
     complete
     .text       start:0x020d949c end:0x020da180
 
-// provisional: file name and boundaries
 src/RangerNet/LinkMembers.cpp:
     complete
     .text       start:0x020da180 end:0x020da458
 
-// provisional: file name and boundaries
 src/RangerNet/WirelessLink.cpp:
     complete
     .text       start:0x020da458 end:0x020da640
     .data       start:0x020eaa60 end:0x020eaaa0
     .bss        start:0x020eacc8 end:0x020eadc8
 
-// provisional: file name and boundaries
 src/RangerNet/LinkBeaconTags.cpp:
     complete
     .text       start:0x020da640 end:0x020da6f8
 
-// provisional: file name and boundaries
 libs/DWC/src/mac_address_halves.c:
     complete
     .text       start:0x020da6f8 end:0x020da76c
 
-// provisional: file name and boundaries
 libs/DWC/src/peer_id_and_header_size.c:
     complete
     .text       start:0x020da76c end:0x020da7bc
 
-// provisional: file name and boundaries
 libs/DWC/src/packet_scramble.c:
     complete
     .text       start:0x020da7bc end:0x020da840
 
-// provisional: file name and boundaries
 libs/DWC/src/link_packet_and_requests.c:
     complete
     .text       start:0x020da840 end:0x020dae58
 
-// provisional: file name and boundaries
 src/RangerNet/RangerNetScene.cpp:
     complete
     .text       start:0x020dae58 end:0x020e28a4
@@ -484,26 +395,22 @@ src/RangerNet/RangerNetScene.cpp:
     .data       start:0x020eaaa0 end:0x020eaba8
     .bss        start:0x020eadc8 end:0x020eadd4
 
-// provisional: file name and boundaries
 src/RangerNet/RangerNetMessageWindow.cpp:
     complete
     .text       start:0x020e28a4 end:0x020e30fc
     .rodata     start:0x020ea004 end:0x020ea2ec
     .data       start:0x020eaba8 end:0x020eabb8
 
-// provisional: file name and boundaries
 src/RangerNet/RangerNetPeerForms.cpp:
     complete
     .text       start:0x020e30fc end:0x020e34d0
     .data       start:0x020eabb8 end:0x020eabdc
 
-// provisional: file name and boundaries
 src/RangerNet/RangerNetButton.cpp:
     complete
     .text       start:0x020e34d0 end:0x020e4220
     .rodata     start:0x020ea2ec end:0x020ea35c
 
-// provisional: file name and boundaries
 src/RangerNet/CommandDeque.cpp:
     complete
     .text       start:0x020e4220 end:0x020e4ac4
@@ -511,19 +418,16 @@ src/RangerNet/CommandDeque.cpp:
     .data       start:0x020eabdc end:0x020eac14
     .bss        start:0x020eadd4 end:0x020eadd8
 
-// provisional: file name and boundaries
 src/RangerNet/CircularDeque.cpp:
     complete
     .text       start:0x020e4ac4 end:0x020e537c
 
-// provisional: file name and boundaries
 src/RangerNet/RangerNetButtonGroup.cpp:
     complete
     .text       start:0x020e537c end:0x020e8de0
     .rodata     start:0x020ea464 end:0x020ea844
     .data       start:0x020eac14 end:0x020eac38
 
-// provisional: file name and boundaries
 src/RangerNet/MissionDownload.cpp:
     complete
     .text       start:0x020e8de0 end:0x020e9e80

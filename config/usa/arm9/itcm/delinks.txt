@@ -1,7 +1,6 @@
     .text       start:0x01ff8000 end:0x01ff8780 kind:code align:32
     .bss        start:0x01ff8780 end:0x01ff8780 kind:bss align:32
 
-// provisional: file name and boundaries
 src/Graphics/DLChainProcessor.cpp:
     complete
     .text       start:0x01ff8000 end:0x01ff8134
@@ -10,32 +9,26 @@ src/Graphics/DLChainProcessor.cpp:
     .maindata   start:0x020a2588 end:0x020a25d0
     .mainbss    start:0x020ab444 end:0x020ab474
 
-// provisional: file name and boundaries
 libs/itcm/src/interrupt_handler.s:
     complete
     .text       start:0x01ff8134 end:0x01ff8318
 
-// provisional: file name and boundaries
 libs/itcm/src/dma_transfer_start_and_card_reboot.c:
     complete
     .text       start:0x01ff8318 end:0x01ff834c
 
-// provisional: file name and boundaries
 libs/itcm/src/boot_jump.s:
     complete
     .text       start:0x01ff834c end:0x01ff8418
 
-// provisional: file name and boundaries
 libs/itcm/src/cpu_clear_words.cpp:
     complete
     .text       start:0x01ff8418 end:0x01ff8434
 
-// provisional: file name and boundaries
 libs/itcm/src/card_region_reads_for_reboot.c:
     complete
     .text       start:0x01ff8434 end:0x01ff85b4
 
-// provisional: file name and boundaries
 libs/itcm/src/mi_dma_itcm.c:
     complete
     .text       start:0x01ff85b4 end:0x01ff8780

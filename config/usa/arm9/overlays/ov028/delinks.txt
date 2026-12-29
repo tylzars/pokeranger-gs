@@ -5,13 +5,11 @@
     .data       start:0x020dcdc0 end:0x020dd700 kind:data align:32
     .bss        start:0x020dd700 end:0x020eea00 kind:bss align:32
 
-// provisional: file name and boundaries
 src/Demo/DemoScene.cpp:
     complete
     .text       start:0x020d1b80 end:0x020d22f0
     .data       start:0x020dcdc0 end:0x020dce50
 
-// provisional: file name and boundaries
 src/Demo/DemoContext.cpp:
     complete
     .text       start:0x020d22f0 end:0x020d2bf0
@@ -20,23 +18,19 @@ src/Demo/DemoContext.cpp:
     .data       start:0x020dce50 end:0x020dce74
     .bss        start:0x020dd700 end:0x020ddda4
 
-// provisional: file name and boundaries
 src/Demo/DemoSyscallTable.cpp:
     complete
     .data       start:0x020dceb4 end:0x020dcfbc
 
-// provisional: file name and boundaries
 src/Demo/DemoColorFilter.cpp:
     complete
     .text       start:0x020d2bf0 end:0x020d2e74
     .data       start:0x020dce74 end:0x020dceb4
 
-// provisional: file name and boundaries
 src/Demo/DemoSyscalls.cpp:
     complete
     .text       start:0x020d2e74 end:0x020d34e4
 
-// provisional: file name and boundaries
 src/Demo/DemoObjectSyscalls.cpp:
     complete
     .text       start:0x020d34e4 end:0x020d45b8
@@ -45,42 +39,35 @@ src/Demo/DemoObjectSyscalls.cpp:
     .data       start:0x020dcfbc end:0x020dd008
     .bss        start:0x020ddda4 end:0x020dddc8
 
-// provisional: file name and boundaries
 src/Demo/DemoObject.cpp:
     complete
     .text       start:0x020d45b8 end:0x020d5480
     .data       start:0x020dd008 end:0x020dd0dc
 
-// provisional: file name and boundaries
 src/Demo/DemoActor.cpp:
     complete
     .text       start:0x020d5480 end:0x020d5724
     .data       start:0x020dd0dc end:0x020dd178
 
-// provisional: file name and boundaries
 src/Demo/DemoTextureDataManage.cpp:
     complete
     .text       start:0x020d5724 end:0x020d5ac4
     .data       start:0x020dd178 end:0x020dd1ac
 
-// provisional: file name and boundaries
 src/Demo/DemoLargeBmpMap.cpp:
     complete
     .text       start:0x020d5ac4 end:0x020d7418
     .data       start:0x020dd1ac end:0x020dd28c
 
-// provisional: file name and boundaries
 src/Demo/DemoScriptPlayer.cpp:
     complete
     .text       start:0x020d7418 end:0x020d7998
 
-// provisional: file name and boundaries
 src/Demo/DemoLine.cpp:
     complete
     .text       start:0x020d7998 end:0x020d83c0
     .data       start:0x020dd28c end:0x020dd2bc
 
-// provisional: file name and boundaries
 src/Demo/State/DemoLogoState.cpp:
     complete
     .text       start:0x020d83c0 end:0x020d8864
@@ -89,7 +76,6 @@ src/Demo/State/DemoLogoState.cpp:
     .data       start:0x020dd2bc end:0x020dd314
     .bss        start:0x020dddc8 end:0x020ddde0
 
-// provisional: file name and boundaries
 src/Demo/State/DemoSignState.cpp:
     complete
     .text       start:0x020d8864 end:0x020d8c10
@@ -98,7 +84,6 @@ src/Demo/State/DemoSignState.cpp:
     .data       start:0x020dd314 end:0x020dd360
     .bss        start:0x020ddde0 end:0x020de83c
 
-// provisional: file name and boundaries
 src/Demo/State/DemoWaterState.cpp:
     complete
     .text       start:0x020d8c10 end:0x020d8e68
@@ -107,7 +92,6 @@ src/Demo/State/DemoWaterState.cpp:
     .data       start:0x020dd360 end:0x020dd3ac
     .bss        start:0x020de83c end:0x020eca6c
 
-// provisional: file name and boundaries
 src/Demo/State/DemoSkyState.cpp:
     complete
     .text       start:0x020d8e68 end:0x020d9010
@@ -116,7 +100,6 @@ src/Demo/State/DemoSkyState.cpp:
     .data       start:0x020dd3ac end:0x020dd3f4
     .bss        start:0x020eca6c end:0x020eca80
 
-// provisional: file name and boundaries
 src/Demo/State/DemoTitleState.cpp:
     complete
     .text       start:0x020d9010 end:0x020d9224
@@ -125,7 +108,6 @@ src/Demo/State/DemoTitleState.cpp:
     .data       start:0x020dd3f4 end:0x020dd448
     .bss        start:0x020eca80 end:0x020eca98
 
-// provisional: file name and boundaries
 src/Demo/State/DemoMenuState.cpp:
     complete
     .text       start:0x020d9224 end:0x020d982c
@@ -134,7 +116,6 @@ src/Demo/State/DemoMenuState.cpp:
     .data       start:0x020dd448 end:0x020dd488
     .bss        start:0x020eca98 end:0x020ecd88
 
-// provisional: file name and boundaries
 src/Demo/State/DemoGameTitleState.cpp:
     complete
     .text       start:0x020d982c end:0x020d9958
@@ -143,7 +124,6 @@ src/Demo/State/DemoGameTitleState.cpp:
     .data       start:0x020dd488 end:0x020dd4cc
     .bss        start:0x020ecd88 end:0x020ecda0
 
-// provisional: file name and boundaries
 src/Demo/State/DemoContinueState.cpp:
     complete
     .text       start:0x020d9958 end:0x020d9e80
@@ -152,7 +132,6 @@ src/Demo/State/DemoContinueState.cpp:
     .data       start:0x020dd4cc end:0x020dd510
     .bss        start:0x020ecda0 end:0x020ecdc0
 
-// provisional: file name and boundaries
 src/Demo/State/DemoErrorState.cpp:
     complete
     .text       start:0x020d9e80 end:0x020da290
@@ -161,7 +140,6 @@ src/Demo/State/DemoErrorState.cpp:
     .data       start:0x020dd510 end:0x020dd550
     .bss        start:0x020ecdc0 end:0x020ecddc
 
-// provisional: file name and boundaries
 src/Demo/DemoScenery.cpp:
     complete
     .text       start:0x020da290 end:0x020da970
@@ -170,37 +148,31 @@ src/Demo/DemoScenery.cpp:
     .ctor       start:0x020dcdb8 end:0x020dcdbc
     .bss        start:0x020ecddc end:0x020eea00
 
-// provisional: file name and boundaries
 src/Demo/DemoWave.cpp:
     complete
     .text       start:0x020da970 end:0x020dae4c
     .data       start:0x020dd550 end:0x020dd588
 
-// provisional: file name and boundaries
 src/Demo/DemoCloud.cpp:
     complete
     .text       start:0x020dae4c end:0x020db270
     .data       start:0x020dd588 end:0x020dd5c4
 
-// provisional: file name and boundaries
 src/Demo/DemoSky.cpp:
     complete
     .text       start:0x020db270 end:0x020db374
     .data       start:0x020dd5c4 end:0x020dd63c
 
-// provisional: file name and boundaries
 src/Demo/DemoBlinkingMessage.cpp:
     complete
     .text       start:0x020db374 end:0x020db7a4
 
-// provisional: file name and boundaries
 src/Demo/DemoMenu.cpp:
     complete
     .text       start:0x020db7a4 end:0x020dc33c
     .rodata     start:0x020dc970 end:0x020dc998
     .data       start:0x020dd63c end:0x020dd648
 
-// provisional: file name and boundaries
 src/Demo/GameTitleScene.cpp:
     complete
     .text       start:0x020dc33c end:0x020dc938

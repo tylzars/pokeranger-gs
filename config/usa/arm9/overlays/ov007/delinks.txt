@@ -4,7 +4,6 @@
     .data       start:0x020d24e0 end:0x020d2560 kind:data align:32
     .bss        start:0x020d2560 end:0x020d2560 kind:bss align:32
 
-// provisional: file name and boundaries
 src/Sign/SignScene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d23e0

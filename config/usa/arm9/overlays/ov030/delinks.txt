@@ -5,13 +5,11 @@
     .data       start:0x020d59a0 end:0x020d5e20 kind:data align:32
     .bss        start:0x020d5e20 end:0x020f4320 kind:bss align:32
 
-// provisional: file name and boundaries
 src/Sign/SignMemoScene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d05e0
     .data       start:0x020d59a0 end:0x020d5a40
 
-// provisional: file name and boundaries
 src/Sign/SignMemoContext.cpp:
     complete
     .text       start:0x020d05e0 end:0x020d0958
@@ -20,7 +18,6 @@ src/Sign/SignMemoContext.cpp:
     .data       start:0x020d5a40 end:0x020d5a68
     .bss        start:0x020d5e20 end:0x020d5ed0
 
-// provisional: file name and boundaries
 src/Sign/SignMemoParamTable.cpp:
     complete
     .text       start:0x020d0958 end:0x020d0a74
@@ -29,12 +26,10 @@ src/Sign/SignMemoParamTable.cpp:
     .ctor       start:0x020d5978 end:0x020d597c
     .bss        start:0x020d5ed0 end:0x020d5ee0
 
-// provisional: file name and boundaries
 src/Sign/SignMemoListSprite.cpp:
     complete
     .text       start:0x020d0a74 end:0x020d0a8c
 
-// provisional: file name and boundaries
 src/Sign/SignMemoListState.cpp:
     complete
     .text       start:0x020d0a8c end:0x020d2c44
@@ -44,14 +39,12 @@ src/Sign/SignMemoListState.cpp:
     .data       start:0x020d5a68 end:0x020d5ac8
     .bss        start:0x020d5ee0 end:0x020f10f4
 
-// provisional: file name and boundaries
 src/Sign/SignMemoInputState.cpp:
     complete
     .text       start:0x020d2c44 end:0x020d398c
     .rodata     start:0x020d5798 end:0x020d57f8
     .data       start:0x020d5ac8 end:0x020d5b34
 
-// provisional: file name and boundaries
 src/Sign/SignMemoNewState.cpp:
     complete
     .text       start:0x020d398c end:0x020d4054
@@ -60,7 +53,6 @@ src/Sign/SignMemoNewState.cpp:
     .data       start:0x020d5b34 end:0x020d5ba4
     .bss        start:0x020f10f4 end:0x020f1d90
 
-// provisional: file name and boundaries
 src/Sign/SignMemoOverwriteState.cpp:
     complete
     .text       start:0x020d4054 end:0x020d48c4
@@ -69,7 +61,6 @@ src/Sign/SignMemoOverwriteState.cpp:
     .data       start:0x020d5ba4 end:0x020d5c1c
     .bss        start:0x020f1d90 end:0x020f366c
 
-// provisional: file name and boundaries
 src/Sign/SignMemoRegisterState.cpp:
     complete
     .text       start:0x020d48c4 end:0x020d4eb4
@@ -78,28 +69,23 @@ src/Sign/SignMemoRegisterState.cpp:
     .data       start:0x020d5c1c end:0x020d5c8c
     .bss        start:0x020f366c end:0x020f4320
 
-// provisional: file name and boundaries
 src/Sign/SignMemoObject.cpp:
     complete
     .text       start:0x020d4eb4 end:0x020d5114
     .data       start:0x020d5c8c end:0x020d5cc4
 
-// provisional: file name and boundaries
 src/Sign/SignMemoWindow.cpp:
     complete
     .text       start:0x020d5114 end:0x020d5294
     .data       start:0x020d5cc4 end:0x020d5d10
 
-// provisional: file name and boundaries
 src/Sign/SignListScene.cpp:
     complete
     .text       start:0x020d5294 end:0x020d5468
     .data       start:0x020d5d10 end:0x020d5d7c
 
-// provisional: file name and boundaries
 src/Sign/SignRegisterScene.cpp:
     complete
     .text       start:0x020d5468 end:0x020d55b8
     .data       start:0x020d5d7c end:0x020d5e20
 
-// provisional: file name and boundaries

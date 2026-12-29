@@ -5,7 +5,6 @@
     .data       start:0x0211a760 end:0x0211dde0 kind:data align:32
     .bss        start:0x0211dde0 end:0x02126ac0 kind:bss align:32
 
-// provisional: file name and boundaries
 src/Capture/CaptureScene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d0838
@@ -15,13 +14,11 @@ src/Capture/CaptureScene.cpp:
     .data       start:0x0211a760 end:0x0211a7f8
     .bss        start:0x0211dde0 end:0x0211de30
 
-// provisional: file name and boundaries
 src/Capture/CaptureParentSnapshot.cpp:
     complete
     .text       start:0x020d0838 end:0x020d0848
     .bss        start:0x0211de30 end:0x0211df30
 
-// provisional: file name and boundaries
 src/Capture/CaptureCommandManage.cpp:
     complete
     .text       start:0x020d0848 end:0x020d1634
@@ -30,12 +27,10 @@ src/Capture/CaptureCommandManage.cpp:
     .data       start:0x0211a7f8 end:0x0211a870
     .bss        start:0x0211df30 end:0x0211e128
 
-// provisional: file name and boundaries
 src/Capture/CaptureInfoGetters.cpp:
     complete
     .text       start:0x020d1634 end:0x020d18d8
 
-// provisional: file name and boundaries
 src/Capture/CaptureBuffers.cpp:
     complete
     .text       start:0x020d18d8 end:0x020d1ca0
@@ -43,7 +38,6 @@ src/Capture/CaptureBuffers.cpp:
     .ctor       start:0x0211a6b4 end:0x0211a6b8
     .bss        start:0x0211e128 end:0x0211e224
 
-// provisional: file name and boundaries
 src/Capture/CaptureContext.cpp:
     complete
     .text       start:0x020d1ca0 end:0x020d4354
@@ -53,7 +47,6 @@ src/Capture/CaptureContext.cpp:
     .data       start:0x0211a870 end:0x0211aaac
     .bss        start:0x0211e224 end:0x0211e448
 
-// provisional: file name and boundaries
 src/Capture/CaptureActorDataManage.cpp:
     complete
     .text       start:0x020d4354 end:0x020d43e4
@@ -62,25 +55,21 @@ src/Capture/CaptureActorDataManage.cpp:
     .data       start:0x0211aaac end:0x0211ab6c
     .bss        start:0x0211e448 end:0x0211e514
 
-// provisional: file name and boundaries
 src/Capture/CaptureComboCounterInit.cpp:
     complete
     .text       start:0x020d43e4 end:0x020d4908
     .bss        start:0x0211e514 end:0x0211e518
 
-// provisional: file name and boundaries
 src/Capture/CaptureComboCounter.cpp:
     complete
     .text       start:0x020d4908 end:0x020d4fc0
     .data       start:0x0211ab6c end:0x0211abac
 
-// provisional: file name and boundaries
 src/Capture/CaptureResultBonus.cpp:
     complete
     .text       start:0x020d4fc0 end:0x020d5304
     .data       start:0x0211abac end:0x0211ac28
 
-// provisional: file name and boundaries
 src/Capture/Upper/CaptureUpper.cpp:
     complete
     .text       start:0x020d5304 end:0x020d5e8c
@@ -89,58 +78,48 @@ src/Capture/Upper/CaptureUpper.cpp:
     .data       start:0x0211ac28 end:0x0211ad34
     .bss        start:0x0211e518 end:0x0211e538
 
-// provisional: file name and boundaries
 src/Capture/Upper/CaptureUpperScreenEntries.cpp:
     complete
     .text       start:0x020d5e8c end:0x020d5eb8
 
-// provisional: file name and boundaries
 src/Capture/Upper/CaptureUpperNormalScreen.cpp:
     complete
     .text       start:0x020d5eb8 end:0x020d74a0
     .data       start:0x0211ad34 end:0x0211ae0c
 
-// provisional: file name and boundaries
 src/Capture/Upper/CaptureUpperNormalScreenRows.cpp:
     complete
     .text       start:0x020d74a0 end:0x020d7914
 
-// provisional: file name and boundaries
 src/Capture/Upper/CaptureUpperResultScreen.cpp:
     complete
     .text       start:0x020d7914 end:0x020d98c8
     .data       start:0x0211ae0c end:0x0211af70
 
-// provisional: file name and boundaries
 src/Capture/Upper/CaptureUpperPokemonScreen.cpp:
     complete
     .text       start:0x020d98c8 end:0x020d9970
     .data       start:0x0211af70 end:0x0211afdc
 
-// provisional: file name and boundaries
 src/Capture/Upper/CaptureUpperPartyScreen.cpp:
     complete
     .text       start:0x020d9970 end:0x020da348
     .data       start:0x0211afdc end:0x0211b044
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePichuSupportControl.cpp:
     complete
     .text       start:0x020da348 end:0x020dab64
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePichuSupport.cpp:
     complete
     .text       start:0x020dab64 end:0x020dc1b4
     .data       start:0x0211b044 end:0x0211b0fc
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePichuSupportBigIcon.cpp:
     complete
     .text       start:0x020dc1b4 end:0x020dca10
     .data       start:0x0211b0fc end:0x0211b188
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePichuSupportBigIconBounce.cpp:
     complete
     .text       start:0x020dca10 end:0x020dcb38
@@ -163,17 +142,14 @@ src/Capture/Player/CapturePlayerPoints.cpp:
     complete
     .text       start:0x020e2ec4 end:0x020e34f8
 
-// provisional: file name and boundaries
 src/Capture/Player/CapturePlayerRecords.cpp:
     complete
     .text       start:0x020e34f8 end:0x020e3874
 
-// provisional: file name and boundaries
 src/Capture/Player/CapturePlayerCommands.cpp:
     complete
     .text       start:0x020e3874 end:0x020e3fb4
 
-// provisional: file name and boundaries
 src/Capture/Player/CapturePlayerAssistCommands.cpp:
     complete
     .text       start:0x020e3fb4 end:0x020e4864
@@ -181,14 +157,12 @@ src/Capture/Player/CapturePlayerAssistCommands.cpp:
     .ctor       start:0x0211a6c8 end:0x0211a6cc
     .bss        start:0x0211e54c end:0x0211e57c
 
-// provisional: file name and boundaries
 src/Capture/Player/CaptureStylerLine.cpp:
     complete
     .text       start:0x020e4864 end:0x020e69f0
     .rodata     start:0x02119654 end:0x0211966c
     .data       start:0x0211b458 end:0x0211b4e0
 
-// provisional: file name and boundaries
 src/Capture/Player/CaptureChargePointGraphics.cpp:
     complete
     .text       start:0x020e69f0 end:0x020e6c58
@@ -196,46 +170,39 @@ src/Capture/Player/CaptureChargePointGraphics.cpp:
     .ctor       start:0x0211a6cc end:0x0211a6d0
     .bss        start:0x0211e57c end:0x0211e658
 
-// provisional: file name and boundaries
 src/Capture/Player/CaptureStylerChargePoint.cpp:
     complete
     .text       start:0x020e6c58 end:0x020e70bc
     .rodata     start:0x0211966c end:0x021196a4
     .data       start:0x0211b4e0 end:0x0211b560
 
-// provisional: file name and boundaries
 src/Capture/Player/CaptureRayTests.cpp:
     complete
     .text       start:0x020e70bc end:0x020e71e0
 
-// provisional: file name and boundaries
 src/Capture/Player/CaptureCircle.cpp:
     complete
     .text       start:0x020e71e0 end:0x020e790c
     .data       start:0x0211b560 end:0x0211b598
 
-// provisional: file name and boundaries
 src/Capture/Player/CaptureDeltaManage.cpp:
     complete
     .text       start:0x020e790c end:0x020e9210
     .rodata     start:0x021196a4 end:0x021196f4
     .data       start:0x0211b598 end:0x0211b60c
 
-// provisional: file name and boundaries
 src/Capture/Assist/PokeAssistTable.cpp:
     complete
     .text       start:0x020e9210 end:0x020e926c
     .rodata     start:0x021196f4 end:0x02119764
     .bss        start:0x0211e658 end:0x0211e65c
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePokeAssistManage.cpp:
     complete
     .text       start:0x020e926c end:0x020e9740
     .rodata     start:0x02119764 end:0x02119770
     .data       start:0x0211b60c end:0x0211b660
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePokeAssistIcon.cpp:
     complete
     .text       start:0x020e9740 end:0x020e99c8
@@ -243,44 +210,36 @@ src/Capture/Assist/CapturePokeAssistIcon.cpp:
     .ctor       start:0x0211a6d0 end:0x0211a6d4
     .bss        start:0x0211e65c end:0x0211e694
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePokeAssistMaelstrom.cpp:
     complete
     .text       start:0x020e99c8 end:0x020e9b44
     .data       start:0x0211b660 end:0x0211b6c0
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePartyAssistInit.cpp:
     complete
     .text       start:0x020e9b44 end:0x020e9ebc
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePartyAssist.cpp:
     complete
     .text       start:0x020e9ebc end:0x020ea688
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePartyAssistAct.cpp:
     complete
     .text       start:0x020ea688 end:0x020ead48
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePartyAssistMoves.cpp:
     complete
     .text       start:0x020ead48 end:0x020eb170
     .rodata     start:0x02119770 end:0x02119778
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePartyAssistHits.cpp:
     complete
     .text       start:0x020eb170 end:0x020ebd18
 
-// provisional: file name and boundaries
 src/Capture/Assist/CapturePartyAssistManage.cpp:
     complete
     .text       start:0x020ebd18 end:0x020ec980
 
-// provisional: file name and boundaries
 src/Capture/Assist/PartyAssistMenuItem.cpp:
     complete
     .text       start:0x020ec980 end:0x020ed44c
@@ -288,20 +247,17 @@ src/Capture/Assist/PartyAssistMenuItem.cpp:
     .ctor       start:0x0211a6d4 end:0x0211a6d8
     .bss        start:0x0211e694 end:0x02122160
 
-// provisional: file name and boundaries
 src/Capture/Assist/PartyAssistMenu.cpp:
     complete
     .text       start:0x020ed44c end:0x020edb9c
     .rodata     start:0x02119778 end:0x02119788
     .data       start:0x0211b6c0 end:0x0211bbd0
 
-// provisional: file name and boundaries
 src/Capture/Pokemon/CapturePokemon.cpp:
     complete
     .text       start:0x020edb9c end:0x020f3408
     .data       start:0x0211bbd0 end:0x0211bc88
 
-// provisional: file name and boundaries
 src/Capture/Pokemon/CapturePokemonManage.cpp:
     complete
     .text       start:0x020f3408 end:0x020f40f4
@@ -310,31 +266,26 @@ src/Capture/Pokemon/CapturePokemonManage.cpp:
     .data       start:0x0211bc88 end:0x0211bcd8
     .bss        start:0x02122160 end:0x021222b4
 
-// provisional: file name and boundaries
 src/Capture/Pokemon/CapturePokemonHPDisplay.cpp:
     complete
     .text       start:0x020f40f4 end:0x020f4954
     .data       start:0x0211bcd8 end:0x0211bd34
 
-// provisional: file name and boundaries
 src/Capture/Pokemon/CapturePokemonNormalState.cpp:
     complete
     .text       start:0x020f4954 end:0x020f508c
     .data       start:0x0211bd34 end:0x0211bda8
 
-// provisional: file name and boundaries
 src/Capture/Pokemon/CapturePokemonCommands.cpp:
     complete
     .text       start:0x020f508c end:0x020f79d8
     .data       start:0x0211bda8 end:0x0211be08
 
-// provisional: file name and boundaries
 src/Capture/Pokemon/CapturePokemonSkillSet.cpp:
     complete
     .text       start:0x020f79d8 end:0x020f81bc
     .data       start:0x0211be08 end:0x0211c0b4
 
-// provisional: file name and boundaries
 src/Capture/Pokemon/CapturePokemonSkillManage.cpp:
     complete
     .text       start:0x020f81bc end:0x020f88bc
@@ -343,13 +294,11 @@ src/Capture/Pokemon/CapturePokemonSkillManage.cpp:
     .data       start:0x0211c0b4 end:0x0211c140
     .bss        start:0x021222b4 end:0x0212248c
 
-// provisional: file name and boundaries
 src/Capture/CaptureActor.cpp:
     complete
     .text       start:0x020f88bc end:0x020f8e2c
     .data       start:0x0211c140 end:0x0211c1b0
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureBeforeState.cpp:
     complete
     .text       start:0x020f8e2c end:0x020fa7b8
@@ -358,7 +307,6 @@ src/Capture/State/CaptureBeforeState.cpp:
     .data       start:0x0211c1b0 end:0x0211c2d8
     .bss        start:0x0212248c end:0x0212250c
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureNormalState.cpp:
     complete
     .text       start:0x020fa7b8 end:0x020fab88
@@ -367,7 +315,6 @@ src/Capture/State/CaptureNormalState.cpp:
     .data       start:0x0211c2d8 end:0x0211c31c
     .bss        start:0x0212250c end:0x02122518
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureWinState.cpp:
     complete
     .text       start:0x020fab88 end:0x020fad30
@@ -376,7 +323,6 @@ src/Capture/State/CaptureWinState.cpp:
     .data       start:0x0211c31c end:0x0211c35c
     .bss        start:0x02122518 end:0x02122524
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureLoseState.cpp:
     complete
     .text       start:0x020fad30 end:0x020fae7c
@@ -385,7 +331,6 @@ src/Capture/State/CaptureLoseState.cpp:
     .data       start:0x0211c35c end:0x0211c39c
     .bss        start:0x02122524 end:0x02122538
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureRunawayState.cpp:
     complete
     .text       start:0x020fae7c end:0x020faf6c
@@ -394,7 +339,6 @@ src/Capture/State/CaptureRunawayState.cpp:
     .data       start:0x0211c39c end:0x0211c3e0
     .bss        start:0x02122538 end:0x02122544
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureRewardState.cpp:
     complete
     .text       start:0x020faf6c end:0x020fb070
@@ -403,7 +347,6 @@ src/Capture/State/CaptureRewardState.cpp:
     .data       start:0x0211c3e0 end:0x0211c424
     .bss        start:0x02122544 end:0x02122554
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureResultState.cpp:
     complete
     .text       start:0x020fb070 end:0x020fb758
@@ -412,7 +355,6 @@ src/Capture/State/CaptureResultState.cpp:
     .data       start:0x0211c424 end:0x0211c494
     .bss        start:0x02122554 end:0x02122674
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureAddBrowserState.cpp:
     complete
     .text       start:0x020fb758 end:0x020fbf78
@@ -421,7 +363,6 @@ src/Capture/State/CaptureAddBrowserState.cpp:
     .data       start:0x0211c494 end:0x0211c504
     .bss        start:0x02122674 end:0x021227a0
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureCheckReleaseState.cpp:
     complete
     .text       start:0x020fbf78 end:0x020fcbec
@@ -430,7 +371,6 @@ src/Capture/State/CaptureCheckReleaseState.cpp:
     .data       start:0x0211c504 end:0x0211c578
     .bss        start:0x021227a0 end:0x021227ec
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureIntrusionState.cpp:
     complete
     .text       start:0x020fcbec end:0x020fcd54
@@ -439,7 +379,6 @@ src/Capture/State/CaptureIntrusionState.cpp:
     .data       start:0x0211c578 end:0x0211c5c0
     .bss        start:0x021227ec end:0x02122810
 
-// provisional: file name and boundaries
 src/Capture/State/CaptureIntrusionStateProc.cpp:
     complete
     .text       start:0x020fcd54 end:0x020fd768
@@ -448,18 +387,15 @@ src/Capture/State/CaptureIntrusionStateProc.cpp:
     .data       start:0x0211c5c0 end:0x0211c608
     .bss        start:0x02122810 end:0x0212281c
 
-// provisional: file name and boundaries
 src/Capture/Pokemon/RunCapturePokemonSyscall.cpp:
     complete
     .text       start:0x020fd768 end:0x020fde3c
 
-// provisional: file name and boundaries
 src/Capture/CaptureSyscalls.cpp:
     complete
     .text       start:0x020fde3c end:0x020fe0e8
     .data       start:0x0211c608 end:0x0211c67c
 
-// provisional: file name and boundaries
 src/Commu/Capture/CommuCaptureScene.cpp:
     complete
     .text       start:0x020fe0e8 end:0x020feb94
@@ -468,7 +404,6 @@ src/Commu/Capture/CommuCaptureScene.cpp:
     .bss        start:0x0212281c end:0x02122898
     .data       start:0x0211c67c end:0x0211c6f4
 
-// provisional: file name and boundaries
 src/Commu/Capture/CommuCaptureContext.cpp:
     complete
     .text       start:0x020feb94 end:0x020ffbb8
@@ -477,13 +412,11 @@ src/Commu/Capture/CommuCaptureContext.cpp:
     .data       start:0x0211c6f4 end:0x0211c798
     .bss        start:0x02122898 end:0x02122ad4
 
-// provisional: file name and boundaries
 src/Commu/Capture/CommuCapturePokemonNormalState.cpp:
     complete
     .text       start:0x020ffbb8 end:0x020ffc50
     .data       start:0x0211c798 end:0x0211c7dc
 
-// provisional: file name and boundaries
 src/Commu/Capture/CommuCaptureCommandManage.cpp:
     complete
     .text       start:0x020ffc50 end:0x020ffca0
@@ -492,19 +425,16 @@ src/Commu/Capture/CommuCaptureCommandManage.cpp:
     .ctor       start:0x0211a714 end:0x0211a718
     .bss        start:0x02122ad4 end:0x02122ccc
 
-// provisional: file name and boundaries
 src/Commu/Capture/CommuCapturePlayer.cpp:
     complete
     .text       start:0x020ffca0 end:0x020ffdb4
     .data       start:0x0211c828 end:0x0211c898
 
-// provisional: file name and boundaries
 src/Sky/SkyScene.cpp:
     complete
     .text       start:0x020ffdb4 end:0x02100448
     .data       start:0x0211c898 end:0x0211c920
 
-// provisional: file name and boundaries
 src/Sky/SkyCameras.cpp:
     complete
     .text       start:0x02100448 end:0x0210046c
@@ -512,7 +442,6 @@ src/Sky/SkyCameras.cpp:
     .ctor       start:0x0211a718 end:0x0211a71c
     .bss        start:0x02122ccc end:0x02123148
 
-// provisional: file name and boundaries
 src/Sky/SkyContext.cpp:
     complete
     .text       start:0x0210046c end:0x02101df4
@@ -522,46 +451,38 @@ src/Sky/SkyContext.cpp:
     .data       start:0x0211c920 end:0x0211c988
     .bss        start:0x02123148 end:0x02125528
 
-// provisional: file name and boundaries
 src/Sky/SkyColorFilter.cpp:
     complete
     .text       start:0x02101df4 end:0x02101ffc
     .data       start:0x0211c988 end:0x0211c9c0
 
-// provisional: file name and boundaries
 src/Sky/Script/PaletteCrossFade.cpp:
     complete
     .text       start:0x02101ffc end:0x02102428
 
-// provisional: file name and boundaries
 src/Sky/Script/SkySyscalls.cpp:
     complete
     .text       start:0x02102428 end:0x021030cc
     .data       start:0x0211c9c0 end:0x0211cd8c
 
-// provisional: file name and boundaries
 src/Sky/Script/SkyEnemySyscalls.cpp:
     complete
     .text       start:0x021030cc end:0x02103d64
 
-// provisional: file name and boundaries
 src/Sky/Script/SkyEnemyAndPlayerSyscalls.cpp:
     complete
     .text       start:0x02103d64 end:0x02104a44
     .data       start:0x0211cd8c end:0x0211cd98
 
-// provisional: file name and boundaries
 src/Sky/Script/SkyTriggerAndMessageSyscalls.cpp:
     complete
     .text       start:0x02104a44 end:0x02105720
 
-// provisional: file name and boundaries
 src/Sky/Script/SkyScriptPlayer.cpp:
     complete
     .text       start:0x02105720 end:0x02105874
     .data       start:0x0211cd98 end:0x0211cda8
 
-// provisional: file name and boundaries
 src/Sky/State/SkyNormalState.cpp:
     complete
     .text       start:0x02105874 end:0x02105a58
@@ -570,7 +491,6 @@ src/Sky/State/SkyNormalState.cpp:
     .ctor       start:0x0211a720 end:0x0211a724
     .bss        start:0x02125528 end:0x02125564
 
-// provisional: file name and boundaries
 src/Sky/State/SkyCaptureState.cpp:
     complete
     .text       start:0x02105a58 end:0x021066e4
@@ -579,7 +499,6 @@ src/Sky/State/SkyCaptureState.cpp:
     .data       start:0x0211ce24 end:0x0211ce98
     .bss        start:0x02125564 end:0x021255c0
 
-// provisional: file name and boundaries
 src/Sky/State/SkyCaptureBeforeState.cpp:
     complete
     .text       start:0x021066e4 end:0x02107af8
@@ -588,7 +507,6 @@ src/Sky/State/SkyCaptureBeforeState.cpp:
     .data       start:0x0211ce98 end:0x0211cf40
     .bss        start:0x021255c0 end:0x0212584c
 
-// provisional: file name and boundaries
 src/Sky/State/SkyCaptureAfterState.cpp:
     complete
     .text       start:0x02107af8 end:0x02107fec
@@ -597,7 +515,6 @@ src/Sky/State/SkyCaptureAfterState.cpp:
     .data       start:0x0211cf40 end:0x0211cf88
     .bss        start:0x0212584c end:0x02125864
 
-// provisional: file name and boundaries
 src/Sky/State/SkyEventFlightState.cpp:
     complete
     .text       start:0x02107fec end:0x02108258
@@ -606,7 +523,6 @@ src/Sky/State/SkyEventFlightState.cpp:
     .data       start:0x0211cf88 end:0x0211d018
     .bss        start:0x02125864 end:0x021258bc
 
-// provisional: file name and boundaries
 src/Sky/State/SkyExitState.cpp:
     complete
     .text       start:0x02108258 end:0x021082c8
@@ -615,7 +531,6 @@ src/Sky/State/SkyExitState.cpp:
     .data       start:0x0211d018 end:0x0211d058
     .bss        start:0x021258bc end:0x021258d0
 
-// provisional: file name and boundaries
 src/Sky/State/SkyMenuState.cpp:
     complete
     .text       start:0x021082c8 end:0x02109598
@@ -624,7 +539,6 @@ src/Sky/State/SkyMenuState.cpp:
     .data       start:0x0211d058 end:0x0211d0a0
     .bss        start:0x021258d0 end:0x02126258
 
-// provisional: file name and boundaries
 src/Sky/State/SkyCaptureAddBrowserState.cpp:
     complete
     .text       start:0x02109598 end:0x02109db8
@@ -633,31 +547,26 @@ src/Sky/State/SkyCaptureAddBrowserState.cpp:
     .data       start:0x0211d0a0 end:0x0211d0f0
     .bss        start:0x02126258 end:0x021262fc
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyActor.cpp:
     complete
     .text       start:0x02109db8 end:0x0210aaec
     .data       start:0x0211d0f0 end:0x0211d1a4
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyActorIcon.cpp:
     complete
     .text       start:0x0210aaec end:0x0210b3e8
     .data       start:0x0211d1a4 end:0x0211d1c8
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyShadow.cpp:
     complete
     .text       start:0x0210b3e8 end:0x0210b67c
     .data       start:0x0211d1c8 end:0x0211d244
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyDirectionActor.cpp:
     complete
     .text       start:0x0210b67c end:0x0210baec
     .data       start:0x0211d244 end:0x0211d2c8
 
-// provisional: file name and boundaries
 src/Sky/SkyBackground.cpp:
     complete
     .text       start:0x0210baec end:0x0210bee0
@@ -666,25 +575,21 @@ src/Sky/SkyBackground.cpp:
     .ctor       start:0x0211a740 end:0x0211a744
     .bss        start:0x021262fc end:0x02126328
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyPlayer.cpp:
     complete
     .text       start:0x0210bee0 end:0x0210e2d0
     .rodata     start:0x021197b0 end:0x0211983c
     .data       start:0x0211d2c8 end:0x0211d3dc
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyPlayerControlInit.cpp:
     complete
     .text       start:0x0210e2d0 end:0x0210e384
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyPlayerControl.cpp:
     complete
     .text       start:0x0210e384 end:0x0210eac0
     .data       start:0x0211d3dc end:0x0211d40c
 
-// provisional: file name and boundaries
 src/Sky/SkyEnvEffectManage.cpp:
     complete
     .text       start:0x0210eac0 end:0x0210f230
@@ -693,13 +598,11 @@ src/Sky/SkyEnvEffectManage.cpp:
     .data       start:0x0211d40c end:0x0211d45c
     .bss        start:0x02126328 end:0x021263f0
 
-// provisional: file name and boundaries
 src/Sky/SkyEnvEffect.cpp:
     complete
     .text       start:0x0210f230 end:0x0210f6c4
     .data       start:0x0211d45c end:0x0211d518
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyEnemyObjectManage.cpp:
     complete
     .text       start:0x0210f6c4 end:0x0210fc5c
@@ -708,13 +611,11 @@ src/Sky/Actor/SkyEnemyObjectManage.cpp:
     .data       start:0x0211d518 end:0x0211d568
     .bss        start:0x021263f0 end:0x02126414
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyEnemyObject.cpp:
     complete
     .text       start:0x0210fc5c end:0x02111cf8
     .data       start:0x0211d568 end:0x0211d5e8
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyShotObjectManage.cpp:
     complete
     .text       start:0x02111cf8 end:0x021122e0
@@ -723,49 +624,41 @@ src/Sky/Actor/SkyShotObjectManage.cpp:
     .data       start:0x0211d5e8 end:0x0211d638
     .bss        start:0x02126414 end:0x0212653c
 
-// provisional: file name and boundaries
 src/Sky/Actor/SkyShotObject.cpp:
     complete
     .text       start:0x021122e0 end:0x021128d0
     .data       start:0x0211d638 end:0x0211d6b8
 
-// provisional: file name and boundaries
 src/Sky/Upper/SkyUpper.cpp:
     complete
     .text       start:0x021128d0 end:0x02112d98
     .data       start:0x0211d6b8 end:0x0211d6fc
 
-// provisional: file name and boundaries
 src/Sky/Upper/SkyUpperFreeFlight.cpp:
     complete
     .text       start:0x02112d98 end:0x02113810
     .data       start:0x0211d6fc end:0x0211d760
 
-// provisional: file name and boundaries
 src/Sky/Upper/SkyUpperEventFlight.cpp:
     complete
     .text       start:0x02113810 end:0x02113aec
     .data       start:0x0211d760 end:0x0211d7c4
 
-// provisional: file name and boundaries
 src/Sky/Upper/SkyUpperFreeMap.cpp:
     complete
     .text       start:0x02113aec end:0x02114138
     .data       start:0x0211d7c4 end:0x0211d824
 
-// provisional: file name and boundaries
 src/Sky/Upper/SkyControls.cpp:
     complete
     .text       start:0x02114138 end:0x021159bc
 
-// provisional: file name and boundaries
 src/Sky/Upper/SkyObjMessage.cpp:
     complete
     .text       start:0x021159bc end:0x0211617c
     .rodata     start:0x0211983c end:0x02119844
     .data       start:0x0211d824 end:0x0211d8e8
 
-// provisional: file name and boundaries
 src/Sky/SkyAreaTriggerList.cpp:
     complete
     .text       start:0x0211617c end:0x0211644c
@@ -773,55 +666,46 @@ src/Sky/SkyAreaTriggerList.cpp:
     .ctor       start:0x0211a750 end:0x0211a754
     .bss        start:0x0212653c end:0x02126550
 
-// provisional: file name and boundaries
 src/Sky/SkyCapturePlayer.cpp:
     complete
     .text       start:0x0211644c end:0x02116ad0
     .data       start:0x0211d8e8 end:0x0211d954
 
-// provisional: file name and boundaries
 src/Sky/SkyCapturePokemon.cpp:
     complete
     .text       start:0x02116ad0 end:0x02116e04
     .data       start:0x0211d954 end:0x0211d9fc
 
-// provisional: file name and boundaries
 src/Sky/SkyCaptureContext.cpp:
     complete
     .text       start:0x02116e04 end:0x0211754c
     .data       start:0x0211d9fc end:0x0211db9c
 
-// provisional: file name and boundaries
 src/Sky/Upper/SkyRatiButton.cpp:
     complete
     .text       start:0x0211754c end:0x021179f0
     .data       start:0x0211db9c end:0x0211dc1c
 
-// provisional: file name and boundaries
 src/Sky/SkyGameScene.cpp:
     complete
     .text       start:0x021179f0 end:0x02118014
     .data       start:0x0211dc1c end:0x0211dcac
 
-// provisional: file name and boundaries
 src/Sky/SkyGamePlayerControl.cpp:
     complete
     .text       start:0x02118014 end:0x021185b8
     .data       start:0x0211dcac end:0x0211dcd8
 
-// provisional: file name and boundaries
 src/Demo/StaffrollScene.cpp:
     complete
     .text       start:0x021185b8 end:0x02118c30
     .data       start:0x0211dcd8 end:0x0211dd6c
 
-// provisional: file name and boundaries
 src/Demo/StaffrollContext.cpp:
     complete
     .text       start:0x02118c30 end:0x021195b8
     .data       start:0x0211dd6c end:0x0211dde0
 
-// provisional: file name and boundaries
 src/Sky/SkyCaptureGroupTable.cpp:
     complete
     .init       start:0x0211a6a8 end:0x0211a6ac

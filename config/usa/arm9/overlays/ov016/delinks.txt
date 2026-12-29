@@ -4,14 +4,12 @@
     .data       start:0x020d2080 end:0x020d21a0 kind:data align:32
     .bss        start:0x020d21a0 end:0x020d21a0 kind:bss align:32
 
-// provisional: file name and boundaries
 src/Menu/FieldMenuScene.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d1a8c
     .rodata     start:0x020d1ee0 end:0x020d206c
     .data       start:0x020d2080 end:0x020d2104
 
-// provisional: file name and boundaries
 src/Menu/FieldMenuSuspendScene.cpp:
     complete
     .text       start:0x020d1a8c end:0x020d1ee0

@@ -438,10 +438,6 @@ def write_ranges(path: Path, src: str, ranges: dict[str, tuple[int, int]]):
                 have[name] = f"    {name:<11} start:{lo:#010x} end:{hi:#010x}"
             out.extend(keep)
             out.extend(have[n] for n in sorted(have, key=lambda n: order.index(n) if n in order else 99))
-            # drop the "code only" provisional note above the entry
-            j = len(out) - len(keep) - len(have) - 2
-            if j >= 0 and out[j].startswith("// provisional: code only"):
-                del out[j]
             continue
         i += 1
     write_whole(path, "\n".join(out) + "\n")

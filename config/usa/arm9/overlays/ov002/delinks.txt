@@ -5,20 +5,17 @@
     .data       start:0x02120880 end:0x021260e0 kind:data align:32
     .bss        start:0x021260e0 end:0x0212cfc0 kind:bss align:32
 
-// provisional: file name and boundaries
 src/Field/FieldScene.cpp:
     complete
     .text       start:0x020d1b80 end:0x020d3a54
     .rodata     start:0x0211f9e0 end:0x0211f9f0
     .data       start:0x02120880 end:0x0212096c
 
-// provisional: file name and boundaries
 src/Field/FieldTargetLineHandle.cpp:
     complete
     .text       start:0x020d3a54 end:0x020d3f9c
     .data       start:0x0212096c end:0x021209d8
 
-// provisional: file name and boundaries
 src/Field/FieldContext.cpp:
     complete
     .text       start:0x020d3f9c end:0x020dabcc
@@ -26,13 +23,11 @@ src/Field/FieldContext.cpp:
     .data       start:0x021209d8 end:0x02120b4c
     .bss        start:0x021260e0 end:0x021260e4
 
-// provisional: file name and boundaries
 src/Field/FieldColorFilter.cpp:
     complete
     .text       start:0x020dabcc end:0x020dad98
     .data       start:0x02120b4c end:0x02120b84
 
-// provisional: file name and boundaries
 src/Field/Actor/FieldStationedActorDataManage.cpp:
     complete
     .text       start:0x020dad98 end:0x020dae90
@@ -42,7 +37,6 @@ src/Field/Actor/FieldStationedActorDataManage.cpp:
     .data       start:0x02120b84 end:0x02120c84
     .bss        start:0x021260e4 end:0x0212612c
 
-// provisional: file name and boundaries
 src/Field/Actor/FieldEventActorManage.cpp:
     complete
     .text       start:0x020dae90 end:0x020daedc
@@ -51,13 +45,11 @@ src/Field/Actor/FieldEventActorManage.cpp:
     .data       start:0x02120c84 end:0x02120cd8
     .bss        start:0x0212612c end:0x0212614c
 
-// provisional: file name and boundaries
 src/Field/Actor/FieldActorEffectManage.cpp:
     complete
     .text       start:0x020daedc end:0x020db3f4
     .data       start:0x02120cd8 end:0x02120d30
 
-// provisional: file name and boundaries
 src/Field/State/FieldNormalState.cpp:
     complete
     .init       start:0x0211fe54 end:0x0211fe80
@@ -66,7 +58,6 @@ src/Field/State/FieldNormalState.cpp:
     .text       start:0x020db3f4 end:0x020dbab8
     .data       start:0x02120d30 end:0x02120eb4
 
-// provisional: file name and boundaries
 src/Field/State/FieldTargetClearState.cpp:
     complete
     .text       start:0x020dbab8 end:0x020df740
@@ -76,7 +67,6 @@ src/Field/State/FieldTargetClearState.cpp:
     .data       start:0x02120eb4 end:0x02120fc4
     .bss        start:0x021261e0 end:0x02128ae0
 
-// provisional: file name and boundaries
 src/Field/State/FieldToCaptureState.cpp:
     complete
     .text       start:0x020df740 end:0x020dfaa8
@@ -85,7 +75,6 @@ src/Field/State/FieldToCaptureState.cpp:
     .data       start:0x02120fc4 end:0x0212104c
     .bss        start:0x02128ae0 end:0x02128af0
 
-// provisional: file name and boundaries
 src/Field/State/FieldMapJumpState.cpp:
     complete
     .text       start:0x020dfaa8 end:0x020dfef0
@@ -94,7 +83,6 @@ src/Field/State/FieldMapJumpState.cpp:
     .data       start:0x0212104c end:0x021210b0
     .bss        start:0x02128af0 end:0x02128b0c
 
-// provisional: file name and boundaries
 src/Field/State/FieldRidePokemonState.cpp:
     complete
     .text       start:0x020dfef0 end:0x020e0920
@@ -103,7 +91,6 @@ src/Field/State/FieldRidePokemonState.cpp:
     .data       start:0x021210b0 end:0x021210f8
     .bss        start:0x02128b0c end:0x02128b88
 
-// provisional: file name and boundaries
 src/Field/State/FieldGetoffPokemonState.cpp:
     complete
     .text       start:0x020e0920 end:0x020e16a4
@@ -112,7 +99,6 @@ src/Field/State/FieldGetoffPokemonState.cpp:
     .data       start:0x021210f8 end:0x02121140
     .bss        start:0x02128b88 end:0x02128bfc
 
-// provisional: file name and boundaries
 src/Field/State/FieldAuthoringEventState.cpp:
     complete
     .text       start:0x020e16a4 end:0x020e3004
@@ -121,7 +107,6 @@ src/Field/State/FieldAuthoringEventState.cpp:
     .data       start:0x02121140 end:0x021211b0
     .bss        start:0x02128bfc end:0x02128fb4
 
-// provisional: file name and boundaries
 src/Field/State/FieldToSignState.cpp:
     complete
     .text       start:0x020e3004 end:0x020e34d4
@@ -130,7 +115,6 @@ src/Field/State/FieldToSignState.cpp:
     .data       start:0x021211b0 end:0x021211f0
     .bss        start:0x02128fb4 end:0x02129018
 
-// provisional: file name and boundaries
 src/Field/State/FieldToTitleState.cpp:
     complete
     .text       start:0x020e34d4 end:0x020e35e4
@@ -139,7 +123,6 @@ src/Field/State/FieldToTitleState.cpp:
     .data       start:0x021211f0 end:0x02121234
     .bss        start:0x02129018 end:0x0212901c
 
-// provisional: file name and boundaries
 src/Field/State/FieldMenuState.cpp:
     complete
     .text       start:0x020e35e4 end:0x020e36e8
@@ -148,7 +131,6 @@ src/Field/State/FieldMenuState.cpp:
     .data       start:0x02121234 end:0x02121274
     .bss        start:0x0212901c end:0x02129020
 
-// provisional: file name and boundaries
 src/Field/State/FieldToFreeSkyState.cpp:
     complete
     .text       start:0x020e36e8 end:0x020e3788
@@ -157,7 +139,6 @@ src/Field/State/FieldToFreeSkyState.cpp:
     .data       start:0x02121274 end:0x021212b8
     .bss        start:0x02129020 end:0x02129024
 
-// provisional: file name and boundaries
 src/Field/State/FieldToEventSkyState.cpp:
     complete
     .text       start:0x020e3788 end:0x020e37bc
@@ -166,7 +147,6 @@ src/Field/State/FieldToEventSkyState.cpp:
     .data       start:0x021212b8 end:0x021212fc
     .bss        start:0x02129024 end:0x02129028
 
-// provisional: file name and boundaries
 src/Field/State/FieldChapterJumpState.cpp:
     complete
     .text       start:0x020e37bc end:0x020e38b4
@@ -175,7 +155,6 @@ src/Field/State/FieldChapterJumpState.cpp:
     .data       start:0x021212fc end:0x02121374
     .bss        start:0x02129028 end:0x02129040
 
-// provisional: file name and boundaries
 src/Field/State/FieldRestartState.cpp:
     complete
     .text       start:0x020e38b4 end:0x020e3978
@@ -184,7 +163,6 @@ src/Field/State/FieldRestartState.cpp:
     .data       start:0x02121374 end:0x021213b8
     .bss        start:0x02129040 end:0x02129044
 
-// provisional: file name and boundaries
 src/Field/State/FieldChargeState.cpp:
     complete
     .text       start:0x020e3978 end:0x020e4224
@@ -193,7 +171,6 @@ src/Field/State/FieldChargeState.cpp:
     .data       start:0x021213b8 end:0x021213f8
     .bss        start:0x02129044 end:0x021290b8
 
-// provisional: file name and boundaries
 src/Field/State/FieldTeleportState.cpp:
     complete
     .text       start:0x020e4224 end:0x020e5780
@@ -202,7 +179,6 @@ src/Field/State/FieldTeleportState.cpp:
     .data       start:0x021213f8 end:0x02121498
     .bss        start:0x021290b8 end:0x02129134
 
-// provisional: file name and boundaries
 src/Field/State/FieldPokePortState.cpp:
     complete
     .text       start:0x020e5780 end:0x020e7050
@@ -211,7 +187,6 @@ src/Field/State/FieldPokePortState.cpp:
     .data       start:0x02121498 end:0x021214fc
     .bss        start:0x02129134 end:0x021291b4
 
-// provisional: file name and boundaries
 src/Field/State/MultiPlayPartnerAddFieldPartyState.cpp:
     complete
     .text       start:0x020e7050 end:0x020e8af0
@@ -220,7 +195,6 @@ src/Field/State/MultiPlayPartnerAddFieldPartyState.cpp:
     .data       start:0x021214fc end:0x02121550
     .bss        start:0x021291b4 end:0x02129234
 
-// provisional: file name and boundaries
 src/Field/State/FieldPartyAbsorbState.cpp:
     complete
     .text       start:0x020e8af0 end:0x020e8c68
@@ -229,7 +203,6 @@ src/Field/State/FieldPartyAbsorbState.cpp:
     .data       start:0x02121550 end:0x02121598
     .bss        start:0x02129234 end:0x02129244
 
-// provisional: file name and boundaries
 src/Field/State/FieldToGameOverState.cpp:
     complete
     .text       start:0x020e8c68 end:0x020e8ef8
@@ -238,7 +211,6 @@ src/Field/State/FieldToGameOverState.cpp:
     .data       start:0x02121598 end:0x021215f8
     .bss        start:0x02129244 end:0x02129248
 
-// provisional: file name and boundaries
 src/Field/Pokemon/FieldEnemyStateManage.cpp:
     complete
     .text       start:0x020e8ef8 end:0x020e8f7c
@@ -246,26 +218,22 @@ src/Field/Pokemon/FieldEnemyStateManage.cpp:
     .ctor       start:0x0212080c end:0x02120810
     .bss        start:0x02129248 end:0x021297cc
 
-// provisional: file name and boundaries
 src/Field/Pokemon/FieldPokemonState.cpp:
     complete
     .text       start:0x020e8f7c end:0x020e9204
     .data       start:0x021215f8 end:0x02121698
 
-// provisional: file name and boundaries
 src/Field/Party/FieldCompanionState.cpp:
     complete
     .text       start:0x020e9204 end:0x020e9ae8
     .data       start:0x02121698 end:0x021216e8
 
-// provisional: file name and boundaries
 src/Field/Party/FieldCompanionManage.cpp:
     complete
     .text       start:0x020e9ae8 end:0x020ea760
     .data       start:0x021216e8 end:0x0212173c
     .bss        start:0x021297cc end:0x02129810
 
-// provisional: file name and boundaries
 src/Field/Party/FieldPartyManage.cpp:
     complete
     .text       start:0x020ea760 end:0x020eb434
@@ -275,7 +243,6 @@ src/Field/Party/FieldPartyManage.cpp:
     .data       start:0x0212173c end:0x02121788
     .bss        start:0x02129810 end:0x02129848
 
-// provisional: file name and boundaries
 src/Field/Party/FieldPartyNpcManage.cpp:
     complete
     .text       start:0x020eb434 end:0x020eb9ec
@@ -284,13 +251,11 @@ src/Field/Party/FieldPartyNpcManage.cpp:
     .data       start:0x02121788 end:0x021217d8
     .bss        start:0x02129848 end:0x021298a4
 
-// provisional: file name and boundaries
 src/Field/Party/FieldPartyNpc.cpp:
     complete
     .text       start:0x020eb9ec end:0x020ebfe0
     .data       start:0x021217d8 end:0x02121924
 
-// provisional: file name and boundaries
 src/Field/Party/FieldFollowTrail.cpp:
     complete
     .text       start:0x020ebfe0 end:0x020ecc38
@@ -298,7 +263,6 @@ src/Field/Party/FieldFollowTrail.cpp:
     .ctor       start:0x02120818 end:0x0212081c
     .bss        start:0x021298a4 end:0x021298d0
 
-// provisional: file name and boundaries
 src/Field/FieldButtonManage.cpp:
     complete
     .text       start:0x020ecc38 end:0x020eccb0
@@ -306,7 +270,6 @@ src/Field/FieldButtonManage.cpp:
     .ctor       start:0x0212081c end:0x02120820
     .bss        start:0x021298d0 end:0x021298f0
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectManage.cpp:
     complete
     .text       start:0x020eccb0 end:0x020ed9e8
@@ -315,163 +278,136 @@ src/Field/Object/FieldTargetObjectManage.cpp:
     .data       start:0x02121924 end:0x02121d80
     .bss        start:0x021298f0 end:0x02129914
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObject.cpp:
     complete
     .text       start:0x020ed9e8 end:0x020eef28
     .data       start:0x02121d80 end:0x02121e8c
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectSwitchOnce.cpp:
     complete
     .text       start:0x020eef28 end:0x020ef3d0
     .data       start:0x02121e8c end:0x02121fc4
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectSwitchPress.cpp:
     complete
     .text       start:0x020ef3d0 end:0x020ef888
     .data       start:0x02121fc4 end:0x021220fc
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectDoorCoupledWithSwitch.cpp:
     complete
     .text       start:0x020ef888 end:0x020efd8c
     .data       start:0x021220fc end:0x02122240
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectBossZone.cpp:
     complete
     .text       start:0x020efd8c end:0x020efe6c
     .data       start:0x02122240 end:0x02122378
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectThunderBar.cpp:
     complete
     .text       start:0x020efe6c end:0x020f035c
     .data       start:0x02122378 end:0x021224b0
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectMine.cpp:
     complete
     .text       start:0x020f035c end:0x020f09e0
     .data       start:0x021224b0 end:0x021225e4
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectFallRock.cpp:
     complete
     .text       start:0x020f09e0 end:0x020f1044
     .data       start:0x021225e4 end:0x0212297c
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectStayRock.cpp:
     complete
     .text       start:0x020f1044 end:0x020f15dc
     .data       start:0x0212297c end:0x02122d10
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectClumbleFloorUpdate.cpp:
     complete
     .text       start:0x020f15dc end:0x020f162c
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectClumbleFloor.cpp:
     complete
     .text       start:0x020f162c end:0x020f18ac
     .data       start:0x02122d10 end:0x02122e60
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectPokeSwitch.cpp:
     complete
     .text       start:0x020f18ac end:0x020f1e74
     .data       start:0x02122e60 end:0x02122f98
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectRaikouSuikunJump.cpp:
     complete
     .text       start:0x020f1e74 end:0x020f202c
     .data       start:0x02122f98 end:0x021231f0
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectDropItem.cpp:
     complete
     .text       start:0x020f202c end:0x020f23f4
     .data       start:0x021231f0 end:0x021232f0
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectSplinterFloor.cpp:
     complete
     .text       start:0x020f23f4 end:0x020f2840
     .data       start:0x021232f0 end:0x02123420
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectFlyingPlate.cpp:
     complete
     .text       start:0x020f2840 end:0x020f2ca8
     .data       start:0x02123420 end:0x0212354c
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectFallFloor.cpp:
     complete
     .text       start:0x020f2ca8 end:0x020f2f64
     .data       start:0x0212354c end:0x0212368c
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectElectricFloor.cpp:
     complete
     .text       start:0x020f2f64 end:0x020f34dc
     .data       start:0x0212368c end:0x021237bc
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectThrowRock.cpp:
     complete
     .text       start:0x020f34dc end:0x020f3918
     .data       start:0x021237bc end:0x021238e8
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectMagmaFloor.cpp:
     complete
     .text       start:0x020f3918 end:0x020f3c08
     .data       start:0x021238e8 end:0x02123a14
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectSpout.cpp:
     complete
     .text       start:0x020f3c08 end:0x020f4290
     .rodata     start:0x0211fadc end:0x0211fae8
     .data       start:0x02123a14 end:0x02123b3c
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectTreasureBox.cpp:
     complete
     .text       start:0x020f4290 end:0x020f5638
     .data       start:0x02123b3c end:0x02123c78
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectTreasureEffect.cpp:
     complete
     .text       start:0x020f5638 end:0x020f57c8
     .data       start:0x02123c78 end:0x02123dd0
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectFallIcicle.cpp:
     complete
     .text       start:0x020f57c8 end:0x020f5c98
     .data       start:0x02123dd0 end:0x02123f08
 
-// provisional: file name and boundaries
 src/Field/Object/FieldTargetObjectFallVertical.cpp:
     complete
     .text       start:0x020f5c98 end:0x020f6224
     .data       start:0x02123f08 end:0x02124044
 
-// provisional: file name and boundaries
 src/Field/Actor/FieldActor.cpp:
     complete
     .text       start:0x020f6224 end:0x020f80a4
     .data       start:0x02124044 end:0x021240cc
 
-// provisional: file name and boundaries
 src/Field/Map/FieldCollisionList.cpp:
     complete
     .text       start:0x020f80a4 end:0x020f8854
@@ -479,41 +415,34 @@ src/Field/Map/FieldCollisionList.cpp:
     .ctor       start:0x02120824 end:0x02120828
     .bss        start:0x02129914 end:0x02129920
 
-// provisional: file name and boundaries
 src/Field/Map/FieldMapCollision.cpp:
     complete
     .text       start:0x020f8854 end:0x020f94d4
 
-// provisional: file name and boundaries
 src/Field/Pokemon/FieldPokemon.cpp:
     complete
     .text       start:0x020f94d4 end:0x020fb120
     .data       start:0x021240cc end:0x021241c4
 
-// provisional: file name and boundaries
 src/Field/Pokemon/FieldWildPokemon.cpp:
     complete
     .text       start:0x020fb120 end:0x020fe060
     .data       start:0x021241c4 end:0x02124354
 
-// provisional: file name and boundaries
 src/Field/Pokemon/FieldWildPokemonFlee.cpp:
     complete
     .text       start:0x020fe060 end:0x020fe19c
 
-// provisional: file name and boundaries
 src/Field/Pokemon/FieldWildPokemonRunawaySpot.cpp:
     complete
     .text       start:0x020fe19c end:0x020fe1ec
 
-// provisional: file name and boundaries
 src/Field/Pokemon/FieldWildPokemonBehavior.cpp:
     complete
     .text       start:0x020fe1ec end:0x020ffd74
     .rodata     start:0x0211fae8 end:0x0211fb30
     .data       start:0x02124354 end:0x02124388
 
-// provisional: file name and boundaries
 src/Field/Pokemon/FieldWildPokemonManage.cpp:
     complete
     .text       start:0x020ffd74 end:0x020ffe14
@@ -522,30 +451,25 @@ src/Field/Pokemon/FieldWildPokemonManage.cpp:
     .data       start:0x02124388 end:0x021243dc
     .bss        start:0x02129920 end:0x02129940
 
-// provisional: file name and boundaries
 src/Field/Player/FieldPlayer.cpp:
     complete
     .text       start:0x020ffe14 end:0x0210132c
     .data       start:0x021243dc end:0x021244c8
 
-// provisional: file name and boundaries
 src/Field/Player/FieldPlayerControlParams.cpp:
     complete
     .data       start:0x021244c8 end:0x021244e4
 
-// provisional: file name and boundaries
 src/Field/Player/FieldPlayerControl.cpp:
     complete
     .text       start:0x0210132c end:0x02105020
     .data       start:0x021244e4 end:0x02124568
 
-// provisional: file name and boundaries
 src/Field/Player/FieldPlayerGauge.cpp:
     complete
     .text       start:0x02105020 end:0x02105514
     .data       start:0x02124568 end:0x02124614
 
-// provisional: file name and boundaries
 src/Field/Map/FieldEventRect.cpp:
     complete
     .text       start:0x02105514 end:0x02105abc
@@ -554,19 +478,16 @@ src/Field/Map/FieldEventRect.cpp:
     .data       start:0x02124614 end:0x0212462c
     .bss        start:0x02129940 end:0x02129954
 
-// provisional: file name and boundaries
 src/Field/Map/FieldMapScriptEnter.cpp:
     complete
     .text       start:0x02105abc end:0x02105b6c
     .data       start:0x0212462c end:0x0212463c
 
-// provisional: file name and boundaries
 src/Field/Map/FieldMapScriptLeave.cpp:
     complete
     .text       start:0x02105b6c end:0x02105bc4
     .data       start:0x0212463c end:0x02124644
 
-// provisional: file name and boundaries
 src/Field/Actor/FieldNpcManage.cpp:
     complete
     .text       start:0x02105bc4 end:0x02105db8
@@ -575,7 +496,6 @@ src/Field/Actor/FieldNpcManage.cpp:
     .data       start:0x02124644 end:0x02124698
     .bss        start:0x02129954 end:0x02129974
 
-// provisional: file name and boundaries
 src/Field/Actor/FieldNpc.cpp:
     complete
     .text       start:0x02105db8 end:0x02106564
@@ -584,13 +504,11 @@ src/Field/Actor/FieldNpc.cpp:
     .data       start:0x02124698 end:0x02124750
     .bss        start:0x02129974 end:0x021299a0
 
-// provisional: file name and boundaries
 src/Field/Upper/FieldUpper.cpp:
     complete
     .text       start:0x02106564 end:0x02106cc4
     .data       start:0x02124750 end:0x021247b4
 
-// provisional: file name and boundaries
 src/Field/Upper/FieldUpperNormal.cpp:
     complete
     .text       start:0x02106cc4 end:0x021081e0
@@ -598,45 +516,38 @@ src/Field/Upper/FieldUpperNormal.cpp:
     .data       start:0x021247b4 end:0x02124b20
     .bss        start:0x021299a0 end:0x021299a4
 
-// provisional: file name and boundaries
 src/Field/Upper/FieldUpperSingle.cpp:
     complete
     .text       start:0x021081e0 end:0x02108724
     .data       start:0x02124b20 end:0x02124b80
 
-// provisional: file name and boundaries
 src/Field/Upper/FieldUpperPokemon.cpp:
     complete
     .text       start:0x02108724 end:0x02108b04
     .data       start:0x02124b80 end:0x02124be4
 
-// provisional: file name and boundaries
 src/Field/Upper/FieldUpperTarget.cpp:
     complete
     .text       start:0x02108b04 end:0x02109720
     .data       start:0x02124be4 end:0x02124c44
 
-// provisional: file name and boundaries
 src/Field/Upper/FieldUpperLobby.cpp:
     complete
     .text       start:0x02109720 end:0x0210aac8
     .rodata     start:0x0211fb88 end:0x0211fb94
     .data       start:0x02124c44 end:0x02124ca4
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuField.cpp:
     complete
     .text       start:0x0210aac8 end:0x0210b5bc
     .data       start:0x02124ca4 end:0x02124d24
     .bss        start:0x0212c264 end:0x0212c4e8
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuPlayer.cpp:
     complete
     .text       start:0x0210b5bc end:0x0210bba4
     .data       start:0x02124d24 end:0x02124dfc
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuFieldState.cpp:
     complete
     .text       start:0x0210bba4 end:0x0210bef4
@@ -645,13 +556,11 @@ src/Commu/Field/CommuFieldState.cpp:
     .data       start:0x02124dfc end:0x02124e3c
     .bss        start:0x0212c4e8 end:0x0212c584
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuPokemon.cpp:
     complete
     .text       start:0x0210bef4 end:0x0210c2b4
     .data       start:0x02124e3c end:0x02124f64
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuPokemonManage.cpp:
     complete
     .text       start:0x0210c2b4 end:0x0210cd90
@@ -660,7 +569,6 @@ src/Commu/Field/CommuPokemonManage.cpp:
     .data       start:0x02124f64 end:0x02124fb8
     .bss        start:0x0212c584 end:0x0212c5a4
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuContext.cpp:
     complete
     .text       start:0x0210cd90 end:0x0210ff64
@@ -668,7 +576,6 @@ src/Commu/Field/CommuContext.cpp:
     .data       start:0x02124fb8 end:0x0212509c
     .bss        start:0x0212c5a4 end:0x0212c82c
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuContextWarpPoints.cpp:
     complete
     .text       start:0x0210ff64 end:0x02110c04
@@ -677,13 +584,11 @@ src/Commu/Field/CommuContextWarpPoints.cpp:
     .data       start:0x0212509c end:0x021250f0
     .bss        start:0x0212c82c end:0x0212c84c
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuPlayerControl.cpp:
     complete
     .text       start:0x02110c04 end:0x02110c58
     .data       start:0x021250f0 end:0x02125160
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuFieldMapJumpState.cpp:
     complete
     .text       start:0x02110c58 end:0x02110f90
@@ -692,7 +597,6 @@ src/Commu/Field/CommuFieldMapJumpState.cpp:
     .data       start:0x02125160 end:0x021251cc
     .bss        start:0x0212c84c end:0x0212c86c
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuFieldClearState.cpp:
     complete
     .text       start:0x02110f90 end:0x0211126c
@@ -701,7 +605,6 @@ src/Commu/Field/CommuFieldClearState.cpp:
     .data       start:0x021251cc end:0x02125210
     .bss        start:0x0212c86c end:0x0212c890
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuFieldGameOverState.cpp:
     complete
     .text       start:0x0211126c end:0x0211164c
@@ -710,7 +613,6 @@ src/Commu/Field/CommuFieldGameOverState.cpp:
     .data       start:0x02125210 end:0x02125258
     .bss        start:0x0212c890 end:0x0212c8b4
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuFieldToCaptureState.cpp:
     complete
     .text       start:0x0211164c end:0x021119ac
@@ -719,7 +621,6 @@ src/Commu/Field/CommuFieldToCaptureState.cpp:
     .data       start:0x02125258 end:0x021252a0
     .bss        start:0x0212c8b4 end:0x0212c8d4
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuFieldAreaChangeState.cpp:
     complete
     .text       start:0x021119ac end:0x02111b2c
@@ -728,7 +629,6 @@ src/Commu/Field/CommuFieldAreaChangeState.cpp:
     .data       start:0x021252a0 end:0x021252ec
     .bss        start:0x0212c8d4 end:0x0212c95c
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuWarpPoint.cpp:
     complete
     .text       start:0x02111b2c end:0x02111c1c
@@ -737,7 +637,6 @@ src/Commu/Field/CommuWarpPoint.cpp:
     .data       start:0x021252ec end:0x021253d8
     .bss        start:0x0212c95c end:0x0212c97c
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuFieldTargetClearState.cpp:
     complete
     .text       start:0x02111c1c end:0x02112558
@@ -746,13 +645,11 @@ src/Commu/Field/CommuFieldTargetClearState.cpp:
     .data       start:0x021253d8 end:0x02125450
     .bss        start:0x0212c97c end:0x0212cc64
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuFieldPartnerPokemonState.cpp:
     complete
     .text       start:0x02112558 end:0x021125c8
     .data       start:0x02125450 end:0x021254ac
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuFieldAuthoringEventState.cpp:
     complete
     .text       start:0x021125c8 end:0x02112bc8
@@ -761,33 +658,28 @@ src/Commu/Field/CommuFieldAuthoringEventState.cpp:
     .data       start:0x021254ac end:0x02125508
     .bss        start:0x0212cc64 end:0x0212cef4
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuTextPrimitive.cpp:
     complete
     .text       start:0x02112bc8 end:0x021131dc
     .rodata     start:0x0211fbc4 end:0x0211fbcc
     .data       start:0x02125508 end:0x02125560
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuFieldPlayerGauge.cpp:
     complete
     .text       start:0x021131dc end:0x02113b00
     .data       start:0x02125560 end:0x02125614
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuWaitingRoom.cpp:
     complete
     .text       start:0x02113b00 end:0x02114560
     .data       start:0x02125614 end:0x021256a0
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuWaitingRoomContext.cpp:
     complete
     .text       start:0x02114560 end:0x02115a64
     .rodata     start:0x0211fbcc end:0x0211fbfc
     .data       start:0x021256a0 end:0x0212577c
 
-// provisional: file name and boundaries
 src/Commu/Field/CommuWaitingRoomState.cpp:
     complete
     .text       start:0x02115a64 end:0x02116418
@@ -796,49 +688,41 @@ src/Commu/Field/CommuWaitingRoomState.cpp:
     .data       start:0x0212577c end:0x021257c4
     .bss        start:0x0212cef4 end:0x0212cfa0
 
-// provisional: file name and boundaries
 src/Scene/ReleaseScene.cpp:
     complete
     .text       start:0x02116418 end:0x02118d84
     .rodata     start:0x0211fbfc end:0x0211fd8c
     .data       start:0x021257c4 end:0x02125844
 
-// provisional: file name and boundaries
 src/Field/Script/syscallFieldAuthoringEvent.cpp:
     complete
     .text       start:0x02118d84 end:0x0211ccb8
     .data       start:0x02125844 end:0x02125d3c
     .bss        start:0x0212cfa0 end:0x0212cfc0
 
-// provisional: file name and boundaries
 src/Field/Script/FieldSyscalls.cpp:
     complete
     .text       start:0x0211ccb8 end:0x0211d97c
     .data       start:0x02125d3c end:0x02125e74
 
-// provisional: file name and boundaries
 src/Field/Script/WildPokemonSyscalls.cpp:
     complete
     .text       start:0x0211d97c end:0x0211e628
     .data       start:0x02125e74 end:0x02125fdc
 
-// provisional: file name and boundaries
 src/Field/Script/TargetClearSyscalls.cpp:
     complete
     .text       start:0x0211e628 end:0x0211f2f8
     .data       start:0x02125fdc end:0x021260c0
 
-// provisional: file name and boundaries
 src/Field/Script/ClearPokemonSyscalls.cpp:
     complete
     .text       start:0x0211f2f8 end:0x0211f9e0
     .data       start:0x021260c0 end:0x021260e0
 
-// provisional: file name and boundaries
 src/Field/Upper/FieldUpperNormalObject.cpp:
     complete
     .init       start:0x021204b8 end:0x021204e4
     .ctor       start:0x02120838 end:0x0212083c
     .bss        start:0x021299a4 end:0x0212c264
 
-// provisional: file name and boundaries
