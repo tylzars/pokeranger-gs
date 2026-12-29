@@ -18,12 +18,12 @@
 - A declaration enters a header only when the code uses it.
 
 ## Naming
-- Placeholders until a name is known: `func_<addr>`, `data_<addr>`, `Unk<addr>` types and `mUnk_<offset>` members.
+- Functions, data and types all have names. A member nobody could read yet is called `mUnk_<offset>`.
 - Game code is written as C++ classes where the code shows one; symbols.txt holds the mangled names.
 - Members start with m and a capital letter.
 
-## Adding A Translation Unit
-- Write the functions in one new file, in the order [docs/compiler.md](docs/compiler.md) gives (1.2 compilers emit the
+## Splitting Or Adding A File
+- Write the functions in one file, in the order [docs/compiler.md](docs/compiler.md) gives (1.2 compilers emit the
   last definition first).
 - Add the file and its address range to the module's delinks.txt; a unit is marked complete once every function in
   it matches.

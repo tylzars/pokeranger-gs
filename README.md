@@ -36,7 +36,7 @@ _Last updated 2026-12-29. Over time: [graph](progress/usa/progress.svg), [`progr
 - [INSTALL.md](INSTALL.md): setting up and building
 - [CONTRIBUTING.md](CONTRIBUTING.md): repository layout, naming and workflow
 - [docs/compiler.md](docs/compiler.md): how the compiler and flags were identified
-- [docs/decompiling.md](docs/decompiling.md): workflow, units, data and placeholders
+- [docs/decompiling.md](docs/decompiling.md): workflow, units and data
 - [tools/README.md](tools/README.md): what each script in `tools/` does
 
 ## License
