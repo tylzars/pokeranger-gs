@@ -1,35 +1,17 @@
 # Data symbols the original link kept although nothing references them.
-OS_DisableProtectionUnit
 SoftFloatNan
-# Objects no code refers to, between the ranges of two files: here until a file holds them.
 gChapterArchive
-data_ov003_0211e04c
-data_ov003_02122484
-data_ov003_02122bf0
-data_ov003_0212588c
-gUnusedProtectionBytes
 gUnusedQuestMarkerWord
-data_ov002_0212c958
 gCommuScriptStackRest
-data_ov003_021260e0
-data_ov011_020d14d4
-data_ov031_020d05e0
-data_ov002_02124f30
-_ZTV26CDownloadMissionStartScene
-_ZTV28CDownloadMissionRestartScene
-_ZTV24CDownloadMissionEndScene
 gUnusedDoubleScreenWords
 gUnusedRangerNetWord
 gUnusedGameInfoBuffer
-data_ov003_021227dc
 gUnusedBackupWord
-gUnusedCommuJumpWord  # nothing refers to it
-gUnusedLinkWords  # nothing refers to it
-data_020a1f0c  # nothing refers to it
-gUnusedCharCanvasWords  # nothing refers to it
-gFillCharCanvasVtable  # nothing refers to it
-gUnusedQuestMarkerWord  # nothing refers to it
-gUnusedExceptionWords  # nothing refers to it
-gUnusedHttpsWord  # nothing refers to it
-gVolumeDecibelSquareTable  # nothing refers to it
-gPitchTable  # nothing refers to it
+gUnusedCommuJumpWord
+gUnusedLinkWords
+gUnusedCharCanvasWords
+gFillCharCanvasVtable
+gUnusedExceptionWords
+gUnusedHttpsWord
+gVolumeDecibelSquareTable
+gPitchTable
