@@ -9,11 +9,12 @@ struct AlphaRamp;
 struct FilterSetup;
 class CEnvEffectPrimTri;
 
-// CEnvEffectFilter.mState, taken from the kind of the filter row
+// FilterSetup.mState, taken from the kind of the filter row; CEnvEffectFilter keeps it as its mState
 #define FILTER_STATE_FADING_IN 1
 #define FILTER_STATE_STOPPING 2
 #define FILTER_STATE_PULSING 3
 #define FILTER_STATE_STATIC_RED 4
+#define FILTER_STATE_RUIN_THUNDER 5
 #define FILTER_STATE_SLOW_FADING_IN 7
 
 class CEnvEffectFilterBase : public CEnvEffectBase {

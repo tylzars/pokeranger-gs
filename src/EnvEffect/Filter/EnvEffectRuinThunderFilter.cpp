@@ -20,7 +20,7 @@ void CEnvEffectRuinThunderFilter::Setup(void *data) {
     mMaterial.mAlpha = 1;
     mMaterial.mColor = COLOR15_WHITE;
     CEnvEffectFilterBase::SetupFilter(setup);
-    if (setup->mState == 5) {
+    if (setup->mState == FILTER_STATE_RUIN_THUNDER) {
         mState = RUIN_THUNDER_STATE_DARKEN;
     } else {
         mState = RUIN_THUNDER_STATE_SET_DELAY;
