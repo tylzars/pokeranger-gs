@@ -55,7 +55,7 @@ void CreateApList(void) {
     SetupApListScroll();
     CreateApListRowObjects();
     gApList->mTextCanvas = InitBgTextCanvas(0, 0);
-    gApList->mBgOffsetTask = AddTask(TASK_LIST_VBLANK, (TaskCallback) WriteApListBgOffset, NULL, 0x6e);
+    gApList->mBgOffsetTask = AddTask(TASK_LIST_VBLANK, WriteApListBgOffset, NULL, 0x6e);
     RefreshApList();
     PlaceApListSelection();
     SetUpdateFunction(StartApListFadeIn);
@@ -582,7 +582,7 @@ void AdvanceApListScrollYIncrease(TaskEntry *task, void *arg) {
     RequestTaskRemoval(TASK_LIST_MAIN, task);
 }
 
-void WriteApListBgOffset(void) {
+void WriteApListBgOffset(struct TaskEntry *task, void *arg) {
     s32 bgOffset;
 
     if (gApList->mBgOffsetPending == 0) {

@@ -158,7 +158,7 @@ void AdvanceEditAddrKeyboardSlideInRow1(TaskEntry *task, void *arg);
 void AdvanceEditAddrKeyboardSlideInRow2(TaskEntry *task, void *arg);
 void AdvanceEditAddrKeyboardSlideInRow3(TaskEntry *task, void *arg);
 void AdvanceEditAddrKeyboardSlideInRow4(TaskEntry *task, void *arg);
-void AdvanceEditAddrKeyboardInput(void);
+void AdvanceEditAddrKeyboardInput(struct TaskEntry *task, void *arg);
 void AdvanceEditAddrKeyboardTouchPressed(void);
 void AdvanceEditAddrKeyboardTouchReleased(void);
 void AdvanceEditAddrKeyboardTouchDown(void);

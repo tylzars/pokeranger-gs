@@ -211,10 +211,10 @@ void AdvanceEditAddrKeyboardSlideInRow4(TaskEntry *task, void *arg) {
     }
     SetEditAddrKeyboardRowY(4, 0xaa);
     PlaceEditAddrKeyboardCursor();
-    SetTaskCallback(task, (TaskCallback) AdvanceEditAddrKeyboardInput);
+    SetTaskCallback(task, AdvanceEditAddrKeyboardInput);
 }
 
-void AdvanceEditAddrKeyboardInput(void) {
+void AdvanceEditAddrKeyboardInput(struct TaskEntry *task, void *arg) {
     AdvanceEditAddrKeyboardTouchPressed();
     AdvanceEditAddrKeyboardTouchReleased();
     AdvanceEditAddrKeyboardTouchDown();

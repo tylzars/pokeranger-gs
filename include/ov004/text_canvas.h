@@ -69,7 +69,7 @@ extern const struct BgTextCanvasSize gBgTextCanvasSizes[];
 extern u8 *gTextCanvasKcNftrNames[];
 extern u8 *gTextCanvasNftrNames[];
 extern struct TextCanvases *gTextCanvases;
-void AdvanceBgTextCanvasUpload(s32 task, u8 *uploadPending);
+void AdvanceBgTextCanvasUpload(struct TaskEntry *task, void *arg);
 void DrawCanvasChar(struct BgTextCanvas *canvas, s32 xPos, s32 yPos, s32 color, u16 charCode, s32 fontIndex);
 
 #ifdef __cplusplus

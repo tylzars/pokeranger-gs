@@ -113,12 +113,13 @@ struct BgTextCanvas *InitBgTextCanvas(s32 screen, s32 fontIndex) {
     screenBase = (u16 *) (screen == 1 ? G2S_GetBG0ScrPtr() : G2_GetBG0ScrPtr());
     NNS_G2dMapScrToCharText(screenBase, areaWidth, areaHeight, 0, 0, 0x20, gBgTextCanvasCharOffsets[screen], 0xf);
     ClearBgTextCanvas(canvas, 0);
-    canvas->mUploadTask = AddTask(TASK_LIST_VBLANK, (TaskCallback) AdvanceBgTextCanvasUpload,
-                                  &gTextCanvases->mBgUploadPending[screen], 0xc8);
+    canvas->mUploadTask =
+        AddTask(TASK_LIST_VBLANK, AdvanceBgTextCanvasUpload, &gTextCanvases->mBgUploadPending[screen], 0xc8);
     return canvas;
 }
 
-void AdvanceBgTextCanvasUpload(s32 task, u8 *uploadPending) {
+void AdvanceBgTextCanvasUpload(struct TaskEntry *task, void *arg) {
+    u8 *uploadPending = (u8 *) arg;
     struct TextCanvases *canvases;
 
     if (*uploadPending == FALSE) {

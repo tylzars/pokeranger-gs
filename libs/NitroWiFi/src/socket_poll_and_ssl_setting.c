@@ -69,8 +69,6 @@ s32 SetSocketSsl(s32 socketHandle, struct HttpsState *httpsState) {
     return ExecSetSocketSslCommand(sockObj, httpsState);
 }
 
-s32 RunSetSocketSslCommand(SOCLiCommandPacket *packet);
-
 s32 ExecSetSocketSslCommand(s32 socket, s32 httpsState) {
     SOCLiCommandPacket *command;
 

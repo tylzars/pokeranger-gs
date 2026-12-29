@@ -76,15 +76,15 @@ s32 SOCLi_ConsumeBuffer(SOCLSocket *socket) {
     if (consumed < consumedMin) {
         return 0;
     }
-    cmdPacket = SOCLi_CreateCommandPacket((SOCLiCommandHandler) SOCLi_ConsumeCallBack, socket, SOCKET_COMMAND_NO_WAIT);
+    cmdPacket = SOCLi_CreateCommandPacket(SOCLi_ConsumeCallBack, socket, SOCKET_COMMAND_NO_WAIT);
     if (!cmdPacket) {
         return -0x21;
     }
     return SOCLi_ExecCommandPacketInRecvPipe(socket, cmdPacket);
 }
 
-void SOCLi_ConsumeCallBack(SOCLiCommandPacket *command) {
-    SOCLi_ConsumeCPSBuffer(command->mSocket);
+s32 SOCLi_ConsumeCallBack(SOCLiCommandPacket *command) {
+    return SOCLi_ConsumeCPSBuffer(command->mSocket);
 }
 
 s32 SOCLi_ConsumeCPSBuffer(SOCLSocket *socket) {

@@ -63,7 +63,7 @@ void NNSi_SndCaptureStop(void);
 void NNSi_SndCaptureBeginSleep(void);
 void NNSi_SndCaptureEndSleep(void);
 
-void EndSleep(void);
+void EndSleep(void *arg);
 
 NNSSndSeqData *LoadSeq(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
 NNSSndSeqArc *LoadSeqArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);

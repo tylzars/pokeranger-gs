@@ -238,6 +238,7 @@ s32 SOCLi_GetSizeSocket(SOCLSocketParam *param);
 int SOCLi_GetSizeCommandPipe(SOCLSocketCommandPipeParam *param);
 
 s32 ExecSetSocketSslCommand(s32 socket, s32 httpsState);
+s32 RunSetSocketSslCommand(SOCLiCommandPacket *packet);
 void CPS_Startup(CPSConfig *config);
 void CPS_SetScavengerCallback(void (*callback)(void));
 

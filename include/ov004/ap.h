@@ -95,7 +95,7 @@ void SetApListRowTiles(s32 entryIndex, s32 rowSlot);
 void RefreshApListRowPositions(void);
 void AdvanceApListScrollYDecrease(TaskEntry *task, void *arg);
 void AdvanceApListScrollYIncrease(TaskEntry *task, void *arg);
-void WriteApListBgOffset(void);
+void WriteApListBgOffset(struct TaskEntry *task, void *arg);
 void PlaceApListSelection(void);
 void MoveApListSelectedRow(s32 direction);
 void StartApListScrollYDecrease(void);

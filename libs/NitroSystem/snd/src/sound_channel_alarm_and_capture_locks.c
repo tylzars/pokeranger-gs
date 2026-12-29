@@ -5,7 +5,7 @@ u32 sChannelLock;
 u32 sCaptureLock;
 u32 sAlarmLock;
 
-void EndSleep(void) {
+void EndSleep(void *arg) {
     NNSi_SndCaptureEndSleep();
 }
 

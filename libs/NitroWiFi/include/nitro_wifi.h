@@ -23,7 +23,7 @@ void WcmConfigure(WCMConfig *config, void (*notify)(WCMNotice *));
 
 s32 SOCLi_ConsumeBuffer(SOCLSocket *socket);
 
-void SOCLi_ConsumeCallBack(SOCLiCommandPacket *command);
+s32 SOCLi_ConsumeCallBack(SOCLiCommandPacket *command);
 
 s32 SOCLi_ConsumeCPSBuffer(SOCLSocket *socket);
 

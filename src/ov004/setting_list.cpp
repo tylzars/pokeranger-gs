@@ -72,10 +72,8 @@ void CreateSettingList(void) {
             setTypeOamEntry->mAttr2 = (setTypeOamEntry->mAttr2 & ~0xc00) | 0xc00;
             break;
     }
-    gSettingListState.mList->mBgOffsetTask =
-        AddTask(TASK_LIST_VBLANK, (TaskCallback) WriteSettingListBgOffset, NULL, 0x6e);
-    gSettingListState.mList->mIdTimerTask =
-        AddTask(TASK_LIST_MAIN, (TaskCallback) AdvanceSettingListIdTimers, NULL, 0x78);
+    gSettingListState.mList->mBgOffsetTask = AddTask(TASK_LIST_VBLANK, WriteSettingListBgOffset, NULL, 0x6e);
+    gSettingListState.mList->mIdTimerTask = AddTask(TASK_LIST_MAIN, AdvanceSettingListIdTimers, NULL, 0x78);
     RefreshSettingList();
     PlaceSettingListSelectionPair();
     SetUpdateFunction(StartSettingListFadeIn);
@@ -1027,7 +1025,7 @@ void AdvanceSettingListScrollYIncrease(TaskEntry *taskEntry, void *arg) {
     RequestTaskRemoval(TASK_LIST_MAIN, taskEntry);
 }
 
-void WriteSettingListBgOffset(void) {
+void WriteSettingListBgOffset(struct TaskEntry *task, void *arg) {
     s32 firstEntryIndex;
     s32 bgOffsetY;
 
@@ -1227,7 +1225,7 @@ TaskEntry *RequestSettingListPaletteRowCopy(void) {
     return RequestBgPaletteRowCopy(gSettingListState.mList->mYbBgStep21Ncl, paletteRow, paletteRow);
 }
 
-void AdvanceSettingListIdTimers(void) {
+void AdvanceSettingListIdTimers(struct TaskEntry *task, void *arg) {
     s32 timerIndex;
 
     for (timerIndex = 0; timerIndex < 4; timerIndex++) {

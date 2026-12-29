@@ -1,4 +1,5 @@
 #include "Capture/Pokemon/CapturePokemonManage.h"
+#include "Capture/Pokemon/CapturePokemonHPDisplay.h"
 #include "Capture/CaptureCommandManage.h"
 #include "Capture/CaptureActorDataManage.h"
 #include "g3.h"
@@ -32,8 +33,6 @@ struct CaptureHPBarSize {
     /* 01 */ u8 mLeftOffset;
     /* 02 */ u8 mUnused02;
 };
-
-struct CaptureHPBarSize *GetCaptureHPBarSize(s32 barKind);
 
 void CCapturePokemonHPBar::SubmitDraw(IDrawableListener *listener) {
     CCapturePokemonHPBar *self = this;

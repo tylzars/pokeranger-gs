@@ -12,9 +12,6 @@
 #include "System/bios_calls.h"
 #include "RangerNet/LinkBuffers.h"
 
-void _Z12NopLinkErrori(void);
-void _Z13NopLinkPacketP10LinkPacket(struct LinkPacket *packet);
-
 void BuildPacket(struct LinkPacket *packet, void *data, s32 size, s32 status, s32 packetType) {
     struct LinkHeaderPair *tags;
     u8 typeByte;

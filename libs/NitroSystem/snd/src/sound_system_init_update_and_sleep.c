@@ -13,7 +13,7 @@ void NNS_SndInit(void) {
     SND_Init();
     gSndSystemWork.mPreSleepCallback.mCallback = BeginSleep;
     gSndSystemWork.mPreSleepCallback.mArg = 0;
-    gSndSystemWork.mPostSleepCallback.mCallback = (PMSleepCallback) EndSleep;
+    gSndSystemWork.mPostSleepCallback.mCallback = EndSleep;
     gSndSystemWork.mPostSleepCallback.mArg = 0;
     PM_PrependPreSleepCallback(&gSndSystemWork.mPreSleepCallback);
     PM_AppendPostSleepCallback(&gSndSystemWork.mPostSleepCallback);
