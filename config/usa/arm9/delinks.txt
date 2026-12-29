@@ -1848,12 +1848,12 @@ libs/NitroSDK/fx/src/matrix_2x2_scale_apply.c:
     .text       start:0x02070e08 end:0x02070e60
 
 // provisional: file name and boundaries
-libs/NitroSDK/fx/src/matrix_3x3_basic_3.c:
+libs/NitroSDK/fx/src/matrix_3x3_scale_apply.c:
     complete
     .text       start:0x02070e60 end:0x02070f20
 
 // provisional: file name and boundaries
-libs/NitroSDK/fx/src/matrix_3x3_basic_2.s:
+libs/NitroSDK/fx/src/matrix_3x3_rotate_z.s:
     complete
     .text       start:0x02070f20 end:0x02070f38
 
@@ -1878,7 +1878,7 @@ libs/NitroSDK/fx/src/matrix_4x3_scale.s:
     .text       start:0x02071088 end:0x020710a0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fx/src/matrix_4x3_basic_2.c:
+libs/NitroSDK/fx/src/matrix_4x3_scale_apply.c:
     complete
     .text       start:0x020710a0 end:0x020710d4
 
@@ -2450,7 +2450,7 @@ libs/NitroSDK/mi/src/dma_copy_fill_wait.c:
     .text       start:0x020799e0 end:0x02079ba4
 
 // provisional: file name and boundaries
-libs/NitroSDK/mi/src/dma_copy_fill_wait_6.c:
+libs/NitroSDK/mi/src/dma_fast_copy_callback.c:
     complete
     .text       start:0x02079ba4 end:0x02079bd0
 
@@ -3392,7 +3392,7 @@ libs/msl/src/debugger_semihosting_calls.s:
     .text       start:0x02093934 end:0x0209396c
 
 // provisional: file name and boundaries
-libs/msl/src/swi_runtime_support_3.c:
+libs/msl/src/semihosting_read.c:
     complete
     .text       start:0x0209396c end:0x020939bc
     .exceptix   start:0x0209586c end:0x02095878
