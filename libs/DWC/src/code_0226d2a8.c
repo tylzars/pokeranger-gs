@@ -1,5 +1,5 @@
 #include "code_0226d2a8.h"
-#include "code_022a9fb4.h"
+#include "wireless_connection_manager.h"
 #include "code_0226d580.h"
 #include "code_0226d6a4.h"
 #include "access_point_manager.h"

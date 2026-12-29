@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov004/edit_keyboard_create.h"
-#include "code_022a9fb4.h"
+#include "wireless_connection_manager.h"
 
 // Codes UsbScan.mResultCallback gets: no entries, only entries with the flag set, or both kinds. FLAGGED is also
 // reported at once when a stored entry shows the flag.

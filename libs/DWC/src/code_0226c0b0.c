@@ -1,6 +1,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0227425c.h"
-#include "code_022a9fb4.h"
+#include "wireless_connection_manager.h"
 #include "mi_memory.h"
 #include "code_02275b70.h"
 #include "ov004/code_02275b70.h"

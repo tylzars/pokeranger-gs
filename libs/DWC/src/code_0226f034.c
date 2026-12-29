@@ -11,7 +11,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02079d64.h"
 #include "ov004/code_02275b70.h"
-#include "code_022a9fb4.h"
+#include "wireless_connection_manager.h"
 #include "code_02275a28.h"
 #include "code_0226d5b8.h"
 

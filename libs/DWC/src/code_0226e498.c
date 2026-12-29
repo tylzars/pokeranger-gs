@@ -3,7 +3,7 @@
 #include "code_0226d9f0.h"
 #include "code_0226ddf8.h"
 #include "code_0226e034.h"
-#include "code_022a9fb4.h"
+#include "wireless_connection_manager.h"
 #include "access_point_manager.h"
 #include "code_0226e114.h"
 

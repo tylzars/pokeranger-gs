@@ -2,7 +2,7 @@
 #include "code_02079c48.h"
 #include "code_02079d64.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_022a9fb4.h"
+#include "wireless_connection_manager.h"
 #include "code_022aad80.h"
 #include "code_022ac120.h"
 

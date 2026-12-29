@@ -6,6 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+s32 SendDcfDataParts(s32 destMac, s32 header, s32 headerLength, s32 body, s32 bodyLength);
 
 void WCMi_CpsifSendNullPacket(void);
 u8 *WCM_GetApMacAddress(void);

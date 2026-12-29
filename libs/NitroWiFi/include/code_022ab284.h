@@ -1,7 +1,7 @@
 #pragma once
 
 #include "code_02085794.h"
-#include "code_022a9fb4.h"
+#include "wireless_connection_manager.h"
 
 #ifdef __cplusplus
 extern "C" {

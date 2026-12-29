@@ -18,7 +18,7 @@
 #include "code_022a7ab8.h"
 #include "code_022a7e44.h"
 #include "code_022a7ff4.h"
-#include "code_022ac5a0.h"
+#include "wifi_stack_bridge.h"
 #include "code_0229f9f4.h"
 
 u16 gEport;

@@ -1,6 +1,6 @@
 #include "access_point_search.h"
 #include "code_0226c99c.h"
-#include "code_022a9fb4.h"
+#include "wireless_connection_manager.h"
 #include "code_0226c980.h"
 #include "code_0226d9f0.h"
 #include "code_0226e9c8.h"

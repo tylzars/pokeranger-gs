@@ -1,5 +1,5 @@
 #include "unk_plain_types.h"
-#include "code_0206f624.h"
+#include "sound_archive_stream_player.h"
 #include "main/code_0206ffcc.h"
 #include "code_0206df9c.h"
 #include "main/code_020702e4.h"

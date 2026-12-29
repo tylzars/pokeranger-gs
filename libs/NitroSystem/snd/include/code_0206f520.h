@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206f624.h"
+#include "sound_archive_stream_player.h"
 
 #ifdef __cplusplus
 extern "C" {

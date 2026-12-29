@@ -1,5 +1,5 @@
 #include "code_0208939c.h"
-#include "code_020888b0.h"
+#include "multiboot_segment_read.h"
 #include "multiboot_file_register.h"
 
 s32 MBi_IsAbleToRecv(s32 rangeIndex, u32 address, u32 size) {

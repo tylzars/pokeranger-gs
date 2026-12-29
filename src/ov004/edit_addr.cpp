@@ -1,6 +1,6 @@
 #include "ov004/edit.h"
 #include "ov004/edit_addr.h"
-#include "ov004/code_0227fe90.h"
+#include "ov004/edit_addr_keyboard.h"
 #include "ov004/application.h"
 #include "ov004/jb4_error.h"
 #include "ov004/ap_store.h"

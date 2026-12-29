@@ -1,7 +1,7 @@
 #pragma once
 
-#include "main/oam_entry.h"
 #include "ov004/edit_keyboard_create.h"
+#include "main/oam_entry.h"
 
 // Cursor key indexes: the digit keys come first, then the extra keys and the bottom row.
 #define EDIT_ADDR_KEY_TOP_MIDDLE 1
@@ -31,6 +31,19 @@ typedef struct EditAddrKeyboard {
     /* 68 */ u8 mNextGroupEnabled;
     /* 69 */ u8 mRemoveDisabledSoundPlayed;
 } EditAddrKeyboard;
+
+struct KeyText {
+    /* 0 */ u16 mChar;
+    /* 2 */ u16 mTerminator;
+};
+
+extern const u8 gEditAddrKeyboardExtraKeyImages[];
+extern const u8 gEditAddrKeyboardRow4KeyImages[];
+extern const u16 gEditAddrKeyboardKeyTexts[];
+extern EditAddrKeyboard *gEditAddrKeyboard;
+
+void ReleaseEditKeyboard(TaskEntry *task, void *arg);
+void CreateEditAddrKeyboard(void);
 
 #ifdef __cplusplus
 extern "C" {

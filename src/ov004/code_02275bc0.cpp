@@ -1,7 +1,7 @@
 #include "ov004/code_02275b70.h"
 #include "code_02079d64.h"
 #include "ov004/code_0226c000.h"
-#include "code_022a9fb4.h"
+#include "wireless_connection_manager.h"
 #include "code_020779a0.h"
 #include "code_022ac924.h"
 #include "processor_interrupt_flags_and_halt.h"

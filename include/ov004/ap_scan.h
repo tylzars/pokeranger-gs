@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02084568.h"
 #include "code_022ab20c.h"
-#include "code_022a9fb4.h"
+#include "wireless_connection_manager.h"
 
 #define AP_CAPA_LEVEL_UNSUPPORTED 2
 // Bit of WMBssDesc.mCapaInfo that sets EntrySummary.mBit4Set.

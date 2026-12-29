@@ -2,7 +2,7 @@
 #include "ov004/edit.h"
 #include "ov004/edit_addr.h"
 #include "ov004/code_0227f360.h"
-#include "ov004/code_0227fe90.h"
+#include "ov004/edit_addr_keyboard.h"
 #include "ov004/code_02280330.h"
 #include "ov004/code_02280bd0.h"
 #include "ov004/nce_oam.h"

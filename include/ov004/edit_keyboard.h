@@ -1,6 +1,14 @@
 #pragma once
 
+#include "types.h"
 #include "ov004/edit_keyboard_create.h"
+
+extern const u8 gEditKeyboardKeyPalettes[2];
+extern const u8 gEditKeyboardRow4HighlightValues[2];
+extern const u16 gEditKeyboardCursorPositions[53][2];
+extern const s8 gEditKeyboardCursorMoves[53][4];
+
+void CreateEditKeyboard(void);
 
 // Keys after the grid: four extra keys, then the two bottom keys.
 enum {

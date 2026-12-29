@@ -10,7 +10,7 @@
 #include "code_020776b4.h"
 #include "code_022aaf18.h"
 #include "code_022ac924.h"
-#include "code_022ac5a0.h"
+#include "wifi_stack_bridge.h"
 #include "code_0226d6a4.h"
 
 WCMCpsifWork gWcmCpsifWork;
