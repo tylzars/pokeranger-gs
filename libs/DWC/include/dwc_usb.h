@@ -2,7 +2,7 @@
 
 #include "System/types.h"
 #include "nitro_wifi_wireless.h"
-#include "ov004/inet_heap.h"
+#include "Utility/inet_heap.h"
 #include "System/Rc4Init.h"
 
 #ifdef __cplusplus

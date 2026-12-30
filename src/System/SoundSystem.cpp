@@ -7,7 +7,7 @@
 #include "sound_stream.h"
 #include "power.h"
 #include "sound_player.h"
-#include "ov004/essid_packet_steps.h"
+#include "Utility/essid_packet_steps.h"
 #include "System/alloc_memory.h"
 #include "Save/SaveData.h"
 #include "sound_ids.h"

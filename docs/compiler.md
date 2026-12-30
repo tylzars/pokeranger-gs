@@ -4,7 +4,7 @@
 | Code | Compiler | Flags | Proof |
 | --- | --- | --- | --- |
 | Game code (`src/`) | 2.0/sp2p2 | `-O4,p -ipa file -inline on,noauto -str reuse -RTTI on` | 6,276 of 6,278 overlay functions have the habits of a 2.0 build, 132 of 134 64-bit products the short form that starts with 2.0/sp2p2 |
-| Wi-Fi setup program (`src/ov004/`) | 2.0/sp2p3 | as game code | every function matches; `essid_packet_steps.c`, `essid_wifi_session.c` and `simple_start_protocol.cpp` with 2.0/sp1p5 |
+| Wi-Fi setup program (`src/Utility/`) | 2.0/sp2p3 | as game code | every function matches; `essid_packet_steps.c`, `essid_wifi_session.c` and `simple_start_protocol.cpp` with 2.0/sp1p5 |
 | NitroSDK | 2.0/sp1p2 | `-O4,p -inline on,noauto` | 131 of 132 functions that tell builds apart (2.0/base 125, no 1.2 build); `OS_VSNPrintf` matches with 2.0/base to sp1p2 only |
 | CPS (`libs/CPS/`) | 2.0/sp1p2 | `-O4,p -inline on,noauto` | every function matches; `sha1_block_transform.cpp` with 2.0/sp2p2 |
 | NitroSystem, NitroWiFi, NitroDWC, DWC | 2.0/sp1p5 | `-O4,p -inline on,noauto` | NitroSystem: 52 of 52 with every 2.0 build (1.2/sp3 21); in DWC `http_connection.c` and `network_check.c` with 2.0/sp2p2 |

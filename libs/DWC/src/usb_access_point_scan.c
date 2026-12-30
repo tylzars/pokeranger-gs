@@ -7,7 +7,7 @@
 #include "math_util.h"
 #include "dc.h"
 #include "cpu.h"
-#include "ov004/dwc_inet.h"
+#include "Utility/dwc_inet.h"
 #include "nitro_wifi_wireless.h"
 #include "error.h"
 #include "access_point.h"

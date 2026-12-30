@@ -4,11 +4,11 @@
 #include "date.h"
 #include "nitro_wifi.h"
 #include "dc.h"
-#include "ov004/dwc_inet.h"
+#include "Utility/dwc_inet.h"
 #include "authentication.h"
 #include "number.h"
 #include "dwc_http.h"
-#include "ov004/network_check_thread.h"
+#include "Utility/network_check_thread.h"
 #include "string.h"
 
 s32 FillAuthPostData(struct AuthPostData *postData, DWCWiFiInfo *wifiInfo) {

@@ -3,7 +3,7 @@
 #include "os.h"
 #include "clock.h"
 #include "dwc_bm_wifi.h"
-#include "ov004/essid_packet_steps.h"
+#include "Utility/essid_packet_steps.h"
 
 BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *info) {
     u8 vendor;

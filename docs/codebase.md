@@ -32,7 +32,7 @@ What is where. How to work on it: [decompiling.md](decompiling.md); compiler ver
 | `Demo` | demos, title, staff roll and the scenes that use both screens as one |
 | `Commu` | playing together: wireless link, field, capture and the menus for several players |
 | `RangerNet` | Ranger Net: mission download |
-| `ov004` | the Nintendo Wi-Fi settings program, with the access point and multiboot code |
+| `Utility` | Nintendo's Wi-Fi settings program, a small app with its own screens, text, sound and memory code, plus the download client and internet connection that Ranger Net uses |
 | `main` | the assembly code that starts the console |
 
 A header holds one subject and is named after it; small headers of one subject are kept together.

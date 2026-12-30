@@ -2,10 +2,10 @@
 #include "dwc.h"
 #include "nitro_wifi_wireless.h"
 #include "mi.h"
-#include "ov004/dwc_inet.h"
-#include "ov004/inet_heap.h"
+#include "Utility/dwc_inet.h"
+#include "Utility/inet_heap.h"
 #include "command_table.h"
-#include "ov004/application.h"
+#include "Utility/application.h"
 #include "System/alloc_memory.h"
 #include "access_point.h"
 

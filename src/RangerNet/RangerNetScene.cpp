@@ -13,7 +13,7 @@
 #include "tick.h"
 #include "reset.h"
 #include "touch.h"
-#include "ov004/inet_heap.h"
+#include "Utility/inet_heap.h"
 #include "RangerNet/Deque.h"
 #include "wm.h"
 #include "fx.h"

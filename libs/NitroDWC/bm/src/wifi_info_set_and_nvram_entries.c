@@ -4,9 +4,9 @@
 #include "math_util.h"
 #include "dwc_bm_nvram.h"
 #include "dwc.h"
-#include "ov004/nvram.h"
+#include "Utility/nvram.h"
 #include "dwc_bm.h"
-#include "ov004/vram_bank_settings.h"
+#include "Utility/vram_bank_settings.h"
 
 BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work) {
     s32 i;

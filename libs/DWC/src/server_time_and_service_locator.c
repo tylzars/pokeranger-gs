@@ -7,7 +7,7 @@
 #include "mutex.h"
 #include "date.h"
 #include "authentication.h"
-#include "ov004/network_check_thread.h"
+#include "Utility/network_check_thread.h"
 #include "error.h"
 #include "msl_string.h"
 #include "dwc_http.h"

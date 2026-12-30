@@ -3,7 +3,7 @@
 #include "certificate.h"
 #include "cpu.h"
 #include "msl_memory.h"
-#include "ov004/essid_packet_steps.h"
+#include "Utility/essid_packet_steps.h"
 
 s32 CompareTextWithWildcard(s8 *text, s8 *pattern) {
     s32 textPartLength;

@@ -81,10 +81,10 @@ PATH_COMPILERS = {
     "libs/CPS/": "2.0/sp1p2",
     "libs/DWC/src/http_connection.c": "2.0/sp2p2",
     "libs/DWC/src/network_check.c": "2.0/sp2p2",
-    "src/ov004/": "2.0/sp2p3",
-    "src/ov004/essid_packet_steps.c": "2.0/sp1p5",
-    "src/ov004/essid_wifi_session.c": "2.0/sp1p5",
-    "src/ov004/simple_start_protocol.cpp": "2.0/sp1p5",
+    "src/Utility/": "2.0/sp2p3",
+    "src/Utility/essid_packet_steps.c": "2.0/sp1p5",
+    "src/Utility/essid_wifi_session.c": "2.0/sp1p5",
+    "src/Utility/simple_start_protocol.cpp": "2.0/sp1p5",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {

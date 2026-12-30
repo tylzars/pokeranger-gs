@@ -4,7 +4,7 @@
 #include "Param/PartnerListTable.h"
 #include "reset.h"
 #include "Graphics/BgPriority.h"
-#include "ov004/dwc_inet.h"
+#include "Utility/dwc_inet.h"
 #include "wm.h"
 #include "gx.h"
 #include "RangerNet/RangerNetScene.h"
